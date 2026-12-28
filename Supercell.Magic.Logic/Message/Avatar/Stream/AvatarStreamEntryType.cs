@@ -1,0 +1,23 @@
+namespace Supercell.Magic.Logic.Message.Avatar.Stream
+{
+    public enum AvatarStreamEntryType
+    {
+        DEFENDER_BATTLE_REPORT = 2,
+        JOIN_ALLIANCE_RESPONSE = 3,
+        ALLIANCE_INVITATION = 4,
+        ALLIANCE_KICKOUT = 5,
+        ALLIANCE_MAIL = 6,
+        ATTACKER_BATTLE_REPORT = 7,
+        DEVICE_LINKED = 9,
+        ADMIN_MESSAGE = 10,
+        FRIENDLY_CHALLENGE = 13,
+        FRIENDLY_CHALLENGE_DONE = 14,
+        GIFT_CARD_REDEEMED = 16,
+        AUTOMATED_ALLIANCE_MAIL = 20,
+        LEGEND_DEFENDER_BATTLE = 21,
+        LEGEND_ATTACKER_BATTLE = 22,
+        BUILDER_BASE_DEFENDER_BATTLE_REPORT = 23,
+        BUILDER_BASE_ATTACKER_BATTLE_REPORT = 24,
+        PLAYER_WARNING = 28
+    }
+}

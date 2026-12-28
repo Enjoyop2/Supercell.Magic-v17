@@ -1,0 +1,22 @@
+# Build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Runtime data & logs
+logs/
+magic.db
+magic.db-shm
+magic.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# OS & IDE
+.DS_Store
+._*
+.vs/
+.idea/
+.vscode/

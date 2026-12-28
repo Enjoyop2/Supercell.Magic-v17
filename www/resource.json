@@ -1,0 +1,14 @@
+{
+  "contentUrls": [
+    "http://127.0.0.1/assets/",
+    "http://127.0.0.1/assets"
+  ],
+  "chronosContentUrls": [],
+  "appstoreUrls": [
+    "https://apps.apple.com/app/id529479190",
+    "https://play.google.com/store/apps/details?id=com.supercell.clashofclans"
+  ],
+  "resourceSHA": "",
+  "googleServiceId": "",
+  "fbAppId": ""
+}

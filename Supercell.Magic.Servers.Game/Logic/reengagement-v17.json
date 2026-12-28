@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "type": 29, "id": 1736029, "version": 1,
+      "startTime": "20241201T000000.000Z", "endTime": "20370101T000000.000Z",
+      "minAbsenceDays": 34, "maxAbsenceDays": 365, "cooldownDays": 365,
+      "minUpgradeScaling": 10, "maxUpgradeScaling": 100,
+      "trainingBoostHours": 120, "trainingBoostMultiplier": 4, "starBonusBoostHours": 120,
+      "bpMinBonusDaysLeft": 25, "bpMaxBonusDaysLeft": 3,
+      "bpMinBonusPercentage": 10, "bpMaxBonusPercentage": 65,
+      "days": [], "rewards": [], "thReducedDifficultyAmount": []
+    },
+    {
+      "type": 32, "id": 1736032, "version": 1,
+      "startTime": "20241201T000000.000Z", "endTime": "20370101T000000.000Z",
+      "reengagement": true, "Priority": 1, "MinHoursToCollect": 20, "MaxHoursToCollect": 48,
+      "dailyRewards": [
+        { "reward": "3000001", "amount": 1000 },
+        { "reward": "3000002", "amount": 1000 },
+        { "reward": "3000001", "amount": 2000 },
+        { "reward": "3000002", "amount": 2000 },
+        { "reward": "3000001", "amount": 3000 },
+        { "reward": "3000002", "amount": 3000 },
+        { "reward": "3000001", "amount": 5000 }
+      ]
+    },
+    {
+      "type": 40, "id": 1736040, "version": 1,
+      "startTime": "20241201T000000.000Z", "endTime": "20370101T000000.000Z",
+      "reengagementHubItems": ["0", "2", "3", "4", "5", "6", "7", "8", "9"]
+    }
+  ]
+}

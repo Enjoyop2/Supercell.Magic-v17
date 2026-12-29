@@ -17,7 +17,7 @@ A Clash of Clans **v17.360.13** private server written in C# (.NET 8), based on 
 ## Client APKs
 
 - **Original APK:** [Download from Google Drive](https://drive.google.com/file/d/1HdnP9zocYi-DX5pwJZqSD5NTbUfRxAN9/view?usp=sharing)
-- **APK with Debug Menu:** [Download from Google Drive](https://drive.google.com/file/d/1HdnP9zocYi-DX5pwJZqSD5NTbUfRxAN9/view?usp=sharing) *(Note: to use the Debug Menu, run the **Debug** build of the server: `./start.sh --no-build --all -c Debug`)*
+- **APK with Debug Menu:** [Download from Google Drive](https://drive.google.com/file/d/1tCutkO6WIc8acRE2EV9CqfZY8JLf-u71/view?usp=sharing) *(Note: to use the Debug Menu, run the **Debug** build of the server: `./start.sh --no-build --all -c Debug`)*
 
 > The server public key is already replaced in the APK — you only need to replace `gamea.clashofclans.com` with your server IP/hostname.
 

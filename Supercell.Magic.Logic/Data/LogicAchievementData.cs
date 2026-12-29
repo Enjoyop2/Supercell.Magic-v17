@@ -1,311 +1,317 @@
+using Supercell.Magic.Titan.CSV;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	public class LogicAchievementData : LogicData
+	{
+		public const int
+			ACTION_TYPE_NPC_STARS = 0,
+			ACTION_TYPE_UPGRADE = 1,
+			ACTION_TYPE_VICTORY_POINTS = 2,
+			ACTION_TYPE_UNIT_UNLOCK = 3,
+			ACTION_TYPE_CLEAR_OBSTACLES = 4,
+			ACTION_TYPE_DONATE_UNITS = 5,
+			ACTION_TYPE_LOOT = 6,
+			ACTION_TYPE_DESTROY = 7,
+			ACTION_TYPE_WIN_PVP_ATTACK = 8,
+			ACTION_TYPE_WIN_PVP_DEFENSE = 9,
+			ACTION_TYPE_LEAGUE = 10,
+			ACTION_TYPE_WAR_STARS = 11,
+			ACTION_TYPE_WAR_LOOT = 12,
+			ACTION_TYPE_DONATE_SPELLS = 13,
+			ACTION_TYPE_ACCOUNT_BOUND = 14,
+			ACTION_TYPE_VERSUS_BATTLE_TROPHIES = 15,
+			ACTION_TYPE_GEAR_UP = 16,
+			ACTION_TYPE_REPAIR_BUILDING = 17,
+			ACTION_TYPE_CLAN_GAMES_POINTS = 18,
+			ACTION_TYPE_SLAY = 19,
+			ACTION_TYPE_LEAGUE_WAR_STARS = 20,
+			ACTION_TYPE_SCID_BOUND = 21,
+			ACTION_TYPE_SEASON_CHALLENGE_POINTS = 22,
+			ACTION_TYPE_ACTIVATE_SUPER_LICENCE = 23,
+			ACTION_TYPE_DONATE_SIEGES = 24,
+			ACTION_TYPE_CAPITAL_DONATIONS = 25,
+			ACTION_TYPE_SUPERCHARGE = 26,
+			ACTION_TYPE_SEASONAL_DEFENSE = 27;
 
-    public class LogicAchievementData : LogicData
-    {
-        public const int ACTION_TYPE_NPC_STARS = 0;
-        public const int ACTION_TYPE_UPGRADE = 1;
-        public const int ACTION_TYPE_VICTORY_POINTS = 2;
-        public const int ACTION_TYPE_UNIT_UNLOCK = 3;
-        public const int ACTION_TYPE_CLEAR_OBSTACLES = 4;
-        public const int ACTION_TYPE_DONATE_UNITS = 5;
-        public const int ACTION_TYPE_LOOT = 6;
-        public const int ACTION_TYPE_DESTROY = 7;
-        public const int ACTION_TYPE_WIN_PVP_ATTACK = 8;
-        public const int ACTION_TYPE_WIN_PVP_DEFENSE = 9;
-        public const int ACTION_TYPE_LEAGUE = 10;
-        public const int ACTION_TYPE_WAR_STARS = 11;
-        public const int ACTION_TYPE_WAR_LOOT = 12;
-        public const int ACTION_TYPE_DONATE_SPELLS = 13;
-        public const int ACTION_TYPE_ACCOUNT_BOUND = 14;
-        public const int ACTION_TYPE_VERSUS_BATTLE_TROPHIES = 15;
-        public const int ACTION_TYPE_GEAR_UP = 16;
-        public const int ACTION_TYPE_REPAIR_BUILDING = 17;
-        public const int ACTION_TYPE_CLAN_GAMES_POINTS = 18;
-        public const int ACTION_TYPE_SLAY = 19;
-        public const int ACTION_TYPE_LEAGUE_WAR_STARS = 20;
-        public const int ACTION_TYPE_SCID_BOUND = 21;
-        public const int ACTION_TYPE_SEASON_CHALLENGE_POINTS = 22;
-        public const int ACTION_TYPE_ACTIVATE_SUPER_LICENCE = 23;
-        public const int ACTION_TYPE_DONATE_SIEGES = 24;
-        public const int ACTION_TYPE_CAPITAL_DONATIONS = 25;
-        public const int ACTION_TYPE_SUPERCHARGE = 26;
-        public const int ACTION_TYPE_SEASONAL_DEFENSE = 27;
+		private bool
+			m_showValue;
 
-        private bool m_showValue;
+		private int
+			m_actionType,
+			m_diamondReward,
+			m_expReward,
+			m_actionCount,
+			m_level,
+			m_actionDataLevel,
+			m_levelCount,
+			m_villageType;
 
-        private int m_actionType;
-        private int m_diamondReward;
-        private int m_expReward;
-        private int m_actionCount;
-        private int m_level;
-        private int m_actionDataLevel;
-        private int m_levelCount;
-        private int m_villageType;
+		private string
+			m_completedTID,
+			m_androidId;
 
-        private string m_completedTID;
-        private string m_androidId;
+		private LogicBuildingData
+			m_buildingData;
 
-        private LogicBuildingData m_buildingData;
-        private LogicResourceData m_resourceData;
-        private LogicCharacterData m_characterData;
-        private LogicArrayList<LogicAchievementData> m_achievementLevel;
+		private LogicResourceData
+			m_resourceData;
 
-        public LogicAchievementData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicAchievementData.
-        }
+		private LogicCharacterData
+			m_characterData;
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+		private LogicArrayList<LogicAchievementData>
+			m_achievementLevel;
 
-            this.m_villageType = this.GetIntegerValue("UIGroup", 0);
-            this.m_diamondReward = this.GetIntegerValue("DiamondReward", 0);
-            this.m_expReward = this.GetIntegerValue("ExpReward", 0);
-            this.m_actionCount = this.GetIntegerValue("ActionCount", 0);
-            this.m_level = this.GetIntegerValue("Level", 0);
-            this.m_levelCount = this.GetIntegerValue("LevelCount", 0);
+		public LogicAchievementData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// 
+		}
 
-            this.m_completedTID = this.GetValue("CompletedTID", 0);
-            this.m_showValue = this.GetBooleanValue("ShowValue", 0);
-            this.m_androidId = this.GetValue("AndroidID", 0);
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-            if (this.m_actionCount == 0)
-            {
-                Debugger.Error("Achievement has invalid ActionCount 0");
-            }
+			m_villageType = GetIntegerValue("UIGroup", 0);
+			m_diamondReward = GetIntegerValue("DiamondReward", 0);
+			m_expReward = GetIntegerValue("ExpReward", 0);
+			m_actionCount = GetIntegerValue("ActionCount", 0);
+			m_level = GetIntegerValue("Level", 0);
+			m_levelCount = GetIntegerValue("LevelCount", 0);
 
-            string action = this.GetValue("Action", 0);
+			m_completedTID = GetValue("CompletedTID", 0);
+			m_showValue = GetBooleanValue("ShowValue", 0);
+			m_androidId = GetValue("AndroidID", 0);
 
-            switch (action)
-            {
-                case "npc_stars":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_NPC_STARS;
-                    break;
-                case "upgrade":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_UPGRADE;
-                    this.m_buildingData = LogicDataTables.GetBuildingByName(this.GetValue("ActionData", 0), this);
+			if (m_actionCount == 0)
+			{
+				Debugger.Error("Achievement has invalid ActionCount 0");
+			}
 
-                    if (this.m_buildingData == null)
-                    {
-                        Debugger.Error("LogicAchievementData - Building data is NULL for upgrade achievement");
-                    }
+			string action = GetValue("Action", 0);
 
-                    break;
-                case "victory_points":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_VICTORY_POINTS;
-                    break;
-                case "unit_unlock":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_UNIT_UNLOCK;
-                    this.m_characterData = LogicDataTables.GetCharacterByName(this.GetValue("ActionData", 0), this);
+			switch (action)
+			{
+				case "npc_stars":
+					m_actionType = ACTION_TYPE_NPC_STARS;
+				break;
 
-                    if (this.m_characterData == null)
-                    {
-                        Debugger.Error("LogicCharacterData - Character data is NULL for unit_unlock achievement");
-                    }
+				case "upgrade":
+					m_actionType = ACTION_TYPE_UPGRADE;
+					m_buildingData = LogicDataTables.GetBuildingByName(GetValue("ActionData", 0), this);
 
-                    break;
-                case "clear_obstacles":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_CLEAR_OBSTACLES;
-                    break;
-                case "donate_units":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_DONATE_UNITS;
-                    break;
-                case "loot":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_LOOT;
-                    this.m_resourceData = LogicDataTables.GetResourceByName(this.GetValue("ActionData", 0), this);
+					if (m_buildingData == null)
+					{
+						Debugger.Error("LogicAchievementData - Building data is NULL for upgrade achievement");
+					}
+				break;
 
-                    if (this.m_resourceData == null)
-                    {
-                        Debugger.Error("LogicAchievementData - Resource data is NULL for loot achievement");
-                    }
+				case "victory_points":
+					m_actionType = ACTION_TYPE_VICTORY_POINTS;
+				break;
 
-                    break;
-                case "destroy":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_DESTROY;
-                    this.m_buildingData = LogicDataTables.GetBuildingByName(this.GetValue("ActionData", 0), this);
+				case "unit_unlock":
+					m_actionType = ACTION_TYPE_UNIT_UNLOCK;
+					m_characterData = LogicDataTables.GetCharacterByName(GetValue("ActionData", 0), this);
 
-                    if (this.m_buildingData == null)
-                    {
-                        Debugger.Error("LogicAchievementData - Building data is NULL for destroy achievement");
-                    }
+					if (m_characterData == null)
+					{
+						Debugger.Error("LogicCharacterData - Character data is NULL for unit_unlock achievement");
+					}
+				break;
 
-                    this.m_actionDataLevel = LogicMath.Max(this.GetIntegerValue("ActionDataLevel", 0) - 1, 0);
+				case "clear_obstacles":
+					m_actionType = ACTION_TYPE_CLEAR_OBSTACLES;
+				break;
 
-                    break;
-                case "win_pvp_attack":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_WIN_PVP_ATTACK;
-                    break;
-                case "win_pvp_defense":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_WIN_PVP_DEFENSE;
-                    break;
-                case "league":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_LEAGUE;
-                    break;
-                case "war_stars":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_WAR_STARS;
-                    break;
-                case "war_loot":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_WAR_LOOT;
-                    break;
-                case "donate_spells":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_DONATE_SPELLS;
-                    break;
-                case "account_bound":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_ACCOUNT_BOUND;
-                    break;
-                case "vs_battle_trophies":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_VERSUS_BATTLE_TROPHIES;
-                    break;
-                case "gear_up":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_GEAR_UP;
-                    break;
-                case "repair_building":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_REPAIR_BUILDING;
-                    this.m_buildingData = LogicDataTables.GetBuildingByName(this.GetValue("ActionData", 0), this);
+				case "donate_units":
+					m_actionType = ACTION_TYPE_DONATE_UNITS;
+				break;
 
-                    if (this.m_buildingData == null)
-                    {
-                        Debugger.Error("LogicAchievementData - Building data is NULL for repair_building achievement");
-                    }
+				case "loot":
+					m_actionType = ACTION_TYPE_LOOT;
+					m_resourceData = LogicDataTables.GetResourceByName(GetValue("ActionData", 0), this);
 
-                    break;
-                case "clan_games_points":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_CLAN_GAMES_POINTS;
-                    break;
-                case "slay":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_SLAY;
-                    this.m_characterData = LogicDataTables.GetCharacterByName(this.GetValue("ActionData", 0), this);
+					if (m_resourceData == null)
+					{
+						Debugger.Error("LogicAchievementData - Resource data is NULL for loot achievement");
+					}
+				break;
 
-                    if (this.m_characterData == null)
-                    {
-                        Debugger.Error("LogicAchievementData - Character data is NULL for slay achievement");
-                    }
+				case "destroy":
+					m_actionType = ACTION_TYPE_DESTROY;
+					m_buildingData = LogicDataTables.GetBuildingByName(GetValue("ActionData", 0), this);
 
-                    break;
-                case "league_war_stars":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_LEAGUE_WAR_STARS;
-                    break;
-                case "scid_bound":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_SCID_BOUND;
-                    break;
-                case "season_challenge_points":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_SEASON_CHALLENGE_POINTS;
-                    break;
-                case "activate_super_licence":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_ACTIVATE_SUPER_LICENCE;
-                    break;
-                case "donate_sieges":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_DONATE_SIEGES;
-                    break;
-                case "capital_donations":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_CAPITAL_DONATIONS;
-                    break;
-                case "supercharge":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_SUPERCHARGE;
-                    break;
-                case "seasonal_defense":
-                    this.m_actionType = LogicAchievementData.ACTION_TYPE_SEASONAL_DEFENSE;
-                    break;
-                default:
-                    this.m_actionType = -1;
-                    break;
-            }
+					if (m_buildingData == null)
+					{
+						Debugger.Error("LogicAchievementData - Building data is NULL for destroy achievement");
+					}
 
-            this.m_achievementLevel = new LogicArrayList<LogicAchievementData>();
+					m_actionDataLevel = LogicMath.Max(GetIntegerValue("ActionDataLevel", 0) - 1, 0);
+				break;
 
-            string achievementName = this.GetName().Substring(0, this.GetName().Length - 1);
-            LogicDataTable table = LogicDataTables.GetTable(LogicDataType.ACHIEVEMENT);
+				case "win_pvp_attack":
+					m_actionType = ACTION_TYPE_WIN_PVP_ATTACK;
+				break;
 
-            for (int i = 0; i < table.GetItemCount(); i++)
-            {
-                LogicAchievementData achievementData = (LogicAchievementData) table.GetItemAt(i);
+				case "win_pvp_defense":
+					m_actionType = ACTION_TYPE_WIN_PVP_DEFENSE;
+				break;
 
-                if (achievementData.GetName().Contains(achievementName))
-                {
-                    if (achievementData.GetName().Substring(0, achievementData.GetName().Length - 1).Equals(achievementName))
-                    {
-                        this.m_achievementLevel.Add(achievementData);
-                    }
-                }
-            }
+				case "league":
+					m_actionType = ACTION_TYPE_LEAGUE;
+				break;
 
-            Debugger.DoAssert(this.m_achievementLevel.Size() == this.m_levelCount, string.Format(
-                                  "Expected same amount of achievements named {0}X to be same as LevelCount={1} for {2}.",
-                                  achievementName,
-                                  this.m_levelCount,
-                                  this.GetName()));
-        }
+				case "war_stars":
+					m_actionType = ACTION_TYPE_WAR_STARS;
+				break;
 
-        public int GetVillageType()
-        {
-            return this.m_villageType;
-        }
+				case "war_loot":
+					m_actionType = ACTION_TYPE_WAR_LOOT;
+				break;
 
-        public int GetActionType()
-        {
-            return this.m_actionType;
-        }
+				case "donate_spells":
+					m_actionType = ACTION_TYPE_DONATE_SPELLS;
+				break;
 
-        public int GetDiamondReward()
-        {
-            return this.m_diamondReward;
-        }
+				case "account_bound":
+					m_actionType = ACTION_TYPE_ACCOUNT_BOUND;
+				break;
 
-        public int GetExpReward()
-        {
-            return this.m_expReward;
-        }
+				case "vs_battle_trophies":
+					m_actionType = ACTION_TYPE_VERSUS_BATTLE_TROPHIES;
+				break;
 
-        public int GetActionCount()
-        {
-            return this.m_actionCount;
-        }
+				case "gear_up":
+					m_actionType = ACTION_TYPE_GEAR_UP;
+				break;
 
-        public int GetLevel()
-        {
-            return this.m_level;
-        }
+				case "repair_building":
+					m_actionType = ACTION_TYPE_REPAIR_BUILDING;
+					m_buildingData = LogicDataTables.GetBuildingByName(GetValue("ActionData", 0), this);
 
-        /// <summary>The level that a building needs to count when it is destroyed.</summary>
-        public int GetActionDataLevel()
-        {
-            return this.m_actionDataLevel;
-        }
+					if (m_buildingData == null)
+					{
+						Debugger.Error("LogicAchievementData - Building data is NULL for repair_building achievement");
+					}
+				break;
 
-        public string GetCompletedTID()
-        {
-            return this.m_completedTID;
-        }
+				case "clan_games_points":
+					m_actionType = ACTION_TYPE_CLAN_GAMES_POINTS;
+				break;
 
-        public string GetAndroidID()
-        {
-            return this.m_androidId;
-        }
+				case "slay":
+					m_actionType = ACTION_TYPE_SLAY;
+					m_characterData = LogicDataTables.GetCharacterByName(GetValue("ActionData", 0), this);
 
-        public LogicArrayList<LogicAchievementData> GetAchievementLevels()
-        {
-            return this.m_achievementLevel;
-        }
+					if (m_characterData == null)
+					{
+						Debugger.Error("LogicAchievementData - Character data is NULL for slay achievement");
+					}
+				break;
 
-        public LogicBuildingData GetBuildingData()
-        {
-            return this.m_buildingData;
-        }
+				case "league_war_stars":
+					m_actionType = ACTION_TYPE_LEAGUE_WAR_STARS;
+				break;
 
-        public LogicResourceData GetResourceData()
-        {
-            return this.m_resourceData;
-        }
+				case "scid_bound":
+					m_actionType = ACTION_TYPE_SCID_BOUND;
+				break;
 
-        public LogicCharacterData GetCharacterData()
-        {
-            return this.m_characterData;
-        }
-    }
+				case "season_challenge_points":
+					m_actionType = ACTION_TYPE_SEASON_CHALLENGE_POINTS;
+				break;
+
+				case "activate_super_licence":
+					m_actionType = ACTION_TYPE_ACTIVATE_SUPER_LICENCE;
+				break;
+
+				case "donate_sieges":
+					m_actionType = ACTION_TYPE_DONATE_SIEGES;
+				break;
+
+				case "capital_donations":
+					m_actionType = ACTION_TYPE_CAPITAL_DONATIONS;
+				break;
+
+				case "supercharge":
+					m_actionType = ACTION_TYPE_SUPERCHARGE;
+				break;
+
+				case "seasonal_defense":
+					m_actionType = ACTION_TYPE_SEASONAL_DEFENSE;
+				break;
+
+				default:
+					m_actionType = -1;
+				break;
+			}
+
+			m_achievementLevel = new LogicArrayList<LogicAchievementData>();
+
+			string achievementName = GetName().Substring(0, GetName().Length - 1);
+			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.ACHIEVEMENT);
+
+			for (int i = 0; i < table.GetItemCount(); i++)
+			{
+				LogicAchievementData achievementData = (LogicAchievementData) table.GetItemAt(i);
+
+				if (achievementData.GetName().Contains(achievementName))
+				{
+					if (achievementData.GetName().Substring(0, achievementData.GetName().Length - 1).Equals(achievementName))
+					{
+						m_achievementLevel.Add(achievementData);
+					}
+				}
+			}
+
+			Debugger.DoAssert(m_achievementLevel.Size() == m_levelCount,
+
+				string.Format("Expected same amount of achievements named {0}X to be same as LevelCount={1} for {2}.",
+					achievementName, m_levelCount, GetName())
+			);
+		}
+
+		public int GetVillageType()
+			=> m_villageType;
+
+		public int GetActionType()
+			=> m_actionType;
+
+		public int GetDiamondReward()
+			=> m_diamondReward;
+
+		public int GetExpReward()
+			=> m_expReward;
+
+		public int GetActionCount()
+			=> m_actionCount;
+
+		public int GetLevel()
+			=> m_level;
+
+		public int GetActionDataLevel()
+			=> m_actionDataLevel;
+
+		public string GetCompletedTID()
+			=> m_completedTID;
+
+		public string GetAndroidID()
+			=> m_androidId;
+
+		public LogicArrayList<LogicAchievementData> GetAchievementLevels()
+			=> m_achievementLevel;
+
+		public LogicBuildingData GetBuildingData()
+			=> m_buildingData;
+
+		public LogicResourceData GetResourceData()
+			=> m_resourceData;
+
+		public LogicCharacterData GetCharacterData()
+			=> m_characterData;
+	}
 }

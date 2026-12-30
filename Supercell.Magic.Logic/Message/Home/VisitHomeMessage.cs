@@ -1,79 +1,79 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Home
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class VisitHomeMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 14322;
 
-    public class VisitHomeMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 14322;
+		private LogicLong m_homeId;
+		private int m_visitType;
 
-        private LogicLong m_homeId;
-        private int m_visitType;
+		public VisitHomeMessage() : this(0)
+		{
+			// VisitHomeMessage.
+		}
 
-        public VisitHomeMessage() : this(0)
-        {
-            // VisitHomeMessage.
-        }
+		public VisitHomeMessage(short messageVersion) : base(messageVersion)
+		{
+			// VisitHomeMessage.
+		}
 
-        public VisitHomeMessage(short messageVersion) : base(messageVersion)
-        {
-            // VisitHomeMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_homeId = m_stream.ReadLong();
+			m_visitType = m_stream.ReadInt();
+		}
 
-            this.m_homeId = this.m_stream.ReadLong();
-            this.m_visitType = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteLong(m_homeId);
+			m_stream.WriteInt(m_visitType);
+		}
 
-            this.m_stream.WriteLong(this.m_homeId);
-            this.m_stream.WriteInt(this.m_visitType);
-        }
+		public override short GetMessageType()
+		{
+			return VisitHomeMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return VisitHomeMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 10;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 10;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_homeId = null;
+			m_visitType = 0;
+		}
 
-            this.m_homeId = null;
-            this.m_visitType = 0;
-        }
+		public LogicLong RemoveHomeId()
+		{
+			LogicLong tmp = m_homeId;
+			m_homeId = null;
+			return tmp;
+		}
 
-        public LogicLong RemoveHomeId()
-        {
-            LogicLong tmp = this.m_homeId;
-            this.m_homeId = null;
-            return tmp;
-        }
+		public void SetHomeId(LogicLong value)
+		{
+			m_homeId = value;
+		}
 
-        public void SetHomeId(LogicLong value)
-        {
-            this.m_homeId = value;
-        }
+		public int GetVisitType()
+		{
+			return m_visitType;
+		}
 
-        public int GetVisitType()
-        {
-            return this.m_visitType;
-        }
-
-        public void SetVisitType(int value)
-        {
-            this.m_visitType = value;
-        }
-    }
+		public void SetVisitType(int value)
+		{
+			m_visitType = value;
+		}
+	}
 }

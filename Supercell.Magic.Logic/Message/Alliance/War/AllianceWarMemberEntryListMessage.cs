@@ -1,82 +1,82 @@
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>Game.i64 encode/decode at 0x100ccb744 / 0x100ccb7cc.</summary>
+	public sealed class AllianceWarMemberEntryListMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 25610;
 
-    /// <summary>Game.i64 encode/decode at 0x100ccb744 / 0x100ccb7cc.</summary>
-    public sealed class AllianceWarMemberEntryListMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 25610;
+		private LogicArrayList<AllianceWarMemberEntry> m_allianceWarMemberEntryList;
 
-        private LogicArrayList<AllianceWarMemberEntry> m_allianceWarMemberEntryList;
+		public AllianceWarMemberEntryListMessage() : base(0)
+		{
+		}
 
-        public AllianceWarMemberEntryListMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			int count = m_stream.ReadInt();
 
-            int count = this.m_stream.ReadInt();
+			if (count >= 1000)
+			{
+				Debugger.Error("Too many entries for alliance war member entry list message");
+			}
 
-            if (count >= 1000)
-            {
-                Debugger.Error("Too many entries for alliance war member entry list message");
-            }
+			m_allianceWarMemberEntryList = null;
 
-            this.m_allianceWarMemberEntryList = null;
+			if (count >= 0)
+			{
+				m_allianceWarMemberEntryList = new LogicArrayList<AllianceWarMemberEntry>(count);
 
-            if (count >= 0)
-            {
-                this.m_allianceWarMemberEntryList = new LogicArrayList<AllianceWarMemberEntry>(count);
+				for (int i = 0; i < count; i++)
+				{
+					AllianceWarMemberEntry entry = new AllianceWarMemberEntry();
+					entry.Decode(m_stream);
+					m_allianceWarMemberEntryList.Add(entry);
+				}
+			}
+		}
 
-                for (int i = 0; i < count; i++)
-                {
-                    AllianceWarMemberEntry entry = new AllianceWarMemberEntry();
-                    entry.Decode(this.m_stream);
-                    this.m_allianceWarMemberEntryList.Add(entry);
-                }
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_allianceWarMemberEntryList?.Size() ?? -1);
 
-            this.m_stream.WriteInt(this.m_allianceWarMemberEntryList?.Size() ?? -1);
+			if (m_allianceWarMemberEntryList != null)
+			{
+				for (int i = 0; i < m_allianceWarMemberEntryList.Size(); i++)
+				{
+					m_allianceWarMemberEntryList[i].Encode(m_stream);
+				}
+			}
+		}
 
-            if (this.m_allianceWarMemberEntryList != null)
-            {
-                for (int i = 0; i < this.m_allianceWarMemberEntryList.Size(); i++)
-                {
-                    this.m_allianceWarMemberEntryList[i].Encode(this.m_stream);
-                }
-            }
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 25;
 
-        public override int GetServiceNodeType() => 25;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceWarMemberEntryList = null;
+		}
 
-            this.m_allianceWarMemberEntryList = null;
-        }
+		public LogicLong GetWarId() => m_allianceWarMemberEntryList?.Size() > 0 ? m_allianceWarMemberEntryList[0].GetWarId() : null;
 
-        public LogicLong GetWarId() => this.m_allianceWarMemberEntryList?.Size() > 0 ? this.m_allianceWarMemberEntryList[0].GetWarId() : null;
+		public LogicArrayList<AllianceWarMemberEntry> RemoveAllianceWarMemberEntryList()
+		{
+			LogicArrayList<AllianceWarMemberEntry> value = m_allianceWarMemberEntryList;
+			m_allianceWarMemberEntryList = null;
+			return value;
+		}
 
-        public LogicArrayList<AllianceWarMemberEntry> RemoveAllianceWarMemberEntryList()
-        {
-            LogicArrayList<AllianceWarMemberEntry> value = this.m_allianceWarMemberEntryList;
-            this.m_allianceWarMemberEntryList = null;
-            return value;
-        }
-
-        public void SetAllianceWarMemberEntryList(LogicArrayList<AllianceWarMemberEntry> value) => this.m_allianceWarMemberEntryList = value;
-    }
+		public void SetAllianceWarMemberEntryList(LogicArrayList<AllianceWarMemberEntry> value) => m_allianceWarMemberEntryList = value;
+	}
 }

@@ -1,171 +1,167 @@
+using Supercell.Magic.Titan.CSV;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
+	public class LogicAllianceLevelData : LogicData
+	{
+		private int m_expPoints;
 
-    public class LogicAllianceLevelData : LogicData
-    {
-        private int m_expPoints;
+		private bool m_visible;
 
-        private bool m_visible;
+		private int m_troopRequestCooldown;
+		private int m_troopDonationLimit;
+		private int m_spellDonationLimit;
+		private int m_siegeDonationLimit;
+		private int m_troopDonationUpgrade;
+		private int m_warLootCapacityPercent;
+		private int m_warLootMultiplierPercent;
+		private int m_badgeLevel;
 
-        private int m_troopRequestCooldown;
-        private int m_troopDonationLimit;
-        private int m_spellDonationLimit;
-        private int m_siegeDonationLimit;
-        private int m_troopDonationUpgrade;
-        private int m_warLootCapacityPercent;
-        private int m_warLootMultiplierPercent;
-        private int m_badgeLevel;
+		public LogicAllianceLevelData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicAllianceLevelData.
+		}
 
-        public LogicAllianceLevelData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicAllianceLevelData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_visible = GetBooleanValue("IsVisible", 0);
+			m_expPoints = GetIntegerValue("ExpPoints", 0);
 
-            this.m_visible = this.GetBooleanValue("IsVisible", 0);
-            this.m_expPoints = this.GetIntegerValue("ExpPoints", 0);
+			LogicAllianceLevelData previousLevel = null;
 
-            LogicAllianceLevelData previousLevel = null;
+			if (GetInstanceID() > 0)
+			{
+				previousLevel = (LogicAllianceLevelData)m_table.GetItemAt(GetInstanceID() - 1);
+			}
 
-            if (this.GetInstanceID() > 0)
-            {
-                previousLevel = (LogicAllianceLevelData) this.m_table.GetItemAt(this.GetInstanceID() - 1);
-            }
+			m_troopRequestCooldown = GetIntegerValue("TroopRequestCooldown", 0);
 
-            this.m_troopRequestCooldown = this.GetIntegerValue("TroopRequestCooldown", 0);
+			if (previousLevel != null)
+			{
+				if (m_troopRequestCooldown == 0)
+				{
+					m_troopRequestCooldown = previousLevel.m_troopRequestCooldown;
+				}
+			}
 
-            if (previousLevel != null)
-            {
-                if (this.m_troopRequestCooldown == 0)
-                {
-                    this.m_troopRequestCooldown = previousLevel.m_troopRequestCooldown;
-                }
-            }
+			m_troopDonationLimit = GetIntegerValue("TroopDonationLimit", 0);
 
-            this.m_troopDonationLimit = this.GetIntegerValue("TroopDonationLimit", 0);
+			if (previousLevel != null)
+			{
+				if (m_troopDonationLimit == 0)
+				{
+					m_troopDonationLimit = previousLevel.m_troopDonationLimit;
+				}
+			}
 
-            if (previousLevel != null)
-            {
-                if (this.m_troopDonationLimit == 0)
-                {
-                    this.m_troopDonationLimit = previousLevel.m_troopDonationLimit;
-                }
-            }
+			m_spellDonationLimit = GetIntegerValue("SpellDonationLimit", 0);
 
-            this.m_spellDonationLimit = this.GetIntegerValue("SpellDonationLimit", 0);
+			if (previousLevel != null)
+			{
+				if (m_spellDonationLimit == 0)
+				{
+					m_spellDonationLimit = previousLevel.m_spellDonationLimit;
+				}
+			}
 
-            if (previousLevel != null)
-            {
-                if (this.m_spellDonationLimit == 0)
-                {
-                    this.m_spellDonationLimit = previousLevel.m_spellDonationLimit;
-                }
-            }
+			m_siegeDonationLimit = GetIntegerValue("SiegeDonationLimit", 0);
 
-            this.m_siegeDonationLimit = this.GetIntegerValue("SiegeDonationLimit", 0);
-
-            if (previousLevel != null)
-            {
-                if (this.m_siegeDonationLimit == 0)
-                {
-                    this.m_siegeDonationLimit = previousLevel.m_siegeDonationLimit;
-                }
-            }
+			if (previousLevel != null)
+			{
+				if (m_siegeDonationLimit == 0)
+				{
+					m_siegeDonationLimit = previousLevel.m_siegeDonationLimit;
+				}
+			}
 
 
-            this.m_troopDonationUpgrade = this.GetIntegerValue("TroopDonationUpgrade", 0);
+			m_troopDonationUpgrade = GetIntegerValue("TroopDonationUpgrade", 0);
 
-            if (previousLevel != null)
-            {
-                if (this.m_troopDonationUpgrade == 0)
-                {
-                    this.m_troopDonationUpgrade = previousLevel.m_troopDonationUpgrade;
-                }
-            }
+			if (previousLevel != null)
+			{
+				if (m_troopDonationUpgrade == 0)
+				{
+					m_troopDonationUpgrade = previousLevel.m_troopDonationUpgrade;
+				}
+			}
 
-            this.m_warLootCapacityPercent = this.GetIntegerValue("WarLootCapacityPercent", 0);
+			m_warLootCapacityPercent = GetIntegerValue("WarLootCapacityPercent", 0);
 
-            if (previousLevel != null)
-            {
-                if (this.m_warLootCapacityPercent == 0)
-                {
-                    this.m_warLootCapacityPercent = previousLevel.m_warLootCapacityPercent;
-                }
-            }
+			if (previousLevel != null)
+			{
+				if (m_warLootCapacityPercent == 0)
+				{
+					m_warLootCapacityPercent = previousLevel.m_warLootCapacityPercent;
+				}
+			}
 
-            this.m_warLootMultiplierPercent = this.GetIntegerValue("WarLootMultiplierPercent", 0);
+			m_warLootMultiplierPercent = GetIntegerValue("WarLootMultiplierPercent", 0);
 
-            if (previousLevel != null)
-            {
-                if (this.m_warLootMultiplierPercent == 0)
-                {
-                    this.m_warLootMultiplierPercent = previousLevel.m_warLootMultiplierPercent;
-                }
-            }
+			if (previousLevel != null)
+			{
+				if (m_warLootMultiplierPercent == 0)
+				{
+					m_warLootMultiplierPercent = previousLevel.m_warLootMultiplierPercent;
+				}
+			}
 
-            this.m_badgeLevel = this.GetIntegerValue("BadgeLevel", 0);
+			m_badgeLevel = GetIntegerValue("BadgeLevel", 0);
 
-            if (previousLevel != null)
-            {
-                if (this.m_badgeLevel == 0)
-                {
-                    this.m_badgeLevel = previousLevel.m_badgeLevel;
-                }
-            }
-        }
+			if (previousLevel != null)
+			{
+				if (m_badgeLevel == 0)
+				{
+					m_badgeLevel = previousLevel.m_badgeLevel;
+				}
+			}
+		}
 
-        public bool IsVisible()
-        {
-            return this.m_visible;
-        }
+		public bool IsVisible()
+		{
+			return m_visible;
+		}
 
-        public int GetExpPoints()
-        {
-            return this.m_expPoints;
-        }
+		public int GetExpPoints()
+		{
+			return m_expPoints;
+		}
 
-        public int GetTroopRequestCooldown()
-        {
-            return this.m_troopRequestCooldown;
-        }
+		public int GetTroopRequestCooldown()
+		{
+			return m_troopRequestCooldown;
+		}
 
-        public int GetSpellDonationLimit()
-        {
-            return this.m_spellDonationLimit;
-        }
+		public int GetSpellDonationLimit()
+		{
+			return m_spellDonationLimit;
+		}
 
-        public int GetSiegeDonationLimit()
-        {
-            return this.m_siegeDonationLimit;
-        }
+		public int GetSiegeDonationLimit()
+		{
+			return m_siegeDonationLimit;
+		}
 
-        public int GetTroopDonationLimit()
-        {
-            return this.m_troopDonationLimit;
-        }
+		public int GetTroopDonationLimit()
+		{
+			return m_troopDonationLimit;
+		}
 
-        public int GetTroopDonationUpgrade()
-        {
-            return this.m_troopDonationUpgrade;
-        }
+		public int GetTroopDonationUpgrade()
+		{
+			return m_troopDonationUpgrade;
+		}
 
-        public int GetWarLootCapacityPercent()
-        {
-            return this.m_warLootCapacityPercent;
-        }
+		public int GetWarLootCapacityPercent() =>
+			m_warLootCapacityPercent;
 
-        public int GetWarLootMultiplierPercent()
-        {
-            return this.m_warLootMultiplierPercent;
-        }
 
-        public int GetBadgeLevel()
-        {
-            return this.m_badgeLevel;
-        }
-    }
+		public int GetWarLootMultiplierPercent() =>
+			m_warLootMultiplierPercent;
+
+
+		public int GetBadgeLevel() =>
+			m_badgeLevel;
+	}
 }

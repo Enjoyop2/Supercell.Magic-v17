@@ -1,187 +1,187 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.GameObject;
+using Supercell.Magic.Logic.GameObject.Component;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Home
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.GameObject;
-    using Supercell.Magic.Logic.GameObject.Component;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.DataStream;
+	public sealed class LogicUpgradeHeroCommand : LogicCommand
+	{
+		private int m_costType;
+		private int m_gameObjectId;
+		private LogicHeroData m_heroData;
 
-    public sealed class LogicUpgradeHeroCommand : LogicCommand
-    {
-        private int m_costType;
-        private int m_gameObjectId;
-        private LogicHeroData m_heroData;
+		public LogicUpgradeHeroCommand()
+		{
+			// LogicUpgradeHeroCommand.
+		}
 
-        public LogicUpgradeHeroCommand()
-        {
-            // LogicUpgradeHeroCommand.
-        }
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
+			m_costType = stream.ReadVInt();
+			m_gameObjectId = stream.ReadVInt();
+			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
-            this.m_costType = stream.ReadVInt();
-            this.m_gameObjectId = stream.ReadVInt();
-            this.m_heroData = (LogicHeroData) ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
+			encoder.WriteVInt(m_costType);
+			encoder.WriteVInt(m_gameObjectId);
+			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
-            encoder.WriteVInt(this.m_costType);
-            encoder.WriteVInt(this.m_gameObjectId);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_heroData);
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.UPGRADE_HERO;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.UPGRADE_HERO;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-        }
+		public override int Execute(LogicLevel level)
+		{
+			LogicBuilding heroTavern = null;
+			LogicHeroBaseComponent heroBaseComponent = null;
+			LogicHeroData heroData = m_heroData;
 
-        public override int Execute(LogicLevel level)
-        {
-            LogicBuilding heroTavern = null;
-            LogicHeroBaseComponent heroBaseComponent = null;
-            LogicHeroData heroData = this.m_heroData;
+			if (heroData != null)
+			{
+				if (level.GetVillageType() != 0)
+				{
+					return -9;
+				}
 
-            if (heroData != null)
-            {
-                if (level.GetVillageType() != 0)
-                {
-                    return -9;
-                }
+				heroTavern = level.GetGameObjectManagerAt(0).GetHeroTavern();
 
-                heroTavern = level.GetGameObjectManagerAt(0).GetHeroTavern();
+				if (heroTavern == null)
+				{
+					return -11;
+				}
 
-                if (heroTavern == null)
-                {
-                    return -11;
-                }
+				if (heroTavern.IsLocked())
+				{
+					return -12;
+				}
 
-                if (heroTavern.IsLocked())
-                {
-                    return -12;
-                }
+				if (!heroTavern.GetHeroTavernComponent().CanStartUpgradingHero(heroData))
+				{
+					return -15;
+				}
+			}
+			else
+			{
+				LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
 
-                if (!heroTavern.GetHeroTavernComponent().CanStartUpgradingHero(heroData))
-                {
-                    return -15;
-                }
-            }
-            else
-            {
-                LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(this.m_gameObjectId);
+				if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
+				{
+					return -4;
+				}
 
-                if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
-                {
-                    return -4;
-                }
+				LogicBuilding building = (LogicBuilding)gameObject;
 
-                LogicBuilding building = (LogicBuilding) gameObject;
+				if (building.IsLocked())
+				{
+					return -5;
+				}
 
-                if (building.IsLocked())
-                {
-                    return -5;
-                }
+				heroBaseComponent = building.GetHeroBaseComponent();
 
-                heroBaseComponent = building.GetHeroBaseComponent();
+				if (heroBaseComponent == null)
+				{
+					return -7;
+				}
 
-                if (heroBaseComponent == null)
-                {
-                    return -7;
-                }
+				if (!heroBaseComponent.CanStartUpgrading(true))
+				{
+					return -8;
+				}
 
-                if (!heroBaseComponent.CanStartUpgrading(true))
-                {
-                    return -8;
-                }
+				heroData = heroBaseComponent.GetHeroData();
+			}
 
-                heroData = heroBaseComponent.GetHeroData();
-            }
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			LogicBoosterData boosterData = null;
 
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
-            LogicBoosterData boosterData = null;
+			if (m_costType == 2)
+			{
+				boosterData = LogicGamePlayUtil.GetUpgradeBoosterIfHasEnough(heroData, playerAvatar, 1);
 
-            if (this.m_costType == 2)
-            {
-                boosterData = LogicGamePlayUtil.GetUpgradeBoosterIfHasEnough(heroData, playerAvatar, 1);
+				if (boosterData == null)
+				{
+					return -1;
+				}
 
-                if (boosterData == null)
-                {
-                    return -1;
-                }
+				if (!level.HasFreeWorkers(this, -1))
+				{
+					return -2;
+				}
 
-                if (!level.HasFreeWorkers(this, -1))
-                {
-                    return -2;
-                }
+				playerAvatar.CommodityCountChangeHelper(0, boosterData, -1);
+			}
+			else
+			{
+				int upgradeLevel = playerAvatar.GetUnitUpgradeLevel(heroData);
+				int upgradeCost = heroData.GetUpgradeCost(upgradeLevel, level);
+				LogicResourceData upgradeResourceData = heroData.GetUpgradeResource(upgradeLevel);
 
-                playerAvatar.CommodityCountChangeHelper(0, boosterData, -1);
-            }
-            else
-            {
-                int upgradeLevel = playerAvatar.GetUnitUpgradeLevel(heroData);
-                int upgradeCost = heroData.GetUpgradeCost(upgradeLevel, level);
-                LogicResourceData upgradeResourceData = heroData.GetUpgradeResource(upgradeLevel);
+				if (!playerAvatar.HasEnoughResources(upgradeResourceData, upgradeCost, true, this, false))
+				{
+					return -3;
+				}
 
-                if (!playerAvatar.HasEnoughResources(upgradeResourceData, upgradeCost, true, this, false))
-                {
-                    return -3;
-                }
+				if (!level.HasFreeWorkers(this, -1))
+				{
+					return -2;
+				}
 
-                if (!level.HasFreeWorkers(this, -1))
-                {
-                    return -2;
-                }
+				playerAvatar.CommodityCountChangeHelper(0, upgradeResourceData, -upgradeCost);
+			}
 
-                playerAvatar.CommodityCountChangeHelper(0, upgradeResourceData, -upgradeCost);
-            }
+			bool finish = boosterData != null && boosterData.IsStartAndFinishUpgrade();
 
-            bool finish = boosterData != null && boosterData.IsStartAndFinishUpgrade();
+			if (heroTavern != null)
+			{
+				heroTavern.GetHeroTavernComponent().StartUpgradingHero(heroData);
 
-            if (heroTavern != null)
-            {
-                heroTavern.GetHeroTavernComponent().StartUpgradingHero(heroData);
+				if (finish)
+				{
+					heroTavern.GetHeroTavernComponent().FinishUpgradingHero(heroData);
+				}
+			}
+			else
+			{
+				heroBaseComponent.StartUpgrading();
 
-                if (finish)
-                {
-                    heroTavern.GetHeroTavernComponent().FinishUpgradingHero(heroData);
-                }
-            }
-            else
-            {
-                heroBaseComponent.StartUpgrading();
+				if (finish)
+				{
+					heroBaseComponent.FinishUpgrading();
+				}
+			}
 
-                if (finish)
-                {
-                    heroBaseComponent.FinishUpgrading();
-                }
-            }
+			return 0;
+		}
 
-            return 0;
-        }
+		public int GetGameObjectId()
+		{
+			return m_gameObjectId;
+		}
 
-        public int GetGameObjectId()
-        {
-            return this.m_gameObjectId;
-        }
+		public int GetCostType()
+		{
+			return m_costType;
+		}
 
-        public int GetCostType()
-        {
-            return this.m_costType;
-        }
-
-        public LogicHeroData GetHeroData()
-        {
-            return this.m_heroData;
-        }
-    }
+		public LogicHeroData GetHeroData()
+		{
+			return m_heroData;
+		}
+	}
 }

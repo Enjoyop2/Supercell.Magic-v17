@@ -1,173 +1,173 @@
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Json;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Json;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	public class AllianceStreamEntryReactionSet
+	{
+		private LogicArrayList<AllianceStreamEntryReaction> m_reactions;
 
-    public class AllianceStreamEntryReactionSet
-    {
-        private LogicArrayList<AllianceStreamEntryReaction> m_reactions;
+		public AllianceStreamEntryReactionSet()
+		{
+			m_reactions = new LogicArrayList<AllianceStreamEntryReaction>();
+		}
 
-        public AllianceStreamEntryReactionSet()
-        {
-            this.m_reactions = new LogicArrayList<AllianceStreamEntryReaction>();
-        }
+		public void Decode(ByteStream stream)
+		{
+			m_reactions.Clear();
 
-        public void Decode(ByteStream stream)
-        {
-            this.m_reactions.Clear();
+			for (int i = 0, count = stream.ReadVInt(); i < count; i++)
+			{
+				AllianceStreamEntryReaction reaction = new AllianceStreamEntryReaction();
+				reaction.Decode(stream);
+				m_reactions.Add(reaction);
+			}
+		}
 
-            for (int i = 0, count = stream.ReadVInt(); i < count; i++)
-            {
-                AllianceStreamEntryReaction reaction = new AllianceStreamEntryReaction();
-                reaction.Decode(stream);
-                this.m_reactions.Add(reaction);
-            }
-        }
+		public void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteVInt(m_reactions.Size());
 
-        public void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteVInt(this.m_reactions.Size());
+			for (int i = 0; i < m_reactions.Size(); i++)
+			{
+				m_reactions[i].Encode(encoder);
+			}
+		}
 
-            for (int i = 0; i < this.m_reactions.Size(); i++)
-            {
-                this.m_reactions[i].Encode(encoder);
-            }
-        }
+		public void Destruct()
+		{
+			m_reactions = new LogicArrayList<AllianceStreamEntryReaction>();
+		}
 
-        public void Destruct()
-        {
-            this.m_reactions = new LogicArrayList<AllianceStreamEntryReaction>();
-        }
+		public LogicArrayList<AllianceStreamEntryReaction> GetReactions()
+		{
+			return m_reactions;
+		}
 
-        public LogicArrayList<AllianceStreamEntryReaction> GetReactions()
-        {
-            return this.m_reactions;
-        }
+		public bool SetReaction(LogicLong avatarId, int reactionType)
+		{
+			if (avatarId == null)
+			{
+				return false;
+			}
 
-        public bool SetReaction(LogicLong avatarId, int reactionType)
-        {
-            if (avatarId == null)
-            {
-                return false;
-            }
+			AllianceStreamEntryReaction reaction = null;
 
-            AllianceStreamEntryReaction reaction = null;
+			for (int i = 0; i < m_reactions.Size(); i++)
+			{
+				if (LogicLong.Equals(avatarId, m_reactions[i].GetAvatarId()))
+				{
+					reaction = m_reactions[i];
 
-            for (int i = 0; i < this.m_reactions.Size(); i++)
-            {
-                if (LogicLong.Equals(avatarId, this.m_reactions[i].GetAvatarId()))
-                {
-                    reaction = this.m_reactions[i];
+					if (reaction.GetReactionType() == reactionType)
+					{
+						return false;
+					}
 
-                    if (reaction.GetReactionType() == reactionType)
-                    {
-                        return false;
-                    }
+					break;
+				}
+			}
 
-                    break;
-                }
-            }
+			if (reaction == null)
+			{
+				reaction = new AllianceStreamEntryReaction();
+				reaction.SetAvatarId(avatarId.Clone());
+				m_reactions.Add(reaction);
+			}
 
-            if (reaction == null)
-            {
-                reaction = new AllianceStreamEntryReaction();
-                reaction.SetAvatarId(avatarId.Clone());
-                this.m_reactions.Add(reaction);
-            }
+			reaction.SetReactionType(reactionType);
 
-            reaction.SetReactionType(reactionType);
+			return true;
+		}
 
-            return true;
-        }
+		public bool RemoveReaction(LogicLong avatarId)
+		{
+			if (avatarId == null)
+			{
+				return false;
+			}
 
-        public bool RemoveReaction(LogicLong avatarId)
-        {
-            if (avatarId == null)
-            {
-                return false;
-            }
+			for (int i = 0; i < m_reactions.Size(); i++)
+			{
+				if (LogicLong.Equals(avatarId, m_reactions[i].GetAvatarId()))
+				{
+					m_reactions[i].Destruct();
+					m_reactions.Remove(i);
 
-            for (int i = 0; i < this.m_reactions.Size(); i++)
-            {
-                if (LogicLong.Equals(avatarId, this.m_reactions[i].GetAvatarId()))
-                {
-                    this.m_reactions[i].Destruct();
-                    this.m_reactions.Remove(i);
+					return true;
+				}
+			}
 
-                    return true;
-                }
-            }
+			return false;
+		}
 
-            return false;
-        }
+		public int GetReactionType(LogicLong avatarId)
+		{
+			if (avatarId != null)
+			{
+				for (int i = 0; i < m_reactions.Size(); i++)
+				{
+					if (LogicLong.Equals(avatarId, m_reactions[i].GetAvatarId()))
+					{
+						return m_reactions[i].GetReactionType();
+					}
+				}
+			}
 
-        public int GetReactionType(LogicLong avatarId)
-        {
-            if (avatarId != null)
-            {
-                for (int i = 0; i < this.m_reactions.Size(); i++)
-                {
-                    if (LogicLong.Equals(avatarId, this.m_reactions[i].GetAvatarId()))
-                    {
-                        return this.m_reactions[i].GetReactionType();
-                    }
-                }
-            }
+			return -1;
+		}
 
-            return -1;
-        }
+		public int GetReactionCount(int reactionType)
+		{
+			int count = 0;
 
-        public int GetReactionCount(int reactionType)
-        {
-            int count = 0;
+			for (int i = 0; i < m_reactions.Size(); i++)
+			{
+				if (m_reactions[i].GetReactionType() == reactionType)
+				{
+					count += 1;
+				}
+			}
 
-            for (int i = 0; i < this.m_reactions.Size(); i++)
-            {
-                if (this.m_reactions[i].GetReactionType() == reactionType)
-                {
-                    count += 1;
-                }
-            }
+			return count;
+		}
 
-            return count;
-        }
+		public LogicJSONArray Save()
+		{
+			LogicJSONArray jsonArray = new LogicJSONArray(m_reactions.Size());
 
-        public LogicJSONArray Save()
-        {
-            LogicJSONArray jsonArray = new LogicJSONArray(this.m_reactions.Size());
+			for (int i = 0; i < m_reactions.Size(); i++)
+			{
+				LogicLong avatarId = m_reactions[i].GetAvatarId();
 
-            for (int i = 0; i < this.m_reactions.Size(); i++)
-            {
-                LogicLong avatarId = this.m_reactions[i].GetAvatarId();
+				if (avatarId != null)
+				{
+					LogicJSONArray reactionArray = new LogicJSONArray(3);
 
-                if (avatarId != null)
-                {
-                    LogicJSONArray reactionArray = new LogicJSONArray(3);
+					reactionArray.Add(new LogicJSONNumber(avatarId.GetHigherInt()));
+					reactionArray.Add(new LogicJSONNumber(avatarId.GetLowerInt()));
+					reactionArray.Add(new LogicJSONNumber(m_reactions[i].GetReactionType()));
 
-                    reactionArray.Add(new LogicJSONNumber(avatarId.GetHigherInt()));
-                    reactionArray.Add(new LogicJSONNumber(avatarId.GetLowerInt()));
-                    reactionArray.Add(new LogicJSONNumber(this.m_reactions[i].GetReactionType()));
+					jsonArray.Add(reactionArray);
+				}
+			}
 
-                    jsonArray.Add(reactionArray);
-                }
-            }
+			return jsonArray;
+		}
 
-            return jsonArray;
-        }
+		public void Load(LogicJSONArray jsonArray)
+		{
+			m_reactions.Clear();
 
-        public void Load(LogicJSONArray jsonArray)
-        {
-            this.m_reactions.Clear();
+			for (int i = 0; i < jsonArray.Size(); i++)
+			{
+				LogicJSONArray reactionArray = jsonArray.GetJSONArray(i);
 
-            for (int i = 0; i < jsonArray.Size(); i++)
-            {
-                LogicJSONArray reactionArray = jsonArray.GetJSONArray(i);
-
-                this.SetReaction(new LogicLong(reactionArray.GetJSONNumber(0).GetIntValue(), reactionArray.GetJSONNumber(1).GetIntValue()),
-                                 reactionArray.GetJSONNumber(2).GetIntValue());
-            }
-        }
-    }
+				SetReaction(new LogicLong(reactionArray.GetJSONNumber(0).GetIntValue(), reactionArray.GetJSONNumber(1).GetIntValue()),
+								 reactionArray.GetJSONNumber(2).GetIntValue());
+			}
+		}
+	}
 }

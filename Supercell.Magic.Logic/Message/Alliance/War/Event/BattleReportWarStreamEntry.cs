@@ -1,264 +1,264 @@
-﻿namespace Supercell.Magic.Logic.Message.Alliance.War.Event
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
+namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class BattleReportWarStreamEntry : WarStreamEntry
+	{
+		private LogicLong m_attackerAllianceId;
+		private LogicLong m_attackerAvatarId;
+		private LogicLong m_defenderAllianceId;
+		private LogicLong m_defenderAvatarId;
+		private string m_value56;
+		private string m_defenderName;
+		private int m_stars;
+		private int m_newStars;
+		private int m_destructionPercentage;
+		private int m_duration;
+		private int m_majorVersion;
+		private int m_minorVersion;
+		private int m_contentVersion;
+		private int m_replayShardId;
+		private LogicLong m_replayId;
+		private int m_value132;
 
-    public class BattleReportWarStreamEntry : WarStreamEntry
-    {
-        private LogicLong m_attackerAllianceId;
-        private LogicLong m_attackerAvatarId;
-        private LogicLong m_defenderAllianceId;
-        private LogicLong m_defenderAvatarId;
-        private string m_value56;
-        private string m_defenderName;
-        private int m_stars;
-        private int m_newStars;
-        private int m_destructionPercentage;
-        private int m_duration;
-        private int m_majorVersion;
-        private int m_minorVersion;
-        private int m_contentVersion;
-        private int m_replayShardId;
-        private LogicLong m_replayId;
-        private int m_value132;
+		public BattleReportWarStreamEntry()
+		{
+			m_value56 = string.Empty;
+			m_defenderName = string.Empty;
+			m_replayShardId = -1;
+		}
 
-        public BattleReportWarStreamEntry()
-        {
-            this.m_value56 = string.Empty;
-            this.m_defenderName = string.Empty;
-            this.m_replayShardId = -1;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_attackerAllianceId = stream.ReadLong();
+			m_attackerAvatarId = stream.ReadLong();
+			m_defenderAllianceId = stream.ReadLong();
+			m_defenderAvatarId = stream.ReadLong();
+			m_value56 = stream.ReadString(900000) ?? string.Empty;
+			m_defenderName = stream.ReadString(900000) ?? string.Empty;
+			m_stars = stream.ReadInt();
+			m_newStars = stream.ReadInt();
+			m_destructionPercentage = stream.ReadInt();
+			m_duration = stream.ReadInt();
+			m_majorVersion = stream.ReadInt();
+			m_minorVersion = stream.ReadInt();
+			m_contentVersion = stream.ReadInt();
 
-            this.m_attackerAllianceId = stream.ReadLong();
-            this.m_attackerAvatarId = stream.ReadLong();
-            this.m_defenderAllianceId = stream.ReadLong();
-            this.m_defenderAvatarId = stream.ReadLong();
-            this.m_value56 = stream.ReadString(900000) ?? string.Empty;
-            this.m_defenderName = stream.ReadString(900000) ?? string.Empty;
-            this.m_stars = stream.ReadInt();
-            this.m_newStars = stream.ReadInt();
-            this.m_destructionPercentage = stream.ReadInt();
-            this.m_duration = stream.ReadInt();
-            this.m_majorVersion = stream.ReadInt();
-            this.m_minorVersion = stream.ReadInt();
-            this.m_contentVersion = stream.ReadInt();
+			m_replayId = null;
 
-            this.m_replayId = null;
+			if (stream.ReadBoolean())
+			{
+				m_replayShardId = stream.ReadInt();
+				m_replayId = stream.ReadLong();
+			}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_replayShardId = stream.ReadInt();
-                this.m_replayId = stream.ReadLong();
-            }
+			m_value132 = stream.ReadInt();
+		}
 
-            this.m_value132 = stream.ReadInt();
-        }
+		public override void Encode(ByteStream stream)
+		{
+			base.Encode(stream);
 
-        public override void Encode(ByteStream stream)
-        {
-            base.Encode(stream);
+			stream.WriteLong(m_attackerAllianceId);
+			stream.WriteLong(m_attackerAvatarId);
+			stream.WriteLong(m_defenderAllianceId);
+			stream.WriteLong(m_defenderAvatarId);
+			stream.WriteString(m_value56);
+			stream.WriteString(m_defenderName);
+			stream.WriteInt(m_stars);
+			stream.WriteInt(m_newStars);
+			stream.WriteInt(m_destructionPercentage);
+			stream.WriteInt(m_duration);
+			stream.WriteInt(m_majorVersion);
+			stream.WriteInt(m_minorVersion);
+			stream.WriteInt(m_contentVersion);
 
-            stream.WriteLong(this.m_attackerAllianceId);
-            stream.WriteLong(this.m_attackerAvatarId);
-            stream.WriteLong(this.m_defenderAllianceId);
-            stream.WriteLong(this.m_defenderAvatarId);
-            stream.WriteString(this.m_value56);
-            stream.WriteString(this.m_defenderName);
-            stream.WriteInt(this.m_stars);
-            stream.WriteInt(this.m_newStars);
-            stream.WriteInt(this.m_destructionPercentage);
-            stream.WriteInt(this.m_duration);
-            stream.WriteInt(this.m_majorVersion);
-            stream.WriteInt(this.m_minorVersion);
-            stream.WriteInt(this.m_contentVersion);
+			if (m_replayId != null)
+			{
+				stream.WriteBoolean(true);
+				stream.WriteInt(m_replayShardId);
+				stream.WriteLong(m_replayId);
+			}
+			else
+			{
+				stream.WriteBoolean(false);
+			}
 
-            if (this.m_replayId != null)
-            {
-                stream.WriteBoolean(true);
-                stream.WriteInt(this.m_replayShardId);
-                stream.WriteLong(this.m_replayId);
-            }
-            else
-            {
-                stream.WriteBoolean(false);
-            }
+			stream.WriteInt(m_value132);
+		}
 
-            stream.WriteInt(this.m_value132);
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_attackerAllianceId = null;
+			m_attackerAvatarId = null;
+			m_defenderAllianceId = null;
+			m_defenderAvatarId = null;
+			m_value56 = string.Empty;
+			m_defenderName = string.Empty;
+			m_stars = 0;
+			m_newStars = 0;
+			m_destructionPercentage = 0;
+			m_duration = 0;
+			m_majorVersion = 0;
+			m_minorVersion = 0;
+			m_contentVersion = 0;
+			m_replayShardId = -1;
+			m_replayId = null;
+			m_value132 = 0;
+		}
 
-            this.m_attackerAllianceId = null;
-            this.m_attackerAvatarId = null;
-            this.m_defenderAllianceId = null;
-            this.m_defenderAvatarId = null;
-            this.m_value56 = string.Empty;
-            this.m_defenderName = string.Empty;
-            this.m_stars = 0;
-            this.m_newStars = 0;
-            this.m_destructionPercentage = 0;
-            this.m_duration = 0;
-            this.m_majorVersion = 0;
-            this.m_minorVersion = 0;
-            this.m_contentVersion = 0;
-            this.m_replayShardId = -1;
-            this.m_replayId = null;
-            this.m_value132 = 0;
-        }
+		public LogicLong GetAttackerAllianceId()
+		{
+			return m_attackerAllianceId;
+		}
 
-        public LogicLong GetAttackerAllianceId()
-        {
-            return this.m_attackerAllianceId;
-        }
+		public void SetAttackerAllianceId(LogicLong value)
+		{
+			m_attackerAllianceId = value;
+		}
 
-        public void SetAttackerAllianceId(LogicLong value)
-        {
-            this.m_attackerAllianceId = value;
-        }
+		public LogicLong GetAttackerAvatarId()
+		{
+			return m_attackerAvatarId;
+		}
 
-        public LogicLong GetAttackerAvatarId()
-        {
-            return this.m_attackerAvatarId;
-        }
+		public void SetAttackerAvatarId(LogicLong value)
+		{
+			m_attackerAvatarId = value;
+		}
 
-        public void SetAttackerAvatarId(LogicLong value)
-        {
-            this.m_attackerAvatarId = value;
-        }
+		public LogicLong GetDefenderAllianceId()
+		{
+			return m_defenderAllianceId;
+		}
 
-        public LogicLong GetDefenderAllianceId()
-        {
-            return this.m_defenderAllianceId;
-        }
+		public void SetDefenderAllianceId(LogicLong value)
+		{
+			m_defenderAllianceId = value;
+		}
 
-        public void SetDefenderAllianceId(LogicLong value)
-        {
-            this.m_defenderAllianceId = value;
-        }
+		public LogicLong GetDefenderAvatarId()
+		{
+			return m_defenderAvatarId;
+		}
 
-        public LogicLong GetDefenderAvatarId()
-        {
-            return this.m_defenderAvatarId;
-        }
+		public void SetDefenderAvatarId(LogicLong value)
+		{
+			m_defenderAvatarId = value;
+		}
 
-        public void SetDefenderAvatarId(LogicLong value)
-        {
-            this.m_defenderAvatarId = value;
-        }
+		public void SetValue56(string value) => m_value56 = value;
 
-        public void SetValue56(string value) => this.m_value56 = value;
+		public string GetDefenderName()
+		{
+			return m_defenderName;
+		}
 
-        public string GetDefenderName()
-        {
-            return this.m_defenderName;
-        }
+		public void SetDefenderName(string value)
+		{
+			m_defenderName = value;
+		}
 
-        public void SetDefenderName(string value)
-        {
-            this.m_defenderName = value;
-        }
+		public int GetStars()
+		{
+			return m_stars;
+		}
 
-        public int GetStars()
-        {
-            return this.m_stars;
-        }
+		public void SetStars(int value)
+		{
+			m_stars = value;
+		}
 
-        public void SetStars(int value)
-        {
-            this.m_stars = value;
-        }
+		public int GetNewStars()
+		{
+			return m_newStars;
+		}
 
-        public int GetNewStars()
-        {
-            return this.m_newStars;
-        }
+		public void SetNewStars(int value)
+		{
+			m_newStars = value;
+		}
 
-        public void SetNewStars(int value)
-        {
-            this.m_newStars = value;
-        }
+		public int GetDestructionPercentage()
+		{
+			return m_destructionPercentage;
+		}
 
-        public int GetDestructionPercentage()
-        {
-            return this.m_destructionPercentage;
-        }
+		public void SetDestructionPercentage(int value)
+		{
+			m_destructionPercentage = value;
+		}
 
-        public void SetDestructionPercentage(int value)
-        {
-            this.m_destructionPercentage = value;
-        }
+		public int GetDuration()
+		{
+			return m_duration;
+		}
 
-        public int GetDuration()
-        {
-            return this.m_duration;
-        }
+		public void SetDuration(int value)
+		{
+			m_duration = value;
+		}
 
-        public void SetDuration(int value)
-        {
-            this.m_duration = value;
-        }
+		public int GetMajorVersion()
+		{
+			return m_majorVersion;
+		}
 
-        public int GetMajorVersion()
-        {
-            return this.m_majorVersion;
-        }
+		public void SetMajorVersion(int value)
+		{
+			m_majorVersion = value;
+		}
 
-        public void SetMajorVersion(int value)
-        {
-            this.m_majorVersion = value;
-        }
+		public int GetMinorVersion()
+		{
+			return m_minorVersion;
+		}
 
-        public int GetMinorVersion()
-        {
-            return this.m_minorVersion;
-        }
+		public void SetMinorVersion(int value)
+		{
+			m_minorVersion = value;
+		}
 
-        public void SetMinorVersion(int value)
-        {
-            this.m_minorVersion = value;
-        }
+		public int GetContentVersion()
+		{
+			return m_contentVersion;
+		}
 
-        public int GetContentVersion()
-        {
-            return this.m_contentVersion;
-        }
+		public void SetContentVersion(int value)
+		{
+			m_contentVersion = value;
+		}
 
-        public void SetContentVersion(int value)
-        {
-            this.m_contentVersion = value;
-        }
+		public int GetReplayShardId()
+		{
+			return m_replayShardId;
+		}
 
-        public int GetReplayShardId()
-        {
-            return this.m_replayShardId;
-        }
+		public void SetReplayShardId(int value)
+		{
+			m_replayShardId = value;
+		}
 
-        public void SetReplayShardId(int value)
-        {
-            this.m_replayShardId = value;
-        }
+		public LogicLong GetReplayId()
+		{
+			return m_replayId;
+		}
 
-        public LogicLong GetReplayId()
-        {
-            return this.m_replayId;
-        }
+		public void SetReplayId(LogicLong value)
+		{
+			m_replayId = value;
+		}
 
-        public void SetReplayId(LogicLong value)
-        {
-            this.m_replayId = value;
-        }
+		public void SetValue132(int value) => m_value132 = value;
 
-        public void SetValue132(int value) => this.m_value132 = value;
-
-        public override int GetWarStreamEntryType()
-        {
-            return WarStreamEntry.WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT;
-        }
-    }
+		public override int GetWarStreamEntryType()
+		{
+			return WarStreamEntry.WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT;
+		}
+	}
 }

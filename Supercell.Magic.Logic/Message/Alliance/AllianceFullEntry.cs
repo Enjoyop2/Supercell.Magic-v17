@@ -1,298 +1,298 @@
-﻿namespace Supercell.Magic.Logic.Message.Alliance
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
+namespace Supercell.Magic.Logic.Message.Alliance
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	public class AllianceFullEntry
+	{
+		private AllianceHeaderEntry m_allianceHeaderEntry;
+		private string m_allianceDescription;
+		private LogicArrayList<AllianceMemberEntry> m_allianceMembers;
+		private LogicArrayList<LeftAllianceMemberEntry> m_leftAllianceMembers;
+		private AllianceWarHeaderList m_allianceWarHeaderList;
+		private bool m_value88;
+		private int m_openArrangedWarRequests;
+		private int m_totalWarCount;
+		private int m_value92;
+		private AllianceCapitalInfo m_allianceCapitalInfo;
+		private bool m_familyFriendlyChangeAllowed;
+		private AllianceNotice m_allianceNotice;
 
-    public class AllianceFullEntry
-    {
-        private AllianceHeaderEntry m_allianceHeaderEntry;
-        private string m_allianceDescription;
-        private LogicArrayList<AllianceMemberEntry> m_allianceMembers;
-        private LogicArrayList<LeftAllianceMemberEntry> m_leftAllianceMembers;
-        private AllianceWarHeaderList m_allianceWarHeaderList;
-        private bool m_value88;
-        private int m_openArrangedWarRequests;
-        private int m_totalWarCount;
-        private int m_value92;
-        private AllianceCapitalInfo m_allianceCapitalInfo;
-        private bool m_familyFriendlyChangeAllowed;
-        private AllianceNotice m_allianceNotice;
+		public AllianceFullEntry()
+		{
+			m_allianceWarHeaderList = new AllianceWarHeaderList();
+		}
 
-        public AllianceFullEntry()
-        {
-            this.m_allianceWarHeaderList = new AllianceWarHeaderList();
-        }
+		public void Decode(ByteStream stream)
+		{
+			m_allianceHeaderEntry = new AllianceHeaderEntry();
+			m_allianceHeaderEntry.Decode(stream);
 
-        public void Decode(ByteStream stream)
-        {
-            this.m_allianceHeaderEntry = new AllianceHeaderEntry();
-            this.m_allianceHeaderEntry.Decode(stream);
+			m_allianceDescription = stream.ReadString(900000);
 
-            this.m_allianceDescription = stream.ReadString(900000);
+			int memberCount = stream.ReadInt();
 
-            int memberCount = stream.ReadInt();
+			if (memberCount > -1)
+			{
+				if (memberCount > 50)
+				{
+					Debugger.Error("Too many members in the alliance");
+				}
 
-            if (memberCount > -1)
-            {
-                if (memberCount > 50)
-                {
-                    Debugger.Error("Too many members in the alliance");
-                }
+				m_allianceMembers = new LogicArrayList<AllianceMemberEntry>(memberCount);
 
-                this.m_allianceMembers = new LogicArrayList<AllianceMemberEntry>(memberCount);
+				for (int i = 0; i < memberCount; i++)
+				{
+					AllianceMemberEntry allianceMemberEntry = new AllianceMemberEntry();
+					allianceMemberEntry.Decode(stream);
+					m_allianceMembers.Add(allianceMemberEntry);
+				}
+			}
 
-                for (int i = 0; i < memberCount; i++)
-                {
-                    AllianceMemberEntry allianceMemberEntry = new AllianceMemberEntry();
-                    allianceMemberEntry.Decode(stream);
-                    this.m_allianceMembers.Add(allianceMemberEntry);
-                }
-            }
+			int count = stream.ReadInt();
 
-            int count = stream.ReadInt();
+			if (count > -1)
+			{
+				m_leftAllianceMembers = new LogicArrayList<LeftAllianceMemberEntry>(count);
 
-            if (count > -1)
-            {
-                this.m_leftAllianceMembers = new LogicArrayList<LeftAllianceMemberEntry>(count);
+				for (int i = 0; i < count; i++)
+				{
+					LeftAllianceMemberEntry leftAllianceMemberEntry = new LeftAllianceMemberEntry();
+					leftAllianceMemberEntry.Decode(stream);
+					m_leftAllianceMembers.Add(leftAllianceMemberEntry);
+				}
+			}
 
-                for (int i = 0; i < count; i++)
-                {
-                    LeftAllianceMemberEntry leftAllianceMemberEntry = new LeftAllianceMemberEntry();
-                    leftAllianceMemberEntry.Decode(stream);
-                    this.m_leftAllianceMembers.Add(leftAllianceMemberEntry);
-                }
-            }
+			m_allianceWarHeaderList = new AllianceWarHeaderList();
+			m_allianceWarHeaderList.Decode(stream);
 
-            this.m_allianceWarHeaderList = new AllianceWarHeaderList();
-            this.m_allianceWarHeaderList.Decode(stream);
+			m_value88 = stream.ReadBoolean();
+			m_openArrangedWarRequests = stream.ReadInt();
+			m_totalWarCount = stream.ReadInt();
+			m_value92 = stream.ReadInt();
 
-            this.m_value88 = stream.ReadBoolean();
-            this.m_openArrangedWarRequests = stream.ReadInt();
-            this.m_totalWarCount = stream.ReadInt();
-            this.m_value92 = stream.ReadInt();
+			if (stream.ReadBoolean())
+			{
+				m_allianceCapitalInfo = new AllianceCapitalInfo();
+				m_allianceCapitalInfo.Decode(stream);
+			}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_allianceCapitalInfo = new AllianceCapitalInfo();
-                this.m_allianceCapitalInfo.Decode(stream);
-            }
+			m_familyFriendlyChangeAllowed = stream.ReadBoolean();
 
-            this.m_familyFriendlyChangeAllowed = stream.ReadBoolean();
+			if (stream.ReadBoolean())
+			{
+				m_allianceNotice = new AllianceNotice();
+				m_allianceNotice.Decode(stream);
+			}
+		}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_allianceNotice = new AllianceNotice();
-                this.m_allianceNotice.Decode(stream);
-            }
-        }
+		public void Encode(ByteStream stream)
+		{
+			m_allianceHeaderEntry.Encode(stream);
+			stream.WriteString(m_allianceDescription);
 
-        public void Encode(ByteStream stream)
-        {
-            this.m_allianceHeaderEntry.Encode(stream);
-            stream.WriteString(this.m_allianceDescription);
+			if (m_allianceMembers != null)
+			{
+				stream.WriteInt(m_allianceMembers.Size());
 
-            if (this.m_allianceMembers != null)
-            {
-                stream.WriteInt(this.m_allianceMembers.Size());
+				for (int i = 0; i < m_allianceMembers.Size(); i++)
+				{
+					m_allianceMembers[i].Encode(stream);
+				}
+			}
+			else
+			{
+				stream.WriteInt(-1);
+			}
 
-                for (int i = 0; i < this.m_allianceMembers.Size(); i++)
-                {
-                    this.m_allianceMembers[i].Encode(stream);
-                }
-            }
-            else
-            {
-                stream.WriteInt(-1);
-            }
+			if (m_leftAllianceMembers != null)
+			{
+				stream.WriteInt(m_leftAllianceMembers.Size());
 
-            if (this.m_leftAllianceMembers != null)
-            {
-                stream.WriteInt(this.m_leftAllianceMembers.Size());
+				for (int i = 0; i < m_leftAllianceMembers.Size(); i++)
+				{
+					m_leftAllianceMembers[i].Encode(stream);
+				}
+			}
+			else
+			{
+				stream.WriteInt(-1);
+			}
 
-                for (int i = 0; i < this.m_leftAllianceMembers.Size(); i++)
-                {
-                    this.m_leftAllianceMembers[i].Encode(stream);
-                }
-            }
-            else
-            {
-                stream.WriteInt(-1);
-            }
+			m_allianceWarHeaderList.Encode(stream);
+			stream.WriteBoolean(m_value88);
+			stream.WriteInt(m_openArrangedWarRequests);
+			stream.WriteInt(m_totalWarCount);
+			stream.WriteInt(m_value92);
 
-            this.m_allianceWarHeaderList.Encode(stream);
-            stream.WriteBoolean(this.m_value88);
-            stream.WriteInt(this.m_openArrangedWarRequests);
-            stream.WriteInt(this.m_totalWarCount);
-            stream.WriteInt(this.m_value92);
+			if (m_allianceHeaderEntry.GetDistrictsEnabled() && m_allianceCapitalInfo != null)
+			{
+				stream.WriteBoolean(true);
+				m_allianceCapitalInfo.Encode(stream);
+			}
+			else
+			{
+				stream.WriteBoolean(false);
+			}
 
-            if (this.m_allianceHeaderEntry.GetDistrictsEnabled() && this.m_allianceCapitalInfo != null)
-            {
-                stream.WriteBoolean(true);
-                this.m_allianceCapitalInfo.Encode(stream);
-            }
-            else
-            {
-                stream.WriteBoolean(false);
-            }
+			stream.WriteBoolean(m_familyFriendlyChangeAllowed);
 
-            stream.WriteBoolean(this.m_familyFriendlyChangeAllowed);
+			if (m_allianceNotice != null)
+			{
+				stream.WriteBoolean(true);
+				m_allianceNotice.Encode(stream);
+			}
+			else
+			{
+				stream.WriteBoolean(false);
+			}
+		}
 
-            if (this.m_allianceNotice != null)
-            {
-                stream.WriteBoolean(true);
-                this.m_allianceNotice.Encode(stream);
-            }
-            else
-            {
-                stream.WriteBoolean(false);
-            }
-        }
+		public void Destruct()
+		{
+			m_allianceHeaderEntry = null;
+			m_allianceDescription = null;
+			m_allianceMembers = null;
+			m_leftAllianceMembers = null;
+			m_allianceWarHeaderList = new AllianceWarHeaderList();
+			m_value88 = false;
+			m_openArrangedWarRequests = 0;
+			m_totalWarCount = 0;
+			m_value92 = 0;
+			m_allianceCapitalInfo = null;
+			m_familyFriendlyChangeAllowed = false;
+			m_allianceNotice = null;
+		}
 
-        public void Destruct()
-        {
-            this.m_allianceHeaderEntry = null;
-            this.m_allianceDescription = null;
-            this.m_allianceMembers = null;
-            this.m_leftAllianceMembers = null;
-            this.m_allianceWarHeaderList = new AllianceWarHeaderList();
-            this.m_value88 = false;
-            this.m_openArrangedWarRequests = 0;
-            this.m_totalWarCount = 0;
-            this.m_value92 = 0;
-            this.m_allianceCapitalInfo = null;
-            this.m_familyFriendlyChangeAllowed = false;
-            this.m_allianceNotice = null;
-        }
+		public AllianceHeaderEntry GetAllianceHeaderEntry()
+		{
+			return m_allianceHeaderEntry;
+		}
 
-        public AllianceHeaderEntry GetAllianceHeaderEntry()
-        {
-            return this.m_allianceHeaderEntry;
-        }
+		public void SetAllianceHeaderEntry(AllianceHeaderEntry value)
+		{
+			m_allianceHeaderEntry = value;
+		}
 
-        public void SetAllianceHeaderEntry(AllianceHeaderEntry value)
-        {
-            this.m_allianceHeaderEntry = value;
-        }
+		public string GetAllianceDescription()
+		{
+			return m_allianceDescription;
+		}
 
-        public string GetAllianceDescription()
-        {
-            return this.m_allianceDescription;
-        }
+		public void SetAllianceDescription(string value)
+		{
+			m_allianceDescription = value;
+		}
 
-        public void SetAllianceDescription(string value)
-        {
-            this.m_allianceDescription = value;
-        }
+		public LogicArrayList<AllianceMemberEntry> GetAllianceMembers()
+		{
+			return m_allianceMembers;
+		}
 
-        public LogicArrayList<AllianceMemberEntry> GetAllianceMembers()
-        {
-            return this.m_allianceMembers;
-        }
+		public void SetAllianceMembers(LogicArrayList<AllianceMemberEntry> value)
+		{
+			m_allianceMembers = value;
+		}
 
-        public void SetAllianceMembers(LogicArrayList<AllianceMemberEntry> value)
-        {
-            this.m_allianceMembers = value;
-        }
+		public LogicArrayList<LeftAllianceMemberEntry> GetLeftAllianceMembers()
+		{
+			return m_leftAllianceMembers;
+		}
 
-        public LogicArrayList<LeftAllianceMemberEntry> GetLeftAllianceMembers()
-        {
-            return this.m_leftAllianceMembers;
-        }
+		public void SetLeftAllianceMembers(LogicArrayList<LeftAllianceMemberEntry> value)
+		{
+			m_leftAllianceMembers = value;
+		}
 
-        public void SetLeftAllianceMembers(LogicArrayList<LeftAllianceMemberEntry> value)
-        {
-            this.m_leftAllianceMembers = value;
-        }
+		public AllianceWarHeaderList GetAllianceWarHeaderList()
+		{
+			return m_allianceWarHeaderList;
+		}
 
-        public AllianceWarHeaderList GetAllianceWarHeaderList()
-        {
-            return this.m_allianceWarHeaderList;
-        }
+		public int GetOpenArrangedWarRequests()
+		{
+			return m_openArrangedWarRequests;
+		}
 
-        public int GetOpenArrangedWarRequests()
-        {
-            return this.m_openArrangedWarRequests;
-        }
+		public void SetOpenArrangedWarRequests(int value)
+		{
+			m_openArrangedWarRequests = value;
+		}
 
-        public void SetOpenArrangedWarRequests(int value)
-        {
-            this.m_openArrangedWarRequests = value;
-        }
+		public int GetTotalWarCount()
+		{
+			return m_totalWarCount;
+		}
 
-        public int GetTotalWarCount()
-        {
-            return this.m_totalWarCount;
-        }
+		public void SetTotalWarCount(int value)
+		{
+			m_totalWarCount = value;
+		}
 
-        public void SetTotalWarCount(int value)
-        {
-            this.m_totalWarCount = value;
-        }
+		public AllianceCapitalInfo GetAllianceCapitalInfo()
+		{
+			return m_allianceCapitalInfo;
+		}
 
-        public AllianceCapitalInfo GetAllianceCapitalInfo()
-        {
-            return this.m_allianceCapitalInfo;
-        }
+		public void SetAllianceCapitalInfo(AllianceCapitalInfo value)
+		{
+			m_allianceCapitalInfo = value;
+		}
 
-        public void SetAllianceCapitalInfo(AllianceCapitalInfo value)
-        {
-            this.m_allianceCapitalInfo = value;
-        }
+		public bool GetFamilyFriendlyChangeAllowed()
+		{
+			return m_familyFriendlyChangeAllowed;
+		}
 
-        public bool GetFamilyFriendlyChangeAllowed()
-        {
-            return this.m_familyFriendlyChangeAllowed;
-        }
+		public void SetFamilyFriendlyChangeAllowed(bool value)
+		{
+			m_familyFriendlyChangeAllowed = value;
+		}
 
-        public void SetFamilyFriendlyChangeAllowed(bool value)
-        {
-            this.m_familyFriendlyChangeAllowed = value;
-        }
+		public AllianceNotice GetAllianceNotice()
+		{
+			return m_allianceNotice;
+		}
 
-        public AllianceNotice GetAllianceNotice()
-        {
-            return this.m_allianceNotice;
-        }
+		public void SetAllianceNotice(AllianceNotice value)
+		{
+			m_allianceNotice = value;
+		}
 
-        public void SetAllianceNotice(AllianceNotice value)
-        {
-            this.m_allianceNotice = value;
-        }
+		public AllianceMemberEntry GetAllianceMemberByAvatarId(LogicLong avatarId)
+		{
+			if (m_allianceMembers != null)
+			{
+				for (int i = 0; i < m_allianceMembers.Size(); i++)
+				{
+					if (LogicLong.Equals(m_allianceMembers[i].GetAvatarId(), avatarId))
+					{
+						return m_allianceMembers[i];
+					}
+				}
+			}
 
-        public AllianceMemberEntry GetAllianceMemberByAvatarId(LogicLong avatarId)
-        {
-            if (this.m_allianceMembers != null)
-            {
-                for (int i = 0; i < this.m_allianceMembers.Size(); i++)
-                {
-                    if (LogicLong.Equals(this.m_allianceMembers[i].GetAvatarId(), avatarId))
-                    {
-                        return this.m_allianceMembers[i];
-                    }
-                }
-            }
+			return null;
+		}
 
-            return null;
-        }
+		public AllianceFullEntry Clone()
+		{
+			ByteStream stream = new ByteStream(256);
+			Encode(stream);
+			stream.ResetOffset();
 
-        public AllianceFullEntry Clone()
-        {
-            ByteStream stream = new ByteStream(256);
-            this.Encode(stream);
-            stream.ResetOffset();
+			AllianceFullEntry clone = new AllianceFullEntry();
+			clone.Decode(stream);
 
-            AllianceFullEntry clone = new AllianceFullEntry();
-            clone.Decode(stream);
+			// Not on the wire.
+			for (int i = 0; m_allianceMembers != null && i < m_allianceMembers.Size(); i++)
+			{
+				clone.m_allianceMembers[i].SetLastSeen(m_allianceMembers[i].GetLastSeen());
+			}
 
-            // Not on the wire.
-            for (int i = 0; this.m_allianceMembers != null && i < this.m_allianceMembers.Size(); i++)
-            {
-                clone.m_allianceMembers[i].SetLastSeen(this.m_allianceMembers[i].GetLastSeen());
-            }
-
-            return clone;
-        }
-    }
+			return clone;
+		}
+	}
 }

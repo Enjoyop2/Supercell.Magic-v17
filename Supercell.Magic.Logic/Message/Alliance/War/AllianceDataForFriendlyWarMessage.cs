@@ -1,51 +1,51 @@
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100c1c690 / 0x100c1c6b8.</summary>
+	public sealed class AllianceDataForFriendlyWarMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 24084;
 
-    /// <summary>Game.i64 encode/decode at 0x100c1c690 / 0x100c1c6b8.</summary>
-    public sealed class AllianceDataForFriendlyWarMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 24084;
+		private AllianceWarEntry m_allianceWarEntry;
 
-        private AllianceWarEntry m_allianceWarEntry;
+		public AllianceDataForFriendlyWarMessage() : base(0)
+		{
+		}
 
-        public AllianceDataForFriendlyWarMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_allianceWarEntry = new AllianceWarEntry();
+			m_allianceWarEntry.Decode(m_stream);
+		}
 
-            this.m_allianceWarEntry = new AllianceWarEntry();
-            this.m_allianceWarEntry.Decode(this.m_stream);
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_allianceWarEntry.Encode(m_stream);
+		}
 
-            this.m_allianceWarEntry.Encode(this.m_stream);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceWarEntry = null;
+		}
 
-            this.m_allianceWarEntry = null;
-        }
+		public AllianceWarEntry RemoveAllianceWarEntry()
+		{
+			AllianceWarEntry value = m_allianceWarEntry;
+			m_allianceWarEntry = null;
+			return value;
+		}
 
-        public AllianceWarEntry RemoveAllianceWarEntry()
-        {
-            AllianceWarEntry value = this.m_allianceWarEntry;
-            this.m_allianceWarEntry = null;
-            return value;
-        }
-
-        public void SetAllianceWarEntry(AllianceWarEntry value) => this.m_allianceWarEntry = value;
-    }
+		public void SetAllianceWarEntry(AllianceWarEntry value) => m_allianceWarEntry = value;
+	}
 }

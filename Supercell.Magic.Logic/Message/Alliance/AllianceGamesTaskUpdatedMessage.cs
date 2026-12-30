@@ -1,78 +1,78 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode at 0x100c2b6f0.</summary>
+	public sealed class AllianceGamesTaskUpdatedMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 27915;
 
-    /// <summary>Game.i64 encode at 0x100c2b6f0.</summary>
-    public sealed class AllianceGamesTaskUpdatedMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 27915;
+		private AllianceGamesTaskEntry m_taskEntry;
+		private AllianceMemberEntry m_memberEntry;
 
-        private AllianceGamesTaskEntry m_taskEntry;
-        private AllianceMemberEntry m_memberEntry;
+		public AllianceGamesTaskUpdatedMessage() : base(0)
+		{
+		}
 
-        public AllianceGamesTaskUpdatedMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
+			m_taskEntry = new AllianceGamesTaskEntry();
+			m_taskEntry.Decode(m_stream);
+			if (m_stream.ReadBoolean())
+			{
+				m_memberEntry = new AllianceMemberEntry();
+				m_memberEntry.Decode(m_stream);
+			}
+			else
+			{
+				m_memberEntry = null;
+			}
+		}
 
-        public override void Decode()
-        {
-            base.Decode();
-            this.m_taskEntry = new AllianceGamesTaskEntry();
-            this.m_taskEntry.Decode(this.m_stream);
-            if (this.m_stream.ReadBoolean())
-            {
-                this.m_memberEntry = new AllianceMemberEntry();
-                this.m_memberEntry.Decode(this.m_stream);
-            }
-            else
-            {
-                this.m_memberEntry = null;
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
+			m_taskEntry.Encode(m_stream);
+			m_stream.WriteBoolean(m_memberEntry != null);
+			if (m_memberEntry != null)
+			{
+				m_memberEntry.Encode(m_stream);
+			}
+		}
 
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_taskEntry.Encode(this.m_stream);
-            this.m_stream.WriteBoolean(this.m_memberEntry != null);
-            if (this.m_memberEntry != null)
-            {
-                this.m_memberEntry.Encode(this.m_stream);
-            }
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
+			m_taskEntry = null;
+			m_memberEntry = null;
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-            this.m_taskEntry = null;
-            this.m_memberEntry = null;
-        }
+		public AllianceGamesTaskEntry GetTaskEntry() => m_taskEntry;
 
-        public AllianceGamesTaskEntry GetTaskEntry() => this.m_taskEntry;
+		public void SetTaskEntry(AllianceGamesTaskEntry value) => m_taskEntry = value;
 
-        public void SetTaskEntry(AllianceGamesTaskEntry value) => this.m_taskEntry = value;
+		public AllianceGamesTaskEntry RemoveTaskEntry()
+		{
+			AllianceGamesTaskEntry value = m_taskEntry;
+			m_taskEntry = null;
+			return value;
+		}
 
-        public AllianceGamesTaskEntry RemoveTaskEntry()
-        {
-            AllianceGamesTaskEntry value = this.m_taskEntry;
-            this.m_taskEntry = null;
-            return value;
-        }
+		public AllianceMemberEntry GetMemberEntry() => m_memberEntry;
 
-        public AllianceMemberEntry GetMemberEntry() => this.m_memberEntry;
+		public void SetMemberEntry(AllianceMemberEntry value) => m_memberEntry = value;
 
-        public void SetMemberEntry(AllianceMemberEntry value) => this.m_memberEntry = value;
-
-        public AllianceMemberEntry RemoveMemberEntry()
-        {
-            AllianceMemberEntry value = this.m_memberEntry;
-            this.m_memberEntry = null;
-            return value;
-        }
-    }
+		public AllianceMemberEntry RemoveMemberEntry()
+		{
+			AllianceMemberEntry value = m_memberEntry;
+			m_memberEntry = null;
+			return value;
+		}
+	}
 }

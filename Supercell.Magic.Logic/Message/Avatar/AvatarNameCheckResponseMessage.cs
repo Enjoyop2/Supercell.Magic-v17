@@ -1,101 +1,101 @@
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Avatar
 {
-    using Supercell.Magic.Titan.Message;
+	public class AvatarNameCheckResponseMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 21156;
 
-    public class AvatarNameCheckResponseMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 21156;
+		private bool m_invalid;
+		private ErrorCode m_errorCode;
+		private string m_filteredName;
 
-        private bool m_invalid;
-        private ErrorCode m_errorCode;
-        private string m_filteredName;
+		public AvatarNameCheckResponseMessage() : this(0)
+		{
+			// AvatarNameCheckResponseMessage.
+		}
 
-        public AvatarNameCheckResponseMessage() : this(0)
-        {
-            // AvatarNameCheckResponseMessage.
-        }
+		public AvatarNameCheckResponseMessage(short messageVersion) : base(messageVersion)
+		{
+			// AvatarNameCheckResponseMessage.
+		}
 
-        public AvatarNameCheckResponseMessage(short messageVersion) : base(messageVersion)
-        {
-            // AvatarNameCheckResponseMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_invalid = m_stream.ReadBoolean();
+			m_errorCode = (ErrorCode)m_stream.ReadInt();
+			m_filteredName = m_stream.ReadString(900000);
+		}
 
-            this.m_invalid = this.m_stream.ReadBoolean();
-            this.m_errorCode = (ErrorCode) this.m_stream.ReadInt();
-            this.m_filteredName = this.m_stream.ReadString(900000);
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteBoolean(m_invalid);
+			m_stream.WriteInt((int)m_errorCode);
+			m_stream.WriteString(m_filteredName);
+		}
 
-            this.m_stream.WriteBoolean(this.m_invalid);
-            this.m_stream.WriteInt((int) this.m_errorCode);
-            this.m_stream.WriteString(this.m_filteredName);
-        }
+		public override short GetMessageType()
+		{
+			return AvatarNameCheckResponseMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AvatarNameCheckResponseMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_invalid = false;
+			m_errorCode = 0;
+			m_filteredName = null;
+		}
 
-            this.m_invalid = false;
-            this.m_errorCode = 0;
-            this.m_filteredName = null;
-        }
+		public bool IsInvalid()
+		{
+			return m_invalid;
+		}
 
-        public bool IsInvalid()
-        {
-            return this.m_invalid;
-        }
+		public void SetInvalid(bool value)
+		{
+			m_invalid = value;
+		}
 
-        public void SetInvalid(bool value)
-        {
-            this.m_invalid = value;
-        }
+		public ErrorCode GetErrorCode()
+		{
+			return m_errorCode;
+		}
 
-        public ErrorCode GetErrorCode()
-        {
-            return this.m_errorCode;
-        }
+		public void SetErrorCode(ErrorCode value)
+		{
+			m_errorCode = value;
+		}
 
-        public void SetErrorCode(ErrorCode value)
-        {
-            this.m_errorCode = value;
-        }
+		public string RemoveFilteredName()
+		{
+			string tmp = m_filteredName;
+			m_filteredName = null;
+			return tmp;
+		}
 
-        public string RemoveFilteredName()
-        {
-            string tmp = this.m_filteredName;
-            this.m_filteredName = null;
-            return tmp;
-        }
+		public void SetFilteredName(string value)
+		{
+			m_filteredName = value;
+		}
 
-        public void SetFilteredName(string value)
-        {
-            this.m_filteredName = value;
-        }
-
-        public enum ErrorCode
-        {
-            INVALID_NAME = 1,
-            NAME_TOO_SHORT = 2,
-            NAME_TOO_LONG = 3,
-            NAME_ALREADY_CHANGED = 4,
-            NAME_TH_LEVEL_TOO_LOW = 5
-        }
-    }
+		public enum ErrorCode
+		{
+			INVALID_NAME = 1,
+			NAME_TOO_SHORT = 2,
+			NAME_TOO_LONG = 3,
+			NAME_ALREADY_CHANGED = 4,
+			NAME_TH_LEVEL_TOO_LOW = 5
+		}
+	}
 }

@@ -1,58 +1,58 @@
+using Supercell.Magic.Titan.CSV;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>One price with a billing package for each price group of countries.</summary>
+	public class LogicPricePointData : LogicData
+	{
+		private LogicArrayList<int> m_storeGroups;
+		private LogicArrayList<LogicBillingPackageData> m_billingPackages;
 
-    /// <summary>One price with a billing package for each price group of countries.</summary>
-    public class LogicPricePointData : LogicData
-    {
-        private LogicArrayList<int> m_storeGroups;
-        private LogicArrayList<LogicBillingPackageData> m_billingPackages;
+		public LogicPricePointData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicPricePointData.
+		}
 
-        public LogicPricePointData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicPricePointData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			int size = GetArraySize("StoreGroup");
 
-            int size = this.GetArraySize("StoreGroup");
+			m_storeGroups = new LogicArrayList<int>(size);
 
-            this.m_storeGroups = new LogicArrayList<int>(size);
+			for (int i = 0; i < size; i++)
+			{
+				m_storeGroups.Add(GetIntegerValue("StoreGroup", i));
+			}
+		}
 
-            for (int i = 0; i < size; i++)
-            {
-                this.m_storeGroups.Add(this.GetIntegerValue("StoreGroup", i));
-            }
-        }
+		public override void CreateReferences2()
+		{
+			base.CreateReferences2();
 
-        public override void CreateReferences2()
-        {
-            base.CreateReferences2();
+			int size = GetArraySize("BillingPackage");
 
-            int size = this.GetArraySize("BillingPackage");
+			m_billingPackages = new LogicArrayList<LogicBillingPackageData>(size);
 
-            this.m_billingPackages = new LogicArrayList<LogicBillingPackageData>(size);
+			for (int i = 0; i < size; i++)
+			{
+				m_billingPackages.Add(LogicDataTables.GetBillingPackageByName(GetValue("BillingPackage", i), null));
+			}
+		}
 
-            for (int i = 0; i < size; i++)
-            {
-                this.m_billingPackages.Add(LogicDataTables.GetBillingPackageByName(this.GetValue("BillingPackage", i), null));
-            }
-        }
+		public LogicBillingPackageData GetBillingPackage(int storeGroup)
+		{
+			for (int i = 0; i < m_storeGroups.Size(); i++)
+			{
+				if (m_storeGroups[i] == storeGroup)
+				{
+					return m_billingPackages[i];
+				}
+			}
 
-        public LogicBillingPackageData GetBillingPackage(int storeGroup)
-        {
-            for (int i = 0; i < this.m_storeGroups.Size(); i++)
-            {
-                if (this.m_storeGroups[i] == storeGroup)
-                {
-                    return this.m_billingPackages[i];
-                }
-            }
-
-            return null;
-        }
-    }
+			return null;
+		}
+	}
 }

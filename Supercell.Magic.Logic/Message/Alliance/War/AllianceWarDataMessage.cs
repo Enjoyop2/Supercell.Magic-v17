@@ -1,204 +1,204 @@
-﻿namespace Supercell.Magic.Logic.Message.Alliance.War
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Message.Alliance.War.Event;
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
+namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Message.Alliance.War.Event;
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	public class AllianceWarDataMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 29499;
 
-    public class AllianceWarDataMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 29499;
+		private AllianceWarHeaderData m_allianceWarHeaderData;
+		private int m_stateChangeTime;
+		private AllianceWarEntry m_ownAllianceWarEntry;
+		private AllianceWarEntry m_opponentAllianceWarEntry;
+		private int m_amountOfAttacks;
+		private LogicArrayList<WarStreamEntry> m_warStreamEntries;
+		private LogicData m_battleModifierData;
 
-        private AllianceWarHeaderData m_allianceWarHeaderData;
-        private int m_stateChangeTime;
-        private AllianceWarEntry m_ownAllianceWarEntry;
-        private AllianceWarEntry m_opponentAllianceWarEntry;
-        private int m_amountOfAttacks;
-        private LogicArrayList<WarStreamEntry> m_warStreamEntries;
-        private LogicData m_battleModifierData;
+		public AllianceWarDataMessage() : this(0)
+		{
+			// AllianceWarDataMessage.
+		}
 
-        public AllianceWarDataMessage() : this(0)
-        {
-            // AllianceWarDataMessage.
-        }
+		public AllianceWarDataMessage(short messageVersion) : base(messageVersion)
+		{
+			// AllianceWarDataMessage.
+		}
 
-        public AllianceWarDataMessage(short messageVersion) : base(messageVersion)
-        {
-            // AllianceWarDataMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_allianceWarHeaderData = new AllianceWarHeaderData();
+			m_allianceWarHeaderData.Decode(m_stream);
 
-            this.m_allianceWarHeaderData = new AllianceWarHeaderData();
-            this.m_allianceWarHeaderData.Decode(this.m_stream);
+			m_stateChangeTime = m_stream.ReadInt();
 
-            this.m_stateChangeTime = this.m_stream.ReadInt();
+			m_ownAllianceWarEntry = new AllianceWarEntry();
+			m_ownAllianceWarEntry.Decode(m_stream);
 
-            this.m_ownAllianceWarEntry = new AllianceWarEntry();
-            this.m_ownAllianceWarEntry.Decode(this.m_stream);
+			if (m_stream.ReadBoolean())
+			{
+				m_opponentAllianceWarEntry = new AllianceWarEntry();
+				m_opponentAllianceWarEntry.Decode(m_stream);
+			}
 
-            if (this.m_stream.ReadBoolean())
-            {
-                this.m_opponentAllianceWarEntry = new AllianceWarEntry();
-                this.m_opponentAllianceWarEntry.Decode(this.m_stream);
-            }
+			m_amountOfAttacks = m_stream.ReadVInt();
 
-            this.m_amountOfAttacks = this.m_stream.ReadVInt();
+			int count = m_stream.ReadInt();
 
-            int count = this.m_stream.ReadInt();
+			m_warStreamEntries = null;
 
-            this.m_warStreamEntries = null;
+			if (count > -1)
+			{
+				m_warStreamEntries = new LogicArrayList<WarStreamEntry>(count);
 
-            if (count > -1)
-            {
-                this.m_warStreamEntries = new LogicArrayList<WarStreamEntry>(count);
+				for (int i = 0; i < count; i++)
+				{
+					WarStreamEntry warStreamEntry = WarStreamEntryFactory.CreateWarStreamEntryByType(m_stream.ReadInt());
+					warStreamEntry.Decode(m_stream);
+					m_warStreamEntries.Add(warStreamEntry);
+				}
+			}
 
-                for (int i = 0; i < count; i++)
-                {
-                    WarStreamEntry warStreamEntry = WarStreamEntryFactory.CreateWarStreamEntryByType(this.m_stream.ReadInt());
-                    warStreamEntry.Decode(this.m_stream);
-                    this.m_warStreamEntries.Add(warStreamEntry);
-                }
-            }
+			m_battleModifierData = ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.BATTLE_MODIFIER);
+		}
 
-            this.m_battleModifierData = ByteStreamHelper.ReadDataReference(this.m_stream, LogicDataType.BATTLE_MODIFIER);
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_allianceWarHeaderData.Encode(m_stream);
+			m_stream.WriteInt(m_stateChangeTime);
+			m_ownAllianceWarEntry.Encode(m_stream);
 
-            this.m_allianceWarHeaderData.Encode(this.m_stream);
-            this.m_stream.WriteInt(this.m_stateChangeTime);
-            this.m_ownAllianceWarEntry.Encode(this.m_stream);
+			if (m_opponentAllianceWarEntry != null)
+			{
+				m_stream.WriteBoolean(true);
+				m_opponentAllianceWarEntry.Encode(m_stream);
+			}
+			else
+			{
+				m_stream.WriteBoolean(false);
+			}
 
-            if (this.m_opponentAllianceWarEntry != null)
-            {
-                this.m_stream.WriteBoolean(true);
-                this.m_opponentAllianceWarEntry.Encode(this.m_stream);
-            }
-            else
-            {
-                this.m_stream.WriteBoolean(false);
-            }
+			m_stream.WriteVInt(m_amountOfAttacks);
 
-            this.m_stream.WriteVInt(this.m_amountOfAttacks);
+			if (m_warStreamEntries != null)
+			{
+				m_stream.WriteInt(m_warStreamEntries.Size());
 
-            if (this.m_warStreamEntries != null)
-            {
-                this.m_stream.WriteInt(this.m_warStreamEntries.Size());
+				for (int i = 0; i < m_warStreamEntries.Size(); i++)
+				{
+					m_stream.WriteInt(m_warStreamEntries[i].GetWarStreamEntryType());
+					m_warStreamEntries[i].Encode(m_stream);
+				}
+			}
+			else
+			{
+				m_stream.WriteInt(-1);
+			}
 
-                for (int i = 0; i < this.m_warStreamEntries.Size(); i++)
-                {
-                    this.m_stream.WriteInt(this.m_warStreamEntries[i].GetWarStreamEntryType());
-                    this.m_warStreamEntries[i].Encode(this.m_stream);
-                }
-            }
-            else
-            {
-                this.m_stream.WriteInt(-1);
-            }
+			ByteStreamHelper.WriteDataReference(m_stream, m_battleModifierData);
+		}
 
-            ByteStreamHelper.WriteDataReference(this.m_stream, this.m_battleModifierData);
-        }
+		public override short GetMessageType()
+		{
+			return AllianceWarDataMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AllianceWarDataMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 11;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 11;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceWarHeaderData = null;
+			m_stateChangeTime = 0;
+			m_ownAllianceWarEntry = null;
+			m_opponentAllianceWarEntry = null;
+			m_amountOfAttacks = 0;
+			m_warStreamEntries = null;
+			m_battleModifierData = null;
+		}
 
-            this.m_allianceWarHeaderData = null;
-            this.m_stateChangeTime = 0;
-            this.m_ownAllianceWarEntry = null;
-            this.m_opponentAllianceWarEntry = null;
-            this.m_amountOfAttacks = 0;
-            this.m_warStreamEntries = null;
-            this.m_battleModifierData = null;
-        }
+		public AllianceWarHeaderData RemoveAllianceWarHeaderData()
+		{
+			AllianceWarHeaderData tmp = m_allianceWarHeaderData;
+			m_allianceWarHeaderData = null;
+			return tmp;
+		}
 
-        public AllianceWarHeaderData RemoveAllianceWarHeaderData()
-        {
-            AllianceWarHeaderData tmp = this.m_allianceWarHeaderData;
-            this.m_allianceWarHeaderData = null;
-            return tmp;
-        }
+		public void SetAllianceWarHeaderData(AllianceWarHeaderData value)
+		{
+			m_allianceWarHeaderData = value;
+		}
 
-        public void SetAllianceWarHeaderData(AllianceWarHeaderData value)
-        {
-            this.m_allianceWarHeaderData = value;
-        }
+		public int GetStateChangeTime()
+		{
+			return m_stateChangeTime;
+		}
 
-        public int GetStateChangeTime()
-        {
-            return this.m_stateChangeTime;
-        }
+		public void SetStateChangeTime(int value)
+		{
+			m_stateChangeTime = value;
+		}
 
-        public void SetStateChangeTime(int value)
-        {
-            this.m_stateChangeTime = value;
-        }
+		public AllianceWarEntry RemoveOwnAllianceWarEntry()
+		{
+			AllianceWarEntry tmp = m_ownAllianceWarEntry;
+			m_ownAllianceWarEntry = null;
+			return tmp;
+		}
 
-        public AllianceWarEntry RemoveOwnAllianceWarEntry()
-        {
-            AllianceWarEntry tmp = this.m_ownAllianceWarEntry;
-            this.m_ownAllianceWarEntry = null;
-            return tmp;
-        }
+		public void SetOwnAllianceWarEntry(AllianceWarEntry value)
+		{
+			m_ownAllianceWarEntry = value;
+		}
 
-        public void SetOwnAllianceWarEntry(AllianceWarEntry value)
-        {
-            this.m_ownAllianceWarEntry = value;
-        }
+		public AllianceWarEntry RemoveOpponentAllianceWarEntry()
+		{
+			AllianceWarEntry tmp = m_opponentAllianceWarEntry;
+			m_opponentAllianceWarEntry = null;
+			return tmp;
+		}
 
-        public AllianceWarEntry RemoveOpponentAllianceWarEntry()
-        {
-            AllianceWarEntry tmp = this.m_opponentAllianceWarEntry;
-            this.m_opponentAllianceWarEntry = null;
-            return tmp;
-        }
+		public void SetOpponentAllianceWarEntry(AllianceWarEntry value)
+		{
+			m_opponentAllianceWarEntry = value;
+		}
 
-        public void SetOpponentAllianceWarEntry(AllianceWarEntry value)
-        {
-            this.m_opponentAllianceWarEntry = value;
-        }
+		public int GetAmountOfAttacks()
+		{
+			return m_amountOfAttacks;
+		}
 
-        public int GetAmountOfAttacks()
-        {
-            return this.m_amountOfAttacks;
-        }
+		public void SetAmountOfAttacks(int value)
+		{
+			m_amountOfAttacks = value;
+		}
 
-        public void SetAmountOfAttacks(int value)
-        {
-            this.m_amountOfAttacks = value;
-        }
+		public LogicArrayList<WarStreamEntry> RemoveWarStreamEntries()
+		{
+			LogicArrayList<WarStreamEntry> tmp = m_warStreamEntries;
+			m_warStreamEntries = null;
+			return tmp;
+		}
 
-        public LogicArrayList<WarStreamEntry> RemoveWarStreamEntries()
-        {
-            LogicArrayList<WarStreamEntry> tmp = this.m_warStreamEntries;
-            this.m_warStreamEntries = null;
-            return tmp;
-        }
+		public void SetWarStreamEntries(LogicArrayList<WarStreamEntry> value)
+		{
+			m_warStreamEntries = value;
+		}
 
-        public void SetWarStreamEntries(LogicArrayList<WarStreamEntry> value)
-        {
-            this.m_warStreamEntries = value;
-        }
-
-        public void SetBattleModifierData(LogicData value)
-        {
-            this.m_battleModifierData = value;
-        }
-    }
+		public void SetBattleModifierData(LogicData value)
+		{
+			m_battleModifierData = value;
+		}
+	}
 }

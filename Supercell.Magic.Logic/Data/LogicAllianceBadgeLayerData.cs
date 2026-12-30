@@ -1,4 +1,5 @@
 using System;
+
 using Supercell.Magic.Titan.CSV;
 using Supercell.Magic.Titan.Debug;
 
@@ -18,7 +19,7 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_type = this.ParseType(GetValue("Type", 0));
+			m_type = ParseType(GetValue("Type", 0));
 			m_requiredClanLevel = GetIntegerValue("RequiredClanLevel", 0);
 		}
 

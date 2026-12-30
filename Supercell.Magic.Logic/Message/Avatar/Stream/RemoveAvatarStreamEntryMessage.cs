@@ -1,77 +1,77 @@
-﻿namespace Supercell.Magic.Logic.Message.Avatar.Stream
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
+namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class RemoveAvatarStreamEntryMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 16580;
 
-    public class RemoveAvatarStreamEntryMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 16580;
+		private LogicLong m_streamEntryId;
+		private AvatarStreamEntryType m_streamEntryType;
 
-        private LogicLong m_streamEntryId;
-        private AvatarStreamEntryType m_streamEntryType;
+		public RemoveAvatarStreamEntryMessage() : this(0)
+		{
+			// RemoveAvatarStreamEntryMessage.
+		}
 
-        public RemoveAvatarStreamEntryMessage() : this(0)
-        {
-            // RemoveAvatarStreamEntryMessage.
-        }
+		public RemoveAvatarStreamEntryMessage(short messageVersion) : base(messageVersion)
+		{
+			m_streamEntryType = AvatarStreamEntryType.ALLIANCE_INVITATION;
+		}
 
-        public RemoveAvatarStreamEntryMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_streamEntryType = AvatarStreamEntryType.ALLIANCE_INVITATION;
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_streamEntryId = m_stream.ReadLong();
+			m_streamEntryType = (AvatarStreamEntryType)m_stream.ReadInt();
+		}
 
-            this.m_streamEntryId = this.m_stream.ReadLong();
-            this.m_streamEntryType = (AvatarStreamEntryType) this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteLong(m_streamEntryId);
+			m_stream.WriteInt((int)m_streamEntryType);
+		}
 
-            this.m_stream.WriteLong(this.m_streamEntryId);
-            this.m_stream.WriteInt((int) this.m_streamEntryType);
-        }
+		public override short GetMessageType()
+		{
+			return RemoveAvatarStreamEntryMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return RemoveAvatarStreamEntryMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_streamEntryId = null;
+			m_streamEntryType = AvatarStreamEntryType.ALLIANCE_INVITATION;
+		}
 
-            this.m_streamEntryId = null;
-            this.m_streamEntryType = AvatarStreamEntryType.ALLIANCE_INVITATION;
-        }
+		public LogicLong GetStreamEntryId()
+		{
+			return m_streamEntryId;
+		}
 
-        public LogicLong GetStreamEntryId()
-        {
-            return this.m_streamEntryId;
-        }
+		public void SetStreamEntryId(LogicLong value)
+		{
+			m_streamEntryId = value;
+		}
 
-        public void SetStreamEntryId(LogicLong value)
-        {
-            this.m_streamEntryId = value;
-        }
+		public AvatarStreamEntryType GetStreamEntryType()
+		{
+			return m_streamEntryType;
+		}
 
-        public AvatarStreamEntryType GetStreamEntryType()
-        {
-            return this.m_streamEntryType;
-        }
-
-        public void SetStreamEntryType(AvatarStreamEntryType value)
-        {
-            this.m_streamEntryType = value;
-        }
-    }
+		public void SetStreamEntryType(AvatarStreamEntryType value)
+		{
+			m_streamEntryType = value;
+		}
+	}
 }

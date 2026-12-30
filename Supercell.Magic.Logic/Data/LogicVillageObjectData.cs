@@ -1,241 +1,242 @@
+using System;
+
+using Supercell.Magic.Titan.CSV;
+using Supercell.Magic.Titan.Math;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using System;
-    using Supercell.Magic.Titan.CSV;
-    using Supercell.Magic.Titan.Math;
+	public class LogicVillageObjectData : LogicGameObjectData
+	{
+		private int m_upgradeLevelCount;
+		private int m_tileX100;
+		private int m_tileY100;
+		private int m_animX;
+		private int m_animY;
+		private int m_animID;
+		private int m_animDir;
+		private int m_animVisibilityOdds;
+		private int m_unitHousing;
+		private int m_goToStage;
 
-    public class LogicVillageObjectData : LogicGameObjectData
-    {
-        private int m_upgradeLevelCount;
-        private int m_tileX100;
-        private int m_tileY100;
-        private int m_animX;
-        private int m_animY;
-        private int m_animID;
-        private int m_animDir;
-        private int m_animVisibilityOdds;
-        private int m_unitHousing;
-        private int m_goToStage;
+		private int[] m_buildTime;
+		private int[] m_buildCost;
+		private int[] m_requiredTownHallLevel;
 
-        private int[] m_buildTime;
-        private int[] m_buildCost;
-        private int[] m_requiredTownHallLevel;
+		private bool m_shipyard;
+		private bool m_rowBoat;
+		private bool m_clanGate;
+		private bool m_heroTavern;
+		private bool m_forge;
+		private bool m_seasonalDefenseUpgradeObject;
+		private bool m_lootCart;
+		private bool m_disabled;
+		private bool m_automaticUpgrades;
+		private bool m_requiresBuilder;
+		private bool m_hasInfoScreen;
+		private bool m_housesUnits;
 
-        private bool m_shipyard;
-        private bool m_rowBoat;
-        private bool m_clanGate;
-        private bool m_heroTavern;
-        private bool m_forge;
-        private bool m_seasonalDefenseUpgradeObject;
-        private bool m_lootCart;
-        private bool m_disabled;
-        private bool m_automaticUpgrades;
-        private bool m_requiresBuilder;
-        private bool m_hasInfoScreen;
-        private bool m_housesUnits;
+		private LogicResourceData m_buildResourceData;
+		private LogicEffectData m_pickUpEffect;
 
-        private LogicResourceData m_buildResourceData;
-        private LogicEffectData m_pickUpEffect;
+		public LogicVillageObjectData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicVillageObjectData.
+		}
 
-        public LogicVillageObjectData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicVillageObjectData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_disabled = GetBooleanValue("Disabled", 0);
+			m_tileX100 = GetIntegerValue("TileX100", 0);
+			m_tileY100 = GetIntegerValue("TileY100", 0);
+			m_automaticUpgrades = GetBooleanValue("AutomaticUpgrades", 0);
+			m_requiresBuilder = GetBooleanValue("RequiresBuilder", 0);
+			m_pickUpEffect = LogicDataTables.GetEffectByName(GetValue("PickUpEffect", 0), this);
+			m_animX = GetIntegerValue("AnimX", 0);
+			m_animY = GetIntegerValue("AnimY", 0);
+			m_animID = GetIntegerValue("AnimID", 0);
+			m_animDir = GetIntegerValue("AnimDir", 0);
+			m_animVisibilityOdds = GetIntegerValue("AnimVisibilityOdds", 0);
+			m_goToStage = GetIntegerValue("GoToStage", 0);
+			m_hasInfoScreen = GetBooleanValue("HasInfoScreen", 0);
+			m_seasonalDefenseUpgradeObject = GetBooleanValue("IsSeasonalDefenseUpgradeObject", 0);
+			m_unitHousing = GetIntegerValue("UnitHousing", 0);
+			m_housesUnits = GetBooleanValue("HousesUnits", 0);
 
-            this.m_disabled = this.GetBooleanValue("Disabled", 0);
-            this.m_tileX100 = this.GetIntegerValue("TileX100", 0);
-            this.m_tileY100 = this.GetIntegerValue("TileY100", 0);
-            this.m_automaticUpgrades = this.GetBooleanValue("AutomaticUpgrades", 0);
-            this.m_requiresBuilder = this.GetBooleanValue("RequiresBuilder", 0);
-            this.m_pickUpEffect = LogicDataTables.GetEffectByName(this.GetValue("PickUpEffect", 0), this);
-            this.m_animX = this.GetIntegerValue("AnimX", 0);
-            this.m_animY = this.GetIntegerValue("AnimY", 0);
-            this.m_animID = this.GetIntegerValue("AnimID", 0);
-            this.m_animDir = this.GetIntegerValue("AnimDir", 0);
-            this.m_animVisibilityOdds = this.GetIntegerValue("AnimVisibilityOdds", 0);
-            this.m_goToStage = this.GetIntegerValue("GoToStage", 0);
-            this.m_hasInfoScreen = this.GetBooleanValue("HasInfoScreen", 0);
-            this.m_seasonalDefenseUpgradeObject = this.GetBooleanValue("IsSeasonalDefenseUpgradeObject", 0);
-            this.m_unitHousing = this.GetIntegerValue("UnitHousing", 0);
-            this.m_housesUnits = this.GetBooleanValue("HousesUnits", 0);
+			m_shipyard = string.Equals("Shipyard", GetName());
 
-            this.m_shipyard = string.Equals("Shipyard", this.GetName());
+			if (!m_shipyard)
+			{
+				m_shipyard = string.Equals("Shipyard2", GetName());
+			}
 
-            if (!this.m_shipyard)
-            {
-                this.m_shipyard = string.Equals("Shipyard2", this.GetName());
-            }
+			m_rowBoat = string.Equals("Rowboat", GetName());
 
-            this.m_rowBoat = string.Equals("Rowboat", this.GetName());
+			if (!m_rowBoat)
+			{
+				m_rowBoat = string.Equals("Rowboat2", GetName());
+			}
 
-            if (!this.m_rowBoat)
-            {
-                this.m_rowBoat = string.Equals("Rowboat2", this.GetName());
-            }
+			m_clanGate = string.Equals("ClanGate", GetName());
+			m_heroTavern = GetName().StartsWith("HeroTavern", StringComparison.Ordinal);
+			m_forge = string.Equals("Forge", GetName());
+			m_lootCart = GetName().StartsWith("LootCart", StringComparison.Ordinal);
 
-            this.m_clanGate = string.Equals("ClanGate", this.GetName());
-            this.m_heroTavern = this.GetName().StartsWith("HeroTavern", StringComparison.Ordinal);
-            this.m_forge = string.Equals("Forge", this.GetName());
-            this.m_lootCart = this.GetName().StartsWith("LootCart", StringComparison.Ordinal);
+			m_upgradeLevelCount = m_row.GetBiggestArraySize();
+			m_buildCost = new int[m_row.GetBiggestArraySize()];
+			m_buildTime = new int[m_row.GetBiggestArraySize()];
+			m_requiredTownHallLevel = new int[m_row.GetBiggestArraySize()];
 
-            this.m_upgradeLevelCount = this.m_row.GetBiggestArraySize();
-            this.m_buildCost = new int[this.m_row.GetBiggestArraySize()];
-            this.m_buildTime = new int[this.m_row.GetBiggestArraySize()];
-            this.m_requiredTownHallLevel = new int[this.m_row.GetBiggestArraySize()];
+			for (int i = 0; i < m_upgradeLevelCount; i++)
+			{
+				m_requiredTownHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("TownHallLevel", i) - 1, 0);
+				m_buildCost[i] = GetClampedIntegerValue("BuildCost", i);
+				m_buildTime[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
+									  3600 * GetClampedIntegerValue("BuildTimeH", i) +
+									  60 * GetClampedIntegerValue("BuildTimeM", i) +
+									  GetClampedIntegerValue("BuildTimeS", i);
+			}
 
-            for (int i = 0; i < this.m_upgradeLevelCount; i++)
-            {
-                this.m_requiredTownHallLevel[i] = LogicMath.Max(this.GetClampedIntegerValue("TownHallLevel", i) - 1, 0);
-                this.m_buildCost[i] = this.GetClampedIntegerValue("BuildCost", i);
-                this.m_buildTime[i] = 86400 * this.GetClampedIntegerValue("BuildTimeD", i) +
-                                      3600 * this.GetClampedIntegerValue("BuildTimeH", i) +
-                                      60 * this.GetClampedIntegerValue("BuildTimeM", i) +
-                                      this.GetClampedIntegerValue("BuildTimeS", i);
-            }
+			m_buildResourceData = LogicDataTables.GetResourceByName(GetValue("BuildResource", 0), this);
+		}
 
-            this.m_buildResourceData = LogicDataTables.GetResourceByName(this.GetValue("BuildResource", 0), this);
-        }
+		public bool IsShipyard()
+		{
+			return m_shipyard;
+		}
 
-        public bool IsShipyard()
-        {
-            return this.m_shipyard;
-        }
+		public bool IsRowBoat()
+		{
+			return m_rowBoat;
+		}
 
-        public bool IsRowBoat()
-        {
-            return this.m_rowBoat;
-        }
+		public bool IsLootCart()
+		{
+			return m_lootCart;
+		}
 
-        public bool IsLootCart()
-        {
-            return this.m_lootCart;
-        }
+		/// <summary>Builders stand at this object while they upgrade a module of a seasonal defense.</summary>
+		public bool IsSeasonalDefenseUpgradeObject()
+		{
+			return m_seasonalDefenseUpgradeObject;
+		}
 
-        /// <summary>Builders stand at this object while they upgrade a module of a seasonal defense.</summary>
-        public bool IsSeasonalDefenseUpgradeObject()
-        {
-            return this.m_seasonalDefenseUpgradeObject;
-        }
+		/// <summary>Builders stand at this object while they upgrade a hero of the Hero Hall.</summary>
+		public bool IsHeroTavern()
+		{
+			return m_heroTavern;
+		}
 
-        /// <summary>Builders stand at this object while they upgrade a hero of the Hero Hall.</summary>
-        public bool IsHeroTavern()
-        {
-            return this.m_heroTavern;
-        }
+		/// <summary>Builders stand at this object while they work for the forge.</summary>
+		public bool IsForge()
+		{
+			return m_forge;
+		}
 
-        /// <summary>Builders stand at this object while they work for the forge.</summary>
-        public bool IsForge()
-        {
-            return this.m_forge;
-        }
+		public bool IsClanGate()
+		{
+			return m_clanGate;
+		}
 
-        public bool IsClanGate()
-        {
-            return this.m_clanGate;
-        }
+		public int GetBuildTime(int index)
+		{
+			return m_buildTime[index];
+		}
 
-        public int GetBuildTime(int index)
-        {
-            return this.m_buildTime[index];
-        }
+		public int GetBuildCost(int index)
+		{
+			return m_buildCost[index];
+		}
 
-        public int GetBuildCost(int index)
-        {
-            return this.m_buildCost[index];
-        }
+		public int GetRequiredTownHallLevel(int index)
+		{
+			return m_requiredTownHallLevel[index];
+		}
 
-        public int GetRequiredTownHallLevel(int index)
-        {
-            return this.m_requiredTownHallLevel[index];
-        }
+		public int GetUpgradeLevelCount()
+		{
+			return m_upgradeLevelCount;
+		}
 
-        public int GetUpgradeLevelCount()
-        {
-            return this.m_upgradeLevelCount;
-        }
+		public LogicResourceData GetBuildResource()
+		{
+			return m_buildResourceData;
+		}
 
-        public LogicResourceData GetBuildResource()
-        {
-            return this.m_buildResourceData;
-        }
+		public bool IsDisabled()
+		{
+			return m_disabled;
+		}
 
-        public bool IsDisabled()
-        {
-            return this.m_disabled;
-        }
+		public int GetTileX100()
+		{
+			return m_tileX100;
+		}
 
-        public int GetTileX100()
-        {
-            return this.m_tileX100;
-        }
+		public int GetTileY100()
+		{
+			return m_tileY100;
+		}
 
-        public int GetTileY100()
-        {
-            return this.m_tileY100;
-        }
+		public bool IsAutomaticUpgrades()
+		{
+			return m_automaticUpgrades;
+		}
 
-        public bool IsAutomaticUpgrades()
-        {
-            return this.m_automaticUpgrades;
-        }
+		public bool IsRequiresBuilder()
+		{
+			return m_requiresBuilder;
+		}
 
-        public bool IsRequiresBuilder()
-        {
-            return this.m_requiresBuilder;
-        }
+		public LogicEffectData GetPickUpEffect()
+		{
+			return m_pickUpEffect;
+		}
 
-        public LogicEffectData GetPickUpEffect()
-        {
-            return this.m_pickUpEffect;
-        }
+		public int GetAnimX()
+		{
+			return m_animX;
+		}
 
-        public int GetAnimX()
-        {
-            return this.m_animX;
-        }
+		public int GetAnimY()
+		{
+			return m_animY;
+		}
 
-        public int GetAnimY()
-        {
-            return this.m_animY;
-        }
+		public int GetAnimID()
+		{
+			return m_animID;
+		}
 
-        public int GetAnimID()
-        {
-            return this.m_animID;
-        }
+		public int GetAnimDir()
+		{
+			return m_animDir;
+		}
 
-        public int GetAnimDir()
-        {
-            return this.m_animDir;
-        }
+		public int GetGoToStage()
+		{
+			return m_goToStage;
+		}
 
-        public int GetGoToStage()
-        {
-            return this.m_goToStage;
-        }
+		public int GetAnimVisibilityOdds()
+		{
+			return m_animVisibilityOdds;
+		}
 
-        public int GetAnimVisibilityOdds()
-        {
-            return this.m_animVisibilityOdds;
-        }
+		public bool IsHasInfoScreen()
+		{
+			return m_hasInfoScreen;
+		}
 
-        public bool IsHasInfoScreen()
-        {
-            return this.m_hasInfoScreen;
-        }
+		public int GetUnitHousing()
+		{
+			return m_unitHousing;
+		}
 
-        public int GetUnitHousing()
-        {
-            return this.m_unitHousing;
-        }
-
-        public bool IsHousesUnits()
-        {
-            return this.m_housesUnits;
-        }
-    }
+		public bool IsHousesUnits()
+		{
+			return m_housesUnits;
+		}
+	}
 }

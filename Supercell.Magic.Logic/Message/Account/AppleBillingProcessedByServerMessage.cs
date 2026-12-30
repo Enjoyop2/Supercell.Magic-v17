@@ -1,85 +1,85 @@
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Account
 {
-    using Supercell.Magic.Titan.Message;
+	public class AppleBillingProcessedByServerMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 21111;
 
-    public class AppleBillingProcessedByServerMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 21111;
+		private string m_tid;
+		private string m_prodId;
+		private int m_value176;
 
-        private string m_tid;
-        private string m_prodId;
-        private int m_value176;
+		public AppleBillingProcessedByServerMessage() : this(0)
+		{
+			// AppleBillingProcessedByServerMessage.
+		}
 
-        public AppleBillingProcessedByServerMessage() : this(0)
-        {
-            // AppleBillingProcessedByServerMessage.
-        }
+		public AppleBillingProcessedByServerMessage(short messageVersion) : base(messageVersion)
+		{
+			m_tid = string.Empty;
+			m_prodId = string.Empty;
+			m_value176 = -1;
+		}
 
-        public AppleBillingProcessedByServerMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_tid = string.Empty;
-            this.m_prodId = string.Empty;
-            this.m_value176 = -1;
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_tid = m_stream.ReadString(900000) ?? string.Empty;
+			m_prodId = m_stream.ReadString(900000) ?? string.Empty;
+			m_value176 = m_stream.ReadInt();
+		}
 
-            this.m_tid = this.m_stream.ReadString(900000) ?? string.Empty;
-            this.m_prodId = this.m_stream.ReadString(900000) ?? string.Empty;
-            this.m_value176 = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteString(m_tid);
+			m_stream.WriteString(m_prodId);
+			m_stream.WriteInt(m_value176);
+		}
 
-            this.m_stream.WriteString(this.m_tid);
-            this.m_stream.WriteString(this.m_prodId);
-            this.m_stream.WriteInt(this.m_value176);
-        }
+		public override short GetMessageType()
+		{
+			return AppleBillingProcessedByServerMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AppleBillingProcessedByServerMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 1;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 1;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_tid = string.Empty;
+			m_prodId = string.Empty;
+			m_value176 = -1;
+		}
 
-            this.m_tid = string.Empty;
-            this.m_prodId = string.Empty;
-            this.m_value176 = -1;
-        }
+		public int GetValue176() => m_value176;
+		public void SetValue176(int value) => m_value176 = value;
 
-        public int GetValue176() => this.m_value176;
-        public void SetValue176(int value) => this.m_value176 = value;
+		public string GetTID()
+		{
+			return m_tid;
+		}
 
-        public string GetTID()
-        {
-            return this.m_tid;
-        }
+		public void SetTID(string value)
+		{
+			m_tid = value;
+		}
 
-        public void SetTID(string value)
-        {
-            this.m_tid = value;
-        }
+		public string GetProdId()
+		{
+			return m_prodId;
+		}
 
-        public string GetProdId()
-        {
-            return this.m_prodId;
-        }
-
-        public void SetProdId(string value)
-        {
-            this.m_prodId = value;
-        }
-    }
+		public void SetProdId(string value)
+		{
+			m_prodId = value;
+		}
+	}
 }

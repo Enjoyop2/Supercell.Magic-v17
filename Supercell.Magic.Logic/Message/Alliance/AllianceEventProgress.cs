@@ -1,77 +1,78 @@
+using System.Collections.Generic;
+
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
 namespace Supercell.Magic.Logic.Message.Alliance
 {
-    using System.Collections.Generic;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class AllianceEventProgress
+	{
+		private readonly SortedDictionary<long, AllianceEventAvatarContribution> m_value8;
+		private LogicLong m_value48;
+		private int m_value56;
 
-    public class AllianceEventProgress
-    {
-        private readonly SortedDictionary<long, AllianceEventAvatarContribution> m_value8;
-        private LogicLong m_value48;
-        private int m_value56;
+		public AllianceEventProgress()
+		{
+			m_value8 = new SortedDictionary<long, AllianceEventAvatarContribution>();
+		}
 
-        public AllianceEventProgress()
-        {
-            this.m_value8 = new SortedDictionary<long, AllianceEventAvatarContribution>();
-        }
+		public void Decode(ByteStream stream)
+		{
+			m_value56 = stream.ReadVInt();
+			m_value48 = stream.ReadBoolean() ? stream.ReadLong() : null;
 
-        public void Decode(ByteStream stream)
-        {
-            this.m_value56 = stream.ReadVInt();
-            this.m_value48 = stream.ReadBoolean() ? stream.ReadLong() : null;
+			for (int i = stream.ReadVInt(); i > 0; i--)
+			{
+				long key = stream.ReadVLong();
 
-            for (int i = stream.ReadVInt(); i > 0; i--)
-            {
-                long key = stream.ReadVLong();
+				AllianceEventAvatarContribution contribution = new AllianceEventAvatarContribution();
+				contribution.Decode(stream);
+				m_value8[key] = contribution;
+			}
+		}
 
-                AllianceEventAvatarContribution contribution = new AllianceEventAvatarContribution();
-                contribution.Decode(stream);
-                this.m_value8[key] = contribution;
-            }
-        }
+		public void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteVInt(m_value56);
 
-        public void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteVInt(this.m_value56);
+			if (m_value48 != null)
+			{
+				encoder.WriteBoolean(true);
+				encoder.WriteLong(m_value48);
+			}
+			else
+			{
+				encoder.WriteBoolean(false);
+			}
 
-            if (this.m_value48 != null)
-            {
-                encoder.WriteBoolean(true);
-                encoder.WriteLong(this.m_value48);
-            }
-            else
-            {
-                encoder.WriteBoolean(false);
-            }
+			EncodeCustom(encoder);
+		}
 
-            this.EncodeCustom(encoder);
-        }
+		public void EncodeCustom(ChecksumEncoder encoder)
+		{
+			encoder.WriteVInt(m_value8.Count);
 
-        public void EncodeCustom(ChecksumEncoder encoder)
-        {
-            encoder.WriteVInt(this.m_value8.Count);
+			foreach (KeyValuePair<long, AllianceEventAvatarContribution> pair in m_value8)
+			{
+				encoder.WriteVLong(pair.Key);
+				pair.Value.Encode(encoder);
+			}
+		}
 
-            foreach (KeyValuePair<long, AllianceEventAvatarContribution> pair in this.m_value8)
-            {
-                encoder.WriteVLong(pair.Key);
-                pair.Value.Encode(encoder);
-            }
-        }
+		public void Destruct()
+		{
+			m_value48 = null;
+			DestructCustom();
+		}
 
-        public void Destruct()
-        {
-            this.m_value48 = null;
-            this.DestructCustom();
-        }
+		public void DestructCustom()
+		{
+			foreach (AllianceEventAvatarContribution contribution in m_value8.Values)
+			{
+				contribution.Destruct();
+			}
 
-        public void DestructCustom()
-        {
-            foreach (AllianceEventAvatarContribution contribution in this.m_value8.Values)
-            {
-                contribution.Destruct();
-            }
-
-            this.m_value8.Clear();
-        }
-    }
+			m_value8.Clear();
+		}
+	}
 }

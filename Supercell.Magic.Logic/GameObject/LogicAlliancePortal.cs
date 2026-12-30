@@ -1,72 +1,72 @@
-﻿namespace Supercell.Magic.Logic.GameObject
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.GameObject.Component;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Json;
+
+namespace Supercell.Magic.Logic.GameObject
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.GameObject.Component;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Json;
+	public sealed class LogicAlliancePortal : LogicGameObject
+	{
+		public LogicAlliancePortal(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
+		{
+			LogicBunkerComponent bunkerComponent = new LogicBunkerComponent(this, 0);
+			AddComponent(bunkerComponent);
+			bunkerComponent.SetTeam(0);
+			bunkerComponent.SetMode(0);
+		}
 
-    public sealed class LogicAlliancePortal : LogicGameObject
-    {
-        public LogicAlliancePortal(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
-        {
-            LogicBunkerComponent bunkerComponent = new LogicBunkerComponent(this, 0);
-            this.AddComponent(bunkerComponent);
-            bunkerComponent.SetTeam(0);
-            bunkerComponent.SetMode(0);
-        }
+		public LogicAlliancePortalData GetAlliancePortalData()
+		{
+			return (LogicAlliancePortalData)m_data;
+		}
 
-        public LogicAlliancePortalData GetAlliancePortalData()
-        {
-            return (LogicAlliancePortalData) this.m_data;
-        }
+		public override int GetWidthInTiles() => 1;
+		public override int GetHeightInTiles() => 1;
 
-        public override int GetWidthInTiles() => 1;
-        public override int GetHeightInTiles() => 1;
+		public override void Save(LogicJSONObject jsonObject, int villageType)
+		{
+			Debugger.Error("LogicAlliancePortal can't be saved");
+		}
 
-        public override void Save(LogicJSONObject jsonObject, int villageType)
-        {
-            Debugger.Error("LogicAlliancePortal can't be saved");
-        }
+		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
+		{
+			Debugger.Error("LogicAlliancePortal can't be saved");
+		}
 
-        public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
-        {
-            Debugger.Error("LogicAlliancePortal can't be saved");
-        }
+		public override void Load(LogicJSONObject jsonObject)
+		{
+			Debugger.Error("LogicAlliancePortal can't be loaded");
+		}
 
-        public override void Load(LogicJSONObject jsonObject)
-        {
-            Debugger.Error("LogicAlliancePortal can't be loaded");
-        }
+		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
+		{
+			Debugger.Error("LogicAlliancePortal can't be loaded");
+		}
 
-        public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
-        {
-            Debugger.Error("LogicAlliancePortal can't be loaded");
-        }
+		public override void LoadingFinished()
+		{
+			base.LoadingFinished();
 
-        public override void LoadingFinished()
-        {
-            base.LoadingFinished();
+			if (m_listener != null)
+			{
+				m_listener.LoadedFromJSON();
+			}
+		}
 
-            if (this.m_listener != null)
-            {
-                this.m_listener.LoadedFromJSON();
-            }
-        }
+		public override bool ShouldDestruct()
+		{
+			return !m_level.IsInCombatState();
+		}
 
-        public override bool ShouldDestruct()
-        {
-            return !this.m_level.IsInCombatState();
-        }
+		public override bool IsPassable()
+		{
+			return true;
+		}
 
-        public override bool IsPassable()
-        {
-            return true;
-        }
-
-        public override LogicGameObjectType GetGameObjectType()
-        {
-            return LogicGameObjectType.ALLIANCE_PORTAL;
-        }
-    }
+		public override LogicGameObjectType GetGameObjectType()
+		{
+			return LogicGameObjectType.ALLIANCE_PORTAL;
+		}
+	}
 }

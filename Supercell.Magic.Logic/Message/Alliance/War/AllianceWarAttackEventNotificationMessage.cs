@@ -1,65 +1,65 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>
+	/// Game.i64 encode/decode at 0x100cc43d0 / 0x100cc4410.
+	/// Vtable 0x101778ca8 resolves the message type at 0x100cc4478 and the service node at 0x10036b700.
+	/// </summary>
+	public sealed class AllianceWarAttackEventNotificationMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 21000;
 
-    /// <summary>
-    /// Game.i64 encode/decode at 0x100cc43d0 / 0x100cc4410.
-    /// Vtable 0x101778ca8 resolves the message type at 0x100cc4478 and the service node at 0x10036b700.
-    /// </summary>
-    public sealed class AllianceWarAttackEventNotificationMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 21000;
+		private LogicLong m_value144;
+		private long m_value152;
+		private int m_value160;
 
-        private LogicLong m_value144;
-        private long m_value152;
-        private int m_value160;
+		public AllianceWarAttackEventNotificationMessage() : base(0)
+		{
+		}
 
-        public AllianceWarAttackEventNotificationMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_value144 = m_stream.ReadLong();
+			m_value152 = m_stream.ReadLongLong();
+			m_value160 = m_stream.ReadInt();
+		}
 
-            this.m_value144 = this.m_stream.ReadLong();
-            this.m_value152 = this.m_stream.ReadLongLong();
-            this.m_value160 = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteLong(m_value144);
+			m_stream.WriteLongLong(m_value152);
+			m_stream.WriteInt(m_value160);
+		}
 
-            this.m_stream.WriteLong(this.m_value144);
-            this.m_stream.WriteLongLong(this.m_value152);
-            this.m_stream.WriteInt(this.m_value160);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_value144 = null;
+			m_value152 = 0;
+			m_value160 = 0;
+		}
 
-            this.m_value144 = null;
-            this.m_value152 = 0;
-            this.m_value160 = 0;
-        }
+		public LogicLong GetValue144() => m_value144;
 
-        public LogicLong GetValue144() => this.m_value144;
+		public void SetValue144(LogicLong value) => m_value144 = value;
 
-        public void SetValue144(LogicLong value) => this.m_value144 = value;
+		public long GetValue152() => m_value152;
 
-        public long GetValue152() => this.m_value152;
+		public void SetValue152(long value) => m_value152 = value;
 
-        public void SetValue152(long value) => this.m_value152 = value;
+		public int GetValue160() => m_value160;
 
-        public int GetValue160() => this.m_value160;
-
-        public void SetValue160(int value) => this.m_value160 = value;
-    }
+		public void SetValue160(int value) => m_value160 = value;
+	}
 }

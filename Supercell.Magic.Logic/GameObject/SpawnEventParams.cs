@@ -1,117 +1,117 @@
+using Supercell.Magic.Logic.Data;
+
 namespace Supercell.Magic.Logic.GameObject
 {
-    using Supercell.Magic.Logic.Data;
+	/// <summary>v17.360.13 SpawnEventParams: what LogicGameObject::spawnEvent creates and where. Names follow the offsets where the binary has none.</summary>
+	public class SpawnEventParams
+	{
+		private readonly LogicCharacterData m_data;
 
-    /// <summary>v17.360.13 SpawnEventParams: what LogicGameObject::spawnEvent creates and where. Names follow the offsets where the binary has none.</summary>
-    public class SpawnEventParams
-    {
-        private readonly LogicCharacterData m_data;
+		private readonly int m_count;
+		private readonly int m_upgLevel;
 
-        private readonly int m_count;
-        private readonly int m_upgLevel;
+		private int m_shieldTime;
+		private int m_x;
+		private int m_y;
+		private LogicSpecialAbilityData m_specialAbilityData;
+		private int m_specialAbilityLevel;
+		private int m_value44;
+		private bool m_value48;
+		private bool m_value49;
 
-        private int m_shieldTime;
-        private int m_x;
-        private int m_y;
-        private LogicSpecialAbilityData m_specialAbilityData;
-        private int m_specialAbilityLevel;
-        private int m_value44;
-        private bool m_value48;
-        private bool m_value49;
+		public SpawnEventParams(LogicCharacterData data, int count, int upgLevel)
+		{
+			m_data = data;
+			m_count = count;
+			m_upgLevel = upgLevel;
+		}
 
-        public SpawnEventParams(LogicCharacterData data, int count, int upgLevel)
-        {
-            this.m_data = data;
-            this.m_count = count;
-            this.m_upgLevel = upgLevel;
-        }
+		public LogicCharacterData GetData()
+		{
+			return m_data;
+		}
 
-        public LogicCharacterData GetData()
-        {
-            return this.m_data;
-        }
+		public int GetCount()
+		{
+			return m_count;
+		}
 
-        public int GetCount()
-        {
-            return this.m_count;
-        }
+		public int GetUpgradeLevel()
+		{
+			return m_upgLevel;
+		}
 
-        public int GetUpgradeLevel()
-        {
-            return this.m_upgLevel;
-        }
+		public int GetShieldTime()
+		{
+			return m_shieldTime;
+		}
 
-        public int GetShieldTime()
-        {
-            return this.m_shieldTime;
-        }
+		public void SetShieldTime(int value)
+		{
+			m_shieldTime = value;
+		}
 
-        public void SetShieldTime(int value)
-        {
-            this.m_shieldTime = value;
-        }
+		public int GetX()
+		{
+			return m_x;
+		}
 
-        public int GetX()
-        {
-            return this.m_x;
-        }
+		public int GetY()
+		{
+			return m_y;
+		}
 
-        public int GetY()
-        {
-            return this.m_y;
-        }
+		public void SetPosition(int x, int y)
+		{
+			m_x = x;
+			m_y = y;
+		}
 
-        public void SetPosition(int x, int y)
-        {
-            this.m_x = x;
-            this.m_y = y;
-        }
+		public LogicSpecialAbilityData GetSpecialAbilityData()
+		{
+			return m_specialAbilityData;
+		}
 
-        public LogicSpecialAbilityData GetSpecialAbilityData()
-        {
-            return this.m_specialAbilityData;
-        }
+		public int GetSpecialAbilityLevel()
+		{
+			return m_specialAbilityLevel;
+		}
 
-        public int GetSpecialAbilityLevel()
-        {
-            return this.m_specialAbilityLevel;
-        }
+		public void SetSpecialAbility(LogicSpecialAbilityData data, int level)
+		{
+			m_specialAbilityData = data;
+			m_specialAbilityLevel = level;
+		}
 
-        public void SetSpecialAbility(LogicSpecialAbilityData data, int level)
-        {
-            this.m_specialAbilityData = data;
-            this.m_specialAbilityLevel = level;
-        }
+		/// <summary>How the troops are arranged around the spawner.</summary>
+		public int GetValue44()
+		{
+			return m_value44;
+		}
 
-        /// <summary>How the troops are arranged around the spawner.</summary>
-        public int GetValue44()
-        {
-            return this.m_value44;
-        }
+		public void SetValue44(int value)
+		{
+			m_value44 = value;
+		}
 
-        public void SetValue44(int value)
-        {
-            this.m_value44 = value;
-        }
+		public bool GetValue48()
+		{
+			return m_value48;
+		}
 
-        public bool GetValue48()
-        {
-            return this.m_value48;
-        }
+		public void SetValue48(bool value)
+		{
+			m_value48 = value;
+		}
 
-        public void SetValue48(bool value)
-        {
-            this.m_value48 = value;
-        }
+		public bool GetValue49()
+		{
+			return m_value49;
+		}
 
-        public bool GetValue49()
-        {
-            return this.m_value49;
-        }
-
-        public void SetValue49(bool value)
-        {
-            this.m_value49 = value;
-        }
-    }
+		public void SetValue49(bool value)
+		{
+			m_value49 = value;
+		}
+	}
 }

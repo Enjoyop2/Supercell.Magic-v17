@@ -1,3886 +1,3886 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Avatar.Change;
+using Supercell.Magic.Logic.Calendar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.GameObject.Component;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Message.Alliance;
+using Supercell.Magic.Logic.Mode;
+using Supercell.Magic.Logic.Time;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Json;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.GameObject
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Calendar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.GameObject.Component;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Message.Alliance;
-    using Supercell.Magic.Logic.Mode;
-    using Supercell.Magic.Logic.Time;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Json;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
-    using Supercell.Magic.Logic.Avatar.Change;
-
-    public sealed class LogicBuilding : LogicGameObject
-    {
-        private int m_gear;
-        private int m_upgLevel;
-        private int m_direction;
-        private int m_selectedWallTime;
-        private int m_dieTime;
-        private int m_currentMiniLevel = -1;
-        private int m_value512;
-        private int m_value516;
-        private int m_value416;
-        private int m_value520;
-        private int m_value524;
-        private int m_value528;
-
-        private bool m_value348;
-        private bool m_value349;
-        private bool m_value350 = true;
-        private bool m_locked;
-        private bool m_hidden;
-        private bool m_hasAreaOfEffectSpell;
-        private bool m_gearing;
-        private int m_value400; // what the clan has paid for the next level of a Clan Capital building
-        private int m_value404; // the Capital Gold that the attacker gets for this building
-        private bool m_upgrading;
-        internal bool m_upgradingMiniLevel;
-        private bool m_mergeCompleted;
-        private int m_mergeGameObjectId1;
-        private int m_mergeGameObjectId2;
-        private int m_gate; // one bit for each layout in which this wall of the Clan Capital is a gate
-        private int m_gateDraft;
-        private bool m_boostPause;
-        private bool m_value351;
-        private bool m_value352;
-        private bool m_value353;
-
-        private readonly int[] m_weaponMode = new int[LogicLevel.LAYOUT_COUNT];
-        private readonly int[] m_draftWeaponMode = new int[LogicLevel.LAYOUT_COUNT];
-
-        private LogicTimer m_constructionTimer;
-        private LogicTimer m_boostCooldownTimer;
-        private LogicTimer m_boostTimer;
-        private LogicAttackerItemData m_shareHeroCombatData;
-        private LogicSpell m_auraSpell; // 188
-        private LogicSpell m_areaOfEffectSpell; // 160
-        private LogicGameObjectFilter m_filter;
-        private LogicUnitSlot m_reinforcement;
-
-        public LogicBuilding(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-
-            this.m_locked = buildingData.IsLocked();
-            this.m_value351 = true;
-
-            if (buildingData.GetHitpoints(0) > 0)
-            {
-                LogicHitpointComponent hitpointComponent = new LogicHitpointComponent(this, buildingData.GetHitpoints(0), 1);
-                hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(0));
-                this.AddComponent(hitpointComponent);
-            }
-
-            if (buildingData.GetPartsLayout() != null)
-            {
-                this.AddComponent(new LogicBuildingCustomizeComponent(this));
-            }
-
-            if (buildingData == LogicDataTables.GetCapitalHouse())
-            {
-                this.AddComponent(new LogicAllianceMemberHomeComponent(this));
-            }
-
-            LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(0);
-
-            if (buildingData.IsHeroTavern())
-            {
-                this.AddComponent(new LogicHeroTavernComponent(this));
-            }
-
-            if (buildingData.GetHeroData() != null && buildingData.IsHeroBarrack())
-            {
-                LogicHeroBaseComponent heroBaseComponent = new LogicHeroBaseComponent(this, buildingData.GetHeroData());
-
-                this.AddComponent(heroBaseComponent);
-
-                if (buildingData.GetShareHeroCombatData())
-                {
-                    attackerItemData = this.GetSharedHeroCombatData(0);
-                    heroBaseComponent.SetSharedHeroCombatData(true);
-                }
-            }
-
-            if (buildingData.IsLaboratory() || buildingData.IsPetShop())
-            {
-                LogicUnitUpgradeComponent unitUpgradeComponent = new LogicUnitUpgradeComponent(this);
-                unitUpgradeComponent.SetEnabled(false);
-                this.AddComponent(unitUpgradeComponent);
-            }
-
-            if (buildingData.GetArmySlotType() != LogicArmySlotType.NONE)
-            {
-                LogicVillage2UnitComponent village2UnitComponent = new LogicVillage2UnitComponent(this);
-                village2UnitComponent.SetEnabled(false);
-                this.AddComponent(village2UnitComponent);
-            }
-
-            if (buildingData.GetUnitProduction(0) > 0)
-            {
-                LogicUnitProductionComponent unitProductionComponent = new LogicUnitProductionComponent(this);
-                unitProductionComponent.SetEnabled(false);
-                this.AddComponent(unitProductionComponent);
-            }
-
-            if (buildingData.HasCombatStorageCapacity(0))
-            {
-                if (buildingData.IsAllianceCastle())
-                {
-                    this.AddComponent(new LogicBunkerComponent(this, 0));
-                }
-                else
-                {
-                    this.AddComponent(new LogicUnitStorageComponent(this, 0));
-                }
-            }
-
-            if (attackerItemData.GetDamage(0) > 0 ||
-                attackerItemData.GetDamage2() > 0 ||
-                buildingData.GetAreaOfEffectSpell() != null ||
-                attackerItemData.GetShockwavePushStrength() > 0 ||
-                attackerItemData.GetHitSpell() != null ||
-                buildingData.GetSpellOnNearbyDamage() != null ||
-                buildingData.IsSeasonalDefense())
-            {
-                LogicCombatComponent combatComponent = new LogicCombatComponent(this);
-
-                combatComponent.SetData(attackerItemData, 100);
-                combatComponent.SetEnabled(buildingData.IsSeasonalDefense());
-
-                this.AddComponent(combatComponent);
-            }
-
-            if (buildingData.GetProduceResource() != null)
-            {
-                LogicResourceProductionComponent resourceProductionComponent = new LogicResourceProductionComponent(this, buildingData.GetProduceResource());
-                resourceProductionComponent.SetEnabled(false);
-                this.AddComponent(resourceProductionComponent);
-            }
-
-            if (buildingData.StoresResources())
-            {
-                if (buildingData.IsAllianceCastle())
-                {
-                    this.AddComponent(new LogicWarResourceStorageComponent(this));
-                }
-                else
-                {
-                    this.AddComponent(new LogicResourceStorageComponent(this));
-                }
-            }
-
-            this.AddComponent(new LogicLayoutComponent(this));
-
-            if (buildingData.IsSeasonalDefense())
-            {
-                this.AddComponent(new LogicSpecialAbilityComponent(this));
-                this.AddComponent(new LogicSeasonalDefenseComponent(this));
-            }
-
-            this.InitHidden(buildingData);
-
-            if (buildingData.GetAreaOfEffectSpell() != null && this.m_level.IsInCombatState())
-            {
-                this.m_hasAreaOfEffectSpell = true;
-
-                if (this.m_filter == null)
-                {
-                    this.m_filter = new LogicGameObjectFilter();
-                    this.m_filter.AddGameObjectType(LogicGameObjectType.CHARACTER);
-                    this.m_filter.PassEnemyOnly(this);
-                    this.m_filter.SetValue26(true);
-                }
-            }
-
-            if (buildingData.GetSpellOnNearbyDamage() != null && this.m_level.IsInCombatState())
-            {
-                this.m_value352 = true;
-                this.m_value416 = this.GetCombatComponentData().GetAttackSpeed();
-            }
-
-            this.RefreshWeapon(false);
-        }
-
-        /// <summary>A projectile that will pull its target is on its way.</summary>
-        public void SetValue348(bool value)
-        {
-            this.m_value348 = value;
-        }
-
-        /// <summary>A projectile is pulling its target.</summary>
-        public void SetValue349(bool value)
-        {
-            this.m_value349 = value;
-        }
-
-        public void SetValue350(bool value)
-        {
-            this.m_value350 = value;
-        }
-
-        /// <summary>The event resource that an attack can take from the building.</summary>
-        public int GetValue512()
-        {
-            return this.m_value512;
-        }
-
-        /// <summary>What is left of GetValue512.</summary>
-        public int GetValue516()
-        {
-            return this.m_value516;
-        }
-
-        public void SetValue516(int value)
-        {
-            this.m_value516 = value;
-        }
-
-        /// <summary>The direction in thousandths of a degree.</summary>
-        public void SetDirection(int value)
-        {
-            this.m_direction = value;
-        }
-
-        public LogicBuildingData GetBuildingData()
-        {
-            return (LogicBuildingData) this.m_data;
-        }
-
-        /// <summary>Gives the building the weapon that it uses in the current layout, or else the one of its level.</summary>
-        public void RefreshWeapon(bool refreshCombat)
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-            LogicWeaponData weaponData;
-            int layoutId = this.m_level.GetLayoutIndex();
-
-            if (this.m_weaponMode[layoutId] != 0)
-            {
-                weaponData = (LogicWeaponData) LogicDataTables.GetDataById(this.m_weaponMode[layoutId], LogicDataType.WEAPON);
-            }
-            else if (buildingData.GetDefaultWeaponMode() != null)
-            {
-                weaponData = buildingData.GetDefaultWeaponMode();
-                this.m_weaponMode[layoutId] = weaponData.GetGlobalID();
-                this.m_draftWeaponMode[layoutId] = weaponData.GetGlobalID();
-            }
-            else
-            {
-                weaponData = buildingData.GetWeaponData(this.m_upgLevel);
-
-                if (weaponData == null)
-                {
-                    this.RemoveComponent(LogicComponentType.WEAPON);
-                    return;
-                }
-            }
-
-            if (weaponData == null)
-            {
-                this.RemoveComponent(LogicComponentType.WEAPON);
-            }
-            else if (this.GetWeaponComponent()?.GetWeaponData() != weaponData)
-            {
-                this.RemoveComponent(LogicComponentType.WEAPON);
-                this.AddComponent(new LogicWeaponComponent(this, weaponData));
-            }
-
-            LogicCombatComponent combatComponent = this.GetCombatComponent(false);
-
-            if (refreshCombat && combatComponent != null)
-            {
-                combatComponent.SetEnabled(!this.IsConstructing());
-
-                LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(this.m_upgLevel);
-                LogicHeroData heroData = this.GetHeroBaseComponent()?.GetHeroData();
-
-                if (heroData != null && buildingData.GetShareHeroCombatData())
-                {
-                    attackerItemData = this.GetSharedHeroCombatData(this.m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(heroData));
-                }
-
-                combatComponent.SetData(this.ApplyWeaponToCombatData(attackerItemData), 100);
-            }
-        }
-
-        // LogicBuilding::getExportWeaponModeName (0x100AEC154).
-        public string GetExportWeaponModeName(int layoutId, bool draftMode)
-        {
-            int mode = this.GetWeaponMode(layoutId, draftMode);
-            LogicWeaponComponentData data = mode != 0
-                ? ((LogicWeaponData) LogicDataTables.GetDataById(mode)).GetComponentData(this.m_upgLevel)
-                : this.GetWeaponComponent().GetWeaponComponentData();
-
-            return data.GetExportName();
-        }
-
-        public int GetWeaponMode(int layoutId, bool draftMode)
-        {
-            return draftMode ? this.m_draftWeaponMode[layoutId] : this.m_weaponMode[layoutId];
-        }
-
-        public void SetWeaponMode(int index, int layoutId, bool draftMode)
-        {
-            if (index >= 0 && index <= this.m_upgLevel)
-            {
-                int id = this.GetBuildingData().GetUnlockedWeaponMode(index).GetGlobalID();
-
-                if (draftMode)
-                {
-                    this.m_draftWeaponMode[layoutId] = id;
-                }
-                else
-                {
-                    this.m_weaponMode[layoutId] = id;
-                }
-
-                this.RefreshWeapon(true);
-            }
-        }
-
-        public void SetWeaponModeWithID(int id, int layoutId, bool draftMode)
-        {
-            if (draftMode)
-            {
-                this.m_draftWeaponMode[layoutId] = id;
-            }
-            else
-            {
-                this.m_weaponMode[layoutId] = id;
-            }
-
-            this.RefreshWeapon(false);
-        }
-
-        /// <summary>The building does not shoot while its weapon is upgraded.</summary>
-        public override void OnWeaponUpgradeStarted()
-        {
-            this.GetCombatComponent(false)?.SetEnabled(false);
-        }
-
-        public override void OnWeaponUpgradeFinished()
-        {
-            LogicCombatComponent combatComponent = this.GetCombatComponent(false);
-
-            if (combatComponent != null)
-            {
-                LogicBuildingData buildingData = this.GetBuildingData();
-
-                combatComponent.SetEnabled(!this.IsConstructing());
-
-                LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(this.m_upgLevel);
-                LogicHeroData heroData = this.GetHeroBaseComponent()?.GetHeroData();
-
-                if (heroData != null && buildingData.GetShareHeroCombatData())
-                {
-                    attackerItemData = this.GetSharedHeroCombatData(this.m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(heroData));
-                }
-
-                combatComponent.SetData(this.ApplyWeaponToCombatData(attackerItemData), 100);
-            }
-        }
-
-        private void SaveWeaponModes(LogicJSONObject jsonObject, int[] weaponMode, bool draftMode)
-        {
-            for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
-            {
-                if (weaponMode[i] != 0 && !this.m_level.IsLayoutLocked(i))
-                {
-                    jsonObject.Put(LogicWeaponComponent.GetModeVariableName(i, draftMode), new LogicJSONNumber(weaponMode[i]));
-                }
-            }
-        }
-
-        private void LoadWeaponModes(LogicJSONObject jsonObject)
-        {
-            LogicWeaponData defaultWeaponMode = this.GetBuildingData().GetDefaultWeaponMode();
-
-            for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
-            {
-                int weaponMode = jsonObject.GetJSONNumber(LogicWeaponComponent.GetModeVariableName(i, false))?.GetIntValue() ?? 0;
-                int draftWeaponMode = jsonObject.GetJSONNumber(LogicWeaponComponent.GetModeVariableName(i, true))?.GetIntValue() ?? 0;
-
-                if (weaponMode != 0)
-                {
-                    this.m_weaponMode[i] = weaponMode;
-                }
-                else if (this.m_weaponMode[i] == 0 && defaultWeaponMode != null)
-                {
-                    this.m_weaponMode[i] = defaultWeaponMode.GetGlobalID();
-                }
-
-                if (draftWeaponMode != 0)
-                {
-                    this.m_draftWeaponMode[i] = draftWeaponMode;
-                }
-                else if (this.m_draftWeaponMode[i] == 0 && defaultWeaponMode != null)
-                {
-                    this.m_draftWeaponMode[i] = this.m_weaponMode[i];
-                }
-            }
-        }
-
-        public void InitHidden(LogicBuildingData data)
-        {
-            if (data.IsHidden())
-            {
-                if (this.m_level.IsInCombatState() || this.m_level.IsCapitalScout())
-                {
-                    this.m_hidden = true;
-
-                    if (this.m_filter == null)
-                    {
-                        this.m_filter = new LogicGameObjectFilter();
-                        this.m_filter.AddGameObjectType(LogicGameObjectType.CHARACTER);
-                        this.m_filter.PassEnemyOnly(this);
-                        this.m_filter.SetValue26(true);
-                    }
-                }
-            }
-        }
-
-        public LogicUnitProductionComponent GetUnitProductionComponent()
-        {
-            return (LogicUnitProductionComponent) this.GetComponent(LogicComponentType.UNIT_PRODUCTION);
-        }
-
-        public LogicUnitStorageComponent GetUnitStorageComponent()
-        {
-            return (LogicUnitStorageComponent) this.GetComponent(LogicComponentType.UNIT_STORAGE);
-        }
-
-        public LogicResourceStorageComponent GetResourceStorageComponentComponent()
-        {
-            return (LogicResourceStorageComponent) this.GetComponent(LogicComponentType.RESOURCE_STORAGE);
-        }
-
-        public LogicHeroTavernComponent GetHeroTavernComponent()
-        {
-            return (LogicHeroTavernComponent) this.GetComponent(LogicComponentType.HERO_TAVERN);
-        }
-
-        public LogicUnitUpgradeComponent GetUnitUpgradeComponent()
-        {
-            return (LogicUnitUpgradeComponent) this.GetComponent(LogicComponentType.UNIT_UPGRADE);
-        }
-
-        public LogicWarResourceStorageComponent GetWarResourceStorageComponent()
-        {
-            return (LogicWarResourceStorageComponent) this.GetComponent(LogicComponentType.WAR_RESOURCE_STORAGE);
-        }
-
-        public LogicVillage2UnitComponent GetVillage2UnitComponent(bool enabledOnly)
-        {
-            return (LogicVillage2UnitComponent) this.GetComponent(LogicComponentType.VILLAGE2_UNIT, enabledOnly);
-        }
-
-        public LogicVillage2UnitComponent GetVillage2UnitComponent()
-        {
-            return (LogicVillage2UnitComponent) this.GetComponent(LogicComponentType.VILLAGE2_UNIT);
-        }
-
-        public LogicTimer GetConstructionTimer()
-        {
-            return this.m_constructionTimer;
-        }
-
-        public int GetRemainingConstructionTime()
-        {
-            if (this.m_constructionTimer != null)
-            {
-                return this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-            }
-
-            return 0;
-        }
-
-        public int GetRemainingConstructionTimeMS()
-        {
-            if (this.m_constructionTimer != null)
-            {
-                return this.m_constructionTimer.GetRemainingMS(this.m_level.GetLogicTime());
-            }
-
-            return 0;
-        }
-
-        public int GetRemainingBoostCooldownTime()
-        {
-            if (this.m_boostCooldownTimer != null)
-            {
-                return this.m_boostCooldownTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-            }
-
-            return 0;
-        }
-
-        public int GetGearLevel()
-        {
-            return this.m_gear;
-        }
-
-        public void SetGearLevel(int value)
-        {
-            this.m_gear = value;
-        }
-
-        public LogicAttackerItemData GetAttackerItemData()
-        {
-            return this.GetBuildingData().GetAttackerItemData(this.m_upgLevel);
-        }
-
-        public override int GetRemainingBoostTime()
-        {
-            if (this.m_boostTimer != null)
-            {
-                return this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-            }
-
-            return 0;
-        }
-
-        public override int GetMaxFastForwardTime()
-        {
-            if (this.m_constructionTimer != null && !LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
-            {
-                return LogicMath.Max(this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime()), 1);
-            }
-
-            LogicUnitProductionComponent unitProductionComponent = this.GetUnitProductionComponent();
-            int boostTime = this.m_boostPause ? 0 : this.GetRemainingBoostTime();
-
-            if (unitProductionComponent != null && unitProductionComponent.GetCurrentlyTrainedUnit() != null)
-            {
-                if (unitProductionComponent.IsWaitingForSpace())
-                {
-                    return -1;
-                }
-
-                int remainingSecs = unitProductionComponent.GetRemainingSeconds();
-
-                if (boostTime >= 1)
-                {
-                    return LogicMath.Min(LogicMath.Max(remainingSecs / this.GetBoostMultiplier(), 1), boostTime);
-                }
-
-                return LogicMath.Max(remainingSecs, 1);
-            }
-
-            if (this.GetBuildingData().IsClockTower() && boostTime >= 1)
-            {
-                return boostTime;
-            }
-
-            return -1;
-        }
-
-        public int GetMaxBoostTime()
-        {
-            if (this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
-            {
-                return LogicDataTables.GetGlobals().GetResourceProductionBoostSecs();
-            }
-
-            if (this.GetComponent(LogicComponentType.UNIT_PRODUCTION) != null)
-            {
-                if (this.GetUnitProductionComponent().GetProductionType() == 0)
-                {
-                    return LogicDataTables.GetGlobals().GetBarracksBoostSecs();
-                }
-
-                return LogicDataTables.GetGlobals().GetSpellFactoryBoostSecs();
-            }
-
-            if (this.GetComponent(LogicComponentType.HERO_BASE) != null)
-            {
-                LogicHeroBaseComponent heroBaseComponent = (LogicHeroBaseComponent) this.GetComponent(LogicComponentType.HERO_BASE);
-
-                if (!heroBaseComponent.IsUpgrading() || this.m_level.CanHeroBeUsedWhileUpgrading(heroBaseComponent.GetHeroData()))
-                {
-                    return LogicDataTables.GetGlobals().GetHeroRestBoostSecs();
-                }
-            }
-
-            if (this.GetBuildingData().IsClockTower())
-            {
-                return LogicDataTables.GetGlobals().GetClockTowerBoostSecs(this.m_upgLevel);
-            }
-
-            if (this.GetBuildingData().IsWorkerBuilding())
-            {
-                return LogicDataTables.GetGlobals().GetBuildersBoosterSecs();
-            }
-
-            if (this.GetBuildingData().IsLaboratory())
-            {
-                return LogicDataTables.GetGlobals().GetLaboratoryBoosterSecs();
-            }
-
-            if (this.GetBuildingData().IsPetShop())
-            {
-                return LogicDataTables.GetGlobals().GetPetShopBoosterSecs();
-            }
-
-            if (this.GetBuildingData().IsHeroTavern())
-            {
-                return LogicDataTables.GetGlobals().GetHeroRestBoostSecs();
-            }
-
-            return 0;
-        }
-
-        /// <summary>What the building makes now. v17.360.13 LogicBuilding::getResourcePer100Hours (0x100AE4218), whose other types are for the upgrade screen.</summary>
-        public int GetResourcePer100Hours()
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-            int resourcePer100Hours = buildingData.GetResourcePer100Hours(this.m_upgLevel);
-
-            if (this.m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
-            {
-                resourcePer100Hours += buildingData.GetMiniLevelData().GetResourcePer100Hours(this.m_currentMiniLevel);
-            }
-
-            return LogicResourceFestEventUtil.ApplyResourceFestBonus(this, resourcePer100Hours);
-        }
-
-        /// <summary>What the building holds now before it stops. v17.360.13 LogicBuilding::getResourceMax (0x100AE4308).</summary>
-        public int GetResourceMax()
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-            int resourceMax = buildingData.GetResourceMax(this.m_upgLevel);
-
-            if (this.m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
-            {
-                resourceMax += buildingData.GetMiniLevelData().GetResourceMax(this.m_currentMiniLevel);
-            }
-
-            return LogicResourceFestEventUtil.ApplyResourceFestBonus(this, resourceMax);
-        }
-
-        public override void DeathEvent()
-        {
-            base.DeathEvent();
-
-            LogicBuildingData data = this.GetBuildingData();
-            LogicAvatar visitorAvatar = this.m_level.GetVisitorAvatar();
-
-            if (this.IsCapitalObject() && this.m_value404 >= 1 && (this.m_level.GetMatchType() == 12 || this.m_level.GetMatchType() == 13))
-            {
-                LogicResourceData capitalResourceData = LogicDataTables.GetCapitalResourceData();
-
-                this.m_level.GetBattleLog().IncreaseStolenResourceCount(capitalResourceData, this.m_value404, 0);
-                this.m_listener?.ResourcesCollected(capitalResourceData, this.m_value404, true);
-
-                if (visitorAvatar.IsClientAvatar())
-                {
-                    int freeSpace = visitorAvatar.GetUnusedResourceCap(capitalResourceData);
-
-                    if (freeSpace >= 1)
-                    {
-                        ((LogicClientAvatar) visitorAvatar).AddCapitalResource(LogicMath.Min(freeSpace, this.m_value404));
-                    }
-                }
-
-                LogicAvatar homeOwnerAvatar = this.m_level.GetHomeOwnerAvatar();
-
-                if (homeOwnerAvatar != null && homeOwnerAvatar.IsNpcAvatar())
-                {
-                    visitorAvatar.CommodityCountChangeHelper(1, ((LogicNpcAvatar) homeOwnerAvatar).GetNpcData(), this.m_value404);
-                }
-            }
-
-            this.m_level.GetBattleLog().IncrementDestroyedBuildingCount(this, this.m_upgLevel);
-            this.GetTileMap().OnGameObjectDestroyed(this);
-
-            if (LogicNpcAvatar.GetTrainerAvatar(this.m_level.GetHomeOwnerAvatar()) == null)
-            {
-                int destructionXP = data.GetDestructionXP(this.m_upgLevel);
-
-                visitorAvatar.XpGainHelper(destructionXP);
-                this.m_listener?.XpGained(destructionXP);
-            }
-
-            this.SpawnUnitsFromBuilding(this.m_level.GetCalendar().GetSpawnUnitFromBuildingConf(this));
-
-            LogicCombatComponent combatComponent = this.GetCombatComponent();
-            LogicCombatItemData reinforcementData = this.m_reinforcement != null ? (LogicCombatItemData) this.m_reinforcement.GetData() : null;
-
-            bool spellReinforcement = reinforcementData != null && reinforcementData.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL;
-            int troopCount = this.m_value528;
-            int shieldTime = 0;
-
-            if (combatComponent != null && combatComponent.UsesAmmo() && combatComponent.GetSpawnOnAttack() &&
-                combatComponent.GetAttackerItemData().GetSummonTroopCount() >= 1)
-            {
-                troopCount += combatComponent.GetAttackerItemData().GetSummonTroopCount() *
-                              (combatComponent.GetAmmoCount() - combatComponent.GetAttackerItemData().GetAmmoCount());
-                shieldTime = 500;
-            }
-
-            if (troopCount > 0 || reinforcementData != null && !spellReinforcement && !data.GetDefenceTroopDynamic())
-            {
-                if (reinforcementData != null && !spellReinforcement)
-                {
-                    this.SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, (LogicCharacterData) reinforcementData, this.m_reinforcement.GetCount(),
-                                                                                   this.m_reinforcement.GetLevel(), shieldTime, false, 0));
-                }
-                else
-                {
-                    this.SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, data.GetSecondaryTroopLvl(this.m_upgLevel) - 1,
-                                                                                   shieldTime, false, 0));
-                }
-            }
-
-            if (this.m_value520 == 1)
-            {
-                visitorAvatar.SetVariableById(145, visitorAvatar.GetVariableById(145) + 1);
-                visitorAvatar.SetVariableById(150, visitorAvatar.GetVariableById(150) + 1);
-            }
-
-            if (spellReinforcement)
-            {
-                LogicSpell spell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(reinforcementData, this.m_level, this.m_villageType, this.m_stage);
-
-                spell.SetUpgradeLevel(LogicMath.Clamp(this.m_reinforcement.GetLevel(), 0, reinforcementData.GetUpgradeLevelCount() - 1));
-                spell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-                spell.SetDirection(this.m_direction / 1000);
-                spell.SetTeam(0);
-
-                this.GetGameObjectManager().AddGameObject(spell, -1);
-            }
-
-            this.m_listener?.RefreshState();
-        }
-
-        /// <summary>The index of the last finished mini level, or -1.</summary>
-        public int GetMiniLevel()
-        {
-            return this.m_currentMiniLevel;
-        }
-
-        public void SetMiniLevel(int level)
-        {
-            this.m_currentMiniLevel = level;
-        }
-
-        public int GetValue404()
-        {
-            return this.m_value404;
-        }
-
-        public void SetValue404(int count)
-        {
-            this.m_value404 = count;
-        }
-
-        public bool IsConstructing()
-        {
-            return this.m_constructionTimer != null || this.m_value400 > 0;
-        }
-
-        public bool IsUpgrading()
-        {
-            return this.IsConstructing() && (this.m_upgrading || this.m_upgradingMiniLevel);
-        }
-
-        public bool IsGearing()
-        {
-            return this.m_constructionTimer != null && this.m_gearing;
-        }
-
-        public bool IsUpgradingAnything()
-        {
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-            return this.IsUpgrading() || weaponComponent != null && weaponComponent.IsUpgrading();
-        }
-
-        public bool IsLocked()
-        {
-            return this.m_locked;
-        }
-
-        public void SetLocked(bool locked)
-        {
-            this.m_locked = locked;
-        }
-
-        public void Lock()
-        {
-            this.m_locked = true;
-            this.SetUpgradeLevel(0);
-        }
-
-        public override bool IsBuilding()
-        {
-            return true;
-        }
-
-        public override bool IsBoostPaused()
-        {
-            return this.m_boostPause;
-        }
-
-        public void SetBoostPause(bool state)
-        {
-            this.m_boostPause = state;
-        }
-
-        public int GetUpgradeLevel()
-        {
-            return this.m_upgLevel;
-        }
-
-        public override bool IsWall()
-        {
-            return this.GetBuildingData().IsWall();
-        }
-
-        public override bool IsPassable()
-        {
-            if (!LogicDataTables.GetGlobals().RemoveUntriggeredTesla() || !this.GetBuildingData().IsHidden())
-            {
-                int state = this.m_level.GetState();
-
-                if (state != 1 && state != 4)
-                {
-                    LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-
-                    if (hitpointComponent != null && hitpointComponent.GetHitpoints() <= 0)
-                    {
-                        return true;
-                    }
-                }
-
-                return false;
-            }
-
-            return true;
-        }
-
-        public bool IsConnectedWall()
-        {
-            if (this.IsWall())
-            {
-                int connectedCount = 0;
-                int tileX = this.GetTileX();
-                int tileY = this.GetTileY();
-
-                for (int i = -1; i < 2; i++)
-                {
-                    for (int j = -1; j < 2; j++)
-                    {
-                        if ((i | j) != 0)
-                        {
-                            LogicTile tile = this.GetTileMap().GetTile(tileX + i, tileY + j);
-
-                            if (tile != null)
-                            {
-                                if (tile.IsFullyNotPassable())
-                                {
-                                    connectedCount += 1;
-                                }
-                                else
-                                {
-                                    for (int k = 0; k < tile.GetGameObjectCount(); k++)
-                                    {
-                                        if (tile.GetGameObject(k).IsWall())
-                                        {
-                                            connectedCount += 1;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                return connectedCount >= 2 && connectedCount <= 7;
-            }
-
-            return false;
-        }
-
-        public override int GetWidthInTiles()
-        {
-            return this.GetBuildingData().GetWidth();
-        }
-
-        public override int GetHeightInTiles()
-        {
-            return this.GetBuildingData().GetHeight();
-        }
-
-        public override int PassableSubtilesAtEdge()
-        {
-            if (!this.IsWall())
-            {
-                return LogicMath.Max(1, this.GetBuildingData().GetWidth() - this.GetBuildingData().GetBuildingW());
-            }
-
-            return 0;
-        }
-
-        public override int PathFinderCost()
-        {
-            if (this.IsWall() && this.IsAlive())
-            {
-                LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-
-                if (hitpointComponent != null)
-                {
-                    if (this.GetSpellTimer() <= 0)
-                    {
-                        int hp = hitpointComponent.GetHitpoints() / 100;
-                        int maxHp = hitpointComponent.GetMaxHitpoints() / 100;
-                        int wallCostBase = LogicDataTables.GetGlobals().GetWallCostBase();
-                        int hpMultiplier = 4000 - wallCostBase;
-
-                        if (this.m_selectedWallTime > 0)
-                        {
-                            hpMultiplier = (3 * hpMultiplier) >> 2;
-                        }
-
-                        return wallCostBase + this.Rand(0) % 256 + hp * hpMultiplier / maxHp;
-                    }
-
-                    return 100;
-                }
-            }
-
-            return 0;
-        }
-
-        public override void Destruct()
-        {
-            base.Destruct();
-
-            if (this.m_areaOfEffectSpell != null)
-            {
-                this.m_areaOfEffectSpell.SetValue324(true);
-                this.m_areaOfEffectSpell = null;
-            }
-
-            this.m_shareHeroCombatData = null;
-            this.m_auraSpell = null;
-            this.m_reinforcement = null;
-
-            if (this.m_filter != null)
-            {
-                this.m_filter.Destruct();
-                this.m_filter = null;
-            }
-
-            if (this.m_constructionTimer != null)
-            {
-                this.m_constructionTimer.Destruct();
-                this.m_constructionTimer = null;
-            }
-
-            if (this.m_boostCooldownTimer != null)
-            {
-                this.m_boostCooldownTimer.Destruct();
-                this.m_boostCooldownTimer = null;
-            }
-
-            if (this.m_boostTimer != null)
-            {
-                this.m_boostTimer.Destruct();
-                this.m_boostTimer = null;
-            }
-        }
-
-        public override void Tick()
-        {
-            base.Tick();
-
-            if (this.m_selectedWallTime > 0)
-            {
-                this.m_selectedWallTime = LogicMath.Max(this.m_selectedWallTime - 64, 0);
-
-                if (this.m_selectedWallTime == 0)
-                {
-                    this.RefreshPassable();
-                }
-            }
-
-            if (this.m_constructionTimer != null)
-            {
-                LogicGamePlayUtil.ApplyClockTowerBoostToTimer(this.m_constructionTimer, this.m_level, this.m_villageType);
-                LogicGamePlayUtil.ApplyBuilderBoostToTimer(this.m_constructionTimer, this.m_level, this.m_villageType);
-                LogicGamePlayUtil.ApplyBuilderApprenticeBoostToTimer(this.m_constructionTimer, this.m_level, this.m_globalId, this.m_villageType, -1);
-
-                if (this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime()) <= 0)
-                {
-                    this.FinishConstruction(false, true);
-                }
-            }
-
-            if (this.m_boostTimer != null)
-            {
-                if (this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime()) <= 0)
-                {
-                    this.m_boostTimer.Destruct();
-                    this.m_boostTimer = null;
-
-                    if (this.m_listener != null)
-                    {
-                        this.m_listener.RefreshState();
-                    }
-                }
-            }
-
-            LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-
-            if (hitpointComponent != null)
-            {
-                if (this.m_level.GetState() == 1)
-                {
-                    hitpointComponent.EnableRegeneration(true);
-                }
-                else if (this.m_level.GetState() == 4 && !this.m_level.IsCapitalScout() && hitpointComponent.GetHitpoints() < hitpointComponent.GetMaxHitpoints())
-                {
-                    hitpointComponent.SetHitpoints(hitpointComponent.GetMaxHitpoints());
-                    this.m_listener?.RefreshState();
-                }
-            }
-
-            if (this.m_level.IsInCombatState())
-            {
-                if (this.m_hidden)
-                {
-                    this.UpdateHidden();
-                }
-
-                if (this.m_hasAreaOfEffectSpell)
-                {
-                    this.UpdateAoe();
-                }
-
-                if (this.m_value352)
-                {
-                    this.UpdateSpellOnNearbyDamage();
-                }
-
-                LogicBuildingData data = this.GetBuildingData();
-
-                if (this.IsAlive())
-                {
-                    if (data.GetSpawnTimer() >= 1 && this.m_value528 >= 1)
-                    {
-                        int unitTypes = LogicBunkerComponent.HasUnitsInsideRadius(7680, this.GetMidX(), this.GetMidY(),
-                                                                                  this.m_level.GetGameObjectManager().GetGameObjects(LogicGameObjectType.CHARACTER));
-                        int troopLevel = data.GetSecondaryTroopLvl(this.m_upgLevel) - 1;
-
-                        LogicAttackerItemData troopAttackerItemData = data.GetSecondaryTroop().GetAttackerItemData(troopLevel);
-
-                        if (troopAttackerItemData.GetTrackAirTargets(false) && (unitTypes & 2) != 0 ||
-                            troopAttackerItemData.GetTrackGroundTargets(false) && (unitTypes & 1) != 0)
-                        {
-                            this.m_value524 += this.ScaleValueWithFreeze(64);
-
-                            if (this.m_value524 > data.GetSpawnTimer())
-                            {
-                                LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-                                int troopCount = LogicMath.Min(this.m_value528,
-                                                               combatComponent != null ? LogicMath.Max(combatComponent.GetAttackerItemData().GetSummonTroopCount(), 1) : 1);
-
-                                this.m_value524 = 0;
-                                this.m_value528 -= troopCount;
-                                this.SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, troopLevel, 1000, false, 0));
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-                    LogicWeaponComponentData weaponComponentData = weaponComponent?.GetWeaponComponentData();
-
-                    bool functional = !this.IsConstructing() && (weaponComponent == null || !weaponComponent.IsUpgrading());
-                    int prevDieTime = this.m_dieTime;
-
-                    if (prevDieTime == 0 && hitpointComponent != null && functional && weaponComponentData != null && weaponComponentData.GetAttackCenterOnDeath())
-                    {
-                        this.GetCombatComponent()?.ForceHitSelf();
-                    }
-
-                    this.m_dieTime += 64;
-
-                    if (hitpointComponent != null && functional)
-                    {
-                        int dieDamageDelay = weaponComponentData != null ? weaponComponentData.GetDieDamageDelay() : data.GetDieDamageDelay();
-
-                        if (dieDamageDelay >= prevDieTime && dieDamageDelay < this.m_dieTime)
-                        {
-                            int dieDamage = weaponComponentData != null ? weaponComponentData.GetDieDamage() : data.GetDieDamage(this.m_upgLevel);
-                            int dieDamageRadius = weaponComponentData != null ? weaponComponentData.GetDieDamageRadius() : data.GetDieDamageRadius();
-
-                            if (dieDamage >= 1 && dieDamageRadius >= 1)
-                            {
-                                LogicAttackerItemData attackerItemData = this.GetCombatComponent()?.GetAttackerItemData();
-
-                                int targetType = 2;
-
-                                if (attackerItemData != null)
-                                {
-                                    if (!attackerItemData.GetTrackAirTargets(false))
-                                    {
-                                        targetType = 1;
-                                    }
-                                    else if (!attackerItemData.GetTrackGroundTargets(false))
-                                    {
-                                        targetType = 0;
-                                    }
-                                }
-
-                                this.m_level.AreaDamage(0, this.GetMidX(), this.GetMidY(), dieDamageRadius, dieDamage, null, 0, null, hitpointComponent.GetTeam(), null, targetType,
-                                                        0, 0, 0, 0, false, 100, 0, this, 100, 0, 0, 0, false);
-
-                                // LogicBuilding::tick (0x100AE5954) takes the effect from the same source as the damage.
-                                this.m_listener?.PlayEffect(weaponComponentData != null ? weaponComponentData.GetDieDamageEffect() : data.GetDieDamageEffect(this.m_upgLevel));
-
-                                if (weaponComponentData != null && weaponComponentData.GetDieDamageSpell() != null)
-                                {
-                                    LogicSpell spell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(weaponComponentData.GetDieDamageSpell(), this.m_level, this.m_villageType,
-                                                                                                            this.m_stage);
-
-                                    spell.SetUpgradeLevel(weaponComponent.GetWeaponLevel());
-                                    spell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-                                    spell.SetTeam(hitpointComponent.GetTeam());
-
-                                    this.GetGameObjectManager().AddGameObject(spell, -1);
-                                }
-                            }
-                        }
-                    }
-                }
-
-                this.UpdateAura();
-            }
-        }
-
-        public override void SubTick()
-        {
-            LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-            combatComponent?.SubTick();
-            this.GetSpecialAbilityComponent()?.SubTick();
-
-            if (combatComponent != null && this.m_value350)
-            {
-                if (combatComponent.GetTarget(0) != null)
-                {
-                    this.m_value351 = true;
-
-                    int angleToTarget = this.GetAngleToTarget();
-
-                    if (angleToTarget > 0)
-                    {
-                        this.m_direction += 16 * this.GetTurnSpeed();
-                    }
-                    else if (angleToTarget < 0)
-                    {
-                        this.m_direction -= 16 * this.GetTurnSpeed();
-                    }
-
-                    if (angleToTarget * this.GetAngleToTarget() < 0)
-                    {
-                        this.m_direction = 1000 * (this.GetDirection() + this.GetAngleToTarget());
-                    }
-
-                    if (this.m_direction >= 360000)
-                    {
-                        this.m_direction -= 360000;
-                    }
-                    else if (this.m_direction < 0)
-                    {
-                        this.m_direction += 360000;
-                    }
-
-                    int targetingConeAngle = combatComponent.GetAttackerItemData().GetTargetingConeAngle();
-
-                    if (targetingConeAngle > 0)
-                    {
-                        int aimAngle = 1000 * combatComponent.GetAimAngle(this.m_level.GetActiveLayout(this.m_villageType), false);
-                        int aimOffset = this.m_direction - aimAngle;
-
-                        if (aimOffset >= 180000)
-                        {
-                            aimOffset -= 360000;
-                        }
-                        else if (aimOffset < -180000)
-                        {
-                            aimOffset += 360000;
-                        }
-
-                        this.m_direction = aimAngle + LogicMath.Clamp(aimOffset, -500 * targetingConeAngle, 500 * targetingConeAngle);
-
-                        if (this.m_direction >= 360000)
-                        {
-                            this.m_direction -= 360000;
-                        }
-                        else if (this.m_direction < 0)
-                        {
-                            this.m_direction += 360000;
-                        }
-                    }
-                }
-                else if (!this.m_value351 && combatComponent.GetWakeUpTime() == 0)
-                {
-                    LogicBuilding townHall = this.GetGameObjectManager().GetTownHall(this.m_stage);
-
-                    int angle = townHall != null
-                        ? 1000 * LogicMath.GetAngle(this.GetMidX() - townHall.GetMidX(), this.GetMidY() - townHall.GetMidY()) - this.m_direction
-                        : 0;
-
-                    if (angle == 0)
-                    {
-                        this.m_value351 = true;
-                    }
-                    else
-                    {
-                        if (angle > 180000)
-                        {
-                            angle -= 360000;
-                        }
-                        else if (angle < -179999)
-                        {
-                            angle += 360000;
-                        }
-
-                        int turnAngle = LogicMath.Min(LogicMath.Abs(angle), 16 * this.GetTurnSpeed());
-
-                        this.m_direction += angle > 0 ? turnAngle : -turnAngle;
-
-                        if (this.m_direction >= 360000)
-                        {
-                            this.m_direction -= 360000;
-                        }
-                        else if (this.m_direction < 0)
-                        {
-                            this.m_direction += 360000;
-                        }
-                    }
-                }
-            }
-
-            if (this.m_boostCooldownTimer != null && this.m_boostPause)
-            {
-                this.m_boostCooldownTimer.StartTimer(this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime()), this.m_level.GetLogicTime(), false, -1);
-            }
-        }
-
-        public override void Save(LogicJSONObject jsonObject, int villageType)
-        {
-            if (this.m_upgLevel != 0 || this.m_constructionTimer == null || this.IsUpgrading())
-            {
-                jsonObject.Put("lvl", new LogicJSONNumber(this.m_upgLevel));
-            }
-            else
-            {
-                jsonObject.Put("lvl", new LogicJSONNumber(-1));
-            }
-
-            if (this.m_gearing)
-            {
-                jsonObject.Put("gearing", new LogicJSONBoolean(true));
-            }
-
-            if (this.m_mergeCompleted)
-            {
-                jsonObject.Put("mergeCompleted", new LogicJSONBoolean(true));
-            }
-
-            if (this.m_constructionTimer != null)
-            {
-                jsonObject.Put("const_t", new LogicJSONNumber(this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime())));
-
-                if (this.m_constructionTimer.GetEndTimestamp() != -1)
-                {
-                    jsonObject.Put("const_t_end", new LogicJSONNumber(this.m_constructionTimer.GetEndTimestamp()));
-                }
-
-                if (this.m_constructionTimer.GetFastForward() > 0)
-                {
-                    jsonObject.Put("con_ff", new LogicJSONNumber(this.m_constructionTimer.GetFastForward()));
-                }
-            }
-
-            if (this.m_value400 >= 1)
-            {
-                jsonObject.Put("ccc", new LogicJSONNumber(this.m_value400));
-            }
-
-            if (this.m_locked)
-            {
-                jsonObject.Put("locked", new LogicJSONBoolean(true));
-            }
-
-            this.SaveWeaponModes(jsonObject, this.m_weaponMode, false);
-            this.SaveWeaponModes(jsonObject, this.m_draftWeaponMode, true);
-
-            if (this.m_boostTimer != null)
-            {
-                jsonObject.Put("boost_t", new LogicJSONNumber(this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime())));
-            }
-
-            if (this.m_boostPause)
-            {
-                jsonObject.Put("boost_pause", new LogicJSONBoolean(true));
-            }
-
-            if (this.GetRemainingBoostCooldownTime() > 0)
-            {
-                jsonObject.Put("bcd", new LogicJSONNumber(this.GetRemainingBoostCooldownTime()));
-            }
-
-            if (this.m_gear > 0)
-            {
-                jsonObject.Put("gear", new LogicJSONNumber(this.m_gear));
-            }
-
-            if (this.IsWall() && this.m_level.GetValue1296() != null && this.GetLayoutComponent() != null)
-            {
-                for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
-                {
-                    if (this.IsGate(i, false))
-                    {
-                        jsonObject.Put(LogicLayoutComponent.GetGateVariableName(i, false), new LogicJSONBoolean(true));
-                    }
-
-                    if (this.IsGate(i, true))
-                    {
-                        jsonObject.Put(LogicLayoutComponent.GetGateVariableName(i, true), new LogicJSONBoolean(true));
-                    }
-                }
-            }
-
-            this.SaveReinforcement(jsonObject);
-
-            if (this.m_currentMiniLevel >= 0)
-            {
-                jsonObject.Put("minilvl", new LogicJSONNumber(this.m_currentMiniLevel));
-            }
-
-            if (this.m_upgradingMiniLevel)
-            {
-                jsonObject.Put("upgmini", new LogicJSONBoolean(true));
-            }
-
-            base.Save(jsonObject, villageType);
-        }
-
-        public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
-        {
-            if (this.m_upgLevel != 0 || this.m_constructionTimer == null || this.IsUpgrading())
-            {
-                jsonObject.Put("lvl", new LogicJSONNumber(this.m_upgLevel));
-            }
-            else
-            {
-                jsonObject.Put("lvl", new LogicJSONNumber(-1));
-            }
-
-            if (this.m_gearing)
-            {
-                jsonObject.Put("gearing", new LogicJSONBoolean(true));
-            }
-
-            if (this.m_constructionTimer != null)
-            {
-                jsonObject.Put("const_t", new LogicJSONNumber(this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime())));
-            }
-
-            if (this.m_value400 >= 1)
-            {
-                jsonObject.Put("ccc", new LogicJSONNumber(this.m_value400));
-            }
-
-            if (this.m_locked)
-            {
-                jsonObject.Put("locked", new LogicJSONBoolean(true));
-            }
-
-            if (this.m_gear > 0)
-            {
-                jsonObject.Put("gear", new LogicJSONNumber(this.m_gear));
-            }
-
-            if (this.IsWall() && this.m_level.GetValue1296() != null && this.IsGate(layoutId, false))
-            {
-                jsonObject.Put(LogicLayoutComponent.GetGateVariableName(0, false), new LogicJSONBoolean(true));
-            }
-
-            this.SaveReinforcement(jsonObject);
-
-            if (this.m_currentMiniLevel >= 0)
-            {
-                jsonObject.Put("minilvl", new LogicJSONNumber(this.m_currentMiniLevel));
-            }
-
-            if (saveState && this.GetBuildingData().IsHidden() && this.m_level.GetState() == 2)
-            {
-                jsonObject.Put("hidden", new LogicJSONBoolean(this.m_hidden));
-            }
-
-            if (this.m_weaponMode[layoutId] != 0)
-            {
-                jsonObject.Put(LogicWeaponComponent.GetModeVariableName(0, false), new LogicJSONNumber(this.m_weaponMode[layoutId]));
-            }
-
-            base.SaveToSnapshot(jsonObject, layoutId, saveState);
-        }
-
-        public override void Load(LogicJSONObject jsonObject)
-        {
-            this.LoadUpgradeLevel(jsonObject);
-
-            if (this.m_constructionTimer != null)
-            {
-                this.m_constructionTimer.Destruct();
-                this.m_constructionTimer = null;
-            }
-
-            this.m_value400 = 0;
-            this.m_upgrading = false;
-            this.m_gearing = false;
-            this.m_upgradingMiniLevel = false;
-            this.m_mergeCompleted = false;
-
-            if (this.IsCapitalObject())
-            {
-                this.m_value400 = LogicJSONHelper.GetInt(jsonObject, "ccc", 0);
-                this.m_upgrading = this.m_upgLevel >= 0 && this.m_value400 > 0;
-            }
-            else
-            {
-                this.LoadConstruction(jsonObject);
-            }
-
-            LogicJSONNumber boostTimeObject = jsonObject.GetJSONNumber("boost_t");
-
-            if (this.m_boostTimer != null)
-            {
-                this.m_boostTimer.Destruct();
-                this.m_boostTimer = null;
-            }
-
-            if (boostTimeObject != null)
-            {
-                this.m_boostTimer = new LogicTimer();
-                this.m_boostTimer.StartTimer(boostTimeObject.GetIntValue(), this.m_level.GetLogicTime(), false, -1);
-            }
-
-            LogicJSONNumber boostCooldownObject = jsonObject.GetJSONNumber("bcd");
-
-            if (boostCooldownObject != null)
-            {
-                this.m_boostCooldownTimer = new LogicTimer();
-                this.m_boostCooldownTimer.StartTimer(boostCooldownObject.GetIntValue(), this.m_level.GetLogicTime(), false, -1);
-            }
-
-            LogicJSONBoolean boostPauseObject = jsonObject.GetJSONBoolean("boost_pause");
-
-            if (boostPauseObject != null)
-            {
-                this.m_boostPause = boostPauseObject.IsTrue();
-            }
-
-            if (this.m_boostTimer == null)
-            {
-                if (LogicDataTables.GetGlobals().StopBoostPauseWhenBoostTimeZeroOnLoad())
-                {
-                    this.m_boostPause = false;
-                }
-            }
-
-            if (this.IsWall() && this.m_level.GetValue1296() != null && this.GetLayoutComponent() != null)
-            {
-                for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
-                {
-                    if (LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(i, false)))
-                    {
-                        this.SetGate(i, false, true);
-                    }
-
-                    if (LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(i, true)))
-                    {
-                        this.SetGate(i, true, true);
-                    }
-                }
-            }
-
-            if (LogicDataTables.GetGlobals().FixMergeOldBarrackBoostPausing())
-            {
-                if (this.GetBuildingData().GetUnitProduction(0) > 0)
-                {
-                    if (this.m_boostTimer != null)
-                    {
-                        this.m_boostTimer.Destruct();
-                        this.m_boostTimer = null;
-
-                        if (this.m_boostCooldownTimer != null)
-                        {
-                            this.m_boostCooldownTimer.Destruct();
-                            this.m_boostCooldownTimer = null;
-                        }
-                    }
-                }
-            }
-
-            this.SetUpgradeLevel(LogicMath.Clamp(this.m_upgLevel, 0, this.GetBuildingData().GetUpgradeLevelCount() - 1));
-            base.Load(jsonObject);
-        }
-
-        private void LoadConstruction(LogicJSONObject jsonObject)
-        {
-            this.m_mergeCompleted = jsonObject.GetJSONBoolean("mergeCompleted")?.IsTrue() ?? false;
-
-            LogicJSONBoolean gearingObject = jsonObject.GetJSONBoolean("gearing");
-
-            if (gearingObject != null)
-            {
-                this.m_gearing = gearingObject.IsTrue();
-            }
-
-            LogicJSONNumber constTimeObject = jsonObject.GetJSONNumber("const_t");
-            LogicJSONNumber constTimeEndObject = jsonObject.GetJSONNumber("const_t_end");
-            LogicJSONNumber conFFObject = jsonObject.GetJSONNumber("con_ff");
-
-            this.m_upgradingMiniLevel = LogicJSONHelper.GetBool(jsonObject, "upgmini");
-
-            if (constTimeObject == null)
-            {
-                // The names of the mini level upgrade in older saves.
-                constTimeObject = jsonObject.GetJSONNumber("m_pUpgradeTimerRemainingSeconds");
-                constTimeEndObject = jsonObject.GetJSONNumber("m_pUpgradeTimerEnd");
-                conFFObject = jsonObject.GetJSONNumber("m_pUpgradeTimerFastForward");
-
-                this.m_upgradingMiniLevel = constTimeObject != null;
-            }
-
-            if (this.m_upgradingMiniLevel)
-            {
-                if (!this.IsMiniLevelAvailable())
-                {
-                    this.m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
-                    this.m_upgradingMiniLevel = false;
-                    this.m_currentMiniLevel = -1;
-                    constTimeObject = null;
-                }
-                else if (this.m_currentMiniLevel >= this.GetBuildingData().GetMiniLevelData().GetLevelCount() - 1)
-                {
-                    constTimeObject = null;
-                }
-            }
-
-            if (constTimeObject != null)
-            {
-                int secs = constTimeObject.GetIntValue();
-
-                if (!LogicDataTables.GetGlobals().ClampBuildingTimes())
-                {
-                    if (this.m_upgradingMiniLevel)
-                    {
-                        secs = LogicMath.Min(secs, this.GetBuildingData().GetMiniLevelData().GetUpgradeTime(this.m_currentMiniLevel + 1, this.m_level));
-                    }
-                    else if (this.m_upgLevel < this.GetBuildingData().GetUpgradeLevelCount() - 1)
-                    {
-                        secs = LogicMath.Min(secs, this.GetBuildingData().GetConstructionTime(this.m_upgLevel + 1, this.m_level, 0));
-                    }
-                }
-
-                this.m_constructionTimer = new LogicTimer();
-                this.m_constructionTimer.StartTimer(secs, this.m_level.GetLogicTime(), false, -1);
-
-                if (constTimeEndObject != null)
-                {
-                    this.m_constructionTimer.SetEndTimestamp(constTimeEndObject.GetIntValue());
-                }
-
-                if (conFFObject != null)
-                {
-                    this.m_constructionTimer.SetFastForward(conFFObject.GetIntValue());
-                }
-
-                this.m_workerId = LogicJSONHelper.GetInt(jsonObject, "worker_id", 0);
-                this.m_tempWorker = LogicJSONHelper.GetBool(jsonObject, "temp_worker");
-
-                if (this.m_gearing)
-                {
-                    this.m_level.AllocateGearUpWorker(this);
-                }
-                else
-                {
-                    this.m_level.GetWorkerManagerById(this.m_villageType).AllocateWorker(this);
-                    this.m_upgrading = this.m_upgLevel != -1 && !this.m_upgradingMiniLevel;
-                }
-            }
-        }
-
-        public void LoadUpgradeLevel(LogicJSONObject jsonObject)
-        {
-            LogicJSONNumber lvlObject = jsonObject.GetJSONNumber("lvl");
-
-            if (lvlObject != null)
-            {
-                this.m_upgLevel = lvlObject.GetIntValue();
-                int maxUpgLevel = this.GetBuildingData().GetUpgradeLevelCount();
-
-                if (this.m_upgLevel >= maxUpgLevel)
-                {
-                    Debugger.Warning(string.Format("LogicBuilding::load() - Loaded upgrade level {0} is over max! (max = {1}) id {2} data id {3}", this.m_upgLevel, maxUpgLevel,
-                                                   this.m_globalId, this.m_data.GetGlobalID()));
-                    this.m_upgLevel = maxUpgLevel - 1;
-                }
-                else
-                {
-                    if (this.m_upgLevel < -1)
-                    {
-                        Debugger.Error("LogicBuilding::load() - Loaded an illegal upgrade level!");
-                    }
-                }
-            }
-            else
-            {
-                Debugger.Error("LogicBuilding::load - Upgrade level was not found!");
-                this.m_upgLevel = 0;
-            }
-
-            this.m_level.DeallocateGearUpWorker(this);
-            this.m_level.GetWorkerManagerById(this.m_villageType).DeallocateWorker(this);
-
-            LogicJSONNumber gearObject = jsonObject.GetJSONNumber("gear");
-
-            if (gearObject != null)
-            {
-                this.m_gear = gearObject.GetIntValue();
-            }
-
-            this.LoadWeaponModes(jsonObject);
-
-            LogicJSONBoolean lockedObject = jsonObject.GetJSONBoolean("locked");
-
-            if (lockedObject != null)
-            {
-                this.m_locked = lockedObject.IsTrue();
-            }
-            else
-            {
-                this.m_locked = false;
-            }
-
-            LogicBuildingData data = this.GetBuildingData();
-
-            if (data.GetSecondaryTroopAttacker() > 0 || data.GetDieSpellAttacker() || data.GetDefenceTroopDynamic())
-            {
-                LogicJSONObject reinforcementObject = jsonObject.GetJSONObject("reinforcement");
-
-                if (reinforcementObject != null)
-                {
-                    if (this.m_reinforcement == null)
-                    {
-                        this.m_reinforcement = new LogicUnitSlot(null, 0, 0);
-                    }
-
-                    this.m_reinforcement.ReadFromJSON(reinforcementObject);
-                }
-            }
-
-            this.LoadMiniLevel(jsonObject);
-        }
-
-        private void LoadMiniLevel(LogicJSONObject jsonObject)
-        {
-            LogicJSONNumber miniLevelObject = jsonObject.GetJSONNumber("minilvl") ?? jsonObject.GetJSONNumber("m_currentMiniLevel");
-
-            this.m_currentMiniLevel = miniLevelObject != null ? miniLevelObject.GetIntValue() : -1;
-
-            if (this.m_currentMiniLevel >= 0)
-            {
-                this.m_level.GetMiniLevelManager().AddLoadedMiniLevels(this.m_currentMiniLevel + 1);
-
-                if (this.IsMiniLevelAvailable())
-                {
-                    this.m_currentMiniLevel = LogicMath.Min(this.m_currentMiniLevel, this.GetBuildingData().GetMiniLevelData().GetLevelCount() - 1);
-                }
-                else
-                {
-                    this.m_currentMiniLevel = -1;
-                    this.m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
-                }
-            }
-        }
-
-        /// <summary>Mini levels start after the last real level.</summary>
-        private bool IsMiniLevelAvailable()
-        {
-            return this.GetBuildingData().GetMiniLevelData() != null && this.m_upgLevel >= this.GetBuildingData().GetUpgradeLevelCount() - 1;
-        }
-
-        public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
-        {
-            if (this.m_data.GetVillageType() == 1)
-            {
-                this.Load(jsonObject);
-                return;
-            }
-
-            this.LoadUpgradeLevel(jsonObject);
-
-            if (this.IsWall() && this.m_level.GetValue1296() != null && this.GetLayoutComponent() != null &&
-                LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(0, false)))
-            {
-                this.m_gate = 0x1FFF;
-            }
-
-            if (loadState)
-            {
-                LogicJSONBoolean hiddenObject = jsonObject.GetJSONBoolean("hidden");
-
-                if (hiddenObject != null)
-                {
-                    this.m_hidden = hiddenObject.IsTrue();
-                }
-            }
-
-            this.SetUpgradeLevel(LogicMath.Clamp(this.m_upgLevel, 0, this.GetBuildingData().GetUpgradeLevelCount() - 1));
-            base.LoadFromSnapshot(jsonObject, loadState);
-
-            if (loadState && !this.IsAlive())
-            {
-                // A building that fell in an earlier attack does not hurt anybody again.
-                LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-                int dieDamageDelay = weaponComponent != null ? weaponComponent.GetWeaponComponentData().GetDieDamageDelay() : this.GetBuildingData().GetDieDamageDelay();
-
-                if (dieDamageDelay >= 1)
-                {
-                    this.m_dieTime = dieDamageDelay + 64;
-                }
-            }
-        }
-
-        private void SaveReinforcement(LogicJSONObject jsonObject)
-        {
-            LogicBuildingData data = this.GetBuildingData();
-
-            if ((data.GetSecondaryTroopAttacker() > 0 || data.GetDieSpellAttacker() || data.GetDefenceTroopDynamic()) && this.m_reinforcement != null)
-            {
-                LogicJSONObject reinforcementObject = new LogicJSONObject();
-                this.m_reinforcement.WriteToJSON(reinforcementObject);
-                jsonObject.Put("reinforcement", reinforcementObject);
-            }
-        }
-
-        public override void StopBoost()
-        {
-            if (this.m_boostTimer != null && this.CanStopBoost() && !this.m_boostPause)
-            {
-                this.m_boostPause = true;
-            }
-        }
-
-        public override void FastForwardTime(int secs)
-        {
-            if (this.m_constructionTimer != null)
-            {
-                if (this.m_constructionTimer.GetEndTimestamp() == -1)
-                {
-                    int remainingTime = this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-
-                    if (remainingTime > secs)
-                    {
-                        base.FastForwardTime(secs);
-                        this.m_constructionTimer.StartTimer(remainingTime - secs, this.m_level.GetLogicTime(), false, -1);
-                    }
-                    else
-                    {
-                        if (LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
-                        {
-                            base.FastForwardTime(secs);
-                            this.m_constructionTimer.StartTimer(0, this.m_level.GetLogicTime(), false, -1);
-                        }
-                        else
-                        {
-                            base.FastForwardTime(remainingTime);
-                            this.FinishConstruction(true, true);
-                            base.FastForwardTime(secs - remainingTime);
-                        }
-
-                        return;
-                    }
-                }
-                else
-                {
-                    this.m_constructionTimer.AdjustEndSubtick(this.m_level);
-
-                    if (this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime()) == 0)
-                    {
-                        if (LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
-                        {
-                            base.FastForwardTime(secs);
-                            this.m_constructionTimer.StartTimer(0, this.m_level.GetLogicTime(), false, -1);
-                        }
-                        else
-                        {
-                            base.FastForwardTime(0);
-                            this.FinishConstruction(true, true);
-                            base.FastForwardTime(secs);
-                        }
-
-                        return;
-                    }
-
-                    base.FastForwardTime(secs);
-                }
-
-                LogicGamePlayUtil.ApplyClockTowerBoostToTimerFastForward(this.m_constructionTimer, secs, this.m_level, this.m_data.GetVillageType());
-                LogicGamePlayUtil.ApplyBuilderBoostToTimerFastForward(this.m_constructionTimer, secs, this.m_level, this.m_data.GetVillageType());
-                LogicGamePlayUtil.ApplyBuilderApprenticeBoostToTimerFastForward(this.m_constructionTimer, secs, this.m_level, this.m_globalId, this.m_data.GetVillageType(), -1);
-            }
-            else
-            {
-                base.FastForwardTime(secs);
-            }
-        }
-
-        public override void FastForwardBoost(int secs)
-        {
-            base.FastForwardBoost(secs);
-
-            if (this.GetBuildingData().IsClockTower())
-            {
-                if (this.m_boostCooldownTimer != null)
-                {
-                    int remainingSecs = this.m_boostCooldownTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-
-                    if (remainingSecs <= secs)
-                    {
-                        this.m_boostCooldownTimer.Destruct();
-                        this.m_boostCooldownTimer = null;
-
-                        if (this.m_listener != null)
-                        {
-                            this.m_listener.RefreshState();
-                        }
-                    }
-                    else
-                    {
-                        this.m_boostCooldownTimer.StartTimer(remainingSecs - secs, this.m_level.GetLogicTime(), false, -1);
-                    }
-                }
-            }
-
-            if (this.m_boostTimer != null)
-            {
-                if (!this.m_boostPause)
-                {
-                    int remainingSecs = this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-
-                    if (remainingSecs <= secs)
-                    {
-                        this.m_boostTimer.Destruct();
-                        this.m_boostTimer = null;
-
-                        if (this.m_listener != null)
-                        {
-                            this.m_listener.RefreshState();
-                        }
-                    }
-                    else
-                    {
-                        this.m_boostTimer.StartTimer(remainingSecs - secs, this.m_level.GetLogicTime(), false, -1);
-                    }
-                }
-
-                if (this.m_boostTimer != null)
-                {
-                    if (this.GetBuildingData().IsClockTower())
-                    {
-                        this.m_boostPause = false;
-                    }
-                }
-            }
-        }
-
-        public override int GetStrengthWeight()
-        {
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-            if (weaponComponent != null)
-            {
-                return weaponComponent.GetWeaponComponentData().GetStrengthWeight();
-            }
-
-            LogicSeasonalDefenseComponent seasonalDefenseComponent = this.GetSeasonalDefenseComponent();
-
-            if (seasonalDefenseComponent != null)
-            {
-                return seasonalDefenseComponent.GetStrengthWeight();
-            }
-
-            int strengthWeight = this.GetBuildingData().GetStrengthWeight(this.m_upgLevel);
-
-            return this.m_currentMiniLevel >= 0 ? strengthWeight + this.GetBuildingData().GetMiniLevelData().GetStrengthWeight(this.m_currentMiniLevel) : strengthWeight;
-        }
-
-        public bool IsFacingTowards(LogicGameObject gameObject)
-        {
-            LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-            if (combatComponent != null && combatComponent.GetAttackerItemData().GetTargetingConeAngle() != 0)
-            {
-                return LogicMath.Abs(this.GetAngleToTarget(gameObject)) <= combatComponent.GetAttackerItemData().GetTargetingConeAngle() / 2;
-            }
-
-            if (this.GetBuildingData().IsNeedsAim())
-            {
-                return LogicMath.Abs(this.GetAngleToTarget(gameObject)) < 5;
-            }
-
-            return true;
-        }
-
-        public int GetAngleToTarget()
-        {
-            LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-            if (combatComponent == null || combatComponent.GetTarget(0) == null)
-            {
-                return 0;
-            }
-
-            return this.GetAngleToTarget(combatComponent.GetTarget(0));
-        }
-
-        public int GetAngleToTarget(LogicGameObject gameObject)
-        {
-            int x = gameObject.GetMidX() - this.GetMidX();
-            int y = gameObject.GetMidY() - this.GetMidY();
-
-            if (x != 0 || y != 0)
-            {
-                return LogicMath.NormalizeAngle180(LogicMath.GetAngle(x, y) - this.GetDirection());
-            }
-
-            return 0;
-        }
-
-        public void FinishedRegenerating()
-        {
-            this.m_listener?.RefreshState();
-        }
-
-        public void UpdateHidden()
-        {
-            if (((this.m_level.GetLogicTime().GetTick() / 4) & 7) == 0 && !this.IsOvergrowthActive())
-            {
-                LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-                if (this.IsConstructing() || weaponComponent != null && weaponComponent.IsUpgrading())
-                {
-                    this.m_hidden = false;
-                }
-
-                int triggerRadius = this.GetBuildingData().GetTriggerRadius();
-
-                LogicGameObject gameObject = this.GetGameObjectManager().GetClosestGameObject(this.GetMidX(), this.GetMidY(), this.m_filter);
-
-                bool isInArea = gameObject != null && gameObject.GetPosition().GetDistanceSquaredTo(this.GetMidX(), this.GetMidY()) < triggerRadius * triggerRadius;
-
-                if (isInArea || this.m_level.GetBattleLog().GetDestructionPercentage() > LogicDataTables.GetGlobals().GetHiddenBuildingAppearDestructionPercentage())
-                {
-                    if (this.m_hidden)
-                    {
-                        this.GetTileMap().GetDeployArea()?.OnBuildingMadeVisible(this);
-                    }
-
-                    this.m_hidden = false;
-                    this.GetCombatComponent()?.RefreshCharacterTargets();
-                }
-            }
-        }
-
-        public bool IsMaxUpgradeLevel()
-        {
-            return this.m_upgLevel >= this.GetBuildingData().GetUpgradeLevelCount() - 1;
-        }
-
-        public int GetRequiredTownHallLevelForUpgrade()
-        {
-            // v17.360.13 LogicBuilding::getRequiredTownHallLevelForUpgrade (0x100AE6F64)
-            int nextLevel = LogicMath.Min(this.m_upgLevel + 1, this.GetBuildingData().GetUpgradeLevelCount() - 1);
-
-            if (this.m_data == LogicDataTables.GetDistrictHallData())
-            {
-                return this.m_level.GetValue1296().GetRequiredCapitalHallLevel(nextLevel);
-            }
-
-            if (this.IsCapitalObject() && this.m_level.GetValue1296().GetInstanceID() == 0)
-            {
-                return ((LogicCapitalBuildingData) this.m_data).GetRequiredCapitalHallLevel(nextLevel);
-            }
-
-            return this.GetBuildingData().GetRequiredTownHallLevel(nextLevel);
-        }
-
-        public int GetBoostMultiplier()
-        {
-            if (this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
-            {
-                return LogicDataTables.GetGlobals().GetResourceProductionBoostMultiplier();
-            }
-
-            if (this.GetComponent(LogicComponentType.UNIT_PRODUCTION) == null)
-            {
-                if (this.GetComponent(LogicComponentType.HERO_BASE) != null)
-                {
-                    return LogicDataTables.GetGlobals().GetHeroRestBoostMultiplier();
-                }
-
-                if (this.GetBuildingData().IsClockTower())
-                {
-                    return LogicDataTables.GetGlobals().GetClockTowerBoostMultiplier();
-                }
-
-                if (this.GetBuildingData().IsWorkerBuilding())
-                {
-                    return LogicDataTables.GetGlobals().GetBuildersBoosterSpeedUp();
-                }
-
-                if (this.GetBuildingData().IsLaboratory())
-                {
-                    return LogicDataTables.GetGlobals().GetLaboratoryBoosterSpeedUp();
-                }
-
-                if (this.GetBuildingData().IsPetShop())
-                {
-                    return LogicDataTables.GetGlobals().GetPetShopBoosterSpeedUp();
-                }
-            }
-            else
-            {
-                LogicUnitProductionComponent unitProductionComponent = (LogicUnitProductionComponent) this.GetComponent(LogicComponentType.UNIT_PRODUCTION);
-
-                if (unitProductionComponent.GetProductionType() == 1)
-                {
-                    return LogicDataTables.GetGlobals().GetSpellFactoryBoostNewMultiplier();
-                }
-
-                if (unitProductionComponent.GetProductionType() == 0)
-                {
-                    return LogicDataTables.GetGlobals().GetBarracksBoostNewMultiplier();
-                }
-            }
-
-            return 1;
-        }
-
-        public bool CanUnlock(bool canCallListener)
-        {
-            if (this.IsConstructing() || this.m_upgLevel != 0 || !this.m_locked)
-            {
-                return false;
-            }
-
-            bool canUnlock = this.m_level.GetTownHallLevel(this.m_level.GetVillageType()) >= this.GetBuildingData().GetRequiredTownHallLevel(0);
-
-            if (!canUnlock)
-            {
-                this.m_level.GetGameListener().TownHallLevelTooLow(this.GetRequiredTownHallLevelForUpgrade());
-            }
-
-            return canUnlock;
-        }
-
-        public bool CanUpgrade(bool canCallListener)
-        {
-            if (this.GetBuildingData().IsHeroTavern() && (this.GetHeroTavernComponent()?.HasPendingUnlocks() ?? true))
-            {
-                return false;
-            }
-
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-            if (weaponComponent != null && (weaponComponent.IsUpgrading() || weaponComponent.CanUpgrade()))
-            {
-                return false;
-            }
-
-            if (!this.IsConstructing() && !this.IsMaxUpgradeLevel() && !this.GetBuildingData().HasUpgradeTasks())
-            {
-                if (this.m_data == LogicDataTables.GetCapitalHallData())
-                {
-                    return this.GetRequiredTownHallLevelForUpgrade() < this.m_level.GetCapitalInfo().GetValue20();
-                }
-
-                if (this.m_data == LogicDataTables.GetDistrictHallData())
-                {
-                    return this.GetRequiredTownHallLevelForUpgrade() <= this.m_level.GetCapitalInfo().GetValue16();
-                }
-
-                if (this.m_level.GetTownHallLevel(this.m_villageType) >= this.GetRequiredTownHallLevelForUpgrade())
-                {
-                    return true;
-                }
-
-                if (canCallListener)
-                {
-                    this.m_level.GetGameListener().TownHallLevelTooLow(this.GetRequiredTownHallLevelForUpgrade());
-                }
-            }
-
-            return false;
-        }
-
-        public bool CanUpgradeMiniLevel()
-        {
-            // v17.360.13 LogicBuilding::canUpgradeMiniLevel (0x100AED78C)
-            LogicMiniLevelData miniLevelData = this.GetBuildingData().GetMiniLevelData();
-            LogicAvatar homeOwnerAvatar = this.m_level.GetHomeOwnerAvatar();
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-            if (weaponComponent != null && weaponComponent.IsUpgrading() || this.IsCapitalObject() || this.m_villageType != 0)
-            {
-                return false;
-            }
-
-            return miniLevelData != null && this.IsMaxUpgradeLevel() && !this.IsConstructing() && this.m_currentMiniLevel < miniLevelData.GetLevelCount() - 1 &&
-                   homeOwnerAvatar != null && homeOwnerAvatar.GetTownHallLevel() >= miniLevelData.GetRequiredTownHallLevel();
-        }
-
-        public bool CanBeBoosted()
-        {
-            if (this.m_boostCooldownTimer != null && this.m_boostCooldownTimer.GetRemainingSeconds(this.m_level.GetLogicTime()) > 0)
-            {
-                return false;
-            }
-
-            if (this.m_data.GetVillageType() == 1)
-            {
-                if (this.GetBuildingData().IsClockTower())
-                {
-                    return true;
-                }
-            }
-            else
-            {
-                if (this.m_boostTimer == null)
-                {
-                    int maxBoostTime = this.GetMaxBoostTime();
-
-                    if (maxBoostTime > 0)
-                    {
-                        return this.m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(this.GetBuildingData(), this.m_upgLevel) > 0 || this.GetBuildingData().IsFreeBoost();
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        // v17.360.13 LogicBuilding::allowBoostPausing (0x100AEA1A4)
-        public bool AllowBoostPausing()
-        {
-            return this.GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || this.GetComponent(LogicComponentType.HERO_BASE) != null ||
-                   this.GetComponent(LogicComponentType.HERO_TAVERN) != null;
-        }
-
-        public bool CanStopBoost()
-        {
-            return this.GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || this.GetComponent(LogicComponentType.HERO_BASE) != null ||
-                   this.GetBuildingData().IsClockTower();
-        }
-
-        public int GetBoostCost()
-        {
-            return this.m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(this.GetBuildingData(), this.m_upgLevel);
-        }
-
-        public bool SpeedUpConstruction(int costType)
-        {
-            // v17.360.13 LogicBuilding::speedUpConstruction
-            if (!this.IsConstructing())
-            {
-                return false;
-            }
-
-            LogicClientAvatar playerAvatar = this.m_level.GetPlayerAvatar();
-            int speedUpCost = LogicGamePlayUtil.GetSpeedUpCost(this.GetRemainingConstructionTime(), 0, this.m_villageType);
-
-            if (costType == 1)
-            {
-                int boosterCost = LogicMath.Max(speedUpCost / LogicDataTables.GetGlobals().GetBoosterDiamondDivider(), 1);
-                LogicBoosterData boosterData = LogicGamePlayUtil.GetSpeedupBoosterIfHasEnough(this.m_data, playerAvatar, boosterCost);
-
-                if (boosterData == null)
-                {
-                    return false;
-                }
-
-                playerAvatar.CommodityCountChangeHelper(0, boosterData, -boosterCost);
-            }
-            else
-            {
-                if (!playerAvatar.HasEnoughDiamonds(speedUpCost, true, this.m_level))
-                {
-                    return false;
-                }
-
-                playerAvatar.UseDiamonds(speedUpCost);
-
-                LogicData upgradeData = this.m_upgradingMiniLevel ? this.GetBuildingData().GetMiniLevelData() : this.m_data;
-                int upgradeLevel = this.m_upgradingMiniLevel ? this.m_currentMiniLevel : this.m_upgLevel;
-                playerAvatar.GetChangeListener().DiamondPurchaseMade(0, upgradeData.GetGlobalID(), upgradeLevel + (this.IsUpgrading() ? 2 : 1), speedUpCost, this.m_level.GetVillageType());
-            }
-
-            this.FinishConstruction(false, true);
-            return true;
-        }
-
-        public bool SpeedUpBoostCooldown()
-        {
-            if (this.m_boostCooldownTimer != null)
-            {
-                int cooldownSecs = this.m_boostCooldownTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-
-                if (cooldownSecs > 0)
-                {
-                    LogicClientAvatar playerAvatar = this.m_level.GetPlayerAvatar();
-                    int speedUpCost = LogicGamePlayUtil.GetSpeedUpCost(cooldownSecs, this.GetBuildingData().IsClockTower() ? 6 : 5, this.m_villageType);
-
-                    if (playerAvatar.HasEnoughDiamonds(speedUpCost, true, this.m_level))
-                    {
-                        playerAvatar.UseDiamonds(speedUpCost);
-                        playerAvatar.GetChangeListener().DiamondPurchaseMade(17, this.m_data.GetGlobalID(), this.m_upgLevel, speedUpCost, this.m_level.GetVillageType());
-
-                        this.m_boostCooldownTimer.Destruct();
-                        this.m_boostCooldownTimer = null;
-
-                        this.Boost(this.GetMaxBoostTime(), false);
-
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        public void StartConstructing(bool updateListener)
-        {
-            if (this.m_constructionTimer != null)
-            {
-                this.m_constructionTimer.Destruct();
-                this.m_constructionTimer = null;
-            }
-
-            if (this.IsCapitalObject())
-            {
-                this.m_value400 = 0;
-                return;
-            }
-
-            int constructionTime = this.GetBuildingData().GetConstructionTime(this.m_upgLevel, this.m_level, 1);
-
-            if (constructionTime <= 0)
-            {
-                this.FinishConstruction(updateListener, updateListener);
-            }
-            else
-            {
-                this.m_constructionTimer = new LogicTimer();
-                this.m_constructionTimer.StartTimer(constructionTime, this.m_level.GetLogicTime(), true, this.m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
-
-                this.m_level.GetWorkerManagerById(this.GetBuildingData().GetVillageType()).AllocateWorker(this);
-            }
-
-            if (this.m_villageType == 1 && this.m_locked)
-            {
-                // this.m_level.GetGameListener.???
-            }
-
-            this.m_level.GetOfferManager().RefreshStatus();
-        }
-
-        public void DestructBoost()
-        {
-            if (this.m_boostTimer != null)
-            {
-                this.m_boostTimer.Destruct();
-                this.m_boostTimer = null;
-            }
-        }
-
-        public void SetMergeParameters(int gameObjectId1, int gameObjectId2)
-        {
-            this.m_mergeGameObjectId1 = gameObjectId1;
-            this.m_mergeGameObjectId2 = gameObjectId2;
-        }
-
-        /// <summary>Uses up the two buildings of <see cref="SetMergeParameters" /> and starts to build this one.</summary>
-        public void StartMerging(bool updateListener)
-        {
-            // v17.360.13 LogicBuilding::startMerging (0x100AE54C0)
-            if (this.m_constructionTimer != null)
-            {
-                this.m_constructionTimer.Destruct();
-                this.m_constructionTimer = null;
-            }
-
-            LogicGameObjectManager gameObjectManager = this.m_level.GetGameObjectManager();
-            LogicBuilding building1 = (LogicBuilding) gameObjectManager.GetGameObjectByID(this.m_mergeGameObjectId1);
-            LogicBuilding building2 = (LogicBuilding) gameObjectManager.GetGameObjectByID(this.m_mergeGameObjectId2);
-
-            building1.m_mergeCompleted = true;
-            building2.m_mergeCompleted = true;
-
-            LogicAvatarChangeListener changeListener = this.m_level.GetHomeOwnerAvatar().GetChangeListener();
-            changeListener.Slot136(building1.m_globalId, building1.m_data.GetGlobalID(), building1.m_upgLevel);
-            changeListener.Slot136(building2.m_globalId, building2.m_data.GetGlobalID(), building2.m_upgLevel);
-
-            this.m_mergeGameObjectId1 = 0;
-            this.m_mergeGameObjectId2 = 0;
-            this.StartConstructing(updateListener);
-        }
-
-        public bool HasVisibleMiniLevelUpgrades()
-        {
-            // v17.360.13 LogicBuilding::hasVisibleMiniLevelUpgrades (0x100AE4510)
-            LogicMiniLevelData miniLevelData = this.GetBuildingData().GetMiniLevelData();
-
-            return miniLevelData != null && this.m_upgLevel >= this.GetBuildingData().GetUpgradeLevelCount() - 1 && this.m_level.GetHomeOwnerAvatar() != null &&
-                   this.m_level.GetHomeOwnerAvatar().GetTownHallLevel() >= miniLevelData.GetRequiredTownHallLevel();
-        }
-
-        /// <summary>How long the running construction takes from start to end.</summary>
-        /// <param name="next">The next upgrade of a building that is not under construction.</param>
-        public int GetTotalConstructionTime(bool next)
-        {
-            // v17.360.13 LogicBuilding::getTotalConstructionTime (0x100AE4A9C)
-            LogicBuildingData buildingData = this.GetBuildingData();
-
-            if (this.IsConstructing() && this.m_upgradingMiniLevel || next && this.HasVisibleMiniLevelUpgrades())
-            {
-                LogicMiniLevelData miniLevelData = buildingData.GetMiniLevelData();
-                return miniLevelData.GetUpgradeTime(LogicMath.Min(this.m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1), this.m_level);
-            }
-
-            bool upgrade = this.IsConstructing() && this.m_upgrading || next && this.m_upgLevel < buildingData.GetUpgradeLevelCount() - 1;
-            return buildingData.GetConstructionTime(upgrade ? this.m_upgLevel + 1 : this.m_upgLevel, this.m_level, upgrade ? 0 : 1);
-        }
-
-        public bool IsConstructingAnything()
-        {
-            // v17.360.13 LogicBuilding::isConstructingAnything (0x100AE4684)
-            return this.IsConstructing() || (this.GetWeaponComponent()?.IsUpgrading() ?? false);
-        }
-
-        public void SetGate(int layoutId, bool draft, bool gate)
-        {
-            // v17.360.13 LogicBuilding::setGate (0x100AE94E4)
-            if (draft)
-            {
-                this.m_gateDraft = gate ? this.m_gateDraft | 1 << layoutId : this.m_gateDraft & ~(1 << layoutId);
-            }
-            else
-            {
-                this.m_gate = gate ? this.m_gate | 1 << layoutId : this.m_gate & ~(1 << layoutId);
-            }
-        }
-
-        public bool IsGate(int layoutId, bool draft)
-        {
-            return ((draft ? this.m_gateDraft : this.m_gate) >> layoutId & 1) != 0;
-        }
-
-        /// <summary>A building used up by a merge leaves the map on the next tick.</summary>
-        public override bool ShouldDestruct()
-        {
-            return this.m_mergeCompleted;
-        }
-
-        public void StartUpgrading(bool updateListener, bool gearup, bool miniLevel = false)
-        {
-            if (this.m_constructionTimer != null)
-            {
-                this.m_constructionTimer.Destruct();
-                this.m_constructionTimer = null;
-            }
-
-            int constructionTime;
-
-            if (this.IsCapitalObject())
-            {
-                this.m_value400 = 0;
-                this.m_upgrading = true;
-                this.m_level.GetActionsTracker().StartedUpgrade(this.m_data);
-                return;
-            }
-
-            if (gearup)
-            {
-                constructionTime = this.GetBuildingData().GetGearUpTime(this.m_upgLevel, this.m_level);
-                this.m_gearing = true;
-            }
-            else if (miniLevel)
-            {
-                constructionTime = this.GetBuildingData().GetMiniLevelData().GetUpgradeTime(this.m_currentMiniLevel + 1, this.m_level);
-                this.m_upgradingMiniLevel = true;
-            }
-            else
-            {
-                constructionTime = this.GetBuildingData().GetConstructionTime(this.m_upgLevel + 1, this.m_level, 0);
-                this.m_upgrading = true;
-            }
-
-            if (constructionTime <= 0)
-            {
-                this.FinishConstruction(false, updateListener);
-            }
-            else
-            {
-                this.m_level.GetWorkerManagerById(this.m_gearing ? 1 : this.GetBuildingData().GetVillageType()).AllocateWorker(this, this.m_gearing);
-
-                if (this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
-                {
-                    this.GetResourceProductionComponent().CollectResources(false);
-                }
-
-                this.EnableComponent(LogicComponentType.RESOURCE_PRODUCTION, false);
-
-                this.m_constructionTimer = new LogicTimer();
-                this.m_constructionTimer.StartTimer(constructionTime, this.m_level.GetLogicTime(), true, this.m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
-
-                if (this.m_upgradingMiniLevel)
-                {
-                    LogicMiniLevelData miniLevelData = this.GetBuildingData().GetMiniLevelData();
-                    this.m_level.GetMiniLevelManager().UpgradeStarted(this, miniLevelData.GetBuildResource(),
-                                                                      miniLevelData.GetUpgradeCost(this.m_currentMiniLevel + 1, this.m_level));
-                }
-            }
-
-            if (this.m_mergeGameObjectId1 != 0)
-            {
-                ((LogicBuilding) this.GetGameObjectManager().GetGameObjectByID(this.m_mergeGameObjectId1)).m_mergeCompleted = true;
-            }
-
-            this.m_level.GetActionsTracker().StartedUpgrade(miniLevel ? (LogicData) this.GetBuildingData().GetMiniLevelData() : this.m_data);
-        }
-
-        public void FinishConstruction(bool ignoreState, bool updateListener)
-        {
-            bool inHomeState = this.m_level.IsInHomeState();
-
-            if (inHomeState || !LogicDataTables.GetGlobals().CompleteConstructionOnlyHome() && ignoreState)
-            {
-                if (this.m_level.GetHomeOwnerAvatar() != null)
-                {
-                    if (this.m_level.GetHomeOwnerAvatar().IsClientAvatar())
-                    {
-                        LogicClientAvatar homeOwnerAvatar = (LogicClientAvatar) this.m_level.GetHomeOwnerAvatar();
-
-                        if (this.m_constructionTimer != null)
-                        {
-                            this.m_constructionTimer.Destruct();
-                            this.m_constructionTimer = null;
-                        }
-
-                        this.m_value400 = 0;
-
-                        if (!this.IsCapitalObject())
-                        {
-                            this.m_level.GetWorkerManagerById(this.m_gearing ? 1 : this.GetBuildingData().GetVillageType()).DeallocateWorker(this);
-                        }
-
-                        this.m_locked = false;
-
-                        bool firstConstruction = false;
-
-                        if (this.m_gearing)
-                        {
-                            this.m_gear += 1;
-
-                            LogicCombatComponent combatComponent = this.GetCombatComponent(false);
-
-                            if (combatComponent != null)
-                            {
-                                combatComponent.ToggleAttackMode(this.m_level.GetLayoutIndex(), false);
-                            }
-
-                            this.m_level.UpgradeCompleted(this.m_data, this.m_upgLevel, false);
-                        }
-                        else if (this.m_upgradingMiniLevel)
-                        {
-                            LogicMiniLevelData miniLevelData = this.GetBuildingData().GetMiniLevelData();
-
-                            this.m_currentMiniLevel = LogicMath.Min(this.m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1);
-                            this.m_level.GetMiniLevelManager().UpgradeCompleted(this);
-                            this.m_level.GetMiniLevelManager().MiniLevelAdded();
-                            this.SetUpgradeLevel(this.m_upgLevel);
-                            this.m_level.UpgradeCompleted(miniLevelData, this.m_currentMiniLevel, false);
-                            this.XpGainHelper(LogicGamePlayUtil.TimeToExp(miniLevelData.GetUpgradeTime(this.m_currentMiniLevel, this.m_level)), homeOwnerAvatar, ignoreState);
-                        }
-                        else
-                        {
-                            if (this.m_upgLevel != 0 || this.m_upgrading)
-                            {
-                                int newUpgLevel = this.m_upgLevel + 1;
-
-                                if (this.m_upgLevel >= this.GetBuildingData().GetUpgradeLevelCount() - 1)
-                                {
-                                    Debugger.Warning("LogicBuilding - Trying to upgrade to level that doesn't exist! - " + this.GetBuildingData().GetName());
-                                    newUpgLevel = this.GetBuildingData().GetUpgradeLevelCount() - 1;
-                                }
-
-                                int constructionTime = this.GetBuildingData().GetConstructionTime(newUpgLevel, this.m_level, 0);
-                                int xpGain = LogicGamePlayUtil.TimeToExp(constructionTime);
-                                this.SetUpgradeLevel(newUpgLevel);
-
-                                if (!this.IsCapitalObject())
-                                {
-                                    this.XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
-                                }
-
-                                // The finished task building of the Builder Base gives the hut of the sixth builder.
-                                if (this.m_data.GetGlobalID() == 1000065 && this.IsMaxUpgradeLevel())
-                                {
-                                    LogicBuildingData hutData = (LogicBuildingData) LogicDataTables.GetDataById(1000064);
-
-                                    if (this.m_level.GetUnplacedBuildingCountPerData(hutData) == 0 &&
-                                        this.m_level.GetGameObjectManagerAt(hutData.GetVillageType()).GetGameObjectCountByData(hutData) == 0)
-                                    {
-                                        this.m_level.AddUnplacedBuilding(new LogicDataSlot(hutData, 0));
-                                    }
-                                }
-
-                                this.m_level.UpgradeCompleted(this.GetHeroBaseComponent()?.GetHeroData() ?? this.m_data, this.m_upgLevel, false);
-                            }
-                            else
-                            {
-                                firstConstruction = true;
-
-                                int constructionTime = this.GetBuildingData().GetConstructionTime(0, this.m_level, 0);
-                                int xpGain = LogicGamePlayUtil.TimeToExp(constructionTime);
-                                this.SetUpgradeLevel(this.m_upgLevel);
-                                this.m_level.UpgradeCompleted(this.m_data, 0, false);
-
-                                if (!this.IsCapitalObject())
-                                {
-                                    this.XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
-                                }
-
-                                LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-                                if (combatComponent != null)
-                                {
-                                    if (combatComponent.UseAmmo())
-                                    {
-                                        combatComponent.LoadAmmo();
-                                    }
-                                }
-
-                                if (this.GetComponent(LogicComponentType.HERO_BASE) != null)
-                                {
-                                    LogicHeroData heroData = this.GetBuildingData().GetHeroData();
-
-                                    if (heroData != null)
-                                    {
-                                        int heroState = heroData.HasNoDefence() ? 2 : 3;
-
-                                        homeOwnerAvatar.SetHeroState(heroData, heroState);
-                                        homeOwnerAvatar.GetChangeListener().CommodityCountChanged(2, heroData, heroState);
-                                    }
-                                    else
-                                    {
-                                        Debugger.Warning("No hero data in herobase/altar building");
-                                    }
-                                }
-                            }
-                        }
-
-                        if (this.m_gearing)
-                        {
-                            this.m_level.GetActionsTracker().FinishedGearUp(this.m_data);
-                        }
-                        else if (!this.IsCapitalObject())
-                        {
-                            this.m_level.GetActionsTracker().FinishedUpgrade(this.m_data, this.m_upgLevel);
-                        }
-
-                        if (this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
-                        {
-                            ((LogicResourceProductionComponent) this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION)).RestartTimer();
-                        }
-
-                        this.m_upgrading = false;
-                        this.m_upgradingMiniLevel = false;
-                        this.m_gearing = false;
-                        this.m_mergeGameObjectId1 = 0;
-                        this.m_mergeGameObjectId2 = 0;
-
-                        if (this.m_listener != null)
-                        {
-                            this.m_listener.RefreshState();
-                        }
-
-                        if (inHomeState)
-                        {
-                            this.m_level.GetActionsTracker().RefreshStatus();
-                            this.m_level.GetOfferManager().RefreshStatus();
-                        }
-
-                        LogicBuildingClassData buildingClassData = this.GetBuildingData().GetBuildingClass();
-
-                        if (buildingClassData.IsTownHall() || buildingClassData.IsTownHall2())
-                        {
-                            this.m_level.TownhallUpgraded(this.m_data.GetVillageType());
-
-                            if (buildingClassData.IsTownHall2())
-                            {
-                                this.m_level.GetGameObjectManagerAt(1).Village2TownHallFixed();
-                            }
-                        }
-
-                        if (firstConstruction && inHomeState && this.GetBuildingData().HasUpgradeTasks())
-                        {
-                            this.m_level.GetUpgradeTaskManager().RefreshProgress(this);
-                        }
-
-                        if (inHomeState && this.GetBuildingData().IsAllianceCastle())
-                        {
-                            this.m_level.RefreshFriendlyArmyClanCastleUnits();
-                        }
-
-                        return;
-                    }
-                }
-
-                Debugger.Warning("LogicBuilding::finishCostruction failed - Avatar is null or not client avatar");
-            }
-        }
-
-        public void CancelConstruction()
-        {
-            LogicAvatar homeOwnerAvatar = this.m_level.GetHomeOwnerAvatar();
-
-            if (homeOwnerAvatar != null && homeOwnerAvatar.IsClientAvatar())
-            {
-                if (this.IsConstructing())
-                {
-                    this.m_constructionTimer?.Destruct();
-                    this.m_constructionTimer = null;
-                    this.m_value400 = 0;
-
-                    // v17.360.13 LogicBuilding::cancelConstruction (0x100AE72E0) forgets the job before it pays the refund.
-                    bool upgrading = this.m_upgrading;
-                    bool gearing = this.m_gearing;
-
-                    this.m_upgrading = false;
-                    this.m_gearing = false;
-
-                    if (this.m_upgradingMiniLevel)
-                    {
-                        this.m_upgradingMiniLevel = false;
-                        this.SetUpgradeLevel(this.m_upgLevel);
-                        this.m_level.GetMiniLevelManager().UpgradeCanceled(this, LogicDataTables.GetGlobals().GetBuildCancelMultiplier());
-                        this.m_level.GetWorkerManagerById(this.m_data.GetVillageType()).DeallocateWorker(this);
-
-                        if (this.m_listener != null)
-                        {
-                            this.m_listener.RefreshState();
-                        }
-
-                        return;
-                    }
-
-                    int upgLevel = this.m_upgLevel;
-
-                    if (upgrading)
-                    {
-                        this.SetUpgradeLevel(this.m_upgLevel);
-                        upgLevel += 1;
-                    }
-
-                    if (this.IsCapitalObject())
-                    {
-                        // The clan gets nothing back.
-                        if (upgLevel == 0)
-                        {
-                            this.GetGameObjectManager().RemoveGameObject(this);
-                        }
-                        else
-                        {
-                            this.m_listener?.RefreshState();
-                        }
-
-                        return;
-                    }
-
-                    LogicBuildingData data = this.GetBuildingData();
-                    LogicResourceData buildResourceData = data.GetBuildResource(upgLevel);
-
-                    int buildCost = data.GetBuildCost(upgLevel, this.m_level);
-
-                    if (gearing)
-                    {
-                        buildResourceData = data.GetGearUpResource();
-                        buildCost = data.GetGearUpCost(this.m_upgLevel, this.m_level);
-                    }
-
-                    homeOwnerAvatar.CommodityCountChangeHelper(0, buildResourceData, LogicMath.Max(LogicDataTables.GetGlobals().GetBuildCancelMultiplier() * buildCost / 100, 0));
-
-                    if (gearing)
-                    {
-                        this.m_level.DeallocateGearUpWorker(this);
-                    }
-                    else
-                    {
-                        this.m_level.GetWorkerManagerById(this.m_data.GetVillageType()).DeallocateWorker(this);
-
-                        if (upgLevel == 0)
-                        {
-                            this.GetGameObjectManager().RemoveGameObject(this);
-                            return;
-                        }
-                    }
-
-                    if (this.m_listener != null)
-                    {
-                        this.m_listener.RefreshState();
-                    }
-                }
-            }
-        }
-
-        public void Boost(int boostSecs, bool booster)
-        {
-            int remainingSecs = 0;
-
-            if (this.m_boostTimer != null)
-            {
-                if (booster)
-                {
-                    remainingSecs = this.m_boostTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-                }
-
-                this.m_boostTimer.Destruct();
-                this.m_boostTimer = null;
-            }
-
-            if (!booster && this.GetBuildingData().IsClockTower())
-            {
-                this.m_boostCooldownTimer = new LogicTimer();
-                this.m_boostCooldownTimer.StartTimer(LogicDataTables.GetGlobals().GetClockTowerBoostCooldownSecs() + boostSecs, this.m_level.GetLogicTime(), false, -1);
-            }
-
-            this.m_boostTimer = new LogicTimer();
-            this.m_boostTimer.StartTimer(remainingSecs + boostSecs, this.m_level.GetLogicTime(), false, -1);
-        }
-
-        public void SetUpgradeLevel(int level)
-        {
-            LogicBuildingData buildingData = (LogicBuildingData) this.m_data;
-
-            this.m_upgLevel = LogicMath.Clamp(level, 0, buildingData.GetUpgradeLevelCount() - 1);
-
-            if ((buildingData.GetDefenceTroopCharacter(this.m_upgLevel) != null || buildingData.GetDefenceTroopDynamic()) && this.GetDefenceUnitProduction() == null)
-            {
-                this.AddComponent(new LogicDefenceUnitProductionComponent(this));
-            }
-
-            if (this.m_level.GetHomeOwnerAvatar() != null)
-            {
-                if (buildingData.IsAllianceCastle() && !this.m_locked)
-                {
-                    this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(this.m_upgLevel);
-                    this.m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(this.m_upgLevel);
-
-                    LogicBuilding building = this.m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
-
-                    if (building != null)
-                    {
-                        building.SetTreasurySize();
-                    }
-                }
-                else if (buildingData.IsTownHall())
-                {
-                    this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(this.m_upgLevel);
-                    this.m_level.GetHomeOwnerAvatar().SetTownHallLevel(this.m_upgLevel);
-
-                    LogicBuilding building = this.m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
-
-                    if (building != null)
-                    {
-                        building.SetTreasurySize();
-                    }
-                }
-                else if (buildingData.IsTownHallVillage2())
-                {
-                    this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(this.m_upgLevel);
-                    this.m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(this.m_upgLevel);
-                    this.m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
-                }
-                else if (buildingData.IsLaboratory())
-                {
-                    if (buildingData.GetVillageType() == 1)
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetLaboratoryLevelVillage2(this.m_upgLevel);
-                    }
-                    else
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetLaboratoryLevel(this.m_upgLevel);
-                    }
-                }
-                else if (!this.IsConstructing() || this.m_upgrading)
-                {
-                    if (buildingData.IsPetShop())
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetPetShopLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetRecoveryBuildingLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData.IsBlacksmith())
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetBlacksmithLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData.IsHeroTavern())
-                    {
-                        this.m_level.GetHomeOwnerAvatar().SetHeroTavernLevel(this.m_upgLevel);
-                    }
-                }
-
-                if (buildingData.GetUnitProduction(this.m_upgLevel) >= 1)
-                {
-                    this.m_level.GetHomeOwnerAvatar().SetProductionBuildingLevel(this);
-                }
-            }
-
-            if (this.m_upgLevel != 0 || this.m_upgrading || !this.IsConstructing())
-            {
-                bool enable = !this.IsConstructing();
-
-                this.EnableComponent(LogicComponentType.UNIT_PRODUCTION, enable || this.m_upgrading);
-                this.EnableComponent(LogicComponentType.UNIT_UPGRADE, !this.m_locked);
-                this.EnableComponent(LogicComponentType.COMBAT, enable);
-                this.EnableComponent(LogicComponentType.VILLAGE2_UNIT, enable);
-                this.EnableComponent(LogicComponentType.RESOURCE_PRODUCTION, enable);
-
-                LogicUnitStorageComponent unitStorageComponent = this.GetUnitStorageComponent();
-
-                if (unitStorageComponent != null)
-                {
-                    unitStorageComponent.SetMaxCapacity(buildingData.GetCombatStorageCapacity(this.m_upgLevel, unitStorageComponent.GetStorageType()));
-                }
-
-                LogicBunkerComponent bunkerComponent = this.GetBunkerComponent();
-
-                if (bunkerComponent != null)
-                {
-                    bunkerComponent.SetMaxCapacity(buildingData.GetUnitStorageCapacity(this.m_upgLevel));
-                }
-
-                LogicDefenceUnitProductionComponent defenceUnitProductionComponent = this.GetDefenceUnitProduction();
-
-                if (defenceUnitProductionComponent != null && buildingData.GetDefenceTroopDynamic())
-                {
-                    if (this.m_reinforcement != null && this.m_reinforcement.GetCount() >= 1 && this.m_reinforcement.GetData() != null &&
-                        ((LogicCombatItemData) this.m_reinforcement.GetData()).GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER)
-                    {
-                        defenceUnitProductionComponent.SetDefenceTroops((LogicCharacterData) this.m_reinforcement.GetData(), null, this.m_reinforcement.GetCount(),
-                                                                        this.m_reinforcement.GetLevel(), 1);
-                    }
-                    else
-                    {
-                        defenceUnitProductionComponent.SetDefenceTroops(null, null, 0, 0, 1);
-                    }
-                }
-                else if (defenceUnitProductionComponent != null)
-                {
-                    defenceUnitProductionComponent.SetDefenceTroops(buildingData.GetDefenceTroopCharacter(this.m_upgLevel), buildingData.GetDefenceTroopCharacter2(this.m_upgLevel),
-                                                     buildingData.GetDefenceTroopCount(this.m_upgLevel), buildingData.GetDefenceTroopLevel(this.m_upgLevel), 1);
-                }
-
-                LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-
-                if (hitpointComponent != null)
-                {
-                    if (this.m_locked)
-                    {
-                        hitpointComponent.SetMaxHitpoints(0);
-                        hitpointComponent.SetHitpoints(0);
-                        hitpointComponent.SetMaxRegenerationTime(100);
-                    }
-                    else
-                    {
-                        int hitpoints = this.GetHitpoints(0);
-
-                        hitpointComponent.SetMaxHitpoints(hitpoints);
-                        hitpointComponent.SetHitpoints(hitpoints);
-                        hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(this.m_upgLevel));
-                    }
-                }
-
-                LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(this.m_upgLevel);
-
-                if (this.GetHeroBaseComponent()?.GetHeroData() != null && buildingData.GetShareHeroCombatData())
-                {
-                    attackerItemData = this.GetSharedHeroCombatData(0);
-                }
-
-                this.RefreshWeapon(false);
-
-                LogicCombatComponent combatComponent = this.GetCombatComponent(false);
-
-                if (attackerItemData.GetDamage(0) > 0 ||
-                    attackerItemData.GetDamage2() > 0 ||
-                    buildingData.GetAreaOfEffectSpell() != null ||
-                    attackerItemData.GetShockwavePushStrength() > 0 ||
-                    attackerItemData.GetHitSpell() != null ||
-                    this.GetComponent(LogicComponentType.WEAPON, false) != null ||
-                    buildingData.GetSpellOnNearbyDamage() != null ||
-                    buildingData.IsSeasonalDefense())
-                {
-                    if (combatComponent == null)
-                    {
-                        combatComponent = new LogicCombatComponent(this);
-                        combatComponent.SetEnabled(enable);
-                        this.AddComponent(combatComponent);
-                    }
-
-                    combatComponent.SetData(this.ApplyWeaponToCombatData(attackerItemData), 100);
-                }
-                else if (combatComponent != null)
-                {
-                    this.RemoveComponent(LogicComponentType.COMBAT);
-                    this.m_shareHeroCombatData = null;
-                }
-
-                LogicResourceProductionComponent resourceProductionComponent = this.GetResourceProductionComponent();
-
-                if (resourceProductionComponent != null)
-                {
-                    resourceProductionComponent.SetProduction(this.GetResourcePer100Hours(), this.GetResourceMax(), true);
-                }
-
-                LogicResourceStorageComponent resourceStorageComponent = this.GetResourceStorageComponentComponent();
-
-                if (resourceStorageComponent != null)
-                {
-                    LogicArrayList<int> maxStoredResourceCounts = buildingData.GetMaxStoredResourceCounts(this.m_upgLevel);
-
-                    if (this.m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
-                    {
-                        LogicDataTable resourceTable = LogicDataTables.GetTable(LogicDataType.RESOURCE);
-                        LogicArrayList<int> buffedResourceCounts = new LogicArrayList<int>(resourceTable.GetItemCount());
-
-                        for (int i = 0; i < resourceTable.GetItemCount(); i++)
-                        {
-                            buffedResourceCounts.Add(maxStoredResourceCounts[i] +
-                                                     buildingData.GetMiniLevelData().GetMaxStoredResourceBuff(this.m_currentMiniLevel, (LogicResourceData) resourceTable.GetItemAt(i)));
-                        }
-
-                        maxStoredResourceCounts = buffedResourceCounts;
-                    }
-
-                    resourceStorageComponent.SetMaxArray(maxStoredResourceCounts);
-                    resourceStorageComponent.SetMaxPercentageArray(buildingData.GetMaxPercentageStoredResourceCounts(this.m_upgLevel));
-                }
-
-                this.SetTreasurySize();
-                this.m_value528 = buildingData.GetSecondaryTroopCnt(this.m_upgLevel);
-
-                if (this.m_reinforcement == null)
-                {
-                    if (buildingData.GetDieSpellAttacker())
-                    {
-                        this.m_reinforcement = new LogicUnitSlot(LogicDataTables.GetLightningData(), 0, 1);
-                    }
-                    else if (buildingData.GetSecondaryTroopAttacker() == 1 || buildingData.GetDefenceTroopDynamic())
-                    {
-                        this.m_reinforcement = new LogicUnitSlot(LogicDataTables.GetBarbarianData(), 0, 1);
-                    }
-                    else if (buildingData.GetSecondaryTroopAttacker() == 2)
-                    {
-                        this.m_reinforcement = new LogicUnitSlot(LogicDataTables.GetPetByName("Barky", buildingData), 0, 1);
-                    }
-                }
-
-                if (buildingData.HasSpecialAbilities(this.m_upgLevel))
-                {
-                    LogicSpecialAbilityComponent specialAbilityComponent = this.GetSpecialAbilityComponent();
-
-                    if (specialAbilityComponent == null)
-                    {
-                        specialAbilityComponent = new LogicSpecialAbilityComponent(this);
-                        this.AddComponent(specialAbilityComponent);
-                    }
-
-                    specialAbilityComponent.SetData(buildingData.GetSpecialAbilities(this.m_upgLevel), buildingData.GetSpecialAbilitiesLevel(this.m_upgLevel));
-                }
-            }
-        }
-
-        private void RemoveMiniLevelsAboveTownHall(int townHallLevel)
-        {
-            if (this.m_currentMiniLevel < 0 && !this.m_upgradingMiniLevel ||
-                this.IsMiniLevelAvailable() && townHallLevel >= this.GetBuildingData().GetMiniLevelData().GetRequiredTownHallLevel())
-            {
-                return;
-            }
-
-            this.m_currentMiniLevel = -1;
-
-            if (this.m_upgradingMiniLevel)
-            {
-                this.m_upgradingMiniLevel = false;
-
-                if (this.m_constructionTimer != null)
-                {
-                    this.m_constructionTimer.Destruct();
-                    this.m_constructionTimer = null;
-                }
-
-                this.m_level.GetWorkerManagerById(this.m_villageType).DeallocateWorker(this);
-            }
-
-            this.m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
-            this.SetUpgradeLevel(this.m_upgLevel);
-        }
-
-        public void SetTreasurySize()
-        {
-            LogicBuildingData data = this.GetBuildingData();
-            LogicWarResourceStorageComponent component = this.GetWarResourceStorageComponent();
-
-            if (data.IsAllianceCastle() && LogicDataTables.GetGlobals().TreasurySizeBasedOnTownHall())
-            {
-                LogicTownhallLevelData townhallLevelData = LogicDataTables.GetTownHallLevel(this.m_level.GetTownHallLevel(0));
-
-                if (townhallLevelData != null)
-                {
-                    component.SetMaxArray(townhallLevelData.GetTreasuryCaps());
-                    return;
-                }
-            }
-
-            if (component != null)
-            {
-                component.SetMaxArray(data.GetMaxStoredResourceCounts(this.m_upgLevel));
-            }
-        }
-
-        public override void LoadingFinished()
-        {
-            base.LoadingFinished();
-
-            if (LogicDataTables.GetGlobals().ClampBuildingTimes())
-            {
-                if (this.IsCapitalObject())
-                {
-                    if (this.m_value400 >= 1)
-                    {
-                        if (this.IsMaxUpgradeLevel())
-                        {
-                            this.CancelConstruction();
-                        }
-                        else if (this.m_value400 >= this.GetBuildingData().GetBuildCost(this.m_upgLevel + 1, this.m_level))
-                        {
-                            this.FinishConstruction(false, false);
-                        }
-                    }
-                }
-                else if (this.m_constructionTimer != null)
-                {
-                    LogicBuildingData buildingData = this.GetBuildingData();
-
-                    int remainingSecs = this.m_constructionTimer.GetRemainingSeconds(this.m_level.GetLogicTime());
-                    int totalSecs = 0;
-
-                    if (this.m_gearing)
-                    {
-                        totalSecs = buildingData.GetGearUpTime(this.m_upgLevel, this.m_level);
-                    }
-                    else if (this.m_upgradingMiniLevel)
-                    {
-                        totalSecs = buildingData.GetMiniLevelData().GetUpgradeTime(this.m_currentMiniLevel + 1, this.m_level);
-                    }
-                    else
-                    {
-                        int upgLevel = this.m_upgrading ? this.m_upgLevel : -1;
-
-                        if (upgLevel < buildingData.GetUpgradeLevelCount() - 1)
-                        {
-                            totalSecs = buildingData.GetConstructionTime(upgLevel + 1, this.m_level, 0);
-                        }
-                    }
-
-                    if (remainingSecs > totalSecs)
-                    {
-                        this.m_constructionTimer.StartTimer(totalSecs, this.m_level.GetLogicTime(), true, this.m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
-                    }
-                }
-            }
-
-            LogicAvatar homeOwnerAvatar = this.m_level.GetHomeOwnerAvatar();
-
-            if (homeOwnerAvatar != null)
-            {
-                LogicBuildingData buildingData = this.GetBuildingData();
-
-                if (buildingData.IsAllianceCastle() && !this.m_locked)
-                {
-                    if (homeOwnerAvatar.GetAllianceCastleLevel() != this.m_upgLevel)
-                    {
-                        this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(this.m_upgLevel);
-                        this.m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(this.m_upgLevel);
-
-                        LogicBuilding building = this.m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
-
-                        if (building != null)
-                        {
-                            building.SetTreasurySize();
-                        }
-                    }
-                }
-                else if (buildingData.IsTownHall())
-                {
-                    if (homeOwnerAvatar.GetTownHallLevel() != this.m_upgLevel)
-                    {
-                        this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(this.m_upgLevel);
-                        this.m_level.GetHomeOwnerAvatar().SetTownHallLevel(this.m_upgLevel);
-
-                        LogicBuilding building = this.m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
-
-                        if (building != null)
-                        {
-                            building.SetTreasurySize();
-                        }
-                    }
-                }
-                else if (buildingData.IsTownHallVillage2())
-                {
-                    if (homeOwnerAvatar.GetVillage2TownHallLevel() != this.m_upgLevel)
-                    {
-                        this.m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(this.m_upgLevel);
-                        this.m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(this.m_upgLevel);
-                        this.m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
-                    }
-                }
-                else if (buildingData.IsLaboratory())
-                {
-                    if (buildingData.GetVillageType() == 1)
-                    {
-                        homeOwnerAvatar.SetLaboratoryLevelVillage2(this.m_upgLevel);
-                    }
-                    else
-                    {
-                        homeOwnerAvatar.SetLaboratoryLevel(this.m_upgLevel);
-                    }
-                }
-                else if (!this.IsConstructing() || this.m_upgrading)
-                {
-                    if (buildingData.IsPetShop())
-                    {
-                        homeOwnerAvatar.SetPetShopLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
-                    {
-                        homeOwnerAvatar.SetRecoveryBuildingLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData.IsBlacksmith())
-                    {
-                        homeOwnerAvatar.SetBlacksmithLevel(this.m_upgLevel);
-                    }
-                    else if (buildingData.IsHeroTavern())
-                    {
-                        homeOwnerAvatar.SetHeroTavernLevel(this.m_upgLevel);
-                    }
-                }
-
-                if (buildingData.GetUnitProduction(this.m_upgLevel) >= 1)
-                {
-                    homeOwnerAvatar.SetProductionBuildingLevel(this);
-                }
-
-                this.RemoveMiniLevelsAboveTownHall(homeOwnerAvatar.GetTownHallLevel());
-            }
-
-            LogicBuildingData data = this.GetBuildingData();
-            LogicAttackerItemData attackerItemData = data.GetAttackerItemData(this.m_upgLevel);
-            LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-            if (combatComponent != null)
-            {
-                if (combatComponent.GetAttackerItemData().GetTargetingConeAngle() >= 1)
-                {
-                    this.m_direction = 1000 * combatComponent.GetAimAngle(this.m_level.GetActiveLayout(this.m_villageType), false);
-                }
-                else if (data.IsWorkerBuilding())
-                {
-                    this.m_value351 = false;
-                }
-                else
-                {
-                    LogicBuilding townHall = this.GetGameObjectManager().GetTownHall(this.m_stage);
-
-                    if (townHall != null)
-                    {
-                        this.m_direction = 1000 * LogicMath.GetAngle(this.GetMidX() - townHall.GetMidX(), this.GetMidY() - townHall.GetMidY());
-                    }
-                }
-
-                LogicHeroData heroData = this.GetHeroBaseComponent()?.GetHeroData();
-
-                if (heroData != null && data.GetShareHeroCombatData())
-                {
-                    int heroUpgLevel = homeOwnerAvatar.GetUnitUpgradeLevel(heroData);
-
-                    attackerItemData = this.GetSharedHeroCombatData(heroUpgLevel);
-
-                    if (homeOwnerAvatar.IsHeroAvailableForDefense(heroData))
-                    {
-                        LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-
-                        if (hitpointComponent != null && !this.m_locked && this.m_level.IsInCombatState())
-                        {
-                            hitpointComponent.SetMaxHitpoints(heroData.GetHitpoints(heroUpgLevel));
-                            hitpointComponent.SetHitpoints(heroData.GetHitpoints(heroUpgLevel));
-                            hitpointComponent.SetMaxRegenerationTime(data.GetRegenerationTime(this.m_upgLevel));
-                        }
-                    }
-                    else
-                    {
-                        combatComponent.SetEnabled(false);
-                    }
-                }
-            }
-
-            this.GetCombatComponent(false)?.SetData(this.ApplyWeaponToCombatData(attackerItemData), 100);
-        }
-
-        public override void GetChecksum(ChecksumHelper checksum, bool includeGameObjects)
-        {
-            checksum.StartObject("LogicBuilding");
-
-            base.GetChecksum(checksum, includeGameObjects);
-
-            if (this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
-            {
-                this.GetComponent(LogicComponentType.RESOURCE_PRODUCTION).GetChecksum(checksum);
-            }
-
-            checksum.EndObject();
-        }
-
-        public override int GetDirection()
-        {
-            return this.m_direction / 1000;
-        }
-
-        public override bool IsHidden()
-        {
-            return this.m_hidden;
-        }
-
-        public override LogicGameObjectType GetGameObjectType()
-        {
-            return LogicGameObjectType.BUILDING;
-        }
-
-        public LogicAttackerItemData GetSharedHeroCombatData(int heroUpgLevel)
-        {
-            this.m_shareHeroCombatData = this.GetHeroBaseComponent().GetHeroData().GetAttackerItemData(heroUpgLevel).Clone();
-            this.m_shareHeroCombatData.AddAttackRange(72704 * this.GetBuildingData().GetWidth() / 200);
-
-            return this.m_shareHeroCombatData;
-        }
-
-        /// <summary>The full hitpoints of the current level (0), the next level (1), the last level (2) or the next mini level (4).</summary>
-        public int GetHitpoints(int statGetType)
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-            LogicSpecialAbilityComponent specialAbilityComponent = this.GetSpecialAbilityComponent();
-            LogicMiniLevelData miniLevelData = buildingData.GetMiniLevelData();
-
-            int upgLevel = this.m_upgLevel;
-
-            if (statGetType == 2)
-            {
-                upgLevel = buildingData.GetUpgradeLevelCount() - 1;
-            }
-            else if (statGetType == 1)
-            {
-                upgLevel = upgLevel < 0 ? 0 : LogicMath.Min(upgLevel + 1, buildingData.GetUpgradeLevelCount() - 1);
-            }
-
-            int hitpoints = buildingData.GetHitpoints(upgLevel);
-
-            if (specialAbilityComponent != null && specialAbilityComponent.HasOverrideActive(53))
-            {
-                hitpoints = specialAbilityComponent.GetHealthOverride(statGetType) / 100;
-            }
-
-            if (statGetType == 1 || miniLevelData == null)
-            {
-                return hitpoints;
-            }
-
-            int miniLevel = this.m_currentMiniLevel;
-
-            if (statGetType == 4)
-            {
-                miniLevel = miniLevel < 0 ? 0 : LogicMath.Min(miniLevel + 1, miniLevelData.GetLevelCount() - 1);
-            }
-            else if (statGetType == 2)
-            {
-                miniLevel = miniLevelData.GetLevelCount() - 1;
-            }
-
-            return miniLevel >= 0 ? hitpoints + miniLevelData.GetHitpoints(miniLevel) : hitpoints;
-        }
-
-        public LogicAttackerItemData ApplyWeaponToCombatData(LogicAttackerItemData attackerItemData)
-        {
-            if (this.m_shareHeroCombatData != attackerItemData)
-            {
-                this.m_shareHeroCombatData = null;
-
-                LogicWeaponComponent weaponComponent = (LogicWeaponComponent) this.GetComponent(LogicComponentType.WEAPON, false);
-
-                if (weaponComponent != null)
-                {
-                    this.m_shareHeroCombatData = attackerItemData.Clone();
-                    this.m_shareHeroCombatData.ApplyWeaponData(weaponComponent.GetWeaponComponentData());
-
-                    return this.m_shareHeroCombatData;
-                }
-            }
-
-            return attackerItemData;
-        }
-
-        public void UpdateAoe()
-        {
-            if (this.IsAlive())
-            {
-                bool altAttackMode = this.GetCombatComponent(false).UseAltAttackMode(this.m_level.GetActiveLayout(this.m_villageType), false);
-
-                LogicGameObject gameObject = this.GetGameObjectManager().GetClosestGameObject(this.GetMidX(), this.GetMidY(), this.m_filter);
-
-                if (gameObject != null)
-                {
-                    int attackRange = this.GetCombatComponentData().GetAttackRange(altAttackMode);
-
-                    if (gameObject.GetPosition().GetDistanceSquaredTo(this.GetMidX(), this.GetMidY()) < attackRange * attackRange)
-                    {
-                        if (this.m_areaOfEffectSpell == null)
-                        {
-                            LogicSpellData spellData = altAttackMode ? this.GetBuildingData().GetAltAreaOfEffectSpell() : this.GetBuildingData().GetAreaOfEffectSpell();
-
-                            this.m_areaOfEffectSpell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(spellData, this.m_level, this.m_villageType, this.m_stage);
-                            this.m_areaOfEffectSpell.InitAsDefensiveAoe();
-                            this.m_areaOfEffectSpell.SetUpgradeLevel(this.m_upgLevel);
-                            this.m_areaOfEffectSpell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-
-                            this.GetGameObjectManager().AddGameObject(this.m_areaOfEffectSpell, -1);
-                        }
-
-                        return;
-                    }
-                }
-            }
-
-            if (this.m_areaOfEffectSpell != null)
-            {
-                this.m_areaOfEffectSpell.SetValue324(true);
-                this.m_areaOfEffectSpell = null;
-            }
-        }
-
-        public void UpdateSpellOnNearbyDamage()
-        {
-            if (!this.IsAlive())
-            {
-                return;
-            }
-
-            LogicArrayList<LogicComponent> components = this.GetComponentManager().GetComponents(LogicComponentType.HITPOINT);
-
-            int attackRange = this.GetCombatComponentData().GetAttackRange(false);
-            bool damagedNearby = false;
-
-            for (int i = 0; i < components.Size() && !damagedNearby; i++)
-            {
-                LogicHitpointComponent hitpointComponent = (LogicHitpointComponent) components[i];
-                LogicGameObject parent = hitpointComponent.GetParent();
-
-                if (parent.IsValidTarget272() && !parent.IsHidden() && hitpointComponent.GetHitpoints() != 0 &&
-                    hitpointComponent.GetTeam() == this.GetHitpointComponent().GetTeam())
-                {
-                    int distanceX = this.GetMidX() - parent.GetMidX();
-                    int distanceY = this.GetMidY() - parent.GetMidY();
-
-                    if (LogicMath.Abs(distanceX) <= attackRange && LogicMath.Abs(distanceY) <= attackRange &&
-                        distanceX * distanceX + distanceY * distanceY < attackRange * attackRange)
-                    {
-                        damagedNearby = hitpointComponent.GetHitpoints() < hitpointComponent.GetMaxHitpoints();
-                    }
-                }
-            }
-
-            int remainingTime = this.m_value416 - this.GetCombatComponent().GetTickLength();
-
-            this.m_value416 = LogicMath.Max(remainingTime, 0);
-
-            if (damagedNearby)
-            {
-                if (remainingTime <= 0)
-                {
-                    this.m_value353 = true;
-                }
-            }
-            else
-            {
-                this.m_value416 = LogicMath.Max(this.m_value416, this.GetCombatComponentData().GetAttackSpeed());
-            }
-
-            if (this.m_value353 && this.m_level.GetBattleLog().GetBattleStarted())
-            {
-                LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-                if (combatComponent.GetDeployedHousingSpace() >= combatComponent.GetAttackerItemData().GetWakeUpSpace() && combatComponent.GetWakeUpTime() == 0)
-                {
-                    this.m_value353 = false;
-                    this.m_value416 = this.GetCombatComponentData().GetAttackCooldownOverride() + this.GetCombatComponentData().GetAttackSpeed();
-
-                    LogicSpell spell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(this.GetBuildingData().GetSpellOnNearbyDamage(), this.m_level, this.m_villageType,
-                                                                                            this.m_stage);
-
-                    spell.SetUpgradeLevel(0);
-                    spell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-                    spell.AllowDestruction(true);
-                    spell.SetTeam(this.GetHitpointComponent().GetTeam());
-
-                    this.GetGameObjectManager().AddGameObject(spell, -1);
-                }
-            }
-        }
-
-        public void SpawnUnitsFromBuilding(LogicSpawnUnitFromBuildingConf conf)
-        {
-            if (conf != null && conf.GetBuilding() == this.m_data && conf.GetTroop() != null)
-            {
-                LogicCharacterData troopData = conf.GetTroop();
-
-                int upgLevel = troopData.UseUpgradeLevelByTownHall() ? this.m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(troopData) : conf.GetTroopLevel();
-
-                SpawnEventParams spawnEventParams = new SpawnEventParams(troopData, conf.GetTroopCount(), upgLevel);
-
-                spawnEventParams.SetPosition(this.GetMidX(), this.GetMidY());
-                spawnEventParams.SetShieldTime(conf.GetInvulnerableTime());
-                spawnEventParams.SetValue49(true);
-                spawnEventParams.SetValue48(conf.GetForcedSide() != 0 ? conf.GetForcedSide() == 1 : conf.GetBuilding().GetSecondaryTroopAttacker() > 0);
-
-                this.SpawnEvent(spawnEventParams);
-            }
-        }
-
-        public override LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams)
-        {
-            LogicCharacterData data = spawnEventParams.GetData();
-
-            int upgLevel = spawnEventParams.GetUpgradeLevel();
-
-            if (data == null)
-            {
-                data = this.GetBuildingData().GetSecondaryTroop();
-
-                if (data == null)
-                {
-                    return null;
-                }
-
-                upgLevel = this.GetBuildingData().GetSecondaryTroopLvl(this.m_upgLevel) - 1;
-            }
-
-            upgLevel = LogicMath.Clamp(upgLevel, 0, data.GetUpgradeLevelCount() - 1);
-
-            int count = spawnEventParams.GetCount();
-            int radius = 700;
-
-            if (count == 0)
-            {
-                LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-                if (combatComponent != null && combatComponent.GetAttackerItemData().GetSummonTroopCount() >= 1)
-                {
-                    count = combatComponent.GetAttackerItemData().GetSummonTroopCount();
-                    radius = combatComponent.GetDamageRadius();
-                }
-            }
-
-            int team = spawnEventParams.GetValue48() ? 0 : this.GetHitpointComponent().GetTeam();
-
-            LogicVector2 position = new LogicVector2();
-            LogicCharacter character = null;
-
-            for (int i = 0; i < count; i++)
-            {
-                int angle = 59 * this.m_globalId % 360 + 360 * i / count;
-
-                if (data.IsFlying())
-                {
-                    position.Set(spawnEventParams.GetX() + LogicMath.Sin(angle + 90) / 2, spawnEventParams.GetY() + LogicMath.Sin(angle) / 2);
-
-                    if (count == 1)
-                    {
-                        radius = 0;
-                        position.Set(spawnEventParams.GetX(), spawnEventParams.GetY());
-                    }
-                }
-                else if (data.GetSpeed() == 0)
-                {
-                    position.Set(spawnEventParams.GetX(), spawnEventParams.GetY());
-                }
-                else if (!this.GetTileMap().GetNearestPassablePosition(spawnEventParams.GetX(), spawnEventParams.GetY(), position,
-                                                                       this.m_level.GetValue1296() != null
-                                                                           ? LogicDataTables.GetGlobals().GetMaxSpawnDistanceCapital()
-                                                                           : LogicDataTables.GetGlobals().GetMaxSpawnDistance(), null))
-                {
-                    continue;
-                }
-
-                character = (LogicCharacter) LogicGameObjectFactory.CreateGameObject(data, this.m_level, this.m_villageType, this.m_stage);
-                character.SetInitialPosition(position.m_x, position.m_y);
-
-                if (upgLevel >= 1)
-                {
-                    character.SetUpgradeLevel(upgLevel);
-                }
-
-                character.GetHitpointComponent()?.SetTeam(team);
-
-                if (spawnEventParams.GetValue49() && character.IsPet())
-                {
-                    LogicCharacter hero = this.GetGameObjectManager().GetClosestAttackingHero(character.GetPosition());
-
-                    if (hero != null)
-                    {
-                        character.GetCombatComponent().SetMaster(hero, ((LogicPetData) data).GetLeashLength(), false);
-                    }
-                }
-
-                if (radius >= 1)
-                {
-                    position.Set(LogicMath.Sin(angle + 90) * radius / 1024, LogicMath.Sin(angle) * radius / 1024);
-
-                    int pushbackSpeed = LogicMath.Max(character.GetCharacterData().GetPushbackSpeed(), 1);
-
-                    character.GetMovementComponent().GetMovementSystem().ManualPushBack(position, 2 * radius / (3 * pushbackSpeed), this.m_globalId, false, false);
-                }
-
-                if (data.IsJumper() || team == 1 && LogicDataTables.GetGlobals().EnableDefendingAllianceTroopJump())
-                {
-                    character.GetMovementComponent().EnableJump(3600000);
-                    character.GetCombatComponent().RefreshTarget(true);
-                }
-
-                if (this.m_level.GetValue1296() != null)
-                {
-                    this.GetGameObjectManager().AddPersistedUnit(character);
-                }
-
-                if (spawnEventParams.GetShieldTime() >= 1)
-                {
-                    character.GetHitpointComponent().SetShield(spawnEventParams.GetShieldTime(), 100);
-                }
-
-                this.GetGameObjectManager().AddGameObject(character, -1);
-            }
-
-            return character;
-        }
-
-        public void UpdateAura()
-        {
-            if (this.IsAlive())
-            {
-                LogicBuildingData data = this.GetBuildingData();
-
-                if (data.GetShareHeroCombatData())
-                {
-                    LogicHeroBaseComponent heroBaseComponent = this.GetHeroBaseComponent();
-
-                    if (heroBaseComponent != null)
-                    {
-                        LogicHeroData heroData = heroBaseComponent.GetHeroData();
-                        LogicAvatar homeOwnerAvatar = this.m_level.GetHomeOwnerAvatar();
-
-                        if (homeOwnerAvatar.IsHeroAvailableForDefense(heroData))
-                        {
-                            int heroUpgLevel = homeOwnerAvatar.GetUnitUpgradeLevel(heroData);
-
-                            LogicSpellData auraSpell = heroData.GetAuraSpell(heroUpgLevel);
-
-                            if (auraSpell != null)
-                            {
-                                if (this.m_auraSpell != null)
-                                {
-                                    if (!this.m_auraSpell.GetHitsCompleted())
-                                    {
-                                        return;
-                                    }
-
-                                    this.GetGameObjectManager().RemoveGameObject(this.m_auraSpell);
-                                    this.m_auraSpell = null;
-                                }
-
-                                if (this.m_level.GetBattleLog().GetBattleStarted())
-                                {
-                                    LogicCombatComponent combatComponent = this.GetCombatComponent();
-
-                                    if (combatComponent != null && combatComponent.GetDeployedHousingSpace() >= combatComponent.GetAttackerItemData().GetWakeUpSpace() &&
-                                        combatComponent.GetWakeUpTime() == 0)
-                                    {
-                                        this.m_auraSpell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(auraSpell, this.m_level, this.m_villageType, this.m_stage);
-                                        this.m_auraSpell.SetUpgradeLevel(heroData.GetAuraSpellLevel(heroUpgLevel));
-                                        this.m_auraSpell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-                                        this.m_auraSpell.AllowDestruction(false);
-                                        this.m_auraSpell.SetTeam(this.GetHitpointComponent().GetTeam());
-
-                                        this.GetGameObjectManager().AddGameObject(this.m_auraSpell, -1);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            else if (this.m_auraSpell != null)
-            {
-                this.GetGameObjectManager().RemoveGameObject(this.m_auraSpell);
-                this.m_auraSpell = null;
-            }
-        }
-
-        public int GetTurnSpeed()
-        {
-            LogicSpecialAbilityComponent specialAbilityComponent = this.GetSpecialAbilityComponent();
-
-            if (specialAbilityComponent != null && specialAbilityComponent.HasOverrideActive(67))
-            {
-                return specialAbilityComponent.GetTurnSpeed();
-            }
-
-            return this.GetBuildingData().GetTurnSpeed();
-        }
-
-        public bool IsBroken()
-        {
-            LogicHitpointComponent hitpointComponent = this.GetHitpointComponent();
-            return hitpointComponent != null && hitpointComponent.GetHitpoints() != hitpointComponent.GetMaxHitpoints();
-        }
-
-        public int GetStealableResourceCount()
-        {
-            LogicResourceStorageComponent resourceStorageComponent = this.GetResourceStorageComponentComponent();
-            LogicResourceData storedResource = resourceStorageComponent?.GetStoredResource();
-
-            if (storedResource != null)
-            {
-                return resourceStorageComponent.GetStealableResourceCount(storedResource.GetInstanceID());
-            }
-
-            LogicResourceProductionComponent resourceProductionComponent = this.GetResourceProductionComponent();
-
-            return resourceProductionComponent != null && resourceProductionComponent.GetResourceData() != null ? resourceProductionComponent.GetStealableResourceCount() : 0;
-        }
-
-        public LogicResourceData GetStealableResourceType()
-        {
-            LogicResourceStorageComponent resourceStorageComponent = this.GetResourceStorageComponentComponent();
-
-            return resourceStorageComponent != null ? resourceStorageComponent.GetStoredResource() : this.GetResourceProductionComponent()?.GetResourceData();
-        }
-
-        public LogicAttackerItemData GetCombatComponentData()
-        {
-            return this.m_shareHeroCombatData ?? this.GetBuildingData().GetAttackerItemData(this.m_upgLevel);
-        }
-
-        public void AttachAttacker()
-        {
-            int selectedWallTime = LogicDataTables.GetGlobals().GetSelectedWallTime();
-
-            if (selectedWallTime > 0 && this.IsWall())
-            {
-                if (this.m_selectedWallTime == 0)
-                {
-                    this.m_selectedWallTime = selectedWallTime;
-                    this.RefreshPassable();
-                    this.GetTileMap().GetPathFinder().InvalidateCache();
-                }
-
-                this.m_selectedWallTime = selectedWallTime;
-            }
-        }
-
-        public bool IsShootyTownHall()
-        {
-            return this.GetBuildingData().IsTownHall() && this.GetCombatComponentData().GetDamage(0) > 0;
-        }
-
-        public bool IsSpawingTroopsAfterDeath()
-        {
-            return this.GetBuildingData().GetSecondaryTroop() != null;
-        }
-
-        public void CastSpellOnDamageEvent()
-        {
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-            LogicSpellData spellData = weaponComponent?.GetWeaponComponentData()?.GetSpellOnDamage();
-
-            if (spellData != null)
-            {
-                LogicSpell spell = (LogicSpell) LogicGameObjectFactory.CreateGameObject(spellData, this.m_level, this.m_villageType, this.m_stage);
-
-                spell.SetUpgradeLevel(weaponComponent.GetWeaponLevel());
-                spell.SetInitialPosition(this.GetMidX(), this.GetMidY());
-                spell.SetTeam(this.GetHitpointComponent().GetTeam());
-
-                this.GetGameObjectManager().AddGameObject(spell, -1);
-            }
-        }
-
-        public void SetReinforcements(LogicCombatItemData data, int upgLevel, int count)
-        {
-            LogicBuildingData buildingData = this.GetBuildingData();
-
-            if (buildingData.GetSecondaryTroopAttacker() > 0 ||
-                data.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL && buildingData.GetDieSpellAttacker() ||
-                buildingData.GetDefenceTroopDynamic())
-            {
-                this.m_reinforcement = new LogicUnitSlot(data, upgLevel, count);
-            }
-        }
-
-        /// <summary>What the clan pays for the next level.</summary>
-        public int GetTotalCapitalConstructionCost()
-        {
-            return this.GetBuildingData().GetBuildCost(this.m_upgLevel + 1, this.m_level);
-        }
-
-        /// <summary>What the clan still has to pay for the upgrade that has started.</summary>
-        public int GetRemainingCapitalDonationProgress()
-        {
-            return this.m_value400 < 1 ? 0 : LogicMath.Max(this.GetTotalCapitalConstructionCost() - this.m_value400, 0);
-        }
-
-        public override bool HasOngoingCapitalUpgrade()
-        {
-            return this.m_value400 > 0;
-        }
-
-        public override bool CanHaveCapitalUpgrade()
-        {
-            return this.CanUpgrade(false);
-        }
-
-        public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
-        {
-            // v17.360.13 LogicBuilding::getCapitalUpgradeEntry (0x100AEC6A8)
-            if (this.m_value400 <= 0 && !this.CanUpgrade(false))
-            {
-                return null;
-            }
-
-            LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-            if (weaponComponent != null && !weaponComponent.IsMaxUpgradeLevel())
-            {
-                return new AllianceCapitalUpgradeEntry(this, true, weaponComponent.GetWeaponLevel(), weaponComponent.GetValue36(), weaponComponent.GetTotalCapitalUpgradeCost());
-            }
-
-            return new AllianceCapitalUpgradeEntry(this, false, this.m_upgLevel, this.m_value400, this.GetTotalCapitalConstructionCost());
-        }
-
-        public override LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry)
-        {
-            // v17.360.13 LogicBuilding::applyCapitalUpgradeEntry (0x100AEC7A4)
-            if (entry.GetValue36() != this.m_upgLevel)
-            {
-                Debugger.Print("Level mismatch in LogicBuilding::applyCapitalUpgradeEntry");
-                return this;
-            }
-
-            if (entry.IsValue32())
-            {
-                LogicWeaponComponent weaponComponent = this.GetWeaponComponent();
-
-                if (!weaponComponent.IsUpgrading())
-                {
-                    weaponComponent.StartUpgrade(true);
-                }
-            }
-            else if (!this.IsConstructing())
-            {
-                if (this.m_upgLevel != 0 || !this.m_locked)
-                {
-                    this.StartUpgrading(true, false, false);
-                }
-                else
-                {
-                    this.StartConstructing(true);
-                }
-            }
-
-            int previousProgress = this.m_value400;
-
-            this.m_value400 = LogicMath.Min(entry.GetValue40(), this.GetTotalCapitalConstructionCost());
-
-            if (this.m_value400 >= this.GetTotalCapitalConstructionCost())
-            {
-                this.FinishConstruction(false, true);
-            }
-            else if (previousProgress <= 0)
-            {
-                this.m_listener?.RefreshState();
-            }
-
-            return this;
-        }
-
-        /// <summary>The house in the Clan Capital where the member lives.</summary>
-        public bool IsClanHouse(LogicLong avatarId)
-        {
-            if (this.m_data == LogicDataTables.GetCapitalHouse())
-            {
-                LogicAllianceMemberHomeComponent homeComponent = this.GetAllianceMemberHomeComponent();
-                return homeComponent != null && homeComponent.IsOccupied() && homeComponent.GetAvatarId().Equals(avatarId);
-            }
-
-            return false;
-        }
-
-        public LogicMiniLevelData GetMiniLevelData()
-        {
-            return this.GetBuildingData().GetMiniLevelData();
-        }
-
-        public bool HasMiniLevelUpgrades()
-        {
-            return this.IsMiniLevelAvailable() && this.m_currentMiniLevel < this.GetBuildingData().GetMiniLevelData().GetLevelCount() - 1;
-        }
-    }
+	public sealed class LogicBuilding : LogicGameObject
+	{
+		private int m_gear;
+		private int m_upgLevel;
+		private int m_direction;
+		private int m_selectedWallTime;
+		private int m_dieTime;
+		private int m_currentMiniLevel = -1;
+		private int m_value512;
+		private int m_value516;
+		private int m_value416;
+		private int m_value520;
+		private int m_value524;
+		private int m_value528;
+
+		private bool m_value348;
+		private bool m_value349;
+		private bool m_value350 = true;
+		private bool m_locked;
+		private bool m_hidden;
+		private bool m_hasAreaOfEffectSpell;
+		private bool m_gearing;
+		private int m_value400; // what the clan has paid for the next level of a Clan Capital building
+		private int m_value404; // the Capital Gold that the attacker gets for this building
+		private bool m_upgrading;
+		internal bool m_upgradingMiniLevel;
+		private bool m_mergeCompleted;
+		private int m_mergeGameObjectId1;
+		private int m_mergeGameObjectId2;
+		private int m_gate; // one bit for each layout in which this wall of the Clan Capital is a gate
+		private int m_gateDraft;
+		private bool m_boostPause;
+		private bool m_value351;
+		private bool m_value352;
+		private bool m_value353;
+
+		private readonly int[] m_weaponMode = new int[LogicLevel.LAYOUT_COUNT];
+		private readonly int[] m_draftWeaponMode = new int[LogicLevel.LAYOUT_COUNT];
+
+		private LogicTimer m_constructionTimer;
+		private LogicTimer m_boostCooldownTimer;
+		private LogicTimer m_boostTimer;
+		private LogicAttackerItemData m_shareHeroCombatData;
+		private LogicSpell m_auraSpell; // 188
+		private LogicSpell m_areaOfEffectSpell; // 160
+		private LogicGameObjectFilter m_filter;
+		private LogicUnitSlot m_reinforcement;
+
+		public LogicBuilding(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+
+			m_locked = buildingData.IsLocked();
+			m_value351 = true;
+
+			if (buildingData.GetHitpoints(0) > 0)
+			{
+				LogicHitpointComponent hitpointComponent = new LogicHitpointComponent(this, buildingData.GetHitpoints(0), 1);
+				hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(0));
+				AddComponent(hitpointComponent);
+			}
+
+			if (buildingData.GetPartsLayout() != null)
+			{
+				AddComponent(new LogicBuildingCustomizeComponent(this));
+			}
+
+			if (buildingData == LogicDataTables.GetCapitalHouse())
+			{
+				AddComponent(new LogicAllianceMemberHomeComponent(this));
+			}
+
+			LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(0);
+
+			if (buildingData.IsHeroTavern())
+			{
+				AddComponent(new LogicHeroTavernComponent(this));
+			}
+
+			if (buildingData.GetHeroData() != null && buildingData.IsHeroBarrack())
+			{
+				LogicHeroBaseComponent heroBaseComponent = new LogicHeroBaseComponent(this, buildingData.GetHeroData());
+
+				AddComponent(heroBaseComponent);
+
+				if (buildingData.GetShareHeroCombatData())
+				{
+					attackerItemData = GetSharedHeroCombatData(0);
+					heroBaseComponent.SetSharedHeroCombatData(true);
+				}
+			}
+
+			if (buildingData.IsLaboratory() || buildingData.IsPetShop())
+			{
+				LogicUnitUpgradeComponent unitUpgradeComponent = new LogicUnitUpgradeComponent(this);
+				unitUpgradeComponent.SetEnabled(false);
+				AddComponent(unitUpgradeComponent);
+			}
+
+			if (buildingData.GetArmySlotType() != LogicArmySlotType.NONE)
+			{
+				LogicVillage2UnitComponent village2UnitComponent = new LogicVillage2UnitComponent(this);
+				village2UnitComponent.SetEnabled(false);
+				AddComponent(village2UnitComponent);
+			}
+
+			if (buildingData.GetUnitProduction(0) > 0)
+			{
+				LogicUnitProductionComponent unitProductionComponent = new LogicUnitProductionComponent(this);
+				unitProductionComponent.SetEnabled(false);
+				AddComponent(unitProductionComponent);
+			}
+
+			if (buildingData.HasCombatStorageCapacity(0))
+			{
+				if (buildingData.IsAllianceCastle())
+				{
+					AddComponent(new LogicBunkerComponent(this, 0));
+				}
+				else
+				{
+					AddComponent(new LogicUnitStorageComponent(this, 0));
+				}
+			}
+
+			if (attackerItemData.GetDamage(0) > 0 ||
+				attackerItemData.GetDamage2() > 0 ||
+				buildingData.GetAreaOfEffectSpell() != null ||
+				attackerItemData.GetShockwavePushStrength() > 0 ||
+				attackerItemData.GetHitSpell() != null ||
+				buildingData.GetSpellOnNearbyDamage() != null ||
+				buildingData.IsSeasonalDefense())
+			{
+				LogicCombatComponent combatComponent = new LogicCombatComponent(this);
+
+				combatComponent.SetData(attackerItemData, 100);
+				combatComponent.SetEnabled(buildingData.IsSeasonalDefense());
+
+				AddComponent(combatComponent);
+			}
+
+			if (buildingData.GetProduceResource() != null)
+			{
+				LogicResourceProductionComponent resourceProductionComponent = new LogicResourceProductionComponent(this, buildingData.GetProduceResource());
+				resourceProductionComponent.SetEnabled(false);
+				AddComponent(resourceProductionComponent);
+			}
+
+			if (buildingData.StoresResources())
+			{
+				if (buildingData.IsAllianceCastle())
+				{
+					AddComponent(new LogicWarResourceStorageComponent(this));
+				}
+				else
+				{
+					AddComponent(new LogicResourceStorageComponent(this));
+				}
+			}
+
+			AddComponent(new LogicLayoutComponent(this));
+
+			if (buildingData.IsSeasonalDefense())
+			{
+				AddComponent(new LogicSpecialAbilityComponent(this));
+				AddComponent(new LogicSeasonalDefenseComponent(this));
+			}
+
+			InitHidden(buildingData);
+
+			if (buildingData.GetAreaOfEffectSpell() != null && m_level.IsInCombatState())
+			{
+				m_hasAreaOfEffectSpell = true;
+
+				if (m_filter == null)
+				{
+					m_filter = new LogicGameObjectFilter();
+					m_filter.AddGameObjectType(LogicGameObjectType.CHARACTER);
+					m_filter.PassEnemyOnly(this);
+					m_filter.SetValue26(true);
+				}
+			}
+
+			if (buildingData.GetSpellOnNearbyDamage() != null && m_level.IsInCombatState())
+			{
+				m_value352 = true;
+				m_value416 = GetCombatComponentData().GetAttackSpeed();
+			}
+
+			RefreshWeapon(false);
+		}
+
+		/// <summary>A projectile that will pull its target is on its way.</summary>
+		public void SetValue348(bool value)
+		{
+			m_value348 = value;
+		}
+
+		/// <summary>A projectile is pulling its target.</summary>
+		public void SetValue349(bool value)
+		{
+			m_value349 = value;
+		}
+
+		public void SetValue350(bool value)
+		{
+			m_value350 = value;
+		}
+
+		/// <summary>The event resource that an attack can take from the building.</summary>
+		public int GetValue512()
+		{
+			return m_value512;
+		}
+
+		/// <summary>What is left of GetValue512.</summary>
+		public int GetValue516()
+		{
+			return m_value516;
+		}
+
+		public void SetValue516(int value)
+		{
+			m_value516 = value;
+		}
+
+		/// <summary>The direction in thousandths of a degree.</summary>
+		public void SetDirection(int value)
+		{
+			m_direction = value;
+		}
+
+		public LogicBuildingData GetBuildingData()
+		{
+			return (LogicBuildingData)m_data;
+		}
+
+		/// <summary>Gives the building the weapon that it uses in the current layout, or else the one of its level.</summary>
+		public void RefreshWeapon(bool refreshCombat)
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+			LogicWeaponData weaponData;
+			int layoutId = m_level.GetLayoutIndex();
+
+			if (m_weaponMode[layoutId] != 0)
+			{
+				weaponData = (LogicWeaponData)LogicDataTables.GetDataById(m_weaponMode[layoutId], LogicDataType.WEAPON);
+			}
+			else if (buildingData.GetDefaultWeaponMode() != null)
+			{
+				weaponData = buildingData.GetDefaultWeaponMode();
+				m_weaponMode[layoutId] = weaponData.GetGlobalID();
+				m_draftWeaponMode[layoutId] = weaponData.GetGlobalID();
+			}
+			else
+			{
+				weaponData = buildingData.GetWeaponData(m_upgLevel);
+
+				if (weaponData == null)
+				{
+					RemoveComponent(LogicComponentType.WEAPON);
+					return;
+				}
+			}
+
+			if (weaponData == null)
+			{
+				RemoveComponent(LogicComponentType.WEAPON);
+			}
+			else if (GetWeaponComponent()?.GetWeaponData() != weaponData)
+			{
+				RemoveComponent(LogicComponentType.WEAPON);
+				AddComponent(new LogicWeaponComponent(this, weaponData));
+			}
+
+			LogicCombatComponent combatComponent = GetCombatComponent(false);
+
+			if (refreshCombat && combatComponent != null)
+			{
+				combatComponent.SetEnabled(!IsConstructing());
+
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+				LogicHeroData heroData = GetHeroBaseComponent()?.GetHeroData();
+
+				if (heroData != null && buildingData.GetShareHeroCombatData())
+				{
+					attackerItemData = GetSharedHeroCombatData(m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(heroData));
+				}
+
+				combatComponent.SetData(ApplyWeaponToCombatData(attackerItemData), 100);
+			}
+		}
+
+		// LogicBuilding::getExportWeaponModeName (0x100AEC154).
+		public string GetExportWeaponModeName(int layoutId, bool draftMode)
+		{
+			int mode = GetWeaponMode(layoutId, draftMode);
+			LogicWeaponComponentData data = mode != 0
+				? ((LogicWeaponData)LogicDataTables.GetDataById(mode)).GetComponentData(m_upgLevel)
+				: GetWeaponComponent().GetWeaponComponentData();
+
+			return data.GetExportName();
+		}
+
+		public int GetWeaponMode(int layoutId, bool draftMode)
+		{
+			return draftMode ? m_draftWeaponMode[layoutId] : m_weaponMode[layoutId];
+		}
+
+		public void SetWeaponMode(int index, int layoutId, bool draftMode)
+		{
+			if (index >= 0 && index <= m_upgLevel)
+			{
+				int id = GetBuildingData().GetUnlockedWeaponMode(index).GetGlobalID();
+
+				if (draftMode)
+				{
+					m_draftWeaponMode[layoutId] = id;
+				}
+				else
+				{
+					m_weaponMode[layoutId] = id;
+				}
+
+				RefreshWeapon(true);
+			}
+		}
+
+		public void SetWeaponModeWithID(int id, int layoutId, bool draftMode)
+		{
+			if (draftMode)
+			{
+				m_draftWeaponMode[layoutId] = id;
+			}
+			else
+			{
+				m_weaponMode[layoutId] = id;
+			}
+
+			RefreshWeapon(false);
+		}
+
+		/// <summary>The building does not shoot while its weapon is upgraded.</summary>
+		public override void OnWeaponUpgradeStarted()
+		{
+			GetCombatComponent(false)?.SetEnabled(false);
+		}
+
+		public override void OnWeaponUpgradeFinished()
+		{
+			LogicCombatComponent combatComponent = GetCombatComponent(false);
+
+			if (combatComponent != null)
+			{
+				LogicBuildingData buildingData = GetBuildingData();
+
+				combatComponent.SetEnabled(!IsConstructing());
+
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+				LogicHeroData heroData = GetHeroBaseComponent()?.GetHeroData();
+
+				if (heroData != null && buildingData.GetShareHeroCombatData())
+				{
+					attackerItemData = GetSharedHeroCombatData(m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(heroData));
+				}
+
+				combatComponent.SetData(ApplyWeaponToCombatData(attackerItemData), 100);
+			}
+		}
+
+		private void SaveWeaponModes(LogicJSONObject jsonObject, int[] weaponMode, bool draftMode)
+		{
+			for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
+			{
+				if (weaponMode[i] != 0 && !m_level.IsLayoutLocked(i))
+				{
+					jsonObject.Put(LogicWeaponComponent.GetModeVariableName(i, draftMode), new LogicJSONNumber(weaponMode[i]));
+				}
+			}
+		}
+
+		private void LoadWeaponModes(LogicJSONObject jsonObject)
+		{
+			LogicWeaponData defaultWeaponMode = GetBuildingData().GetDefaultWeaponMode();
+
+			for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
+			{
+				int weaponMode = jsonObject.GetJSONNumber(LogicWeaponComponent.GetModeVariableName(i, false))?.GetIntValue() ?? 0;
+				int draftWeaponMode = jsonObject.GetJSONNumber(LogicWeaponComponent.GetModeVariableName(i, true))?.GetIntValue() ?? 0;
+
+				if (weaponMode != 0)
+				{
+					m_weaponMode[i] = weaponMode;
+				}
+				else if (m_weaponMode[i] == 0 && defaultWeaponMode != null)
+				{
+					m_weaponMode[i] = defaultWeaponMode.GetGlobalID();
+				}
+
+				if (draftWeaponMode != 0)
+				{
+					m_draftWeaponMode[i] = draftWeaponMode;
+				}
+				else if (m_draftWeaponMode[i] == 0 && defaultWeaponMode != null)
+				{
+					m_draftWeaponMode[i] = m_weaponMode[i];
+				}
+			}
+		}
+
+		public void InitHidden(LogicBuildingData data)
+		{
+			if (data.IsHidden())
+			{
+				if (m_level.IsInCombatState() || m_level.IsCapitalScout())
+				{
+					m_hidden = true;
+
+					if (m_filter == null)
+					{
+						m_filter = new LogicGameObjectFilter();
+						m_filter.AddGameObjectType(LogicGameObjectType.CHARACTER);
+						m_filter.PassEnemyOnly(this);
+						m_filter.SetValue26(true);
+					}
+				}
+			}
+		}
+
+		public LogicUnitProductionComponent GetUnitProductionComponent()
+		{
+			return (LogicUnitProductionComponent)GetComponent(LogicComponentType.UNIT_PRODUCTION);
+		}
+
+		public LogicUnitStorageComponent GetUnitStorageComponent()
+		{
+			return (LogicUnitStorageComponent)GetComponent(LogicComponentType.UNIT_STORAGE);
+		}
+
+		public LogicResourceStorageComponent GetResourceStorageComponentComponent()
+		{
+			return (LogicResourceStorageComponent)GetComponent(LogicComponentType.RESOURCE_STORAGE);
+		}
+
+		public LogicHeroTavernComponent GetHeroTavernComponent()
+		{
+			return (LogicHeroTavernComponent)GetComponent(LogicComponentType.HERO_TAVERN);
+		}
+
+		public LogicUnitUpgradeComponent GetUnitUpgradeComponent()
+		{
+			return (LogicUnitUpgradeComponent)GetComponent(LogicComponentType.UNIT_UPGRADE);
+		}
+
+		public LogicWarResourceStorageComponent GetWarResourceStorageComponent()
+		{
+			return (LogicWarResourceStorageComponent)GetComponent(LogicComponentType.WAR_RESOURCE_STORAGE);
+		}
+
+		public LogicVillage2UnitComponent GetVillage2UnitComponent(bool enabledOnly)
+		{
+			return (LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT, enabledOnly);
+		}
+
+		public LogicVillage2UnitComponent GetVillage2UnitComponent()
+		{
+			return (LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT);
+		}
+
+		public LogicTimer GetConstructionTimer()
+		{
+			return m_constructionTimer;
+		}
+
+		public int GetRemainingConstructionTime()
+		{
+			if (m_constructionTimer != null)
+			{
+				return m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime());
+			}
+
+			return 0;
+		}
+
+		public int GetRemainingConstructionTimeMS()
+		{
+			if (m_constructionTimer != null)
+			{
+				return m_constructionTimer.GetRemainingMS(m_level.GetLogicTime());
+			}
+
+			return 0;
+		}
+
+		public int GetRemainingBoostCooldownTime()
+		{
+			if (m_boostCooldownTimer != null)
+			{
+				return m_boostCooldownTimer.GetRemainingSeconds(m_level.GetLogicTime());
+			}
+
+			return 0;
+		}
+
+		public int GetGearLevel()
+		{
+			return m_gear;
+		}
+
+		public void SetGearLevel(int value)
+		{
+			m_gear = value;
+		}
+
+		public LogicAttackerItemData GetAttackerItemData()
+		{
+			return GetBuildingData().GetAttackerItemData(m_upgLevel);
+		}
+
+		public override int GetRemainingBoostTime()
+		{
+			if (m_boostTimer != null)
+			{
+				return m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime());
+			}
+
+			return 0;
+		}
+
+		public override int GetMaxFastForwardTime()
+		{
+			if (m_constructionTimer != null && !LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
+			{
+				return LogicMath.Max(m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime()), 1);
+			}
+
+			LogicUnitProductionComponent unitProductionComponent = GetUnitProductionComponent();
+			int boostTime = m_boostPause ? 0 : GetRemainingBoostTime();
+
+			if (unitProductionComponent != null && unitProductionComponent.GetCurrentlyTrainedUnit() != null)
+			{
+				if (unitProductionComponent.IsWaitingForSpace())
+				{
+					return -1;
+				}
+
+				int remainingSecs = unitProductionComponent.GetRemainingSeconds();
+
+				if (boostTime >= 1)
+				{
+					return LogicMath.Min(LogicMath.Max(remainingSecs / GetBoostMultiplier(), 1), boostTime);
+				}
+
+				return LogicMath.Max(remainingSecs, 1);
+			}
+
+			if (GetBuildingData().IsClockTower() && boostTime >= 1)
+			{
+				return boostTime;
+			}
+
+			return -1;
+		}
+
+		public int GetMaxBoostTime()
+		{
+			if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
+			{
+				return LogicDataTables.GetGlobals().GetResourceProductionBoostSecs();
+			}
+
+			if (GetComponent(LogicComponentType.UNIT_PRODUCTION) != null)
+			{
+				if (GetUnitProductionComponent().GetProductionType() == 0)
+				{
+					return LogicDataTables.GetGlobals().GetBarracksBoostSecs();
+				}
+
+				return LogicDataTables.GetGlobals().GetSpellFactoryBoostSecs();
+			}
+
+			if (GetComponent(LogicComponentType.HERO_BASE) != null)
+			{
+				LogicHeroBaseComponent heroBaseComponent = (LogicHeroBaseComponent)GetComponent(LogicComponentType.HERO_BASE);
+
+				if (!heroBaseComponent.IsUpgrading() || m_level.CanHeroBeUsedWhileUpgrading(heroBaseComponent.GetHeroData()))
+				{
+					return LogicDataTables.GetGlobals().GetHeroRestBoostSecs();
+				}
+			}
+
+			if (GetBuildingData().IsClockTower())
+			{
+				return LogicDataTables.GetGlobals().GetClockTowerBoostSecs(m_upgLevel);
+			}
+
+			if (GetBuildingData().IsWorkerBuilding())
+			{
+				return LogicDataTables.GetGlobals().GetBuildersBoosterSecs();
+			}
+
+			if (GetBuildingData().IsLaboratory())
+			{
+				return LogicDataTables.GetGlobals().GetLaboratoryBoosterSecs();
+			}
+
+			if (GetBuildingData().IsPetShop())
+			{
+				return LogicDataTables.GetGlobals().GetPetShopBoosterSecs();
+			}
+
+			if (GetBuildingData().IsHeroTavern())
+			{
+				return LogicDataTables.GetGlobals().GetHeroRestBoostSecs();
+			}
+
+			return 0;
+		}
+
+		/// <summary>What the building makes now. v17.360.13 LogicBuilding::getResourcePer100Hours (0x100AE4218), whose other types are for the upgrade screen.</summary>
+		public int GetResourcePer100Hours()
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+			int resourcePer100Hours = buildingData.GetResourcePer100Hours(m_upgLevel);
+
+			if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
+			{
+				resourcePer100Hours += buildingData.GetMiniLevelData().GetResourcePer100Hours(m_currentMiniLevel);
+			}
+
+			return LogicResourceFestEventUtil.ApplyResourceFestBonus(this, resourcePer100Hours);
+		}
+
+		/// <summary>What the building holds now before it stops. v17.360.13 LogicBuilding::getResourceMax (0x100AE4308).</summary>
+		public int GetResourceMax()
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+			int resourceMax = buildingData.GetResourceMax(m_upgLevel);
+
+			if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
+			{
+				resourceMax += buildingData.GetMiniLevelData().GetResourceMax(m_currentMiniLevel);
+			}
+
+			return LogicResourceFestEventUtil.ApplyResourceFestBonus(this, resourceMax);
+		}
+
+		public override void DeathEvent()
+		{
+			base.DeathEvent();
+
+			LogicBuildingData data = GetBuildingData();
+			LogicAvatar visitorAvatar = m_level.GetVisitorAvatar();
+
+			if (IsCapitalObject() && m_value404 >= 1 && (m_level.GetMatchType() == 12 || m_level.GetMatchType() == 13))
+			{
+				LogicResourceData capitalResourceData = LogicDataTables.GetCapitalResourceData();
+
+				m_level.GetBattleLog().IncreaseStolenResourceCount(capitalResourceData, m_value404, 0);
+				m_listener?.ResourcesCollected(capitalResourceData, m_value404, true);
+
+				if (visitorAvatar.IsClientAvatar())
+				{
+					int freeSpace = visitorAvatar.GetUnusedResourceCap(capitalResourceData);
+
+					if (freeSpace >= 1)
+					{
+						((LogicClientAvatar)visitorAvatar).AddCapitalResource(LogicMath.Min(freeSpace, m_value404));
+					}
+				}
+
+				LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
+
+				if (homeOwnerAvatar != null && homeOwnerAvatar.IsNpcAvatar())
+				{
+					visitorAvatar.CommodityCountChangeHelper(1, ((LogicNpcAvatar)homeOwnerAvatar).GetNpcData(), m_value404);
+				}
+			}
+
+			m_level.GetBattleLog().IncrementDestroyedBuildingCount(this, m_upgLevel);
+			GetTileMap().OnGameObjectDestroyed(this);
+
+			if (LogicNpcAvatar.GetTrainerAvatar(m_level.GetHomeOwnerAvatar()) == null)
+			{
+				int destructionXP = data.GetDestructionXP(m_upgLevel);
+
+				visitorAvatar.XpGainHelper(destructionXP);
+				m_listener?.XpGained(destructionXP);
+			}
+
+			SpawnUnitsFromBuilding(m_level.GetCalendar().GetSpawnUnitFromBuildingConf(this));
+
+			LogicCombatComponent combatComponent = GetCombatComponent();
+			LogicCombatItemData reinforcementData = m_reinforcement != null ? (LogicCombatItemData)m_reinforcement.GetData() : null;
+
+			bool spellReinforcement = reinforcementData != null && reinforcementData.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL;
+			int troopCount = m_value528;
+			int shieldTime = 0;
+
+			if (combatComponent != null && combatComponent.UsesAmmo() && combatComponent.GetSpawnOnAttack() &&
+				combatComponent.GetAttackerItemData().GetSummonTroopCount() >= 1)
+			{
+				troopCount += combatComponent.GetAttackerItemData().GetSummonTroopCount() *
+							  (combatComponent.GetAmmoCount() - combatComponent.GetAttackerItemData().GetAmmoCount());
+				shieldTime = 500;
+			}
+
+			if (troopCount > 0 || reinforcementData != null && !spellReinforcement && !data.GetDefenceTroopDynamic())
+			{
+				if (reinforcementData != null && !spellReinforcement)
+				{
+					SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, (LogicCharacterData)reinforcementData, m_reinforcement.GetCount(),
+																				   m_reinforcement.GetLevel(), shieldTime, false, 0));
+				}
+				else
+				{
+					SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, data.GetSecondaryTroopLvl(m_upgLevel) - 1,
+																				   shieldTime, false, 0));
+				}
+			}
+
+			if (m_value520 == 1)
+			{
+				visitorAvatar.SetVariableById(145, visitorAvatar.GetVariableById(145) + 1);
+				visitorAvatar.SetVariableById(150, visitorAvatar.GetVariableById(150) + 1);
+			}
+
+			if (spellReinforcement)
+			{
+				LogicSpell spell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(reinforcementData, m_level, m_villageType, m_stage);
+
+				spell.SetUpgradeLevel(LogicMath.Clamp(m_reinforcement.GetLevel(), 0, reinforcementData.GetUpgradeLevelCount() - 1));
+				spell.SetInitialPosition(GetMidX(), GetMidY());
+				spell.SetDirection(m_direction / 1000);
+				spell.SetTeam(0);
+
+				GetGameObjectManager().AddGameObject(spell, -1);
+			}
+
+			m_listener?.RefreshState();
+		}
+
+		/// <summary>The index of the last finished mini level, or -1.</summary>
+		public int GetMiniLevel()
+		{
+			return m_currentMiniLevel;
+		}
+
+		public void SetMiniLevel(int level)
+		{
+			m_currentMiniLevel = level;
+		}
+
+		public int GetValue404()
+		{
+			return m_value404;
+		}
+
+		public void SetValue404(int count)
+		{
+			m_value404 = count;
+		}
+
+		public bool IsConstructing()
+		{
+			return m_constructionTimer != null || m_value400 > 0;
+		}
+
+		public bool IsUpgrading()
+		{
+			return IsConstructing() && (m_upgrading || m_upgradingMiniLevel);
+		}
+
+		public bool IsGearing()
+		{
+			return m_constructionTimer != null && m_gearing;
+		}
+
+		public bool IsUpgradingAnything()
+		{
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+			return IsUpgrading() || weaponComponent != null && weaponComponent.IsUpgrading();
+		}
+
+		public bool IsLocked()
+		{
+			return m_locked;
+		}
+
+		public void SetLocked(bool locked)
+		{
+			m_locked = locked;
+		}
+
+		public void Lock()
+		{
+			m_locked = true;
+			SetUpgradeLevel(0);
+		}
+
+		public override bool IsBuilding()
+		{
+			return true;
+		}
+
+		public override bool IsBoostPaused()
+		{
+			return m_boostPause;
+		}
+
+		public void SetBoostPause(bool state)
+		{
+			m_boostPause = state;
+		}
+
+		public int GetUpgradeLevel()
+		{
+			return m_upgLevel;
+		}
+
+		public override bool IsWall()
+		{
+			return GetBuildingData().IsWall();
+		}
+
+		public override bool IsPassable()
+		{
+			if (!LogicDataTables.GetGlobals().RemoveUntriggeredTesla() || !GetBuildingData().IsHidden())
+			{
+				int state = m_level.GetState();
+
+				if (state != 1 && state != 4)
+				{
+					LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+
+					if (hitpointComponent != null && hitpointComponent.GetHitpoints() <= 0)
+					{
+						return true;
+					}
+				}
+
+				return false;
+			}
+
+			return true;
+		}
+
+		public bool IsConnectedWall()
+		{
+			if (IsWall())
+			{
+				int connectedCount = 0;
+				int tileX = GetTileX();
+				int tileY = GetTileY();
+
+				for (int i = -1; i < 2; i++)
+				{
+					for (int j = -1; j < 2; j++)
+					{
+						if ((i | j) != 0)
+						{
+							LogicTile tile = GetTileMap().GetTile(tileX + i, tileY + j);
+
+							if (tile != null)
+							{
+								if (tile.IsFullyNotPassable())
+								{
+									connectedCount += 1;
+								}
+								else
+								{
+									for (int k = 0; k < tile.GetGameObjectCount(); k++)
+									{
+										if (tile.GetGameObject(k).IsWall())
+										{
+											connectedCount += 1;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				return connectedCount >= 2 && connectedCount <= 7;
+			}
+
+			return false;
+		}
+
+		public override int GetWidthInTiles()
+		{
+			return GetBuildingData().GetWidth();
+		}
+
+		public override int GetHeightInTiles()
+		{
+			return GetBuildingData().GetHeight();
+		}
+
+		public override int PassableSubtilesAtEdge()
+		{
+			if (!IsWall())
+			{
+				return LogicMath.Max(1, GetBuildingData().GetWidth() - GetBuildingData().GetBuildingW());
+			}
+
+			return 0;
+		}
+
+		public override int PathFinderCost()
+		{
+			if (IsWall() && IsAlive())
+			{
+				LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+
+				if (hitpointComponent != null)
+				{
+					if (GetSpellTimer() <= 0)
+					{
+						int hp = hitpointComponent.GetHitpoints() / 100;
+						int maxHp = hitpointComponent.GetMaxHitpoints() / 100;
+						int wallCostBase = LogicDataTables.GetGlobals().GetWallCostBase();
+						int hpMultiplier = 4000 - wallCostBase;
+
+						if (m_selectedWallTime > 0)
+						{
+							hpMultiplier = (3 * hpMultiplier) >> 2;
+						}
+
+						return wallCostBase + Rand(0) % 256 + hp * hpMultiplier / maxHp;
+					}
+
+					return 100;
+				}
+			}
+
+			return 0;
+		}
+
+		public override void Destruct()
+		{
+			base.Destruct();
+
+			if (m_areaOfEffectSpell != null)
+			{
+				m_areaOfEffectSpell.SetValue324(true);
+				m_areaOfEffectSpell = null;
+			}
+
+			m_shareHeroCombatData = null;
+			m_auraSpell = null;
+			m_reinforcement = null;
+
+			if (m_filter != null)
+			{
+				m_filter.Destruct();
+				m_filter = null;
+			}
+
+			if (m_constructionTimer != null)
+			{
+				m_constructionTimer.Destruct();
+				m_constructionTimer = null;
+			}
+
+			if (m_boostCooldownTimer != null)
+			{
+				m_boostCooldownTimer.Destruct();
+				m_boostCooldownTimer = null;
+			}
+
+			if (m_boostTimer != null)
+			{
+				m_boostTimer.Destruct();
+				m_boostTimer = null;
+			}
+		}
+
+		public override void Tick()
+		{
+			base.Tick();
+
+			if (m_selectedWallTime > 0)
+			{
+				m_selectedWallTime = LogicMath.Max(m_selectedWallTime - 64, 0);
+
+				if (m_selectedWallTime == 0)
+				{
+					RefreshPassable();
+				}
+			}
+
+			if (m_constructionTimer != null)
+			{
+				LogicGamePlayUtil.ApplyClockTowerBoostToTimer(m_constructionTimer, m_level, m_villageType);
+				LogicGamePlayUtil.ApplyBuilderBoostToTimer(m_constructionTimer, m_level, m_villageType);
+				LogicGamePlayUtil.ApplyBuilderApprenticeBoostToTimer(m_constructionTimer, m_level, m_globalId, m_villageType, -1);
+
+				if (m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime()) <= 0)
+				{
+					FinishConstruction(false, true);
+				}
+			}
+
+			if (m_boostTimer != null)
+			{
+				if (m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime()) <= 0)
+				{
+					m_boostTimer.Destruct();
+					m_boostTimer = null;
+
+					if (m_listener != null)
+					{
+						m_listener.RefreshState();
+					}
+				}
+			}
+
+			LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+
+			if (hitpointComponent != null)
+			{
+				if (m_level.GetState() == 1)
+				{
+					hitpointComponent.EnableRegeneration(true);
+				}
+				else if (m_level.GetState() == 4 && !m_level.IsCapitalScout() && hitpointComponent.GetHitpoints() < hitpointComponent.GetMaxHitpoints())
+				{
+					hitpointComponent.SetHitpoints(hitpointComponent.GetMaxHitpoints());
+					m_listener?.RefreshState();
+				}
+			}
+
+			if (m_level.IsInCombatState())
+			{
+				if (m_hidden)
+				{
+					UpdateHidden();
+				}
+
+				if (m_hasAreaOfEffectSpell)
+				{
+					UpdateAoe();
+				}
+
+				if (m_value352)
+				{
+					UpdateSpellOnNearbyDamage();
+				}
+
+				LogicBuildingData data = GetBuildingData();
+
+				if (IsAlive())
+				{
+					if (data.GetSpawnTimer() >= 1 && m_value528 >= 1)
+					{
+						int unitTypes = LogicBunkerComponent.HasUnitsInsideRadius(7680, GetMidX(), GetMidY(),
+																				  m_level.GetGameObjectManager().GetGameObjects(LogicGameObjectType.CHARACTER));
+						int troopLevel = data.GetSecondaryTroopLvl(m_upgLevel) - 1;
+
+						LogicAttackerItemData troopAttackerItemData = data.GetSecondaryTroop().GetAttackerItemData(troopLevel);
+
+						if (troopAttackerItemData.GetTrackAirTargets(false) && (unitTypes & 2) != 0 ||
+							troopAttackerItemData.GetTrackGroundTargets(false) && (unitTypes & 1) != 0)
+						{
+							m_value524 += ScaleValueWithFreeze(64);
+
+							if (m_value524 > data.GetSpawnTimer())
+							{
+								LogicCombatComponent combatComponent = GetCombatComponent();
+
+								int troopCount = LogicMath.Min(m_value528,
+															   combatComponent != null ? LogicMath.Max(combatComponent.GetAttackerItemData().GetSummonTroopCount(), 1) : 1);
+
+								m_value524 = 0;
+								m_value528 -= troopCount;
+								SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, troopLevel, 1000, false, 0));
+							}
+						}
+					}
+				}
+				else
+				{
+					LogicWeaponComponent weaponComponent = GetWeaponComponent();
+					LogicWeaponComponentData weaponComponentData = weaponComponent?.GetWeaponComponentData();
+
+					bool functional = !IsConstructing() && (weaponComponent == null || !weaponComponent.IsUpgrading());
+					int prevDieTime = m_dieTime;
+
+					if (prevDieTime == 0 && hitpointComponent != null && functional && weaponComponentData != null && weaponComponentData.GetAttackCenterOnDeath())
+					{
+						GetCombatComponent()?.ForceHitSelf();
+					}
+
+					m_dieTime += 64;
+
+					if (hitpointComponent != null && functional)
+					{
+						int dieDamageDelay = weaponComponentData != null ? weaponComponentData.GetDieDamageDelay() : data.GetDieDamageDelay();
+
+						if (dieDamageDelay >= prevDieTime && dieDamageDelay < m_dieTime)
+						{
+							int dieDamage = weaponComponentData != null ? weaponComponentData.GetDieDamage() : data.GetDieDamage(m_upgLevel);
+							int dieDamageRadius = weaponComponentData != null ? weaponComponentData.GetDieDamageRadius() : data.GetDieDamageRadius();
+
+							if (dieDamage >= 1 && dieDamageRadius >= 1)
+							{
+								LogicAttackerItemData attackerItemData = GetCombatComponent()?.GetAttackerItemData();
+
+								int targetType = 2;
+
+								if (attackerItemData != null)
+								{
+									if (!attackerItemData.GetTrackAirTargets(false))
+									{
+										targetType = 1;
+									}
+									else if (!attackerItemData.GetTrackGroundTargets(false))
+									{
+										targetType = 0;
+									}
+								}
+
+								m_level.AreaDamage(0, GetMidX(), GetMidY(), dieDamageRadius, dieDamage, null, 0, null, hitpointComponent.GetTeam(), null, targetType,
+														0, 0, 0, 0, false, 100, 0, this, 100, 0, 0, 0, false);
+
+								// LogicBuilding::tick (0x100AE5954) takes the effect from the same source as the damage.
+								m_listener?.PlayEffect(weaponComponentData != null ? weaponComponentData.GetDieDamageEffect() : data.GetDieDamageEffect(m_upgLevel));
+
+								if (weaponComponentData != null && weaponComponentData.GetDieDamageSpell() != null)
+								{
+									LogicSpell spell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(weaponComponentData.GetDieDamageSpell(), m_level, m_villageType,
+																											m_stage);
+
+									spell.SetUpgradeLevel(weaponComponent.GetWeaponLevel());
+									spell.SetInitialPosition(GetMidX(), GetMidY());
+									spell.SetTeam(hitpointComponent.GetTeam());
+
+									GetGameObjectManager().AddGameObject(spell, -1);
+								}
+							}
+						}
+					}
+				}
+
+				UpdateAura();
+			}
+		}
+
+		public override void SubTick()
+		{
+			LogicCombatComponent combatComponent = GetCombatComponent();
+
+			combatComponent?.SubTick();
+			GetSpecialAbilityComponent()?.SubTick();
+
+			if (combatComponent != null && m_value350)
+			{
+				if (combatComponent.GetTarget(0) != null)
+				{
+					m_value351 = true;
+
+					int angleToTarget = GetAngleToTarget();
+
+					if (angleToTarget > 0)
+					{
+						m_direction += 16 * GetTurnSpeed();
+					}
+					else if (angleToTarget < 0)
+					{
+						m_direction -= 16 * GetTurnSpeed();
+					}
+
+					if (angleToTarget * GetAngleToTarget() < 0)
+					{
+						m_direction = 1000 * (GetDirection() + GetAngleToTarget());
+					}
+
+					if (m_direction >= 360000)
+					{
+						m_direction -= 360000;
+					}
+					else if (m_direction < 0)
+					{
+						m_direction += 360000;
+					}
+
+					int targetingConeAngle = combatComponent.GetAttackerItemData().GetTargetingConeAngle();
+
+					if (targetingConeAngle > 0)
+					{
+						int aimAngle = 1000 * combatComponent.GetAimAngle(m_level.GetActiveLayout(m_villageType), false);
+						int aimOffset = m_direction - aimAngle;
+
+						if (aimOffset >= 180000)
+						{
+							aimOffset -= 360000;
+						}
+						else if (aimOffset < -180000)
+						{
+							aimOffset += 360000;
+						}
+
+						m_direction = aimAngle + LogicMath.Clamp(aimOffset, -500 * targetingConeAngle, 500 * targetingConeAngle);
+
+						if (m_direction >= 360000)
+						{
+							m_direction -= 360000;
+						}
+						else if (m_direction < 0)
+						{
+							m_direction += 360000;
+						}
+					}
+				}
+				else if (!m_value351 && combatComponent.GetWakeUpTime() == 0)
+				{
+					LogicBuilding townHall = GetGameObjectManager().GetTownHall(m_stage);
+
+					int angle = townHall != null
+						? 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY()) - m_direction
+						: 0;
+
+					if (angle == 0)
+					{
+						m_value351 = true;
+					}
+					else
+					{
+						if (angle > 180000)
+						{
+							angle -= 360000;
+						}
+						else if (angle < -179999)
+						{
+							angle += 360000;
+						}
+
+						int turnAngle = LogicMath.Min(LogicMath.Abs(angle), 16 * GetTurnSpeed());
+
+						m_direction += angle > 0 ? turnAngle : -turnAngle;
+
+						if (m_direction >= 360000)
+						{
+							m_direction -= 360000;
+						}
+						else if (m_direction < 0)
+						{
+							m_direction += 360000;
+						}
+					}
+				}
+			}
+
+			if (m_boostCooldownTimer != null && m_boostPause)
+			{
+				m_boostCooldownTimer.StartTimer(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime()), m_level.GetLogicTime(), false, -1);
+			}
+		}
+
+		public override void Save(LogicJSONObject jsonObject, int villageType)
+		{
+			if (m_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
+			{
+				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+			}
+			else
+			{
+				jsonObject.Put("lvl", new LogicJSONNumber(-1));
+			}
+
+			if (m_gearing)
+			{
+				jsonObject.Put("gearing", new LogicJSONBoolean(true));
+			}
+
+			if (m_mergeCompleted)
+			{
+				jsonObject.Put("mergeCompleted", new LogicJSONBoolean(true));
+			}
+
+			if (m_constructionTimer != null)
+			{
+				jsonObject.Put("const_t", new LogicJSONNumber(m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime())));
+
+				if (m_constructionTimer.GetEndTimestamp() != -1)
+				{
+					jsonObject.Put("const_t_end", new LogicJSONNumber(m_constructionTimer.GetEndTimestamp()));
+				}
+
+				if (m_constructionTimer.GetFastForward() > 0)
+				{
+					jsonObject.Put("con_ff", new LogicJSONNumber(m_constructionTimer.GetFastForward()));
+				}
+			}
+
+			if (m_value400 >= 1)
+			{
+				jsonObject.Put("ccc", new LogicJSONNumber(m_value400));
+			}
+
+			if (m_locked)
+			{
+				jsonObject.Put("locked", new LogicJSONBoolean(true));
+			}
+
+			SaveWeaponModes(jsonObject, m_weaponMode, false);
+			SaveWeaponModes(jsonObject, m_draftWeaponMode, true);
+
+			if (m_boostTimer != null)
+			{
+				jsonObject.Put("boost_t", new LogicJSONNumber(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime())));
+			}
+
+			if (m_boostPause)
+			{
+				jsonObject.Put("boost_pause", new LogicJSONBoolean(true));
+			}
+
+			if (GetRemainingBoostCooldownTime() > 0)
+			{
+				jsonObject.Put("bcd", new LogicJSONNumber(GetRemainingBoostCooldownTime()));
+			}
+
+			if (m_gear > 0)
+			{
+				jsonObject.Put("gear", new LogicJSONNumber(m_gear));
+			}
+
+			if (IsWall() && m_level.GetValue1296() != null && GetLayoutComponent() != null)
+			{
+				for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
+				{
+					if (IsGate(i, false))
+					{
+						jsonObject.Put(LogicLayoutComponent.GetGateVariableName(i, false), new LogicJSONBoolean(true));
+					}
+
+					if (IsGate(i, true))
+					{
+						jsonObject.Put(LogicLayoutComponent.GetGateVariableName(i, true), new LogicJSONBoolean(true));
+					}
+				}
+			}
+
+			SaveReinforcement(jsonObject);
+
+			if (m_currentMiniLevel >= 0)
+			{
+				jsonObject.Put("minilvl", new LogicJSONNumber(m_currentMiniLevel));
+			}
+
+			if (m_upgradingMiniLevel)
+			{
+				jsonObject.Put("upgmini", new LogicJSONBoolean(true));
+			}
+
+			base.Save(jsonObject, villageType);
+		}
+
+		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
+		{
+			if (m_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
+			{
+				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+			}
+			else
+			{
+				jsonObject.Put("lvl", new LogicJSONNumber(-1));
+			}
+
+			if (m_gearing)
+			{
+				jsonObject.Put("gearing", new LogicJSONBoolean(true));
+			}
+
+			if (m_constructionTimer != null)
+			{
+				jsonObject.Put("const_t", new LogicJSONNumber(m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime())));
+			}
+
+			if (m_value400 >= 1)
+			{
+				jsonObject.Put("ccc", new LogicJSONNumber(m_value400));
+			}
+
+			if (m_locked)
+			{
+				jsonObject.Put("locked", new LogicJSONBoolean(true));
+			}
+
+			if (m_gear > 0)
+			{
+				jsonObject.Put("gear", new LogicJSONNumber(m_gear));
+			}
+
+			if (IsWall() && m_level.GetValue1296() != null && IsGate(layoutId, false))
+			{
+				jsonObject.Put(LogicLayoutComponent.GetGateVariableName(0, false), new LogicJSONBoolean(true));
+			}
+
+			SaveReinforcement(jsonObject);
+
+			if (m_currentMiniLevel >= 0)
+			{
+				jsonObject.Put("minilvl", new LogicJSONNumber(m_currentMiniLevel));
+			}
+
+			if (saveState && GetBuildingData().IsHidden() && m_level.GetState() == 2)
+			{
+				jsonObject.Put("hidden", new LogicJSONBoolean(m_hidden));
+			}
+
+			if (m_weaponMode[layoutId] != 0)
+			{
+				jsonObject.Put(LogicWeaponComponent.GetModeVariableName(0, false), new LogicJSONNumber(m_weaponMode[layoutId]));
+			}
+
+			base.SaveToSnapshot(jsonObject, layoutId, saveState);
+		}
+
+		public override void Load(LogicJSONObject jsonObject)
+		{
+			LoadUpgradeLevel(jsonObject);
+
+			if (m_constructionTimer != null)
+			{
+				m_constructionTimer.Destruct();
+				m_constructionTimer = null;
+			}
+
+			m_value400 = 0;
+			m_upgrading = false;
+			m_gearing = false;
+			m_upgradingMiniLevel = false;
+			m_mergeCompleted = false;
+
+			if (IsCapitalObject())
+			{
+				m_value400 = LogicJSONHelper.GetInt(jsonObject, "ccc", 0);
+				m_upgrading = m_upgLevel >= 0 && m_value400 > 0;
+			}
+			else
+			{
+				LoadConstruction(jsonObject);
+			}
+
+			LogicJSONNumber boostTimeObject = jsonObject.GetJSONNumber("boost_t");
+
+			if (m_boostTimer != null)
+			{
+				m_boostTimer.Destruct();
+				m_boostTimer = null;
+			}
+
+			if (boostTimeObject != null)
+			{
+				m_boostTimer = new LogicTimer();
+				m_boostTimer.StartTimer(boostTimeObject.GetIntValue(), m_level.GetLogicTime(), false, -1);
+			}
+
+			LogicJSONNumber boostCooldownObject = jsonObject.GetJSONNumber("bcd");
+
+			if (boostCooldownObject != null)
+			{
+				m_boostCooldownTimer = new LogicTimer();
+				m_boostCooldownTimer.StartTimer(boostCooldownObject.GetIntValue(), m_level.GetLogicTime(), false, -1);
+			}
+
+			LogicJSONBoolean boostPauseObject = jsonObject.GetJSONBoolean("boost_pause");
+
+			if (boostPauseObject != null)
+			{
+				m_boostPause = boostPauseObject.IsTrue();
+			}
+
+			if (m_boostTimer == null)
+			{
+				if (LogicDataTables.GetGlobals().StopBoostPauseWhenBoostTimeZeroOnLoad())
+				{
+					m_boostPause = false;
+				}
+			}
+
+			if (IsWall() && m_level.GetValue1296() != null && GetLayoutComponent() != null)
+			{
+				for (int i = 0; i < LogicLevel.LAYOUT_COUNT; i++)
+				{
+					if (LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(i, false)))
+					{
+						SetGate(i, false, true);
+					}
+
+					if (LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(i, true)))
+					{
+						SetGate(i, true, true);
+					}
+				}
+			}
+
+			if (LogicDataTables.GetGlobals().FixMergeOldBarrackBoostPausing())
+			{
+				if (GetBuildingData().GetUnitProduction(0) > 0)
+				{
+					if (m_boostTimer != null)
+					{
+						m_boostTimer.Destruct();
+						m_boostTimer = null;
+
+						if (m_boostCooldownTimer != null)
+						{
+							m_boostCooldownTimer.Destruct();
+							m_boostCooldownTimer = null;
+						}
+					}
+				}
+			}
+
+			SetUpgradeLevel(LogicMath.Clamp(m_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
+			base.Load(jsonObject);
+		}
+
+		private void LoadConstruction(LogicJSONObject jsonObject)
+		{
+			m_mergeCompleted = jsonObject.GetJSONBoolean("mergeCompleted")?.IsTrue() ?? false;
+
+			LogicJSONBoolean gearingObject = jsonObject.GetJSONBoolean("gearing");
+
+			if (gearingObject != null)
+			{
+				m_gearing = gearingObject.IsTrue();
+			}
+
+			LogicJSONNumber constTimeObject = jsonObject.GetJSONNumber("const_t");
+			LogicJSONNumber constTimeEndObject = jsonObject.GetJSONNumber("const_t_end");
+			LogicJSONNumber conFFObject = jsonObject.GetJSONNumber("con_ff");
+
+			m_upgradingMiniLevel = LogicJSONHelper.GetBool(jsonObject, "upgmini");
+
+			if (constTimeObject == null)
+			{
+				// The names of the mini level upgrade in older saves.
+				constTimeObject = jsonObject.GetJSONNumber("m_pUpgradeTimerRemainingSeconds");
+				constTimeEndObject = jsonObject.GetJSONNumber("m_pUpgradeTimerEnd");
+				conFFObject = jsonObject.GetJSONNumber("m_pUpgradeTimerFastForward");
+
+				m_upgradingMiniLevel = constTimeObject != null;
+			}
+
+			if (m_upgradingMiniLevel)
+			{
+				if (!IsMiniLevelAvailable())
+				{
+					m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
+					m_upgradingMiniLevel = false;
+					m_currentMiniLevel = -1;
+					constTimeObject = null;
+				}
+				else if (m_currentMiniLevel >= GetBuildingData().GetMiniLevelData().GetLevelCount() - 1)
+				{
+					constTimeObject = null;
+				}
+			}
+
+			if (constTimeObject != null)
+			{
+				int secs = constTimeObject.GetIntValue();
+
+				if (!LogicDataTables.GetGlobals().ClampBuildingTimes())
+				{
+					if (m_upgradingMiniLevel)
+					{
+						secs = LogicMath.Min(secs, GetBuildingData().GetMiniLevelData().GetUpgradeTime(m_currentMiniLevel + 1, m_level));
+					}
+					else if (m_upgLevel < GetBuildingData().GetUpgradeLevelCount() - 1)
+					{
+						secs = LogicMath.Min(secs, GetBuildingData().GetConstructionTime(m_upgLevel + 1, m_level, 0));
+					}
+				}
+
+				m_constructionTimer = new LogicTimer();
+				m_constructionTimer.StartTimer(secs, m_level.GetLogicTime(), false, -1);
+
+				if (constTimeEndObject != null)
+				{
+					m_constructionTimer.SetEndTimestamp(constTimeEndObject.GetIntValue());
+				}
+
+				if (conFFObject != null)
+				{
+					m_constructionTimer.SetFastForward(conFFObject.GetIntValue());
+				}
+
+				m_workerId = LogicJSONHelper.GetInt(jsonObject, "worker_id", 0);
+				m_tempWorker = LogicJSONHelper.GetBool(jsonObject, "temp_worker");
+
+				if (m_gearing)
+				{
+					m_level.AllocateGearUpWorker(this);
+				}
+				else
+				{
+					m_level.GetWorkerManagerById(m_villageType).AllocateWorker(this);
+					m_upgrading = m_upgLevel != -1 && !m_upgradingMiniLevel;
+				}
+			}
+		}
+
+		public void LoadUpgradeLevel(LogicJSONObject jsonObject)
+		{
+			LogicJSONNumber lvlObject = jsonObject.GetJSONNumber("lvl");
+
+			if (lvlObject != null)
+			{
+				m_upgLevel = lvlObject.GetIntValue();
+				int maxUpgLevel = GetBuildingData().GetUpgradeLevelCount();
+
+				if (m_upgLevel >= maxUpgLevel)
+				{
+					Debugger.Warning(string.Format("LogicBuilding::load() - Loaded upgrade level {0} is over max! (max = {1}) id {2} data id {3}", m_upgLevel, maxUpgLevel,
+												   m_globalId, m_data.GetGlobalID()));
+					m_upgLevel = maxUpgLevel - 1;
+				}
+				else
+				{
+					if (m_upgLevel < -1)
+					{
+						Debugger.Error("LogicBuilding::load() - Loaded an illegal upgrade level!");
+					}
+				}
+			}
+			else
+			{
+				Debugger.Error("LogicBuilding::load - Upgrade level was not found!");
+				m_upgLevel = 0;
+			}
+
+			m_level.DeallocateGearUpWorker(this);
+			m_level.GetWorkerManagerById(m_villageType).DeallocateWorker(this);
+
+			LogicJSONNumber gearObject = jsonObject.GetJSONNumber("gear");
+
+			if (gearObject != null)
+			{
+				m_gear = gearObject.GetIntValue();
+			}
+
+			LoadWeaponModes(jsonObject);
+
+			LogicJSONBoolean lockedObject = jsonObject.GetJSONBoolean("locked");
+
+			if (lockedObject != null)
+			{
+				m_locked = lockedObject.IsTrue();
+			}
+			else
+			{
+				m_locked = false;
+			}
+
+			LogicBuildingData data = GetBuildingData();
+
+			if (data.GetSecondaryTroopAttacker() > 0 || data.GetDieSpellAttacker() || data.GetDefenceTroopDynamic())
+			{
+				LogicJSONObject reinforcementObject = jsonObject.GetJSONObject("reinforcement");
+
+				if (reinforcementObject != null)
+				{
+					if (m_reinforcement == null)
+					{
+						m_reinforcement = new LogicUnitSlot(null, 0, 0);
+					}
+
+					m_reinforcement.ReadFromJSON(reinforcementObject);
+				}
+			}
+
+			LoadMiniLevel(jsonObject);
+		}
+
+		private void LoadMiniLevel(LogicJSONObject jsonObject)
+		{
+			LogicJSONNumber miniLevelObject = jsonObject.GetJSONNumber("minilvl") ?? jsonObject.GetJSONNumber("m_currentMiniLevel");
+
+			m_currentMiniLevel = miniLevelObject != null ? miniLevelObject.GetIntValue() : -1;
+
+			if (m_currentMiniLevel >= 0)
+			{
+				m_level.GetMiniLevelManager().AddLoadedMiniLevels(m_currentMiniLevel + 1);
+
+				if (IsMiniLevelAvailable())
+				{
+					m_currentMiniLevel = LogicMath.Min(m_currentMiniLevel, GetBuildingData().GetMiniLevelData().GetLevelCount() - 1);
+				}
+				else
+				{
+					m_currentMiniLevel = -1;
+					m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
+				}
+			}
+		}
+
+		/// <summary>Mini levels start after the last real level.</summary>
+		private bool IsMiniLevelAvailable()
+		{
+			return GetBuildingData().GetMiniLevelData() != null && m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
+		}
+
+		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
+		{
+			if (m_data.GetVillageType() == 1)
+			{
+				Load(jsonObject);
+				return;
+			}
+
+			LoadUpgradeLevel(jsonObject);
+
+			if (IsWall() && m_level.GetValue1296() != null && GetLayoutComponent() != null &&
+				LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(0, false)))
+			{
+				m_gate = 0x1FFF;
+			}
+
+			if (loadState)
+			{
+				LogicJSONBoolean hiddenObject = jsonObject.GetJSONBoolean("hidden");
+
+				if (hiddenObject != null)
+				{
+					m_hidden = hiddenObject.IsTrue();
+				}
+			}
+
+			SetUpgradeLevel(LogicMath.Clamp(m_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
+			base.LoadFromSnapshot(jsonObject, loadState);
+
+			if (loadState && !IsAlive())
+			{
+				// A building that fell in an earlier attack does not hurt anybody again.
+				LogicWeaponComponent weaponComponent = GetWeaponComponent();
+				int dieDamageDelay = weaponComponent != null ? weaponComponent.GetWeaponComponentData().GetDieDamageDelay() : GetBuildingData().GetDieDamageDelay();
+
+				if (dieDamageDelay >= 1)
+				{
+					m_dieTime = dieDamageDelay + 64;
+				}
+			}
+		}
+
+		private void SaveReinforcement(LogicJSONObject jsonObject)
+		{
+			LogicBuildingData data = GetBuildingData();
+
+			if ((data.GetSecondaryTroopAttacker() > 0 || data.GetDieSpellAttacker() || data.GetDefenceTroopDynamic()) && m_reinforcement != null)
+			{
+				LogicJSONObject reinforcementObject = new LogicJSONObject();
+				m_reinforcement.WriteToJSON(reinforcementObject);
+				jsonObject.Put("reinforcement", reinforcementObject);
+			}
+		}
+
+		public override void StopBoost()
+		{
+			if (m_boostTimer != null && CanStopBoost() && !m_boostPause)
+			{
+				m_boostPause = true;
+			}
+		}
+
+		public override void FastForwardTime(int secs)
+		{
+			if (m_constructionTimer != null)
+			{
+				if (m_constructionTimer.GetEndTimestamp() == -1)
+				{
+					int remainingTime = m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime());
+
+					if (remainingTime > secs)
+					{
+						base.FastForwardTime(secs);
+						m_constructionTimer.StartTimer(remainingTime - secs, m_level.GetLogicTime(), false, -1);
+					}
+					else
+					{
+						if (LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
+						{
+							base.FastForwardTime(secs);
+							m_constructionTimer.StartTimer(0, m_level.GetLogicTime(), false, -1);
+						}
+						else
+						{
+							base.FastForwardTime(remainingTime);
+							FinishConstruction(true, true);
+							base.FastForwardTime(secs - remainingTime);
+						}
+
+						return;
+					}
+				}
+				else
+				{
+					m_constructionTimer.AdjustEndSubtick(m_level);
+
+					if (m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime()) == 0)
+					{
+						if (LogicDataTables.GetGlobals().CompleteConstructionOnlyHome())
+						{
+							base.FastForwardTime(secs);
+							m_constructionTimer.StartTimer(0, m_level.GetLogicTime(), false, -1);
+						}
+						else
+						{
+							base.FastForwardTime(0);
+							FinishConstruction(true, true);
+							base.FastForwardTime(secs);
+						}
+
+						return;
+					}
+
+					base.FastForwardTime(secs);
+				}
+
+				LogicGamePlayUtil.ApplyClockTowerBoostToTimerFastForward(m_constructionTimer, secs, m_level, m_data.GetVillageType());
+				LogicGamePlayUtil.ApplyBuilderBoostToTimerFastForward(m_constructionTimer, secs, m_level, m_data.GetVillageType());
+				LogicGamePlayUtil.ApplyBuilderApprenticeBoostToTimerFastForward(m_constructionTimer, secs, m_level, m_globalId, m_data.GetVillageType(), -1);
+			}
+			else
+			{
+				base.FastForwardTime(secs);
+			}
+		}
+
+		public override void FastForwardBoost(int secs)
+		{
+			base.FastForwardBoost(secs);
+
+			if (GetBuildingData().IsClockTower())
+			{
+				if (m_boostCooldownTimer != null)
+				{
+					int remainingSecs = m_boostCooldownTimer.GetRemainingSeconds(m_level.GetLogicTime());
+
+					if (remainingSecs <= secs)
+					{
+						m_boostCooldownTimer.Destruct();
+						m_boostCooldownTimer = null;
+
+						if (m_listener != null)
+						{
+							m_listener.RefreshState();
+						}
+					}
+					else
+					{
+						m_boostCooldownTimer.StartTimer(remainingSecs - secs, m_level.GetLogicTime(), false, -1);
+					}
+				}
+			}
+
+			if (m_boostTimer != null)
+			{
+				if (!m_boostPause)
+				{
+					int remainingSecs = m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime());
+
+					if (remainingSecs <= secs)
+					{
+						m_boostTimer.Destruct();
+						m_boostTimer = null;
+
+						if (m_listener != null)
+						{
+							m_listener.RefreshState();
+						}
+					}
+					else
+					{
+						m_boostTimer.StartTimer(remainingSecs - secs, m_level.GetLogicTime(), false, -1);
+					}
+				}
+
+				if (m_boostTimer != null)
+				{
+					if (GetBuildingData().IsClockTower())
+					{
+						m_boostPause = false;
+					}
+				}
+			}
+		}
+
+		public override int GetStrengthWeight()
+		{
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+			if (weaponComponent != null)
+			{
+				return weaponComponent.GetWeaponComponentData().GetStrengthWeight();
+			}
+
+			LogicSeasonalDefenseComponent seasonalDefenseComponent = GetSeasonalDefenseComponent();
+
+			if (seasonalDefenseComponent != null)
+			{
+				return seasonalDefenseComponent.GetStrengthWeight();
+			}
+
+			int strengthWeight = GetBuildingData().GetStrengthWeight(m_upgLevel);
+
+			return m_currentMiniLevel >= 0 ? strengthWeight + GetBuildingData().GetMiniLevelData().GetStrengthWeight(m_currentMiniLevel) : strengthWeight;
+		}
+
+		public bool IsFacingTowards(LogicGameObject gameObject)
+		{
+			LogicCombatComponent combatComponent = GetCombatComponent();
+
+			if (combatComponent != null && combatComponent.GetAttackerItemData().GetTargetingConeAngle() != 0)
+			{
+				return LogicMath.Abs(GetAngleToTarget(gameObject)) <= combatComponent.GetAttackerItemData().GetTargetingConeAngle() / 2;
+			}
+
+			if (GetBuildingData().IsNeedsAim())
+			{
+				return LogicMath.Abs(GetAngleToTarget(gameObject)) < 5;
+			}
+
+			return true;
+		}
+
+		public int GetAngleToTarget()
+		{
+			LogicCombatComponent combatComponent = GetCombatComponent();
+
+			if (combatComponent == null || combatComponent.GetTarget(0) == null)
+			{
+				return 0;
+			}
+
+			return GetAngleToTarget(combatComponent.GetTarget(0));
+		}
+
+		public int GetAngleToTarget(LogicGameObject gameObject)
+		{
+			int x = gameObject.GetMidX() - GetMidX();
+			int y = gameObject.GetMidY() - GetMidY();
+
+			if (x != 0 || y != 0)
+			{
+				return LogicMath.NormalizeAngle180(LogicMath.GetAngle(x, y) - GetDirection());
+			}
+
+			return 0;
+		}
+
+		public void FinishedRegenerating()
+		{
+			m_listener?.RefreshState();
+		}
+
+		public void UpdateHidden()
+		{
+			if (((m_level.GetLogicTime().GetTick() / 4) & 7) == 0 && !IsOvergrowthActive())
+			{
+				LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+				if (IsConstructing() || weaponComponent != null && weaponComponent.IsUpgrading())
+				{
+					m_hidden = false;
+				}
+
+				int triggerRadius = GetBuildingData().GetTriggerRadius();
+
+				LogicGameObject gameObject = GetGameObjectManager().GetClosestGameObject(GetMidX(), GetMidY(), m_filter);
+
+				bool isInArea = gameObject != null && gameObject.GetPosition().GetDistanceSquaredTo(GetMidX(), GetMidY()) < triggerRadius * triggerRadius;
+
+				if (isInArea || m_level.GetBattleLog().GetDestructionPercentage() > LogicDataTables.GetGlobals().GetHiddenBuildingAppearDestructionPercentage())
+				{
+					if (m_hidden)
+					{
+						GetTileMap().GetDeployArea()?.OnBuildingMadeVisible(this);
+					}
+
+					m_hidden = false;
+					GetCombatComponent()?.RefreshCharacterTargets();
+				}
+			}
+		}
+
+		public bool IsMaxUpgradeLevel()
+		{
+			return m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
+		}
+
+		public int GetRequiredTownHallLevelForUpgrade()
+		{
+			// v17.360.13 LogicBuilding::getRequiredTownHallLevelForUpgrade (0x100AE6F64)
+			int nextLevel = LogicMath.Min(m_upgLevel + 1, GetBuildingData().GetUpgradeLevelCount() - 1);
+
+			if (m_data == LogicDataTables.GetDistrictHallData())
+			{
+				return m_level.GetValue1296().GetRequiredCapitalHallLevel(nextLevel);
+			}
+
+			if (IsCapitalObject() && m_level.GetValue1296().GetInstanceID() == 0)
+			{
+				return ((LogicCapitalBuildingData)m_data).GetRequiredCapitalHallLevel(nextLevel);
+			}
+
+			return GetBuildingData().GetRequiredTownHallLevel(nextLevel);
+		}
+
+		public int GetBoostMultiplier()
+		{
+			if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
+			{
+				return LogicDataTables.GetGlobals().GetResourceProductionBoostMultiplier();
+			}
+
+			if (GetComponent(LogicComponentType.UNIT_PRODUCTION) == null)
+			{
+				if (GetComponent(LogicComponentType.HERO_BASE) != null)
+				{
+					return LogicDataTables.GetGlobals().GetHeroRestBoostMultiplier();
+				}
+
+				if (GetBuildingData().IsClockTower())
+				{
+					return LogicDataTables.GetGlobals().GetClockTowerBoostMultiplier();
+				}
+
+				if (GetBuildingData().IsWorkerBuilding())
+				{
+					return LogicDataTables.GetGlobals().GetBuildersBoosterSpeedUp();
+				}
+
+				if (GetBuildingData().IsLaboratory())
+				{
+					return LogicDataTables.GetGlobals().GetLaboratoryBoosterSpeedUp();
+				}
+
+				if (GetBuildingData().IsPetShop())
+				{
+					return LogicDataTables.GetGlobals().GetPetShopBoosterSpeedUp();
+				}
+			}
+			else
+			{
+				LogicUnitProductionComponent unitProductionComponent = (LogicUnitProductionComponent)GetComponent(LogicComponentType.UNIT_PRODUCTION);
+
+				if (unitProductionComponent.GetProductionType() == 1)
+				{
+					return LogicDataTables.GetGlobals().GetSpellFactoryBoostNewMultiplier();
+				}
+
+				if (unitProductionComponent.GetProductionType() == 0)
+				{
+					return LogicDataTables.GetGlobals().GetBarracksBoostNewMultiplier();
+				}
+			}
+
+			return 1;
+		}
+
+		public bool CanUnlock(bool canCallListener)
+		{
+			if (IsConstructing() || m_upgLevel != 0 || !m_locked)
+			{
+				return false;
+			}
+
+			bool canUnlock = m_level.GetTownHallLevel(m_level.GetVillageType()) >= GetBuildingData().GetRequiredTownHallLevel(0);
+
+			if (!canUnlock)
+			{
+				m_level.GetGameListener().TownHallLevelTooLow(GetRequiredTownHallLevelForUpgrade());
+			}
+
+			return canUnlock;
+		}
+
+		public bool CanUpgrade(bool canCallListener)
+		{
+			if (GetBuildingData().IsHeroTavern() && (GetHeroTavernComponent()?.HasPendingUnlocks() ?? true))
+			{
+				return false;
+			}
+
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+			if (weaponComponent != null && (weaponComponent.IsUpgrading() || weaponComponent.CanUpgrade()))
+			{
+				return false;
+			}
+
+			if (!IsConstructing() && !IsMaxUpgradeLevel() && !GetBuildingData().HasUpgradeTasks())
+			{
+				if (m_data == LogicDataTables.GetCapitalHallData())
+				{
+					return GetRequiredTownHallLevelForUpgrade() < m_level.GetCapitalInfo().GetValue20();
+				}
+
+				if (m_data == LogicDataTables.GetDistrictHallData())
+				{
+					return GetRequiredTownHallLevelForUpgrade() <= m_level.GetCapitalInfo().GetValue16();
+				}
+
+				if (m_level.GetTownHallLevel(m_villageType) >= GetRequiredTownHallLevelForUpgrade())
+				{
+					return true;
+				}
+
+				if (canCallListener)
+				{
+					m_level.GetGameListener().TownHallLevelTooLow(GetRequiredTownHallLevelForUpgrade());
+				}
+			}
+
+			return false;
+		}
+
+		public bool CanUpgradeMiniLevel()
+		{
+			// v17.360.13 LogicBuilding::canUpgradeMiniLevel (0x100AED78C)
+			LogicMiniLevelData miniLevelData = GetBuildingData().GetMiniLevelData();
+			LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+			if (weaponComponent != null && weaponComponent.IsUpgrading() || IsCapitalObject() || m_villageType != 0)
+			{
+				return false;
+			}
+
+			return miniLevelData != null && IsMaxUpgradeLevel() && !IsConstructing() && m_currentMiniLevel < miniLevelData.GetLevelCount() - 1 &&
+				   homeOwnerAvatar != null && homeOwnerAvatar.GetTownHallLevel() >= miniLevelData.GetRequiredTownHallLevel();
+		}
+
+		public bool CanBeBoosted()
+		{
+			if (m_boostCooldownTimer != null && m_boostCooldownTimer.GetRemainingSeconds(m_level.GetLogicTime()) > 0)
+			{
+				return false;
+			}
+
+			if (m_data.GetVillageType() == 1)
+			{
+				if (GetBuildingData().IsClockTower())
+				{
+					return true;
+				}
+			}
+			else
+			{
+				if (m_boostTimer == null)
+				{
+					int maxBoostTime = GetMaxBoostTime();
+
+					if (maxBoostTime > 0)
+					{
+						return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), m_upgLevel) > 0 || GetBuildingData().IsFreeBoost();
+					}
+				}
+			}
+
+			return false;
+		}
+
+		// v17.360.13 LogicBuilding::allowBoostPausing (0x100AEA1A4)
+		public bool AllowBoostPausing()
+		{
+			return GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null ||
+				   GetComponent(LogicComponentType.HERO_TAVERN) != null;
+		}
+
+		public bool CanStopBoost()
+		{
+			return GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null ||
+				   GetBuildingData().IsClockTower();
+		}
+
+		public int GetBoostCost()
+		{
+			return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), m_upgLevel);
+		}
+
+		public bool SpeedUpConstruction(int costType)
+		{
+			// v17.360.13 LogicBuilding::speedUpConstruction
+			if (!IsConstructing())
+			{
+				return false;
+			}
+
+			LogicClientAvatar playerAvatar = m_level.GetPlayerAvatar();
+			int speedUpCost = LogicGamePlayUtil.GetSpeedUpCost(GetRemainingConstructionTime(), 0, m_villageType);
+
+			if (costType == 1)
+			{
+				int boosterCost = LogicMath.Max(speedUpCost / LogicDataTables.GetGlobals().GetBoosterDiamondDivider(), 1);
+				LogicBoosterData boosterData = LogicGamePlayUtil.GetSpeedupBoosterIfHasEnough(m_data, playerAvatar, boosterCost);
+
+				if (boosterData == null)
+				{
+					return false;
+				}
+
+				playerAvatar.CommodityCountChangeHelper(0, boosterData, -boosterCost);
+			}
+			else
+			{
+				if (!playerAvatar.HasEnoughDiamonds(speedUpCost, true, m_level))
+				{
+					return false;
+				}
+
+				playerAvatar.UseDiamonds(speedUpCost);
+
+				LogicData upgradeData = m_upgradingMiniLevel ? GetBuildingData().GetMiniLevelData() : m_data;
+				int upgradeLevel = m_upgradingMiniLevel ? m_currentMiniLevel : m_upgLevel;
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(0, upgradeData.GetGlobalID(), upgradeLevel + (IsUpgrading() ? 2 : 1), speedUpCost, m_level.GetVillageType());
+			}
+
+			FinishConstruction(false, true);
+			return true;
+		}
+
+		public bool SpeedUpBoostCooldown()
+		{
+			if (m_boostCooldownTimer != null)
+			{
+				int cooldownSecs = m_boostCooldownTimer.GetRemainingSeconds(m_level.GetLogicTime());
+
+				if (cooldownSecs > 0)
+				{
+					LogicClientAvatar playerAvatar = m_level.GetPlayerAvatar();
+					int speedUpCost = LogicGamePlayUtil.GetSpeedUpCost(cooldownSecs, GetBuildingData().IsClockTower() ? 6 : 5, m_villageType);
+
+					if (playerAvatar.HasEnoughDiamonds(speedUpCost, true, m_level))
+					{
+						playerAvatar.UseDiamonds(speedUpCost);
+						playerAvatar.GetChangeListener().DiamondPurchaseMade(17, m_data.GetGlobalID(), m_upgLevel, speedUpCost, m_level.GetVillageType());
+
+						m_boostCooldownTimer.Destruct();
+						m_boostCooldownTimer = null;
+
+						Boost(GetMaxBoostTime(), false);
+
+						return true;
+					}
+				}
+			}
+
+			return false;
+		}
+
+		public void StartConstructing(bool updateListener)
+		{
+			if (m_constructionTimer != null)
+			{
+				m_constructionTimer.Destruct();
+				m_constructionTimer = null;
+			}
+
+			if (IsCapitalObject())
+			{
+				m_value400 = 0;
+				return;
+			}
+
+			int constructionTime = GetBuildingData().GetConstructionTime(m_upgLevel, m_level, 1);
+
+			if (constructionTime <= 0)
+			{
+				FinishConstruction(updateListener, updateListener);
+			}
+			else
+			{
+				m_constructionTimer = new LogicTimer();
+				m_constructionTimer.StartTimer(constructionTime, m_level.GetLogicTime(), true, m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
+
+				m_level.GetWorkerManagerById(GetBuildingData().GetVillageType()).AllocateWorker(this);
+			}
+
+			if (m_villageType == 1 && m_locked)
+			{
+				// this.m_level.GetGameListener.???
+			}
+
+			m_level.GetOfferManager().RefreshStatus();
+		}
+
+		public void DestructBoost()
+		{
+			if (m_boostTimer != null)
+			{
+				m_boostTimer.Destruct();
+				m_boostTimer = null;
+			}
+		}
+
+		public void SetMergeParameters(int gameObjectId1, int gameObjectId2)
+		{
+			m_mergeGameObjectId1 = gameObjectId1;
+			m_mergeGameObjectId2 = gameObjectId2;
+		}
+
+		/// <summary>Uses up the two buildings of <see cref="SetMergeParameters" /> and starts to build this one.</summary>
+		public void StartMerging(bool updateListener)
+		{
+			// v17.360.13 LogicBuilding::startMerging (0x100AE54C0)
+			if (m_constructionTimer != null)
+			{
+				m_constructionTimer.Destruct();
+				m_constructionTimer = null;
+			}
+
+			LogicGameObjectManager gameObjectManager = m_level.GetGameObjectManager();
+			LogicBuilding building1 = (LogicBuilding)gameObjectManager.GetGameObjectByID(m_mergeGameObjectId1);
+			LogicBuilding building2 = (LogicBuilding)gameObjectManager.GetGameObjectByID(m_mergeGameObjectId2);
+
+			building1.m_mergeCompleted = true;
+			building2.m_mergeCompleted = true;
+
+			LogicAvatarChangeListener changeListener = m_level.GetHomeOwnerAvatar().GetChangeListener();
+			changeListener.Slot136(building1.m_globalId, building1.m_data.GetGlobalID(), building1.m_upgLevel);
+			changeListener.Slot136(building2.m_globalId, building2.m_data.GetGlobalID(), building2.m_upgLevel);
+
+			m_mergeGameObjectId1 = 0;
+			m_mergeGameObjectId2 = 0;
+			StartConstructing(updateListener);
+		}
+
+		public bool HasVisibleMiniLevelUpgrades()
+		{
+			// v17.360.13 LogicBuilding::hasVisibleMiniLevelUpgrades (0x100AE4510)
+			LogicMiniLevelData miniLevelData = GetBuildingData().GetMiniLevelData();
+
+			return miniLevelData != null && m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1 && m_level.GetHomeOwnerAvatar() != null &&
+				   m_level.GetHomeOwnerAvatar().GetTownHallLevel() >= miniLevelData.GetRequiredTownHallLevel();
+		}
+
+		/// <summary>How long the running construction takes from start to end.</summary>
+		/// <param name="next">The next upgrade of a building that is not under construction.</param>
+		public int GetTotalConstructionTime(bool next)
+		{
+			// v17.360.13 LogicBuilding::getTotalConstructionTime (0x100AE4A9C)
+			LogicBuildingData buildingData = GetBuildingData();
+
+			if (IsConstructing() && m_upgradingMiniLevel || next && HasVisibleMiniLevelUpgrades())
+			{
+				LogicMiniLevelData miniLevelData = buildingData.GetMiniLevelData();
+				return miniLevelData.GetUpgradeTime(LogicMath.Min(m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1), m_level);
+			}
+
+			bool upgrade = IsConstructing() && m_upgrading || next && m_upgLevel < buildingData.GetUpgradeLevelCount() - 1;
+			return buildingData.GetConstructionTime(upgrade ? m_upgLevel + 1 : m_upgLevel, m_level, upgrade ? 0 : 1);
+		}
+
+		public bool IsConstructingAnything()
+		{
+			// v17.360.13 LogicBuilding::isConstructingAnything (0x100AE4684)
+			return IsConstructing() || (GetWeaponComponent()?.IsUpgrading() ?? false);
+		}
+
+		public void SetGate(int layoutId, bool draft, bool gate)
+		{
+			// v17.360.13 LogicBuilding::setGate (0x100AE94E4)
+			if (draft)
+			{
+				m_gateDraft = gate ? m_gateDraft | 1 << layoutId : m_gateDraft & ~(1 << layoutId);
+			}
+			else
+			{
+				m_gate = gate ? m_gate | 1 << layoutId : m_gate & ~(1 << layoutId);
+			}
+		}
+
+		public bool IsGate(int layoutId, bool draft)
+		{
+			return ((draft ? m_gateDraft : m_gate) >> layoutId & 1) != 0;
+		}
+
+		/// <summary>A building used up by a merge leaves the map on the next tick.</summary>
+		public override bool ShouldDestruct()
+		{
+			return m_mergeCompleted;
+		}
+
+		public void StartUpgrading(bool updateListener, bool gearup, bool miniLevel = false)
+		{
+			if (m_constructionTimer != null)
+			{
+				m_constructionTimer.Destruct();
+				m_constructionTimer = null;
+			}
+
+			int constructionTime;
+
+			if (IsCapitalObject())
+			{
+				m_value400 = 0;
+				m_upgrading = true;
+				m_level.GetActionsTracker().StartedUpgrade(m_data);
+				return;
+			}
+
+			if (gearup)
+			{
+				constructionTime = GetBuildingData().GetGearUpTime(m_upgLevel, m_level);
+				m_gearing = true;
+			}
+			else if (miniLevel)
+			{
+				constructionTime = GetBuildingData().GetMiniLevelData().GetUpgradeTime(m_currentMiniLevel + 1, m_level);
+				m_upgradingMiniLevel = true;
+			}
+			else
+			{
+				constructionTime = GetBuildingData().GetConstructionTime(m_upgLevel + 1, m_level, 0);
+				m_upgrading = true;
+			}
+
+			if (constructionTime <= 0)
+			{
+				FinishConstruction(false, updateListener);
+			}
+			else
+			{
+				m_level.GetWorkerManagerById(m_gearing ? 1 : GetBuildingData().GetVillageType()).AllocateWorker(this, m_gearing);
+
+				if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
+				{
+					GetResourceProductionComponent().CollectResources(false);
+				}
+
+				EnableComponent(LogicComponentType.RESOURCE_PRODUCTION, false);
+
+				m_constructionTimer = new LogicTimer();
+				m_constructionTimer.StartTimer(constructionTime, m_level.GetLogicTime(), true, m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
+
+				if (m_upgradingMiniLevel)
+				{
+					LogicMiniLevelData miniLevelData = GetBuildingData().GetMiniLevelData();
+					m_level.GetMiniLevelManager().UpgradeStarted(this, miniLevelData.GetBuildResource(),
+																	  miniLevelData.GetUpgradeCost(m_currentMiniLevel + 1, m_level));
+				}
+			}
+
+			if (m_mergeGameObjectId1 != 0)
+			{
+				((LogicBuilding)GetGameObjectManager().GetGameObjectByID(m_mergeGameObjectId1)).m_mergeCompleted = true;
+			}
+
+			m_level.GetActionsTracker().StartedUpgrade(miniLevel ? (LogicData)GetBuildingData().GetMiniLevelData() : m_data);
+		}
+
+		public void FinishConstruction(bool ignoreState, bool updateListener)
+		{
+			bool inHomeState = m_level.IsInHomeState();
+
+			if (inHomeState || !LogicDataTables.GetGlobals().CompleteConstructionOnlyHome() && ignoreState)
+			{
+				if (m_level.GetHomeOwnerAvatar() != null)
+				{
+					if (m_level.GetHomeOwnerAvatar().IsClientAvatar())
+					{
+						LogicClientAvatar homeOwnerAvatar = (LogicClientAvatar)m_level.GetHomeOwnerAvatar();
+
+						if (m_constructionTimer != null)
+						{
+							m_constructionTimer.Destruct();
+							m_constructionTimer = null;
+						}
+
+						m_value400 = 0;
+
+						if (!IsCapitalObject())
+						{
+							m_level.GetWorkerManagerById(m_gearing ? 1 : GetBuildingData().GetVillageType()).DeallocateWorker(this);
+						}
+
+						m_locked = false;
+
+						bool firstConstruction = false;
+
+						if (m_gearing)
+						{
+							m_gear += 1;
+
+							LogicCombatComponent combatComponent = GetCombatComponent(false);
+
+							if (combatComponent != null)
+							{
+								combatComponent.ToggleAttackMode(m_level.GetLayoutIndex(), false);
+							}
+
+							m_level.UpgradeCompleted(m_data, m_upgLevel, false);
+						}
+						else if (m_upgradingMiniLevel)
+						{
+							LogicMiniLevelData miniLevelData = GetBuildingData().GetMiniLevelData();
+
+							m_currentMiniLevel = LogicMath.Min(m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1);
+							m_level.GetMiniLevelManager().UpgradeCompleted(this);
+							m_level.GetMiniLevelManager().MiniLevelAdded();
+							SetUpgradeLevel(m_upgLevel);
+							m_level.UpgradeCompleted(miniLevelData, m_currentMiniLevel, false);
+							XpGainHelper(LogicGamePlayUtil.TimeToExp(miniLevelData.GetUpgradeTime(m_currentMiniLevel, m_level)), homeOwnerAvatar, ignoreState);
+						}
+						else
+						{
+							if (m_upgLevel != 0 || m_upgrading)
+							{
+								int newUpgLevel = m_upgLevel + 1;
+
+								if (m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1)
+								{
+									Debugger.Warning("LogicBuilding - Trying to upgrade to level that doesn't exist! - " + GetBuildingData().GetName());
+									newUpgLevel = GetBuildingData().GetUpgradeLevelCount() - 1;
+								}
+
+								int constructionTime = GetBuildingData().GetConstructionTime(newUpgLevel, m_level, 0);
+								int xpGain = LogicGamePlayUtil.TimeToExp(constructionTime);
+								SetUpgradeLevel(newUpgLevel);
+
+								if (!IsCapitalObject())
+								{
+									XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
+								}
+
+								// The finished task building of the Builder Base gives the hut of the sixth builder.
+								if (m_data.GetGlobalID() == 1000065 && IsMaxUpgradeLevel())
+								{
+									LogicBuildingData hutData = (LogicBuildingData)LogicDataTables.GetDataById(1000064);
+
+									if (m_level.GetUnplacedBuildingCountPerData(hutData) == 0 &&
+										m_level.GetGameObjectManagerAt(hutData.GetVillageType()).GetGameObjectCountByData(hutData) == 0)
+									{
+										m_level.AddUnplacedBuilding(new LogicDataSlot(hutData, 0));
+									}
+								}
+
+								m_level.UpgradeCompleted(GetHeroBaseComponent()?.GetHeroData() ?? m_data, m_upgLevel, false);
+							}
+							else
+							{
+								firstConstruction = true;
+
+								int constructionTime = GetBuildingData().GetConstructionTime(0, m_level, 0);
+								int xpGain = LogicGamePlayUtil.TimeToExp(constructionTime);
+								SetUpgradeLevel(m_upgLevel);
+								m_level.UpgradeCompleted(m_data, 0, false);
+
+								if (!IsCapitalObject())
+								{
+									XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
+								}
+
+								LogicCombatComponent combatComponent = GetCombatComponent();
+
+								if (combatComponent != null)
+								{
+									if (combatComponent.UseAmmo())
+									{
+										combatComponent.LoadAmmo();
+									}
+								}
+
+								if (GetComponent(LogicComponentType.HERO_BASE) != null)
+								{
+									LogicHeroData heroData = GetBuildingData().GetHeroData();
+
+									if (heroData != null)
+									{
+										int heroState = heroData.HasNoDefence() ? 2 : 3;
+
+										homeOwnerAvatar.SetHeroState(heroData, heroState);
+										homeOwnerAvatar.GetChangeListener().CommodityCountChanged(2, heroData, heroState);
+									}
+									else
+									{
+										Debugger.Warning("No hero data in herobase/altar building");
+									}
+								}
+							}
+						}
+
+						if (m_gearing)
+						{
+							m_level.GetActionsTracker().FinishedGearUp(m_data);
+						}
+						else if (!IsCapitalObject())
+						{
+							m_level.GetActionsTracker().FinishedUpgrade(m_data, m_upgLevel);
+						}
+
+						if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
+						{
+							((LogicResourceProductionComponent)GetComponent(LogicComponentType.RESOURCE_PRODUCTION)).RestartTimer();
+						}
+
+						m_upgrading = false;
+						m_upgradingMiniLevel = false;
+						m_gearing = false;
+						m_mergeGameObjectId1 = 0;
+						m_mergeGameObjectId2 = 0;
+
+						if (m_listener != null)
+						{
+							m_listener.RefreshState();
+						}
+
+						if (inHomeState)
+						{
+							m_level.GetActionsTracker().RefreshStatus();
+							m_level.GetOfferManager().RefreshStatus();
+						}
+
+						LogicBuildingClassData buildingClassData = GetBuildingData().GetBuildingClass();
+
+						if (buildingClassData.IsTownHall() || buildingClassData.IsTownHall2())
+						{
+							m_level.TownhallUpgraded(m_data.GetVillageType());
+
+							if (buildingClassData.IsTownHall2())
+							{
+								m_level.GetGameObjectManagerAt(1).Village2TownHallFixed();
+							}
+						}
+
+						if (firstConstruction && inHomeState && GetBuildingData().HasUpgradeTasks())
+						{
+							m_level.GetUpgradeTaskManager().RefreshProgress(this);
+						}
+
+						if (inHomeState && GetBuildingData().IsAllianceCastle())
+						{
+							m_level.RefreshFriendlyArmyClanCastleUnits();
+						}
+
+						return;
+					}
+				}
+
+				Debugger.Warning("LogicBuilding::finishCostruction failed - Avatar is null or not client avatar");
+			}
+		}
+
+		public void CancelConstruction()
+		{
+			LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
+
+			if (homeOwnerAvatar != null && homeOwnerAvatar.IsClientAvatar())
+			{
+				if (IsConstructing())
+				{
+					m_constructionTimer?.Destruct();
+					m_constructionTimer = null;
+					m_value400 = 0;
+
+					// v17.360.13 LogicBuilding::cancelConstruction (0x100AE72E0) forgets the job before it pays the refund.
+					bool upgrading = m_upgrading;
+					bool gearing = m_gearing;
+
+					m_upgrading = false;
+					m_gearing = false;
+
+					if (m_upgradingMiniLevel)
+					{
+						m_upgradingMiniLevel = false;
+						SetUpgradeLevel(m_upgLevel);
+						m_level.GetMiniLevelManager().UpgradeCanceled(this, LogicDataTables.GetGlobals().GetBuildCancelMultiplier());
+						m_level.GetWorkerManagerById(m_data.GetVillageType()).DeallocateWorker(this);
+
+						if (m_listener != null)
+						{
+							m_listener.RefreshState();
+						}
+
+						return;
+					}
+
+					int upgLevel = m_upgLevel;
+
+					if (upgrading)
+					{
+						SetUpgradeLevel(m_upgLevel);
+						upgLevel += 1;
+					}
+
+					if (IsCapitalObject())
+					{
+						// The clan gets nothing back.
+						if (upgLevel == 0)
+						{
+							GetGameObjectManager().RemoveGameObject(this);
+						}
+						else
+						{
+							m_listener?.RefreshState();
+						}
+
+						return;
+					}
+
+					LogicBuildingData data = GetBuildingData();
+					LogicResourceData buildResourceData = data.GetBuildResource(upgLevel);
+
+					int buildCost = data.GetBuildCost(upgLevel, m_level);
+
+					if (gearing)
+					{
+						buildResourceData = data.GetGearUpResource();
+						buildCost = data.GetGearUpCost(m_upgLevel, m_level);
+					}
+
+					homeOwnerAvatar.CommodityCountChangeHelper(0, buildResourceData, LogicMath.Max(LogicDataTables.GetGlobals().GetBuildCancelMultiplier() * buildCost / 100, 0));
+
+					if (gearing)
+					{
+						m_level.DeallocateGearUpWorker(this);
+					}
+					else
+					{
+						m_level.GetWorkerManagerById(m_data.GetVillageType()).DeallocateWorker(this);
+
+						if (upgLevel == 0)
+						{
+							GetGameObjectManager().RemoveGameObject(this);
+							return;
+						}
+					}
+
+					if (m_listener != null)
+					{
+						m_listener.RefreshState();
+					}
+				}
+			}
+		}
+
+		public void Boost(int boostSecs, bool booster)
+		{
+			int remainingSecs = 0;
+
+			if (m_boostTimer != null)
+			{
+				if (booster)
+				{
+					remainingSecs = m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime());
+				}
+
+				m_boostTimer.Destruct();
+				m_boostTimer = null;
+			}
+
+			if (!booster && GetBuildingData().IsClockTower())
+			{
+				m_boostCooldownTimer = new LogicTimer();
+				m_boostCooldownTimer.StartTimer(LogicDataTables.GetGlobals().GetClockTowerBoostCooldownSecs() + boostSecs, m_level.GetLogicTime(), false, -1);
+			}
+
+			m_boostTimer = new LogicTimer();
+			m_boostTimer.StartTimer(remainingSecs + boostSecs, m_level.GetLogicTime(), false, -1);
+		}
+
+		public void SetUpgradeLevel(int level)
+		{
+			LogicBuildingData buildingData = (LogicBuildingData)m_data;
+
+			m_upgLevel = LogicMath.Clamp(level, 0, buildingData.GetUpgradeLevelCount() - 1);
+
+			if ((buildingData.GetDefenceTroopCharacter(m_upgLevel) != null || buildingData.GetDefenceTroopDynamic()) && GetDefenceUnitProduction() == null)
+			{
+				AddComponent(new LogicDefenceUnitProductionComponent(this));
+			}
+
+			if (m_level.GetHomeOwnerAvatar() != null)
+			{
+				if (buildingData.IsAllianceCastle() && !m_locked)
+				{
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(m_upgLevel);
+
+					LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
+
+					if (building != null)
+					{
+						building.SetTreasurySize();
+					}
+				}
+				else if (buildingData.IsTownHall())
+				{
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetTownHallLevel(m_upgLevel);
+
+					LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
+
+					if (building != null)
+					{
+						building.SetTreasurySize();
+					}
+				}
+				else if (buildingData.IsTownHallVillage2())
+				{
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(m_upgLevel);
+					m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
+				}
+				else if (buildingData.IsLaboratory())
+				{
+					if (buildingData.GetVillageType() == 1)
+					{
+						m_level.GetHomeOwnerAvatar().SetLaboratoryLevelVillage2(m_upgLevel);
+					}
+					else
+					{
+						m_level.GetHomeOwnerAvatar().SetLaboratoryLevel(m_upgLevel);
+					}
+				}
+				else if (!IsConstructing() || m_upgrading)
+				{
+					if (buildingData.IsPetShop())
+					{
+						m_level.GetHomeOwnerAvatar().SetPetShopLevel(m_upgLevel);
+					}
+					else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
+					{
+						m_level.GetHomeOwnerAvatar().SetRecoveryBuildingLevel(m_upgLevel);
+					}
+					else if (buildingData.IsBlacksmith())
+					{
+						m_level.GetHomeOwnerAvatar().SetBlacksmithLevel(m_upgLevel);
+					}
+					else if (buildingData.IsHeroTavern())
+					{
+						m_level.GetHomeOwnerAvatar().SetHeroTavernLevel(m_upgLevel);
+					}
+				}
+
+				if (buildingData.GetUnitProduction(m_upgLevel) >= 1)
+				{
+					m_level.GetHomeOwnerAvatar().SetProductionBuildingLevel(this);
+				}
+			}
+
+			if (m_upgLevel != 0 || m_upgrading || !IsConstructing())
+			{
+				bool enable = !IsConstructing();
+
+				EnableComponent(LogicComponentType.UNIT_PRODUCTION, enable || m_upgrading);
+				EnableComponent(LogicComponentType.UNIT_UPGRADE, !m_locked);
+				EnableComponent(LogicComponentType.COMBAT, enable);
+				EnableComponent(LogicComponentType.VILLAGE2_UNIT, enable);
+				EnableComponent(LogicComponentType.RESOURCE_PRODUCTION, enable);
+
+				LogicUnitStorageComponent unitStorageComponent = GetUnitStorageComponent();
+
+				if (unitStorageComponent != null)
+				{
+					unitStorageComponent.SetMaxCapacity(buildingData.GetCombatStorageCapacity(m_upgLevel, unitStorageComponent.GetStorageType()));
+				}
+
+				LogicBunkerComponent bunkerComponent = GetBunkerComponent();
+
+				if (bunkerComponent != null)
+				{
+					bunkerComponent.SetMaxCapacity(buildingData.GetUnitStorageCapacity(m_upgLevel));
+				}
+
+				LogicDefenceUnitProductionComponent defenceUnitProductionComponent = GetDefenceUnitProduction();
+
+				if (defenceUnitProductionComponent != null && buildingData.GetDefenceTroopDynamic())
+				{
+					if (m_reinforcement != null && m_reinforcement.GetCount() >= 1 && m_reinforcement.GetData() != null &&
+						((LogicCombatItemData)m_reinforcement.GetData()).GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER)
+					{
+						defenceUnitProductionComponent.SetDefenceTroops((LogicCharacterData)m_reinforcement.GetData(), null, m_reinforcement.GetCount(),
+																		m_reinforcement.GetLevel(), 1);
+					}
+					else
+					{
+						defenceUnitProductionComponent.SetDefenceTroops(null, null, 0, 0, 1);
+					}
+				}
+				else if (defenceUnitProductionComponent != null)
+				{
+					defenceUnitProductionComponent.SetDefenceTroops(buildingData.GetDefenceTroopCharacter(m_upgLevel), buildingData.GetDefenceTroopCharacter2(m_upgLevel),
+													 buildingData.GetDefenceTroopCount(m_upgLevel), buildingData.GetDefenceTroopLevel(m_upgLevel), 1);
+				}
+
+				LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+
+				if (hitpointComponent != null)
+				{
+					if (m_locked)
+					{
+						hitpointComponent.SetMaxHitpoints(0);
+						hitpointComponent.SetHitpoints(0);
+						hitpointComponent.SetMaxRegenerationTime(100);
+					}
+					else
+					{
+						int hitpoints = GetHitpoints(0);
+
+						hitpointComponent.SetMaxHitpoints(hitpoints);
+						hitpointComponent.SetHitpoints(hitpoints);
+						hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(m_upgLevel));
+					}
+				}
+
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+
+				if (GetHeroBaseComponent()?.GetHeroData() != null && buildingData.GetShareHeroCombatData())
+				{
+					attackerItemData = GetSharedHeroCombatData(0);
+				}
+
+				RefreshWeapon(false);
+
+				LogicCombatComponent combatComponent = GetCombatComponent(false);
+
+				if (attackerItemData.GetDamage(0) > 0 ||
+					attackerItemData.GetDamage2() > 0 ||
+					buildingData.GetAreaOfEffectSpell() != null ||
+					attackerItemData.GetShockwavePushStrength() > 0 ||
+					attackerItemData.GetHitSpell() != null ||
+					GetComponent(LogicComponentType.WEAPON, false) != null ||
+					buildingData.GetSpellOnNearbyDamage() != null ||
+					buildingData.IsSeasonalDefense())
+				{
+					if (combatComponent == null)
+					{
+						combatComponent = new LogicCombatComponent(this);
+						combatComponent.SetEnabled(enable);
+						AddComponent(combatComponent);
+					}
+
+					combatComponent.SetData(ApplyWeaponToCombatData(attackerItemData), 100);
+				}
+				else if (combatComponent != null)
+				{
+					RemoveComponent(LogicComponentType.COMBAT);
+					m_shareHeroCombatData = null;
+				}
+
+				LogicResourceProductionComponent resourceProductionComponent = GetResourceProductionComponent();
+
+				if (resourceProductionComponent != null)
+				{
+					resourceProductionComponent.SetProduction(GetResourcePer100Hours(), GetResourceMax(), true);
+				}
+
+				LogicResourceStorageComponent resourceStorageComponent = GetResourceStorageComponentComponent();
+
+				if (resourceStorageComponent != null)
+				{
+					LogicArrayList<int> maxStoredResourceCounts = buildingData.GetMaxStoredResourceCounts(m_upgLevel);
+
+					if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
+					{
+						LogicDataTable resourceTable = LogicDataTables.GetTable(LogicDataType.RESOURCE);
+						LogicArrayList<int> buffedResourceCounts = new LogicArrayList<int>(resourceTable.GetItemCount());
+
+						for (int i = 0; i < resourceTable.GetItemCount(); i++)
+						{
+							buffedResourceCounts.Add(maxStoredResourceCounts[i] +
+													 buildingData.GetMiniLevelData().GetMaxStoredResourceBuff(m_currentMiniLevel, (LogicResourceData)resourceTable.GetItemAt(i)));
+						}
+
+						maxStoredResourceCounts = buffedResourceCounts;
+					}
+
+					resourceStorageComponent.SetMaxArray(maxStoredResourceCounts);
+					resourceStorageComponent.SetMaxPercentageArray(buildingData.GetMaxPercentageStoredResourceCounts(m_upgLevel));
+				}
+
+				SetTreasurySize();
+				m_value528 = buildingData.GetSecondaryTroopCnt(m_upgLevel);
+
+				if (m_reinforcement == null)
+				{
+					if (buildingData.GetDieSpellAttacker())
+					{
+						m_reinforcement = new LogicUnitSlot(LogicDataTables.GetLightningData(), 0, 1);
+					}
+					else if (buildingData.GetSecondaryTroopAttacker() == 1 || buildingData.GetDefenceTroopDynamic())
+					{
+						m_reinforcement = new LogicUnitSlot(LogicDataTables.GetBarbarianData(), 0, 1);
+					}
+					else if (buildingData.GetSecondaryTroopAttacker() == 2)
+					{
+						m_reinforcement = new LogicUnitSlot(LogicDataTables.GetPetByName("Barky", buildingData), 0, 1);
+					}
+				}
+
+				if (buildingData.HasSpecialAbilities(m_upgLevel))
+				{
+					LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
+
+					if (specialAbilityComponent == null)
+					{
+						specialAbilityComponent = new LogicSpecialAbilityComponent(this);
+						AddComponent(specialAbilityComponent);
+					}
+
+					specialAbilityComponent.SetData(buildingData.GetSpecialAbilities(m_upgLevel), buildingData.GetSpecialAbilitiesLevel(m_upgLevel));
+				}
+			}
+		}
+
+		private void RemoveMiniLevelsAboveTownHall(int townHallLevel)
+		{
+			if (m_currentMiniLevel < 0 && !m_upgradingMiniLevel ||
+				IsMiniLevelAvailable() && townHallLevel >= GetBuildingData().GetMiniLevelData().GetRequiredTownHallLevel())
+			{
+				return;
+			}
+
+			m_currentMiniLevel = -1;
+
+			if (m_upgradingMiniLevel)
+			{
+				m_upgradingMiniLevel = false;
+
+				if (m_constructionTimer != null)
+				{
+					m_constructionTimer.Destruct();
+					m_constructionTimer = null;
+				}
+
+				m_level.GetWorkerManagerById(m_villageType).DeallocateWorker(this);
+			}
+
+			m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
+			SetUpgradeLevel(m_upgLevel);
+		}
+
+		public void SetTreasurySize()
+		{
+			LogicBuildingData data = GetBuildingData();
+			LogicWarResourceStorageComponent component = GetWarResourceStorageComponent();
+
+			if (data.IsAllianceCastle() && LogicDataTables.GetGlobals().TreasurySizeBasedOnTownHall())
+			{
+				LogicTownhallLevelData townhallLevelData = LogicDataTables.GetTownHallLevel(m_level.GetTownHallLevel(0));
+
+				if (townhallLevelData != null)
+				{
+					component.SetMaxArray(townhallLevelData.GetTreasuryCaps());
+					return;
+				}
+			}
+
+			if (component != null)
+			{
+				component.SetMaxArray(data.GetMaxStoredResourceCounts(m_upgLevel));
+			}
+		}
+
+		public override void LoadingFinished()
+		{
+			base.LoadingFinished();
+
+			if (LogicDataTables.GetGlobals().ClampBuildingTimes())
+			{
+				if (IsCapitalObject())
+				{
+					if (m_value400 >= 1)
+					{
+						if (IsMaxUpgradeLevel())
+						{
+							CancelConstruction();
+						}
+						else if (m_value400 >= GetBuildingData().GetBuildCost(m_upgLevel + 1, m_level))
+						{
+							FinishConstruction(false, false);
+						}
+					}
+				}
+				else if (m_constructionTimer != null)
+				{
+					LogicBuildingData buildingData = GetBuildingData();
+
+					int remainingSecs = m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime());
+					int totalSecs = 0;
+
+					if (m_gearing)
+					{
+						totalSecs = buildingData.GetGearUpTime(m_upgLevel, m_level);
+					}
+					else if (m_upgradingMiniLevel)
+					{
+						totalSecs = buildingData.GetMiniLevelData().GetUpgradeTime(m_currentMiniLevel + 1, m_level);
+					}
+					else
+					{
+						int upgLevel = m_upgrading ? m_upgLevel : -1;
+
+						if (upgLevel < buildingData.GetUpgradeLevelCount() - 1)
+						{
+							totalSecs = buildingData.GetConstructionTime(upgLevel + 1, m_level, 0);
+						}
+					}
+
+					if (remainingSecs > totalSecs)
+					{
+						m_constructionTimer.StartTimer(totalSecs, m_level.GetLogicTime(), true, m_level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
+					}
+				}
+			}
+
+			LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
+
+			if (homeOwnerAvatar != null)
+			{
+				LogicBuildingData buildingData = GetBuildingData();
+
+				if (buildingData.IsAllianceCastle() && !m_locked)
+				{
+					if (homeOwnerAvatar.GetAllianceCastleLevel() != m_upgLevel)
+					{
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(m_upgLevel);
+
+						LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
+
+						if (building != null)
+						{
+							building.SetTreasurySize();
+						}
+					}
+				}
+				else if (buildingData.IsTownHall())
+				{
+					if (homeOwnerAvatar.GetTownHallLevel() != m_upgLevel)
+					{
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetTownHallLevel(m_upgLevel);
+
+						LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
+
+						if (building != null)
+						{
+							building.SetTreasurySize();
+						}
+					}
+				}
+				else if (buildingData.IsTownHallVillage2())
+				{
+					if (homeOwnerAvatar.GetVillage2TownHallLevel() != m_upgLevel)
+					{
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(m_upgLevel);
+						m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
+					}
+				}
+				else if (buildingData.IsLaboratory())
+				{
+					if (buildingData.GetVillageType() == 1)
+					{
+						homeOwnerAvatar.SetLaboratoryLevelVillage2(m_upgLevel);
+					}
+					else
+					{
+						homeOwnerAvatar.SetLaboratoryLevel(m_upgLevel);
+					}
+				}
+				else if (!IsConstructing() || m_upgrading)
+				{
+					if (buildingData.IsPetShop())
+					{
+						homeOwnerAvatar.SetPetShopLevel(m_upgLevel);
+					}
+					else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
+					{
+						homeOwnerAvatar.SetRecoveryBuildingLevel(m_upgLevel);
+					}
+					else if (buildingData.IsBlacksmith())
+					{
+						homeOwnerAvatar.SetBlacksmithLevel(m_upgLevel);
+					}
+					else if (buildingData.IsHeroTavern())
+					{
+						homeOwnerAvatar.SetHeroTavernLevel(m_upgLevel);
+					}
+				}
+
+				if (buildingData.GetUnitProduction(m_upgLevel) >= 1)
+				{
+					homeOwnerAvatar.SetProductionBuildingLevel(this);
+				}
+
+				RemoveMiniLevelsAboveTownHall(homeOwnerAvatar.GetTownHallLevel());
+			}
+
+			LogicBuildingData data = GetBuildingData();
+			LogicAttackerItemData attackerItemData = data.GetAttackerItemData(m_upgLevel);
+			LogicCombatComponent combatComponent = GetCombatComponent();
+
+			if (combatComponent != null)
+			{
+				if (combatComponent.GetAttackerItemData().GetTargetingConeAngle() >= 1)
+				{
+					m_direction = 1000 * combatComponent.GetAimAngle(m_level.GetActiveLayout(m_villageType), false);
+				}
+				else if (data.IsWorkerBuilding())
+				{
+					m_value351 = false;
+				}
+				else
+				{
+					LogicBuilding townHall = GetGameObjectManager().GetTownHall(m_stage);
+
+					if (townHall != null)
+					{
+						m_direction = 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY());
+					}
+				}
+
+				LogicHeroData heroData = GetHeroBaseComponent()?.GetHeroData();
+
+				if (heroData != null && data.GetShareHeroCombatData())
+				{
+					int heroUpgLevel = homeOwnerAvatar.GetUnitUpgradeLevel(heroData);
+
+					attackerItemData = GetSharedHeroCombatData(heroUpgLevel);
+
+					if (homeOwnerAvatar.IsHeroAvailableForDefense(heroData))
+					{
+						LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+
+						if (hitpointComponent != null && !m_locked && m_level.IsInCombatState())
+						{
+							hitpointComponent.SetMaxHitpoints(heroData.GetHitpoints(heroUpgLevel));
+							hitpointComponent.SetHitpoints(heroData.GetHitpoints(heroUpgLevel));
+							hitpointComponent.SetMaxRegenerationTime(data.GetRegenerationTime(m_upgLevel));
+						}
+					}
+					else
+					{
+						combatComponent.SetEnabled(false);
+					}
+				}
+			}
+
+			GetCombatComponent(false)?.SetData(ApplyWeaponToCombatData(attackerItemData), 100);
+		}
+
+		public override void GetChecksum(ChecksumHelper checksum, bool includeGameObjects)
+		{
+			checksum.StartObject("LogicBuilding");
+
+			base.GetChecksum(checksum, includeGameObjects);
+
+			if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
+			{
+				GetComponent(LogicComponentType.RESOURCE_PRODUCTION).GetChecksum(checksum);
+			}
+
+			checksum.EndObject();
+		}
+
+		public override int GetDirection()
+		{
+			return m_direction / 1000;
+		}
+
+		public override bool IsHidden()
+		{
+			return m_hidden;
+		}
+
+		public override LogicGameObjectType GetGameObjectType()
+		{
+			return LogicGameObjectType.BUILDING;
+		}
+
+		public LogicAttackerItemData GetSharedHeroCombatData(int heroUpgLevel)
+		{
+			m_shareHeroCombatData = GetHeroBaseComponent().GetHeroData().GetAttackerItemData(heroUpgLevel).Clone();
+			m_shareHeroCombatData.AddAttackRange(72704 * GetBuildingData().GetWidth() / 200);
+
+			return m_shareHeroCombatData;
+		}
+
+		/// <summary>The full hitpoints of the current level (0), the next level (1), the last level (2) or the next mini level (4).</summary>
+		public int GetHitpoints(int statGetType)
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
+			LogicMiniLevelData miniLevelData = buildingData.GetMiniLevelData();
+
+			int upgLevel = m_upgLevel;
+
+			if (statGetType == 2)
+			{
+				upgLevel = buildingData.GetUpgradeLevelCount() - 1;
+			}
+			else if (statGetType == 1)
+			{
+				upgLevel = upgLevel < 0 ? 0 : LogicMath.Min(upgLevel + 1, buildingData.GetUpgradeLevelCount() - 1);
+			}
+
+			int hitpoints = buildingData.GetHitpoints(upgLevel);
+
+			if (specialAbilityComponent != null && specialAbilityComponent.HasOverrideActive(53))
+			{
+				hitpoints = specialAbilityComponent.GetHealthOverride(statGetType) / 100;
+			}
+
+			if (statGetType == 1 || miniLevelData == null)
+			{
+				return hitpoints;
+			}
+
+			int miniLevel = m_currentMiniLevel;
+
+			if (statGetType == 4)
+			{
+				miniLevel = miniLevel < 0 ? 0 : LogicMath.Min(miniLevel + 1, miniLevelData.GetLevelCount() - 1);
+			}
+			else if (statGetType == 2)
+			{
+				miniLevel = miniLevelData.GetLevelCount() - 1;
+			}
+
+			return miniLevel >= 0 ? hitpoints + miniLevelData.GetHitpoints(miniLevel) : hitpoints;
+		}
+
+		public LogicAttackerItemData ApplyWeaponToCombatData(LogicAttackerItemData attackerItemData)
+		{
+			if (m_shareHeroCombatData != attackerItemData)
+			{
+				m_shareHeroCombatData = null;
+
+				LogicWeaponComponent weaponComponent = (LogicWeaponComponent)GetComponent(LogicComponentType.WEAPON, false);
+
+				if (weaponComponent != null)
+				{
+					m_shareHeroCombatData = attackerItemData.Clone();
+					m_shareHeroCombatData.ApplyWeaponData(weaponComponent.GetWeaponComponentData());
+
+					return m_shareHeroCombatData;
+				}
+			}
+
+			return attackerItemData;
+		}
+
+		public void UpdateAoe()
+		{
+			if (IsAlive())
+			{
+				bool altAttackMode = GetCombatComponent(false).UseAltAttackMode(m_level.GetActiveLayout(m_villageType), false);
+
+				LogicGameObject gameObject = GetGameObjectManager().GetClosestGameObject(GetMidX(), GetMidY(), m_filter);
+
+				if (gameObject != null)
+				{
+					int attackRange = GetCombatComponentData().GetAttackRange(altAttackMode);
+
+					if (gameObject.GetPosition().GetDistanceSquaredTo(GetMidX(), GetMidY()) < attackRange * attackRange)
+					{
+						if (m_areaOfEffectSpell == null)
+						{
+							LogicSpellData spellData = altAttackMode ? GetBuildingData().GetAltAreaOfEffectSpell() : GetBuildingData().GetAreaOfEffectSpell();
+
+							m_areaOfEffectSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(spellData, m_level, m_villageType, m_stage);
+							m_areaOfEffectSpell.InitAsDefensiveAoe();
+							m_areaOfEffectSpell.SetUpgradeLevel(m_upgLevel);
+							m_areaOfEffectSpell.SetInitialPosition(GetMidX(), GetMidY());
+
+							GetGameObjectManager().AddGameObject(m_areaOfEffectSpell, -1);
+						}
+
+						return;
+					}
+				}
+			}
+
+			if (m_areaOfEffectSpell != null)
+			{
+				m_areaOfEffectSpell.SetValue324(true);
+				m_areaOfEffectSpell = null;
+			}
+		}
+
+		public void UpdateSpellOnNearbyDamage()
+		{
+			if (!IsAlive())
+			{
+				return;
+			}
+
+			LogicArrayList<LogicComponent> components = GetComponentManager().GetComponents(LogicComponentType.HITPOINT);
+
+			int attackRange = GetCombatComponentData().GetAttackRange(false);
+			bool damagedNearby = false;
+
+			for (int i = 0; i < components.Size() && !damagedNearby; i++)
+			{
+				LogicHitpointComponent hitpointComponent = (LogicHitpointComponent)components[i];
+				LogicGameObject parent = hitpointComponent.GetParent();
+
+				if (parent.IsValidTarget272() && !parent.IsHidden() && hitpointComponent.GetHitpoints() != 0 &&
+					hitpointComponent.GetTeam() == GetHitpointComponent().GetTeam())
+				{
+					int distanceX = GetMidX() - parent.GetMidX();
+					int distanceY = GetMidY() - parent.GetMidY();
+
+					if (LogicMath.Abs(distanceX) <= attackRange && LogicMath.Abs(distanceY) <= attackRange &&
+						distanceX * distanceX + distanceY * distanceY < attackRange * attackRange)
+					{
+						damagedNearby = hitpointComponent.GetHitpoints() < hitpointComponent.GetMaxHitpoints();
+					}
+				}
+			}
+
+			int remainingTime = m_value416 - GetCombatComponent().GetTickLength();
+
+			m_value416 = LogicMath.Max(remainingTime, 0);
+
+			if (damagedNearby)
+			{
+				if (remainingTime <= 0)
+				{
+					m_value353 = true;
+				}
+			}
+			else
+			{
+				m_value416 = LogicMath.Max(m_value416, GetCombatComponentData().GetAttackSpeed());
+			}
+
+			if (m_value353 && m_level.GetBattleLog().GetBattleStarted())
+			{
+				LogicCombatComponent combatComponent = GetCombatComponent();
+
+				if (combatComponent.GetDeployedHousingSpace() >= combatComponent.GetAttackerItemData().GetWakeUpSpace() && combatComponent.GetWakeUpTime() == 0)
+				{
+					m_value353 = false;
+					m_value416 = GetCombatComponentData().GetAttackCooldownOverride() + GetCombatComponentData().GetAttackSpeed();
+
+					LogicSpell spell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(GetBuildingData().GetSpellOnNearbyDamage(), m_level, m_villageType,
+																							m_stage);
+
+					spell.SetUpgradeLevel(0);
+					spell.SetInitialPosition(GetMidX(), GetMidY());
+					spell.AllowDestruction(true);
+					spell.SetTeam(GetHitpointComponent().GetTeam());
+
+					GetGameObjectManager().AddGameObject(spell, -1);
+				}
+			}
+		}
+
+		public void SpawnUnitsFromBuilding(LogicSpawnUnitFromBuildingConf conf)
+		{
+			if (conf != null && conf.GetBuilding() == m_data && conf.GetTroop() != null)
+			{
+				LogicCharacterData troopData = conf.GetTroop();
+
+				int upgLevel = troopData.UseUpgradeLevelByTownHall() ? m_level.GetHomeOwnerAvatar().GetUnitUpgradeLevel(troopData) : conf.GetTroopLevel();
+
+				SpawnEventParams spawnEventParams = new SpawnEventParams(troopData, conf.GetTroopCount(), upgLevel);
+
+				spawnEventParams.SetPosition(GetMidX(), GetMidY());
+				spawnEventParams.SetShieldTime(conf.GetInvulnerableTime());
+				spawnEventParams.SetValue49(true);
+				spawnEventParams.SetValue48(conf.GetForcedSide() != 0 ? conf.GetForcedSide() == 1 : conf.GetBuilding().GetSecondaryTroopAttacker() > 0);
+
+				SpawnEvent(spawnEventParams);
+			}
+		}
+
+		public override LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams)
+		{
+			LogicCharacterData data = spawnEventParams.GetData();
+
+			int upgLevel = spawnEventParams.GetUpgradeLevel();
+
+			if (data == null)
+			{
+				data = GetBuildingData().GetSecondaryTroop();
+
+				if (data == null)
+				{
+					return null;
+				}
+
+				upgLevel = GetBuildingData().GetSecondaryTroopLvl(m_upgLevel) - 1;
+			}
+
+			upgLevel = LogicMath.Clamp(upgLevel, 0, data.GetUpgradeLevelCount() - 1);
+
+			int count = spawnEventParams.GetCount();
+			int radius = 700;
+
+			if (count == 0)
+			{
+				LogicCombatComponent combatComponent = GetCombatComponent();
+
+				if (combatComponent != null && combatComponent.GetAttackerItemData().GetSummonTroopCount() >= 1)
+				{
+					count = combatComponent.GetAttackerItemData().GetSummonTroopCount();
+					radius = combatComponent.GetDamageRadius();
+				}
+			}
+
+			int team = spawnEventParams.GetValue48() ? 0 : GetHitpointComponent().GetTeam();
+
+			LogicVector2 position = new LogicVector2();
+			LogicCharacter character = null;
+
+			for (int i = 0; i < count; i++)
+			{
+				int angle = 59 * m_globalId % 360 + 360 * i / count;
+
+				if (data.IsFlying())
+				{
+					position.Set(spawnEventParams.GetX() + LogicMath.Sin(angle + 90) / 2, spawnEventParams.GetY() + LogicMath.Sin(angle) / 2);
+
+					if (count == 1)
+					{
+						radius = 0;
+						position.Set(spawnEventParams.GetX(), spawnEventParams.GetY());
+					}
+				}
+				else if (data.GetSpeed() == 0)
+				{
+					position.Set(spawnEventParams.GetX(), spawnEventParams.GetY());
+				}
+				else if (!GetTileMap().GetNearestPassablePosition(spawnEventParams.GetX(), spawnEventParams.GetY(), position,
+																	   m_level.GetValue1296() != null
+																		   ? LogicDataTables.GetGlobals().GetMaxSpawnDistanceCapital()
+																		   : LogicDataTables.GetGlobals().GetMaxSpawnDistance(), null))
+				{
+					continue;
+				}
+
+				character = (LogicCharacter)LogicGameObjectFactory.CreateGameObject(data, m_level, m_villageType, m_stage);
+				character.SetInitialPosition(position.m_x, position.m_y);
+
+				if (upgLevel >= 1)
+				{
+					character.SetUpgradeLevel(upgLevel);
+				}
+
+				character.GetHitpointComponent()?.SetTeam(team);
+
+				if (spawnEventParams.GetValue49() && character.IsPet())
+				{
+					LogicCharacter hero = GetGameObjectManager().GetClosestAttackingHero(character.GetPosition());
+
+					if (hero != null)
+					{
+						character.GetCombatComponent().SetMaster(hero, ((LogicPetData)data).GetLeashLength(), false);
+					}
+				}
+
+				if (radius >= 1)
+				{
+					position.Set(LogicMath.Sin(angle + 90) * radius / 1024, LogicMath.Sin(angle) * radius / 1024);
+
+					int pushbackSpeed = LogicMath.Max(character.GetCharacterData().GetPushbackSpeed(), 1);
+
+					character.GetMovementComponent().GetMovementSystem().ManualPushBack(position, 2 * radius / (3 * pushbackSpeed), m_globalId, false, false);
+				}
+
+				if (data.IsJumper() || team == 1 && LogicDataTables.GetGlobals().EnableDefendingAllianceTroopJump())
+				{
+					character.GetMovementComponent().EnableJump(3600000);
+					character.GetCombatComponent().RefreshTarget(true);
+				}
+
+				if (m_level.GetValue1296() != null)
+				{
+					GetGameObjectManager().AddPersistedUnit(character);
+				}
+
+				if (spawnEventParams.GetShieldTime() >= 1)
+				{
+					character.GetHitpointComponent().SetShield(spawnEventParams.GetShieldTime(), 100);
+				}
+
+				GetGameObjectManager().AddGameObject(character, -1);
+			}
+
+			return character;
+		}
+
+		public void UpdateAura()
+		{
+			if (IsAlive())
+			{
+				LogicBuildingData data = GetBuildingData();
+
+				if (data.GetShareHeroCombatData())
+				{
+					LogicHeroBaseComponent heroBaseComponent = GetHeroBaseComponent();
+
+					if (heroBaseComponent != null)
+					{
+						LogicHeroData heroData = heroBaseComponent.GetHeroData();
+						LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
+
+						if (homeOwnerAvatar.IsHeroAvailableForDefense(heroData))
+						{
+							int heroUpgLevel = homeOwnerAvatar.GetUnitUpgradeLevel(heroData);
+
+							LogicSpellData auraSpell = heroData.GetAuraSpell(heroUpgLevel);
+
+							if (auraSpell != null)
+							{
+								if (m_auraSpell != null)
+								{
+									if (!m_auraSpell.GetHitsCompleted())
+									{
+										return;
+									}
+
+									GetGameObjectManager().RemoveGameObject(m_auraSpell);
+									m_auraSpell = null;
+								}
+
+								if (m_level.GetBattleLog().GetBattleStarted())
+								{
+									LogicCombatComponent combatComponent = GetCombatComponent();
+
+									if (combatComponent != null && combatComponent.GetDeployedHousingSpace() >= combatComponent.GetAttackerItemData().GetWakeUpSpace() &&
+										combatComponent.GetWakeUpTime() == 0)
+									{
+										m_auraSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(auraSpell, m_level, m_villageType, m_stage);
+										m_auraSpell.SetUpgradeLevel(heroData.GetAuraSpellLevel(heroUpgLevel));
+										m_auraSpell.SetInitialPosition(GetMidX(), GetMidY());
+										m_auraSpell.AllowDestruction(false);
+										m_auraSpell.SetTeam(GetHitpointComponent().GetTeam());
+
+										GetGameObjectManager().AddGameObject(m_auraSpell, -1);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else if (m_auraSpell != null)
+			{
+				GetGameObjectManager().RemoveGameObject(m_auraSpell);
+				m_auraSpell = null;
+			}
+		}
+
+		public int GetTurnSpeed()
+		{
+			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
+
+			if (specialAbilityComponent != null && specialAbilityComponent.HasOverrideActive(67))
+			{
+				return specialAbilityComponent.GetTurnSpeed();
+			}
+
+			return GetBuildingData().GetTurnSpeed();
+		}
+
+		public bool IsBroken()
+		{
+			LogicHitpointComponent hitpointComponent = GetHitpointComponent();
+			return hitpointComponent != null && hitpointComponent.GetHitpoints() != hitpointComponent.GetMaxHitpoints();
+		}
+
+		public int GetStealableResourceCount()
+		{
+			LogicResourceStorageComponent resourceStorageComponent = GetResourceStorageComponentComponent();
+			LogicResourceData storedResource = resourceStorageComponent?.GetStoredResource();
+
+			if (storedResource != null)
+			{
+				return resourceStorageComponent.GetStealableResourceCount(storedResource.GetInstanceID());
+			}
+
+			LogicResourceProductionComponent resourceProductionComponent = GetResourceProductionComponent();
+
+			return resourceProductionComponent != null && resourceProductionComponent.GetResourceData() != null ? resourceProductionComponent.GetStealableResourceCount() : 0;
+		}
+
+		public LogicResourceData GetStealableResourceType()
+		{
+			LogicResourceStorageComponent resourceStorageComponent = GetResourceStorageComponentComponent();
+
+			return resourceStorageComponent != null ? resourceStorageComponent.GetStoredResource() : GetResourceProductionComponent()?.GetResourceData();
+		}
+
+		public LogicAttackerItemData GetCombatComponentData()
+		{
+			return m_shareHeroCombatData ?? GetBuildingData().GetAttackerItemData(m_upgLevel);
+		}
+
+		public void AttachAttacker()
+		{
+			int selectedWallTime = LogicDataTables.GetGlobals().GetSelectedWallTime();
+
+			if (selectedWallTime > 0 && IsWall())
+			{
+				if (m_selectedWallTime == 0)
+				{
+					m_selectedWallTime = selectedWallTime;
+					RefreshPassable();
+					GetTileMap().GetPathFinder().InvalidateCache();
+				}
+
+				m_selectedWallTime = selectedWallTime;
+			}
+		}
+
+		public bool IsShootyTownHall()
+		{
+			return GetBuildingData().IsTownHall() && GetCombatComponentData().GetDamage(0) > 0;
+		}
+
+		public bool IsSpawingTroopsAfterDeath()
+		{
+			return GetBuildingData().GetSecondaryTroop() != null;
+		}
+
+		public void CastSpellOnDamageEvent()
+		{
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+			LogicSpellData spellData = weaponComponent?.GetWeaponComponentData()?.GetSpellOnDamage();
+
+			if (spellData != null)
+			{
+				LogicSpell spell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(spellData, m_level, m_villageType, m_stage);
+
+				spell.SetUpgradeLevel(weaponComponent.GetWeaponLevel());
+				spell.SetInitialPosition(GetMidX(), GetMidY());
+				spell.SetTeam(GetHitpointComponent().GetTeam());
+
+				GetGameObjectManager().AddGameObject(spell, -1);
+			}
+		}
+
+		public void SetReinforcements(LogicCombatItemData data, int upgLevel, int count)
+		{
+			LogicBuildingData buildingData = GetBuildingData();
+
+			if (buildingData.GetSecondaryTroopAttacker() > 0 ||
+				data.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL && buildingData.GetDieSpellAttacker() ||
+				buildingData.GetDefenceTroopDynamic())
+			{
+				m_reinforcement = new LogicUnitSlot(data, upgLevel, count);
+			}
+		}
+
+		/// <summary>What the clan pays for the next level.</summary>
+		public int GetTotalCapitalConstructionCost()
+		{
+			return GetBuildingData().GetBuildCost(m_upgLevel + 1, m_level);
+		}
+
+		/// <summary>What the clan still has to pay for the upgrade that has started.</summary>
+		public int GetRemainingCapitalDonationProgress()
+		{
+			return m_value400 < 1 ? 0 : LogicMath.Max(GetTotalCapitalConstructionCost() - m_value400, 0);
+		}
+
+		public override bool HasOngoingCapitalUpgrade()
+		{
+			return m_value400 > 0;
+		}
+
+		public override bool CanHaveCapitalUpgrade()
+		{
+			return CanUpgrade(false);
+		}
+
+		public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
+		{
+			// v17.360.13 LogicBuilding::getCapitalUpgradeEntry (0x100AEC6A8)
+			if (m_value400 <= 0 && !CanUpgrade(false))
+			{
+				return null;
+			}
+
+			LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+			if (weaponComponent != null && !weaponComponent.IsMaxUpgradeLevel())
+			{
+				return new AllianceCapitalUpgradeEntry(this, true, weaponComponent.GetWeaponLevel(), weaponComponent.GetValue36(), weaponComponent.GetTotalCapitalUpgradeCost());
+			}
+
+			return new AllianceCapitalUpgradeEntry(this, false, m_upgLevel, m_value400, GetTotalCapitalConstructionCost());
+		}
+
+		public override LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry)
+		{
+			// v17.360.13 LogicBuilding::applyCapitalUpgradeEntry (0x100AEC7A4)
+			if (entry.GetValue36() != m_upgLevel)
+			{
+				Debugger.Print("Level mismatch in LogicBuilding::applyCapitalUpgradeEntry");
+				return this;
+			}
+
+			if (entry.IsValue32())
+			{
+				LogicWeaponComponent weaponComponent = GetWeaponComponent();
+
+				if (!weaponComponent.IsUpgrading())
+				{
+					weaponComponent.StartUpgrade(true);
+				}
+			}
+			else if (!IsConstructing())
+			{
+				if (m_upgLevel != 0 || !m_locked)
+				{
+					StartUpgrading(true, false, false);
+				}
+				else
+				{
+					StartConstructing(true);
+				}
+			}
+
+			int previousProgress = m_value400;
+
+			m_value400 = LogicMath.Min(entry.GetValue40(), GetTotalCapitalConstructionCost());
+
+			if (m_value400 >= GetTotalCapitalConstructionCost())
+			{
+				FinishConstruction(false, true);
+			}
+			else if (previousProgress <= 0)
+			{
+				m_listener?.RefreshState();
+			}
+
+			return this;
+		}
+
+		/// <summary>The house in the Clan Capital where the member lives.</summary>
+		public bool IsClanHouse(LogicLong avatarId)
+		{
+			if (m_data == LogicDataTables.GetCapitalHouse())
+			{
+				LogicAllianceMemberHomeComponent homeComponent = GetAllianceMemberHomeComponent();
+				return homeComponent != null && homeComponent.IsOccupied() && homeComponent.GetAvatarId().Equals(avatarId);
+			}
+
+			return false;
+		}
+
+		public LogicMiniLevelData GetMiniLevelData()
+		{
+			return GetBuildingData().GetMiniLevelData();
+		}
+
+		public bool HasMiniLevelUpgrades()
+		{
+			return IsMiniLevelAvailable() && m_currentMiniLevel < GetBuildingData().GetMiniLevelData().GetLevelCount() - 1;
+		}
+	}
 }

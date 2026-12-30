@@ -1,93 +1,93 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Home
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class AttackHomeMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 14868;
 
-    public class AttackHomeMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 14868;
+		private LogicLong m_homeId;
+		private int m_attackSource;
+		private LogicLong m_avatarStreamEntryId;
 
-        private LogicLong m_homeId;
-        private int m_attackSource;
-        private LogicLong m_avatarStreamEntryId;
+		public AttackHomeMessage() : this(0)
+		{
+			// AttackHomeMessage.
+		}
 
-        public AttackHomeMessage() : this(0)
-        {
-            // AttackHomeMessage.
-        }
+		public AttackHomeMessage(short messageVersion) : base(messageVersion)
+		{
+			m_attackSource = -1;
+		}
 
-        public AttackHomeMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_attackSource = -1;
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_homeId = m_stream.ReadLong();
+			m_attackSource = m_stream.ReadInt();
+			m_avatarStreamEntryId = m_stream.ReadLong();
+		}
 
-            this.m_homeId = this.m_stream.ReadLong();
-            this.m_attackSource = this.m_stream.ReadInt();
-            this.m_avatarStreamEntryId = this.m_stream.ReadLong();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteLong(m_homeId);
+			m_stream.WriteInt(m_attackSource);
+			m_stream.WriteLong(m_avatarStreamEntryId);
+		}
 
-            this.m_stream.WriteLong(this.m_homeId);
-            this.m_stream.WriteInt(this.m_attackSource);
-            this.m_stream.WriteLong(this.m_avatarStreamEntryId);
-        }
+		public override short GetMessageType()
+		{
+			return AttackHomeMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AttackHomeMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 10;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 10;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_homeId = null;
+			m_attackSource = -1;
+			m_avatarStreamEntryId = null;
+		}
 
-            this.m_homeId = null;
-            this.m_attackSource = -1;
-            this.m_avatarStreamEntryId = null;
-        }
+		public LogicLong RemoveHomeId()
+		{
+			LogicLong tmp = m_homeId;
+			m_homeId = null;
+			return tmp;
+		}
 
-        public LogicLong RemoveHomeId()
-        {
-            LogicLong tmp = this.m_homeId;
-            this.m_homeId = null;
-            return tmp;
-        }
+		public void SetHomeId(LogicLong value)
+		{
+			m_homeId = value;
+		}
 
-        public void SetHomeId(LogicLong value)
-        {
-            this.m_homeId = value;
-        }
+		public int GetAttackSource()
+		{
+			return m_attackSource;
+		}
 
-        public int GetAttackSource()
-        {
-            return this.m_attackSource;
-        }
+		public void SetAttackSource(int value)
+		{
+			m_attackSource = value;
+		}
 
-        public void SetAttackSource(int value)
-        {
-            this.m_attackSource = value;
-        }
+		public LogicLong GetAvatarStreamEntryId()
+		{
+			return m_avatarStreamEntryId;
+		}
 
-        public LogicLong GetAvatarStreamEntryId()
-        {
-            return this.m_avatarStreamEntryId;
-        }
-
-        public void SetAvatarStreamEntryId(LogicLong value)
-        {
-            this.m_avatarStreamEntryId = value;
-        }
-    }
+		public void SetAvatarStreamEntryId(LogicLong value)
+		{
+			m_avatarStreamEntryId = value;
+		}
+	}
 }

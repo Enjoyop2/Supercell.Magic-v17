@@ -1,42 +1,42 @@
-﻿namespace Supercell.Magic.Logic.Data
+using Supercell.Magic.Titan.CSV;
+
+namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
+	public class LogicClientGlobals : LogicDataTable
+	{
+		private bool m_powerSaveModeLessEndTurnMessages;
 
-    public class LogicClientGlobals : LogicDataTable
-    {
-        private bool m_powerSaveModeLessEndTurnMessages;
+		public LogicClientGlobals(CSVTable table, LogicDataType index) : base(table, index)
+		{
+		}
 
-        public LogicClientGlobals(CSVTable table, LogicDataType index) : base(table, index)
-        {
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_powerSaveModeLessEndTurnMessages = GetBoolValue("POWER_SAVE_MODE_LESS_ENDTURN_MESSAGES");
+		}
 
-            this.m_powerSaveModeLessEndTurnMessages = this.GetBoolValue("POWER_SAVE_MODE_LESS_ENDTURN_MESSAGES");
-        }
+		private LogicGlobalData GetGlobalData(string name)
+		{
+			return LogicDataTables.GetClientGlobalByName(name, null);
+		}
 
-        private LogicGlobalData GetGlobalData(string name)
-        {
-            return LogicDataTables.GetClientGlobalByName(name, null);
-        }
+		private bool GetBoolValue(string name)
+		{
+			LogicGlobalData data = GetGlobalData(name);
+			return data != null && data.GetBooleanValue();
+		}
 
-        private bool GetBoolValue(string name)
-        {
-            LogicGlobalData data = this.GetGlobalData(name);
-            return data != null && data.GetBooleanValue();
-        }
+		private int GetIntValue(string name)
+		{
+			LogicGlobalData data = GetGlobalData(name);
+			return data != null ? data.GetNumberValue() : 0;
+		}
 
-        private int GetIntValue(string name)
-        {
-            LogicGlobalData data = this.GetGlobalData(name);
-            return data != null ? data.GetNumberValue() : 0;
-        }
-
-        public bool PowerSaveModeLessEndTurnMessages()
-        {
-            return this.m_powerSaveModeLessEndTurnMessages;
-        }
-    }
+		public bool PowerSaveModeLessEndTurnMessages()
+		{
+			return m_powerSaveModeLessEndTurnMessages;
+		}
+	}
 }

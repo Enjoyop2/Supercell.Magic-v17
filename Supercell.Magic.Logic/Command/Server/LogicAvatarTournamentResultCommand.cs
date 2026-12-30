@@ -1,114 +1,114 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Server
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Titan.DataStream;
+	public class LogicAvatarTournamentResultCommand : LogicServerCommand
+	{
+		private int m_seasonId;
+		private int m_seasonMonth;
+		private int m_seasonYear;
+		private int m_rank;
+		private int m_score;
+		private int m_scoreChange;
+		private int m_villageType;
 
-    public class LogicAvatarTournamentResultCommand : LogicServerCommand
-    {
-        private int m_seasonId;
-        private int m_seasonMonth;
-        private int m_seasonYear;
-        private int m_rank;
-        private int m_score;
-        private int m_scoreChange;
-        private int m_villageType;
+		// On the wire at offset 56, never read by Game.i64.
+		private long m_unused56;
 
-        // On the wire at offset 56, never read by Game.i64.
-        private long m_unused56;
+		public override void Destruct()
+		{
+			base.Destruct();
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-        }
+		public override void Decode(ByteStream stream)
+		{
+			m_seasonId = stream.ReadInt();
+			m_seasonMonth = stream.ReadInt();
+			m_seasonYear = stream.ReadInt();
+			m_score = stream.ReadInt();
+			m_rank = stream.ReadInt();
+			m_scoreChange = stream.ReadInt();
+			m_villageType = stream.ReadInt();
+			m_unused56 = stream.ReadLongLong();
+			base.Decode(stream);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            this.m_seasonId = stream.ReadInt();
-            this.m_seasonMonth = stream.ReadInt();
-            this.m_seasonYear = stream.ReadInt();
-            this.m_score = stream.ReadInt();
-            this.m_rank = stream.ReadInt();
-            this.m_scoreChange = stream.ReadInt();
-            this.m_villageType = stream.ReadInt();
-            this.m_unused56 = stream.ReadLongLong();
-            base.Decode(stream);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteInt(m_seasonId);
+			encoder.WriteInt(m_seasonMonth);
+			encoder.WriteInt(m_seasonYear);
+			encoder.WriteInt(m_score);
+			encoder.WriteInt(m_rank);
+			encoder.WriteInt(m_scoreChange);
+			encoder.WriteInt(m_villageType);
+			encoder.WriteLongLong(m_unused56);
+			base.Encode(encoder);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteInt(this.m_seasonId);
-            encoder.WriteInt(this.m_seasonMonth);
-            encoder.WriteInt(this.m_seasonYear);
-            encoder.WriteInt(this.m_score);
-            encoder.WriteInt(this.m_rank);
-            encoder.WriteInt(this.m_scoreChange);
-            encoder.WriteInt(this.m_villageType);
-            encoder.WriteLongLong(this.m_unused56);
-            base.Encode(encoder);
-        }
+		public override int Execute(LogicLevel level)
+		{
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			LogicAvatarTournamentStats stats;
 
-        public override int Execute(LogicLevel level)
-        {
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
-            LogicAvatarTournamentStats stats;
+			if (m_villageType == 1)
+			{
+				stats = playerAvatar.GetAvatarDuelTournamentStats();
 
-            if (this.m_villageType == 1)
-            {
-                stats = playerAvatar.GetAvatarDuelTournamentStats();
+				if (stats.LastId == m_seasonId)
+				{
+					return -1;
+				}
 
-                if (stats.LastId == this.m_seasonId)
-                {
-                    return -1;
-                }
+				playerAvatar.SetBuilderBaseTrophies(playerAvatar.GetBuilderBaseTrophies() - m_scoreChange);
+				playerAvatar.SetDuelPrestigeScore(playerAvatar.GetDuelPrestigeScore() + m_scoreChange);
+			}
+			else
+			{
+				if (m_villageType != 0)
+				{
+					return -2;
+				}
 
-                playerAvatar.SetBuilderBaseTrophies(playerAvatar.GetBuilderBaseTrophies() - this.m_scoreChange);
-                playerAvatar.SetDuelPrestigeScore(playerAvatar.GetDuelPrestigeScore() + this.m_scoreChange);
-            }
-            else
-            {
-                if (this.m_villageType != 0)
-                {
-                    return -2;
-                }
+				stats = playerAvatar.GetAvatarTournamentStats();
 
-                stats = playerAvatar.GetAvatarTournamentStats();
+				if (stats.LastId == m_seasonId)
+				{
+					return -1;
+				}
 
-                if (stats.LastId == this.m_seasonId)
-                {
-                    return -1;
-                }
+				playerAvatar.SetScore(playerAvatar.GetScore() - m_scoreChange);
+				playerAvatar.SetPrestigeScore(playerAvatar.GetPrestigeScore() + m_scoreChange);
+			}
 
-                playerAvatar.SetScore(playerAvatar.GetScore() - this.m_scoreChange);
-                playerAvatar.SetPrestigeScore(playerAvatar.GetPrestigeScore() + this.m_scoreChange);
-            }
+			stats.LastId = m_seasonId;
+			stats.LastMonth = m_seasonMonth;
+			stats.LastYear = m_seasonYear;
+			stats.LastRank = m_rank;
+			stats.LastScore = m_score;
 
-            stats.LastId = this.m_seasonId;
-            stats.LastMonth = this.m_seasonMonth;
-            stats.LastYear = this.m_seasonYear;
-            stats.LastRank = this.m_rank;
-            stats.LastScore = this.m_score;
+			bool bestSeason = stats.BestId == 0 || m_rank < stats.BestRank || m_rank == stats.BestRank && m_score > stats.BestScore;
 
-            bool bestSeason = stats.BestId == 0 || this.m_rank < stats.BestRank || this.m_rank == stats.BestRank && this.m_score > stats.BestScore;
+			if (bestSeason)
+			{
+				stats.BestId = m_seasonId;
+				stats.BestMonth = m_seasonMonth;
+				stats.BestYear = m_seasonYear;
+				stats.BestRank = m_rank;
+				stats.BestScore = m_score;
+			}
 
-            if (bestSeason)
-            {
-                stats.BestId = this.m_seasonId;
-                stats.BestMonth = this.m_seasonMonth;
-                stats.BestYear = this.m_seasonYear;
-                stats.BestRank = this.m_rank;
-                stats.BestScore = this.m_score;
-            }
+			playerAvatar.GetChangeListener().LegendSeasonScoreChanged(m_seasonId, m_score, m_scoreChange, bestSeason, m_villageType);
+			level.GetGameListener().LegendSeasonScoreChanged(m_seasonId, m_score, m_scoreChange, bestSeason, m_villageType);
 
-            playerAvatar.GetChangeListener().LegendSeasonScoreChanged(this.m_seasonId, this.m_score, this.m_scoreChange, bestSeason, this.m_villageType);
-            level.GetGameListener().LegendSeasonScoreChanged(this.m_seasonId, this.m_score, this.m_scoreChange, bestSeason, this.m_villageType);
+			return 0;
+		}
 
-            return 0;
-        }
-
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.AVATAR_TOURNAMENT_RESULT;
-        }
-    }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.AVATAR_TOURNAMENT_RESULT;
+		}
+	}
 }

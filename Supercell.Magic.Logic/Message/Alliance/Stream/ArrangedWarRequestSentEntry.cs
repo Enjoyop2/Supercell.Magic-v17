@@ -1,157 +1,157 @@
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
 namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class ArrangedWarRequestSentEntry : StreamEntry
+	{
+		private LogicLong m_allianceId;
+		private int m_value104;
+		private int m_value108;
+		private int m_state;
+		private int m_cwSize;
+		private int m_warDuration;
+		private int m_prepDuration;
+		private int m_numberOfAttacks;
+		private string m_allianceName;
+		private string m_responderName;
+		private LogicData m_value168;
 
-    public class ArrangedWarRequestSentEntry : StreamEntry
-    {
-        private LogicLong m_allianceId;
-        private int m_value104;
-        private int m_value108;
-        private int m_state;
-        private int m_cwSize;
-        private int m_warDuration;
-        private int m_prepDuration;
-        private int m_numberOfAttacks;
-        private string m_allianceName;
-        private string m_responderName;
-        private LogicData m_value168;
+		public ArrangedWarRequestSentEntry()
+		{
+			m_state = 1;
+			m_allianceName = string.Empty;
+			m_responderName = string.Empty;
+		}
 
-        public ArrangedWarRequestSentEntry()
-        {
-            this.m_state = 1;
-            this.m_allianceName = string.Empty;
-            this.m_responderName = string.Empty;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_allianceId = stream.ReadLong();
+			m_value104 = stream.ReadVInt();
+			m_value108 = stream.ReadVInt();
+			m_state = stream.ReadVInt();
+			m_cwSize = stream.ReadVInt();
+			m_warDuration = stream.ReadVInt();
+			m_prepDuration = stream.ReadVInt();
+			m_numberOfAttacks = stream.ReadVInt();
+			m_allianceName = stream.ReadStringReference(900000);
+			m_responderName = stream.ReadStringReference(900000);
 
-            this.m_allianceId = stream.ReadLong();
-            this.m_value104 = stream.ReadVInt();
-            this.m_value108 = stream.ReadVInt();
-            this.m_state = stream.ReadVInt();
-            this.m_cwSize = stream.ReadVInt();
-            this.m_warDuration = stream.ReadVInt();
-            this.m_prepDuration = stream.ReadVInt();
-            this.m_numberOfAttacks = stream.ReadVInt();
-            this.m_allianceName = stream.ReadStringReference(900000);
-            this.m_responderName = stream.ReadStringReference(900000);
+			if (!stream.IsAtEnd())
+			{
+				m_value168 = ByteStreamHelper.ReadDataReference(stream, LogicDataType.BATTLE_MODIFIER);
+			}
+		}
 
-            if (!stream.IsAtEnd())
-            {
-                this.m_value168 = ByteStreamHelper.ReadDataReference(stream, LogicDataType.BATTLE_MODIFIER);
-            }
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteLong(m_allianceId);
+			encoder.WriteVInt(m_value104);
+			encoder.WriteVInt(m_value108);
+			encoder.WriteVInt(m_state);
+			encoder.WriteVInt(m_cwSize);
+			encoder.WriteVInt(m_warDuration);
+			encoder.WriteVInt(m_prepDuration);
+			encoder.WriteVInt(m_numberOfAttacks);
+			encoder.WriteStringReference(m_allianceName);
+			encoder.WriteStringReference(m_responderName);
+			ByteStreamHelper.WriteDataReference(encoder, m_value168);
+		}
 
-            encoder.WriteLong(this.m_allianceId);
-            encoder.WriteVInt(this.m_value104);
-            encoder.WriteVInt(this.m_value108);
-            encoder.WriteVInt(this.m_state);
-            encoder.WriteVInt(this.m_cwSize);
-            encoder.WriteVInt(this.m_warDuration);
-            encoder.WriteVInt(this.m_prepDuration);
-            encoder.WriteVInt(this.m_numberOfAttacks);
-            encoder.WriteStringReference(this.m_allianceName);
-            encoder.WriteStringReference(this.m_responderName);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_value168);
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceId = null;
+			m_value104 = 0;
+			m_value108 = 0;
+			m_state = 1;
+			m_cwSize = 0;
+			m_warDuration = 0;
+			m_prepDuration = 0;
+			m_numberOfAttacks = 0;
+			m_allianceName = string.Empty;
+			m_responderName = string.Empty;
+			m_value168 = null;
+		}
 
-            this.m_allianceId = null;
-            this.m_value104 = 0;
-            this.m_value108 = 0;
-            this.m_state = 1;
-            this.m_cwSize = 0;
-            this.m_warDuration = 0;
-            this.m_prepDuration = 0;
-            this.m_numberOfAttacks = 0;
-            this.m_allianceName = string.Empty;
-            this.m_responderName = string.Empty;
-            this.m_value168 = null;
-        }
+		public LogicLong GetAllianceId()
+		{
+			return m_allianceId;
+		}
 
-        public LogicLong GetAllianceId()
-        {
-            return this.m_allianceId;
-        }
+		public void SetAllianceId(LogicLong value) => m_allianceId = value;
 
-        public void SetAllianceId(LogicLong value) => this.m_allianceId = value;
+		public void SetValue104(int value) => m_value104 = value;
 
-        public void SetValue104(int value) => this.m_value104 = value;
+		public void SetValue108(int value) => m_value108 = value;
 
-        public void SetValue108(int value) => this.m_value108 = value;
+		public int GetState()
+		{
+			return m_state;
+		}
 
-        public int GetState()
-        {
-            return this.m_state;
-        }
+		public void SetState(int value)
+		{
+			m_state = value;
+		}
 
-        public void SetState(int value)
-        {
-            this.m_state = value;
-        }
+		public int GetCwSize()
+		{
+			return m_cwSize;
+		}
 
-        public int GetCwSize()
-        {
-            return this.m_cwSize;
-        }
+		public void SetCwSize(int value) => m_cwSize = value;
 
-        public void SetCwSize(int value) => this.m_cwSize = value;
+		public int GetWarDuration()
+		{
+			return m_warDuration;
+		}
 
-        public int GetWarDuration()
-        {
-            return this.m_warDuration;
-        }
+		public void SetWarDuration(int value) => m_warDuration = value;
 
-        public void SetWarDuration(int value) => this.m_warDuration = value;
+		public int GetPrepDuration()
+		{
+			return m_prepDuration;
+		}
 
-        public int GetPrepDuration()
-        {
-            return this.m_prepDuration;
-        }
+		public void SetPrepDuration(int value) => m_prepDuration = value;
 
-        public void SetPrepDuration(int value) => this.m_prepDuration = value;
+		public string GetAllianceName()
+		{
+			return m_allianceName;
+		}
 
-        public string GetAllianceName()
-        {
-            return this.m_allianceName;
-        }
+		public void SetAllianceName(string value) => m_allianceName = value;
 
-        public void SetAllianceName(string value) => this.m_allianceName = value;
+		public string GetResponderName()
+		{
+			return m_responderName;
+		}
 
-        public string GetResponderName()
-        {
-            return this.m_responderName;
-        }
+		public void SetResponderName(string value)
+		{
+			m_responderName = value;
+		}
 
-        public void SetResponderName(string value)
-        {
-            this.m_responderName = value;
-        }
+		public int GetNumberOfAttacks()
+		{
+			return m_numberOfAttacks != 0 ? m_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
+		}
 
-        public int GetNumberOfAttacks()
-        {
-            return this.m_numberOfAttacks != 0 ? this.m_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
-        }
+		public void SetNumberOfAttacks(int value) => m_numberOfAttacks = value;
 
-        public void SetNumberOfAttacks(int value) => this.m_numberOfAttacks = value;
+		public void SetValue168(LogicData value) => m_value168 = value;
 
-        public void SetValue168(LogicData value) => this.m_value168 = value;
-
-        public override StreamEntryType GetStreamEntryType()
-        {
-            return StreamEntryType.ARRANGED_WAR_REQUEST_SENT;
-        }
-    }
+		public override StreamEntryType GetStreamEntryType()
+		{
+			return StreamEntryType.ARRANGED_WAR_REQUEST_SENT;
+		}
+	}
 }

@@ -1,39 +1,39 @@
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
-    using Supercell.Magic.Titan.DataStream;
+	public class LevelChangedStreamEntry : StreamEntry
+	{
+		private int m_value96;
+		private int m_value100;
 
-    public class LevelChangedStreamEntry : StreamEntry
-    {
-        private int m_value96;
-        private int m_value100;
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_value96 = stream.ReadInt();
+			m_value100 = stream.ReadInt();
+		}
 
-            this.m_value96 = stream.ReadInt();
-            this.m_value100 = stream.ReadInt();
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteInt(m_value96);
+			encoder.WriteInt(m_value100);
+		}
 
-            encoder.WriteInt(this.m_value96);
-            encoder.WriteInt(this.m_value100);
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_value96 = 0;
+			m_value100 = 0;
+		}
 
-            this.m_value96 = 0;
-            this.m_value100 = 0;
-        }
-
-        public override StreamEntryType GetStreamEntryType()
-        {
-            return StreamEntryType.LEVEL_CHANGED;
-        }
-    }
+		public override StreamEntryType GetStreamEntryType()
+		{
+			return StreamEntryType.LEVEL_CHANGED;
+		}
+	}
 }

@@ -1,61 +1,61 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Avatar
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class AddAllianceBookmarkMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 19780;
 
-    public class AddAllianceBookmarkMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 19780;
+		private LogicLong m_allianceId;
 
-        private LogicLong m_allianceId;
+		public AddAllianceBookmarkMessage() : this(0)
+		{
+			// AddAllianceBookmarkMessage.
+		}
 
-        public AddAllianceBookmarkMessage() : this(0)
-        {
-            // AddAllianceBookmarkMessage.
-        }
+		public AddAllianceBookmarkMessage(short messageVersion) : base(messageVersion)
+		{
+			// AddAllianceBookmarkMessage.
+		}
 
-        public AddAllianceBookmarkMessage(short messageVersion) : base(messageVersion)
-        {
-            // AddAllianceBookmarkMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
+			m_allianceId = m_stream.ReadLong();
+		}
 
-        public override void Decode()
-        {
-            base.Decode();
-            this.m_allianceId = this.m_stream.ReadLong();
-        }
+		public override void Encode()
+		{
+			base.Encode();
+			m_stream.WriteLong(m_allianceId);
+		}
 
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_stream.WriteLong(this.m_allianceId);
-        }
+		public override short GetMessageType()
+		{
+			return AddAllianceBookmarkMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AddAllianceBookmarkMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceId = null;
+		}
 
-            this.m_allianceId = null;
-        }
+		public LogicLong GetAllianceId()
+		{
+			return m_allianceId;
+		}
 
-        public LogicLong GetAllianceId()
-        {
-            return this.m_allianceId;
-        }
-
-        public void SetAllianceId(LogicLong value)
-        {
-            this.m_allianceId = value;
-        }
-    }
+		public void SetAllianceId(LogicLong value)
+		{
+			m_allianceId = value;
+		}
+	}
 }

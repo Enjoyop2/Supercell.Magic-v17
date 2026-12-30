@@ -1,46 +1,46 @@
+using Supercell.Magic.Logic.Offer;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
-    using Supercell.Magic.Logic.Offer;
-    using Supercell.Magic.Titan.DataStream;
+	public class GiftCardRedeemedStreamEntry : AvatarStreamEntry
+	{
+		private int m_value48;
+		private LogicDeliverableBundle m_value56;
 
-    public class GiftCardRedeemedStreamEntry : AvatarStreamEntry
-    {
-        private int m_value48;
-        private LogicDeliverableBundle m_value56;
+		public GiftCardRedeemedStreamEntry()
+		{
+			m_value56 = new LogicDeliverableBundle();
+		}
 
-        public GiftCardRedeemedStreamEntry()
-        {
-            this.m_value56 = new LogicDeliverableBundle();
-        }
+		public override void Decode(ByteStream stream)
+		{
+			m_value48 = stream.ReadInt();
 
-        public override void Decode(ByteStream stream)
-        {
-            this.m_value48 = stream.ReadInt();
+			m_value56 = new LogicDeliverableBundle();
+			m_value56.Decode(stream);
 
-            this.m_value56 = new LogicDeliverableBundle();
-            this.m_value56.Decode(stream);
+			base.Decode(stream);
+		}
 
-            base.Decode(stream);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteInt(m_value48);
+			m_value56.Encode(encoder);
+			base.Encode(encoder);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteInt(this.m_value48);
-            this.m_value56.Encode(encoder);
-            base.Encode(encoder);
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_value48 = 0;
+			m_value56 = new LogicDeliverableBundle();
+		}
 
-            this.m_value48 = 0;
-            this.m_value56 = new LogicDeliverableBundle();
-        }
-
-        public override AvatarStreamEntryType GetStreamEntryType()
-        {
-            return AvatarStreamEntryType.GIFT_CARD_REDEEMED;
-        }
-    }
+		public override AvatarStreamEntryType GetStreamEntryType()
+		{
+			return AvatarStreamEntryType.GIFT_CARD_REDEEMED;
+		}
+	}
 }

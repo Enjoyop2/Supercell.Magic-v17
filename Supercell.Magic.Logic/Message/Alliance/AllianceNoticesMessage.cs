@@ -1,71 +1,71 @@
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.Alliance
 {
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	// v17.360.13 0x100CB753C / 0x100CB7600
+	public sealed class AllianceNoticesMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 23193;
+		private LogicArrayList<AllianceNotice> m_notices;
 
-    // v17.360.13 0x100CB753C / 0x100CB7600
-    public sealed class AllianceNoticesMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 23193;
-        private LogicArrayList<AllianceNotice> m_notices;
+		public AllianceNoticesMessage() : this(0) { }
+		public AllianceNoticesMessage(short messageVersion) : base(messageVersion) { }
 
-        public AllianceNoticesMessage() : this(0) { }
-        public AllianceNoticesMessage(short messageVersion) : base(messageVersion) { }
+		public override void Decode()
+		{
+			base.Decode();
+			m_notices = null;
+			if (!m_stream.ReadBoolean())
+				return;
 
-        public override void Decode()
-        {
-            base.Decode();
-            this.m_notices = null;
-            if (!this.m_stream.ReadBoolean())
-                return;
+			int count = m_stream.ReadVInt();
+			m_notices = new LogicArrayList<AllianceNotice>();
+			for (int i = 0; i < count; i++)
+			{
+				AllianceNotice notice = null;
+				if (m_stream.ReadBoolean())
+				{
+					notice = new AllianceNotice();
+					notice.Decode(m_stream);
+				}
+				m_notices.Add(notice);
+			}
+		}
 
-            int count = this.m_stream.ReadVInt();
-            this.m_notices = new LogicArrayList<AllianceNotice>();
-            for (int i = 0; i < count; i++)
-            {
-                AllianceNotice notice = null;
-                if (this.m_stream.ReadBoolean())
-                {
-                    notice = new AllianceNotice();
-                    notice.Decode(this.m_stream);
-                }
-                this.m_notices.Add(notice);
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
+			m_stream.WriteBoolean(m_notices != null);
+			if (m_notices == null)
+				return;
 
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_stream.WriteBoolean(this.m_notices != null);
-            if (this.m_notices == null)
-                return;
+			m_stream.WriteVInt(m_notices.Size());
+			for (int i = 0; i < m_notices.Size(); i++)
+			{
+				AllianceNotice notice = m_notices[i];
+				m_stream.WriteBoolean(notice != null);
+				notice?.Encode(m_stream);
+			}
+		}
 
-            this.m_stream.WriteVInt(this.m_notices.Size());
-            for (int i = 0; i < this.m_notices.Size(); i++)
-            {
-                AllianceNotice notice = this.m_notices[i];
-                this.m_stream.WriteBoolean(notice != null);
-                notice?.Encode(this.m_stream);
-            }
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 9;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
-        public override int GetServiceNodeType() => 9;
+		public override void Destruct()
+		{
+			base.Destruct();
+			m_notices = null;
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-            this.m_notices = null;
-        }
+		public LogicArrayList<AllianceNotice> GetNotices() => m_notices;
+		public void SetNotices(LogicArrayList<AllianceNotice> value) => m_notices = value;
 
-        public LogicArrayList<AllianceNotice> GetNotices() => this.m_notices;
-        public void SetNotices(LogicArrayList<AllianceNotice> value) => this.m_notices = value;
-
-        public LogicArrayList<AllianceNotice> RemoveNotices()
-        {
-            LogicArrayList<AllianceNotice> notices = this.m_notices;
-            this.m_notices = null;
-            return notices;
-        }
-    }
+		public LogicArrayList<AllianceNotice> RemoveNotices()
+		{
+			LogicArrayList<AllianceNotice> notices = m_notices;
+			m_notices = null;
+			return notices;
+		}
+	}
 }

@@ -1,56 +1,56 @@
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Account
 {
-    using Supercell.Magic.Titan.Message;
+	public class ReportUserStatusMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 20911;
 
-    public class ReportUserStatusMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 20911;
+		private int m_value144;
+		private int m_value148;
 
-        private int m_value144;
-        private int m_value148;
+		public ReportUserStatusMessage() : this(0)
+		{
+			// ReportUserStatusMessage.
+		}
 
-        public ReportUserStatusMessage() : this(0)
-        {
-            // ReportUserStatusMessage.
-        }
+		public ReportUserStatusMessage(short messageVersion) : base(messageVersion)
+		{
+			// ReportUserStatusMessage.
+		}
 
-        public ReportUserStatusMessage(short messageVersion) : base(messageVersion)
-        {
-            // ReportUserStatusMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_value144 = m_stream.ReadInt();
+			m_value148 = m_stream.ReadInt();
+		}
 
-            this.m_value144 = this.m_stream.ReadInt();
-            this.m_value148 = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_value144);
+			m_stream.WriteInt(m_value148);
+		}
 
-            this.m_stream.WriteInt(this.m_value144);
-            this.m_stream.WriteInt(this.m_value148);
-        }
+		public override short GetMessageType()
+		{
+			return ReportUserStatusMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return ReportUserStatusMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 1;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 1;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
-
-            this.m_value144 = 0;
-            this.m_value148 = 0;
-        }
-    }
+			m_value144 = 0;
+			m_value148 = 0;
+		}
+	}
 }

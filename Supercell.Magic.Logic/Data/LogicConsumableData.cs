@@ -1,120 +1,120 @@
+using Supercell.Magic.Titan.CSV;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
+	/// <summary>v17.360.13 LogicConsumableData (consumables): a snack that boosts the village for a while or for some battles.</summary>
+	public class LogicConsumableData : LogicData
+	{
+		private int m_villageType;
+		private int m_durationSeconds;
+		private int m_boostMultiplier;
+		private int m_battleUsages;
+		private int m_instantUsages;
 
-    /// <summary>v17.360.13 LogicConsumableData (consumables): a snack that boosts the village for a while or for some battles.</summary>
-    public class LogicConsumableData : LogicData
-    {
-        private int m_villageType;
-        private int m_durationSeconds;
-        private int m_boostMultiplier;
-        private int m_battleUsages;
-        private int m_instantUsages;
+		private bool m_boostUpgradeSpeed;
+		private bool m_boostResearchSpeed;
+		private bool m_boostTroopLevel;
+		private bool m_boostSpellLevel;
+		private bool m_boostHeroLevel;
+		private bool m_boostPetLevel;
+		private bool m_boostEquipmentLevel;
+		private bool m_instantTraining;
+		private bool m_refillClanCastle;
 
-        private bool m_boostUpgradeSpeed;
-        private bool m_boostResearchSpeed;
-        private bool m_boostTroopLevel;
-        private bool m_boostSpellLevel;
-        private bool m_boostHeroLevel;
-        private bool m_boostPetLevel;
-        private bool m_boostEquipmentLevel;
-        private bool m_instantTraining;
-        private bool m_refillClanCastle;
+		public LogicConsumableData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicConsumableData.
+		}
 
-        public LogicConsumableData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicConsumableData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_villageType = GetIntegerValue("VillageType", 0);
+			m_durationSeconds = GetIntegerValue("DurationSeconds", 0);
+			m_boostMultiplier = GetIntegerValue("BoostMultiplier", 0);
+			m_battleUsages = GetIntegerValue("BattleUsages", 0);
+			m_instantUsages = GetIntegerValue("InstantUsages", 0);
 
-            this.m_villageType = this.GetIntegerValue("VillageType", 0);
-            this.m_durationSeconds = this.GetIntegerValue("DurationSeconds", 0);
-            this.m_boostMultiplier = this.GetIntegerValue("BoostMultiplier", 0);
-            this.m_battleUsages = this.GetIntegerValue("BattleUsages", 0);
-            this.m_instantUsages = this.GetIntegerValue("InstantUsages", 0);
+			m_boostUpgradeSpeed = GetBooleanValue("BoostUpgradeSpeed", 0);
+			m_boostResearchSpeed = GetBooleanValue("BoostResearchSpeed", 0);
+			m_boostTroopLevel = GetBooleanValue("BoostTroopLevel", 0);
+			m_boostSpellLevel = GetBooleanValue("BoostSpellLevel", 0);
+			m_boostHeroLevel = GetBooleanValue("BoostHeroLevel", 0);
+			m_boostPetLevel = GetBooleanValue("BoostPetLevel", 0);
+			m_boostEquipmentLevel = GetBooleanValue("BoostEquipmentLevel", 0);
+			m_instantTraining = GetBooleanValue("InstantTraining", 0);
+			m_refillClanCastle = GetBooleanValue("RefillCC", 0);
+		}
 
-            this.m_boostUpgradeSpeed = this.GetBooleanValue("BoostUpgradeSpeed", 0);
-            this.m_boostResearchSpeed = this.GetBooleanValue("BoostResearchSpeed", 0);
-            this.m_boostTroopLevel = this.GetBooleanValue("BoostTroopLevel", 0);
-            this.m_boostSpellLevel = this.GetBooleanValue("BoostSpellLevel", 0);
-            this.m_boostHeroLevel = this.GetBooleanValue("BoostHeroLevel", 0);
-            this.m_boostPetLevel = this.GetBooleanValue("BoostPetLevel", 0);
-            this.m_boostEquipmentLevel = this.GetBooleanValue("BoostEquipmentLevel", 0);
-            this.m_instantTraining = this.GetBooleanValue("InstantTraining", 0);
-            this.m_refillClanCastle = this.GetBooleanValue("RefillCC", 0);
-        }
+		public int GetVillageType()
+		{
+			return m_villageType;
+		}
 
-        public int GetVillageType()
-        {
-            return this.m_villageType;
-        }
+		public int GetDurationSeconds()
+		{
+			return m_durationSeconds;
+		}
 
-        public int GetDurationSeconds()
-        {
-            return this.m_durationSeconds;
-        }
+		public int GetBoostMultiplier()
+		{
+			return m_boostMultiplier;
+		}
 
-        public int GetBoostMultiplier()
-        {
-            return this.m_boostMultiplier;
-        }
+		public int GetBattleUsages()
+		{
+			return m_battleUsages;
+		}
 
-        public int GetBattleUsages()
-        {
-            return this.m_battleUsages;
-        }
+		public int GetInstantUsages()
+		{
+			return m_instantUsages;
+		}
 
-        public int GetInstantUsages()
-        {
-            return this.m_instantUsages;
-        }
+		public bool IsBoostUpgradeSpeed()
+		{
+			return m_boostUpgradeSpeed;
+		}
 
-        public bool IsBoostUpgradeSpeed()
-        {
-            return this.m_boostUpgradeSpeed;
-        }
+		public bool IsBoostResearchSpeed()
+		{
+			return m_boostResearchSpeed;
+		}
 
-        public bool IsBoostResearchSpeed()
-        {
-            return this.m_boostResearchSpeed;
-        }
+		public bool IsBoostTroopLevel()
+		{
+			return m_boostTroopLevel;
+		}
 
-        public bool IsBoostTroopLevel()
-        {
-            return this.m_boostTroopLevel;
-        }
+		public bool IsBoostSpellLevel()
+		{
+			return m_boostSpellLevel;
+		}
 
-        public bool IsBoostSpellLevel()
-        {
-            return this.m_boostSpellLevel;
-        }
+		public bool IsBoostHeroLevel()
+		{
+			return m_boostHeroLevel;
+		}
 
-        public bool IsBoostHeroLevel()
-        {
-            return this.m_boostHeroLevel;
-        }
+		public bool IsBoostPetLevel()
+		{
+			return m_boostPetLevel;
+		}
 
-        public bool IsBoostPetLevel()
-        {
-            return this.m_boostPetLevel;
-        }
+		public bool IsBoostEquipmentLevel()
+		{
+			return m_boostEquipmentLevel;
+		}
 
-        public bool IsBoostEquipmentLevel()
-        {
-            return this.m_boostEquipmentLevel;
-        }
+		public bool IsInstantTraining()
+		{
+			return m_instantTraining;
+		}
 
-        public bool IsInstantTraining()
-        {
-            return this.m_instantTraining;
-        }
-
-        public bool IsRefillClanCastle()
-        {
-            return this.m_refillClanCastle;
-        }
-    }
+		public bool IsRefillClanCastle()
+		{
+			return m_refillClanCastle;
+		}
+	}
 }

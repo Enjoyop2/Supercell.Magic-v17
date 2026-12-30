@@ -1,159 +1,159 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.GameObject;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Home
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.GameObject;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.DataStream;
+	public sealed class LogicBuyBuildingCommand : LogicCommand
+	{
+		private int m_x;
+		private int m_y;
+		private int m_stage;
+		private LogicBuildingData m_buildingData;
 
-    public sealed class LogicBuyBuildingCommand : LogicCommand
-    {
-        private int m_x;
-        private int m_y;
-        private int m_stage;
-        private LogicBuildingData m_buildingData;
+		public LogicBuyBuildingCommand()
+		{
+			// LogicBuyBuildingCommand.
+		}
 
-        public LogicBuyBuildingCommand()
-        {
-            // LogicBuyBuildingCommand.
-        }
+		public LogicBuyBuildingCommand(int x, int y, LogicBuildingData buildingData, int stage = 0)
+		{
+			m_x = x;
+			m_y = y;
+			m_stage = stage;
+			m_buildingData = buildingData;
+		}
 
-        public LogicBuyBuildingCommand(int x, int y, LogicBuildingData buildingData, int stage = 0)
-        {
-            this.m_x = x;
-            this.m_y = y;
-            this.m_stage = stage;
-            this.m_buildingData = buildingData;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			// v17.360.13 LogicBuyBuildingCommand::decode (0x10082d1d4)
+			base.Decode(stream);
+			m_stage = stream.ReadVInt();
+			m_y = stream.ReadVInt();
+			m_buildingData = (LogicBuildingData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BUILDING);
+			m_x = stream.ReadVInt();
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            // v17.360.13 LogicBuyBuildingCommand::decode (0x10082d1d4)
-            base.Decode(stream);
-            this.m_stage = stream.ReadVInt();
-            this.m_y = stream.ReadVInt();
-            this.m_buildingData = (LogicBuildingData) ByteStreamHelper.ReadDataReference(stream, LogicDataType.BUILDING);
-            this.m_x = stream.ReadVInt();
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
+			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(m_y);
+			ByteStreamHelper.WriteDataReference(encoder, m_buildingData);
+			encoder.WriteVInt(m_x);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
-            encoder.WriteVInt(this.m_stage);
-            encoder.WriteVInt(this.m_y);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_buildingData);
-            encoder.WriteVInt(this.m_x);
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.BUY_BUILDING;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.BUY_BUILDING;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
+			m_x = 0;
+			m_y = 0;
+			m_buildingData = null;
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-            this.m_x = 0;
-            this.m_y = 0;
-            this.m_buildingData = null;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			// v17.360.13 LogicBuyBuildingCommand::execute
+			int villageType = level.GetVillageType();
 
-        public override int Execute(LogicLevel level)
-        {
-            // v17.360.13 LogicBuyBuildingCommand::execute
-            int villageType = level.GetVillageType();
+			if (m_buildingData == null || m_buildingData.GetVillageType() != villageType ||
+				!m_buildingData.IsEnabledOnStage(m_stage))
+			{
+				return -32;
+			}
 
-            if (this.m_buildingData == null || this.m_buildingData.GetVillageType() != villageType ||
-                !this.m_buildingData.IsEnabledOnStage(this.m_stage))
-            {
-                return -32;
-            }
+			if (!level.IsStageUnlocked(villageType, m_stage))
+			{
+				return -1;
+			}
 
-            if (!level.IsStageUnlocked(villageType, this.m_stage))
-            {
-                return -1;
-            }
+			if (m_buildingData.GetMergeRequirements(0) != null)
+			{
+				return -34;
+			}
 
-            if (this.m_buildingData.GetMergeRequirements(0) != null)
-            {
-                return -34;
-            }
+			if (!m_buildingData.GetBuildingClass().CanBuy() ||
+				!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, m_buildingData.GetWidth(), m_buildingData.GetHeight(), null) ||
+				level.IsBuildingCapReached(m_buildingData, true) || !level.GetCalendar().IsEnabled(m_buildingData))
+			{
+				return 0;
+			}
 
-            if (!this.m_buildingData.GetBuildingClass().CanBuy() ||
-                !level.IsValidPlaceForBuilding(this.m_x, this.m_y, this.m_stage, this.m_buildingData.GetWidth(), this.m_buildingData.GetHeight(), null) ||
-                level.IsBuildingCapReached(this.m_buildingData, true) || !level.GetCalendar().IsEnabled(this.m_buildingData))
-            {
-                return 0;
-            }
+			if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(m_buildingData, 1, level, m_stage, level.GetActiveLayout(1), false, null))
+			{
+				return -33;
+			}
 
-            if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(this.m_buildingData, 1, level, this.m_stage, level.GetActiveLayout(1), false, null))
-            {
-                return -33;
-            }
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			LogicResourceData buildResourceData = level.GetCalendar().GetBuildingResource(m_buildingData, 0);
 
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
-            LogicResourceData buildResourceData = level.GetCalendar().GetBuildingResource(this.m_buildingData, 0);
+			int buildResourceCost = level.GetCalendar().GetBuildingCost(m_buildingData, 0);
+			bool workerRequired = !(m_buildingData.IsWorkerBuilding() && villageType == 0) &&
+								  (m_buildingData.GetConstructionTime(0, level, 0) > 0 || LogicDataTables.GetGlobals().WorkerForZeroBuilTime());
 
-            int buildResourceCost = level.GetCalendar().GetBuildingCost(this.m_buildingData, 0);
-            bool workerRequired = !(this.m_buildingData.IsWorkerBuilding() && villageType == 0) &&
-                                  (this.m_buildingData.GetConstructionTime(0, level, 0) > 0 || LogicDataTables.GetGlobals().WorkerForZeroBuilTime());
+			if (!playerAvatar.HasEnoughResources(buildResourceData, buildResourceCost, true, this, false) || workerRequired && !level.HasFreeWorkers(this, -1))
+			{
+				return 0;
+			}
 
-            if (!playerAvatar.HasEnoughResources(buildResourceData, buildResourceCost, true, this, false) || workerRequired && !level.HasFreeWorkers(this, -1))
-            {
-                return 0;
-            }
+			if (buildResourceData.IsPremiumCurrency())
+			{
+				playerAvatar.UseDiamonds(buildResourceCost);
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(1, m_buildingData.GetGlobalID(), 0, buildResourceCost, villageType);
+			}
+			else
+			{
+				playerAvatar.CommodityCountChangeHelper(0, buildResourceData, -buildResourceCost);
+			}
 
-            if (buildResourceData.IsPremiumCurrency())
-            {
-                playerAvatar.UseDiamonds(buildResourceCost);
-                playerAvatar.GetChangeListener().DiamondPurchaseMade(1, this.m_buildingData.GetGlobalID(), 0, buildResourceCost, villageType);
-            }
-            else
-            {
-                playerAvatar.CommodityCountChangeHelper(0, buildResourceData, -buildResourceCost);
-            }
+			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(m_buildingData, level, villageType, m_stage);
 
-            LogicBuilding building = (LogicBuilding) LogicGameObjectFactory.CreateGameObject(this.m_buildingData, level, villageType, this.m_stage);
+			building.SetInitialPosition(m_x << 9, m_y << 9);
+			level.GetGameObjectManager().AddGameObject(building, -1);
+			building.StartConstructing(true);
+			building.GetVillage2UnitComponent(false)?.AssignFirstUnusedSlot(false);
 
-            building.SetInitialPosition(this.m_x << 9, this.m_y << 9);
-            level.GetGameObjectManager().AddGameObject(building, -1);
-            building.StartConstructing(true);
-            building.GetVillage2UnitComponent(false)?.AssignFirstUnusedSlot(false);
+			if (villageType == 1 || level.GetValue1296() != null)
+			{
+				level.SetDefensiveLayout(level.GetActiveLayout(villageType));
+			}
 
-            if (villageType == 1 || level.GetValue1296() != null)
-            {
-                level.SetDefensiveLayout(level.GetActiveLayout(villageType));
-            }
+			if (m_buildingData.IsWall() && level.IsBuildingCapReached(m_buildingData, false))
+			{
+				level.GetGameListener().BuildingCapReached(m_buildingData);
+			}
 
-            if (this.m_buildingData.IsWall() && level.IsBuildingCapReached(this.m_buildingData, false))
-            {
-                level.GetGameListener().BuildingCapReached(this.m_buildingData);
-            }
+			int width = building.GetWidthInTiles();
+			int height = building.GetHeightInTiles();
 
-            int width = building.GetWidthInTiles();
-            int height = building.GetHeightInTiles();
+			for (int i = 0; i < width; i++)
+			{
+				for (int j = 0; j < height; j++)
+				{
+					LogicObstacle tallGrass = level.GetTileMap(m_stage).GetTile(m_x + i, m_y + j)?.GetTallGrass();
 
-            for (int i = 0; i < width; i++)
-            {
-                for (int j = 0; j < height; j++)
-                {
-                    LogicObstacle tallGrass = level.GetTileMap(this.m_stage).GetTile(this.m_x + i, this.m_y + j)?.GetTallGrass();
+					if (tallGrass != null)
+					{
+						level.GetGameObjectManager().RemoveGameObject(tallGrass);
+					}
+				}
+			}
 
-                    if (tallGrass != null)
-                    {
-                        level.GetGameObjectManager().RemoveGameObject(tallGrass);
-                    }
-                }
-            }
+			return 0;
+		}
 
-            return 0;
-        }
-
-        public LogicBuildingData GetBuildingData()
-        {
-            return this.m_buildingData;
-        }
-    }
+		public LogicBuildingData GetBuildingData()
+		{
+			return m_buildingData;
+		}
+	}
 }

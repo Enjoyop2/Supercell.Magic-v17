@@ -1,59 +1,59 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100cd3398 / 0x100cd33f0.</summary>
+	public sealed class AllianceWarVisitFailedMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 21389;
 
-    /// <summary>Game.i64 encode/decode at 0x100cd3398 / 0x100cd33f0.</summary>
-    public sealed class AllianceWarVisitFailedMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 21389;
+		private int m_failureCode;
+		private LogicLong m_value152;
 
-        private int m_failureCode;
-        private LogicLong m_value152;
+		public AllianceWarVisitFailedMessage() : base(0)
+		{
+		}
 
-        public AllianceWarVisitFailedMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_failureCode = m_stream.ReadInt();
+			m_value152 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
+		}
 
-            this.m_failureCode = this.m_stream.ReadInt();
-            this.m_value152 = this.m_stream.ReadBoolean() ? this.m_stream.ReadLong() : null;
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_failureCode);
+			m_stream.WriteBoolean(m_value152 != null);
 
-            this.m_stream.WriteInt(this.m_failureCode);
-            this.m_stream.WriteBoolean(this.m_value152 != null);
+			if (m_value152 != null)
+			{
+				m_stream.WriteLong(m_value152);
+			}
+		}
 
-            if (this.m_value152 != null)
-            {
-                this.m_stream.WriteLong(this.m_value152);
-            }
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 25;
 
-        public override int GetServiceNodeType() => 25;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_failureCode = 0;
+			m_value152 = null;
+		}
 
-            this.m_failureCode = 0;
-            this.m_value152 = null;
-        }
+		public int GetFailureCode() => m_failureCode;
 
-        public int GetFailureCode() => this.m_failureCode;
+		public void SetFailureCode(int value) => m_failureCode = value;
 
-        public void SetFailureCode(int value) => this.m_failureCode = value;
+		public LogicLong GetValue152() => m_value152;
 
-        public LogicLong GetValue152() => this.m_value152;
-
-        public void SetValue152(LogicLong value) => this.m_value152 = value;
-    }
+		public void SetValue152(LogicLong value) => m_value152 = value;
+	}
 }

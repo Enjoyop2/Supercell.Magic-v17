@@ -1,64 +1,64 @@
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100cd5370 / 0x100cd53b0.</summary>
+	public sealed class DonateAllianceWarUnitMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 19025;
 
-    /// <summary>Game.i64 encode/decode at 0x100cd5370 / 0x100cd53b0.</summary>
-    public sealed class DonateAllianceWarUnitMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 19025;
+		private LogicCharacterData m_allianceWarUnitCharacterData;
+		private LogicLong m_avatarId;
+		private bool m_quickDonate;
 
-        private LogicCharacterData m_allianceWarUnitCharacterData;
-        private LogicLong m_avatarId;
-        private bool m_quickDonate;
+		public DonateAllianceWarUnitMessage() : base(0)
+		{
+		}
 
-        public DonateAllianceWarUnitMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_allianceWarUnitCharacterData = (LogicCharacterData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CHARACTER);
+			m_avatarId = m_stream.ReadLong();
+			m_quickDonate = m_stream.ReadBoolean();
+		}
 
-            this.m_allianceWarUnitCharacterData = (LogicCharacterData) ByteStreamHelper.ReadDataReference(this.m_stream, LogicDataType.CHARACTER);
-            this.m_avatarId = this.m_stream.ReadLong();
-            this.m_quickDonate = this.m_stream.ReadBoolean();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			ByteStreamHelper.WriteDataReference(m_stream, m_allianceWarUnitCharacterData);
+			m_stream.WriteLong(m_avatarId);
+			m_stream.WriteBoolean(m_quickDonate);
+		}
 
-            ByteStreamHelper.WriteDataReference(this.m_stream, this.m_allianceWarUnitCharacterData);
-            this.m_stream.WriteLong(this.m_avatarId);
-            this.m_stream.WriteBoolean(this.m_quickDonate);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 25;
 
-        public override int GetServiceNodeType() => 25;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceWarUnitCharacterData = null;
+			m_avatarId = null;
+			m_quickDonate = false;
+		}
 
-            this.m_allianceWarUnitCharacterData = null;
-            this.m_avatarId = null;
-            this.m_quickDonate = false;
-        }
+		public LogicCharacterData GetAllianceWarUnitCharacterData() => m_allianceWarUnitCharacterData;
 
-        public LogicCharacterData GetAllianceWarUnitCharacterData() => this.m_allianceWarUnitCharacterData;
+		public void SetAllianceWarUnitCharacterData(LogicCharacterData value) => m_allianceWarUnitCharacterData = value;
 
-        public void SetAllianceWarUnitCharacterData(LogicCharacterData value) => this.m_allianceWarUnitCharacterData = value;
+		public LogicLong GetAvatarId() => m_avatarId;
 
-        public LogicLong GetAvatarId() => this.m_avatarId;
+		public void SetAvatarId(LogicLong value) => m_avatarId = value;
 
-        public void SetAvatarId(LogicLong value) => this.m_avatarId = value;
+		public bool GetQuickDonate() => m_quickDonate;
 
-        public bool GetQuickDonate() => this.m_quickDonate;
-
-        public void SetQuickDonate(bool value) => this.m_quickDonate = value;
-    }
+		public void SetQuickDonate(bool value) => m_quickDonate = value;
+	}
 }

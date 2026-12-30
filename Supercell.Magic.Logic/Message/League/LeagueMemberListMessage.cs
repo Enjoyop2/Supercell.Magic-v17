@@ -1,105 +1,105 @@
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.League
 {
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	public class LeagueMemberListMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 23805;
 
-    public class LeagueMemberListMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 23805;
+		private int m_nextEndTimeSeconds;
+		private LogicArrayList<LeagueMemberEntry> m_leagueMemberList;
 
-        private int m_nextEndTimeSeconds;
-        private LogicArrayList<LeagueMemberEntry> m_leagueMemberList;
+		public LeagueMemberListMessage() : this(0)
+		{
+			// LeagueMemberListMessage.
+		}
 
-        public LeagueMemberListMessage() : this(0)
-        {
-            // LeagueMemberListMessage.
-        }
+		public LeagueMemberListMessage(short messageVersion) : base(messageVersion)
+		{
+			// LeagueMemberListMessage.
+		}
 
-        public LeagueMemberListMessage(short messageVersion) : base(messageVersion)
-        {
-            // LeagueMemberListMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_nextEndTimeSeconds = m_stream.ReadInt();
 
-            this.m_nextEndTimeSeconds = this.m_stream.ReadInt();
+			int count = m_stream.ReadInt();
 
-            int count = this.m_stream.ReadInt();
+			if (count > -1)
+			{
+				m_leagueMemberList = new LogicArrayList<LeagueMemberEntry>(count);
 
-            if (count > -1)
-            {
-                this.m_leagueMemberList = new LogicArrayList<LeagueMemberEntry>(count);
+				for (int i = 0; i < count; i++)
+				{
+					LeagueMemberEntry leagueMemberEntry = new LeagueMemberEntry();
+					leagueMemberEntry.Decode(m_stream);
+					m_leagueMemberList.Add(leagueMemberEntry);
+				}
+			}
+		}
 
-                for (int i = 0; i < count; i++)
-                {
-                    LeagueMemberEntry leagueMemberEntry = new LeagueMemberEntry();
-                    leagueMemberEntry.Decode(this.m_stream);
-                    this.m_leagueMemberList.Add(leagueMemberEntry);
-                }
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_nextEndTimeSeconds);
 
-            this.m_stream.WriteInt(this.m_nextEndTimeSeconds);
+			if (m_leagueMemberList != null)
+			{
+				m_stream.WriteInt(m_leagueMemberList.Size());
 
-            if (this.m_leagueMemberList != null)
-            {
-                this.m_stream.WriteInt(this.m_leagueMemberList.Size());
+				for (int i = 0; i < m_leagueMemberList.Size(); i++)
+				{
+					m_leagueMemberList[i].Encode(m_stream);
+				}
+			}
+			else
+			{
+				m_stream.WriteInt(-1);
+			}
+		}
 
-                for (int i = 0; i < this.m_leagueMemberList.Size(); i++)
-                {
-                    this.m_leagueMemberList[i].Encode(this.m_stream);
-                }
-            }
-            else
-            {
-                this.m_stream.WriteInt(-1);
-            }
-        }
+		public override short GetMessageType()
+		{
+			return LeagueMemberListMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return LeagueMemberListMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 13;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 13;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_nextEndTimeSeconds = 0;
+			m_leagueMemberList = null;
+		}
 
-            this.m_nextEndTimeSeconds = 0;
-            this.m_leagueMemberList = null;
-        }
+		public int GetNextEndTimeSeconds()
+		{
+			return m_nextEndTimeSeconds;
+		}
 
-        public int GetNextEndTimeSeconds()
-        {
-            return this.m_nextEndTimeSeconds;
-        }
+		public void SetNextEndTimeSeconds(int value)
+		{
+			m_nextEndTimeSeconds = value;
+		}
 
-        public void SetNextEndTimeSeconds(int value)
-        {
-            this.m_nextEndTimeSeconds = value;
-        }
+		public LogicArrayList<LeagueMemberEntry> RemoveLeagueMemberList()
+		{
+			LogicArrayList<LeagueMemberEntry> tmp = m_leagueMemberList;
+			m_leagueMemberList = null;
+			return tmp;
+		}
 
-        public LogicArrayList<LeagueMemberEntry> RemoveLeagueMemberList()
-        {
-            LogicArrayList<LeagueMemberEntry> tmp = this.m_leagueMemberList;
-            this.m_leagueMemberList = null;
-            return tmp;
-        }
-
-        public void SetLeagueMemberList(LogicArrayList<LeagueMemberEntry> value)
-        {
-            this.m_leagueMemberList = value;
-        }
-    }
+		public void SetLeagueMemberList(LogicArrayList<LeagueMemberEntry> value)
+		{
+			m_leagueMemberList = value;
+		}
+	}
 }

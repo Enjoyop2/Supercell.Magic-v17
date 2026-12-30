@@ -1,55 +1,55 @@
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100c439b4 / 0x100c439e8.</summary>
+	public sealed class AllianceWarRemoveDonationMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 16351;
 
-    /// <summary>Game.i64 encode/decode at 0x100c439b4 / 0x100c439e8.</summary>
-    public sealed class AllianceWarRemoveDonationMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 16351;
+		private LogicCharacterData m_allianceWarUnitCharacterData;
+		private int m_allianceWarUnitLevel;
 
-        private LogicCharacterData m_allianceWarUnitCharacterData;
-        private int m_allianceWarUnitLevel;
+		public AllianceWarRemoveDonationMessage() : base(0)
+		{
+		}
 
-        public AllianceWarRemoveDonationMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_allianceWarUnitCharacterData = (LogicCharacterData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CHARACTER);
+			m_allianceWarUnitLevel = m_stream.ReadInt();
+		}
 
-            this.m_allianceWarUnitCharacterData = (LogicCharacterData) ByteStreamHelper.ReadDataReference(this.m_stream, LogicDataType.CHARACTER);
-            this.m_allianceWarUnitLevel = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			ByteStreamHelper.WriteDataReference(m_stream, m_allianceWarUnitCharacterData);
+			m_stream.WriteInt(m_allianceWarUnitLevel);
+		}
 
-            ByteStreamHelper.WriteDataReference(this.m_stream, this.m_allianceWarUnitCharacterData);
-            this.m_stream.WriteInt(this.m_allianceWarUnitLevel);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 25;
 
-        public override int GetServiceNodeType() => 25;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceWarUnitCharacterData = null;
+			m_allianceWarUnitLevel = 0;
+		}
 
-            this.m_allianceWarUnitCharacterData = null;
-            this.m_allianceWarUnitLevel = 0;
-        }
+		public LogicCharacterData GetAllianceWarUnitCharacterData() => m_allianceWarUnitCharacterData;
 
-        public LogicCharacterData GetAllianceWarUnitCharacterData() => this.m_allianceWarUnitCharacterData;
+		public void SetAllianceWarUnitCharacterData(LogicCharacterData value) => m_allianceWarUnitCharacterData = value;
 
-        public void SetAllianceWarUnitCharacterData(LogicCharacterData value) => this.m_allianceWarUnitCharacterData = value;
+		public int GetAllianceWarUnitLevel() => m_allianceWarUnitLevel;
 
-        public int GetAllianceWarUnitLevel() => this.m_allianceWarUnitLevel;
-
-        public void SetAllianceWarUnitLevel(int value) => this.m_allianceWarUnitLevel = value;
-    }
+		public void SetAllianceWarUnitLevel(int value) => m_allianceWarUnitLevel = value;
+	}
 }

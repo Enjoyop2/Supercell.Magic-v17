@@ -1,8 +1,8 @@
 namespace Supercell.Magic.Servers.Core.Database
 {
-    public enum DatabaseProvider
-    {
-        Sqlite,
-        PostgreSql
-    }
+	public enum DatabaseProvider
+	{
+		Sqlite,
+		PostgreSql
+	}
 }

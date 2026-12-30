@@ -1,65 +1,65 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Home;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.Capital
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Home;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>v17.360.13 VisitedAllianceDistrictDataMessage (0x100d60448 / 0x100d60534).</summary>
+	public sealed class VisitedAllianceDistrictDataMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 26580;
 
-    /// <summary>v17.360.13 VisitedAllianceDistrictDataMessage (0x100d60448 / 0x100d60534).</summary>
-    public sealed class VisitedAllianceDistrictDataMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 26580;
+		private LogicClientAvatar m_visitorAvatar;
+		private CapitalLoadingContext m_capitalContext;
+		private LogicClientHome m_logicClientHome;
+		private LogicClientAvatar m_ownerAvatar;
 
-        private LogicClientAvatar m_visitorAvatar;
-        private CapitalLoadingContext m_capitalContext;
-        private LogicClientHome m_logicClientHome;
-        private LogicClientAvatar m_ownerAvatar;
+		public VisitedAllianceDistrictDataMessage() : base(0) { }
 
-        public VisitedAllianceDistrictDataMessage() : base(0) { }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 55;
 
-        public override int GetServiceNodeType() => 55;
+		public LogicClientAvatar GetVisitorAvatar() => m_visitorAvatar;
 
-        public LogicClientAvatar GetVisitorAvatar() => this.m_visitorAvatar;
+		public void SetVisitorAvatar(LogicClientAvatar value) => m_visitorAvatar = value;
 
-        public void SetVisitorAvatar(LogicClientAvatar value) => this.m_visitorAvatar = value;
+		public CapitalLoadingContext GetCapitalContext() => m_capitalContext;
 
-        public CapitalLoadingContext GetCapitalContext() => this.m_capitalContext;
+		public void SetCapitalContext(CapitalLoadingContext value) => m_capitalContext = value;
 
-        public void SetCapitalContext(CapitalLoadingContext value) => this.m_capitalContext = value;
+		public LogicClientHome GetLogicClientHome() => m_logicClientHome;
 
-        public LogicClientHome GetLogicClientHome() => this.m_logicClientHome;
+		public void SetLogicClientHome(LogicClientHome value) => m_logicClientHome = value;
 
-        public void SetLogicClientHome(LogicClientHome value) => this.m_logicClientHome = value;
+		public LogicClientAvatar GetOwnerAvatar() => m_ownerAvatar;
 
-        public LogicClientAvatar GetOwnerAvatar() => this.m_ownerAvatar;
+		public void SetOwnerAvatar(LogicClientAvatar value) => m_ownerAvatar = value;
 
-        public void SetOwnerAvatar(LogicClientAvatar value) => this.m_ownerAvatar = value;
+		public override void Decode()
+		{
+			base.Decode();
+			m_visitorAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
+			m_visitorAvatar?.Decode(m_stream);
+			m_capitalContext = m_stream.ReadBoolean() ? new CapitalLoadingContext() : null;
+			m_capitalContext?.Decode(m_stream);
+			m_logicClientHome = m_stream.ReadBoolean() ? new LogicClientHome() : null;
+			m_logicClientHome?.Decode(m_stream);
+			m_ownerAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
+			m_ownerAvatar?.Decode(m_stream);
+		}
 
-        public override void Decode()
-        {
-            base.Decode();
-            this.m_visitorAvatar = this.m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
-            this.m_visitorAvatar?.Decode(this.m_stream);
-            this.m_capitalContext = this.m_stream.ReadBoolean() ? new CapitalLoadingContext() : null;
-            this.m_capitalContext?.Decode(this.m_stream);
-            this.m_logicClientHome = this.m_stream.ReadBoolean() ? new LogicClientHome() : null;
-            this.m_logicClientHome?.Decode(this.m_stream);
-            this.m_ownerAvatar = this.m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
-            this.m_ownerAvatar?.Decode(this.m_stream);
-        }
-
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_stream.WriteBoolean(this.m_visitorAvatar != null);
-            this.m_visitorAvatar?.Encode(this.m_stream);
-            this.m_stream.WriteBoolean(this.m_capitalContext != null);
-            this.m_capitalContext?.Encode(this.m_stream);
-            this.m_stream.WriteBoolean(this.m_logicClientHome != null);
-            this.m_logicClientHome?.Encode(this.m_stream);
-            this.m_stream.WriteBoolean(this.m_ownerAvatar != null);
-            this.m_ownerAvatar?.Encode(this.m_stream);
-        }
-    }
+		public override void Encode()
+		{
+			base.Encode();
+			m_stream.WriteBoolean(m_visitorAvatar != null);
+			m_visitorAvatar?.Encode(m_stream);
+			m_stream.WriteBoolean(m_capitalContext != null);
+			m_capitalContext?.Encode(m_stream);
+			m_stream.WriteBoolean(m_logicClientHome != null);
+			m_logicClientHome?.Encode(m_stream);
+			m_stream.WriteBoolean(m_ownerAvatar != null);
+			m_ownerAvatar?.Encode(m_stream);
+		}
+	}
 }

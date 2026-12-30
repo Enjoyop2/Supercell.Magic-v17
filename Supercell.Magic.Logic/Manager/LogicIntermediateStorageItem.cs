@@ -1,62 +1,62 @@
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.Json;
+
 namespace Supercell.Magic.Logic.Manager
 {
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.Json;
+	/// <summary>v17.360.13 LogicIntermediateStorageItem: a reward that waits until it expires.</summary>
+	public class LogicIntermediateStorageItem
+	{
+		private int m_expirationTimestamp;
+		private LogicDataSlot m_reward;
 
-    /// <summary>v17.360.13 LogicIntermediateStorageItem: a reward that waits until it expires.</summary>
-    public class LogicIntermediateStorageItem
-    {
-        private int m_expirationTimestamp;
-        private LogicDataSlot m_reward;
+		public LogicIntermediateStorageItem()
+		{
+		}
 
-        public LogicIntermediateStorageItem()
-        {
-        }
+		public LogicIntermediateStorageItem(int expirationTimestamp, LogicDataSlot reward)
+		{
+			m_expirationTimestamp = expirationTimestamp;
+			m_reward = reward;
+		}
 
-        public LogicIntermediateStorageItem(int expirationTimestamp, LogicDataSlot reward)
-        {
-            this.m_expirationTimestamp = expirationTimestamp;
-            this.m_reward = reward;
-        }
+		public int GetExpirationTimestamp()
+		{
+			return m_expirationTimestamp;
+		}
 
-        public int GetExpirationTimestamp()
-        {
-            return this.m_expirationTimestamp;
-        }
+		public LogicDataSlot GetReward()
+		{
+			return m_reward;
+		}
 
-        public LogicDataSlot GetReward()
-        {
-            return this.m_reward;
-        }
+		public void Load(LogicJSONObject jsonObject)
+		{
+			m_expirationTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_expirationTimestamp", 0);
 
-        public void Load(LogicJSONObject jsonObject)
-        {
-            this.m_expirationTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_expirationTimestamp", 0);
+			LogicJSONObject rewardObject = jsonObject.GetJSONObject("m_reward");
 
-            LogicJSONObject rewardObject = jsonObject.GetJSONObject("m_reward");
+			if (rewardObject != null)
+			{
+				m_reward = new LogicDataSlot(null, 0);
+				m_reward.ReadFromJSON(rewardObject);
+			}
+		}
 
-            if (rewardObject != null)
-            {
-                this.m_reward = new LogicDataSlot(null, 0);
-                this.m_reward.ReadFromJSON(rewardObject);
-            }
-        }
+		public LogicJSONObject Save()
+		{
+			LogicJSONObject jsonObject = new LogicJSONObject();
 
-        public LogicJSONObject Save()
-        {
-            LogicJSONObject jsonObject = new LogicJSONObject();
+			jsonObject.Put("m_expirationTimestamp", new LogicJSONNumber(m_expirationTimestamp));
 
-            jsonObject.Put("m_expirationTimestamp", new LogicJSONNumber(this.m_expirationTimestamp));
+			if (m_reward != null)
+			{
+				LogicJSONObject rewardObject = new LogicJSONObject();
+				m_reward.WriteToJSON(rewardObject);
+				jsonObject.Put("m_reward", rewardObject);
+			}
 
-            if (this.m_reward != null)
-            {
-                LogicJSONObject rewardObject = new LogicJSONObject();
-                this.m_reward.WriteToJSON(rewardObject);
-                jsonObject.Put("m_reward", rewardObject);
-            }
-
-            return jsonObject;
-        }
-    }
+			return jsonObject;
+		}
+	}
 }

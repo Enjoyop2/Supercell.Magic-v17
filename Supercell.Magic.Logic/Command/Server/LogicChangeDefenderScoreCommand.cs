@@ -1,91 +1,91 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Server
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.DataStream;
+	/// <summary>The trophies that a defense in the Legend League brought or cost.</summary>
+	public sealed class LogicChangeDefenderScoreCommand : LogicServerCommand
+	{
+		private int m_scoreChange;
+		private bool m_defenseWon;
+		private bool m_value29;
 
-    /// <summary>The trophies that a defense in the Legend League brought or cost.</summary>
-    public sealed class LogicChangeDefenderScoreCommand : LogicServerCommand
-    {
-        private int m_scoreChange;
-        private bool m_defenseWon;
-        private bool m_value29;
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_scoreChange = stream.ReadInt();
+			m_defenseWon = stream.ReadBoolean();
+			m_value29 = stream.ReadBoolean();
+		}
 
-            this.m_scoreChange = stream.ReadInt();
-            this.m_defenseWon = stream.ReadBoolean();
-            this.m_value29 = stream.ReadBoolean();
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteInt(m_scoreChange);
+			encoder.WriteBoolean(m_defenseWon);
+			encoder.WriteBoolean(m_value29);
+		}
 
-            encoder.WriteInt(this.m_scoreChange);
-            encoder.WriteBoolean(this.m_defenseWon);
-            encoder.WriteBoolean(this.m_value29);
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.CHANGE_DEFENDER_SCORE;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.CHANGE_DEFENDER_SCORE;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			// v17.360.13 LogicChangeDefenderScoreCommand::execute (0x10098B344)
+			if (level == null)
+			{
+				return -1;
+			}
 
-        public override int Execute(LogicLevel level)
-        {
-            // v17.360.13 LogicChangeDefenderScoreCommand::execute (0x10098B344)
-            if (level == null)
-            {
-                return -1;
-            }
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			if (playerAvatar == null)
+			{
+				return -2;
+			}
 
-            if (playerAvatar == null)
-            {
-                return -2;
-            }
+			if (playerAvatar.GetMatchmakingType() != 1)
+			{
+				return -3;
+			}
 
-            if (playerAvatar.GetMatchmakingType() != 1)
-            {
-                return -3;
-            }
+			LogicLeagueData prevLeagueData = playerAvatar.GetLeagueTypeData();
+			int score = playerAvatar.GetScore() + m_scoreChange;
 
-            LogicLeagueData prevLeagueData = playerAvatar.GetLeagueTypeData();
-            int score = playerAvatar.GetScore() + this.m_scoreChange;
+			playerAvatar.SetScore(score);
 
-            playerAvatar.SetScore(score);
+			if (LogicDataTables.GetGlobals().EnableLeagues())
+			{
+				if (playerAvatar.GetLeagueType() != 0)
+				{
+					if (m_defenseWon)
+					{
+						playerAvatar.SetDefenseWinCount(playerAvatar.GetDefenseWinCount() + 1);
+					}
+					else
+					{
+						playerAvatar.SetDefenseLoseCount(playerAvatar.GetDefenseLoseCount() + 1);
+					}
+				}
 
-            if (LogicDataTables.GetGlobals().EnableLeagues())
-            {
-                if (playerAvatar.GetLeagueType() != 0)
-                {
-                    if (this.m_defenseWon)
-                    {
-                        playerAvatar.SetDefenseWinCount(playerAvatar.GetDefenseWinCount() + 1);
-                    }
-                    else
-                    {
-                        playerAvatar.SetDefenseLoseCount(playerAvatar.GetDefenseLoseCount() + 1);
-                    }
-                }
+				LogicGamePlayUtil.UpdateLeagueRank(playerAvatar, score, true);
+			}
 
-                LogicGamePlayUtil.UpdateLeagueRank(playerAvatar, score, true);
-            }
+			if (m_defenseWon)
+			{
+				level.GetActionsTracker().LegendLeagueDefenseWon();
+			}
 
-            if (this.m_defenseWon)
-            {
-                level.GetActionsTracker().LegendLeagueDefenseWon();
-            }
-
-            playerAvatar.GetChangeListener().ScoreChanged(playerAvatar.GetAllianceId(), this.m_scoreChange, this.m_defenseWon ? 1 : -1, false,
-                                                          playerAvatar.GetLeagueTypeData(), prevLeagueData, 0);
-            return 0;
-        }
-    }
+			playerAvatar.GetChangeListener().ScoreChanged(playerAvatar.GetAllianceId(), m_scoreChange, m_defenseWon ? 1 : -1, false,
+														  playerAvatar.GetLeagueTypeData(), prevLeagueData, 0);
+			return 0;
+		}
+	}
 }

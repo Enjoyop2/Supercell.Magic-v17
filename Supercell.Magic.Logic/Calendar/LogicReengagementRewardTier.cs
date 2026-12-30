@@ -1,82 +1,82 @@
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.Json;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Calendar
 {
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.Json;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>v17.360.13 LogicReengagementRewardTier: the reward for some points, one for each range of town hall levels.</summary>
+	public class LogicReengagementRewardTier
+	{
+		private int m_points;
+		private readonly LogicArrayList<LogicReengagementRewardType> m_rewards = new LogicArrayList<LogicReengagementRewardType>();
 
-    /// <summary>v17.360.13 LogicReengagementRewardTier: the reward for some points, one for each range of town hall levels.</summary>
-    public class LogicReengagementRewardTier
-    {
-        private int m_points;
-        private readonly LogicArrayList<LogicReengagementRewardType> m_rewards = new LogicArrayList<LogicReengagementRewardType>();
+		public void Load(LogicJSONObject jsonObject)
+		{
+			m_points = LogicJSONHelper.GetInt(jsonObject, "points", 0);
+			m_rewards.Clear();
 
-        public void Load(LogicJSONObject jsonObject)
-        {
-            this.m_points = LogicJSONHelper.GetInt(jsonObject, "points", 0);
-            this.m_rewards.Clear();
+			LogicJSONArray rewardArray = jsonObject.GetJSONArray("rewards");
 
-            LogicJSONArray rewardArray = jsonObject.GetJSONArray("rewards");
+			for (int i = 0; rewardArray != null && i < rewardArray.Size(); i++)
+			{
+				LogicReengagementRewardType reward = new LogicReengagementRewardType();
+				reward.Load(rewardArray.GetJSONObject(i));
+				m_rewards.Add(reward);
+			}
+		}
 
-            for (int i = 0; rewardArray != null && i < rewardArray.Size(); i++)
-            {
-                LogicReengagementRewardType reward = new LogicReengagementRewardType();
-                reward.Load(rewardArray.GetJSONObject(i));
-                this.m_rewards.Add(reward);
-            }
-        }
+		public LogicJSONObject Save()
+		{
+			LogicJSONObject jsonObject = new LogicJSONObject();
 
-        public LogicJSONObject Save()
-        {
-            LogicJSONObject jsonObject = new LogicJSONObject();
+			jsonObject.Put("points", new LogicJSONNumber(m_points));
 
-            jsonObject.Put("points", new LogicJSONNumber(this.m_points));
+			if (m_rewards.Size() > 0)
+			{
+				LogicJSONArray rewardArray = new LogicJSONArray(m_rewards.Size());
 
-            if (this.m_rewards.Size() > 0)
-            {
-                LogicJSONArray rewardArray = new LogicJSONArray(this.m_rewards.Size());
+				for (int i = 0; i < m_rewards.Size(); i++)
+				{
+					rewardArray.Add(m_rewards[i].Save());
+				}
 
-                for (int i = 0; i < this.m_rewards.Size(); i++)
-                {
-                    rewardArray.Add(this.m_rewards[i].Save());
-                }
+				jsonObject.Put("rewards", rewardArray);
+			}
 
-                jsonObject.Put("rewards", rewardArray);
-            }
+			return jsonObject;
+		}
 
-            return jsonObject;
-        }
+		/// <summary>The last reward that the town hall reaches. The first one also counts below its own level.</summary>
+		public LogicReengagementRewardType GetRewardForTownHall(int townHallLevel)
+		{
+			LogicReengagementRewardType rewardForTownHall = null;
 
-        /// <summary>The last reward that the town hall reaches. The first one also counts below its own level.</summary>
-        public LogicReengagementRewardType GetRewardForTownHall(int townHallLevel)
-        {
-            LogicReengagementRewardType rewardForTownHall = null;
+			for (int i = 0; i < m_rewards.Size(); i++)
+			{
+				if (i > 0 && m_rewards[i].GetMinTownHall() - 1 > townHallLevel)
+				{
+					break;
+				}
 
-            for (int i = 0; i < this.m_rewards.Size(); i++)
-            {
-                if (i > 0 && this.m_rewards[i].GetMinTownHall() - 1 > townHallLevel)
-                {
-                    break;
-                }
+				rewardForTownHall = m_rewards[i];
+			}
 
-                rewardForTownHall = this.m_rewards[i];
-            }
+			return rewardForTownHall;
+		}
 
-            return rewardForTownHall;
-        }
+		public int GetPoints()
+		{
+			return m_points;
+		}
 
-        public int GetPoints()
-        {
-            return this.m_points;
-        }
+		public int GetRewardCount()
+		{
+			return m_rewards.Size();
+		}
 
-        public int GetRewardCount()
-        {
-            return this.m_rewards.Size();
-        }
-
-        public LogicReengagementRewardType GetReward(int index)
-        {
-            return this.m_rewards[index];
-        }
-    }
+		public LogicReengagementRewardType GetReward(int index)
+		{
+			return m_rewards[index];
+		}
+	}
 }

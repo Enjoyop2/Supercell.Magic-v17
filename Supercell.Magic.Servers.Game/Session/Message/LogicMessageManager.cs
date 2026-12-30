@@ -1,243 +1,245 @@
-﻿namespace Supercell.Magic.Servers.Game.Session.Message
+using System.Data.Common;
+using System.Text.Json;
+
+using Supercell.Magic.Logic;
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Command.Server;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Message.Account;
+using Supercell.Magic.Logic.Message.Alliance;
+using Supercell.Magic.Logic.Message.Alliance.Capital;
+using Supercell.Magic.Logic.Message.Avatar;
+using Supercell.Magic.Logic.Message.Avatar.Stream;
+using Supercell.Magic.Logic.Message.Battle;
+using Supercell.Magic.Logic.Message.Home;
+using Supercell.Magic.Servers.Core;
+using Supercell.Magic.Servers.Core.Database;
+using Supercell.Magic.Servers.Core.Helper;
+using Supercell.Magic.Servers.Core.Network;
+using Supercell.Magic.Servers.Core.Network.Message;
+using Supercell.Magic.Servers.Core.Network.Message.Account;
+using Supercell.Magic.Servers.Core.Network.Message.Request.Stream;
+using Supercell.Magic.Servers.Core.Network.Message.Session;
+using Supercell.Magic.Servers.Core.Network.Request;
+using Supercell.Magic.Servers.Core.Util;
+using Supercell.Magic.Servers.Game.Logic;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Message;
+
+namespace Supercell.Magic.Servers.Game.Session.Message
 {
-    using System.Data.Common;
-    using Supercell.Magic.Logic.Message.Alliance;
-    using Supercell.Magic.Servers.Core.Database;
-    using System.Text.Json;
-    using Supercell.Magic.Servers.Core.Helper;
-    using Supercell.Magic.Logic;
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Command.Server;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Message.Account;
-    using Supercell.Magic.Logic.Message.Avatar;
-    using Supercell.Magic.Logic.Message.Alliance.Capital;
-    using Supercell.Magic.Logic.Message.Avatar.Stream;
-    using Supercell.Magic.Logic.Message.Battle;
-    using Supercell.Magic.Logic.Message.Home;
-    using Supercell.Magic.Servers.Core;
-    using Supercell.Magic.Servers.Core.Network;
-    using Supercell.Magic.Servers.Core.Network.Message;
-    using Supercell.Magic.Servers.Core.Network.Message.Account;
-    using Supercell.Magic.Servers.Core.Network.Message.Request.Stream;
-    using Supercell.Magic.Servers.Core.Network.Message.Session;
-    using Supercell.Magic.Servers.Core.Network.Request;
-    using Supercell.Magic.Servers.Core.Util;
-    using Supercell.Magic.Servers.Game.Logic;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Message;
+	public class LogicMessageManager
+	{
+		private readonly GameSession m_session;
+		private int m_nextNoticeRequest;
 
-    public class LogicMessageManager
-    {
-        private readonly GameSession m_session;
-        private int m_nextNoticeRequest;
-        
-        public LogicMessageManager(GameSession session)
-        {
-            this.m_session = session;
-        }
+		public LogicMessageManager(GameSession session)
+		{
+			m_session = session;
+		}
 
-        public void ReceiveMessage(PiranhaMessage message)
-        {
-            if (message is BillingCancelledByClientMessage cancellation)
-            {
-                Billing.Cancel(this.m_session, cancellation);
-                return;
-            }
+		public void ReceiveMessage(PiranhaMessage message)
+		{
+			if (message is BillingCancelledByClientMessage cancellation)
+			{
+				Billing.Cancel(m_session, cancellation);
+				return;
+			}
 
-            if (message is BillingRequestMessage purchase)
-            {
-                Billing.Process(this.m_session, purchase);
-                return;
-            }
+			if (message is BillingRequestMessage purchase)
+			{
+				Billing.Process(m_session, purchase);
+				return;
+			}
 
-            if (message.GetServiceNodeType() == 26)
-            {
-                FriendService.Receive(this.m_session, message);
-                return;
-            }
+			if (message.GetServiceNodeType() == 26)
+			{
+				FriendService.Receive(m_session, message);
+				return;
+			}
 
-            switch (message.GetMessageType())
-            {
-                case RequestAllianceNoticesMessage.MESSAGE_TYPE:
-                    this.RequestNotices((RequestAllianceNoticesMessage)message);
-                    break;
-                case ReportAllianceNoticeMessage.MESSAGE_TYPE:
-                    try
-                    {
-                        AllianceNoticeBoard.Report(this.m_session.AccountId, ((ReportAllianceNoticeMessage)message).GetReportedAllianceId(), TimeUtil.GetTimestamp());
-                    }
-                    catch (DbException ex)
-                    {
-                        Logging.Warning($"Could not record clan notice report (database error {ex.ErrorCode}).");
-                    }
-                    break;
-                case CapitalRaidSeenMessage.MESSAGE_TYPE:
-                    var seen = ((CapitalRaidSeenMessage)message).GetRaidId();
-                    if (seen == null) break;
-                    this.m_session.GameAvatar.LogicClientAvatar.MarkCapitalRaidAsSeen(seen);
-                    GameAvatarManager.Save(this.m_session.GameAvatar);
-                    break;
-                case GoOwnAllianceDistrictMessage.MESSAGE_TYPE:
-                case HomeUpdateCapitalHousePartsMessage.MESSAGE_TYPE:
-                case DonateToAllianceCapitalUpgradeMessage.MESSAGE_TYPE:
-                case CapitalRaidAskSeasonResultsMessage.MESSAGE_TYPE:
-                    GameAvatarManager.Save(this.m_session.GameAvatar);
-                    Core.Capital.CapitalRouting.Forward(this.m_session, message);
-                    break;
-                case ProgressCapitalTutorialMessage.MESSAGE_TYPE:
-                    // Tutorial::progress (0x10060C6F0) already executed this locally.
-                    var mission = ((ProgressCapitalTutorialMessage)message).GetValue144();
-                    var avatar = this.m_session.GameAvatar.LogicClientAvatar;
-                    if (mission != null && mission.IsOpenForAvatar(avatar))
-                    {
-                        avatar.SetMissionCompleted(mission, true);
-                        if (mission.GetLinkedMissionData() is LogicData linked)
-                            avatar.SetMissionCompleted(linked, true);
-                        GameAvatarManager.Save(this.m_session.GameAvatar);
-                    }
-                    break;
-                case AvatarNameCheckRequestMessage.MESSAGE_TYPE:
-                    this.OnAvatarNameCheckRequestMessageReceived((AvatarNameCheckRequestMessage) message);
-                    break;
-                case BuilderBaseBattleMatchmakeMessage.MESSAGE_TYPE:
-                    GameAvatarManager.BuilderBase.Enqueue(this.m_session);
-                    break;
-                case StartLegendDefenceLiveSpectateMessage.MESSAGE_TYPE:
-                    // v17 only exposes a setter. The payload is a mandatory LogicLong (0x100DAA278).
-                    var stream = new ByteStream(message.GetMessageBytes(), message.GetEncodingLength());
-                    LegendMatchmaking.Spectate(this.m_session, stream.ReadLong());
-                    break;
-                case CancelMatchmakingMessage.MESSAGE_TYPE:
-                    GameAvatarManager.BuilderBase.Dequeue(this.m_session);
-                    break;
-                case HomeBattleReplayMessage.MESSAGE_TYPE:
-                    this.OnHomeBattleReplayMessageReceived((HomeBattleReplayMessage) message);
-                    break;
-                case AskForAllianceBookmarksFullDataMessage.MESSAGE_TYPE:
-                    this.OnAskForAllianceBookmarksFullDataMessageReceived((AskForAllianceBookmarksFullDataMessage) message);
-                    break;
-                case AddAllianceBookmarkMessage.MESSAGE_TYPE:
-                    this.OnAddAllianceBookmarkMessageReceived((AddAllianceBookmarkMessage) message);
-                    break;
-                case RemoveAllianceBookmarkMessage.MESSAGE_TYPE:
-                    this.OnRemoveAllianceBookmarkMessageReceived((RemoveAllianceBookmarkMessage) message);
-                    break;
-                case RemoveAvatarStreamEntryMessage.MESSAGE_TYPE:
-                    this.OnRemoveAvatarStreamEntryMessageReceived((RemoveAvatarStreamEntryMessage) message);
-                    break;
-            }
-        }
+			switch (message.GetMessageType())
+			{
+				case RequestAllianceNoticesMessage.MESSAGE_TYPE:
+					RequestNotices((RequestAllianceNoticesMessage)message);
+					break;
+				case ReportAllianceNoticeMessage.MESSAGE_TYPE:
+					try
+					{
+						AllianceNoticeBoard.Report(m_session.AccountId, ((ReportAllianceNoticeMessage)message).GetReportedAllianceId(), TimeUtil.GetTimestamp());
+					}
+					catch (DbException ex)
+					{
+						Logging.Warning($"Could not record clan notice report (database error {ex.ErrorCode}).");
+					}
+					break;
+				case CapitalRaidSeenMessage.MESSAGE_TYPE:
+					var seen = ((CapitalRaidSeenMessage)message).GetRaidId();
+					if (seen == null)
+						break;
+					m_session.GameAvatar.LogicClientAvatar.MarkCapitalRaidAsSeen(seen);
+					GameAvatarManager.Save(m_session.GameAvatar);
+					break;
+				case GoOwnAllianceDistrictMessage.MESSAGE_TYPE:
+				case HomeUpdateCapitalHousePartsMessage.MESSAGE_TYPE:
+				case DonateToAllianceCapitalUpgradeMessage.MESSAGE_TYPE:
+				case CapitalRaidAskSeasonResultsMessage.MESSAGE_TYPE:
+					GameAvatarManager.Save(m_session.GameAvatar);
+					Core.Capital.CapitalRouting.Forward(m_session, message);
+					break;
+				case ProgressCapitalTutorialMessage.MESSAGE_TYPE:
+					// Tutorial::progress (0x10060C6F0) already executed this locally.
+					var mission = ((ProgressCapitalTutorialMessage)message).GetValue144();
+					var avatar = m_session.GameAvatar.LogicClientAvatar;
+					if (mission != null && mission.IsOpenForAvatar(avatar))
+					{
+						avatar.SetMissionCompleted(mission, true);
+						if (mission.GetLinkedMissionData() is LogicData linked)
+							avatar.SetMissionCompleted(linked, true);
+						GameAvatarManager.Save(m_session.GameAvatar);
+					}
+					break;
+				case AvatarNameCheckRequestMessage.MESSAGE_TYPE:
+					OnAvatarNameCheckRequestMessageReceived((AvatarNameCheckRequestMessage)message);
+					break;
+				case BuilderBaseBattleMatchmakeMessage.MESSAGE_TYPE:
+					GameAvatarManager.BuilderBase.Enqueue(m_session);
+					break;
+				case StartLegendDefenceLiveSpectateMessage.MESSAGE_TYPE:
+					// v17 only exposes a setter. The payload is a mandatory LogicLong (0x100DAA278).
+					var stream = new ByteStream(message.GetMessageBytes(), message.GetEncodingLength());
+					LegendMatchmaking.Spectate(m_session, stream.ReadLong());
+					break;
+				case CancelMatchmakingMessage.MESSAGE_TYPE:
+					GameAvatarManager.BuilderBase.Dequeue(m_session);
+					break;
+				case HomeBattleReplayMessage.MESSAGE_TYPE:
+					OnHomeBattleReplayMessageReceived((HomeBattleReplayMessage)message);
+					break;
+				case AskForAllianceBookmarksFullDataMessage.MESSAGE_TYPE:
+					OnAskForAllianceBookmarksFullDataMessageReceived((AskForAllianceBookmarksFullDataMessage)message);
+					break;
+				case AddAllianceBookmarkMessage.MESSAGE_TYPE:
+					OnAddAllianceBookmarkMessageReceived((AddAllianceBookmarkMessage)message);
+					break;
+				case RemoveAllianceBookmarkMessage.MESSAGE_TYPE:
+					OnRemoveAllianceBookmarkMessageReceived((RemoveAllianceBookmarkMessage)message);
+					break;
+				case RemoveAvatarStreamEntryMessage.MESSAGE_TYPE:
+					OnRemoveAvatarStreamEntryMessageReceived((RemoveAvatarStreamEntryMessage)message);
+					break;
+			}
+		}
 
-        private void OnAvatarNameCheckRequestMessageReceived(AvatarNameCheckRequestMessage message)
-        {
-            var player = this.m_session.GameAvatar;
-            int lastChange = 0;
-            if (player.LogicClientAvatar.GetNameChangeState() >= 0)
-            {
-                var home = player.LogicClientHome.GetCompressibleHomeJSON();
-                using var village = ReadVillage(home);
-                if (village.RootElement.TryGetProperty("last_name_change", out var timestamp))
-                    lastChange = timestamp.GetInt32();
-            }
+		private void OnAvatarNameCheckRequestMessageReceived(AvatarNameCheckRequestMessage message)
+		{
+			var player = m_session.GameAvatar;
+			int lastChange = 0;
+			if (player.LogicClientAvatar.GetNameChangeState() >= 0)
+			{
+				var home = player.LogicClientHome.GetCompressibleHomeJSON();
+				using var village = ReadVillage(home);
+				if (village.RootElement.TryGetProperty("last_name_change", out var timestamp))
+					lastChange = timestamp.GetInt32();
+			}
 
-            var error = PlayerName.Validate(player.LogicClientAvatar, message.GetName(), lastChange, TimeUtil.GetTimestamp(), out string name);
-            var reply = new AvatarNameCheckResponseMessage();
-            reply.SetInvalid(error != 0);
-            reply.SetErrorCode(error);
-            reply.SetFilteredName(name);
-            this.m_session.SendPiranhaMessage(reply, 1);
-        }
+			var error = PlayerName.Validate(player.LogicClientAvatar, message.GetName(), lastChange, TimeUtil.GetTimestamp(), out string name);
+			var reply = new AvatarNameCheckResponseMessage();
+			reply.SetInvalid(error != 0);
+			reply.SetErrorCode(error);
+			reply.SetFilteredName(name);
+			m_session.SendPiranhaMessage(reply, 1);
+		}
 
-        private static JsonDocument ReadVillage(Supercell.Magic.Logic.Util.LogicCompressibleString home)
-        {
-            if (!home.IsCompressed())
-                return JsonDocument.Parse(home.Get() ?? "{}");
+		private static JsonDocument ReadVillage(Supercell.Magic.Logic.Util.LogicCompressibleString home)
+		{
+			if (!home.IsCompressed())
+				return JsonDocument.Parse(home.Get() ?? "{}");
 
-            ZLibHelper.DecompressInMySQLFormat(home.GetCompressed(), out byte[] json);
-            return JsonDocument.Parse(json);
-        }
+			ZLibHelper.DecompressInMySQLFormat(home.GetCompressed(), out byte[] json);
+			return JsonDocument.Parse(json);
+		}
 
-        private void OnHomeBattleReplayMessageReceived(HomeBattleReplayMessage message)
-        {
-            ServerRequestManager.Create(new LoadReplayStreamRequestMessage
-            {
-                Id = message.GetReplayId()
-            }, ServerManager.GetDocumentSocket(11, message.GetReplayId()), 5, onComplete: this.OnHomeBattleReplayLoaded);
-        }
+		private void OnHomeBattleReplayMessageReceived(HomeBattleReplayMessage message)
+		{
+			ServerRequestManager.Create(new LoadReplayStreamRequestMessage
+			{
+				Id = message.GetReplayId()
+			}, ServerManager.GetDocumentSocket(11, message.GetReplayId()), 5, onComplete: OnHomeBattleReplayLoaded);
+		}
 
-        private void OnHomeBattleReplayLoaded(ServerRequestArgs args)
-        {
-            if (args.ErrorCode == ServerRequestError.Success && args.ResponseMessage.Success && !this.m_session.IsDestructed())
-            {
-                LoadReplayStreamResponseMessage loadReplayStreamResponseMessage = (LoadReplayStreamResponseMessage) args.ResponseMessage;
+		private void OnHomeBattleReplayLoaded(ServerRequestArgs args)
+		{
+			if (args.ErrorCode == ServerRequestError.Success && args.ResponseMessage.Success && !m_session.IsDestructed())
+			{
+				LoadReplayStreamResponseMessage loadReplayStreamResponseMessage = (LoadReplayStreamResponseMessage)args.ResponseMessage;
 
-                if (loadReplayStreamResponseMessage.MajorVersion == LogicVersion.MAJOR_VERSION && loadReplayStreamResponseMessage.BuildVersion == LogicVersion.BUILD_VERSION &&
-                    loadReplayStreamResponseMessage.ContentVersion == ResourceManager.GetContentVersion())
-                {
-                    HomeBattleReplayDataMessage homeBattleReplayDataMessage = new HomeBattleReplayDataMessage();
-                    homeBattleReplayDataMessage.SetCompressedReplayDataJSON(loadReplayStreamResponseMessage.StreamData);
-                    this.m_session.SendPiranhaMessage(homeBattleReplayDataMessage, 1);
-                }
-                else
-                {
-                    this.m_session.SendPiranhaMessage(new HomeBattleReplayFailedMessage(), 1);
-                }
-            }
-            else
-            {
-                this.m_session.SendPiranhaMessage(new HomeBattleReplayFailedMessage(), 1);
-            }
-        }
+				if (loadReplayStreamResponseMessage.MajorVersion == LogicVersion.MAJOR_VERSION && loadReplayStreamResponseMessage.BuildVersion == LogicVersion.BUILD_VERSION &&
+					loadReplayStreamResponseMessage.ContentVersion == ResourceManager.GetContentVersion())
+				{
+					HomeBattleReplayDataMessage homeBattleReplayDataMessage = new HomeBattleReplayDataMessage();
+					homeBattleReplayDataMessage.SetCompressedReplayDataJSON(loadReplayStreamResponseMessage.StreamData);
+					m_session.SendPiranhaMessage(homeBattleReplayDataMessage, 1);
+				}
+				else
+				{
+					m_session.SendPiranhaMessage(new HomeBattleReplayFailedMessage(), 1);
+				}
+			}
+			else
+			{
+				m_session.SendPiranhaMessage(new HomeBattleReplayFailedMessage(), 1);
+			}
+		}
 
-        private void RequestNotices(RequestAllianceNoticesMessage request)
-        {
-            int now = TimeUtil.GetTimestamp();
-            var failure = new RequestAllianceNoticesFailedMessage();
-            if (now < this.m_nextNoticeRequest)
-                failure.SetErrorCode(2);
-            else
-            {
-                try
-                {
-                    var reply = new AllianceNoticesMessage();
-                    reply.SetNotices(AllianceNoticeBoard.Search(this.m_session.GameAvatar.LogicClientAvatar, request.GetSearchPreferences(), now));
-                    this.m_nextNoticeRequest = now + AllianceNoticeBoard.Globals.GetAllianceNoticeRequestCooldownInSeconds();
-                    this.m_session.SendPiranhaMessage(reply, 1);
-                    return;
-                }
-                catch (DbException ex)
-                {
-                    Logging.Warning($"Could not load clan notices (database error {ex.ErrorCode}).");
-                    failure.SetErrorCode(1);
-                }
-            }
-            this.m_session.SendPiranhaMessage(failure, 1);
-        }
+		private void RequestNotices(RequestAllianceNoticesMessage request)
+		{
+			int now = TimeUtil.GetTimestamp();
+			var failure = new RequestAllianceNoticesFailedMessage();
+			if (now < m_nextNoticeRequest)
+				failure.SetErrorCode(2);
+			else
+			{
+				try
+				{
+					var reply = new AllianceNoticesMessage();
+					reply.SetNotices(AllianceNoticeBoard.Search(m_session.GameAvatar.LogicClientAvatar, request.GetSearchPreferences(), now));
+					m_nextNoticeRequest = now + AllianceNoticeBoard.Globals.GetAllianceNoticeRequestCooldownInSeconds();
+					m_session.SendPiranhaMessage(reply, 1);
+					return;
+				}
+				catch (DbException ex)
+				{
+					Logging.Warning($"Could not load clan notices (database error {ex.ErrorCode}).");
+					failure.SetErrorCode(1);
+				}
+			}
+			m_session.SendPiranhaMessage(failure, 1);
+		}
 
-        private void OnAskForAllianceBookmarksFullDataMessageReceived(AskForAllianceBookmarksFullDataMessage message)
-        {
-            ServerMessageManager.SendMessage(new SendAllianceBookmarksFullDataToClientMessage
-            {
-                SessionId = this.m_session.Id,
-                AllianceIds = this.m_session.GameAvatar.AllianceBookmarksList
-            }, ServerManager.GetNextSocket(29));
-        }
+		private void OnAskForAllianceBookmarksFullDataMessageReceived(AskForAllianceBookmarksFullDataMessage message)
+		{
+			ServerMessageManager.SendMessage(new SendAllianceBookmarksFullDataToClientMessage
+			{
+				SessionId = m_session.Id,
+				AllianceIds = m_session.GameAvatar.AllianceBookmarksList
+			}, ServerManager.GetNextSocket(29));
+		}
 
-        private void OnAddAllianceBookmarkMessageReceived(AddAllianceBookmarkMessage message)
-        {
-            if (this.m_session.GameAvatar.AllianceBookmarksList.Size() < LogicDataTables.GetGlobals().GetBookmarksMaxAlliances())
-                this.m_session.GameAvatar.AddAllianceBookmark(message.GetAllianceId());
-        }
+		private void OnAddAllianceBookmarkMessageReceived(AddAllianceBookmarkMessage message)
+		{
+			if (m_session.GameAvatar.AllianceBookmarksList.Size() < LogicDataTables.GetGlobals().GetBookmarksMaxAlliances())
+				m_session.GameAvatar.AddAllianceBookmark(message.GetAllianceId());
+		}
 
-        private void OnRemoveAllianceBookmarkMessageReceived(RemoveAllianceBookmarkMessage message)
-        {
-            this.m_session.GameAvatar.RemoveAllianceBookmark(message.GetAllianceId());
-        }
+		private void OnRemoveAllianceBookmarkMessageReceived(RemoveAllianceBookmarkMessage message)
+		{
+			m_session.GameAvatar.RemoveAllianceBookmark(message.GetAllianceId());
+		}
 
-        private void OnRemoveAvatarStreamEntryMessageReceived(RemoveAvatarStreamEntryMessage message)
-        {
-            this.m_session.GameAvatar.RemoveAvatarStreamEntry(message.GetStreamEntryId());
-        }
-    }
+		private void OnRemoveAvatarStreamEntryMessageReceived(RemoveAvatarStreamEntryMessage message)
+		{
+			m_session.GameAvatar.RemoveAvatarStreamEntry(message.GetStreamEntryId());
+		}
+	}
 }

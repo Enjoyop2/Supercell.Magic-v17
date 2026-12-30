@@ -1,206 +1,206 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Unit;
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Command.Home
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Unit;
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>Changes the units for friendly challenges.</summary>
+	public sealed class LogicSaveFriendlyArmyCommand : LogicCommand
+	{
+		private const int MAX_UNITS = 200;
 
-    /// <summary>Changes the units for friendly challenges.</summary>
-    public sealed class LogicSaveFriendlyArmyCommand : LogicCommand
-    {
-        private const int MAX_UNITS = 200;
+		private readonly LogicArrayList<LogicDataSlot> m_units = new LogicArrayList<LogicDataSlot>();
 
-        private readonly LogicArrayList<LogicDataSlot> m_units = new LogicArrayList<LogicDataSlot>();
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			for (int i = 0, size = LogicMath.Min(stream.ReadVInt(), LogicSaveFriendlyArmyCommand.MAX_UNITS); i < size; i++)
+			{
+				if (stream.ReadBoolean())
+				{
+					LogicDataSlot slot = new LogicDataSlot(null, 0);
+					slot.Decode(stream);
+					m_units.Add(slot);
+				}
+			}
+		}
 
-            for (int i = 0, size = LogicMath.Min(stream.ReadVInt(), LogicSaveFriendlyArmyCommand.MAX_UNITS); i < size; i++)
-            {
-                if (stream.ReadBoolean())
-                {
-                    LogicDataSlot slot = new LogicDataSlot(null, 0);
-                    slot.Decode(stream);
-                    this.m_units.Add(slot);
-                }
-            }
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteVInt(m_units.Size());
 
-            encoder.WriteVInt(this.m_units.Size());
+			for (int i = 0; i < m_units.Size(); i++)
+			{
+				encoder.WriteBoolean(true);
+				m_units[i].Encode(encoder);
+			}
+		}
 
-            for (int i = 0; i < this.m_units.Size(); i++)
-            {
-                encoder.WriteBoolean(true);
-                this.m_units[i].Encode(encoder);
-            }
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.SAVE_FRIENDLY_ARMY;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.SAVE_FRIENDLY_ARMY;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			// v17.360.13 LogicSaveFriendlyArmyCommand::execute (0x1008C0C58)
+			int result = LogicSaveFriendlyArmyCommand.CheckValidity(level, m_units);
 
-        public override int Execute(LogicLevel level)
-        {
-            // v17.360.13 LogicSaveFriendlyArmyCommand::execute (0x1008C0C58)
-            int result = LogicSaveFriendlyArmyCommand.CheckValidity(level, this.m_units);
+			if (result == 0)
+			{
+				LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
+				LogicArrayList<LogicDataSlot> units = homeOwnerAvatar.GetPresetUnitList(1);
 
-            if (result == 0)
-            {
-                LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
-                LogicArrayList<LogicDataSlot> units = homeOwnerAvatar.GetPresetUnitList(1);
+				for (int i = 0; i < units.Size(); i++)
+				{
+					if (units[i].GetCount() > 0)
+					{
+						homeOwnerAvatar.CommodityCountChangeHelper(10, units[i].GetData(), -units[i].GetCount());
+					}
+				}
 
-                for (int i = 0; i < units.Size(); i++)
-                {
-                    if (units[i].GetCount() > 0)
-                    {
-                        homeOwnerAvatar.CommodityCountChangeHelper(10, units[i].GetData(), -units[i].GetCount());
-                    }
-                }
+				homeOwnerAvatar.ClearPresetUnitList(1);
 
-                homeOwnerAvatar.ClearPresetUnitList(1);
+				for (int i = 0; i < m_units.Size(); i++)
+				{
+					homeOwnerAvatar.CommodityCountChangeHelper(10, m_units[i].GetData(), m_units[i].GetCount());
+				}
+			}
 
-                for (int i = 0; i < this.m_units.Size(); i++)
-                {
-                    homeOwnerAvatar.CommodityCountChangeHelper(10, this.m_units[i].GetData(), this.m_units[i].GetCount());
-                }
-            }
+			return result;
+		}
 
-            return result;
-        }
+		private static int CheckValidity(LogicLevel level, LogicArrayList<LogicDataSlot> units)
+		{
+			// v17.360.13 LogicSaveFriendlyArmyCommand::checkValidity (0x1008C07E0)
+			if (level.GetState() != 1)
+			{
+				return -1;
+			}
 
-        private static int CheckValidity(LogicLevel level, LogicArrayList<LogicDataSlot> units)
-        {
-            // v17.360.13 LogicSaveFriendlyArmyCommand::checkValidity (0x1008C07E0)
-            if (level.GetState() != 1)
-            {
-                return -1;
-            }
+			LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
+			int maxTroopHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
+			int maxSpellHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
+			int maxSiegeHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE);
+			int troopHousing = 0;
+			int spellHousing = 0;
+			int siegeHousing = 0;
 
-            LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
-            int maxTroopHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
-            int maxSpellHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
-            int maxSiegeHousing = level.GetComponentManagerById(0).GetTotalMaxHousing(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE);
-            int troopHousing = 0;
-            int spellHousing = 0;
-            int siegeHousing = 0;
+			for (int i = 0; i < units.Size(); i++)
+			{
+				LogicCombatItemData data = units[i].GetData() as LogicCombatItemData;
+				int count = units[i].GetCount();
 
-            for (int i = 0; i < units.Size(); i++)
-            {
-                LogicCombatItemData data = units[i].GetData() as LogicCombatItemData;
-                int count = units[i].GetCount();
+				if (count < 1)
+				{
+					return -13;
+				}
 
-                if (count < 1)
-                {
-                    return -13;
-                }
+				if (data != null && data.GetDataType() == LogicDataType.CHARACTER)
+				{
+					if (!level.GetCalendar().IsProductionEnabled(data) || ((LogicCharacterData)data).IsSecondaryTroop() ||
+						!LogicSaveFriendlyArmyCommand.IsUnlocked(level, data))
+					{
+						return -3;
+					}
 
-                if (data != null && data.GetDataType() == LogicDataType.CHARACTER)
-                {
-                    if (!level.GetCalendar().IsProductionEnabled(data) || ((LogicCharacterData) data).IsSecondaryTroop() ||
-                        !LogicSaveFriendlyArmyCommand.IsUnlocked(level, data))
-                    {
-                        return -3;
-                    }
+					bool siege = data.GetProductionQueueType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE;
 
-                    bool siege = data.GetProductionQueueType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE;
+					if (count > (siege ? maxSiegeHousing : maxTroopHousing))
+					{
+						return -14;
+					}
 
-                    if (count > (siege ? maxSiegeHousing : maxTroopHousing))
-                    {
-                        return -14;
-                    }
+					if (siege)
+					{
+						siegeHousing += data.GetHousingSpace() * count;
+					}
+					else
+					{
+						troopHousing += data.GetHousingSpace() * count;
+					}
+				}
+				else if (data != null && data.GetDataType() == LogicDataType.SPELL)
+				{
+					if (!level.GetCalendar().IsProductionEnabled(data) || !LogicSaveFriendlyArmyCommand.IsUnlocked(level, data))
+					{
+						return -4;
+					}
 
-                    if (siege)
-                    {
-                        siegeHousing += data.GetHousingSpace() * count;
-                    }
-                    else
-                    {
-                        troopHousing += data.GetHousingSpace() * count;
-                    }
-                }
-                else if (data != null && data.GetDataType() == LogicDataType.SPELL)
-                {
-                    if (!level.GetCalendar().IsProductionEnabled(data) || !LogicSaveFriendlyArmyCommand.IsUnlocked(level, data))
-                    {
-                        return -4;
-                    }
+					if (count > maxSpellHousing)
+					{
+						return -14;
+					}
 
-                    if (count > maxSpellHousing)
-                    {
-                        return -14;
-                    }
+					spellHousing += data.GetHousingSpace() * count;
+				}
+				else
+				{
+					return -2;
+				}
+			}
 
-                    spellHousing += data.GetHousingSpace() * count;
-                }
-                else
-                {
-                    return -2;
-                }
-            }
+			if (troopHousing > maxTroopHousing)
+			{
+				return -5;
+			}
 
-            if (troopHousing > maxTroopHousing)
-            {
-                return -5;
-            }
+			if (spellHousing > maxSpellHousing)
+			{
+				return -6;
+			}
 
-            if (spellHousing > maxSpellHousing)
-            {
-                return -6;
-            }
+			if (siegeHousing > maxSiegeHousing)
+			{
+				return -7;
+			}
 
-            if (siegeHousing > maxSiegeHousing)
-            {
-                return -7;
-            }
+			LogicDataTable licenceTable = LogicDataTables.GetTable(LogicDataType.SUPER_LICENCE);
+			int licenceCount = 0;
 
-            LogicDataTable licenceTable = LogicDataTables.GetTable(LogicDataType.SUPER_LICENCE);
-            int licenceCount = 0;
+			for (int i = 0; i < licenceTable.GetItemCount(); i++)
+			{
+				LogicSuperLicenceData licence = (LogicSuperLicenceData)licenceTable.GetItemAt(i);
 
-            for (int i = 0; i < licenceTable.GetItemCount(); i++)
-            {
-                LogicSuperLicenceData licence = (LogicSuperLicenceData) licenceTable.GetItemAt(i);
+				if (LogicDataSlot.GetCount(units, licence.GetReplacement()) < 1 || licence.GetReplacement().IsEnabledByEvent(homeOwnerAvatar))
+				{
+					continue;
+				}
 
-                if (LogicDataSlot.GetCount(units, licence.GetReplacement()) < 1 || licence.GetReplacement().IsEnabledByEvent(homeOwnerAvatar))
-                {
-                    continue;
-                }
+				if (homeOwnerAvatar.GetTownHallLevel() < LogicDataTables.GetGlobals().GetMinTownHallLevelForSuperLicences())
+				{
+					return -8;
+				}
 
-                if (homeOwnerAvatar.GetTownHallLevel() < LogicDataTables.GetGlobals().GetMinTownHallLevelForSuperLicences())
-                {
-                    return -8;
-                }
+				if (!licence.IsEnabled(level.GetCalendar()))
+				{
+					return -15;
+				}
 
-                if (!licence.IsEnabled(level.GetCalendar()))
-                {
-                    return -15;
-                }
+				if (homeOwnerAvatar.GetUnitUpgradeLevel(licence.GetOriginal()) < licence.GetMinOriginalLevel())
+				{
+					return -9;
+				}
 
-                if (homeOwnerAvatar.GetUnitUpgradeLevel(licence.GetOriginal()) < licence.GetMinOriginalLevel())
-                {
-                    return -9;
-                }
+				licenceCount += 1;
+			}
 
-                licenceCount += 1;
-            }
+			return licenceCount > LogicSuperLicencesManager.GetMaxActiveLicences(homeOwnerAvatar.GetTownHallLevel()) ? -11 : 0;
+		}
 
-            return licenceCount > LogicSuperLicencesManager.GetMaxActiveLicences(homeOwnerAvatar.GetTownHallLevel()) ? -11 : 0;
-        }
-
-        /// <summary>Friendly challenges allow a unit as soon as one of its production houses has the level.</summary>
-        public static bool IsUnlocked(LogicLevel level, LogicCombatItemData data)
-        {
-            // v17.360.13 LogicSaveFriendlyArmyCommand::isUnlocked (0x1008C0BF8)
-            return data.IsUnlockedForProductionHouseLevel(level.GetGameObjectManagerAt(0).GetHighestBuildingLevel(data.GetProductionHouseData(), false), level);
-        }
-    }
+		/// <summary>Friendly challenges allow a unit as soon as one of its production houses has the level.</summary>
+		public static bool IsUnlocked(LogicLevel level, LogicCombatItemData data)
+		{
+			// v17.360.13 LogicSaveFriendlyArmyCommand::isUnlocked (0x1008C0BF8)
+			return data.IsUnlockedForProductionHouseLevel(level.GetGameObjectManagerAt(0).GetHighestBuildingLevel(data.GetProductionHouseData(), false), level);
+		}
+	}
 }

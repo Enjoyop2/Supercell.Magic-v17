@@ -1,64 +1,64 @@
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Avatar
 {
-    using Supercell.Magic.Titan.Message;
+	public class AvatarProfileMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 26443;
 
-    public class AvatarProfileMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 26443;
+		private AvatarProfileFullEntry m_avatarProfileFullEntry;
 
-        private AvatarProfileFullEntry m_avatarProfileFullEntry;
+		public AvatarProfileMessage() : this(0)
+		{
+			// AvatarProfileMessage.
+		}
 
-        public AvatarProfileMessage() : this(0)
-        {
-            // AvatarProfileMessage.
-        }
+		public AvatarProfileMessage(short messageVersion) : base(messageVersion)
+		{
+			// AvatarProfileMessage.
+		}
 
-        public AvatarProfileMessage(short messageVersion) : base(messageVersion)
-        {
-            // AvatarProfileMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_avatarProfileFullEntry = new AvatarProfileFullEntry();
+			m_avatarProfileFullEntry.Decode(m_stream);
+		}
 
-            this.m_avatarProfileFullEntry = new AvatarProfileFullEntry();
-            this.m_avatarProfileFullEntry.Decode(this.m_stream);
-        }
+		public override void Encode()
+		{
+			base.Encode();
+			m_avatarProfileFullEntry.Encode(m_stream);
+		}
 
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_avatarProfileFullEntry.Encode(this.m_stream);
-        }
+		public override short GetMessageType()
+		{
+			return AvatarProfileMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AvatarProfileMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_avatarProfileFullEntry = null;
+		}
 
-            this.m_avatarProfileFullEntry = null;
-        }
+		public AvatarProfileFullEntry RemoveAvatarProfileFullEntry()
+		{
+			AvatarProfileFullEntry tmp = m_avatarProfileFullEntry;
+			m_avatarProfileFullEntry = null;
+			return tmp;
+		}
 
-        public AvatarProfileFullEntry RemoveAvatarProfileFullEntry()
-        {
-            AvatarProfileFullEntry tmp = this.m_avatarProfileFullEntry;
-            this.m_avatarProfileFullEntry = null;
-            return tmp;
-        }
-
-        public void SetAvatarProfileFullEntry(AvatarProfileFullEntry value)
-        {
-            this.m_avatarProfileFullEntry = value;
-        }
-    }
+		public void SetAvatarProfileFullEntry(AvatarProfileFullEntry value)
+		{
+			m_avatarProfileFullEntry = value;
+		}
+	}
 }

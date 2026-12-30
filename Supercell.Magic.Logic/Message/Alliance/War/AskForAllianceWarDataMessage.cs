@@ -1,62 +1,62 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100c4a570 / 0x100c4a5b0.</summary>
+	public sealed class AskForAllianceWarDataMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 16833;
 
-    /// <summary>Game.i64 encode/decode at 0x100c4a570 / 0x100c4a5b0.</summary>
-    public sealed class AskForAllianceWarDataMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 16833;
+		private LogicLong m_allianceId;
+		private LogicLong m_warId;
+		private int m_value160;
 
-        private LogicLong m_allianceId;
-        private LogicLong m_warId;
-        private int m_value160;
+		public AskForAllianceWarDataMessage() : base(0)
+		{
+		}
 
-        public AskForAllianceWarDataMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_allianceId = m_stream.ReadLong();
+			m_warId = m_stream.ReadLong();
+			m_value160 = m_stream.ReadInt();
+		}
 
-            this.m_allianceId = this.m_stream.ReadLong();
-            this.m_warId = this.m_stream.ReadLong();
-            this.m_value160 = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteLong(m_allianceId);
+			m_stream.WriteLong(m_warId);
+			m_stream.WriteInt(m_value160);
+		}
 
-            this.m_stream.WriteLong(this.m_allianceId);
-            this.m_stream.WriteLong(this.m_warId);
-            this.m_stream.WriteInt(this.m_value160);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_allianceId = null;
+			m_warId = null;
+			m_value160 = 0;
+		}
 
-            this.m_allianceId = null;
-            this.m_warId = null;
-            this.m_value160 = 0;
-        }
+		public LogicLong GetAllianceId() => m_allianceId;
 
-        public LogicLong GetAllianceId() => this.m_allianceId;
+		public void SetAllianceId(LogicLong value) => m_allianceId = value;
 
-        public void SetAllianceId(LogicLong value) => this.m_allianceId = value;
+		public LogicLong GetWarId() => m_warId;
 
-        public LogicLong GetWarId() => this.m_warId;
+		public void SetWarId(LogicLong value) => m_warId = value;
 
-        public void SetWarId(LogicLong value) => this.m_warId = value;
+		public int GetValue160() => m_value160;
 
-        public int GetValue160() => this.m_value160;
-
-        public void SetValue160(int value) => this.m_value160 = value;
-    }
+		public void SetValue160(int value) => m_value160 = value;
+	}
 }

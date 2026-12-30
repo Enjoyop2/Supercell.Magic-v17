@@ -1,209 +1,209 @@
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.Scoring
 {
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	public class AvatarDuelRankingListMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 26489;
 
-    public class AvatarDuelRankingListMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 26489;
+		private LogicArrayList<AvatarDuelRankingEntry> m_avatarDuelRankingList;
+		private LogicArrayList<AvatarDuelTournamentResultEntry> m_previousSeasonTopPlayers;
+		private int m_tournamentEndTimeSeconds;
+		private int m_seasonYear;
+		private int m_seasonMonth;
+		private int m_prevSeasonYear;
+		private int m_prevSeasonMonth;
 
-        private LogicArrayList<AvatarDuelRankingEntry> m_avatarDuelRankingList;
-        private LogicArrayList<AvatarDuelTournamentResultEntry> m_previousSeasonTopPlayers;
-        private int m_tournamentEndTimeSeconds;
-        private int m_seasonYear;
-        private int m_seasonMonth;
-        private int m_prevSeasonYear;
-        private int m_prevSeasonMonth;
+		public AvatarDuelRankingListMessage() : this(0)
+		{
+			// AvatarDuelRankingListMessage.
+		}
 
-        public AvatarDuelRankingListMessage() : this(0)
-        {
-            // AvatarDuelRankingListMessage.
-        }
+		public AvatarDuelRankingListMessage(short messageVersion) : base(messageVersion)
+		{
+			// AvatarDuelRankingListMessage.
+		}
 
-        public AvatarDuelRankingListMessage(short messageVersion) : base(messageVersion)
-        {
-            // AvatarDuelRankingListMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			int count = m_stream.ReadInt();
 
-            int count = this.m_stream.ReadInt();
+			if (count > -1)
+			{
+				m_avatarDuelRankingList = new LogicArrayList<AvatarDuelRankingEntry>(count);
 
-            if (count > -1)
-            {
-                this.m_avatarDuelRankingList = new LogicArrayList<AvatarDuelRankingEntry>(count);
+				for (int i = 0; i < count; i++)
+				{
+					AvatarDuelRankingEntry avatarDuelRankingEntry = new AvatarDuelRankingEntry();
+					avatarDuelRankingEntry.Decode(m_stream);
+					m_avatarDuelRankingList.Add(avatarDuelRankingEntry);
+				}
+			}
 
-                for (int i = 0; i < count; i++)
-                {
-                    AvatarDuelRankingEntry avatarDuelRankingEntry = new AvatarDuelRankingEntry();
-                    avatarDuelRankingEntry.Decode(this.m_stream);
-                    this.m_avatarDuelRankingList.Add(avatarDuelRankingEntry);
-                }
-            }
+			int count2 = m_stream.ReadInt();
 
-            int count2 = this.m_stream.ReadInt();
+			if (count2 > 4999)
+			{
+				Debugger.Error("Too many top player entries in rank list");
+			}
 
-            if (count2 > 4999)
-            {
-                Debugger.Error("Too many top player entries in rank list");
-            }
+			if (count2 > -1)
+			{
+				m_previousSeasonTopPlayers = new LogicArrayList<AvatarDuelTournamentResultEntry>(count2);
 
-            if (count2 > -1)
-            {
-                this.m_previousSeasonTopPlayers = new LogicArrayList<AvatarDuelTournamentResultEntry>(count2);
+				for (int i = 0; i < count2; i++)
+				{
+					AvatarDuelTournamentResultEntry avatarDuelTournamentResultEntry = new AvatarDuelTournamentResultEntry();
+					avatarDuelTournamentResultEntry.Decode(m_stream);
+					m_previousSeasonTopPlayers.Add(avatarDuelTournamentResultEntry);
+				}
+			}
 
-                for (int i = 0; i < count2; i++)
-                {
-                    AvatarDuelTournamentResultEntry avatarDuelTournamentResultEntry = new AvatarDuelTournamentResultEntry();
-                    avatarDuelTournamentResultEntry.Decode(this.m_stream);
-                    this.m_previousSeasonTopPlayers.Add(avatarDuelTournamentResultEntry);
-                }
-            }
+			m_tournamentEndTimeSeconds = m_stream.ReadInt();
+			m_seasonYear = m_stream.ReadInt();
+			m_seasonMonth = m_stream.ReadInt();
+			m_prevSeasonYear = m_stream.ReadInt();
+			m_prevSeasonMonth = m_stream.ReadInt();
+		}
 
-            this.m_tournamentEndTimeSeconds = this.m_stream.ReadInt();
-            this.m_seasonYear = this.m_stream.ReadInt();
-            this.m_seasonMonth = this.m_stream.ReadInt();
-            this.m_prevSeasonYear = this.m_stream.ReadInt();
-            this.m_prevSeasonMonth = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			if (m_avatarDuelRankingList != null)
+			{
+				m_stream.WriteInt(m_avatarDuelRankingList.Size());
 
-            if (this.m_avatarDuelRankingList != null)
-            {
-                this.m_stream.WriteInt(this.m_avatarDuelRankingList.Size());
+				for (int i = 0; i < m_avatarDuelRankingList.Size(); i++)
+				{
+					m_avatarDuelRankingList[i].Encode(m_stream);
+				}
+			}
+			else
+			{
+				m_stream.WriteInt(-1);
+			}
 
-                for (int i = 0; i < this.m_avatarDuelRankingList.Size(); i++)
-                {
-                    this.m_avatarDuelRankingList[i].Encode(this.m_stream);
-                }
-            }
-            else
-            {
-                this.m_stream.WriteInt(-1);
-            }
+			if (m_previousSeasonTopPlayers != null)
+			{
+				m_stream.WriteInt(m_previousSeasonTopPlayers.Size());
 
-            if (this.m_previousSeasonTopPlayers != null)
-            {
-                this.m_stream.WriteInt(this.m_previousSeasonTopPlayers.Size());
+				for (int i = 0; i < m_previousSeasonTopPlayers.Size(); i++)
+				{
+					m_previousSeasonTopPlayers[i].Encode(m_stream);
+				}
+			}
+			else
+			{
+				m_stream.WriteInt(-1);
+			}
 
-                for (int i = 0; i < this.m_previousSeasonTopPlayers.Size(); i++)
-                {
-                    this.m_previousSeasonTopPlayers[i].Encode(this.m_stream);
-                }
-            }
-            else
-            {
-                this.m_stream.WriteInt(-1);
-            }
+			m_stream.WriteInt(m_tournamentEndTimeSeconds);
+			m_stream.WriteInt(m_seasonYear);
+			m_stream.WriteInt(m_seasonMonth);
+			m_stream.WriteInt(m_prevSeasonYear);
+			m_stream.WriteInt(m_prevSeasonMonth);
+		}
 
-            this.m_stream.WriteInt(this.m_tournamentEndTimeSeconds);
-            this.m_stream.WriteInt(this.m_seasonYear);
-            this.m_stream.WriteInt(this.m_seasonMonth);
-            this.m_stream.WriteInt(this.m_prevSeasonYear);
-            this.m_stream.WriteInt(this.m_prevSeasonMonth);
-        }
+		public override short GetMessageType()
+		{
+			return AvatarDuelRankingListMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AvatarDuelRankingListMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 13;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 13;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_avatarDuelRankingList = null;
+			m_previousSeasonTopPlayers = null;
+			m_tournamentEndTimeSeconds = 0;
+			m_seasonYear = 0;
+			m_seasonMonth = 0;
+			m_prevSeasonYear = 0;
+			m_prevSeasonMonth = 0;
+		}
 
-            this.m_avatarDuelRankingList = null;
-            this.m_previousSeasonTopPlayers = null;
-            this.m_tournamentEndTimeSeconds = 0;
-            this.m_seasonYear = 0;
-            this.m_seasonMonth = 0;
-            this.m_prevSeasonYear = 0;
-            this.m_prevSeasonMonth = 0;
-        }
+		public LogicArrayList<AvatarDuelRankingEntry> RemoveAvatarDuelRankingList()
+		{
+			LogicArrayList<AvatarDuelRankingEntry> tmp = m_avatarDuelRankingList;
+			m_avatarDuelRankingList = null;
+			return tmp;
+		}
 
-        public LogicArrayList<AvatarDuelRankingEntry> RemoveAvatarDuelRankingList()
-        {
-            LogicArrayList<AvatarDuelRankingEntry> tmp = this.m_avatarDuelRankingList;
-            this.m_avatarDuelRankingList = null;
-            return tmp;
-        }
+		public void SetAvatarDuelRankingList(LogicArrayList<AvatarDuelRankingEntry> value)
+		{
+			m_avatarDuelRankingList = value;
+		}
 
-        public void SetAvatarDuelRankingList(LogicArrayList<AvatarDuelRankingEntry> value)
-        {
-            this.m_avatarDuelRankingList = value;
-        }
+		public LogicArrayList<AvatarDuelTournamentResultEntry> RemovePreviousSeasonTopPlayers()
+		{
+			LogicArrayList<AvatarDuelTournamentResultEntry> tmp = m_previousSeasonTopPlayers;
+			m_previousSeasonTopPlayers = null;
+			return tmp;
+		}
 
-        public LogicArrayList<AvatarDuelTournamentResultEntry> RemovePreviousSeasonTopPlayers()
-        {
-            LogicArrayList<AvatarDuelTournamentResultEntry> tmp = this.m_previousSeasonTopPlayers;
-            this.m_previousSeasonTopPlayers = null;
-            return tmp;
-        }
+		public void SetPreviousSeasonTopPlayers(LogicArrayList<AvatarDuelTournamentResultEntry> value)
+		{
+			m_previousSeasonTopPlayers = value;
+		}
 
-        public void SetPreviousSeasonTopPlayers(LogicArrayList<AvatarDuelTournamentResultEntry> value)
-        {
-            this.m_previousSeasonTopPlayers = value;
-        }
+		public int GetTournamentEndTimeSeconds()
+		{
+			return m_tournamentEndTimeSeconds;
+		}
 
-        public int GetTournamentEndTimeSeconds()
-        {
-            return this.m_tournamentEndTimeSeconds;
-        }
+		public void SetTournamentEndTimeSeconds(int value)
+		{
+			m_tournamentEndTimeSeconds = value;
+		}
 
-        public void SetTournamentEndTimeSeconds(int value)
-        {
-            this.m_tournamentEndTimeSeconds = value;
-        }
+		public int GetSeasonYear()
+		{
+			return m_seasonYear;
+		}
 
-        public int GetSeasonYear()
-        {
-            return this.m_seasonYear;
-        }
+		public void SetSeasonYear(int value)
+		{
+			m_seasonYear = value;
+		}
 
-        public void SetSeasonYear(int value)
-        {
-            this.m_seasonYear = value;
-        }
+		public int GetSeasonMonth()
+		{
+			return m_seasonMonth;
+		}
 
-        public int GetSeasonMonth()
-        {
-            return this.m_seasonMonth;
-        }
+		public void SetSeasonMonth(int value)
+		{
+			m_seasonMonth = value;
+		}
 
-        public void SetSeasonMonth(int value)
-        {
-            this.m_seasonMonth = value;
-        }
+		public int GetPrevSeasonYear()
+		{
+			return m_prevSeasonYear;
+		}
 
-        public int GetPrevSeasonYear()
-        {
-            return this.m_prevSeasonYear;
-        }
+		public void SetPrevSeasonYear(int value)
+		{
+			m_prevSeasonYear = value;
+		}
 
-        public void SetPrevSeasonYear(int value)
-        {
-            this.m_prevSeasonYear = value;
-        }
+		public int GetPrevSeasonMonth()
+		{
+			return m_prevSeasonMonth;
+		}
 
-        public int GetPrevSeasonMonth()
-        {
-            return this.m_prevSeasonMonth;
-        }
-
-        public void SetPrevSeasonMonth(int value)
-        {
-            this.m_prevSeasonMonth = value;
-        }
-    }
+		public void SetPrevSeasonMonth(int value)
+		{
+			m_prevSeasonMonth = value;
+		}
+	}
 }

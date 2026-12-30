@@ -1,212 +1,213 @@
+using System;
+
+using Supercell.Magic.Titan.CSV;
+using Supercell.Magic.Titan.Debug;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using System;
-    using Supercell.Magic.Titan.CSV;
-    using Supercell.Magic.Titan.Debug;
+	public class LogicResourceData : LogicData
+	{
+		private string m_resourceIconExportName;
+		private string m_hudInstanceName;
+		private string m_capFullTID;
+		private string m_bundleIconExportName;
 
-    public class LogicResourceData : LogicData
-    {
-        private string m_resourceIconExportName;
-        private string m_hudInstanceName;
-        private string m_capFullTID;
-        private string m_bundleIconExportName;
+		private int m_stealLimitMid;
+		private int m_stealLimitBig;
+		private int m_textRed;
+		private int m_textGreen;
+		private int m_textBlue;
+		private int m_villageType;
 
-        private int m_stealLimitMid;
-        private int m_stealLimitBig;
-        private int m_textRed;
-        private int m_textGreen;
-        private int m_textBlue;
-        private int m_villageType;
+		private bool m_premiumCurrency;
+		private bool m_uncapped;
+		private bool m_bankedResource;
+		private bool m_warResource;
 
-        private bool m_premiumCurrency;
-        private bool m_uncapped;
-        private bool m_bankedResource;
-        private bool m_warResource;
+		private LogicEffectData m_collectEffect;
+		private LogicEffectData m_stealEffect;
+		private LogicResourceData m_resourceReferenceData;
+		private LogicEffectData m_stealEffectMid;
+		private LogicEffectData m_stealEffectBig;
 
-        private LogicEffectData m_collectEffect;
-        private LogicEffectData m_stealEffect;
-        private LogicResourceData m_resourceReferenceData;
-        private LogicEffectData m_stealEffectMid;
-        private LogicEffectData m_stealEffectBig;
+		public LogicResourceData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicResourceData.
+		}
 
-        public LogicResourceData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicResourceData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_stealEffect = LogicDataTables.GetEffectByName(GetValue("StealEffect", 0), this);
+			m_collectEffect = LogicDataTables.GetEffectByName(GetValue("CollectEffect", 0), this);
 
-            this.m_stealEffect = LogicDataTables.GetEffectByName(this.GetValue("StealEffect", 0), this);
-            this.m_collectEffect = LogicDataTables.GetEffectByName(this.GetValue("CollectEffect", 0), this);
+			m_resourceIconExportName = GetValue("ResourceIconExportName", 0);
+			m_stealLimitMid = GetIntegerValue("StealLimitMid", 0);
+			m_stealEffectMid = LogicDataTables.GetEffectByName(GetValue("StealEffectMid", 0), this);
+			m_stealLimitBig = GetIntegerValue("StealLimitBig", 0);
+			m_stealEffectBig = LogicDataTables.GetEffectByName(GetValue("StealEffectBig", 0), this);
+			m_premiumCurrency = GetBooleanValue("PremiumCurrency", 0);
+			m_uncapped = GetBooleanValue("Uncapped", 0);
+			m_hudInstanceName = GetValue("HudInstanceName", 0);
+			m_capFullTID = GetValue("CapFullTID", 0);
+			m_textRed = GetIntegerValue("TextRed", 0);
+			m_textGreen = GetIntegerValue("TextGreen", 0);
+			m_textBlue = GetIntegerValue("TextBlue", 0);
+			m_bundleIconExportName = GetValue("BundleIconExportName", 0);
+			m_villageType = GetIntegerValue("VillageType", 0);
 
-            this.m_resourceIconExportName = this.GetValue("ResourceIconExportName", 0);
-            this.m_stealLimitMid = this.GetIntegerValue("StealLimitMid", 0);
-            this.m_stealEffectMid = LogicDataTables.GetEffectByName(this.GetValue("StealEffectMid", 0), this);
-            this.m_stealLimitBig = this.GetIntegerValue("StealLimitBig", 0);
-            this.m_stealEffectBig = LogicDataTables.GetEffectByName(this.GetValue("StealEffectBig", 0), this);
-            this.m_premiumCurrency = this.GetBooleanValue("PremiumCurrency", 0);
-            this.m_uncapped = this.GetBooleanValue("Uncapped", 0);
-            this.m_hudInstanceName = this.GetValue("HudInstanceName", 0);
-            this.m_capFullTID = this.GetValue("CapFullTID", 0);
-            this.m_textRed = this.GetIntegerValue("TextRed", 0);
-            this.m_textGreen = this.GetIntegerValue("TextGreen", 0);
-            this.m_textBlue = this.GetIntegerValue("TextBlue", 0);
-            this.m_bundleIconExportName = this.GetValue("BundleIconExportName", 0);
-            this.m_villageType = this.GetIntegerValue("VillageType", 0);
+			if ((uint)m_villageType >= 4)
+			{
+				Debugger.Warning("invalid VillageType: " + m_villageType + " for " + GetName());
+			}
 
-            if ((uint) this.m_villageType >= 4)
-            {
-                Debugger.Warning("invalid VillageType: " + this.m_villageType + " for " + this.GetName());
-            }
+			string warRefResource = GetValue("WarRefResource", 0);
 
-            string warRefResource = this.GetValue("WarRefResource", 0);
+			if (warRefResource.Length > 0)
+			{
+				m_resourceReferenceData = LogicDataTables.GetResourceByName(warRefResource, this);
+				m_warResource = true;
+			}
 
-            if (warRefResource.Length > 0)
-            {
-                this.m_resourceReferenceData = LogicDataTables.GetResourceByName(warRefResource, this);
-                this.m_warResource = true;
-            }
+			string bankedRefResource = GetValue("BankedRefResource", 0);
 
-            string bankedRefResource = this.GetValue("BankedRefResource", 0);
+			if (bankedRefResource.Length > 0)
+			{
+				m_resourceReferenceData = LogicDataTables.GetResourceByName(bankedRefResource, this);
+				m_bankedResource = true;
+			}
+		}
 
-            if (bankedRefResource.Length > 0)
-            {
-                this.m_resourceReferenceData = LogicDataTables.GetResourceByName(bankedRefResource, this);
-                this.m_bankedResource = true;
-            }
-        }
+		public LogicResourceData GetWarResourceReferenceData()
+		{
+			return m_warResource ? m_resourceReferenceData : null;
+		}
 
-        public LogicResourceData GetWarResourceReferenceData()
-        {
-            return this.m_warResource ? this.m_resourceReferenceData : null;
-        }
+		/// <summary>The resource that a war or banked resource is turned into.</summary>
+		public LogicResourceData GetResourceReferenceData()
+		{
+			return m_resourceReferenceData;
+		}
 
-        /// <summary>The resource that a war or banked resource is turned into.</summary>
-        public LogicResourceData GetResourceReferenceData()
-        {
-            return this.m_resourceReferenceData;
-        }
+		/// <summary>The resource that saves up a part of this one, or null.</summary>
+		public LogicResourceData GetBankedResourceData()
+		{
+			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.RESOURCE);
 
-        /// <summary>The resource that saves up a part of this one, or null.</summary>
-        public LogicResourceData GetBankedResourceData()
-        {
-            LogicDataTable table = LogicDataTables.GetTable(LogicDataType.RESOURCE);
+			for (int i = 0; i < table.GetItemCount(); i++)
+			{
+				LogicResourceData data = (LogicResourceData)table.GetItemAt(i);
 
-            for (int i = 0; i < table.GetItemCount(); i++)
-            {
-                LogicResourceData data = (LogicResourceData) table.GetItemAt(i);
+				if (data.m_bankedResource && data.m_resourceReferenceData == this)
+				{
+					return data;
+				}
+			}
 
-                if (data.m_bankedResource && data.m_resourceReferenceData == this)
-                {
-                    return data;
-                }
-            }
+			return null;
+		}
 
-            return null;
-        }
+		public bool IsRemovedFromHomeOwnerWhenLooted()
+		{
+			return LogicDataTables.GetSourElixirData() != this;
+		}
 
-        public bool IsRemovedFromHomeOwnerWhenLooted()
-        {
-            return LogicDataTables.GetSourElixirData() != this;
-        }
+		public bool IsBankedResource()
+		{
+			return m_bankedResource;
+		}
 
-        public bool IsBankedResource()
-        {
-            return this.m_bankedResource;
-        }
+		public bool IsUncapped()
+		{
+			return m_uncapped;
+		}
 
-        public bool IsUncapped()
-        {
-            return this.m_uncapped;
-        }
+		public LogicEffectData GetCollectEffect()
+		{
+			return m_collectEffect;
+		}
 
-        public LogicEffectData GetCollectEffect()
-        {
-            return this.m_collectEffect;
-        }
+		public string GetResourceIconExportName()
+		{
+			return m_resourceIconExportName;
+		}
 
-        public string GetResourceIconExportName()
-        {
-            return this.m_resourceIconExportName;
-        }
+		public LogicEffectData GetStealEffect()
+		{
+			return m_stealEffect;
+		}
 
-        public LogicEffectData GetStealEffect()
-        {
-            return this.m_stealEffect;
-        }
+		public int GetStealLimitMid()
+		{
+			return m_stealLimitMid;
+		}
 
-        public int GetStealLimitMid()
-        {
-            return this.m_stealLimitMid;
-        }
+		public LogicEffectData GetStealEffectMid()
+		{
+			return m_stealEffectMid;
+		}
 
-        public LogicEffectData GetStealEffectMid()
-        {
-            return this.m_stealEffectMid;
-        }
+		public int GetStealLimitBig()
+		{
+			return m_stealLimitBig;
+		}
 
-        public int GetStealLimitBig()
-        {
-            return this.m_stealLimitBig;
-        }
+		public LogicEffectData GetStealEffectBig()
+		{
+			return m_stealEffectBig;
+		}
 
-        public LogicEffectData GetStealEffectBig()
-        {
-            return this.m_stealEffectBig;
-        }
+		/// <summary>The resources a village produces and spends: no gems, war loot, treasury, capital or uncapped event resources.</summary>
+		public bool IsNormalResource()
+		{
+			return !m_premiumCurrency && !m_uncapped && !m_bankedResource && !m_warResource &&
+				   !IsCapitalResource();
+		}
 
-        /// <summary>The resources a village produces and spends: no gems, war loot, treasury, capital or uncapped event resources.</summary>
-        public bool IsNormalResource()
-        {
-            return !this.m_premiumCurrency && !this.m_uncapped && !this.m_bankedResource && !this.m_warResource &&
-                   !this.IsCapitalResource();
-        }
+		public bool IsCapitalResource()
+		{
+			return GetName().StartsWith("Capital", StringComparison.Ordinal);
+		}
 
-        public bool IsCapitalResource()
-        {
-            return this.GetName().StartsWith("Capital", StringComparison.Ordinal);
-        }
+		public bool IsPremiumCurrency()
+		{
+			return m_premiumCurrency;
+		}
 
-        public bool IsPremiumCurrency()
-        {
-            return this.m_premiumCurrency;
-        }
+		public string GetHudInstanceName()
+		{
+			return m_hudInstanceName;
+		}
 
-        public string GetHudInstanceName()
-        {
-            return this.m_hudInstanceName;
-        }
+		public string GetCapFullTID()
+		{
+			return m_capFullTID;
+		}
 
-        public string GetCapFullTID()
-        {
-            return this.m_capFullTID;
-        }
+		public int GetTextRed()
+		{
+			return m_textRed;
+		}
 
-        public int GetTextRed()
-        {
-            return this.m_textRed;
-        }
+		public int GetTextGreen()
+		{
+			return m_textGreen;
+		}
 
-        public int GetTextGreen()
-        {
-            return this.m_textGreen;
-        }
+		public int GetTextBlue()
+		{
+			return m_textBlue;
+		}
 
-        public int GetTextBlue()
-        {
-            return this.m_textBlue;
-        }
+		public string GetBundleIconExportName()
+		{
+			return m_bundleIconExportName;
+		}
 
-        public string GetBundleIconExportName()
-        {
-            return this.m_bundleIconExportName;
-        }
-
-        public int GetVillageType()
-        {
-            return this.m_villageType;
-        }
-    }
+		public int GetVillageType()
+		{
+			return m_villageType;
+		}
+	}
 }

@@ -1,106 +1,106 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Message.Avatar
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
-    using Supercell.Magic.Titan.Util;
+	public class AvatarOnlineStatusListMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 22287;
 
-    public class AvatarOnlineStatusListMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 22287;
+		private LogicArrayList<int> m_statusList;
+		private LogicArrayList<LogicLong> m_avatarIdList;
+		private int m_listType;
 
-        private LogicArrayList<int> m_statusList;
-        private LogicArrayList<LogicLong> m_avatarIdList;
-        private int m_listType;
+		public AvatarOnlineStatusListMessage() : this(0)
+		{
+			// AvatarOnlineStatusListMessage.
+		}
 
-        public AvatarOnlineStatusListMessage() : this(0)
-        {
-            // AvatarOnlineStatusListMessage.
-        }
+		public AvatarOnlineStatusListMessage(short messageVersion) : base(messageVersion)
+		{
+			m_statusList = new LogicArrayList<int>();
+			m_avatarIdList = new LogicArrayList<LogicLong>();
+		}
 
-        public AvatarOnlineStatusListMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_statusList = new LogicArrayList<int>();
-            this.m_avatarIdList = new LogicArrayList<LogicLong>();
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			for (int i = 0, count = m_stream.ReadVInt(); i < count; i++)
+			{
+				m_statusList.Add(m_stream.ReadVInt());
+				m_avatarIdList.Add(m_stream.ReadLong());
+			}
 
-            for (int i = 0, count = this.m_stream.ReadVInt(); i < count; i++)
-            {
-                this.m_statusList.Add(this.m_stream.ReadVInt());
-                this.m_avatarIdList.Add(this.m_stream.ReadLong());
-            }
+			if (!m_stream.IsAtEnd())
+			{
+				m_listType = m_stream.ReadVInt();
+			}
+		}
 
-            if (!this.m_stream.IsAtEnd())
-            {
-                this.m_listType = this.m_stream.ReadVInt();
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteVInt(m_statusList.Size());
 
-            this.m_stream.WriteVInt(this.m_statusList.Size());
+			for (int i = 0; i < m_statusList.Size(); i++)
+			{
+				m_stream.WriteVInt(m_statusList[i]);
+				m_stream.WriteLong(m_avatarIdList[i]);
+			}
 
-            for (int i = 0; i < this.m_statusList.Size(); i++)
-            {
-                this.m_stream.WriteVInt(this.m_statusList[i]);
-                this.m_stream.WriteLong(this.m_avatarIdList[i]);
-            }
+			m_stream.WriteVInt(m_listType);
+		}
 
-            this.m_stream.WriteVInt(this.m_listType);
-        }
+		public override short GetMessageType()
+		{
+			return AvatarOnlineStatusListMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AvatarOnlineStatusListMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_statusList = new LogicArrayList<int>();
+			m_avatarIdList = new LogicArrayList<LogicLong>();
+			m_listType = 0;
+		}
 
-            this.m_statusList = new LogicArrayList<int>();
-            this.m_avatarIdList = new LogicArrayList<LogicLong>();
-            this.m_listType = 0;
-        }
+		public LogicArrayList<int> GetStatusList()
+		{
+			return m_statusList;
+		}
 
-        public LogicArrayList<int> GetStatusList()
-        {
-            return this.m_statusList;
-        }
+		public void SetStatusList(LogicArrayList<int> value)
+		{
+			m_statusList = value;
+		}
 
-        public void SetStatusList(LogicArrayList<int> value)
-        {
-            this.m_statusList = value;
-        }
+		public LogicArrayList<LogicLong> GetAvatarIdList()
+		{
+			return m_avatarIdList;
+		}
 
-        public LogicArrayList<LogicLong> GetAvatarIdList()
-        {
-            return this.m_avatarIdList;
-        }
+		public void SetAvatarIdList(LogicArrayList<LogicLong> value)
+		{
+			m_avatarIdList = value;
+		}
 
-        public void SetAvatarIdList(LogicArrayList<LogicLong> value)
-        {
-            this.m_avatarIdList = value;
-        }
+		public int GetListType()
+		{
+			return m_listType;
+		}
 
-        public int GetListType()
-        {
-            return this.m_listType;
-        }
-
-        public void SetListType(int value)
-        {
-            this.m_listType = value;
-        }
-    }
+		public void SetListType(int value)
+		{
+			m_listType = value;
+		}
+	}
 }

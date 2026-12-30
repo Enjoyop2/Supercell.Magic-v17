@@ -1,73 +1,73 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100cb2b4c / 0x100cb2be4.</summary>
+	public sealed class WarSignupViaAllianceStreamEntrySuccessMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 22408;
 
-    /// <summary>Game.i64 encode/decode at 0x100cb2b4c / 0x100cb2be4.</summary>
-    public sealed class WarSignupViaAllianceStreamEntrySuccessMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 22408;
+		private LogicLong m_value152;
+		private bool m_value160;
+		private LogicLong m_value144;
 
-        private LogicLong m_value152;
-        private bool m_value160;
-        private LogicLong m_value144;
+		public WarSignupViaAllianceStreamEntrySuccessMessage() : base(0)
+		{
+		}
 
-        public WarSignupViaAllianceStreamEntrySuccessMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_value152 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
+			m_value160 = m_stream.ReadBoolean();
+			m_value144 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
+		}
 
-            this.m_value152 = this.m_stream.ReadBoolean() ? this.m_stream.ReadLong() : null;
-            this.m_value160 = this.m_stream.ReadBoolean();
-            this.m_value144 = this.m_stream.ReadBoolean() ? this.m_stream.ReadLong() : null;
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteBoolean(m_value152 != null);
 
-            this.m_stream.WriteBoolean(this.m_value152 != null);
+			if (m_value152 != null)
+			{
+				m_stream.WriteLong(m_value152);
+			}
 
-            if (this.m_value152 != null)
-            {
-                this.m_stream.WriteLong(this.m_value152);
-            }
+			m_stream.WriteBoolean(m_value160);
+			m_stream.WriteBoolean(m_value144 != null);
 
-            this.m_stream.WriteBoolean(this.m_value160);
-            this.m_stream.WriteBoolean(this.m_value144 != null);
+			if (m_value144 != null)
+			{
+				m_stream.WriteLong(m_value144);
+			}
+		}
 
-            if (this.m_value144 != null)
-            {
-                this.m_stream.WriteLong(this.m_value144);
-            }
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_value152 = null;
+			m_value160 = false;
+			m_value144 = null;
+		}
 
-            this.m_value152 = null;
-            this.m_value160 = false;
-            this.m_value144 = null;
-        }
+		public LogicLong GetValue152() => m_value152;
 
-        public LogicLong GetValue152() => this.m_value152;
+		public void SetValue152(LogicLong value) => m_value152 = value;
 
-        public void SetValue152(LogicLong value) => this.m_value152 = value;
+		public bool GetValue160() => m_value160;
 
-        public bool GetValue160() => this.m_value160;
+		public void SetValue160(bool value) => m_value160 = value;
 
-        public void SetValue160(bool value) => this.m_value160 = value;
+		public LogicLong GetValue144() => m_value144;
 
-        public LogicLong GetValue144() => this.m_value144;
-
-        public void SetValue144(LogicLong value) => this.m_value144 = value;
-    }
+		public void SetValue144(LogicLong value) => m_value144 = value;
+	}
 }

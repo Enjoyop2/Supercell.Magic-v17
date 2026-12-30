@@ -1,9 +1,9 @@
 namespace Supercell.Magic.Logic.Data
 {
-    public enum LogicAllianceBadgeLayerType
-    {
-        BACKGROUND,
-        MIDDLE,
-        FOREGROUND
-    }
+	public enum LogicAllianceBadgeLayerType
+	{
+		BACKGROUND,
+		MIDDLE,
+		FOREGROUND
+	}
 }

@@ -1,48 +1,48 @@
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
 namespace Supercell.Magic.Logic.Message.Alliance
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class AllianceEventAvatarContribution
+	{
+		private string m_value24;
+		private LogicLong m_value8;
+		private long m_value16;
 
-    public class AllianceEventAvatarContribution
-    {
-        private string m_value24;
-        private LogicLong m_value8;
-        private long m_value16;
+		public void Decode(ByteStream stream)
+		{
+			m_value24 = stream.ReadString(2048);
 
-        public void Decode(ByteStream stream)
-        {
-            this.m_value24 = stream.ReadString(2048);
+			if (stream.ReadBoolean())
+			{
+				m_value8 = stream.ReadLong();
+			}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_value8 = stream.ReadLong();
-            }
+			m_value16 = stream.ReadVLong();
+		}
 
-            this.m_value16 = stream.ReadVLong();
-        }
+		public void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteString(m_value24);
 
-        public void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteString(this.m_value24);
+			if (m_value8 != null)
+			{
+				encoder.WriteBoolean(true);
+				encoder.WriteLong(m_value8);
+			}
+			else
+			{
+				encoder.WriteBoolean(false);
+			}
 
-            if (this.m_value8 != null)
-            {
-                encoder.WriteBoolean(true);
-                encoder.WriteLong(this.m_value8);
-            }
-            else
-            {
-                encoder.WriteBoolean(false);
-            }
+			encoder.WriteVLong(m_value16);
+		}
 
-            encoder.WriteVLong(this.m_value16);
-        }
-
-        public void Destruct()
-        {
-            this.m_value24 = null;
-            this.m_value8 = null;
-            this.m_value16 = 0;
-        }
-    }
+		public void Destruct()
+		{
+			m_value24 = null;
+			m_value8 = null;
+			m_value16 = 0;
+		}
+	}
 }

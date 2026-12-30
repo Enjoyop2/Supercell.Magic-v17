@@ -1,184 +1,184 @@
+using Supercell.Magic.Titan.CSV;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
+	public class LogicBillingPackageData : LogicData
+	{
+		private string m_shopItemExportName;
+		private string m_offerItemExportName;
+		private string m_tencentID;
+		private string m_midasProductId;
 
-    public class LogicBillingPackageData : LogicData
-    {
-        private string m_shopItemExportName;
-        private string m_offerItemExportName;
-        private string m_tencentID;
-        private string m_midasProductId;
+		private int m_diamonds;
+		private int m_usd;
+		private int m_order;
+		private int m_rmb;
+		private int m_lenovoID;
+		private int m_huaweiID;
+		private int m_kunlunID;
+		private int m_regionId;
 
-        private int m_diamonds;
-        private int m_usd;
-        private int m_order;
-        private int m_rmb;
-        private int m_lenovoID;
-        private int m_huaweiID;
-        private int m_kunlunID;
-        private int m_regionId;
+		private bool m_enabled;
+		private bool m_existsApple;
+		private bool m_existsAndroid;
+		private bool m_existsAmazon;
+		private bool m_red;
+		private bool m_kunlunOnly;
+		private bool m_isOfferPackage;
+		private bool m_giftCard;
+		private bool m_scidStore;
+		private bool m_passClaimToken;
+		private bool m_value145;
 
-        private bool m_enabled;
-        private bool m_existsApple;
-        private bool m_existsAndroid;
-        private bool m_existsAmazon;
-        private bool m_red;
-        private bool m_kunlunOnly;
-        private bool m_isOfferPackage;
-        private bool m_giftCard;
-        private bool m_scidStore;
-        private bool m_passClaimToken;
-        private bool m_value145;
+		public LogicBillingPackageData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicBillingPackageData.
+		}
 
-        public LogicBillingPackageData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicBillingPackageData.
-        }
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+			m_enabled = !GetBooleanValue("Disabled", 0);
+			m_existsApple = GetBooleanValue("ExistsApple", 0);
+			m_existsAndroid = GetBooleanValue("ExistsAndroid", 0);
+			m_existsAmazon = GetBooleanValue("ExistsAmazon", 0);
+			m_diamonds = GetIntegerValue("Diamonds", 0);
+			m_usd = GetIntegerValue("USD", 0);
+			m_shopItemExportName = GetValue("ShopItemExportName", 0);
+			m_offerItemExportName = GetValue("OfferItemExportName", 0);
+			m_red = GetBooleanValue("RED", 0);
+			m_order = GetIntegerValue("Order", 0);
+			m_regionId = GetIntegerValue("RegionId", 0);
+			m_rmb = GetIntegerValue("RMB", 0);
+			m_lenovoID = GetIntegerValue("LenovoID", 0);
+			m_huaweiID = GetIntegerValue("HuaweiID", 0);
+			m_kunlunID = GetIntegerValue("KunlunID", 0);
+			m_kunlunOnly = GetBooleanValue("KunlunOnly", 0);
+			m_isOfferPackage = GetBooleanValue("isOfferPackage", 0);
+			m_giftCard = GetBooleanValue("GiftCard", 0);
+			m_tencentID = GetValue("TencentID", 0);
+			m_scidStore = GetBooleanValue("SCIDStore", 0);
+			m_midasProductId = GetValue("MidasProductId", 0);
+			m_passClaimToken = GetBooleanValue("PassClaimToken", 0);
 
-            this.m_enabled = !this.GetBooleanValue("Disabled", 0);
-            this.m_existsApple = this.GetBooleanValue("ExistsApple", 0);
-            this.m_existsAndroid = this.GetBooleanValue("ExistsAndroid", 0);
-            this.m_existsAmazon = this.GetBooleanValue("ExistsAmazon", 0);
-            this.m_diamonds = this.GetIntegerValue("Diamonds", 0);
-            this.m_usd = this.GetIntegerValue("USD", 0);
-            this.m_shopItemExportName = this.GetValue("ShopItemExportName", 0);
-            this.m_offerItemExportName = this.GetValue("OfferItemExportName", 0);
-            this.m_red = this.GetBooleanValue("RED", 0);
-            this.m_order = this.GetIntegerValue("Order", 0);
-            this.m_regionId = this.GetIntegerValue("RegionId", 0);
-            this.m_rmb = this.GetIntegerValue("RMB", 0);
-            this.m_lenovoID = this.GetIntegerValue("LenovoID", 0);
-            this.m_huaweiID = this.GetIntegerValue("HuaweiID", 0);
-            this.m_kunlunID = this.GetIntegerValue("KunlunID", 0);
-            this.m_kunlunOnly = this.GetBooleanValue("KunlunOnly", 0);
-            this.m_isOfferPackage = this.GetBooleanValue("isOfferPackage", 0);
-            this.m_giftCard = this.GetBooleanValue("GiftCard", 0);
-            this.m_tencentID = this.GetValue("TencentID", 0);
-            this.m_scidStore = this.GetBooleanValue("SCIDStore", 0);
-            this.m_midasProductId = this.GetValue("MidasProductId", 0);
-            this.m_passClaimToken = this.GetBooleanValue("PassClaimToken", 0);
+			// An offer without a price: it needs no store.
+			m_value145 = m_usd == 0 && m_rmb == 0 && m_isOfferPackage && !m_giftCard && !m_scidStore;
+		}
 
-            // An offer without a price: it needs no store.
-            this.m_value145 = this.m_usd == 0 && this.m_rmb == 0 && this.m_isOfferPackage && !this.m_giftCard && !this.m_scidStore;
-        }
+		public bool IsEnabled()
+		{
+			return m_enabled && (m_value145 || m_existsApple);
+		}
 
-        public bool IsEnabled()
-        {
-            return this.m_enabled && (this.m_value145 || this.m_existsApple);
-        }
+		public bool ExistsOnPlatform()
+		{
+			return m_value145 || m_existsApple;
+		}
 
-        public bool ExistsOnPlatform()
-        {
-            return this.m_value145 || this.m_existsApple;
-        }
+		public bool ExistsApple()
+		{
+			return m_existsApple;
+		}
 
-        public bool ExistsApple()
-        {
-            return this.m_existsApple;
-        }
+		public bool ExistsAndroid()
+		{
+			return m_existsAndroid;
+		}
 
-        public bool ExistsAndroid()
-        {
-            return this.m_existsAndroid;
-        }
+		public bool ExistsAmazon()
+		{
+			return m_existsAmazon;
+		}
 
-        public bool ExistsAmazon()
-        {
-            return this.m_existsAmazon;
-        }
+		public int GetDiamonds()
+		{
+			return m_diamonds;
+		}
 
-        public int GetDiamonds()
-        {
-            return this.m_diamonds;
-        }
+		public int GetUSD()
+		{
+			return m_usd;
+		}
 
-        public int GetUSD()
-        {
-            return this.m_usd;
-        }
+		public string GetShopItemExportName()
+		{
+			return m_shopItemExportName;
+		}
 
-        public string GetShopItemExportName()
-        {
-            return this.m_shopItemExportName;
-        }
+		public string GetOfferItemExportName()
+		{
+			return m_offerItemExportName;
+		}
 
-        public string GetOfferItemExportName()
-        {
-            return this.m_offerItemExportName;
-        }
+		public int GetOrder()
+		{
+			return m_order;
+		}
 
-        public int GetOrder()
-        {
-            return this.m_order;
-        }
+		public int GetRegionId()
+		{
+			return m_regionId;
+		}
 
-        public int GetRegionId()
-        {
-            return this.m_regionId;
-        }
+		public bool IsRED()
+		{
+			return m_red;
+		}
 
-        public bool IsRED()
-        {
-            return this.m_red;
-        }
+		public int GetRMB()
+		{
+			return m_rmb;
+		}
 
-        public int GetRMB()
-        {
-            return this.m_rmb;
-        }
+		public bool IsKunlunOnly()
+		{
+			return m_kunlunOnly;
+		}
 
-        public bool IsKunlunOnly()
-        {
-            return this.m_kunlunOnly;
-        }
+		public int GetLenovoID()
+		{
+			return m_lenovoID;
+		}
 
-        public int GetLenovoID()
-        {
-            return this.m_lenovoID;
-        }
+		public int GetHuaweiID()
+		{
+			return m_huaweiID;
+		}
 
-        public int GetHuaweiID()
-        {
-            return this.m_huaweiID;
-        }
+		public int GetKunlunID()
+		{
+			return m_kunlunID;
+		}
 
-        public int GetKunlunID()
-        {
-            return this.m_kunlunID;
-        }
+		public string GetTencentID()
+		{
+			return m_tencentID;
+		}
 
-        public string GetTencentID()
-        {
-            return this.m_tencentID;
-        }
+		public bool IsOfferPackage()
+		{
+			return m_isOfferPackage;
+		}
 
-        public bool IsOfferPackage()
-        {
-            return this.m_isOfferPackage;
-        }
+		public bool IsGiftCard()
+		{
+			return m_giftCard;
+		}
 
-        public bool IsGiftCard()
-        {
-            return this.m_giftCard;
-        }
+		public bool IsSCIDStore()
+		{
+			return m_scidStore;
+		}
 
-        public bool IsSCIDStore()
-        {
-            return this.m_scidStore;
-        }
+		public string GetMidasProductId()
+		{
+			return m_midasProductId;
+		}
 
-        public string GetMidasProductId()
-        {
-            return this.m_midasProductId;
-        }
-
-        public bool IsPassClaimToken()
-        {
-            return this.m_passClaimToken;
-        }
-    }
+		public bool IsPassClaimToken()
+		{
+			return m_passClaimToken;
+		}
+	}
 }

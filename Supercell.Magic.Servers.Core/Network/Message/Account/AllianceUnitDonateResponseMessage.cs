@@ -1,62 +1,95 @@
-﻿namespace Supercell.Magic.Servers.Core.Network.Message.Account
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
+namespace Supercell.Magic.Servers.Core.Network.Message.Account
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class AllianceUnitDonateResponseMessage : ServerAccountMessage
+	{
+		public LogicLong MemberId
+		{
+			get; set;
+		}
+		public LogicLong StreamId
+		{
+			get; set;
+		}
+		public LogicCombatItemData Data
+		{
+			get; set;
+		}
 
-    public class AllianceUnitDonateResponseMessage : ServerAccountMessage
-    {
-        public LogicLong MemberId { get; set; }
-        public LogicLong StreamId { get; set; }
-        public LogicCombatItemData Data { get; set; }
+		public int UpgradeLevel
+		{
+			get; set;
+		}
+		public bool QuickDonate
+		{
+			get; set;
+		}
+		public bool DeliveryComplete
+		{
+			get; set;
+		}
+		public bool Success
+		{
+			get; set;
+		}
 
-        public int UpgradeLevel { get; set; }
-        public bool QuickDonate { get; set; }
-        public bool DeliveryComplete { get; set; }
-        public bool Success { get; set; }
+		public int DebitId
+		{
+			get; set;
+		}
+		public int DebitAmount
+		{
+			get; set;
+		}
+		public int FreeDiamonds
+		{
+			get; set;
+		}
 
-        public int DebitId { get; set; }
-        public int DebitAmount { get; set; }
-        public int FreeDiamonds { get; set; }
+		public string MemberName
+		{
+			get; set;
+		}
 
-        public string MemberName { get; set; }
+		public override void Encode(ByteStream stream)
+		{
+			stream.WriteLong(this.MemberId);
+			stream.WriteLong(this.StreamId);
 
-        public override void Encode(ByteStream stream)
-        {
-            stream.WriteLong(this.MemberId);
-            stream.WriteLong(this.StreamId);
+			ByteStreamHelper.WriteDataReference(stream, this.Data);
 
-            ByteStreamHelper.WriteDataReference(stream, this.Data);
+			stream.WriteVInt(this.UpgradeLevel);
+			stream.WriteBoolean(this.QuickDonate);
+			stream.WriteBoolean(this.Success);
+			stream.WriteString(this.MemberName);
+			stream.WriteVInt(this.DebitId);
+			stream.WriteVInt(this.DebitAmount);
+			stream.WriteVInt(this.FreeDiamonds);
+			stream.WriteBoolean(this.DeliveryComplete);
+		}
 
-            stream.WriteVInt(this.UpgradeLevel);
-            stream.WriteBoolean(this.QuickDonate);
-            stream.WriteBoolean(this.Success);
-            stream.WriteString(this.MemberName);
-            stream.WriteVInt(this.DebitId);
-            stream.WriteVInt(this.DebitAmount);
-            stream.WriteVInt(this.FreeDiamonds);
-            stream.WriteBoolean(this.DeliveryComplete);
-        }
+		public override void Decode(ByteStream stream)
+		{
+			this.MemberId = stream.ReadLong();
+			this.StreamId = stream.ReadLong();
+			this.Data = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream);
+			this.UpgradeLevel = stream.ReadVInt();
+			this.QuickDonate = stream.ReadBoolean();
+			this.Success = stream.ReadBoolean();
+			this.MemberName = stream.ReadString(900000);
+			this.DebitId = stream.ReadVInt();
+			this.DebitAmount = stream.ReadVInt();
+			this.FreeDiamonds = stream.ReadVInt();
+			this.DeliveryComplete = stream.ReadBoolean();
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            this.MemberId = stream.ReadLong();
-            this.StreamId = stream.ReadLong();
-            this.Data = (LogicCombatItemData) ByteStreamHelper.ReadDataReference(stream);
-            this.UpgradeLevel = stream.ReadVInt();
-            this.QuickDonate = stream.ReadBoolean();
-            this.Success = stream.ReadBoolean();
-            this.MemberName = stream.ReadString(900000);
-            this.DebitId = stream.ReadVInt();
-            this.DebitAmount = stream.ReadVInt();
-            this.FreeDiamonds = stream.ReadVInt();
-            this.DeliveryComplete = stream.ReadBoolean();
-        }
-
-        public override ServerMessageType GetMessageType()
-        {
-            return ServerMessageType.ALLIANCE_UNIT_DONATE_RESPONSE;
-        }
-    }
+		public override ServerMessageType GetMessageType()
+		{
+			return ServerMessageType.ALLIANCE_UNIT_DONATE_RESPONSE;
+		}
+	}
 }

@@ -1,53 +1,53 @@
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.Json;
+
 namespace Supercell.Magic.Logic.Calendar
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.Json;
+	/// <summary>v17.360.13 LogicEnableVillageBackgroundPurchaseEvent: players can buy a scenery with gems.</summary>
+	public class LogicEnableVillageBackgroundPurchaseEvent : LogicCalendarEvent
+	{
+		public const int EVENT_TYPE = 22;
 
-    /// <summary>v17.360.13 LogicEnableVillageBackgroundPurchaseEvent: players can buy a scenery with gems.</summary>
-    public class LogicEnableVillageBackgroundPurchaseEvent : LogicCalendarEvent
-    {
-        public const int EVENT_TYPE = 22;
+		private LogicVillageBackgroundData m_background;
+		private int m_price;
 
-        private LogicVillageBackgroundData m_background;
-        private int m_price;
+		public override void Load(LogicJSONObject jsonObject)
+		{
+			base.Load(jsonObject);
 
-        public override void Load(LogicJSONObject jsonObject)
-        {
-            base.Load(jsonObject);
+			m_background = LogicJSONHelper.GetDataFromObject(jsonObject, "background", LogicDataType.VILLAGE_BACKGROUND, null) as LogicVillageBackgroundData;
+			DoFieldAssert(m_background != null, "background", "Background must be set");
+			m_price = LogicJSONHelper.GetInt(jsonObject, "price");
+			DoFieldAssert(m_price > 0, "price", "Price must be greater than 0");
 
-            this.m_background = LogicJSONHelper.GetDataFromObject(jsonObject, "background", LogicDataType.VILLAGE_BACKGROUND, null) as LogicVillageBackgroundData;
-            this.DoFieldAssert(this.m_background != null, "background", "Background must be set");
-            this.m_price = LogicJSONHelper.GetInt(jsonObject, "price");
-            this.DoFieldAssert(this.m_price > 0, "price", "Price must be greater than 0");
+			if (m_background != null)
+			{
+				DoFieldAssert(m_background.IsPlayerBackground(), "background", "Cannot sell NPC backgrounds");
+			}
+		}
 
-            if (this.m_background != null)
-            {
-                this.DoFieldAssert(this.m_background.IsPlayerBackground(), "background", "Cannot sell NPC backgrounds");
-            }
-        }
+		public override LogicJSONObject Save()
+		{
+			LogicJSONObject jsonObject = base.Save();
+			LogicJSONHelper.SetLogicData(jsonObject, "background", m_background);
+			jsonObject.Put("price", new LogicJSONNumber(m_price));
+			return jsonObject;
+		}
 
-        public override LogicJSONObject Save()
-        {
-            LogicJSONObject jsonObject = base.Save();
-            LogicJSONHelper.SetLogicData(jsonObject, "background", this.m_background);
-            jsonObject.Put("price", new LogicJSONNumber(this.m_price));
-            return jsonObject;
-        }
+		public override int GetCalendarEventType()
+		{
+			return LogicEnableVillageBackgroundPurchaseEvent.EVENT_TYPE;
+		}
 
-        public override int GetCalendarEventType()
-        {
-            return LogicEnableVillageBackgroundPurchaseEvent.EVENT_TYPE;
-        }
+		public LogicVillageBackgroundData GetBackground()
+		{
+			return m_background;
+		}
 
-        public LogicVillageBackgroundData GetBackground()
-        {
-            return this.m_background;
-        }
-
-        public int GetPrice()
-        {
-            return this.m_price;
-        }
-    }
+		public int GetPrice()
+		{
+			return m_price;
+		}
+	}
 }

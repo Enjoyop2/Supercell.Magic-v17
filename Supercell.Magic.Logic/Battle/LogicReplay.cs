@@ -1,99 +1,99 @@
-﻿namespace Supercell.Magic.Logic.Battle
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Calendar;
+using Supercell.Magic.Logic.Command;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Titan.Json;
+
+namespace Supercell.Magic.Logic.Battle
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Calendar;
-    using Supercell.Magic.Logic.Command;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Titan.Json;
+	public class LogicReplay
+	{
+		private readonly LogicLevel m_level;
+		private readonly LogicBattleModifierData m_battleModifierData;
+		private LogicJSONObject m_replayObject;
+		private LogicJSONNumber m_endTickNumber;
 
-    public class LogicReplay
-    {
-        private readonly LogicLevel m_level;
-        private readonly LogicBattleModifierData m_battleModifierData;
-        private LogicJSONObject m_replayObject;
-        private LogicJSONNumber m_endTickNumber;
+		public LogicReplay(LogicLevel level, LogicBattleModifierData battleModifierData)
+		{
+			m_level = level;
+			m_battleModifierData = battleModifierData;
+			m_replayObject = new LogicJSONObject();
+			StartRecord();
+		}
 
-        public LogicReplay(LogicLevel level, LogicBattleModifierData battleModifierData)
-        {
-            this.m_level = level;
-            this.m_battleModifierData = battleModifierData;
-            this.m_replayObject = new LogicJSONObject();
-            this.StartRecord();
-        }
+		public void Destruct()
+		{
+			m_replayObject = null;
+			m_endTickNumber = null;
+		}
 
-        public void Destruct()
-        {
-            this.m_replayObject = null;
-            this.m_endTickNumber = null;
-        }
+		public void StartRecord()
+		{
+			m_replayObject = new LogicJSONObject();
+			m_endTickNumber = new LogicJSONNumber();
 
-        public void StartRecord()
-        {
-            this.m_replayObject = new LogicJSONObject();
-            this.m_endTickNumber = new LogicJSONNumber();
+			LogicJSONObject levelObject = new LogicJSONObject();
+			LogicJSONObject visitorObject = new LogicJSONObject();
+			LogicJSONObject homeOwnerAvatarObject = new LogicJSONObject();
 
-            LogicJSONObject levelObject = new LogicJSONObject();
-            LogicJSONObject visitorObject = new LogicJSONObject();
-            LogicJSONObject homeOwnerAvatarObject = new LogicJSONObject();
+			if (m_level.GetValue1296() != null)
+			{
+				m_level.SaveClanCapitalToJSON(levelObject, -1);
+			}
+			else
+			{
+				m_level.SaveToJSON(levelObject);
+			}
 
-            if (this.m_level.GetValue1296() != null)
-            {
-                this.m_level.SaveClanCapitalToJSON(levelObject, -1);
-            }
-            else
-            {
-                this.m_level.SaveToJSON(levelObject);
-            }
+			if (m_level.RecordNpcReplay())
+			{
+				LogicNpcAvatar.GetTrainerAvatar(m_level.GetHomeOwnerAvatar()).SaveToReplay((LogicClientAvatar)m_level.GetVisitorAvatar(), m_level.GetHomeOwnerAvatar(),
+																								visitorObject, homeOwnerAvatarObject, levelObject);
+			}
+			else
+			{
+				m_level.GetVisitorAvatar().SaveToReplay(visitorObject);
+				m_level.GetHomeOwnerAvatar().SaveToReplay(homeOwnerAvatarObject);
+			}
 
-            if (this.m_level.RecordNpcReplay())
-            {
-                LogicNpcAvatar.GetTrainerAvatar(this.m_level.GetHomeOwnerAvatar()).SaveToReplay((LogicClientAvatar) this.m_level.GetVisitorAvatar(), this.m_level.GetHomeOwnerAvatar(),
-                                                                                                visitorObject, homeOwnerAvatarObject, levelObject);
-            }
-            else
-            {
-                this.m_level.GetVisitorAvatar().SaveToReplay(visitorObject);
-                this.m_level.GetHomeOwnerAvatar().SaveToReplay(homeOwnerAvatarObject);
-            }
+			m_replayObject.Put("level", levelObject);
+			m_replayObject.Put("attacker", visitorObject);
+			m_replayObject.Put("defender", homeOwnerAvatarObject);
+			m_replayObject.Put("end_tick", m_endTickNumber);
+			m_replayObject.Put("timestamp", new LogicJSONNumber(m_level.GetGameMode().GetStartTime()));
 
-            this.m_replayObject.Put("level", levelObject);
-            this.m_replayObject.Put("attacker", visitorObject);
-            this.m_replayObject.Put("defender", homeOwnerAvatarObject);
-            this.m_replayObject.Put("end_tick", this.m_endTickNumber);
-            this.m_replayObject.Put("timestamp", new LogicJSONNumber(this.m_level.GetGameMode().GetStartTime()));
+			if (m_battleModifierData != null)
+			{
+				m_replayObject.Put("battleModifier", new LogicJSONNumber(m_battleModifierData.GetGlobalID()));
+			}
 
-            if (this.m_battleModifierData != null)
-            {
-                this.m_replayObject.Put("battleModifier", new LogicJSONNumber(this.m_battleModifierData.GetGlobalID()));
-            }
+			m_replayObject.Put("cmd", new LogicJSONArray());
+			m_replayObject.Put("calendar", LogicCalendar.CreateJsonObject(m_level.GetCalendar().GetActiveCalendarEventsForReplay()));
 
-            this.m_replayObject.Put("cmd", new LogicJSONArray());
-            this.m_replayObject.Put("calendar", LogicCalendar.CreateJsonObject(this.m_level.GetCalendar().GetActiveCalendarEventsForReplay()));
+			if (m_level.GetGameMode().GetConfiguration().GetJson() != null)
+			{
+				m_replayObject.Put("globals", m_level.GetGameMode().GetConfiguration().GetJson());
+			}
+		}
 
-            if (this.m_level.GetGameMode().GetConfiguration().GetJson() != null)
-            {
-                this.m_replayObject.Put("globals", this.m_level.GetGameMode().GetConfiguration().GetJson());
-            }
-        }
+		public void SubTick()
+		{
+			m_endTickNumber.SetIntValue(m_level.GetLogicTime().GetTick() + 1);
+		}
 
-        public void SubTick()
-        {
-            this.m_endTickNumber.SetIntValue(this.m_level.GetLogicTime().GetTick() + 1);
-        }
+		public void RecordCommand(LogicCommand command)
+		{
+			LogicJSONArray commandArray = m_replayObject.GetJSONArray("cmd");
+			LogicJSONObject commandObject = new LogicJSONObject();
+			LogicCommandManager.SaveCommandToJSON(commandObject, command);
 
-        public void RecordCommand(LogicCommand command)
-        {
-            LogicJSONArray commandArray = this.m_replayObject.GetJSONArray("cmd");
-            LogicJSONObject commandObject = new LogicJSONObject();
-            LogicCommandManager.SaveCommandToJSON(commandObject, command);
+			commandArray.Add(commandObject);
+		}
 
-            commandArray.Add(commandObject);
-        }
-
-        public LogicJSONObject GetJson()
-        {
-            return this.m_replayObject;
-        }
-    }
+		public LogicJSONObject GetJson()
+		{
+			return m_replayObject;
+		}
+	}
 }

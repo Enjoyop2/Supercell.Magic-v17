@@ -1,186 +1,186 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Calendar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.GameObject;
+using Supercell.Magic.Logic.GameObject.Component;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Unit;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Command.Server
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Calendar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.GameObject;
-    using Supercell.Magic.Logic.GameObject.Component;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Unit;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	public class LogicDonateAllianceWarUnitCommand : LogicServerCommand
+	{
+		// At offset 24, Game.i64 only hands it to an avatar listener that ignores it.
+		private LogicLong m_unused24;
+		private LogicLong m_streamId;
+		private LogicCombatItemData m_unitData;
 
-    public class LogicDonateAllianceWarUnitCommand : LogicServerCommand
-    {
-        // At offset 24, Game.i64 only hands it to an avatar listener that ignores it.
-        private LogicLong m_unused24;
-        private LogicLong m_streamId;
-        private LogicCombatItemData m_unitData;
+		private bool m_quickDonate;
 
-        private bool m_quickDonate;
+		public LogicLong GetUnused24() => m_unused24;
 
-        public LogicLong GetUnused24() => this.m_unused24;
+		public void SetUnused24(LogicLong value) => m_unused24 = value;
 
-        public void SetUnused24(LogicLong value) => this.m_unused24 = value;
+		public LogicLong GetStreamId() => m_streamId;
 
-        public LogicLong GetStreamId() => this.m_streamId;
+		public void SetStreamId(LogicLong value) => m_streamId = value;
 
-        public void SetStreamId(LogicLong value) => this.m_streamId = value;
+		public LogicCombatItemData GetUnitData() => m_unitData;
 
-        public LogicCombatItemData GetUnitData() => this.m_unitData;
+		public void SetUnitData(LogicCombatItemData value) => m_unitData = value;
 
-        public void SetUnitData(LogicCombatItemData value) => this.m_unitData = value;
+		public bool GetQuickDonate() => m_quickDonate;
 
-        public bool GetQuickDonate() => this.m_quickDonate;
+		public void SetQuickDonate(bool value) => m_quickDonate = value;
 
-        public void SetQuickDonate(bool value) => this.m_quickDonate = value;
+		public void SetData(LogicCombatItemData data, LogicLong streamId, bool quickDonate)
+		{
+			m_unitData = data;
+			m_streamId = streamId;
+			m_quickDonate = quickDonate;
+		}
 
-        public void SetData(LogicCombatItemData data, LogicLong streamId, bool quickDonate)
-        {
-            this.m_unitData = data;
-            this.m_streamId = streamId;
-            this.m_quickDonate = quickDonate;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_streamId = null;
+			m_unitData = null;
+		}
 
-            this.m_streamId = null;
-            this.m_unitData = null;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			m_unused24 = stream.ReadLong();
+			m_streamId = stream.ReadLong();
+			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER);
+			m_quickDonate = stream.ReadBoolean();
+			base.Decode(stream);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            this.m_unused24 = stream.ReadLong();
-            this.m_streamId = stream.ReadLong();
-            this.m_unitData = (LogicCombatItemData) ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER);
-            this.m_quickDonate = stream.ReadBoolean();
-            base.Decode(stream);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteLong(m_unused24);
+			encoder.WriteLong(m_streamId);
+			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
+			encoder.WriteBoolean(m_quickDonate);
+			base.Encode(encoder);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteLong(this.m_unused24);
-            encoder.WriteLong(this.m_streamId);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_unitData);
-            encoder.WriteBoolean(this.m_quickDonate);
-            base.Encode(encoder);
-        }
+		public override int Execute(LogicLevel level)
+		{
+			if (m_unitData.GetVillageType() != 0)
+			{
+				return -45;
+			}
 
-        public override int Execute(LogicLevel level)
-        {
-            if (this.m_unitData.GetVillageType() != 0)
-            {
-                return -45;
-            }
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			if (playerAvatar == null)
+			{
+				return 0;
+			}
 
-            if (playerAvatar == null)
-            {
-                return 0;
-            }
+			if (!m_unitData.CanBeDonated())
+			{
+				return -91;
+			}
 
-            if (!this.m_unitData.CanBeDonated())
-            {
-                return -91;
-            }
+			LogicGameObjectManager gameObjectManager = level.GetGameObjectManagerAt(0);
+			LogicUnitProduction unitProduction = gameObjectManager.GetUnitProduction(m_unitData.GetProductionQueueType());
 
-            LogicGameObjectManager gameObjectManager = level.GetGameObjectManagerAt(0);
-            LogicUnitProduction unitProduction = gameObjectManager.GetUnitProduction(this.m_unitData.GetProductionQueueType());
+			int upgLevel = playerAvatar.GetUnitUpgradeLevel(m_unitData);
+			int cost = m_quickDonate ? LogicCalendarEventGemDonation.GetDonateCost(level, m_unitData) : m_unitData.GetDonateCost();
+			bool armyLoadouts = !m_quickDonate && level.GetLiveGlobalManager().IsArmyLoadoutsEnabled();
+			bool inFinishedQueue = !m_quickDonate && !armyLoadouts && unitProduction.GetWaitingForSpaceUnitCount(m_unitData) > 0;
+			LogicResourceData donationResource = null;
+			bool canDonate = upgLevel >= m_unitData.GetMinDonationLevel();
 
-            int upgLevel = playerAvatar.GetUnitUpgradeLevel(this.m_unitData);
-            int cost = this.m_quickDonate ? LogicCalendarEventGemDonation.GetDonateCost(level, this.m_unitData) : this.m_unitData.GetDonateCost();
-            bool armyLoadouts = !this.m_quickDonate && level.GetLiveGlobalManager().IsArmyLoadoutsEnabled();
-            bool inFinishedQueue = !this.m_quickDonate && !armyLoadouts && unitProduction.GetWaitingForSpaceUnitCount(this.m_unitData) > 0;
-            LogicResourceData donationResource = null;
-            bool canDonate = upgLevel >= this.m_unitData.GetMinDonationLevel();
+			if (m_quickDonate)
+			{
+				canDonate = canDonate && playerAvatar.HasEnoughDiamonds(cost, true, level) &&
+							m_unitData.IsUnlockedForProductionHouseLevel(gameObjectManager.GetHighestBuildingLevel(m_unitData.GetProductionHouseData()), level) &&
+							level.GetSuperLicencesManager().CouldBeAllowed(m_unitData) &&
+							LogicDataTables.GetGlobals().EnableQuickDonateWar();
+			}
+			else if (armyLoadouts)
+			{
+				// The troops of the army stay: a donated unit is paid with the resource that upgrades it.
+				donationResource = m_unitData.GetUpgradeResource(upgLevel);
+				cost *= donationResource == LogicDataTables.GetDarkElixirData()
+					? LogicDataTables.GetGlobals().GetDarkElixirDonationPerGemMultiplier()
+					: LogicDataTables.GetGlobals().GetElixirDonationPerGemMultiplier();
 
-            if (this.m_quickDonate)
-            {
-                canDonate = canDonate && playerAvatar.HasEnoughDiamonds(cost, true, level) &&
-                            this.m_unitData.IsUnlockedForProductionHouseLevel(gameObjectManager.GetHighestBuildingLevel(this.m_unitData.GetProductionHouseData()), level) &&
-                            level.GetSuperLicencesManager().CouldBeAllowed(this.m_unitData) &&
-                            LogicDataTables.GetGlobals().EnableQuickDonateWar();
-            }
-            else if (armyLoadouts)
-            {
-                // The troops of the army stay: a donated unit is paid with the resource that upgrades it.
-                donationResource = this.m_unitData.GetUpgradeResource(upgLevel);
-                cost *= donationResource == LogicDataTables.GetDarkElixirData()
-                    ? LogicDataTables.GetGlobals().GetDarkElixirDonationPerGemMultiplier()
-                    : LogicDataTables.GetGlobals().GetElixirDonationPerGemMultiplier();
+				canDonate = canDonate && playerAvatar.GetResourceCount(donationResource) >= cost &&
+							m_unitData.IsUnlockedForProductionHouseLevel(gameObjectManager.GetHighestBuildingLevel(m_unitData.GetProductionHouseData()), level) &&
+							level.GetSuperLicencesManager().CouldBeAllowed(m_unitData);
+			}
+			else
+			{
+				canDonate = canDonate && (inFinishedQueue || playerAvatar.GetUnitCount(m_unitData) > 0);
+			}
 
-                canDonate = canDonate && playerAvatar.GetResourceCount(donationResource) >= cost &&
-                            this.m_unitData.IsUnlockedForProductionHouseLevel(gameObjectManager.GetHighestBuildingLevel(this.m_unitData.GetProductionHouseData()), level) &&
-                            level.GetSuperLicencesManager().CouldBeAllowed(this.m_unitData);
-            }
-            else
-            {
-                canDonate = canDonate && (inFinishedQueue || playerAvatar.GetUnitCount(this.m_unitData) > 0);
-            }
+			if (!canDonate)
+			{
+				playerAvatar.GetChangeListener().WarDonateFailed(m_unitData, upgLevel, m_streamId, m_quickDonate);
+				return 0;
+			}
 
-            if (!canDonate)
-            {
-                playerAvatar.GetChangeListener().WarDonateFailed(this.m_unitData, upgLevel, this.m_streamId, this.m_quickDonate);
-                return 0;
-            }
+			playerAvatar.GetChangeListener().WarDonateOk(m_unitData, upgLevel, m_streamId, m_quickDonate);
 
-            playerAvatar.GetChangeListener().WarDonateOk(this.m_unitData, upgLevel, this.m_streamId, this.m_quickDonate);
+			if (m_quickDonate)
+			{
+				playerAvatar.UseDiamonds(cost);
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(12, m_unitData.GetGlobalID(), 0, cost, level.GetVillageType());
 
-            if (this.m_quickDonate)
-            {
-                playerAvatar.UseDiamonds(cost);
-                playerAvatar.GetChangeListener().DiamondPurchaseMade(12, this.m_unitData.GetGlobalID(), 0, cost, level.GetVillageType());
+				return 0;
+			}
 
-                return 0;
-            }
+			if (armyLoadouts)
+			{
+				playerAvatar.CommodityCountChangeHelper(0, donationResource, -cost);
+				return 0;
+			}
 
-            if (armyLoadouts)
-            {
-                playerAvatar.CommodityCountChangeHelper(0, donationResource, -cost);
-                return 0;
-            }
+			if (!inFinishedQueue)
+			{
+				playerAvatar.CommodityCountChangeHelper(0, m_unitData, -1);
+			}
 
-            if (!inFinishedQueue)
-            {
-                playerAvatar.CommodityCountChangeHelper(0, this.m_unitData, -1);
-            }
+			if (level.GetState() == 1 || level.GetState() == 3)
+			{
+				if (inFinishedQueue)
+				{
+					unitProduction.RemoveTrainedUnit(m_unitData);
+				}
+				else
+				{
+					LogicArrayList<LogicComponent> components = level.GetComponentManagerById(0).GetComponents(LogicComponentType.UNIT_STORAGE);
 
-            if (level.GetState() == 1 || level.GetState() == 3)
-            {
-                if (inFinishedQueue)
-                {
-                    unitProduction.RemoveTrainedUnit(this.m_unitData);
-                }
-                else
-                {
-                    LogicArrayList<LogicComponent> components = level.GetComponentManagerById(0).GetComponents(LogicComponentType.UNIT_STORAGE);
+					for (int i = 0; i < components.Size(); i++)
+					{
+						LogicUnitStorageComponent unitStorageComponent = (LogicUnitStorageComponent)components[i];
+						int idx = unitStorageComponent.GetUnitTypeIndex(m_unitData);
 
-                    for (int i = 0; i < components.Size(); i++)
-                    {
-                        LogicUnitStorageComponent unitStorageComponent = (LogicUnitStorageComponent) components[i];
-                        int idx = unitStorageComponent.GetUnitTypeIndex(this.m_unitData);
+						if (idx != -1 && unitStorageComponent.GetUnitCount(idx) > 0)
+						{
+							unitStorageComponent.RemoveUnits(m_unitData, 1);
 
-                        if (idx != -1 && unitStorageComponent.GetUnitCount(idx) > 0)
-                        {
-                            unitStorageComponent.RemoveUnits(this.m_unitData, 1);
+							break;
+						}
+					}
+				}
+			}
 
-                            break;
-                        }
-                    }
-                }
-            }
+			return 0;
+		}
 
-            return 0;
-        }
-
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.DONATE_ALLIANCE_WAR_UNIT;
-        }
-    }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.DONATE_ALLIANCE_WAR_UNIT;
+		}
+	}
 }

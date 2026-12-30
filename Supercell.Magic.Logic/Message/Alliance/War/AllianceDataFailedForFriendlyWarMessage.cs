@@ -1,54 +1,54 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.War
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>Game.i64 encode/decode at 0x100c1a764 / 0x100c1a798.</summary>
+	public sealed class AllianceDataFailedForFriendlyWarMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 24407;
 
-    /// <summary>Game.i64 encode/decode at 0x100c1a764 / 0x100c1a798.</summary>
-    public sealed class AllianceDataFailedForFriendlyWarMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 24407;
+		private int m_reason;
+		private LogicLong m_allianceId;
 
-        private int m_reason;
-        private LogicLong m_allianceId;
+		public AllianceDataFailedForFriendlyWarMessage() : base(0)
+		{
+		}
 
-        public AllianceDataFailedForFriendlyWarMessage() : base(0)
-        {
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_reason = m_stream.ReadInt();
+			m_allianceId = m_stream.ReadLong();
+		}
 
-            this.m_reason = this.m_stream.ReadInt();
-            this.m_allianceId = this.m_stream.ReadLong();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_reason);
+			m_stream.WriteLong(m_allianceId);
+		}
 
-            this.m_stream.WriteInt(this.m_reason);
-            this.m_stream.WriteLong(this.m_allianceId);
-        }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_reason = 0;
+			m_allianceId = null;
+		}
 
-            this.m_reason = 0;
-            this.m_allianceId = null;
-        }
+		public int GetReason() => m_reason;
 
-        public int GetReason() => this.m_reason;
+		public void SetReason(int value) => m_reason = value;
 
-        public void SetReason(int value) => this.m_reason = value;
+		public LogicLong GetAllianceId() => m_allianceId;
 
-        public LogicLong GetAllianceId() => this.m_allianceId;
-
-        public void SetAllianceId(LogicLong value) => this.m_allianceId = value;
-    }
+		public void SetAllianceId(LogicLong value) => m_allianceId = value;
+	}
 }

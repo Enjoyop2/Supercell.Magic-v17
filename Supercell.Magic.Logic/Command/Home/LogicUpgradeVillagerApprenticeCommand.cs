@@ -1,104 +1,104 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Manager;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Home
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Manager;
-    using Supercell.Magic.Titan.DataStream;
+	public sealed class LogicUpgradeVillagerApprenticeCommand : LogicCommand
+	{
+		private LogicVillagerApprenticeData m_villagerApprenticeData;
 
-    public sealed class LogicUpgradeVillagerApprenticeCommand : LogicCommand
-    {
-        private LogicVillagerApprenticeData m_villagerApprenticeData;
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
+			m_villagerApprenticeData = (LogicVillagerApprenticeData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.VILLAGER_APPRENTICE);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
-            this.m_villagerApprenticeData = (LogicVillagerApprenticeData) ByteStreamHelper.ReadDataReference(stream, LogicDataType.VILLAGER_APPRENTICE);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
+			ByteStreamHelper.WriteDataReference(encoder, m_villagerApprenticeData);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_villagerApprenticeData);
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.UPGRADE_VILLAGER_APPRENTICE;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.UPGRADE_VILLAGER_APPRENTICE;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
+			m_villagerApprenticeData = null;
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-            this.m_villagerApprenticeData = null;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			if (m_villagerApprenticeData == null)
+			{
+				return -1;
+			}
 
-        public override int Execute(LogicLevel level)
-        {
-            if (this.m_villagerApprenticeData == null)
-            {
-                return -1;
-            }
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			if (playerAvatar == null)
+			{
+				return -2;
+			}
 
-            if (playerAvatar == null)
-            {
-                return -2;
-            }
+			LogicVillagerApprentice apprentice = level.GetVillagerApprenticeManager().GetApprentice(m_villagerApprenticeData.GetApprenticeType());
 
-            LogicVillagerApprentice apprentice = level.GetVillagerApprenticeManager().GetApprentice(this.m_villagerApprenticeData.GetApprenticeType());
+			if (apprentice == null)
+			{
+				return -4;
+			}
 
-            if (apprentice == null)
-            {
-                return -4;
-            }
+			// The home does not check the level of the Town Hall, only the screen does.
+			if (apprentice.GetLevel() == m_villagerApprenticeData.GetLevelCount() - 1)
+			{
+				return -5;
+			}
 
-            // The home does not check the level of the Town Hall, only the screen does.
-            if (apprentice.GetLevel() == this.m_villagerApprenticeData.GetLevelCount() - 1)
-            {
-                return -5;
-            }
+			LogicResourceData costResource = m_villagerApprenticeData.GetCostResource();
 
-            LogicResourceData costResource = this.m_villagerApprenticeData.GetCostResource();
+			if (costResource == null)
+			{
+				return -6;
+			}
 
-            if (costResource == null)
-            {
-                return -6;
-            }
+			int upgradeLevel = apprentice.GetLevel() + 1;
+			int cost = m_villagerApprenticeData.GetCost(upgradeLevel);
 
-            int upgradeLevel = apprentice.GetLevel() + 1;
-            int cost = this.m_villagerApprenticeData.GetCost(upgradeLevel);
+			if (costResource.IsPremiumCurrency())
+			{
+				if (!playerAvatar.HasEnoughDiamonds(cost, true, level))
+				{
+					return -7;
+				}
 
-            if (costResource.IsPremiumCurrency())
-            {
-                if (!playerAvatar.HasEnoughDiamonds(cost, true, level))
-                {
-                    return -7;
-                }
+				playerAvatar.UseDiamonds(cost);
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(32, m_villagerApprenticeData.GetGlobalID(), upgradeLevel, cost, level.GetVillageType());
+			}
+			else
+			{
+				if (!playerAvatar.HasEnoughResources(costResource, cost, true, this, false))
+				{
+					return -8;
+				}
 
-                playerAvatar.UseDiamonds(cost);
-                playerAvatar.GetChangeListener().DiamondPurchaseMade(32, this.m_villagerApprenticeData.GetGlobalID(), upgradeLevel, cost, level.GetVillageType());
-            }
-            else
-            {
-                if (!playerAvatar.HasEnoughResources(costResource, cost, true, this, false))
-                {
-                    return -8;
-                }
+				playerAvatar.CommodityCountChangeHelper(0, costResource, -cost);
+			}
 
-                playerAvatar.CommodityCountChangeHelper(0, costResource, -cost);
-            }
+			apprentice.SetLevel(upgradeLevel);
 
-            apprentice.SetLevel(upgradeLevel);
+			if (apprentice.GetState() == LogicVillagerApprentice.STATE_LOCKED)
+			{
+				apprentice.SetState(LogicVillagerApprentice.STATE_READY);
+			}
 
-            if (apprentice.GetState() == LogicVillagerApprentice.STATE_LOCKED)
-            {
-                apprentice.SetState(LogicVillagerApprentice.STATE_READY);
-            }
-
-            return 0;
-        }
-    }
+			return 0;
+		}
+	}
 }

@@ -1,89 +1,89 @@
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Unit;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Command.Home
 {
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Unit;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>Puts the saved armies into another order.</summary>
+	public sealed class LogicReorderPresetLoadoutCommand : LogicCommand
+	{
+		private const int MAX_ITEMS = 16;
 
-    /// <summary>Puts the saved armies into another order.</summary>
-    public sealed class LogicReorderPresetLoadoutCommand : LogicCommand
-    {
-        private const int MAX_ITEMS = 16;
+		private LogicArrayList<int> m_order;
 
-        private LogicArrayList<int> m_order;
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			if (stream.ReadBoolean())
+			{
+				m_order = new LogicArrayList<int>();
 
-            if (stream.ReadBoolean())
-            {
-                this.m_order = new LogicArrayList<int>();
+				for (int i = 0, size = LogicMath.Min(stream.ReadVInt(), LogicReorderPresetLoadoutCommand.MAX_ITEMS); i < size; i++)
+				{
+					m_order.Add(stream.ReadVInt());
+				}
+			}
+		}
 
-                for (int i = 0, size = LogicMath.Min(stream.ReadVInt(), LogicReorderPresetLoadoutCommand.MAX_ITEMS); i < size; i++)
-                {
-                    this.m_order.Add(stream.ReadVInt());
-                }
-            }
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteBoolean(m_order != null);
 
-            encoder.WriteBoolean(this.m_order != null);
+			if (m_order != null)
+			{
+				encoder.WriteVInt(m_order.Size());
 
-            if (this.m_order != null)
-            {
-                encoder.WriteVInt(this.m_order.Size());
+				for (int i = 0; i < m_order.Size(); i++)
+				{
+					encoder.WriteVInt(m_order[i]);
+				}
+			}
+		}
 
-                for (int i = 0; i < this.m_order.Size(); i++)
-                {
-                    encoder.WriteVInt(this.m_order[i]);
-                }
-            }
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.REORDER_PRESET_LOADOUT;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.REORDER_PRESET_LOADOUT;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			// v17.360.13 LogicReorderPresetLoadoutCommand::execute (0x1008B3C44)
+			if (m_order == null || m_order.Size() != LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
+			{
+				return -1;
+			}
 
-        public override int Execute(LogicLevel level)
-        {
-            // v17.360.13 LogicReorderPresetLoadoutCommand::execute (0x1008B3C44)
-            if (this.m_order == null || this.m_order.Size() != LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
-            {
-                return -1;
-            }
+			LogicArrayList<LogicArmyLoadout> loadouts = new LogicArrayList<LogicArmyLoadout>();
+			bool duplicate = false;
 
-            LogicArrayList<LogicArmyLoadout> loadouts = new LogicArrayList<LogicArmyLoadout>();
-            bool duplicate = false;
+			for (int i = 0; i < m_order.Size(); i++)
+			{
+				if (m_order[i] < 0 || m_order[i] >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
+				{
+					return -2;
+				}
 
-            for (int i = 0; i < this.m_order.Size(); i++)
-            {
-                if (this.m_order[i] < 0 || this.m_order[i] >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
-                {
-                    return -2;
-                }
+				duplicate |= m_order.IndexOf(m_order[i]) != i;
+				loadouts.Add(level.GetSavedArmyLoadouts()[m_order[i]]);
+			}
 
-                duplicate |= this.m_order.IndexOf(this.m_order[i]) != i;
-                loadouts.Add(level.GetSavedArmyLoadouts()[this.m_order[i]]);
-            }
+			if (duplicate)
+			{
+				return -3;
+			}
 
-            if (duplicate)
-            {
-                return -3;
-            }
+			for (int i = 0; i < loadouts.Size(); i++)
+			{
+				level.ValidateArmyLoadout(loadouts[i], -1);
+				level.SetSavedArmyLoadout(loadouts[i], i);
+			}
 
-            for (int i = 0; i < loadouts.Size(); i++)
-            {
-                level.ValidateArmyLoadout(loadouts[i], -1);
-                level.SetSavedArmyLoadout(loadouts[i], i);
-            }
-
-            return 0;
-        }
-    }
+			return 0;
+		}
+	}
 }

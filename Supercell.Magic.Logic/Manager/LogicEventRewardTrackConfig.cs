@@ -1,44 +1,44 @@
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Titan.Json;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Manager
 {
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Titan.Json;
-    using Supercell.Magic.Titan.Util;
+	/// <summary>v17.360.13 LogicEventRewardTrackConfig: the track as its calendar event describes it.</summary>
+	public class LogicEventRewardTrackConfig
+	{
+		private bool m_scaleByTH;
 
-    /// <summary>v17.360.13 LogicEventRewardTrackConfig: the track as its calendar event describes it.</summary>
-    public class LogicEventRewardTrackConfig
-    {
-        private bool m_scaleByTH;
+		private readonly LogicArrayList<LogicEventRewardTrackTier> m_tiers = new LogicArrayList<LogicEventRewardTrackTier>();
 
-        private readonly LogicArrayList<LogicEventRewardTrackTier> m_tiers = new LogicArrayList<LogicEventRewardTrackTier>();
+		public bool IsScaleByTH()
+		{
+			return m_scaleByTH;
+		}
 
-        public bool IsScaleByTH()
-        {
-            return this.m_scaleByTH;
-        }
+		public LogicArrayList<LogicEventRewardTrackTier> GetTiers()
+		{
+			return m_tiers;
+		}
 
-        public LogicArrayList<LogicEventRewardTrackTier> GetTiers()
-        {
-            return this.m_tiers;
-        }
+		public void Load(LogicJSONObject jsonObject)
+		{
+			m_scaleByTH = LogicJSONHelper.GetBool(jsonObject, "scaleByTH");
+			LogicEventRewardTrackTier.Load(jsonObject.GetJSONArray("tiers"), m_tiers);
+		}
 
-        public void Load(LogicJSONObject jsonObject)
-        {
-            this.m_scaleByTH = LogicJSONHelper.GetBool(jsonObject, "scaleByTH");
-            LogicEventRewardTrackTier.Load(jsonObject.GetJSONArray("tiers"), this.m_tiers);
-        }
+		public LogicJSONObject Save()
+		{
+			LogicJSONObject jsonObject = new LogicJSONObject();
 
-        public LogicJSONObject Save()
-        {
-            LogicJSONObject jsonObject = new LogicJSONObject();
+			jsonObject.Put("scaleByTH", new LogicJSONBoolean(m_scaleByTH));
 
-            jsonObject.Put("scaleByTH", new LogicJSONBoolean(this.m_scaleByTH));
+			if (m_tiers.Size() > 0)
+			{
+				jsonObject.Put("tiers", LogicEventRewardTrackTier.Save(m_tiers));
+			}
 
-            if (this.m_tiers.Size() > 0)
-            {
-                jsonObject.Put("tiers", LogicEventRewardTrackTier.Save(this.m_tiers));
-            }
-
-            return jsonObject;
-        }
-    }
+			return jsonObject;
+		}
+	}
 }

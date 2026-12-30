@@ -1,92 +1,92 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Scoring
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class AskForAvatarLocalRankingListMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 13723;
 
-    public class AskForAvatarLocalRankingListMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 13723;
+		private LogicLong m_avatarId;
+		private int m_villageType;
 
-        private LogicLong m_avatarId;
-        private int m_villageType;
+		public AskForAvatarLocalRankingListMessage() : this(0)
+		{
+			// AskForAvatarLocalRankingListMessage.
+		}
 
-        public AskForAvatarLocalRankingListMessage() : this(0)
-        {
-            // AskForAvatarLocalRankingListMessage.
-        }
+		public AskForAvatarLocalRankingListMessage(short messageVersion) : base(messageVersion)
+		{
+			// AskForAvatarLocalRankingListMessage.
+		}
 
-        public AskForAvatarLocalRankingListMessage(short messageVersion) : base(messageVersion)
-        {
-            // AskForAvatarLocalRankingListMessage.
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			if (m_stream.ReadBoolean())
+			{
+				m_avatarId = m_stream.ReadLong();
+			}
 
-            if (this.m_stream.ReadBoolean())
-            {
-                this.m_avatarId = this.m_stream.ReadLong();
-            }
+			m_villageType = m_stream.ReadInt();
+		}
 
-            this.m_villageType = this.m_stream.ReadInt();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			if (m_avatarId != null)
+			{
+				m_stream.WriteBoolean(true);
+				m_stream.WriteLong(m_avatarId);
+			}
+			else
+			{
+				m_stream.WriteBoolean(false);
+			}
 
-            if (this.m_avatarId != null)
-            {
-                this.m_stream.WriteBoolean(true);
-                this.m_stream.WriteLong(this.m_avatarId);
-            }
-            else
-            {
-                this.m_stream.WriteBoolean(false);
-            }
+			m_stream.WriteInt(m_villageType);
+		}
 
-            this.m_stream.WriteInt(this.m_villageType);
-        }
+		public override short GetMessageType()
+		{
+			return AskForAvatarLocalRankingListMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return AskForAvatarLocalRankingListMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 13;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 13;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_avatarId = null;
+			m_villageType = 0;
+		}
 
-            this.m_avatarId = null;
-            this.m_villageType = 0;
-        }
+		public LogicLong RemoveAvatarId()
+		{
+			LogicLong tmp = m_avatarId;
+			m_avatarId = null;
+			return tmp;
+		}
 
-        public LogicLong RemoveAvatarId()
-        {
-            LogicLong tmp = this.m_avatarId;
-            this.m_avatarId = null;
-            return tmp;
-        }
+		public void SetAvatarId(LogicLong value)
+		{
+			m_avatarId = value;
+		}
 
-        public void SetAvatarId(LogicLong value)
-        {
-            this.m_avatarId = value;
-        }
+		public int GetVillageType()
+		{
+			return m_villageType;
+		}
 
-        public int GetVillageType()
-        {
-            return this.m_villageType;
-        }
-
-        public void SetVillageType(int value)
-        {
-            this.m_villageType = value;
-        }
-    }
+		public void SetVillageType(int value)
+		{
+			m_villageType = value;
+		}
+	}
 }

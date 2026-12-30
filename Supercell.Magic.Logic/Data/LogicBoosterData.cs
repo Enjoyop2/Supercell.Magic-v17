@@ -1,144 +1,136 @@
+using Supercell.Magic.Titan.CSV;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Titan.CSV;
+	public class LogicBoosterData : LogicData
+	{
+		private int
+			i_maxItems,
+			i_diamondValue;
 
-    public class LogicBoosterData : LogicData
-    {
-        private int m_maxItems;
-        private int m_diamondValue;
+		private bool
+			b_enabled,
+			b_troop,
+			b_building,
+			b_spell,
+			b_hero,
+			b_superTroop,
+			b_finishUpgrade,
+			b_startAndFinishUpgrade,
+			b_maxLevelArmy,
+			b_boostResource,
+			b_boostProduction,
+			b_boostBuilders,
+			b_boostClocktower,
+			b_boostLaboratory,
+			b_boostPetShop,
+			b_chargeBBStarBonus;
 
-        private bool m_enabled;
-        private bool m_troop;
-        private bool m_building;
-        private bool m_spell;
-        private bool m_hero;
-        private bool m_superTroop;
-        private bool m_finishUpgrade;
-        private bool m_startAndFinishUpgrade;
-        private bool m_maxLevelArmy;
-        private bool m_boostResource;
-        private bool m_boostProduction;
-        private bool m_boostBuilders;
-        private bool m_boostClocktower;
-        private bool m_boostLaboratory;
-        private bool m_boostPetShop;
-        private bool m_chargeBBStarBonus;
-        private LogicResourceData m_fillStorageResource;
+		private LogicResourceData
+			m_fillStorageResource;
 
-        public LogicBoosterData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-            // LogicBoosterData.
-        }
+		public LogicBoosterData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+			// LogicBoosterData.
+		}
 
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
 
-            this.m_enabled = this.GetBooleanValue("Enabled", 0);
-            this.m_maxItems = this.GetIntegerValue("MaxItems", 0);
-            this.m_diamondValue = this.GetIntegerValue("DiamondValue", 0);
-            this.m_troop = this.GetBooleanValue("Troop", 0);
-            this.m_building = this.GetBooleanValue("Building", 0);
-            this.m_spell = this.GetBooleanValue("Spell", 0);
-            this.m_hero = this.GetBooleanValue("Hero", 0);
-            this.m_superTroop = this.GetBooleanValue("SuperTroop", 0);
-            this.m_finishUpgrade = !this.GetBooleanValue("StartUpgrade", 0) && this.GetBooleanValue("FinishUpgrade", 0);
-            this.m_startAndFinishUpgrade = this.GetBooleanValue("StartUpgrade", 0) && this.GetBooleanValue("FinishUpgrade", 0);
-            this.m_maxLevelArmy = this.GetBooleanValue("MaxLevelArmy", 0);
-            this.m_boostResource = this.GetBooleanValue("BoostResource", 0);
-            this.m_boostProduction = this.GetBooleanValue("BoostProduction", 0);
-            this.m_boostBuilders = this.GetBooleanValue("BoostBuilders", 0);
-            this.m_boostClocktower = this.GetBooleanValue("BoostClocktower", 0);
-            this.m_boostLaboratory = this.GetBooleanValue("BoostLaboratory", 0);
-            this.m_boostPetShop = this.GetBooleanValue("BoostPetShop", 0);
-            this.m_chargeBBStarBonus = this.GetBooleanValue("ChargeBBStarBonus", 0);
-            this.m_fillStorageResource = LogicDataTables.GetResourceByName(this.GetValue("FillStorageResource", 0), this);
-        }
+			b_enabled = GetBooleanValue("Enabled", 0);
 
-        public bool IsEnabled()
-        {
-            return this.m_enabled;
-        }
+			i_maxItems = GetIntegerValue("MaxItems", 0);
+			i_diamondValue = GetIntegerValue("DiamondValue", 0);
 
-        public int GetMaxItems()
-        {
-            return this.m_maxItems;
-        }
+			b_troop = GetBooleanValue("Troop", 0);
+			b_building = GetBooleanValue("Building", 0);
+			b_spell = GetBooleanValue("Spell", 0);
+			b_hero = GetBooleanValue("Hero", 0);
+			b_superTroop = GetBooleanValue("SuperTroop", 0);
+			b_finishUpgrade = !GetBooleanValue("StartUpgrade", 0) && GetBooleanValue("FinishUpgrade", 0);
+			b_startAndFinishUpgrade = GetBooleanValue("StartUpgrade", 0) && GetBooleanValue("FinishUpgrade", 0);
+			b_maxLevelArmy = GetBooleanValue("MaxLevelArmy", 0);
+			b_boostResource = GetBooleanValue("BoostResource", 0);
+			b_boostProduction = GetBooleanValue("BoostProduction", 0);
+			b_boostBuilders = GetBooleanValue("BoostBuilders", 0);
+			b_boostClocktower = GetBooleanValue("BoostClocktower", 0);
+			b_boostLaboratory = GetBooleanValue("BoostLaboratory", 0);
+			b_boostPetShop = GetBooleanValue("BoostPetShop", 0);
+			b_chargeBBStarBonus = GetBooleanValue("ChargeBBStarBonus", 0);
+			m_fillStorageResource = LogicDataTables.GetResourceByName(GetValue("FillStorageResource", 0), this);
+		}
 
-        public int GetDiamondValue()
-        {
-            return this.m_diamondValue;
-        }
+		public bool IsEnabled() =>
+			b_enabled;
 
-        public bool IsTroop()
-        {
-            return this.m_troop;
-        }
 
-        public bool IsBuilding()
-        {
-            return this.m_building;
-        }
+		public bool IsTroop() =>
+			b_troop;
 
-        public bool IsSpell()
-        {
-            return this.m_spell;
-        }
 
-        public bool IsHero()
-        {
-            return this.m_hero;
-        }
+		public bool IsBuilding() =>
+			b_building;
 
-        public bool IsSuperTroop()
-        {
-            return this.m_superTroop;
-        }
 
-        /// <summary>Finishes an upgrade that is already running (the books).</summary>
-        public bool IsFinishUpgrade()
-        {
-            return this.m_finishUpgrade;
-        }
+		public bool IsSpell() =>
+			b_spell;
 
-        public bool IsStartAndFinishUpgrade()
-        {
-            return this.m_startAndFinishUpgrade;
-        }
 
-        public bool IsChargeBBStarBonus()
-        {
-            return this.m_chargeBBStarBonus;
-        }
+		public bool IsHero() =>
+			b_hero;
 
-        /// <summary>The resource whose storages a rune fills.</summary>
-        public LogicResourceData GetFillStorageResource()
-        {
-            return this.m_fillStorageResource;
-        }
 
-        public int GetDuration()
-        {
-            LogicGlobals globals = LogicDataTables.GetGlobals();
+		public bool IsSuperTroop() =>
+			b_superTroop;
 
-            if (this.m_maxLevelArmy)
-                return globals.GetMaxArmyBoosterSecs();
-            if (this.m_boostResource)
-                return globals.GetResourceProductionBoostSecs();
-            if (this.m_boostProduction)
-                return globals.GetBarracksBoostSecs();
-            if (this.m_boostBuilders)
-                return globals.GetBuildersBoosterSecs();
-            if (this.m_boostClocktower)
-                return globals.GetClockTowerBoosterSecs();
-            if (this.m_hero && this == LogicDataTables.GetHeroPotionBoosterData())
-                return globals.GetHeroPotionBoosterSecs();
-            if (this.m_boostLaboratory)
-                return globals.GetLaboratoryBoosterSecs();
-            if (this.m_boostPetShop)
-                return globals.GetPetShopBoosterSecs();
 
-            return 0;
-        }
-    }
+		public bool IsFinishUpgrade() =>
+			b_finishUpgrade;
+
+
+		public bool IsStartAndFinishUpgrade() =>
+			b_startAndFinishUpgrade;
+
+
+		public bool IsChargeBBStarBonus() =>
+			b_chargeBBStarBonus;
+
+
+		public int GetMaxItems() =>
+			i_maxItems;
+
+
+		public int GetDiamondValue() =>
+			i_diamondValue;
+
+
+		public LogicResourceData GetFillStorageResource() =>
+			m_fillStorageResource;
+
+
+		public int GetDuration()
+		{
+			LogicGlobals globals = LogicDataTables.GetGlobals();
+
+			if (b_maxLevelArmy)
+				return globals.GetMaxArmyBoosterSecs();
+			if (b_boostResource)
+				return globals.GetResourceProductionBoostSecs();
+			if (b_boostProduction)
+				return globals.GetBarracksBoostSecs();
+			if (b_boostBuilders)
+				return globals.GetBuildersBoosterSecs();
+			if (b_boostClocktower)
+				return globals.GetClockTowerBoosterSecs();
+			if (b_hero && this == LogicDataTables.GetHeroPotionBoosterData())
+				return globals.GetHeroPotionBoosterSecs();
+			if (b_boostLaboratory)
+				return globals.GetLaboratoryBoosterSecs();
+			if (b_boostPetShop)
+				return globals.GetPetShopBoosterSecs();
+
+			return 0;
+		}
+	}
 }

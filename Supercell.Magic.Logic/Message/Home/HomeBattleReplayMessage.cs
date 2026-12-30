@@ -1,77 +1,77 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Home
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class HomeBattleReplayMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 13677;
 
-    public class HomeBattleReplayMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 13677;
+		private int m_replayShardId;
+		private LogicLong m_replayId;
 
-        private int m_replayShardId;
-        private LogicLong m_replayId;
+		public HomeBattleReplayMessage() : this(0)
+		{
+			// HomeBattleReplayMessage.
+		}
 
-        public HomeBattleReplayMessage() : this(0)
-        {
-            // HomeBattleReplayMessage.
-        }
+		public HomeBattleReplayMessage(short messageVersion) : base(messageVersion)
+		{
+			m_replayShardId = -1;
+		}
 
-        public HomeBattleReplayMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_replayShardId = -1;
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_replayShardId = m_stream.ReadInt();
+			m_replayId = m_stream.ReadLong();
+		}
 
-            this.m_replayShardId = this.m_stream.ReadInt();
-            this.m_replayId = this.m_stream.ReadLong();
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_replayShardId);
+			m_stream.WriteLong(m_replayId);
+		}
 
-            this.m_stream.WriteInt(this.m_replayShardId);
-            this.m_stream.WriteLong(this.m_replayId);
-        }
+		public override short GetMessageType()
+		{
+			return HomeBattleReplayMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return HomeBattleReplayMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 9;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 9;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_replayShardId = -1;
+			m_replayId = null;
+		}
 
-            this.m_replayShardId = -1;
-            this.m_replayId = null;
-        }
+		public int GetReplayShardId()
+		{
+			return m_replayShardId;
+		}
 
-        public int GetReplayShardId()
-        {
-            return this.m_replayShardId;
-        }
+		public void SetReplayShardId(int value)
+		{
+			m_replayShardId = value;
+		}
 
-        public void SetReplayShardId(int value)
-        {
-            this.m_replayShardId = value;
-        }
+		public LogicLong GetReplayId()
+		{
+			return m_replayId;
+		}
 
-        public LogicLong GetReplayId()
-        {
-            return this.m_replayId;
-        }
-
-        public void SetReplayId(LogicLong value)
-        {
-            this.m_replayId = value;
-        }
-    }
+		public void SetReplayId(LogicLong value)
+		{
+			m_replayId = value;
+		}
+	}
 }

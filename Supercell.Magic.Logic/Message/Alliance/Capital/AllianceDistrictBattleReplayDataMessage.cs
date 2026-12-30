@@ -1,67 +1,67 @@
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Alliance.Capital
 {
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	/// <summary>v17.360.13 AllianceDistrictBattleReplayDataMessage (0x100c1e5fc / 0x100c1e688).</summary>
+	public sealed class AllianceDistrictBattleReplayDataMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 22018;
 
-    /// <summary>v17.360.13 AllianceDistrictBattleReplayDataMessage (0x100c1e5fc / 0x100c1e688).</summary>
-    public sealed class AllianceDistrictBattleReplayDataMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 22018;
+		private int m_value144;
+		private byte[] m_compressedReplayDataJSON;
+		private CapitalLoadingContext m_capitalContext;
+		private LogicLong m_entryId;
+		private LogicLong m_value176;
 
-        private int m_value144;
-        private byte[] m_compressedReplayDataJSON;
-        private CapitalLoadingContext m_capitalContext;
-        private LogicLong m_entryId;
-        private LogicLong m_value176;
+		public AllianceDistrictBattleReplayDataMessage() : base(0) { }
 
-        public AllianceDistrictBattleReplayDataMessage() : base(0) { }
+		public override short GetMessageType() => MESSAGE_TYPE;
 
-        public override short GetMessageType() => MESSAGE_TYPE;
+		public override int GetServiceNodeType() => 11;
 
-        public override int GetServiceNodeType() => 11;
+		public byte[] GetCompressedReplayDataJSON() => m_compressedReplayDataJSON;
 
-        public byte[] GetCompressedReplayDataJSON() => this.m_compressedReplayDataJSON;
+		public void SetCompressedReplayDataJSON(byte[] value)
+		{
+			m_compressedReplayDataJSON = value;
+			m_value144 = value?.Length ?? -1;
+		}
 
-        public void SetCompressedReplayDataJSON(byte[] value)
-        {
-            this.m_compressedReplayDataJSON = value;
-            this.m_value144 = value?.Length ?? -1;
-        }
+		public CapitalLoadingContext GetCapitalContext() => m_capitalContext;
 
-        public CapitalLoadingContext GetCapitalContext() => this.m_capitalContext;
+		public void SetCapitalContext(CapitalLoadingContext value) => m_capitalContext = value;
 
-        public void SetCapitalContext(CapitalLoadingContext value) => this.m_capitalContext = value;
+		public LogicLong GetEntryId() => m_entryId;
 
-        public LogicLong GetEntryId() => this.m_entryId;
+		public void SetEntryId(LogicLong value) => m_entryId = value;
 
-        public void SetEntryId(LogicLong value) => this.m_entryId = value;
+		public LogicLong GetValue176() => m_value176;
 
-        public LogicLong GetValue176() => this.m_value176;
+		public void SetValue176(LogicLong value) => m_value176 = value;
 
-        public void SetValue176(LogicLong value) => this.m_value176 = value;
+		public override void Decode()
+		{
+			base.Decode();
+			m_value144 = m_stream.ReadBytesLength();
+			m_compressedReplayDataJSON = m_stream.ReadBytes(m_value144, 900000);
+			m_capitalContext = new CapitalLoadingContext();
+			m_capitalContext.Decode(m_stream);
+			m_entryId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
+			m_value176 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
+		}
 
-        public override void Decode()
-        {
-            base.Decode();
-            this.m_value144 = this.m_stream.ReadBytesLength();
-            this.m_compressedReplayDataJSON = this.m_stream.ReadBytes(this.m_value144, 900000);
-            this.m_capitalContext = new CapitalLoadingContext();
-            this.m_capitalContext.Decode(this.m_stream);
-            this.m_entryId = this.m_stream.ReadBoolean() ? this.m_stream.ReadLong() : null;
-            this.m_value176 = this.m_stream.ReadBoolean() ? this.m_stream.ReadLong() : null;
-        }
-
-        public override void Encode()
-        {
-            base.Encode();
-            this.m_stream.WriteBytes(this.m_compressedReplayDataJSON, this.m_value144);
-            this.m_capitalContext.Encode(this.m_stream);
-            this.m_stream.WriteBoolean(this.m_entryId != null);
-            if (this.m_entryId != null)
-                this.m_stream.WriteLong(this.m_entryId);
-            this.m_stream.WriteBoolean(this.m_value176 != null);
-            if (this.m_value176 != null)
-                this.m_stream.WriteLong(this.m_value176);
-        }
-    }
+		public override void Encode()
+		{
+			base.Encode();
+			m_stream.WriteBytes(m_compressedReplayDataJSON, m_value144);
+			m_capitalContext.Encode(m_stream);
+			m_stream.WriteBoolean(m_entryId != null);
+			if (m_entryId != null)
+				m_stream.WriteLong(m_entryId);
+			m_stream.WriteBoolean(m_value176 != null);
+			if (m_value176 != null)
+				m_stream.WriteLong(m_value176);
+		}
+	}
 }

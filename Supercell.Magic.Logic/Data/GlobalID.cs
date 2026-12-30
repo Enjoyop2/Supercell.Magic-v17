@@ -1,4 +1,4 @@
-﻿namespace Supercell.Magic.Logic.Data
+namespace Supercell.Magic.Logic.Data
 {
 	public class GlobalID
 	{

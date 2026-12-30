@@ -1,70 +1,70 @@
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Logic.Message.Alliance;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Server
 {
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Logic.Message.Alliance;
-    using Supercell.Magic.Titan.DataStream;
+	/// <summary>A member has paid for an upgrade in the Clan Capital.</summary>
+	public sealed class LogicApplyCapitalUpgradeDonation : LogicServerCommand
+	{
+		private int m_value48;
+		private AllianceCapitalUpgradeEntry m_upgradeEntry;
+		private string m_value32;
 
-    /// <summary>A member has paid for an upgrade in the Clan Capital.</summary>
-    public sealed class LogicApplyCapitalUpgradeDonation : LogicServerCommand
-    {
-        private int m_value48;
-        private AllianceCapitalUpgradeEntry m_upgradeEntry;
-        private string m_value32;
+		public void SetValue48(int value) => m_value48 = value;
+		public void SetValue32(string value) => m_value32 = value;
+		public void SetUpgradeEntry(AllianceCapitalUpgradeEntry value) => m_upgradeEntry = value;
 
-        public void SetValue48(int value) => this.m_value48 = value;
-        public void SetValue32(string value) => this.m_value32 = value;
-        public void SetUpgradeEntry(AllianceCapitalUpgradeEntry value) => this.m_upgradeEntry = value;
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_value48 = stream.ReadVInt();
 
-            this.m_value48 = stream.ReadVInt();
+			m_upgradeEntry = null;
 
-            this.m_upgradeEntry = null;
+			if (stream.ReadBoolean())
+			{
+				m_upgradeEntry = new AllianceCapitalUpgradeEntry();
+				m_upgradeEntry.Decode(stream);
+			}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_upgradeEntry = new AllianceCapitalUpgradeEntry();
-                this.m_upgradeEntry.Decode(stream);
-            }
+			m_value32 = stream.ReadStringReference(900000);
+		}
 
-            this.m_value32 = stream.ReadStringReference(900000);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteVInt(m_value48);
 
-            encoder.WriteVInt(this.m_value48);
+			encoder.WriteBoolean(m_upgradeEntry != null);
+			m_upgradeEntry?.Encode(encoder);
 
-            encoder.WriteBoolean(this.m_upgradeEntry != null);
-            this.m_upgradeEntry?.Encode(encoder);
+			encoder.WriteStringReference(m_value32);
+		}
 
-            encoder.WriteStringReference(this.m_value32);
-        }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.APPLY_CAPITAL_UPGRADE_DONATION;
+		}
 
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.APPLY_CAPITAL_UPGRADE_DONATION;
-        }
+		public override bool IsCapitalDistrictEditModeCommand()
+		{
+			return true;
+		}
 
-        public override bool IsCapitalDistrictEditModeCommand()
-        {
-            return true;
-        }
+		public override int Execute(LogicLevel level)
+		{
+			// v17.360.13 LogicApplyCapitalUpgradeDonation::execute (0x10081CA6C)
+			if (m_upgradeEntry == null)
+			{
+				return -1;
+			}
 
-        public override int Execute(LogicLevel level)
-        {
-            // v17.360.13 LogicApplyCapitalUpgradeDonation::execute (0x10081CA6C)
-            if (this.m_upgradeEntry == null)
-            {
-                return -1;
-            }
-
-            level.ApplyCapitalUpgrade(this.m_upgradeEntry, string.Empty, 0);
-            level.GetGameListener()?.Slot1928(level.GetCapitalInfo());
-            return 0;
-        }
-    }
+			level.ApplyCapitalUpgrade(m_upgradeEntry, string.Empty, 0);
+			level.GetGameListener()?.Slot1928(level.GetCapitalInfo());
+			return 0;
+		}
+	}
 }

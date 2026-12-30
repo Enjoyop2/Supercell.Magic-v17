@@ -1,1039 +1,1043 @@
+using Supercell.Magic.Logic.Util;
+using Supercell.Magic.Titan.CSV;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Util;
+
 namespace Supercell.Magic.Logic.Data
 {
-    using Supercell.Magic.Logic.Util;
-    using Supercell.Magic.Titan.CSV;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Util;
-
-    public class LogicSpellData : LogicCombatItemData
-    {
-        private int[] m_damage;
-        private int[] m_troopDamagePermil;
-        private int[] m_buildingDamagePermil;
-        private int[] m_graveyardHousing;
-        private int[] m_resurrectHitpointPercentage;
-        private int[] m_poisonDamage;
-        private int[] m_executeHealthPermil;
-        private int[] m_damagePermilMin;
-        private int[] m_damageBoostPercent;
-        private int[] m_preferredDamagePermilMin;
-        private int[] m_boostTimeMS;
-        private int[] m_speedBoost;
-        private int[] m_speedBoost2;
-        private int[] m_duplicateLifetime;
-        private int[] m_jumpBoostMS;
-        private int[] m_jumpHousingLimit;
-        private int[] m_freezeTimeMS;
-        private int[] m_duplicateHousing;
-        private int[] m_strengthWeight;
-        private int[] m_radius;
-        private int[] m_randomRadius;
-        private int[] m_timeBetweenHitsMS;
-        private int[] m_buildingDamageBoostPercent;
-        private int[] m_shieldProjectileSpeed;
-        private int[] m_shieldProjectileDamageMod;
-        private int[] m_extraHealthPermil;
-        private int[] m_extraHealthMin;
-        private int[] m_extraHealthMax;
-        private int[] m_attackSpeedBoost;
-        private int[] m_maxUnitsHit;
-        private int[] m_numberOfHits;
-
-        private bool m_randomRadiusAffectsOnlyGfx;
-        private bool m_poisonIncreaseSlowly;
-        private bool m_poisonAffectAir;
-        private bool m_scaleByTownHall;
-        private bool m_snapToGrid;
-        private bool m_boostDefenders;
-        private bool m_boostLinkedToPoison;
-        private bool m_scaleDeployEffects;
-
-        private int m_pauseCombatComponentMs;
-        private int m_damageTHPercent;
-        private int m_shrinkReduceSpeedRatio;
-        private int m_shrinkHitpointsRatio;
-        private int m_deployEffect2Delay;
-        private int m_hitTimeMS;
-        private int m_deployTimeMS;
-        private int m_chargingTimeMS;
-        private int m_spellForgeLevel;
-        private int m_numObstacles;
-        private int m_preferredTargetDamageMod;
-        private int m_heroDamageMultiplier;
-
-        private string m_targetInfoString;
-
-        private LogicObstacleData m_spawnObstacle;
-        private LogicData m_preferredTarget;
-        private int m_graveyardUnitHousing;
-
-        private LogicCharacterData[][] m_summonTroop;
-        private int[][] m_unitsToSpawn;
-        private int[][] m_spawnUpgradeLevel;
-        private int[][] m_spawnDuration;
-        private int[][] m_spawnFirstGroupSize;
-
-        private LogicEffectData[] m_preDeployEffect;
-        private LogicEffectData[] m_deployEffect;
-        private LogicEffectData[] m_deployEffect2;
-        private LogicEffectData[] m_enemyDeployEffect;
-        private LogicEffectData[] m_chargingEffect;
-        private LogicEffectData[] m_hitEffect;
-
-        private int[] m_minDamage;
-        private LogicEffectData[] m_inactiveEffectData;
-        private LogicEffectData[] m_endEffectData;
-        private int[] m_freezeOuterTimeMS;
-        private int[] m_immortalTime;
-        private int[] m_shieldTime;
-        private int[] m_shieldProtectionPercent;
-        private int[] m_changeTeamTime;
-        private int[] m_invisibilityTime;
-        private int[] m_stunTimeMS;
-        private int[] m_givenSpecialAbilityLevel;
-        private int[] m_tornadoForce1;
-        private int[] m_tornadoForce2;
-        private int[] m_tornadoForce3;
-        private int[] m_tornadoForce4;
-        private int[] m_tornadoForce5;
-        private int[] m_tornadoForceAir1;
-        private int[] m_tornadoForceAir2;
-        private int[] m_tornadoForceAir3;
-        private int[] m_tornadoForceAir4;
-        private int[] m_tornadoForceAir5;
-        private int[] m_tornadoRotationSpeed;
-        private int[] m_tornadoSpeedTowardsCenter;
-        private int[] m_tornadoInnerRadius;
-        private int[] m_tornadoInnerForcePercent;
-        private int[] m_tornadoOuterForcePercent;
-        private int[] m_recallHousing;
-        private int m_coneAngle;
-        private int m_minRadius;
-        private int m_freezePercent;
-        private bool m_destroyWalls;
-        private bool m_affectsSiegeMachines;
-        private bool m_hideImmunityVFX;
-        private LogicCharacterData m_graveyardGroundUnitData;
-        private LogicCharacterData m_graveyardAirUnitData;
-        private LogicSpecialAbilityData m_giveSpecialAbilityData;
-        private LogicSpellData m_chainSpellData;
-        private bool m_useNoSpawnDelay;
-        private LogicObstacleData m_tombStoneData;
-        private int m_numTombStones;
-        private bool m_overgrowth;
-        private int m_targetingRadius;
-        private LogicProjectileData m_targetedProjectileData;
-        private LogicEffectData m_targetedAgainEffectData;
-        private bool m_masterAura;
-        private bool m_noClipping;
-        private int m_value1012;
-        private LogicData[] m_value1080;
-
-        public LogicSpellData(CSVRow row, LogicDataTable table) : base(row, table)
-        {
-        }
-
-        /// <summary>The number of attacks on a district for which the spell stays. Only the spells of the Clan Capital do.</summary>
-        public virtual int GetCapitalAttackCount()
-        {
-            return 0;
-        }
-
-        public override void CreateReferences()
-        {
-            base.CreateReferences();
-
-            this.m_damage = new int[this.m_upgradeLevelCount];
-            this.m_troopDamagePermil = new int[this.m_upgradeLevelCount];
-            this.m_buildingDamagePermil = new int[this.m_upgradeLevelCount];
-            this.m_graveyardHousing = new int[this.m_upgradeLevelCount];
-            this.m_resurrectHitpointPercentage = new int[this.m_upgradeLevelCount];
-            this.m_executeHealthPermil = new int[this.m_upgradeLevelCount];
-            this.m_damagePermilMin = new int[this.m_upgradeLevelCount];
-            this.m_preferredDamagePermilMin = new int[this.m_upgradeLevelCount];
-            this.m_boostTimeMS = new int[this.m_upgradeLevelCount];
-            this.m_speedBoost = new int[this.m_upgradeLevelCount];
-            this.m_speedBoost2 = new int[this.m_upgradeLevelCount];
-            this.m_damageBoostPercent = new int[this.m_upgradeLevelCount];
-            this.m_duplicateLifetime = new int[this.m_upgradeLevelCount];
-            this.m_duplicateHousing = new int[this.m_upgradeLevelCount];
-            this.m_radius = new int[this.m_upgradeLevelCount];
-            this.m_numberOfHits = new int[this.m_upgradeLevelCount];
-            this.m_randomRadius = new int[this.m_upgradeLevelCount];
-            this.m_timeBetweenHitsMS = new int[this.m_upgradeLevelCount];
-            this.m_jumpBoostMS = new int[this.m_upgradeLevelCount];
-            this.m_jumpHousingLimit = new int[this.m_upgradeLevelCount];
-            this.m_freezeTimeMS = new int[this.m_upgradeLevelCount];
-            this.m_strengthWeight = new int[this.m_upgradeLevelCount];
-            this.m_buildingDamageBoostPercent = new int[this.m_upgradeLevelCount];
-            this.m_shieldProjectileSpeed = new int[this.m_upgradeLevelCount];
-            this.m_shieldProjectileDamageMod = new int[this.m_upgradeLevelCount];
-            this.m_extraHealthPermil = new int[this.m_upgradeLevelCount];
-            this.m_extraHealthMin = new int[this.m_upgradeLevelCount];
-            this.m_extraHealthMax = new int[this.m_upgradeLevelCount];
-            this.m_poisonDamage = new int[this.m_upgradeLevelCount];
-            this.m_attackSpeedBoost = new int[this.m_upgradeLevelCount];
-            this.m_maxUnitsHit = new int[this.m_upgradeLevelCount];
-            this.m_summonTroop = new LogicCharacterData[this.m_upgradeLevelCount][];
-            this.m_unitsToSpawn = new int[this.m_upgradeLevelCount][];
-            this.m_spawnUpgradeLevel = new int[this.m_upgradeLevelCount][];
-            this.m_spawnDuration = new int[this.m_upgradeLevelCount][];
-            this.m_spawnFirstGroupSize = new int[this.m_upgradeLevelCount][];
-
-            this.m_preDeployEffect = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_deployEffect = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_deployEffect2 = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_enemyDeployEffect = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_chargingEffect = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_hitEffect = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_minDamage = new int[this.m_upgradeLevelCount];
-            this.m_inactiveEffectData = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_endEffectData = new LogicEffectData[this.m_upgradeLevelCount];
-            this.m_freezeOuterTimeMS = new int[this.m_upgradeLevelCount];
-            this.m_immortalTime = new int[this.m_upgradeLevelCount];
-            this.m_shieldTime = new int[this.m_upgradeLevelCount];
-            this.m_shieldProtectionPercent = new int[this.m_upgradeLevelCount];
-            this.m_changeTeamTime = new int[this.m_upgradeLevelCount];
-            this.m_invisibilityTime = new int[this.m_upgradeLevelCount];
-            this.m_stunTimeMS = new int[this.m_upgradeLevelCount];
-            this.m_givenSpecialAbilityLevel = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForce1 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForce2 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForce3 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForce4 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForce5 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForceAir1 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForceAir2 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForceAir3 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForceAir4 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoForceAir5 = new int[this.m_upgradeLevelCount];
-            this.m_tornadoRotationSpeed = new int[this.m_upgradeLevelCount];
-            this.m_tornadoSpeedTowardsCenter = new int[this.m_upgradeLevelCount];
-            this.m_tornadoInnerRadius = new int[this.m_upgradeLevelCount];
-            this.m_tornadoInnerForcePercent = new int[this.m_upgradeLevelCount];
-            this.m_tornadoOuterForcePercent = new int[this.m_upgradeLevelCount];
-            this.m_recallHousing = new int[this.m_upgradeLevelCount];
-
-            for (int i = 0; i < this.m_upgradeLevelCount; i++)
-            {
-                this.m_damage[i] = LogicGamePlayUtil.DPSToSingleHit(this.GetClampedIntegerValue("Damage", i), 1000);
-                this.m_troopDamagePermil[i] = this.GetClampedIntegerValue("TroopDamagePermil", i);
-                this.m_buildingDamagePermil[i] = this.GetClampedIntegerValue("BuildingDamagePermil", i);
-                this.m_graveyardHousing[i] = this.GetClampedIntegerValue("GraveyardHousing", i);
-                this.m_resurrectHitpointPercentage[i] = this.GetClampedIntegerValue("ResurrectHitpointPercentage", i);
-                this.m_executeHealthPermil[i] = this.GetClampedIntegerValue("ExecuteHealthPermil", i);
-                this.m_damagePermilMin[i] = this.GetClampedIntegerValue("DamagePermilMin", i);
-                this.m_preferredDamagePermilMin[i] = this.GetClampedIntegerValue("PreferredDamagePermilMin", i);
-                this.m_boostTimeMS[i] = this.GetClampedIntegerValue("BoostTimeMS", i);
-                this.m_speedBoost[i] = this.GetClampedIntegerValue("SpeedBoost", i);
-                this.m_speedBoost2[i] = this.GetClampedIntegerValue("SpeedBoost2", i);
-                this.m_damageBoostPercent[i] = this.GetClampedIntegerValue("DamageBoostPercent", i);
-                this.m_duplicateLifetime[i] = this.GetClampedIntegerValue("DuplicateLifetime", i);
-                this.m_duplicateHousing[i] = this.GetClampedIntegerValue("DuplicateHousing", i);
-                this.m_radius[i] = (this.GetClampedIntegerValue("Radius", i) << 9) / 100;
-                this.m_numberOfHits[i] = this.GetClampedIntegerValue("NumberOfHits", i);
-                this.m_randomRadius[i] = (this.GetClampedIntegerValue("RandomRadius", i) << 9) / 100;
-                this.m_timeBetweenHitsMS[i] = this.GetClampedIntegerValue("TimeBetweenHitsMS", i);
-                this.m_jumpBoostMS[i] = this.GetClampedIntegerValue("JumpBoostMS", i);
-                this.m_jumpHousingLimit[i] = this.GetClampedIntegerValue("JumpHousingLimit", i);
-                this.m_hitEffect[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("HitEffect", i), this);
-                this.m_chargingEffect[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("ChargingEffect", i), this);
-                this.m_preDeployEffect[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("PreDeployEffect", i), this);
-                this.m_deployEffect[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("DeployEffect", i), this);
-                this.m_enemyDeployEffect[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("EnemyDeployEffect", i), this);
-                this.m_deployEffect2[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("DeployEffect2", i), this);
-                this.m_freezeTimeMS[i] = this.GetClampedIntegerValue("FreezeTimeMS", i);
-                this.m_strengthWeight[i] = this.GetClampedIntegerValue("StrengthWeight", i);
-                this.m_buildingDamageBoostPercent[i] = this.GetClampedIntegerValue("BuildingDamageBoostPercent", i);
-                this.m_shieldProjectileSpeed[i] = this.GetClampedIntegerValue("ShieldProjectileSpeed", i);
-                this.m_shieldProjectileDamageMod[i] = this.GetClampedIntegerValue("ShieldProjectileDamageMod", i);
-                this.m_extraHealthPermil[i] = this.GetClampedIntegerValue("ExtraHealthPermil", i);
-                this.m_extraHealthMin[i] = this.GetClampedIntegerValue("ExtraHealthMin", i);
-                this.m_extraHealthMax[i] = this.GetClampedIntegerValue("ExtraHealthMax", i);
-                this.m_poisonDamage[i] = LogicGamePlayUtil.DPSToSingleHit(this.GetClampedIntegerValue("PoisonDPS", i), 1000);
-                this.m_attackSpeedBoost[i] = this.GetClampedIntegerValue("AttackSpeedBoost", i);
-                this.m_maxUnitsHit[i] = this.GetClampedIntegerValue("MaxUnitsHit", i);
-
-                this.m_minDamage[i] = LogicGamePlayUtil.DPSToSingleHit(this.GetClampedIntegerValue("MinDamage", i), 1000);
-                this.m_inactiveEffectData[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("InactiveEffect", i), this);
-                this.m_endEffectData[i] = LogicDataTables.GetEffectByName(this.GetClampedValue("EndEffect", i), this);
-                this.m_freezeOuterTimeMS[i] = this.GetClampedIntegerValue("FreezeOuterTimeMS", i);
-                this.m_immortalTime[i] = this.GetClampedIntegerValue("ImmortalTime", i);
-                this.m_shieldTime[i] = this.GetClampedIntegerValue("ShieldTime", i);
-                this.m_shieldProtectionPercent[i] = this.GetClampedIntegerValue("ShieldProtectionPercent", i);
-                this.m_changeTeamTime[i] = this.GetClampedIntegerValue("ChangeTeamTime", i);
-                this.m_invisibilityTime[i] = this.GetClampedIntegerValue("InvisibilityTime", i);
-                this.m_stunTimeMS[i] = this.GetClampedIntegerValue("StunTimeMS", i);
-                this.m_givenSpecialAbilityLevel[i] = this.GetClampedIntegerValue("GivenSpecialAbilityLevel", i) - 1;
-                this.m_tornadoForce1[i] = this.GetClampedIntegerValue("TornadoForce1", i);
-                this.m_tornadoForce2[i] = this.GetClampedIntegerValue("TornadoForce2", i);
-                this.m_tornadoForce3[i] = this.GetClampedIntegerValue("TornadoForce3", i);
-                this.m_tornadoForce4[i] = this.GetClampedIntegerValue("TornadoForce4", i);
-                this.m_tornadoForce5[i] = this.GetClampedIntegerValue("TornadoForce5", i);
-                this.m_tornadoForceAir1[i] = this.GetClampedIntegerValue("TornadoForceAir1", i);
-                this.m_tornadoForceAir2[i] = this.GetClampedIntegerValue("TornadoForceAir2", i);
-                this.m_tornadoForceAir3[i] = this.GetClampedIntegerValue("TornadoForceAir3", i);
-                this.m_tornadoForceAir4[i] = this.GetClampedIntegerValue("TornadoForceAir4", i);
-                this.m_tornadoForceAir5[i] = this.GetClampedIntegerValue("TornadoForceAir5", i);
-                this.m_tornadoRotationSpeed[i] = this.GetClampedIntegerValue("TornadoRotationSpeed", i);
-                this.m_tornadoSpeedTowardsCenter[i] = this.GetClampedIntegerValue("TornadoSpeedTowardsCenter", i);
-                this.m_tornadoInnerRadius[i] = this.GetClampedIntegerValue("TornadoInnerRadius", i);
-                this.m_tornadoInnerForcePercent[i] = this.GetClampedIntegerValue("TornadoInnerForcePercent", i);
-                this.m_tornadoOuterForcePercent[i] = this.GetClampedIntegerValue("TornadoOuterForcePercent", i);
-                this.m_recallHousing[i] = this.GetClampedIntegerValue("RecallHousing", i);
-
-                string summonTroop = this.GetClampedValue("SummonTroop", i);
-
-                if (summonTroop.Length != 0)
-                {
-                    string[] summonTroops = summonTroop.Split(';');
-                    string[] unitsToSpawn = this.GetClampedValue("UnitsToSpawn", i).Split(';');
-                    string[] spawnUpgradeLevels = this.GetClampedValue("SpawnUpgradeLevel", i).Split(';');
-                    string[] spawnDurations = this.GetClampedValue("SpawnDuration", i).Split(';');
-                    string[] spawnFirstGroupSizes = this.GetClampedValue("SpawnFirstGroupSize", i).Split(';');
-
-                    this.m_summonTroop[i] = new LogicCharacterData[summonTroops.Length];
-                    this.m_unitsToSpawn[i] = new int[unitsToSpawn.Length];
-                    this.m_spawnUpgradeLevel[i] = new int[spawnUpgradeLevels.Length];
-                    this.m_spawnDuration[i] = new int[spawnDurations.Length];
-                    this.m_spawnFirstGroupSize[i] = new int[spawnFirstGroupSizes.Length];
-
-                    for (int j = 0; j < summonTroops.Length; j++)
-                    {
-                        this.m_summonTroop[i][j] = LogicDataTables.GetCharacterByName(summonTroops[j], this);
-                    }
-
-                    for (int j = 0; j < unitsToSpawn.Length; j++)
-                    {
-                        this.m_unitsToSpawn[i][j] = LogicStringUtil.ConvertToInt(unitsToSpawn[j]);
-                    }
-
-                    for (int j = 0; j < spawnUpgradeLevels.Length; j++)
-                    {
-                        this.m_spawnUpgradeLevel[i][j] = LogicMath.Max(LogicStringUtil.ConvertToInt(spawnUpgradeLevels[j]), 1) - 1;
-                    }
-
-                    for (int j = 0; j < spawnDurations.Length; j++)
-                    {
-                        this.m_spawnDuration[i][j] = LogicStringUtil.ConvertToInt(spawnDurations[j]);
-                    }
-
-                    for (int j = 0; j < spawnFirstGroupSizes.Length; j++)
-                    {
-                        this.m_spawnFirstGroupSize[i][j] = LogicStringUtil.ConvertToInt(spawnFirstGroupSizes[j]);
-                    }
-                }
-            }
-
-            this.m_poisonIncreaseSlowly = this.GetBooleanValue("PoisonIncreaseSlowly", 0);
-            this.m_poisonAffectAir = this.GetBooleanValue("PoisonAffectAir", 0);
-            this.m_scaleByTownHall = this.GetBooleanValue("ScaleByTH", 0);
-            this.m_pauseCombatComponentMs = this.GetIntegerValue("PauseCombatComponentsMs", 0);
-            this.m_damageTHPercent = this.GetIntegerValue("DamageTHPercent", 0);
-
-            if (this.m_damageTHPercent <= 0)
-            {
-                this.m_damageTHPercent = 100;
-            }
-
-            this.m_shrinkReduceSpeedRatio = this.GetIntegerValue("ShrinkReduceSpeedRatio", 0);
-            this.m_shrinkHitpointsRatio = this.GetIntegerValue("ShrinkHitpointsRatio", 0);
-            this.m_deployEffect2Delay = this.GetIntegerValue("DeployEffect2Delay", 0);
-            this.m_hitTimeMS = this.GetIntegerValue("HitTimeMS", 0);
-            this.m_deployTimeMS = this.GetIntegerValue("DeployTimeMS", 0);
-            this.m_chargingTimeMS = this.GetIntegerValue("ChargingTimeMS", 0);
-            this.m_spellForgeLevel = this.GetIntegerValue("SpellForgeLevel", 0) - 1;
-            this.m_randomRadiusAffectsOnlyGfx = this.GetBooleanValue("RandomRadiusAffectsOnlyGfx", 0);
-            this.m_spawnObstacle = LogicDataTables.GetObstacleByName(this.GetValue("SpawnObstacle", 0), this);
-            this.m_numObstacles = this.GetIntegerValue("NumObstacles", 0);
-            this.m_targetInfoString = this.GetValue("TargetInfoString", 0);
-
-            string preferredTarget = this.GetValue("PreferredTarget", 0);
-
-            if (preferredTarget.Length != 0)
-            {
-                this.m_preferredTarget = LogicDataTables.GetBuildingClassByName(preferredTarget, null);
-
-                if (this.m_preferredTarget == null)
-                {
-                    this.m_preferredTarget = LogicDataTables.GetBuildingByName(preferredTarget, null);
-
-                    if (this.m_preferredTarget == null)
-                    {
-                        this.m_preferredTarget = LogicDataTables.GetCharacterByName(preferredTarget, null);
-
-                        if (this.m_preferredTarget == null)
-                        {
-                            Debugger.Warning(string.Format("CSV row ({0}) has an invalid reference ({1})", this.GetName(), preferredTarget));
-                        }
-                    }
-                }
-            }
-
-            this.m_preferredTargetDamageMod = this.GetIntegerValue("PreferredTargetDamageMod", 0);
-
-            if (this.m_preferredTargetDamageMod == 0)
-            {
-                this.m_preferredTargetDamageMod = 100;
-            }
-
-            this.m_heroDamageMultiplier = this.GetIntegerValue("HeroDamageMultiplier", 0);
-
-            if (this.m_heroDamageMultiplier == 0)
-            {
-                this.m_heroDamageMultiplier = 100;
-            }
-
-            this.m_snapToGrid = this.GetBooleanValue("SnapToGrid", 0);
-            this.m_boostDefenders = this.GetBooleanValue("BoostDefenders", 0);
-            this.m_boostLinkedToPoison = this.GetBooleanValue("BoostLinkedToPoison", 0);
-            this.m_scaleDeployEffects = this.GetBooleanValue("ScaleDeployEffects", 0);
-            this.m_graveyardUnitHousing = this.GetIntegerValue("GraveyardUnitHousing", 0);
-
-            this.m_coneAngle = this.GetIntegerValue("ConeAngle", 0);
-            this.m_minRadius = (this.GetIntegerValue("MinRadius", 0) << 9) / 100;
-            this.m_freezePercent = this.GetIntegerValue("FreezePercent", 0);
-
-            if (this.m_freezePercent < 1 || this.m_freezePercent > 100)
-            {
-                this.m_freezePercent = 100;
-            }
-
-            this.m_destroyWalls = this.GetBooleanValue("DestroyWalls", 0);
-            this.m_affectsSiegeMachines = this.GetBooleanValue("AffectsSiegeMachines", 0);
-            this.m_hideImmunityVFX = this.GetBooleanValue("HideImmunityVFX", 0);
-            if (this.m_graveyardUnitHousing > 0)
-            {
-                this.m_graveyardGroundUnitData = LogicDataTables.GetCharacterByName(this.GetValue("GraveyardGroundUnit", 0), this);
-                this.m_graveyardAirUnitData = LogicDataTables.GetCharacterByName(this.GetValue("GraveyardAirUnit", 0), this);
-            }
-
-            this.m_giveSpecialAbilityData = LogicDataTables.GetSpecialAbilityByName(this.GetValue("GiveSpecialAbility", 0), this);
-            this.m_chainSpellData = LogicDataTables.GetSpellByName(this.GetValue("ChainSpell", 0), this);
-            this.m_useNoSpawnDelay = this.GetBooleanValue("UseNoSpawnDelay", 0);
-
-            // LogicSpellData::createReferences (0x100A82440) carries the last nonempty preview forward.
-            if (this.m_row.GetColumnIndexByName("PreviewScenario") >= 0)
-            {
-                int count = this.GetArraySize("PreviewScenario");
-                this.m_value1080 = new LogicData[this.m_upgradeLevelCount];
-                LogicData preview = null;
-
-                for (int i = 0; i < this.m_upgradeLevelCount; i++)
-                {
-                    if (i < count)
-                    {
-                        string name = this.GetValue("PreviewScenario", i);
-
-                        if (name.Length != 0)
-                        {
-                            preview = LogicDataTables.GetPreviewScenarioByName(name, this);
-                        }
-                    }
-
-                    this.m_value1080[i] = preview;
-                }
-            }
-
-            this.m_tombStoneData = LogicDataTables.GetObstacleByName(this.GetValue("TombStone", 0), this);
-            this.m_numTombStones = this.GetIntegerValue("NumTombStones", 0);
-            this.m_overgrowth = this.GetBooleanValue("Overgrowth", 0);
-            this.m_targetingRadius = (this.GetIntegerValue("TargetingRadius", 0) << 9) / 100;
-            this.m_targetedProjectileData = LogicDataTables.GetProjectileByName(this.GetValue("TargetedProjectile", 0), this);
-            this.m_targetedAgainEffectData = LogicDataTables.GetEffectByName(this.GetValue("TargetedAgainEffect", 0), this);
-            this.m_masterAura = this.GetBooleanValue("MasterAura", 0);
-            this.m_noClipping = this.GetBooleanValue("NoClipping", 0);
-            this.m_value1012 = (this.GetBooleanValue("ImmunitySiegeMachines", 0) ? 1 : 0) |
-                               (this.GetBooleanValue("ImmunityOtherCharacters", 0) ? 2 : 0) |
-                               (this.GetBooleanValue("ImmunityTH_CC", 0) ? 4 : 0) |
-                               (this.GetBooleanValue("ImmunityStorages", 0) ? 8 : 0) |
-                               (this.GetBooleanValue("ImmunityWalls", 0) ? 16 : 0) |
-                               (this.GetBooleanValue("ImmunityOtherBuildings", 0) ? 32 : 0);
-            this.ParseStatBars();
-        }
-
-        /// <summary>The immunity types (see LogicGameObjectData.GetImmunityType) that this spell does not affect.</summary>
-        public int GetValue1012()
-        {
-            return this.m_value1012;
-        }
-
-        public override int GetRequiredProductionHouseLevel()
-        {
-            return this.m_spellForgeLevel;
-        }
-
-        // LogicSpellData::getTotalTime (0x100A85E54).
-        public int GetTotalTime(int upgLevel)
-        {
-            if (this.m_freezeTimeMS[upgLevel] != 0)
-            {
-                return this.m_freezeTimeMS[upgLevel];
-            }
-
-            int duration = this.m_shieldTime[upgLevel] != 0 ? this.m_shieldTime[upgLevel] : this.m_immortalTime[upgLevel];
-            return duration + this.m_timeBetweenHitsMS[upgLevel] * (this.m_numberOfHits[upgLevel] - 1);
-        }
-
-        public bool IsDamageSpell()
-        {
-            return this.m_damage[0] > 0 || this.m_buildingDamagePermil[0] > 0 || this.m_troopDamagePermil[0] > 0 || this.m_poisonDamage[0] > 0;
-        }
-
-        /// <summary>v17.360.13 LogicSpellData::hasGraveyardCapability(int)</summary>
-        public bool HasGraveyardCapability(int upgLevel)
-        {
-            return this.m_graveyardHousing[upgLevel] >= 1 && this.m_graveyardUnitHousing > 0;
-        }
-
-        /// <summary>v17.360.13 LogicSpellData::isConsideredAttackingSpell (0x100A85F88)</summary>
-        public bool IsConsideredAttackingSpell(int upgLevel, bool graveyard)
-        {
-            return this.m_damage[0] > 0 || this.m_buildingDamagePermil[0] > 0 || this.m_summonTroop[upgLevel] != null || graveyard && this.HasGraveyardCapability(upgLevel) ||
-                   this.m_resurrectHitpointPercentage[upgLevel] > 0;
-        }
-
-        public bool GetRandomRadiusAffectsOnlyGfx()
-        {
-            return this.m_randomRadiusAffectsOnlyGfx;
-        }
-
-        public bool GetPoisonIncreaseSlowly()
-        {
-            return this.m_poisonIncreaseSlowly;
-        }
-
-        public bool GetPoisonAffectAir()
-        {
-            return this.m_poisonAffectAir;
-        }
-
-        public bool IsScaleByTownHall()
-        {
-            return this.m_scaleByTownHall;
-        }
-
-        public bool GetSnapToGrid()
-        {
-            return this.m_snapToGrid;
-        }
-
-        public bool GetBoostDefenders()
-        {
-            return this.m_boostDefenders;
-        }
-
-        public bool GetBoostLinkedToPoison()
-        {
-            return this.m_boostLinkedToPoison;
-        }
-
-        public bool GetScaleDeployEffects()
-        {
-            return this.m_scaleDeployEffects;
-        }
-
-        public int GetDamage(int upgLevel)
-        {
-            return this.m_damage[upgLevel];
-        }
-
-        public int GetPauseCombatComponentMs()
-        {
-            return this.m_pauseCombatComponentMs;
-        }
-
-        public int GetDamageTHPercent()
-        {
-            return this.m_damageTHPercent;
-        }
-
-        public int GetShrinkReduceSpeedRatio()
-        {
-            return this.m_shrinkReduceSpeedRatio;
-        }
-
-        public int GetShrinkHitpointsRatio()
-        {
-            return this.m_shrinkHitpointsRatio;
-        }
-
-        public int GetDeployEffect2Delay()
-        {
-            return this.m_deployEffect2Delay;
-        }
-
-        public int GetHitTimeMS()
-        {
-            return this.m_hitTimeMS;
-        }
-
-        public int GetDeployTimeMS()
-        {
-            return this.m_deployTimeMS;
-        }
-
-        public int GetChargingTimeMS()
-        {
-            return this.m_chargingTimeMS;
-        }
-
-        public int GetSpellForgeLevel()
-        {
-            return this.m_spellForgeLevel;
-        }
-
-        public int GetNumObstacles()
-        {
-            return this.m_numObstacles;
-        }
-
-        public int GetPreferredTargetDamageMod()
-        {
-            return this.m_preferredTargetDamageMod;
-        }
-
-        public int GetHeroDamageMultiplier()
-        {
-            return this.m_heroDamageMultiplier;
-        }
-
-        public string GetTargetInfoString()
-        {
-            return this.m_targetInfoString;
-        }
-
-        public int GetBuildingDamagePermil(int upgLevel)
-        {
-            return this.m_buildingDamagePermil[upgLevel];
-        }
-
-        public int GetTroopDamagePermil(int upgLevel)
-        {
-            return this.m_troopDamagePermil[upgLevel];
-        }
-
-        public int GetExecuteHealthPermil(int upgLevel)
-        {
-            return this.m_executeHealthPermil[upgLevel];
-        }
-
-        public int GetDamagePermilMin(int upgLevel)
-        {
-            return this.m_damagePermilMin[upgLevel];
-        }
-
-        public int GetPreferredDamagePermilMin(int upgLevel)
-        {
-            return this.m_preferredDamagePermilMin[upgLevel];
-        }
-
-        public int GetPoisonDamage(int upgLevel)
-        {
-            return this.m_poisonDamage[upgLevel];
-        }
-
-        public int GetDamageBoostPercent(int upgLevel)
-        {
-            return this.m_damageBoostPercent[upgLevel];
-        }
-
-        public int GetBuildingDamageBoostPercent(int upgLevel)
-        {
-            return this.m_buildingDamageBoostPercent[upgLevel];
-        }
-
-        public int GetSpeedBoost(int upgLevel)
-        {
-            return this.m_speedBoost[upgLevel];
-        }
-
-        public int GetSpeedBoost2(int upgLevel)
-        {
-            return this.m_speedBoost2[upgLevel];
-        }
-
-        public int GetJumpBoostMS(int upgLevel)
-        {
-            return this.m_jumpBoostMS[upgLevel];
-        }
-
-        public int GetJumpHousingLimit(int upgLevel)
-        {
-            return this.m_jumpHousingLimit[upgLevel];
-        }
-
-        public int GetFreezeTimeMS(int upgLevel)
-        {
-            return this.m_freezeTimeMS[upgLevel];
-        }
-
-        public int GetDuplicateHousing(int upgLevel)
-        {
-            return this.m_duplicateHousing[upgLevel];
-        }
-
-        public int GetDuplicateLifetime(int upgLevel)
-        {
-            return this.m_duplicateLifetime[upgLevel];
-        }
-
-        public int GetUnitsToSpawn(int upgLevel, int idx)
-        {
-            return this.m_unitsToSpawn[upgLevel][idx];
-        }
-
-        public int GetSpawnUpgradeLevel(int upgLevel, int idx)
-        {
-            return this.m_spawnUpgradeLevel[upgLevel][idx];
-        }
-
-        public int GetSpawnDuration(int upgLevel, int idx)
-        {
-            return this.m_spawnDuration[upgLevel][idx];
-        }
-
-        public int GetSpawnFirstGroupSize(int upgLevel, int idx)
-        {
-            return this.m_spawnFirstGroupSize[upgLevel][idx];
-        }
-
-        public int GetStrengthWeight(int upgLevel)
-        {
-            return this.m_strengthWeight[upgLevel];
-        }
-
-        public int GetRandomRadius(int upgLevel)
-        {
-            return this.m_randomRadius[upgLevel];
-        }
-
-        public int GetRadius(int upgLevel)
-        {
-            return this.m_radius[upgLevel];
-        }
-
-        public int GetTimeBetweenHitsMS(int upgLevel)
-        {
-            return this.m_timeBetweenHitsMS[upgLevel];
-        }
-
-        public int GetMaxUnitsHit(int upgLevel)
-        {
-            return this.m_maxUnitsHit[upgLevel];
-        }
-
-        public int GetNumberOfHits(int upgLevel)
-        {
-            return this.m_numberOfHits[upgLevel];
-        }
-
-        public int GetExtraHealthPermil(int upgLevel)
-        {
-            return this.m_extraHealthPermil[upgLevel];
-        }
-
-        public int GetExtraHealthMin(int upgLevel)
-        {
-            return this.m_extraHealthMin[upgLevel];
-        }
-
-        public int GetExtraHealthMax(int upgLevel)
-        {
-            return this.m_extraHealthMax[upgLevel];
-        }
-
-        public int GetShieldProjectileSpeed(int upgLevel)
-        {
-            return this.m_shieldProjectileSpeed[upgLevel];
-        }
-
-        public int GetShieldProjectileDamageMod(int upgLevel)
-        {
-            return this.m_shieldProjectileDamageMod[upgLevel];
-        }
-
-        public int GetAttackSpeedBoost(int upgLevel)
-        {
-            return this.m_attackSpeedBoost[upgLevel];
-        }
-
-        public int GetBoostTimeMS(int upgLevel)
-        {
-            return this.m_boostTimeMS[upgLevel];
-        }
-
-        public LogicObstacleData GetSpawnObstacle()
-        {
-            return this.m_spawnObstacle;
-        }
-
-        public LogicEffectData GetPreDeployEffect(int upgLevel)
-        {
-            return this.m_preDeployEffect[upgLevel];
-        }
-
-        public LogicEffectData GetDeployEffect(int upgLevel)
-        {
-            return this.m_deployEffect[upgLevel];
-        }
-
-        public LogicEffectData GetEnemyDeployEffect(int upgLevel)
-        {
-            return this.m_enemyDeployEffect[upgLevel];
-        }
-
-        public LogicEffectData GetDeployEffect2(int upgLevel)
-        {
-            return this.m_deployEffect2[upgLevel];
-        }
-
-        public LogicEffectData GetChargingEffect(int upgLevel)
-        {
-            return this.m_chargingEffect[upgLevel];
-        }
-
-        public LogicEffectData GetHitEffect(int upgLevel)
-        {
-            return this.m_hitEffect[upgLevel];
-        }
-
-        public LogicData GetPreferredTarget()
-        {
-            return this.m_preferredTarget;
-        }
-
-        public LogicCharacterData GetSummonTroop()
-        {
-            return this.m_summonTroop[0]?[0];
-        }
-
-        public LogicCharacterData GetSummonTroop(int upgLevel, int idx)
-        {
-            return this.m_summonTroop[upgLevel][idx];
-        }
-
-        /// <summary>How many different troops the spell summons.</summary>
-        public int GetSummonTroopCount(int upgLevel)
-        {
-            return this.m_summonTroop[upgLevel] != null ? this.m_summonTroop[upgLevel].Length : 0;
-        }
-
-        public override int GetCombatItemType()
-        {
-            return 1;
-        }
-
-        public int GetMinDamage(int upgLevel)
-        {
-            return this.m_minDamage[upgLevel];
-        }
-
-        public LogicEffectData GetInactiveEffect(int upgLevel)
-        {
-            return this.m_inactiveEffectData[upgLevel];
-        }
-
-        public LogicEffectData GetEndEffect(int upgLevel)
-        {
-            return this.m_endEffectData[upgLevel];
-        }
-
-        public int GetFreezeOuterTimeMS(int upgLevel)
-        {
-            return this.m_freezeOuterTimeMS[upgLevel];
-        }
-
-        public int GetImmortalTime(int upgLevel)
-        {
-            return this.m_immortalTime[upgLevel];
-        }
-
-        public int GetShieldTime(int upgLevel)
-        {
-            return this.m_shieldTime[upgLevel];
-        }
-
-        public int GetShieldProtectionPercent(int upgLevel)
-        {
-            return this.m_shieldProtectionPercent[upgLevel];
-        }
-
-        public int GetChangeTeamTime(int upgLevel)
-        {
-            return this.m_changeTeamTime[upgLevel];
-        }
-
-        public int GetInvisibilityTime(int upgLevel)
-        {
-            return this.m_invisibilityTime[upgLevel];
-        }
-
-        public int GetStunTimeMS(int upgLevel)
-        {
-            return this.m_stunTimeMS[upgLevel];
-        }
-
-        public int GetGivenSpecialAbilityLevel(int upgLevel)
-        {
-            return this.m_givenSpecialAbilityLevel[upgLevel];
-        }
-
-        public int GetTornadoForce(int tier, int upgLevel, bool air)
-        {
-            if (tier <= 0)
-            {
-                return air ? this.m_tornadoForceAir1[upgLevel] : this.m_tornadoForce1[upgLevel];
-            }
-
-            switch (tier)
-            {
-                case 1: return air ? this.m_tornadoForceAir2[upgLevel] : this.m_tornadoForce2[upgLevel];
-                case 2: return air ? this.m_tornadoForceAir3[upgLevel] : this.m_tornadoForce3[upgLevel];
-                case 3: return air ? this.m_tornadoForceAir4[upgLevel] : this.m_tornadoForce4[upgLevel];
-                default: return air ? this.m_tornadoForceAir5[upgLevel] : this.m_tornadoForce5[upgLevel];
-            }
-        }
-
-        public int GetTornadoRotationSpeed(int upgLevel)
-        {
-            return this.m_tornadoRotationSpeed[upgLevel];
-        }
-
-        public int GetTornadoSpeedTowardsCenter(int upgLevel)
-        {
-            return this.m_tornadoSpeedTowardsCenter[upgLevel];
-        }
-
-        public int GetTornadoInnerRadius(int upgLevel)
-        {
-            return this.m_tornadoInnerRadius[upgLevel];
-        }
-
-        public int GetTornadoInnerForcePercent(int upgLevel)
-        {
-            return this.m_tornadoInnerForcePercent[upgLevel];
-        }
-
-        public int GetTornadoOuterForcePercent(int upgLevel)
-        {
-            return this.m_tornadoOuterForcePercent[upgLevel];
-        }
-
-        public int GetRecallHousing(int upgLevel)
-        {
-            return this.m_recallHousing[upgLevel];
-        }
-
-        public int GetGraveyardHousing(int upgLevel)
-        {
-            return this.m_graveyardHousing[upgLevel];
-        }
-
-        public int GetGraveyardUnitHousing()
-        {
-            return this.m_graveyardUnitHousing;
-        }
-
-        public int GetResurrectHitpointPercentage(int upgLevel)
-        {
-            return this.m_resurrectHitpointPercentage[upgLevel];
-        }
-
-        public int GetConeAngle()
-        {
-            return this.m_coneAngle;
-        }
-
-        public int GetMinRadius()
-        {
-            return this.m_minRadius;
-        }
-
-        public int GetFreezePercent()
-        {
-            return this.m_freezePercent;
-        }
-
-        public bool GetDestroyWalls()
-        {
-            return this.m_destroyWalls;
-        }
-
-        public bool GetAffectsSiegeMachines()
-        {
-            return this.m_affectsSiegeMachines;
-        }
-
-        public bool GetHideImmunityVFX()
-        {
-            return this.m_hideImmunityVFX;
-        }
-
-        public LogicCharacterData GetGraveyardGroundUnit()
-        {
-            return this.m_graveyardGroundUnitData;
-        }
-
-        public LogicCharacterData GetGraveyardAirUnit()
-        {
-            return this.m_graveyardAirUnitData;
-        }
-
-        public LogicSpecialAbilityData GetGiveSpecialAbility()
-        {
-            return this.m_giveSpecialAbilityData;
-        }
-
-        public LogicSpellData GetChainSpell()
-        {
-            return this.m_chainSpellData;
-        }
-
-        public bool GetUseNoSpawnDelay()
-        {
-            return this.m_useNoSpawnDelay;
-        }
-
-        public LogicObstacleData GetTombStone()
-        {
-            return this.m_tombStoneData;
-        }
-
-        public int GetNumTombStones()
-        {
-            return this.m_numTombStones;
-        }
-
-        public bool GetOvergrowth()
-        {
-            return this.m_overgrowth;
-        }
-
-        public int GetTargetingRadius()
-        {
-            return this.m_targetingRadius;
-        }
-
-        public LogicProjectileData GetTargetedProjectile()
-        {
-            return this.m_targetedProjectileData;
-        }
-
-        public LogicEffectData GetTargetedAgainEffect()
-        {
-            return this.m_targetedAgainEffectData;
-        }
-
-        public bool GetMasterAura()
-        {
-            return this.m_masterAura;
-        }
-
-        public bool GetNoClipping()
-        {
-            return this.m_noClipping;
-        }
-    }
+	public class LogicSpellData : LogicCombatItemData
+	{
+		private int[] m_damage;
+		private int[] m_troopDamagePermil;
+		private int[] m_buildingDamagePermil;
+		private int[] m_graveyardHousing;
+		private int[] m_resurrectHitpointPercentage;
+		private int[] m_poisonDamage;
+		private int[] m_executeHealthPermil;
+		private int[] m_damagePermilMin;
+		private int[] m_damageBoostPercent;
+		private int[] m_preferredDamagePermilMin;
+		private int[] m_boostTimeMS;
+		private int[] m_speedBoost;
+		private int[] m_speedBoost2;
+		private int[] m_duplicateLifetime;
+		private int[] m_jumpBoostMS;
+		private int[] m_jumpHousingLimit;
+		private int[] m_freezeTimeMS;
+		private int[] m_duplicateHousing;
+		private int[] m_strengthWeight;
+		private int[] m_radius;
+		private int[] m_randomRadius;
+		private int[] m_timeBetweenHitsMS;
+		private int[] m_buildingDamageBoostPercent;
+		private int[] m_shieldProjectileSpeed;
+		private int[] m_shieldProjectileDamageMod;
+		private int[] m_extraHealthPermil;
+		private int[] m_extraHealthMin;
+		private int[] m_extraHealthMax;
+		private int[] m_attackSpeedBoost;
+		private int[] m_maxUnitsHit;
+		private int[] m_numberOfHits;
+
+		private bool m_randomRadiusAffectsOnlyGfx;
+		private bool m_poisonIncreaseSlowly;
+		private bool m_poisonAffectAir;
+		private bool m_scaleByTownHall;
+		private bool m_snapToGrid;
+		private bool m_boostDefenders;
+		private bool m_boostLinkedToPoison;
+		private bool m_scaleDeployEffects;
+
+		private int m_pauseCombatComponentMs;
+		private int m_damageTHPercent;
+		private int m_shrinkReduceSpeedRatio;
+		private int m_shrinkHitpointsRatio;
+		private int m_deployEffect2Delay;
+		private int m_hitTimeMS;
+		private int m_deployTimeMS;
+		private int m_chargingTimeMS;
+		private int m_spellForgeLevel;
+		private int m_numObstacles;
+		private int m_preferredTargetDamageMod;
+		private int m_heroDamageMultiplier;
+
+		private string m_targetInfoString;
+
+		private LogicObstacleData m_spawnObstacle;
+		private LogicData m_preferredTarget;
+		private int m_graveyardUnitHousing;
+
+		private LogicCharacterData[][] m_summonTroop;
+		private int[][] m_unitsToSpawn;
+		private int[][] m_spawnUpgradeLevel;
+		private int[][] m_spawnDuration;
+		private int[][] m_spawnFirstGroupSize;
+
+		private LogicEffectData[] m_preDeployEffect;
+		private LogicEffectData[] m_deployEffect;
+		private LogicEffectData[] m_deployEffect2;
+		private LogicEffectData[] m_enemyDeployEffect;
+		private LogicEffectData[] m_chargingEffect;
+		private LogicEffectData[] m_hitEffect;
+
+		private int[] m_minDamage;
+		private LogicEffectData[] m_inactiveEffectData;
+		private LogicEffectData[] m_endEffectData;
+		private int[] m_freezeOuterTimeMS;
+		private int[] m_immortalTime;
+		private int[] m_shieldTime;
+		private int[] m_shieldProtectionPercent;
+		private int[] m_changeTeamTime;
+		private int[] m_invisibilityTime;
+		private int[] m_stunTimeMS;
+		private int[] m_givenSpecialAbilityLevel;
+		private int[] m_tornadoForce1;
+		private int[] m_tornadoForce2;
+		private int[] m_tornadoForce3;
+		private int[] m_tornadoForce4;
+		private int[] m_tornadoForce5;
+		private int[] m_tornadoForceAir1;
+		private int[] m_tornadoForceAir2;
+		private int[] m_tornadoForceAir3;
+		private int[] m_tornadoForceAir4;
+		private int[] m_tornadoForceAir5;
+		private int[] m_tornadoRotationSpeed;
+		private int[] m_tornadoSpeedTowardsCenter;
+		private int[] m_tornadoInnerRadius;
+		private int[] m_tornadoInnerForcePercent;
+		private int[] m_tornadoOuterForcePercent;
+		private int[] m_recallHousing;
+		private int m_coneAngle;
+		private int m_minRadius;
+		private int m_freezePercent;
+		private bool m_destroyWalls;
+		private bool m_affectsSiegeMachines;
+		private bool m_hideImmunityVFX;
+		private LogicCharacterData m_graveyardGroundUnitData;
+		private LogicCharacterData m_graveyardAirUnitData;
+		private LogicSpecialAbilityData m_giveSpecialAbilityData;
+		private LogicSpellData m_chainSpellData;
+		private bool m_useNoSpawnDelay;
+		private LogicObstacleData m_tombStoneData;
+		private int m_numTombStones;
+		private bool m_overgrowth;
+		private int m_targetingRadius;
+		private LogicProjectileData m_targetedProjectileData;
+		private LogicEffectData m_targetedAgainEffectData;
+		private bool m_masterAura;
+		private bool m_noClipping;
+		private int m_value1012;
+		private LogicData[] m_value1080;
+
+		public LogicSpellData(CSVRow row, LogicDataTable table) : base(row, table)
+		{
+		}
+
+		/// <summary>The number of attacks on a district for which the spell stays. Only the spells of the Clan Capital do.</summary>
+		public virtual int GetCapitalAttackCount()
+		{
+			return 0;
+		}
+
+		public override void CreateReferences()
+		{
+			base.CreateReferences();
+
+			m_damage = new int[m_upgradeLevelCount];
+			m_troopDamagePermil = new int[m_upgradeLevelCount];
+			m_buildingDamagePermil = new int[m_upgradeLevelCount];
+			m_graveyardHousing = new int[m_upgradeLevelCount];
+			m_resurrectHitpointPercentage = new int[m_upgradeLevelCount];
+			m_executeHealthPermil = new int[m_upgradeLevelCount];
+			m_damagePermilMin = new int[m_upgradeLevelCount];
+			m_preferredDamagePermilMin = new int[m_upgradeLevelCount];
+			m_boostTimeMS = new int[m_upgradeLevelCount];
+			m_speedBoost = new int[m_upgradeLevelCount];
+			m_speedBoost2 = new int[m_upgradeLevelCount];
+			m_damageBoostPercent = new int[m_upgradeLevelCount];
+			m_duplicateLifetime = new int[m_upgradeLevelCount];
+			m_duplicateHousing = new int[m_upgradeLevelCount];
+			m_radius = new int[m_upgradeLevelCount];
+			m_numberOfHits = new int[m_upgradeLevelCount];
+			m_randomRadius = new int[m_upgradeLevelCount];
+			m_timeBetweenHitsMS = new int[m_upgradeLevelCount];
+			m_jumpBoostMS = new int[m_upgradeLevelCount];
+			m_jumpHousingLimit = new int[m_upgradeLevelCount];
+			m_freezeTimeMS = new int[m_upgradeLevelCount];
+			m_strengthWeight = new int[m_upgradeLevelCount];
+			m_buildingDamageBoostPercent = new int[m_upgradeLevelCount];
+			m_shieldProjectileSpeed = new int[m_upgradeLevelCount];
+			m_shieldProjectileDamageMod = new int[m_upgradeLevelCount];
+			m_extraHealthPermil = new int[m_upgradeLevelCount];
+			m_extraHealthMin = new int[m_upgradeLevelCount];
+			m_extraHealthMax = new int[m_upgradeLevelCount];
+			m_poisonDamage = new int[m_upgradeLevelCount];
+			m_attackSpeedBoost = new int[m_upgradeLevelCount];
+			m_maxUnitsHit = new int[m_upgradeLevelCount];
+			m_summonTroop = new LogicCharacterData[m_upgradeLevelCount][];
+			m_unitsToSpawn = new int[m_upgradeLevelCount][];
+			m_spawnUpgradeLevel = new int[m_upgradeLevelCount][];
+			m_spawnDuration = new int[m_upgradeLevelCount][];
+			m_spawnFirstGroupSize = new int[m_upgradeLevelCount][];
+
+			m_preDeployEffect = new LogicEffectData[m_upgradeLevelCount];
+			m_deployEffect = new LogicEffectData[m_upgradeLevelCount];
+			m_deployEffect2 = new LogicEffectData[m_upgradeLevelCount];
+			m_enemyDeployEffect = new LogicEffectData[m_upgradeLevelCount];
+			m_chargingEffect = new LogicEffectData[m_upgradeLevelCount];
+			m_hitEffect = new LogicEffectData[m_upgradeLevelCount];
+			m_minDamage = new int[m_upgradeLevelCount];
+			m_inactiveEffectData = new LogicEffectData[m_upgradeLevelCount];
+			m_endEffectData = new LogicEffectData[m_upgradeLevelCount];
+			m_freezeOuterTimeMS = new int[m_upgradeLevelCount];
+			m_immortalTime = new int[m_upgradeLevelCount];
+			m_shieldTime = new int[m_upgradeLevelCount];
+			m_shieldProtectionPercent = new int[m_upgradeLevelCount];
+			m_changeTeamTime = new int[m_upgradeLevelCount];
+			m_invisibilityTime = new int[m_upgradeLevelCount];
+			m_stunTimeMS = new int[m_upgradeLevelCount];
+			m_givenSpecialAbilityLevel = new int[m_upgradeLevelCount];
+			m_tornadoForce1 = new int[m_upgradeLevelCount];
+			m_tornadoForce2 = new int[m_upgradeLevelCount];
+			m_tornadoForce3 = new int[m_upgradeLevelCount];
+			m_tornadoForce4 = new int[m_upgradeLevelCount];
+			m_tornadoForce5 = new int[m_upgradeLevelCount];
+			m_tornadoForceAir1 = new int[m_upgradeLevelCount];
+			m_tornadoForceAir2 = new int[m_upgradeLevelCount];
+			m_tornadoForceAir3 = new int[m_upgradeLevelCount];
+			m_tornadoForceAir4 = new int[m_upgradeLevelCount];
+			m_tornadoForceAir5 = new int[m_upgradeLevelCount];
+			m_tornadoRotationSpeed = new int[m_upgradeLevelCount];
+			m_tornadoSpeedTowardsCenter = new int[m_upgradeLevelCount];
+			m_tornadoInnerRadius = new int[m_upgradeLevelCount];
+			m_tornadoInnerForcePercent = new int[m_upgradeLevelCount];
+			m_tornadoOuterForcePercent = new int[m_upgradeLevelCount];
+			m_recallHousing = new int[m_upgradeLevelCount];
+
+			for (int i = 0; i < m_upgradeLevelCount; i++)
+			{
+				m_damage[i] = LogicGamePlayUtil.DPSToSingleHit(GetClampedIntegerValue("Damage", i), 1000);
+				m_troopDamagePermil[i] = GetClampedIntegerValue("TroopDamagePermil", i);
+				m_buildingDamagePermil[i] = GetClampedIntegerValue("BuildingDamagePermil", i);
+				m_graveyardHousing[i] = GetClampedIntegerValue("GraveyardHousing", i);
+				m_resurrectHitpointPercentage[i] = GetClampedIntegerValue("ResurrectHitpointPercentage", i);
+				m_executeHealthPermil[i] = GetClampedIntegerValue("ExecuteHealthPermil", i);
+				m_damagePermilMin[i] = GetClampedIntegerValue("DamagePermilMin", i);
+				m_preferredDamagePermilMin[i] = GetClampedIntegerValue("PreferredDamagePermilMin", i);
+				m_boostTimeMS[i] = GetClampedIntegerValue("BoostTimeMS", i);
+				m_speedBoost[i] = GetClampedIntegerValue("SpeedBoost", i);
+				m_speedBoost2[i] = GetClampedIntegerValue("SpeedBoost2", i);
+				m_damageBoostPercent[i] = GetClampedIntegerValue("DamageBoostPercent", i);
+				m_duplicateLifetime[i] = GetClampedIntegerValue("DuplicateLifetime", i);
+				m_duplicateHousing[i] = GetClampedIntegerValue("DuplicateHousing", i);
+				m_radius[i] = (GetClampedIntegerValue("Radius", i) << 9) / 100;
+				m_numberOfHits[i] = GetClampedIntegerValue("NumberOfHits", i);
+				m_randomRadius[i] = (GetClampedIntegerValue("RandomRadius", i) << 9) / 100;
+				m_timeBetweenHitsMS[i] = GetClampedIntegerValue("TimeBetweenHitsMS", i);
+				m_jumpBoostMS[i] = GetClampedIntegerValue("JumpBoostMS", i);
+				m_jumpHousingLimit[i] = GetClampedIntegerValue("JumpHousingLimit", i);
+				m_hitEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("HitEffect", i), this);
+				m_chargingEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("ChargingEffect", i), this);
+				m_preDeployEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("PreDeployEffect", i), this);
+				m_deployEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("DeployEffect", i), this);
+				m_enemyDeployEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("EnemyDeployEffect", i), this);
+				m_deployEffect2[i] = LogicDataTables.GetEffectByName(GetClampedValue("DeployEffect2", i), this);
+				m_freezeTimeMS[i] = GetClampedIntegerValue("FreezeTimeMS", i);
+				m_strengthWeight[i] = GetClampedIntegerValue("StrengthWeight", i);
+				m_buildingDamageBoostPercent[i] = GetClampedIntegerValue("BuildingDamageBoostPercent", i);
+				m_shieldProjectileSpeed[i] = GetClampedIntegerValue("ShieldProjectileSpeed", i);
+				m_shieldProjectileDamageMod[i] = GetClampedIntegerValue("ShieldProjectileDamageMod", i);
+				m_extraHealthPermil[i] = GetClampedIntegerValue("ExtraHealthPermil", i);
+				m_extraHealthMin[i] = GetClampedIntegerValue("ExtraHealthMin", i);
+				m_extraHealthMax[i] = GetClampedIntegerValue("ExtraHealthMax", i);
+				m_poisonDamage[i] = LogicGamePlayUtil.DPSToSingleHit(GetClampedIntegerValue("PoisonDPS", i), 1000);
+				m_attackSpeedBoost[i] = GetClampedIntegerValue("AttackSpeedBoost", i);
+				m_maxUnitsHit[i] = GetClampedIntegerValue("MaxUnitsHit", i);
+
+				m_minDamage[i] = LogicGamePlayUtil.DPSToSingleHit(GetClampedIntegerValue("MinDamage", i), 1000);
+				m_inactiveEffectData[i] = LogicDataTables.GetEffectByName(GetClampedValue("InactiveEffect", i), this);
+				m_endEffectData[i] = LogicDataTables.GetEffectByName(GetClampedValue("EndEffect", i), this);
+				m_freezeOuterTimeMS[i] = GetClampedIntegerValue("FreezeOuterTimeMS", i);
+				m_immortalTime[i] = GetClampedIntegerValue("ImmortalTime", i);
+				m_shieldTime[i] = GetClampedIntegerValue("ShieldTime", i);
+				m_shieldProtectionPercent[i] = GetClampedIntegerValue("ShieldProtectionPercent", i);
+				m_changeTeamTime[i] = GetClampedIntegerValue("ChangeTeamTime", i);
+				m_invisibilityTime[i] = GetClampedIntegerValue("InvisibilityTime", i);
+				m_stunTimeMS[i] = GetClampedIntegerValue("StunTimeMS", i);
+				m_givenSpecialAbilityLevel[i] = GetClampedIntegerValue("GivenSpecialAbilityLevel", i) - 1;
+				m_tornadoForce1[i] = GetClampedIntegerValue("TornadoForce1", i);
+				m_tornadoForce2[i] = GetClampedIntegerValue("TornadoForce2", i);
+				m_tornadoForce3[i] = GetClampedIntegerValue("TornadoForce3", i);
+				m_tornadoForce4[i] = GetClampedIntegerValue("TornadoForce4", i);
+				m_tornadoForce5[i] = GetClampedIntegerValue("TornadoForce5", i);
+				m_tornadoForceAir1[i] = GetClampedIntegerValue("TornadoForceAir1", i);
+				m_tornadoForceAir2[i] = GetClampedIntegerValue("TornadoForceAir2", i);
+				m_tornadoForceAir3[i] = GetClampedIntegerValue("TornadoForceAir3", i);
+				m_tornadoForceAir4[i] = GetClampedIntegerValue("TornadoForceAir4", i);
+				m_tornadoForceAir5[i] = GetClampedIntegerValue("TornadoForceAir5", i);
+				m_tornadoRotationSpeed[i] = GetClampedIntegerValue("TornadoRotationSpeed", i);
+				m_tornadoSpeedTowardsCenter[i] = GetClampedIntegerValue("TornadoSpeedTowardsCenter", i);
+				m_tornadoInnerRadius[i] = GetClampedIntegerValue("TornadoInnerRadius", i);
+				m_tornadoInnerForcePercent[i] = GetClampedIntegerValue("TornadoInnerForcePercent", i);
+				m_tornadoOuterForcePercent[i] = GetClampedIntegerValue("TornadoOuterForcePercent", i);
+				m_recallHousing[i] = GetClampedIntegerValue("RecallHousing", i);
+
+				string summonTroop = GetClampedValue("SummonTroop", i);
+
+				if (summonTroop.Length != 0)
+				{
+					string[] summonTroops = summonTroop.Split(';');
+					string[] unitsToSpawn = GetClampedValue("UnitsToSpawn", i).Split(';');
+					string[] spawnUpgradeLevels = GetClampedValue("SpawnUpgradeLevel", i).Split(';');
+					string[] spawnDurations = GetClampedValue("SpawnDuration", i).Split(';');
+					string[] spawnFirstGroupSizes = GetClampedValue("SpawnFirstGroupSize", i).Split(';');
+
+					m_summonTroop[i] = new LogicCharacterData[summonTroops.Length];
+					m_unitsToSpawn[i] = new int[unitsToSpawn.Length];
+					m_spawnUpgradeLevel[i] = new int[spawnUpgradeLevels.Length];
+					m_spawnDuration[i] = new int[spawnDurations.Length];
+					m_spawnFirstGroupSize[i] = new int[spawnFirstGroupSizes.Length];
+
+					for (int j = 0; j < summonTroops.Length; j++)
+					{
+						m_summonTroop[i][j] = LogicDataTables.GetCharacterByName(summonTroops[j], this);
+					}
+
+					for (int j = 0; j < unitsToSpawn.Length; j++)
+					{
+						m_unitsToSpawn[i][j] = LogicStringUtil.ConvertToInt(unitsToSpawn[j]);
+					}
+
+					for (int j = 0; j < spawnUpgradeLevels.Length; j++)
+					{
+						m_spawnUpgradeLevel[i][j] = LogicMath.Max(LogicStringUtil.ConvertToInt(spawnUpgradeLevels[j]), 1) - 1;
+					}
+
+					for (int j = 0; j < spawnDurations.Length; j++)
+					{
+						m_spawnDuration[i][j] = LogicStringUtil.ConvertToInt(spawnDurations[j]);
+					}
+
+					for (int j = 0; j < spawnFirstGroupSizes.Length; j++)
+					{
+						m_spawnFirstGroupSize[i][j] = LogicStringUtil.ConvertToInt(spawnFirstGroupSizes[j]);
+					}
+				}
+			}
+
+			m_poisonIncreaseSlowly = GetBooleanValue("PoisonIncreaseSlowly", 0);
+			m_poisonAffectAir = GetBooleanValue("PoisonAffectAir", 0);
+			m_scaleByTownHall = GetBooleanValue("ScaleByTH", 0);
+			m_pauseCombatComponentMs = GetIntegerValue("PauseCombatComponentsMs", 0);
+			m_damageTHPercent = GetIntegerValue("DamageTHPercent", 0);
+
+			if (m_damageTHPercent <= 0)
+			{
+				m_damageTHPercent = 100;
+			}
+
+			m_shrinkReduceSpeedRatio = GetIntegerValue("ShrinkReduceSpeedRatio", 0);
+			m_shrinkHitpointsRatio = GetIntegerValue("ShrinkHitpointsRatio", 0);
+			m_deployEffect2Delay = GetIntegerValue("DeployEffect2Delay", 0);
+			m_hitTimeMS = GetIntegerValue("HitTimeMS", 0);
+			m_deployTimeMS = GetIntegerValue("DeployTimeMS", 0);
+			m_chargingTimeMS = GetIntegerValue("ChargingTimeMS", 0);
+			m_spellForgeLevel = GetIntegerValue("SpellForgeLevel", 0) - 1;
+			m_randomRadiusAffectsOnlyGfx = GetBooleanValue("RandomRadiusAffectsOnlyGfx", 0);
+			m_spawnObstacle = LogicDataTables.GetObstacleByName(GetValue("SpawnObstacle", 0), this);
+			m_numObstacles = GetIntegerValue("NumObstacles", 0);
+			m_targetInfoString = GetValue("TargetInfoString", 0);
+
+			string preferredTarget = GetValue("PreferredTarget", 0);
+
+			if (preferredTarget.Length != 0)
+			{
+				m_preferredTarget = LogicDataTables.GetBuildingClassByName(preferredTarget, null);
+
+				if (m_preferredTarget == null)
+				{
+					m_preferredTarget = LogicDataTables.GetBuildingByName(preferredTarget, null);
+
+					if (m_preferredTarget == null)
+					{
+						m_preferredTarget = LogicDataTables.GetCharacterByName(preferredTarget, null);
+
+						if (m_preferredTarget == null)
+						{
+							Debugger.Warning(string.Format("CSV row ({0}) has an invalid reference ({1})", GetName(), preferredTarget));
+						}
+					}
+				}
+			}
+
+			m_preferredTargetDamageMod = GetIntegerValue("PreferredTargetDamageMod", 0);
+
+			if (m_preferredTargetDamageMod == 0)
+			{
+				m_preferredTargetDamageMod = 100;
+			}
+
+			m_heroDamageMultiplier = GetIntegerValue("HeroDamageMultiplier", 0);
+
+			if (m_heroDamageMultiplier == 0)
+			{
+				m_heroDamageMultiplier = 100;
+			}
+
+			m_snapToGrid = GetBooleanValue("SnapToGrid", 0);
+			m_boostDefenders = GetBooleanValue("BoostDefenders", 0);
+			m_boostLinkedToPoison = GetBooleanValue("BoostLinkedToPoison", 0);
+			m_scaleDeployEffects = GetBooleanValue("ScaleDeployEffects", 0);
+			m_graveyardUnitHousing = GetIntegerValue("GraveyardUnitHousing", 0);
+
+			m_coneAngle = GetIntegerValue("ConeAngle", 0);
+			m_minRadius = (GetIntegerValue("MinRadius", 0) << 9) / 100;
+			m_freezePercent = GetIntegerValue("FreezePercent", 0);
+
+			if (m_freezePercent < 1 || m_freezePercent > 100)
+			{
+				m_freezePercent = 100;
+			}
+
+			m_destroyWalls = GetBooleanValue("DestroyWalls", 0);
+			m_affectsSiegeMachines = GetBooleanValue("AffectsSiegeMachines", 0);
+			m_hideImmunityVFX = GetBooleanValue("HideImmunityVFX", 0);
+			if (m_graveyardUnitHousing > 0)
+			{
+				m_graveyardGroundUnitData = LogicDataTables.GetCharacterByName(GetValue("GraveyardGroundUnit", 0), this);
+				m_graveyardAirUnitData = LogicDataTables.GetCharacterByName(GetValue("GraveyardAirUnit", 0), this);
+			}
+
+			m_giveSpecialAbilityData = LogicDataTables.GetSpecialAbilityByName(GetValue("GiveSpecialAbility", 0), this);
+			m_chainSpellData = LogicDataTables.GetSpellByName(GetValue("ChainSpell", 0), this);
+			m_useNoSpawnDelay = GetBooleanValue("UseNoSpawnDelay", 0);
+
+			// LogicSpellData::createReferences (0x100A82440) carries the last nonempty preview forward.
+			if (m_row.GetColumnIndexByName("PreviewScenario") >= 0)
+			{
+				int count = GetArraySize("PreviewScenario");
+				m_value1080 = new LogicData[m_upgradeLevelCount];
+				LogicData preview = null;
+
+				for (int i = 0; i < m_upgradeLevelCount; i++)
+				{
+					if (i < count)
+					{
+						string name = GetValue("PreviewScenario", i);
+
+						if (name.Length != 0)
+						{
+							preview = LogicDataTables.GetPreviewScenarioByName(name, this);
+						}
+					}
+
+					m_value1080[i] = preview;
+				}
+			}
+
+			m_tombStoneData = LogicDataTables.GetObstacleByName(GetValue("TombStone", 0), this);
+			m_numTombStones = GetIntegerValue("NumTombStones", 0);
+			m_overgrowth = GetBooleanValue("Overgrowth", 0);
+			m_targetingRadius = (GetIntegerValue("TargetingRadius", 0) << 9) / 100;
+			m_targetedProjectileData = LogicDataTables.GetProjectileByName(GetValue("TargetedProjectile", 0), this);
+			m_targetedAgainEffectData = LogicDataTables.GetEffectByName(GetValue("TargetedAgainEffect", 0), this);
+			m_masterAura = GetBooleanValue("MasterAura", 0);
+			m_noClipping = GetBooleanValue("NoClipping", 0);
+			m_value1012 = (GetBooleanValue("ImmunitySiegeMachines", 0) ? 1 : 0) |
+							   (GetBooleanValue("ImmunityOtherCharacters", 0) ? 2 : 0) |
+							   (GetBooleanValue("ImmunityTH_CC", 0) ? 4 : 0) |
+							   (GetBooleanValue("ImmunityStorages", 0) ? 8 : 0) |
+							   (GetBooleanValue("ImmunityWalls", 0) ? 16 : 0) |
+							   (GetBooleanValue("ImmunityOtherBuildings", 0) ? 32 : 0);
+			ParseStatBars();
+		}
+
+		/// <summary>The immunity types (see LogicGameObjectData.GetImmunityType) that this spell does not affect.</summary>
+		public int GetValue1012()
+		{
+			return m_value1012;
+		}
+
+		public override int GetRequiredProductionHouseLevel()
+		{
+			return m_spellForgeLevel;
+		}
+
+		// LogicSpellData::getTotalTime (0x100A85E54).
+		public int GetTotalTime(int upgLevel)
+		{
+			if (m_freezeTimeMS[upgLevel] != 0)
+			{
+				return m_freezeTimeMS[upgLevel];
+			}
+
+			int duration = m_shieldTime[upgLevel] != 0 ? m_shieldTime[upgLevel] : m_immortalTime[upgLevel];
+			return duration + m_timeBetweenHitsMS[upgLevel] * (m_numberOfHits[upgLevel] - 1);
+		}
+
+		public bool IsDamageSpell()
+		{
+			return m_damage[0] > 0 || m_buildingDamagePermil[0] > 0 || m_troopDamagePermil[0] > 0 || m_poisonDamage[0] > 0;
+		}
+
+		/// <summary>v17.360.13 LogicSpellData::hasGraveyardCapability(int)</summary>
+		public bool HasGraveyardCapability(int upgLevel)
+		{
+			return m_graveyardHousing[upgLevel] >= 1 && m_graveyardUnitHousing > 0;
+		}
+
+		/// <summary>v17.360.13 LogicSpellData::isConsideredAttackingSpell (0x100A85F88)</summary>
+		public bool IsConsideredAttackingSpell(int upgLevel, bool graveyard)
+		{
+			return m_damage[0] > 0 || m_buildingDamagePermil[0] > 0 || m_summonTroop[upgLevel] != null || graveyard && HasGraveyardCapability(upgLevel) ||
+				   m_resurrectHitpointPercentage[upgLevel] > 0;
+		}
+
+		public bool GetRandomRadiusAffectsOnlyGfx()
+		{
+			return m_randomRadiusAffectsOnlyGfx;
+		}
+
+		public bool GetPoisonIncreaseSlowly()
+		{
+			return m_poisonIncreaseSlowly;
+		}
+
+		public bool GetPoisonAffectAir()
+		{
+			return m_poisonAffectAir;
+		}
+
+		public bool IsScaleByTownHall()
+		{
+			return m_scaleByTownHall;
+		}
+
+		public bool GetSnapToGrid()
+		{
+			return m_snapToGrid;
+		}
+
+		public bool GetBoostDefenders()
+		{
+			return m_boostDefenders;
+		}
+
+		public bool GetBoostLinkedToPoison()
+		{
+			return m_boostLinkedToPoison;
+		}
+
+		public bool GetScaleDeployEffects()
+		{
+			return m_scaleDeployEffects;
+		}
+
+		public int GetDamage(int upgLevel)
+		{
+			return m_damage[upgLevel];
+		}
+
+		public int GetPauseCombatComponentMs()
+		{
+			return m_pauseCombatComponentMs;
+		}
+
+		public int GetDamageTHPercent()
+		{
+			return m_damageTHPercent;
+		}
+
+		public int GetShrinkReduceSpeedRatio()
+		{
+			return m_shrinkReduceSpeedRatio;
+		}
+
+		public int GetShrinkHitpointsRatio()
+		{
+			return m_shrinkHitpointsRatio;
+		}
+
+		public int GetDeployEffect2Delay()
+		{
+			return m_deployEffect2Delay;
+		}
+
+		public int GetHitTimeMS()
+		{
+			return m_hitTimeMS;
+		}
+
+		public int GetDeployTimeMS()
+		{
+			return m_deployTimeMS;
+		}
+
+		public int GetChargingTimeMS()
+		{
+			return m_chargingTimeMS;
+		}
+
+		public int GetSpellForgeLevel()
+		{
+			return m_spellForgeLevel;
+		}
+
+		public int GetNumObstacles()
+		{
+			return m_numObstacles;
+		}
+
+		public int GetPreferredTargetDamageMod()
+		{
+			return m_preferredTargetDamageMod;
+		}
+
+		public int GetHeroDamageMultiplier()
+		{
+			return m_heroDamageMultiplier;
+		}
+
+		public string GetTargetInfoString()
+		{
+			return m_targetInfoString;
+		}
+
+		public int GetBuildingDamagePermil(int upgLevel)
+		{
+			return m_buildingDamagePermil[upgLevel];
+		}
+
+		public int GetTroopDamagePermil(int upgLevel)
+		{
+			return m_troopDamagePermil[upgLevel];
+		}
+
+		public int GetExecuteHealthPermil(int upgLevel)
+		{
+			return m_executeHealthPermil[upgLevel];
+		}
+
+		public int GetDamagePermilMin(int upgLevel)
+		{
+			return m_damagePermilMin[upgLevel];
+		}
+
+		public int GetPreferredDamagePermilMin(int upgLevel)
+		{
+			return m_preferredDamagePermilMin[upgLevel];
+		}
+
+		public int GetPoisonDamage(int upgLevel)
+		{
+			return m_poisonDamage[upgLevel];
+		}
+
+		public int GetDamageBoostPercent(int upgLevel)
+		{
+			return m_damageBoostPercent[upgLevel];
+		}
+
+		public int GetBuildingDamageBoostPercent(int upgLevel)
+		{
+			return m_buildingDamageBoostPercent[upgLevel];
+		}
+
+		public int GetSpeedBoost(int upgLevel)
+		{
+			return m_speedBoost[upgLevel];
+		}
+
+		public int GetSpeedBoost2(int upgLevel)
+		{
+			return m_speedBoost2[upgLevel];
+		}
+
+		public int GetJumpBoostMS(int upgLevel)
+		{
+			return m_jumpBoostMS[upgLevel];
+		}
+
+		public int GetJumpHousingLimit(int upgLevel)
+		{
+			return m_jumpHousingLimit[upgLevel];
+		}
+
+		public int GetFreezeTimeMS(int upgLevel)
+		{
+			return m_freezeTimeMS[upgLevel];
+		}
+
+		public int GetDuplicateHousing(int upgLevel)
+		{
+			return m_duplicateHousing[upgLevel];
+		}
+
+		public int GetDuplicateLifetime(int upgLevel)
+		{
+			return m_duplicateLifetime[upgLevel];
+		}
+
+		public int GetUnitsToSpawn(int upgLevel, int idx)
+		{
+			return m_unitsToSpawn[upgLevel][idx];
+		}
+
+		public int GetSpawnUpgradeLevel(int upgLevel, int idx)
+		{
+			return m_spawnUpgradeLevel[upgLevel][idx];
+		}
+
+		public int GetSpawnDuration(int upgLevel, int idx)
+		{
+			return m_spawnDuration[upgLevel][idx];
+		}
+
+		public int GetSpawnFirstGroupSize(int upgLevel, int idx)
+		{
+			return m_spawnFirstGroupSize[upgLevel][idx];
+		}
+
+		public int GetStrengthWeight(int upgLevel)
+		{
+			return m_strengthWeight[upgLevel];
+		}
+
+		public int GetRandomRadius(int upgLevel)
+		{
+			return m_randomRadius[upgLevel];
+		}
+
+		public int GetRadius(int upgLevel)
+		{
+			return m_radius[upgLevel];
+		}
+
+		public int GetTimeBetweenHitsMS(int upgLevel)
+		{
+			return m_timeBetweenHitsMS[upgLevel];
+		}
+
+		public int GetMaxUnitsHit(int upgLevel)
+		{
+			return m_maxUnitsHit[upgLevel];
+		}
+
+		public int GetNumberOfHits(int upgLevel)
+		{
+			return m_numberOfHits[upgLevel];
+		}
+
+		public int GetExtraHealthPermil(int upgLevel)
+		{
+			return m_extraHealthPermil[upgLevel];
+		}
+
+		public int GetExtraHealthMin(int upgLevel)
+		{
+			return m_extraHealthMin[upgLevel];
+		}
+
+		public int GetExtraHealthMax(int upgLevel)
+		{
+			return m_extraHealthMax[upgLevel];
+		}
+
+		public int GetShieldProjectileSpeed(int upgLevel)
+		{
+			return m_shieldProjectileSpeed[upgLevel];
+		}
+
+		public int GetShieldProjectileDamageMod(int upgLevel)
+		{
+			return m_shieldProjectileDamageMod[upgLevel];
+		}
+
+		public int GetAttackSpeedBoost(int upgLevel)
+		{
+			return m_attackSpeedBoost[upgLevel];
+		}
+
+		public int GetBoostTimeMS(int upgLevel)
+		{
+			return m_boostTimeMS[upgLevel];
+		}
+
+		public LogicObstacleData GetSpawnObstacle()
+		{
+			return m_spawnObstacle;
+		}
+
+		public LogicEffectData GetPreDeployEffect(int upgLevel)
+		{
+			return m_preDeployEffect[upgLevel];
+		}
+
+		public LogicEffectData GetDeployEffect(int upgLevel)
+		{
+			return m_deployEffect[upgLevel];
+		}
+
+		public LogicEffectData GetEnemyDeployEffect(int upgLevel)
+		{
+			return m_enemyDeployEffect[upgLevel];
+		}
+
+		public LogicEffectData GetDeployEffect2(int upgLevel)
+		{
+			return m_deployEffect2[upgLevel];
+		}
+
+		public LogicEffectData GetChargingEffect(int upgLevel)
+		{
+			return m_chargingEffect[upgLevel];
+		}
+
+		public LogicEffectData GetHitEffect(int upgLevel)
+		{
+			return m_hitEffect[upgLevel];
+		}
+
+		public LogicData GetPreferredTarget()
+		{
+			return m_preferredTarget;
+		}
+
+		public LogicCharacterData GetSummonTroop()
+		{
+			return m_summonTroop[0]?[0];
+		}
+
+		public LogicCharacterData GetSummonTroop(int upgLevel, int idx)
+		{
+			return m_summonTroop[upgLevel][idx];
+		}
+
+		/// <summary>How many different troops the spell summons.</summary>
+		public int GetSummonTroopCount(int upgLevel)
+		{
+			return m_summonTroop[upgLevel] != null ? m_summonTroop[upgLevel].Length : 0;
+		}
+
+		public override int GetCombatItemType()
+		{
+			return 1;
+		}
+
+		public int GetMinDamage(int upgLevel)
+		{
+			return m_minDamage[upgLevel];
+		}
+
+		public LogicEffectData GetInactiveEffect(int upgLevel)
+		{
+			return m_inactiveEffectData[upgLevel];
+		}
+
+		public LogicEffectData GetEndEffect(int upgLevel)
+		{
+			return m_endEffectData[upgLevel];
+		}
+
+		public int GetFreezeOuterTimeMS(int upgLevel)
+		{
+			return m_freezeOuterTimeMS[upgLevel];
+		}
+
+		public int GetImmortalTime(int upgLevel)
+		{
+			return m_immortalTime[upgLevel];
+		}
+
+		public int GetShieldTime(int upgLevel)
+		{
+			return m_shieldTime[upgLevel];
+		}
+
+		public int GetShieldProtectionPercent(int upgLevel)
+		{
+			return m_shieldProtectionPercent[upgLevel];
+		}
+
+		public int GetChangeTeamTime(int upgLevel)
+		{
+			return m_changeTeamTime[upgLevel];
+		}
+
+		public int GetInvisibilityTime(int upgLevel)
+		{
+			return m_invisibilityTime[upgLevel];
+		}
+
+		public int GetStunTimeMS(int upgLevel)
+		{
+			return m_stunTimeMS[upgLevel];
+		}
+
+		public int GetGivenSpecialAbilityLevel(int upgLevel)
+		{
+			return m_givenSpecialAbilityLevel[upgLevel];
+		}
+
+		public int GetTornadoForce(int tier, int upgLevel, bool air)
+		{
+			if (tier <= 0)
+			{
+				return air ? m_tornadoForceAir1[upgLevel] : m_tornadoForce1[upgLevel];
+			}
+
+			switch (tier)
+			{
+				case 1:
+					return air ? m_tornadoForceAir2[upgLevel] : m_tornadoForce2[upgLevel];
+				case 2:
+					return air ? m_tornadoForceAir3[upgLevel] : m_tornadoForce3[upgLevel];
+				case 3:
+					return air ? m_tornadoForceAir4[upgLevel] : m_tornadoForce4[upgLevel];
+				default:
+					return air ? m_tornadoForceAir5[upgLevel] : m_tornadoForce5[upgLevel];
+			}
+		}
+
+		public int GetTornadoRotationSpeed(int upgLevel)
+		{
+			return m_tornadoRotationSpeed[upgLevel];
+		}
+
+		public int GetTornadoSpeedTowardsCenter(int upgLevel)
+		{
+			return m_tornadoSpeedTowardsCenter[upgLevel];
+		}
+
+		public int GetTornadoInnerRadius(int upgLevel)
+		{
+			return m_tornadoInnerRadius[upgLevel];
+		}
+
+		public int GetTornadoInnerForcePercent(int upgLevel)
+		{
+			return m_tornadoInnerForcePercent[upgLevel];
+		}
+
+		public int GetTornadoOuterForcePercent(int upgLevel)
+		{
+			return m_tornadoOuterForcePercent[upgLevel];
+		}
+
+		public int GetRecallHousing(int upgLevel)
+		{
+			return m_recallHousing[upgLevel];
+		}
+
+		public int GetGraveyardHousing(int upgLevel)
+		{
+			return m_graveyardHousing[upgLevel];
+		}
+
+		public int GetGraveyardUnitHousing()
+		{
+			return m_graveyardUnitHousing;
+		}
+
+		public int GetResurrectHitpointPercentage(int upgLevel)
+		{
+			return m_resurrectHitpointPercentage[upgLevel];
+		}
+
+		public int GetConeAngle()
+		{
+			return m_coneAngle;
+		}
+
+		public int GetMinRadius()
+		{
+			return m_minRadius;
+		}
+
+		public int GetFreezePercent()
+		{
+			return m_freezePercent;
+		}
+
+		public bool GetDestroyWalls()
+		{
+			return m_destroyWalls;
+		}
+
+		public bool GetAffectsSiegeMachines()
+		{
+			return m_affectsSiegeMachines;
+		}
+
+		public bool GetHideImmunityVFX()
+		{
+			return m_hideImmunityVFX;
+		}
+
+		public LogicCharacterData GetGraveyardGroundUnit()
+		{
+			return m_graveyardGroundUnitData;
+		}
+
+		public LogicCharacterData GetGraveyardAirUnit()
+		{
+			return m_graveyardAirUnitData;
+		}
+
+		public LogicSpecialAbilityData GetGiveSpecialAbility()
+		{
+			return m_giveSpecialAbilityData;
+		}
+
+		public LogicSpellData GetChainSpell()
+		{
+			return m_chainSpellData;
+		}
+
+		public bool GetUseNoSpawnDelay()
+		{
+			return m_useNoSpawnDelay;
+		}
+
+		public LogicObstacleData GetTombStone()
+		{
+			return m_tombStoneData;
+		}
+
+		public int GetNumTombStones()
+		{
+			return m_numTombStones;
+		}
+
+		public bool GetOvergrowth()
+		{
+			return m_overgrowth;
+		}
+
+		public int GetTargetingRadius()
+		{
+			return m_targetingRadius;
+		}
+
+		public LogicProjectileData GetTargetedProjectile()
+		{
+			return m_targetedProjectileData;
+		}
+
+		public LogicEffectData GetTargetedAgainEffect()
+		{
+			return m_targetedAgainEffectData;
+		}
+
+		public bool GetMasterAura()
+		{
+			return m_masterAura;
+		}
+
+		public bool GetNoClipping()
+		{
+			return m_noClipping;
+		}
+	}
 }

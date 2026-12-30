@@ -1,44 +1,44 @@
-﻿namespace Supercell.Magic.Logic.Calendar
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Titan.Util;
+
+namespace Supercell.Magic.Logic.Calendar
 {
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Titan.Util;
+	public class LogicCalendarUseTroop
+	{
+		private readonly LogicCombatItemData m_data;
+		private readonly LogicArrayList<int> m_parameters;
 
-    public class LogicCalendarUseTroop
-    {
-        private readonly LogicCombatItemData m_data;
-        private readonly LogicArrayList<int> m_parameters;
+		private LogicBoosterData m_boosterData;
 
-        private LogicBoosterData m_boosterData;
+		public LogicCalendarUseTroop(LogicCombatItemData data)
+		{
+			m_data = data;
+			m_parameters = new LogicArrayList<int>();
+		}
 
-        public LogicCalendarUseTroop(LogicCombatItemData data)
-        {
-            this.m_data = data;
-            this.m_parameters = new LogicArrayList<int>();
-        }
+		public LogicCombatItemData GetData()
+		{
+			return m_data;
+		}
 
-        public LogicCombatItemData GetData()
-        {
-            return this.m_data;
-        }
+		public LogicBoosterData GetBooster()
+		{
+			return m_boosterData;
+		}
 
-        public LogicBoosterData GetBooster()
-        {
-            return this.m_boosterData;
-        }
+		public void SetBooster(LogicBoosterData data)
+		{
+			m_boosterData = data;
+		}
 
-        public void SetBooster(LogicBoosterData data)
-        {
-            this.m_boosterData = data;
-        }
+		public void AddParameter(int parameter)
+		{
+			m_parameters.Add(parameter);
+		}
 
-        public void AddParameter(int parameter)
-        {
-            this.m_parameters.Add(parameter);
-        }
-
-        public int GetParameter(int idx)
-        {
-            return this.m_parameters[idx];
-        }
-    }
+		public int GetParameter(int idx)
+		{
+			return m_parameters[idx];
+		}
+	}
 }

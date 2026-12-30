@@ -97,7 +97,7 @@ namespace Supercell.Magic.Logic.Data
 			{
 				case "npc_stars":
 					m_actionType = ACTION_TYPE_NPC_STARS;
-				break;
+					break;
 
 				case "upgrade":
 					m_actionType = ACTION_TYPE_UPGRADE;
@@ -107,11 +107,11 @@ namespace Supercell.Magic.Logic.Data
 					{
 						Debugger.Error("LogicAchievementData - Building data is NULL for upgrade achievement");
 					}
-				break;
+					break;
 
 				case "victory_points":
 					m_actionType = ACTION_TYPE_VICTORY_POINTS;
-				break;
+					break;
 
 				case "unit_unlock":
 					m_actionType = ACTION_TYPE_UNIT_UNLOCK;
@@ -121,15 +121,15 @@ namespace Supercell.Magic.Logic.Data
 					{
 						Debugger.Error("LogicCharacterData - Character data is NULL for unit_unlock achievement");
 					}
-				break;
+					break;
 
 				case "clear_obstacles":
 					m_actionType = ACTION_TYPE_CLEAR_OBSTACLES;
-				break;
+					break;
 
 				case "donate_units":
 					m_actionType = ACTION_TYPE_DONATE_UNITS;
-				break;
+					break;
 
 				case "loot":
 					m_actionType = ACTION_TYPE_LOOT;
@@ -139,7 +139,7 @@ namespace Supercell.Magic.Logic.Data
 					{
 						Debugger.Error("LogicAchievementData - Resource data is NULL for loot achievement");
 					}
-				break;
+					break;
 
 				case "destroy":
 					m_actionType = ACTION_TYPE_DESTROY;
@@ -151,43 +151,43 @@ namespace Supercell.Magic.Logic.Data
 					}
 
 					m_actionDataLevel = LogicMath.Max(GetIntegerValue("ActionDataLevel", 0) - 1, 0);
-				break;
+					break;
 
 				case "win_pvp_attack":
 					m_actionType = ACTION_TYPE_WIN_PVP_ATTACK;
-				break;
+					break;
 
 				case "win_pvp_defense":
 					m_actionType = ACTION_TYPE_WIN_PVP_DEFENSE;
-				break;
+					break;
 
 				case "league":
 					m_actionType = ACTION_TYPE_LEAGUE;
-				break;
+					break;
 
 				case "war_stars":
 					m_actionType = ACTION_TYPE_WAR_STARS;
-				break;
+					break;
 
 				case "war_loot":
 					m_actionType = ACTION_TYPE_WAR_LOOT;
-				break;
+					break;
 
 				case "donate_spells":
 					m_actionType = ACTION_TYPE_DONATE_SPELLS;
-				break;
+					break;
 
 				case "account_bound":
 					m_actionType = ACTION_TYPE_ACCOUNT_BOUND;
-				break;
+					break;
 
 				case "vs_battle_trophies":
 					m_actionType = ACTION_TYPE_VERSUS_BATTLE_TROPHIES;
-				break;
+					break;
 
 				case "gear_up":
 					m_actionType = ACTION_TYPE_GEAR_UP;
-				break;
+					break;
 
 				case "repair_building":
 					m_actionType = ACTION_TYPE_REPAIR_BUILDING;
@@ -197,11 +197,11 @@ namespace Supercell.Magic.Logic.Data
 					{
 						Debugger.Error("LogicAchievementData - Building data is NULL for repair_building achievement");
 					}
-				break;
+					break;
 
 				case "clan_games_points":
 					m_actionType = ACTION_TYPE_CLAN_GAMES_POINTS;
-				break;
+					break;
 
 				case "slay":
 					m_actionType = ACTION_TYPE_SLAY;
@@ -211,43 +211,43 @@ namespace Supercell.Magic.Logic.Data
 					{
 						Debugger.Error("LogicAchievementData - Character data is NULL for slay achievement");
 					}
-				break;
+					break;
 
 				case "league_war_stars":
 					m_actionType = ACTION_TYPE_LEAGUE_WAR_STARS;
-				break;
+					break;
 
 				case "scid_bound":
 					m_actionType = ACTION_TYPE_SCID_BOUND;
-				break;
+					break;
 
 				case "season_challenge_points":
 					m_actionType = ACTION_TYPE_SEASON_CHALLENGE_POINTS;
-				break;
+					break;
 
 				case "activate_super_licence":
 					m_actionType = ACTION_TYPE_ACTIVATE_SUPER_LICENCE;
-				break;
+					break;
 
 				case "donate_sieges":
 					m_actionType = ACTION_TYPE_DONATE_SIEGES;
-				break;
+					break;
 
 				case "capital_donations":
 					m_actionType = ACTION_TYPE_CAPITAL_DONATIONS;
-				break;
+					break;
 
 				case "supercharge":
 					m_actionType = ACTION_TYPE_SUPERCHARGE;
-				break;
+					break;
 
 				case "seasonal_defense":
 					m_actionType = ACTION_TYPE_SEASONAL_DEFENSE;
-				break;
+					break;
 
 				default:
 					m_actionType = -1;
-				break;
+					break;
 			}
 
 			m_achievementLevel = new LogicArrayList<LogicAchievementData>();
@@ -257,7 +257,7 @@ namespace Supercell.Magic.Logic.Data
 
 			for (int i = 0; i < table.GetItemCount(); i++)
 			{
-				LogicAchievementData achievementData = (LogicAchievementData) table.GetItemAt(i);
+				LogicAchievementData achievementData = (LogicAchievementData)table.GetItemAt(i);
 
 				if (achievementData.GetName().Contains(achievementName))
 				{

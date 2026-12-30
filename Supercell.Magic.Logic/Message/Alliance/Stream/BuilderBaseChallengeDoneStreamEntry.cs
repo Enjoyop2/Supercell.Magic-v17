@@ -1,182 +1,182 @@
-﻿namespace Supercell.Magic.Logic.Message.Alliance.Stream
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
+namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public class BuilderBaseChallengeDoneStreamEntry : StreamEntry
+	{
+		private int m_attackState;
+		private int m_stars;
+		private int m_destructionPercentage;
+		private string m_name2;
+		private LogicLong m_replayId;
+		private int m_replayShardId;
+		private int m_majorVersion;
+		private int m_minorVersion;
+		private int m_contentVersion;
+		private string m_value136;
 
-    public class BuilderBaseChallengeDoneStreamEntry : StreamEntry
-    {
-        private int m_attackState;
-        private int m_stars;
-        private int m_destructionPercentage;
-        private string m_name2;
-        private LogicLong m_replayId;
-        private int m_replayShardId;
-        private int m_majorVersion;
-        private int m_minorVersion;
-        private int m_contentVersion;
-        private string m_value136;
+		public BuilderBaseChallengeDoneStreamEntry()
+		{
+			m_name2 = string.Empty;
+		}
 
-        public BuilderBaseChallengeDoneStreamEntry()
-        {
-            this.m_name2 = string.Empty;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
+			m_attackState = stream.ReadInt();
+			m_stars = stream.ReadInt();
+			m_destructionPercentage = stream.ReadInt();
+			m_name2 = stream.ReadStringReference(900000);
 
-            this.m_attackState = stream.ReadInt();
-            this.m_stars = stream.ReadInt();
-            this.m_destructionPercentage = stream.ReadInt();
-            this.m_name2 = stream.ReadStringReference(900000);
+			if (stream.ReadBoolean())
+			{
+				m_replayId = stream.ReadLong();
+				m_replayShardId = stream.ReadInt();
+				m_majorVersion = stream.ReadInt();
+				m_minorVersion = stream.ReadInt();
+				m_contentVersion = stream.ReadInt();
+			}
 
-            if (stream.ReadBoolean())
-            {
-                this.m_replayId = stream.ReadLong();
-                this.m_replayShardId = stream.ReadInt();
-                this.m_majorVersion = stream.ReadInt();
-                this.m_minorVersion = stream.ReadInt();
-                this.m_contentVersion = stream.ReadInt();
-            }
+			m_value136 = stream.ReadString(900000);
+		}
 
-            this.m_value136 = stream.ReadString(900000);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
+			encoder.WriteInt(m_attackState);
+			encoder.WriteInt(m_stars);
+			encoder.WriteInt(m_destructionPercentage);
+			encoder.WriteStringReference(m_name2);
 
-            encoder.WriteInt(this.m_attackState);
-            encoder.WriteInt(this.m_stars);
-            encoder.WriteInt(this.m_destructionPercentage);
-            encoder.WriteStringReference(this.m_name2);
+			if (m_replayId != null)
+			{
+				encoder.WriteBoolean(true);
+				encoder.WriteLong(m_replayId);
+				encoder.WriteInt(m_replayShardId);
+				encoder.WriteInt(m_majorVersion);
+				encoder.WriteInt(m_minorVersion);
+				encoder.WriteInt(m_contentVersion);
+			}
+			else
+			{
+				encoder.WriteBoolean(false);
+			}
 
-            if (this.m_replayId != null)
-            {
-                encoder.WriteBoolean(true);
-                encoder.WriteLong(this.m_replayId);
-                encoder.WriteInt(this.m_replayShardId);
-                encoder.WriteInt(this.m_majorVersion);
-                encoder.WriteInt(this.m_minorVersion);
-                encoder.WriteInt(this.m_contentVersion);
-            }
-            else
-            {
-                encoder.WriteBoolean(false);
-            }
+			encoder.WriteString(m_value136);
+		}
 
-            encoder.WriteString(this.m_value136);
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_attackState = 0;
+			m_stars = 0;
+			m_destructionPercentage = 0;
+			m_name2 = string.Empty;
+			m_replayId = null;
+			m_replayShardId = 0;
+			m_majorVersion = 0;
+			m_minorVersion = 0;
+			m_contentVersion = 0;
+			m_value136 = null;
+		}
 
-            this.m_attackState = 0;
-            this.m_stars = 0;
-            this.m_destructionPercentage = 0;
-            this.m_name2 = string.Empty;
-            this.m_replayId = null;
-            this.m_replayShardId = 0;
-            this.m_majorVersion = 0;
-            this.m_minorVersion = 0;
-            this.m_contentVersion = 0;
-            this.m_value136 = null;
-        }
+		public int GetAttackState()
+		{
+			return m_attackState;
+		}
 
-        public int GetAttackState()
-        {
-            return this.m_attackState;
-        }
+		public void SetAttackState(int value)
+		{
+			m_attackState = value;
+		}
 
-        public void SetAttackState(int value)
-        {
-            this.m_attackState = value;
-        }
+		public int GetStars()
+		{
+			return m_stars;
+		}
 
-        public int GetStars()
-        {
-            return this.m_stars;
-        }
+		public void SetStars(int value)
+		{
+			m_stars = value;
+		}
 
-        public void SetStars(int value)
-        {
-            this.m_stars = value;
-        }
+		public int GetDestructionPercentage()
+		{
+			return m_destructionPercentage;
+		}
 
-        public int GetDestructionPercentage()
-        {
-            return this.m_destructionPercentage;
-        }
+		public void SetDestructionPercentage(int value)
+		{
+			m_destructionPercentage = value;
+		}
 
-        public void SetDestructionPercentage(int value)
-        {
-            this.m_destructionPercentage = value;
-        }
+		public string GetName2()
+		{
+			return m_name2;
+		}
 
-        public string GetName2()
-        {
-            return this.m_name2;
-        }
+		public void SetName2(string value)
+		{
+			m_name2 = value;
+		}
 
-        public void SetName2(string value)
-        {
-            this.m_name2 = value;
-        }
+		public LogicLong GetReplayId()
+		{
+			return m_replayId;
+		}
 
-        public LogicLong GetReplayId()
-        {
-            return this.m_replayId;
-        }
+		public void SetReplayId(LogicLong value)
+		{
+			m_replayId = value;
+		}
 
-        public void SetReplayId(LogicLong value)
-        {
-            this.m_replayId = value;
-        }
+		public int GetReplayShardId()
+		{
+			return m_replayShardId;
+		}
 
-        public int GetReplayShardId()
-        {
-            return this.m_replayShardId;
-        }
+		public void SetReplayShardId(int value)
+		{
+			m_replayShardId = value;
+		}
 
-        public void SetReplayShardId(int value)
-        {
-            this.m_replayShardId = value;
-        }
+		public int GetMajorVersion()
+		{
+			return m_majorVersion;
+		}
 
-        public int GetMajorVersion()
-        {
-            return this.m_majorVersion;
-        }
+		public void SetMajorVersion(int value)
+		{
+			m_majorVersion = value;
+		}
 
-        public void SetMajorVersion(int value)
-        {
-            this.m_majorVersion = value;
-        }
+		public int GetMinorVersion()
+		{
+			return m_minorVersion;
+		}
 
-        public int GetMinorVersion()
-        {
-            return this.m_minorVersion;
-        }
+		public void SetMinorVersion(int value)
+		{
+			m_minorVersion = value;
+		}
 
-        public void SetMinorVersion(int value)
-        {
-            this.m_minorVersion = value;
-        }
+		public int GetContentVersion()
+		{
+			return m_contentVersion;
+		}
 
-        public int GetContentVersion()
-        {
-            return this.m_contentVersion;
-        }
+		public void SetContentVersion(int value)
+		{
+			m_contentVersion = value;
+		}
 
-        public void SetContentVersion(int value)
-        {
-            this.m_contentVersion = value;
-        }
-
-        public override StreamEntryType GetStreamEntryType()
-        {
-            return StreamEntryType.BUILDER_BASE_CHALLENGE_DONE;
-        }
-    }
+		public override StreamEntryType GetStreamEntryType()
+		{
+			return StreamEntryType.BUILDER_BASE_CHALLENGE_DONE;
+		}
+	}
 }

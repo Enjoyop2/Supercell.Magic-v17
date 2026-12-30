@@ -1,259 +1,259 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Home;
+using Supercell.Magic.Logic.Message.Alliance;
+using Supercell.Magic.Titan.Math;
+using Supercell.Magic.Titan.Message;
+
 namespace Supercell.Magic.Logic.Message.Home
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Home;
-    using Supercell.Magic.Logic.Message.Alliance;
-    using Supercell.Magic.Titan.Math;
-    using Supercell.Magic.Titan.Message;
+	public class EnemyHomeDataMessage : PiranhaMessage
+	{
+		public const int MESSAGE_TYPE = 21940;
 
-    public class EnemyHomeDataMessage : PiranhaMessage
-    {
-        public const int MESSAGE_TYPE = 21940;
+		private int m_secondsSinceLastSave;
+		private int m_secondsToLatestMaintenance;
+		private int m_currentTimeInSecondsSinceEpoch;
+		private LogicClientHome m_logicClientHome;
+		private LogicClientAvatar m_ownerLogicClientAvatar;
+		private LogicClientAvatar m_attackerLogicClientAvatar;
+		private int m_attackSource;
+		private int m_layoutType;
+		private LogicLong m_avatarStreamEntryId;
+		private CapitalLoadingContext m_capitalContext;
+		private LogicData m_battleModifierData;
 
-        private int m_secondsSinceLastSave;
-        private int m_secondsToLatestMaintenance;
-        private int m_currentTimeInSecondsSinceEpoch;
-        private LogicClientHome m_logicClientHome;
-        private LogicClientAvatar m_ownerLogicClientAvatar;
-        private LogicClientAvatar m_attackerLogicClientAvatar;
-        private int m_attackSource;
-        private int m_layoutType;
-        private LogicLong m_avatarStreamEntryId;
-        private CapitalLoadingContext m_capitalContext;
-        private LogicData m_battleModifierData;
+		public EnemyHomeDataMessage() : this(0)
+		{
+			// EnemyHomeDataMessage.
+		}
 
-        public EnemyHomeDataMessage() : this(0)
-        {
-            // EnemyHomeDataMessage.
-        }
+		public EnemyHomeDataMessage(short messageVersion) : base(messageVersion)
+		{
+			m_secondsToLatestMaintenance = -1;
+			m_currentTimeInSecondsSinceEpoch = -1;
+			m_attackSource = -1;
+		}
 
-        public EnemyHomeDataMessage(short messageVersion) : base(messageVersion)
-        {
-            this.m_secondsToLatestMaintenance = -1;
-            this.m_currentTimeInSecondsSinceEpoch = -1;
-            this.m_attackSource = -1;
-        }
+		public override void Decode()
+		{
+			base.Decode();
 
-        public override void Decode()
-        {
-            base.Decode();
+			m_secondsSinceLastSave = m_stream.ReadInt();
+			m_secondsToLatestMaintenance = m_stream.ReadInt();
+			m_currentTimeInSecondsSinceEpoch = m_stream.ReadInt();
 
-            this.m_secondsSinceLastSave = this.m_stream.ReadInt();
-            this.m_secondsToLatestMaintenance = this.m_stream.ReadInt();
-            this.m_currentTimeInSecondsSinceEpoch = this.m_stream.ReadInt();
+			m_logicClientHome = new LogicClientHome();
+			m_logicClientHome.Decode(m_stream);
 
-            this.m_logicClientHome = new LogicClientHome();
-            this.m_logicClientHome.Decode(this.m_stream);
+			m_ownerLogicClientAvatar = new LogicClientAvatar();
+			m_ownerLogicClientAvatar.Decode(m_stream);
 
-            this.m_ownerLogicClientAvatar = new LogicClientAvatar();
-            this.m_ownerLogicClientAvatar.Decode(this.m_stream);
+			m_attackerLogicClientAvatar = new LogicClientAvatar();
+			m_attackerLogicClientAvatar.Decode(m_stream);
 
-            this.m_attackerLogicClientAvatar = new LogicClientAvatar();
-            this.m_attackerLogicClientAvatar.Decode(this.m_stream);
+			m_attackSource = m_stream.ReadInt();
+			m_layoutType = m_stream.ReadInt();
 
-            this.m_attackSource = this.m_stream.ReadInt();
-            this.m_layoutType = this.m_stream.ReadInt();
+			if (m_stream.ReadBoolean())
+			{
+				m_avatarStreamEntryId = m_stream.ReadLong();
+			}
 
-            if (this.m_stream.ReadBoolean())
-            {
-                this.m_avatarStreamEntryId = this.m_stream.ReadLong();
-            }
+			if (m_stream.ReadBoolean())
+			{
+				m_capitalContext = new CapitalLoadingContext();
+				m_capitalContext.Decode(m_stream);
+			}
 
-            if (this.m_stream.ReadBoolean())
-            {
-                this.m_capitalContext = new CapitalLoadingContext();
-                this.m_capitalContext.Decode(this.m_stream);
-            }
+			if (!m_stream.IsAtEnd())
+			{
+				m_battleModifierData = ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.BATTLE_MODIFIER);
+			}
+		}
 
-            if (!this.m_stream.IsAtEnd())
-            {
-                this.m_battleModifierData = ByteStreamHelper.ReadDataReference(this.m_stream, LogicDataType.BATTLE_MODIFIER);
-            }
-        }
+		public override void Encode()
+		{
+			base.Encode();
 
-        public override void Encode()
-        {
-            base.Encode();
+			m_stream.WriteInt(m_secondsSinceLastSave);
+			m_stream.WriteInt(m_secondsToLatestMaintenance);
+			m_stream.WriteInt(m_currentTimeInSecondsSinceEpoch);
+			m_logicClientHome.Encode(m_stream);
+			m_ownerLogicClientAvatar.Encode(m_stream);
+			m_attackerLogicClientAvatar.Encode(m_stream);
+			m_stream.WriteInt(m_attackSource);
+			m_stream.WriteInt(m_layoutType);
 
-            this.m_stream.WriteInt(this.m_secondsSinceLastSave);
-            this.m_stream.WriteInt(this.m_secondsToLatestMaintenance);
-            this.m_stream.WriteInt(this.m_currentTimeInSecondsSinceEpoch);
-            this.m_logicClientHome.Encode(this.m_stream);
-            this.m_ownerLogicClientAvatar.Encode(this.m_stream);
-            this.m_attackerLogicClientAvatar.Encode(this.m_stream);
-            this.m_stream.WriteInt(this.m_attackSource);
-            this.m_stream.WriteInt(this.m_layoutType);
+			if (m_avatarStreamEntryId != null)
+			{
+				m_stream.WriteBoolean(true);
+				m_stream.WriteLong(m_avatarStreamEntryId);
+			}
+			else
+			{
+				m_stream.WriteBoolean(false);
+			}
 
-            if (this.m_avatarStreamEntryId != null)
-            {
-                this.m_stream.WriteBoolean(true);
-                this.m_stream.WriteLong(this.m_avatarStreamEntryId);
-            }
-            else
-            {
-                this.m_stream.WriteBoolean(false);
-            }
+			if (m_capitalContext != null)
+			{
+				m_stream.WriteBoolean(true);
+				m_capitalContext.Encode(m_stream);
+			}
+			else
+			{
+				m_stream.WriteBoolean(false);
+			}
 
-            if (this.m_capitalContext != null)
-            {
-                this.m_stream.WriteBoolean(true);
-                this.m_capitalContext.Encode(this.m_stream);
-            }
-            else
-            {
-                this.m_stream.WriteBoolean(false);
-            }
+			ByteStreamHelper.WriteDataReference(m_stream, m_battleModifierData);
+		}
 
-            ByteStreamHelper.WriteDataReference(this.m_stream, this.m_battleModifierData);
-        }
+		public override short GetMessageType()
+		{
+			return EnemyHomeDataMessage.MESSAGE_TYPE;
+		}
 
-        public override short GetMessageType()
-        {
-            return EnemyHomeDataMessage.MESSAGE_TYPE;
-        }
+		public override int GetServiceNodeType()
+		{
+			return 10;
+		}
 
-        public override int GetServiceNodeType()
-        {
-            return 10;
-        }
+		public override void Destruct()
+		{
+			base.Destruct();
 
-        public override void Destruct()
-        {
-            base.Destruct();
+			m_secondsSinceLastSave = 0;
+			m_secondsToLatestMaintenance = -1;
+			m_currentTimeInSecondsSinceEpoch = -1;
+			m_logicClientHome = null;
+			m_ownerLogicClientAvatar = null;
+			m_attackerLogicClientAvatar = null;
+			m_attackSource = -1;
+			m_layoutType = 0;
+			m_avatarStreamEntryId = null;
+			m_capitalContext = null;
+			m_battleModifierData = null;
+		}
 
-            this.m_secondsSinceLastSave = 0;
-            this.m_secondsToLatestMaintenance = -1;
-            this.m_currentTimeInSecondsSinceEpoch = -1;
-            this.m_logicClientHome = null;
-            this.m_ownerLogicClientAvatar = null;
-            this.m_attackerLogicClientAvatar = null;
-            this.m_attackSource = -1;
-            this.m_layoutType = 0;
-            this.m_avatarStreamEntryId = null;
-            this.m_capitalContext = null;
-            this.m_battleModifierData = null;
-        }
+		public int GetSecondsSinceLastSave()
+		{
+			return m_secondsSinceLastSave;
+		}
 
-        public int GetSecondsSinceLastSave()
-        {
-            return this.m_secondsSinceLastSave;
-        }
+		public void SetSecondsSinceLastSave(int value)
+		{
+			m_secondsSinceLastSave = value;
+		}
 
-        public void SetSecondsSinceLastSave(int value)
-        {
-            this.m_secondsSinceLastSave = value;
-        }
+		public int GetSecondsToLatestMaintenance()
+		{
+			return m_secondsToLatestMaintenance;
+		}
 
-        public int GetSecondsToLatestMaintenance()
-        {
-            return this.m_secondsToLatestMaintenance;
-        }
+		public void SetSecondsToLatestMaintenance(int value)
+		{
+			m_secondsToLatestMaintenance = value;
+		}
 
-        public void SetSecondsToLatestMaintenance(int value)
-        {
-            this.m_secondsToLatestMaintenance = value;
-        }
+		public int GetCurrentTimeInSecondsSinceEpoch()
+		{
+			return m_currentTimeInSecondsSinceEpoch;
+		}
 
-        public int GetCurrentTimeInSecondsSinceEpoch()
-        {
-            return this.m_currentTimeInSecondsSinceEpoch;
-        }
+		public void SetCurrentTimeInSecondsSinceEpoch(int value)
+		{
+			m_currentTimeInSecondsSinceEpoch = value;
+		}
 
-        public void SetCurrentTimeInSecondsSinceEpoch(int value)
-        {
-            this.m_currentTimeInSecondsSinceEpoch = value;
-        }
+		public LogicClientHome RemoveLogicClientHome()
+		{
+			LogicClientHome tmp = m_logicClientHome;
+			m_logicClientHome = null;
+			return tmp;
+		}
 
-        public LogicClientHome RemoveLogicClientHome()
-        {
-            LogicClientHome tmp = this.m_logicClientHome;
-            this.m_logicClientHome = null;
-            return tmp;
-        }
+		public void SetLogicClientHome(LogicClientHome value)
+		{
+			m_logicClientHome = value;
+		}
 
-        public void SetLogicClientHome(LogicClientHome value)
-        {
-            this.m_logicClientHome = value;
-        }
+		public LogicClientAvatar RemoveOwnerLogicClientAvatar()
+		{
+			LogicClientAvatar tmp = m_ownerLogicClientAvatar;
+			m_ownerLogicClientAvatar = null;
+			return tmp;
+		}
 
-        public LogicClientAvatar RemoveOwnerLogicClientAvatar()
-        {
-            LogicClientAvatar tmp = this.m_ownerLogicClientAvatar;
-            this.m_ownerLogicClientAvatar = null;
-            return tmp;
-        }
+		public void SetOwnerLogicClientAvatar(LogicClientAvatar value)
+		{
+			m_ownerLogicClientAvatar = value;
+		}
 
-        public void SetOwnerLogicClientAvatar(LogicClientAvatar value)
-        {
-            this.m_ownerLogicClientAvatar = value;
-        }
+		public LogicClientAvatar RemoveAttackerLogicClientAvatar()
+		{
+			LogicClientAvatar tmp = m_attackerLogicClientAvatar;
+			m_attackerLogicClientAvatar = null;
+			return tmp;
+		}
 
-        public LogicClientAvatar RemoveAttackerLogicClientAvatar()
-        {
-            LogicClientAvatar tmp = this.m_attackerLogicClientAvatar;
-            this.m_attackerLogicClientAvatar = null;
-            return tmp;
-        }
+		public void SetAttackerLogicClientAvatar(LogicClientAvatar value)
+		{
+			m_attackerLogicClientAvatar = value;
+		}
 
-        public void SetAttackerLogicClientAvatar(LogicClientAvatar value)
-        {
-            this.m_attackerLogicClientAvatar = value;
-        }
+		public int GetAttackSource()
+		{
+			return m_attackSource;
+		}
 
-        public int GetAttackSource()
-        {
-            return this.m_attackSource;
-        }
+		public void SetAttackSource(int value)
+		{
+			m_attackSource = value;
+		}
 
-        public void SetAttackSource(int value)
-        {
-            this.m_attackSource = value;
-        }
+		public int GetLayoutType()
+		{
+			return m_layoutType;
+		}
 
-        public int GetLayoutType()
-        {
-            return this.m_layoutType;
-        }
+		public void SetLayoutType(int value)
+		{
+			m_layoutType = value;
+		}
 
-        public void SetLayoutType(int value)
-        {
-            this.m_layoutType = value;
-        }
+		public LogicLong RemoveAvatarStreamEntryId()
+		{
+			LogicLong tmp = m_avatarStreamEntryId;
+			m_avatarStreamEntryId = null;
+			return tmp;
+		}
 
-        public LogicLong RemoveAvatarStreamEntryId()
-        {
-            LogicLong tmp = this.m_avatarStreamEntryId;
-            this.m_avatarStreamEntryId = null;
-            return tmp;
-        }
+		public void SetAvatarStreamEntryId(LogicLong value)
+		{
+			m_avatarStreamEntryId = value;
+		}
 
-        public void SetAvatarStreamEntryId(LogicLong value)
-        {
-            this.m_avatarStreamEntryId = value;
-        }
+		public CapitalLoadingContext RemoveCapitalContext()
+		{
+			CapitalLoadingContext tmp = m_capitalContext;
+			m_capitalContext = null;
+			return tmp;
+		}
 
-        public CapitalLoadingContext RemoveCapitalContext()
-        {
-            CapitalLoadingContext tmp = this.m_capitalContext;
-            this.m_capitalContext = null;
-            return tmp;
-        }
+		public void SetCapitalContext(CapitalLoadingContext value)
+		{
+			m_capitalContext = value;
+		}
 
-        public void SetCapitalContext(CapitalLoadingContext value)
-        {
-            this.m_capitalContext = value;
-        }
+		public LogicData GetBattleModifierData()
+		{
+			return m_battleModifierData;
+		}
 
-        public LogicData GetBattleModifierData()
-        {
-            return this.m_battleModifierData;
-        }
-
-        public void SetBattleModifierData(LogicData value)
-        {
-            this.m_battleModifierData = value;
-        }
-    }
+		public void SetBattleModifierData(LogicData value)
+		{
+			m_battleModifierData = value;
+		}
+	}
 }

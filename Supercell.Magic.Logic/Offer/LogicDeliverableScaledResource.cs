@@ -1,130 +1,130 @@
-﻿namespace Supercell.Magic.Logic.Offer
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Helper;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Debug;
+using Supercell.Magic.Titan.Json;
+
+namespace Supercell.Magic.Logic.Offer
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Helper;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Debug;
-    using Supercell.Magic.Titan.Json;
+	public class LogicDeliverableScaledResource : LogicDeliverable
+	{
+		private LogicResourceData m_scaledResourceData;
+		private int m_scaledResourceMultiplier;
 
-    public class LogicDeliverableScaledResource : LogicDeliverable
-    {
-        private LogicResourceData m_scaledResourceData;
-        private int m_scaledResourceMultiplier;
+		public override void Destruct()
+		{
+			base.Destruct();
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-        }
+		public override void Decode(ByteStream stream)
+		{
+			base.Decode(stream);
+			m_scaledResourceMultiplier = stream.ReadVInt();
+			m_scaledResourceData = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            base.Decode(stream);
-            this.m_scaledResourceMultiplier = stream.ReadVInt();
-            this.m_scaledResourceData = (LogicResourceData) ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			base.Encode(encoder);
+			encoder.WriteVInt(m_scaledResourceMultiplier);
+			ByteStreamHelper.WriteDataReference(encoder, m_scaledResourceData);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            base.Encode(encoder);
-            encoder.WriteVInt(this.m_scaledResourceMultiplier);
-            ByteStreamHelper.WriteDataReference(encoder, this.m_scaledResourceData);
-        }
+		public override void WriteToJSON(LogicJSONObject jsonObject)
+		{
+			base.WriteToJSON(jsonObject);
 
-        public override void WriteToJSON(LogicJSONObject jsonObject)
-        {
-            base.WriteToJSON(jsonObject);
+			LogicJSONHelper.SetLogicData(jsonObject, "scaledResource", m_scaledResourceData);
+			jsonObject.Put("scaledResourceMultiplier", new LogicJSONNumber(m_scaledResourceMultiplier));
+		}
 
-            LogicJSONHelper.SetLogicData(jsonObject, "scaledResource", this.m_scaledResourceData);
-            jsonObject.Put("scaledResourceMultiplier", new LogicJSONNumber(this.m_scaledResourceMultiplier));
-        }
+		public override void ReadFromJSON(LogicJSONObject jsonObject)
+		{
+			base.ReadFromJSON(jsonObject);
 
-        public override void ReadFromJSON(LogicJSONObject jsonObject)
-        {
-            base.ReadFromJSON(jsonObject);
+			m_scaledResourceData = (LogicResourceData)LogicJSONHelper.GetLogicData(jsonObject, "scaledResource");
+			m_scaledResourceMultiplier = LogicJSONHelper.GetInt(jsonObject, "scaledResourceMultiplier");
+		}
 
-            this.m_scaledResourceData = (LogicResourceData) LogicJSONHelper.GetLogicData(jsonObject, "scaledResource");
-            this.m_scaledResourceMultiplier = LogicJSONHelper.GetInt(jsonObject, "scaledResourceMultiplier");
-        }
+		public override int GetDeliverableType()
+		{
+			return 7;
+		}
 
-        public override int GetDeliverableType()
-        {
-            return 7;
-        }
+		public override bool Deliver(LogicLevel level)
+		{
+			if (IsRevoke())
+			{
+				return true;
+			}
 
-        public override bool Deliver(LogicLevel level)
-        {
-            if (this.IsRevoke())
-            {
-                return true;
-            }
+			LogicAvatar avatar = level.GetHomeOwnerAvatar();
+			int count = avatar.GetResourceCount(m_scaledResourceData) + m_scaledResourceMultiplier;
 
-            LogicAvatar avatar = level.GetHomeOwnerAvatar();
-            int count = avatar.GetResourceCount(this.m_scaledResourceData) + this.m_scaledResourceMultiplier;
+			avatar.SetResourceCount(m_scaledResourceData, count);
+			avatar.GetChangeListener().CommodityCountChanged(0, m_scaledResourceData, count);
 
-            avatar.SetResourceCount(this.m_scaledResourceData, count);
-            avatar.GetChangeListener().CommodityCountChanged(0, this.m_scaledResourceData, count);
+			return true;
+		}
 
-            return true;
-        }
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
+		{
+			LogicAvatar avatar = level.GetHomeOwnerAvatar();
+			return !checkLimits || avatar.GetResourceCount(m_scaledResourceData) + m_scaledResourceMultiplier <= avatar.GetResourceCap(m_scaledResourceData);
+		}
 
-        public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-        {
-            LogicAvatar avatar = level.GetHomeOwnerAvatar();
-            return !checkLimits || avatar.GetResourceCount(this.m_scaledResourceData) + this.m_scaledResourceMultiplier <= avatar.GetResourceCap(this.m_scaledResourceData);
-        }
+		public override LogicDeliverable CloneFinal(LogicClientAvatar avatar)
+		{
+			LogicTownhallLevelData townHallLevelData = LogicDataTables.GetTownHallLevel(avatar.GetTownHallLevel());
+			LogicTownhallLevelData builderHallLevelData = LogicDataTables.GetTownHallLevel(avatar.GetVillage2TownHallLevel());
+			LogicDeliverableResource resource = new LogicDeliverableResource();
+			int packAmount = 0;
 
-        public override LogicDeliverable CloneFinal(LogicClientAvatar avatar)
-        {
-            LogicTownhallLevelData townHallLevelData = LogicDataTables.GetTownHallLevel(avatar.GetTownHallLevel());
-            LogicTownhallLevelData builderHallLevelData = LogicDataTables.GetTownHallLevel(avatar.GetVillage2TownHallLevel());
-            LogicDeliverableResource resource = new LogicDeliverableResource();
-            int packAmount = 0;
+			if (m_scaledResourceData == LogicDataTables.GetGoldData())
+				packAmount = townHallLevelData.GetPackGold();
+			else if (m_scaledResourceData == LogicDataTables.GetElixirData())
+				packAmount = townHallLevelData.GetPackElixir();
+			else if (m_scaledResourceData == LogicDataTables.GetDarkElixirData())
+				packAmount = townHallLevelData.GetPackDarkElixir();
+			else if (m_scaledResourceData == LogicDataTables.GetGold2Data())
+				packAmount = builderHallLevelData.GetPackGold2();
+			else if (m_scaledResourceData == LogicDataTables.GetElixir2Data())
+				packAmount = builderHallLevelData.GetPackElixir2();
+			else
+				Debugger.Error("Resource cannot be scaled!");
 
-            if (this.m_scaledResourceData == LogicDataTables.GetGoldData())
-                packAmount = townHallLevelData.GetPackGold();
-            else if (this.m_scaledResourceData == LogicDataTables.GetElixirData())
-                packAmount = townHallLevelData.GetPackElixir();
-            else if (this.m_scaledResourceData == LogicDataTables.GetDarkElixirData())
-                packAmount = townHallLevelData.GetPackDarkElixir();
-            else if (this.m_scaledResourceData == LogicDataTables.GetGold2Data())
-                packAmount = builderHallLevelData.GetPackGold2();
-            else if (this.m_scaledResourceData == LogicDataTables.GetElixir2Data())
-                packAmount = builderHallLevelData.GetPackElixir2();
-            else
-                Debugger.Error("Resource cannot be scaled!");
+			resource.SetResourceData(m_scaledResourceData);
+			resource.SetResourceAmount(m_scaledResourceMultiplier * packAmount / 100);
+			resource.SetRevoke(IsRevoke());
 
-            resource.SetResourceData(this.m_scaledResourceData);
-            resource.SetResourceAmount(this.m_scaledResourceMultiplier * packAmount / 100);
-            resource.SetRevoke(this.IsRevoke());
+			return resource;
+		}
 
-            return resource;
-        }
+		public override LogicData GetData()
+		{
+			return m_scaledResourceData;
+		}
 
-        public override LogicData GetData()
-        {
-            return this.m_scaledResourceData;
-        }
+		public LogicResourceData GetScaledResourceData()
+		{
+			return m_scaledResourceData;
+		}
 
-        public LogicResourceData GetScaledResourceData()
-        {
-            return this.m_scaledResourceData;
-        }
+		public void SetScaledResourceData(LogicResourceData data)
+		{
+			m_scaledResourceData = data;
+		}
 
-        public void SetScaledResourceData(LogicResourceData data)
-        {
-            this.m_scaledResourceData = data;
-        }
+		public int GetScaledResourceMultiplier()
+		{
+			return m_scaledResourceMultiplier;
+		}
 
-        public int GetScaledResourceMultiplier()
-        {
-            return this.m_scaledResourceMultiplier;
-        }
-
-        public void SetScaledResourceMultiplier(int value)
-        {
-            this.m_scaledResourceMultiplier = value;
-        }
-    }
+		public void SetScaledResourceMultiplier(int value)
+		{
+			m_scaledResourceMultiplier = value;
+		}
+	}
 }

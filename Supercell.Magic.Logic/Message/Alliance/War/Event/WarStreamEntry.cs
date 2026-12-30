@@ -1,53 +1,53 @@
-﻿namespace Supercell.Magic.Logic.Message.Alliance.War.Event
+using Supercell.Magic.Titan.DataStream;
+using Supercell.Magic.Titan.Math;
+
+namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 {
-    using Supercell.Magic.Titan.DataStream;
-    using Supercell.Magic.Titan.Math;
+	public abstract class WarStreamEntry
+	{
+		public const int WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT = 1;
 
-    public abstract class WarStreamEntry
-    {
-        public const int WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT = 1;
+		private LogicLong m_id;
+		private int m_timeUntilWarEndSeconds;
 
-        private LogicLong m_id;
-        private int m_timeUntilWarEndSeconds;
+		public virtual void Decode(ByteStream stream)
+		{
+			m_id = stream.ReadLong();
+			m_timeUntilWarEndSeconds = stream.ReadInt();
+		}
 
-        public virtual void Decode(ByteStream stream)
-        {
-            this.m_id = stream.ReadLong();
-            this.m_timeUntilWarEndSeconds = stream.ReadInt();
-        }
+		public virtual void Encode(ByteStream stream)
+		{
+			stream.WriteLong(m_id);
+			stream.WriteInt(m_timeUntilWarEndSeconds);
+		}
 
-        public virtual void Encode(ByteStream stream)
-        {
-            stream.WriteLong(this.m_id);
-            stream.WriteInt(this.m_timeUntilWarEndSeconds);
-        }
+		public virtual void Destruct()
+		{
+			m_id = null;
+			m_timeUntilWarEndSeconds = 0;
+		}
 
-        public virtual void Destruct()
-        {
-            this.m_id = null;
-            this.m_timeUntilWarEndSeconds = 0;
-        }
+		public LogicLong GetId()
+		{
+			return m_id;
+		}
 
-        public LogicLong GetId()
-        {
-            return this.m_id;
-        }
+		public void SetId(LogicLong value)
+		{
+			m_id = value;
+		}
 
-        public void SetId(LogicLong value)
-        {
-            this.m_id = value;
-        }
+		public int GetTimeUntilWarEndSeconds()
+		{
+			return m_timeUntilWarEndSeconds;
+		}
 
-        public int GetTimeUntilWarEndSeconds()
-        {
-            return this.m_timeUntilWarEndSeconds;
-        }
+		public void SetTimeUntilWarEndSeconds(int value)
+		{
+			m_timeUntilWarEndSeconds = value;
+		}
 
-        public void SetTimeUntilWarEndSeconds(int value)
-        {
-            this.m_timeUntilWarEndSeconds = value;
-        }
-
-        public abstract int GetWarStreamEntryType();
-    }
+		public abstract int GetWarStreamEntryType();
+	}
 }

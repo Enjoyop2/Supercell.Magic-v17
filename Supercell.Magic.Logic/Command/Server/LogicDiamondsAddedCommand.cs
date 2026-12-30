@@ -1,161 +1,161 @@
+using Supercell.Magic.Logic.Avatar;
+using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Logic.Level;
+using Supercell.Magic.Titan.DataStream;
+
 namespace Supercell.Magic.Logic.Command.Server
 {
-    using Supercell.Magic.Logic.Avatar;
-    using Supercell.Magic.Logic.Data;
-    using Supercell.Magic.Logic.Level;
-    using Supercell.Magic.Titan.DataStream;
+	public class LogicDiamondsAddedCommand : LogicServerCommand
+	{
+		private bool m_freeDiamonds;
+		private bool m_bundlePackage;
+		// Game.i64 only hands the "unused" fields, named by their offset, to an avatar listener that ignores them.
+		private bool m_unused96;
 
-    public class LogicDiamondsAddedCommand : LogicServerCommand
-    {
-        private bool m_freeDiamonds;
-        private bool m_bundlePackage;
-        // Game.i64 only hands the "unused" fields, named by their offset, to an avatar listener that ignores them.
-        private bool m_unused96;
+		private int m_source;
+		private int m_diamondsCount;
+		private int m_billingPackageId;
+		private int m_unused48;
+		private int m_unused52;
+		private int m_unused56;
+		private int m_unused80;
+		private int m_totalSpend;
+		private int m_unused88;
+		private int m_totalSpendScid;
 
-        private int m_source;
-        private int m_diamondsCount;
-        private int m_billingPackageId;
-        private int m_unused48;
-        private int m_unused52;
-        private int m_unused56;
-        private int m_unused80;
-        private int m_totalSpend;
-        private int m_unused88;
-        private int m_totalSpendScid;
+		private long m_unused104;
 
-        private long m_unused104;
+		private string m_transactionId;
+		private string m_unused64;
 
-        private string m_transactionId;
-        private string m_unused64;
+		public void SetData(bool free, int diamondCount, int billingPackage, bool bundlePackage, int source, string transactionId)
+		{
+			m_freeDiamonds = free;
+			m_diamondsCount = diamondCount;
+			m_billingPackageId = billingPackage;
+			m_bundlePackage = bundlePackage;
+			m_source = source;
+			m_transactionId = transactionId;
+		}
 
-        public void SetData(bool free, int diamondCount, int billingPackage, bool bundlePackage, int source, string transactionId)
-        {
-            this.m_freeDiamonds = free;
-            this.m_diamondsCount = diamondCount;
-            this.m_billingPackageId = billingPackage;
-            this.m_bundlePackage = bundlePackage;
-            this.m_source = source;
-            this.m_transactionId = transactionId;
-        }
+		public bool GetFreeDiamonds() => m_freeDiamonds;
+		public string GetTransactionId() => m_transactionId;
+		public int GetTotalSpend() => m_totalSpend;
+		public int GetTotalSpendScid() => m_totalSpendScid;
+		public void SetTotalSpend(int value) => m_totalSpend = value;
+		public void SetTotalSpendScid(int value) => m_totalSpendScid = value;
 
-        public bool GetFreeDiamonds() => this.m_freeDiamonds;
-        public string GetTransactionId() => this.m_transactionId;
-        public int GetTotalSpend() => this.m_totalSpend;
-        public int GetTotalSpendScid() => this.m_totalSpendScid;
-        public void SetTotalSpend(int value) => this.m_totalSpend = value;
-        public void SetTotalSpendScid(int value) => this.m_totalSpendScid = value;
+		public override void Destruct()
+		{
+			base.Destruct();
+			m_transactionId = null;
+		}
 
-        public override void Destruct()
-        {
-            base.Destruct();
-            this.m_transactionId = null;
-        }
+		public override void Decode(ByteStream stream)
+		{
+			m_source = stream.ReadVInt();
+			m_freeDiamonds = stream.ReadBoolean();
+			m_diamondsCount = stream.ReadInt();
+			m_billingPackageId = stream.ReadInt();
+			m_bundlePackage = stream.ReadBoolean();
+			m_transactionId = stream.ReadString(900000);
+			m_unused48 = stream.ReadVInt();
+			m_unused52 = stream.ReadVInt();
+			m_unused56 = stream.ReadVInt();
+			m_unused64 = stream.ReadStringReference(900000);
+			m_unused80 = stream.ReadVInt();
+			m_totalSpend = stream.ReadVInt();
+			m_unused88 = stream.ReadVInt();
+			m_totalSpendScid = stream.ReadVInt();
+			m_unused96 = stream.ReadBoolean();
+			m_unused104 = stream.ReadLongLong();
+			base.Decode(stream);
+		}
 
-        public override void Decode(ByteStream stream)
-        {
-            this.m_source = stream.ReadVInt();
-            this.m_freeDiamonds = stream.ReadBoolean();
-            this.m_diamondsCount = stream.ReadInt();
-            this.m_billingPackageId = stream.ReadInt();
-            this.m_bundlePackage = stream.ReadBoolean();
-            this.m_transactionId = stream.ReadString(900000);
-            this.m_unused48 = stream.ReadVInt();
-            this.m_unused52 = stream.ReadVInt();
-            this.m_unused56 = stream.ReadVInt();
-            this.m_unused64 = stream.ReadStringReference(900000);
-            this.m_unused80 = stream.ReadVInt();
-            this.m_totalSpend = stream.ReadVInt();
-            this.m_unused88 = stream.ReadVInt();
-            this.m_totalSpendScid = stream.ReadVInt();
-            this.m_unused96 = stream.ReadBoolean();
-            this.m_unused104 = stream.ReadLongLong();
-            base.Decode(stream);
-        }
+		public override void Encode(ChecksumEncoder encoder)
+		{
+			encoder.WriteVInt(m_source);
+			encoder.WriteBoolean(m_freeDiamonds);
+			encoder.WriteInt(m_diamondsCount);
+			encoder.WriteInt(m_billingPackageId);
+			encoder.WriteBoolean(m_bundlePackage);
+			encoder.WriteString(m_transactionId);
+			encoder.WriteVInt(m_unused48);
+			encoder.WriteVInt(m_unused52);
+			encoder.WriteVInt(m_unused56);
+			encoder.WriteStringReference(m_unused64 ?? string.Empty);
+			encoder.WriteVInt(m_unused80);
+			encoder.WriteVInt(m_totalSpend);
+			encoder.WriteVInt(m_unused88);
+			encoder.WriteVInt(m_totalSpendScid);
+			encoder.WriteBoolean(m_unused96);
+			encoder.WriteLongLong(m_unused104);
+			base.Encode(encoder);
+		}
 
-        public override void Encode(ChecksumEncoder encoder)
-        {
-            encoder.WriteVInt(this.m_source);
-            encoder.WriteBoolean(this.m_freeDiamonds);
-            encoder.WriteInt(this.m_diamondsCount);
-            encoder.WriteInt(this.m_billingPackageId);
-            encoder.WriteBoolean(this.m_bundlePackage);
-            encoder.WriteString(this.m_transactionId);
-            encoder.WriteVInt(this.m_unused48);
-            encoder.WriteVInt(this.m_unused52);
-            encoder.WriteVInt(this.m_unused56);
-            encoder.WriteStringReference(this.m_unused64 ?? string.Empty);
-            encoder.WriteVInt(this.m_unused80);
-            encoder.WriteVInt(this.m_totalSpend);
-            encoder.WriteVInt(this.m_unused88);
-            encoder.WriteVInt(this.m_totalSpendScid);
-            encoder.WriteBoolean(this.m_unused96);
-            encoder.WriteLongLong(this.m_unused104);
-            base.Encode(encoder);
-        }
+		public override int Execute(LogicLevel level)
+		{
+			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-        public override int Execute(LogicLevel level)
-        {
-            LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
+			if (playerAvatar != null)
+			{
+				playerAvatar.SetDiamonds(playerAvatar.GetDiamonds() + m_diamondsCount);
+				playerAvatar.GetChangeListener().FreeDiamondsAdded(m_diamondsCount, 0);
 
-            if (playerAvatar != null)
-            {
-                playerAvatar.SetDiamonds(playerAvatar.GetDiamonds() + this.m_diamondsCount);
-                playerAvatar.GetChangeListener().FreeDiamondsAdded(this.m_diamondsCount, 0);
+				if (m_freeDiamonds)
+				{
+					int freeDiamonds = playerAvatar.GetFreeDiamonds();
 
-                if (this.m_freeDiamonds)
-                {
-                    int freeDiamonds = playerAvatar.GetFreeDiamonds();
+					if (m_diamondsCount < 0)
+					{
+						if (freeDiamonds > playerAvatar.GetDiamonds())
+						{
+							playerAvatar.SetFreeDiamonds(playerAvatar.GetDiamonds());
+						}
+					}
+					else
+					{
+						playerAvatar.SetFreeDiamonds(freeDiamonds + m_diamondsCount);
+					}
+				}
+				else
+				{
+					if (m_billingPackageId > 0)
+					{
+						LogicBillingPackageData billingPackageData = (LogicBillingPackageData)LogicDataTables.GetDataById(m_billingPackageId, LogicDataType.BILLING_PACKAGE);
 
-                    if (this.m_diamondsCount < 0)
-                    {
-                        if (freeDiamonds > playerAvatar.GetDiamonds())
-                        {
-                            playerAvatar.SetFreeDiamonds(playerAvatar.GetDiamonds());
-                        }
-                    }
-                    else
-                    {
-                        playerAvatar.SetFreeDiamonds(freeDiamonds + this.m_diamondsCount);
-                    }
-                }
-                else
-                {
-                    if (this.m_billingPackageId > 0)
-                    {
-                        LogicBillingPackageData billingPackageData = (LogicBillingPackageData) LogicDataTables.GetDataById(this.m_billingPackageId, LogicDataType.BILLING_PACKAGE);
+						if (billingPackageData != null)
+						{
+							if (billingPackageData.IsRED() && !m_bundlePackage)
+							{
+								int redPackageState = playerAvatar.GetRedPackageState();
+								int newRedPackageState = redPackageState | 0x10;
 
-                        if (billingPackageData != null)
-                        {
-                            if (billingPackageData.IsRED() && !this.m_bundlePackage)
-                            {
-                                int redPackageState = playerAvatar.GetRedPackageState();
-                                int newRedPackageState = redPackageState | 0x10;
+								if ((redPackageState & 3) != 3)
+								{
+									newRedPackageState = (int)(newRedPackageState & 0xFFFFFFFC);
+								}
 
-                                if ((redPackageState & 3) != 3)
-                                {
-                                    newRedPackageState = (int) (newRedPackageState & 0xFFFFFFFC);
-                                }
+								playerAvatar.SetRedPackageState(newRedPackageState);
+							}
+						}
+					}
 
-                                playerAvatar.SetRedPackageState(newRedPackageState);
-                            }
-                        }
-                    }
+					playerAvatar.AddCumulativePurchasedDiamonds(m_diamondsCount);
+					playerAvatar.SetTotalSpend(m_totalSpend);
+					playerAvatar.SetTotalSpendScid(m_totalSpendScid);
+					level.GetGameListener().DiamondsBought();
+				}
 
-                    playerAvatar.AddCumulativePurchasedDiamonds(this.m_diamondsCount);
-                    playerAvatar.SetTotalSpend(this.m_totalSpend);
-                    playerAvatar.SetTotalSpendScid(this.m_totalSpendScid);
-                    level.GetGameListener().DiamondsBought();
-                }
+				return 0;
+			}
 
-                return 0;
-            }
+			return -1;
+		}
 
-            return -1;
-        }
-
-        public override LogicCommandType GetCommandType()
-        {
-            return LogicCommandType.DIAMONDS_ADDED;
-        }
-    }
+		public override LogicCommandType GetCommandType()
+		{
+			return LogicCommandType.DIAMONDS_ADDED;
+		}
+	}
 }

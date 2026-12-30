@@ -1,137 +1,137 @@
+using Supercell.Magic.Titan.Math;
+
 namespace Supercell.Magic.Logic.Avatar
 {
-    using Supercell.Magic.Titan.Math;
+	/// <summary>A timer that lives in avatar variables: the sub tick and the timestamp at which it ends and, when it can be paused, the ticks left.</summary>
+	public class LogicVariableTimer
+	{
+		private readonly LogicClientAvatar m_avatar;
 
-    /// <summary>A timer that lives in avatar variables: the sub tick and the timestamp at which it ends and, when it can be paused, the ticks left.</summary>
-    public class LogicVariableTimer
-    {
-        private readonly LogicClientAvatar m_avatar;
+		private readonly int m_endSubTickVariable;
+		private readonly int m_endTimestampVariable;
+		private readonly int m_pausedTicksVariable;
 
-        private readonly int m_endSubTickVariable;
-        private readonly int m_endTimestampVariable;
-        private readonly int m_pausedTicksVariable;
+		/// <param name="pausedTicksVariable">-1 for a timer that cannot be paused.</param>
+		public LogicVariableTimer(LogicClientAvatar avatar, int endSubTickVariable, int endTimestampVariable, int pausedTicksVariable)
+		{
+			m_avatar = avatar;
+			m_endSubTickVariable = endSubTickVariable;
+			m_endTimestampVariable = endTimestampVariable;
+			m_pausedTicksVariable = pausedTicksVariable;
+		}
 
-        /// <param name="pausedTicksVariable">-1 for a timer that cannot be paused.</param>
-        public LogicVariableTimer(LogicClientAvatar avatar, int endSubTickVariable, int endTimestampVariable, int pausedTicksVariable)
-        {
-            this.m_avatar = avatar;
-            this.m_endSubTickVariable = endSubTickVariable;
-            this.m_endTimestampVariable = endTimestampVariable;
-            this.m_pausedTicksVariable = pausedTicksVariable;
-        }
+		public bool IsPaused()
+		{
+			return m_avatar.GetVariableById(m_pausedTicksVariable) > 0;
+		}
 
-        public bool IsPaused()
-        {
-            return this.m_avatar.GetVariableById(this.m_pausedTicksVariable) > 0;
-        }
+		public int GetSecondsRemaining()
+		{
+			int remainingTicks = m_avatar.GetVariableById(m_endSubTickVariable) - GetTick();
 
-        public int GetSecondsRemaining()
-        {
-            int remainingTicks = this.m_avatar.GetVariableById(this.m_endSubTickVariable) - this.GetTick();
+			return IsPaused() || remainingTicks < 1 ? 0 : (int)((16L * remainingTicks + 999) / 1000);
+		}
 
-            return this.IsPaused() || remainingTicks < 1 ? 0 : (int) ((16L * remainingTicks + 999) / 1000);
-        }
+		public int GetPausedSecondsRemaining()
+		{
+			return (int)((16L * m_avatar.GetVariableById(m_pausedTicksVariable) + 999) / 1000);
+		}
 
-        public int GetPausedSecondsRemaining()
-        {
-            return (int) ((16L * this.m_avatar.GetVariableById(this.m_pausedTicksVariable) + 999) / 1000);
-        }
+		/// <summary>Adds the seconds to those that are left.</summary>
+		public void Start(int secs, int passedSecs)
+		{
+			Resume();
 
-        /// <summary>Adds the seconds to those that are left.</summary>
-        public void Start(int secs, int passedSecs)
-        {
-            this.Resume();
+			int remainingSecs = GetSecondsRemaining() + secs - passedSecs;
 
-            int remainingSecs = this.GetSecondsRemaining() + secs - passedSecs;
+			if (remainingSecs < 1)
+			{
+				m_avatar.SetVariableById(m_endSubTickVariable, GetTick());
+			}
+			else
+			{
+				SetEnd(LogicVariableTimer.GetTicks(remainingSecs), remainingSecs);
+			}
+		}
 
-            if (remainingSecs < 1)
-            {
-                this.m_avatar.SetVariableById(this.m_endSubTickVariable, this.GetTick());
-            }
-            else
-            {
-                this.SetEnd(LogicVariableTimer.GetTicks(remainingSecs), remainingSecs);
-            }
-        }
+		public int Tick()
+		{
+			int remainingSecs = GetSecondsRemaining();
 
-        public int Tick()
-        {
-            int remainingSecs = this.GetSecondsRemaining();
+			if (remainingSecs == 0)
+			{
+				m_avatar.SetVariableById(m_endSubTickVariable, 0);
+			}
 
-            if (remainingSecs == 0)
-            {
-                this.m_avatar.SetVariableById(this.m_endSubTickVariable, 0);
-            }
+			return remainingSecs;
+		}
 
-            return remainingSecs;
-        }
+		public bool Pause()
+		{
+			int remainingSecs = GetSecondsRemaining();
 
-        public bool Pause()
-        {
-            int remainingSecs = this.GetSecondsRemaining();
+			if (m_pausedTicksVariable < 0 || remainingSecs == 0)
+			{
+				return false;
+			}
 
-            if (this.m_pausedTicksVariable < 0 || remainingSecs == 0)
-            {
-                return false;
-            }
+			m_avatar.SetVariableById(m_pausedTicksVariable, LogicVariableTimer.GetTicks(remainingSecs));
+			return true;
+		}
 
-            this.m_avatar.SetVariableById(this.m_pausedTicksVariable, LogicVariableTimer.GetTicks(remainingSecs));
-            return true;
-        }
+		public bool Resume()
+		{
+			int pausedTicks = m_avatar.GetVariableById(m_pausedTicksVariable);
 
-        public bool Resume()
-        {
-            int pausedTicks = this.m_avatar.GetVariableById(this.m_pausedTicksVariable);
+			if (pausedTicks < 1)
+			{
+				return false;
+			}
 
-            if (pausedTicks < 1)
-            {
-                return false;
-            }
+			m_avatar.SetVariableById(m_pausedTicksVariable, 0);
+			SetEnd(pausedTicks, (int)(16L * pausedTicks / 1000));
+			return true;
+		}
 
-            this.m_avatar.SetVariableById(this.m_pausedTicksVariable, 0);
-            this.SetEnd(pausedTicks, (int) (16L * pausedTicks / 1000));
-            return true;
-        }
+		/// <param name="timestamp">The current time; the timer then ends at its stored timestamp. -1 when unknown.</param>
+		public int FastForward(int secs, int timestamp)
+		{
+			int remainingSecs = GetSecondsRemaining() - secs;
+			int endSubTick = 0;
 
-        /// <param name="timestamp">The current time; the timer then ends at its stored timestamp. -1 when unknown.</param>
-        public int FastForward(int secs, int timestamp)
-        {
-            int remainingSecs = this.GetSecondsRemaining() - secs;
-            int endSubTick = 0;
+			if (remainingSecs > 0)
+			{
+				int endTimestamp = m_avatar.GetVariableById(m_endTimestampVariable);
 
-            if (remainingSecs > 0)
-            {
-                int endTimestamp = this.m_avatar.GetVariableById(this.m_endTimestampVariable);
+				endSubTick = timestamp < 1 || endTimestamp < 1
+					? m_avatar.GetVariableById(m_endSubTickVariable) - LogicVariableTimer.GetTicks(secs)
+					: GetTick() + LogicVariableTimer.GetTicks(endTimestamp - timestamp - secs);
+			}
 
-                endSubTick = timestamp < 1 || endTimestamp < 1
-                    ? this.m_avatar.GetVariableById(this.m_endSubTickVariable) - LogicVariableTimer.GetTicks(secs)
-                    : this.GetTick() + LogicVariableTimer.GetTicks(endTimestamp - timestamp - secs);
-            }
+			m_avatar.SetVariableById(m_endSubTickVariable, endSubTick);
+			return remainingSecs;
+		}
 
-            this.m_avatar.SetVariableById(this.m_endSubTickVariable, endSubTick);
-            return remainingSecs;
-        }
+		private static int GetTicks(int secs)
+		{
+			return (int)(1000L * secs / 16);
+		}
 
-        private static int GetTicks(int secs)
-        {
-            return (int) (1000L * secs / 16);
-        }
+		private int GetTick()
+		{
+			return m_avatar.GetLevel().GetLogicTime().GetTick();
+		}
 
-        private int GetTick()
-        {
-            return this.m_avatar.GetLevel().GetLogicTime().GetTick();
-        }
+		private void SetEnd(int ticks, int secs)
+		{
+			int timestamp = m_avatar.GetLevel().GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp();
 
-        private void SetEnd(int ticks, int secs)
-        {
-            int timestamp = this.m_avatar.GetLevel().GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp();
+			m_avatar.SetVariableById(m_endSubTickVariable, GetTick() + ticks);
 
-            this.m_avatar.SetVariableById(this.m_endSubTickVariable, this.GetTick() + ticks);
-
-            if (timestamp != -1)
-            {
-                this.m_avatar.SetVariableById(this.m_endTimestampVariable, timestamp + secs);
-            }
-        }
-    }
+			if (timestamp != -1)
+			{
+				m_avatar.SetVariableById(m_endTimestampVariable, timestamp + secs);
+			}
+		}
+	}
 }

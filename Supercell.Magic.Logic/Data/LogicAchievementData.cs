@@ -275,43 +275,43 @@ namespace Supercell.Magic.Logic.Data
 			);
 		}
 
-		public int GetVillageType()
-			=> m_villageType;
+		public int GetVillageType() =>
+			m_villageType;
 
-		public int GetActionType()
-			=> m_actionType;
+		public int GetActionType() =>
+			m_actionType;
 
-		public int GetDiamondReward()
-			=> m_diamondReward;
+		public int GetDiamondReward() =>
+			m_diamondReward;
 
-		public int GetExpReward()
-			=> m_expReward;
+		public int GetExpReward() =>
+			m_expReward;
 
-		public int GetActionCount()
-			=> m_actionCount;
+		public int GetActionCount() =>
+			m_actionCount;
 
-		public int GetLevel()
-			=> m_level;
+		public int GetLevel() =>
+			m_level;
 
-		public int GetActionDataLevel()
-			=> m_actionDataLevel;
+		public int GetActionDataLevel() =>
+			m_actionDataLevel;
 
-		public string GetCompletedTID()
-			=> m_completedTID;
+		public string GetCompletedTID() =>
+			m_completedTID;
 
-		public string GetAndroidID()
-			=> m_androidId;
+		public string GetAndroidID() =>
+			m_androidId;
 
-		public LogicArrayList<LogicAchievementData> GetAchievementLevels()
-			=> m_achievementLevel;
+		public LogicArrayList<LogicAchievementData> GetAchievementLevels() =>
+			m_achievementLevel;
 
-		public LogicBuildingData GetBuildingData()
-			=> m_buildingData;
+		public LogicBuildingData GetBuildingData() =>
+			m_buildingData;
 
-		public LogicResourceData GetResourceData()
-			=> m_resourceData;
+		public LogicResourceData GetResourceData() =>
+			m_resourceData;
 
-		public LogicCharacterData GetCharacterData()
-			=> m_characterData;
+		public LogicCharacterData GetCharacterData() =>
+			m_characterData;
 	}
 }

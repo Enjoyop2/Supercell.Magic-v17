@@ -22,5 +22,16 @@ namespace Supercell.Magic.Logic.Data
 			m_iconLayer1 = GetValue("IconLayer1", 0);
 			m_iconLayer2 = GetValue("IconLayer2", 0);
 		}
+
+		public string GetIconLayer0() =>
+			m_iconLayer0;
+
+
+		public string GetIconLayer1() =>
+			m_iconLayer1;
+
+
+		public string GetIconLayer2() =>
+			m_iconLayer2;
 	}
 }

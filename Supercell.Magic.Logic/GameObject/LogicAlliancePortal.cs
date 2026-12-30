@@ -21,15 +21,8 @@
             return (LogicAlliancePortalData) this.m_data;
         }
 
-        public override int GetWidthInTiles()
-        {
-            return 1;
-        }
-
-        public override int GetHeightInTiles()
-        {
-            return 1;
-        }
+        public override int GetWidthInTiles() => 1;
+        public override int GetHeightInTiles() => 1;
 
         public override void Save(LogicJSONObject jsonObject, int villageType)
         {

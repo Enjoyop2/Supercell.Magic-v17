@@ -8,12 +8,15 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 24346;
 
-		private int i_secondsSinceLastSave;
-		private int i_currentTimestamp;
+		private bool b_npcDuel;
+
+		private int
+			i_secondsSinceLastSave,
+			i_currentTimestamp;
+
 		private LogicClientHome m_logicClientHome;
 		private LogicClientAvatar m_logicClientAvatar;
 		private LogicNpcAvatar m_logicNpcAvatar;
-		private bool b_npcDuel;
 
 		public NpcDataMessage() : this(0)
 		{
@@ -56,15 +59,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteBoolean(b_npcDuel);
 		}
 
-		public override short GetMessageType()
-		{
-			return NpcDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			NpcDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -78,20 +77,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			b_npcDuel = false;
 		}
 
-		public int GetSecondsSinceLastSave()
-		{
-			return i_secondsSinceLastSave;
-		}
+		public int GetSecondsSinceLastSave() =>
+			i_secondsSinceLastSave;
 
 		public void SetSecondsSinceLastSave(int value)
 		{
 			i_secondsSinceLastSave = value;
 		}
 
-		public int GetCurrentTimestamp()
-		{
-			return i_currentTimestamp;
-		}
+		public int GetCurrentTimestamp() =>
+			i_currentTimestamp;
 
 		public void SetCurrentTimestamp(int value)
 		{
@@ -134,10 +129,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_logicNpcAvatar = value;
 		}
 
-		public bool IsNpcDuel()
-		{
-			return b_npcDuel;
-		}
+		public bool IsNpcDuel() =>
+			b_npcDuel;
 
 		public void SetNpcDuel(bool value)
 		{

@@ -18,10 +18,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.APPLY_FRIENDLY_ARMY_HEROES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.APPLY_FRIENDLY_ARMY_HEROES;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -46,20 +46,14 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicSeasonalDefenseArchetypeData GetData()
-		{
-			return m_archetypeData;
-		}
+		public LogicSeasonalDefenseArchetypeData GetData() =>
+			m_archetypeData;
 
-		public LogicSpecialAbilityData GetSpecialAbility()
-		{
-			return m_archetypeData.GetSpecialAbility();
-		}
+		public LogicSpecialAbilityData GetSpecialAbility() =>
+			m_archetypeData.GetSpecialAbility();
 
-		public LogicArrayList<LogicSeasonalDefenseModule> GetModules()
-		{
-			return m_modules;
-		}
+		public LogicArrayList<LogicSeasonalDefenseModule> GetModules() =>
+			m_modules;
 
 		public LogicSeasonalDefenseModule GetLogicModule(LogicSeasonalDefenseModuleData data)
 		{
@@ -87,10 +81,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return null;
 		}
 
-		public bool IsUpgrading()
-		{
-			return GetUpgradingModule() != null;
-		}
+		public bool IsUpgrading() =>
+			GetUpgradingModule() != null;
 
 		/// <summary>Switches the abilities of the archetype and of its modules on or off.</summary>
 		public void SetActive(bool active)

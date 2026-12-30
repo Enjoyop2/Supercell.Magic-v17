@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public const int MESSAGE_TYPE = 26533;
 
 		private int i_value144;
+
 		private LegendsMatchmakingInfo m_matchmakingInfo;
 
 		public UpdateLegendaryMatchmakingStatusMessage() : base(0)
@@ -42,15 +43,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			return info;
 		}
 
-		public override short GetMessageType()
-		{
-			return UpdateLegendaryMatchmakingStatusMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			UpdateLegendaryMatchmakingStatusMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarKey
 	{
-		private string s_key;
-		private string s_nonce;
+		private string
+			s_key,
+			s_nonce;
 
 		public static LogicCalendarKey Create(LogicJSONObject jsonObject)
 		{

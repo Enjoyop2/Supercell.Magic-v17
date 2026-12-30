@@ -8,13 +8,15 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceCapitalInfo
 	{
-		private readonly LogicArrayList<AllianceDistrictEntry> m_districts;
-		private readonly LogicArrayList<LogicDataSlot> m_availableCombatItemLevels;
+		private int
+			i_value16,
+			i_value20,
+			i_value24;
+
 		private readonly int[] m_value48;
 
-		private int i_value16;
-		private int i_value20;
-		private int i_value24;
+		private readonly LogicArrayList<AllianceDistrictEntry> m_districts;
+		private readonly LogicArrayList<LogicDataSlot> m_availableCombatItemLevels;
 
 		public AllianceCapitalInfo()
 		{
@@ -233,10 +235,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public LogicArrayList<AllianceDistrictEntry> GetDistricts()
-		{
-			return m_districts;
-		}
+		public LogicArrayList<AllianceDistrictEntry> GetDistricts() =>
+			m_districts;
 
 		public AllianceDistrictEntry GetDistrict(LogicData data)
 		{
@@ -252,21 +252,15 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		}
 
 		/// <summary>The level of the Capital Hall.</summary>
-		public int GetValue16()
-		{
-			return i_value16;
-		}
+		public int GetValue16() =>
+			i_value16;
 
 		/// <summary>The sum of the upgrades of all districts.</summary>
-		public int GetValue20()
-		{
-			return i_value20;
-		}
+		public int GetValue20() =>
+			i_value20;
 
-		public int GetHousingSpaceForCombatItemType(int combatItemType)
-		{
-			return m_value48[combatItemType];
-		}
+		public int GetHousingSpaceForCombatItemType(int combatItemType) =>
+			m_value48[combatItemType];
 
 		public int GetCombatItemLevel(LogicData data)
 		{
@@ -288,10 +282,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return prioritized != null && prioritized.IndexOf(value) != -1;
 		}
 
-		public AllianceCapitalInfo Clone()
-		{
-			return new AllianceCapitalInfo(m_districts);
-		}
+		public AllianceCapitalInfo Clone() =>
+			new AllianceCapitalInfo(m_districts);
 
 		public static AllianceCapitalInfo MakeDefaultCapitalInfo(LogicData districtData)
 		{

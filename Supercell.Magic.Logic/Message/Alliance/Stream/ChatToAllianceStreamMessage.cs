@@ -8,8 +8,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		public const int MESSAGE_TYPE = 14466;
 
-		private string s_message;
 		private bool b_pinned;
+
+		private string s_message;
+
 		private LogicArrayList<ChatTagMeta> m_chatTags;
 
 		public ChatToAllianceStreamMessage() : this(0)
@@ -71,15 +73,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return ChatToAllianceStreamMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ChatToAllianceStreamMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -102,10 +100,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			s_message = value;
 		}
 
-		public bool IsPinned()
-		{
-			return b_pinned;
-		}
+		public bool IsPinned() =>
+			b_pinned;
 
 		public void SetPinned(bool value)
 		{

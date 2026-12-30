@@ -19,32 +19,67 @@ namespace Supercell.Magic.Logic.Manager
 	/// </summary>
 	public class LogicReengagementManager
 	{
-		public const int PART_INTRO = 1;
-		public const int PART_FIRST_ATTACK = 2;
+		public const int
+			PART_INTRO = 1,
+			PART_FIRST_ATTACK = 2;
+
 		public const int PART_APOLOGY = 4;
+
 		public const int PART_DAILY_LOGIN = 8;
+
 		public const int PART_LOOT_CART = 16;
+
 		public const int PART_BUILDERS = 32;
+
 		public const int PART_LABORATORY = 64;
+
 		public const int PART_TRAINING = 128;
+
 		public const int PART_CHALLENGES_INTRO = 256;
+
 		public const int PART_CHALLENGES = 512;
+
 		public const int PART_CHALLENGES_FINISHED = 1024;
+
 		public const int PART_BATTLE_PASS_BONUS = 2048;
 
-		public const int REDUCED_DIFFICULTY_ATTACKS_LEFT = 99;
-		public const int REDUCED_DIFFICULTY_ATTACKS_SOURCE = 100;
+		public const int
+			REDUCED_DIFFICULTY_ATTACKS_LEFT = 99,
+			REDUCED_DIFFICULTY_ATTACKS_SOURCE = 100;
 
 		private const int ALL_PARTS = 0xFFF;
+
 		private const int VERSION = 2;
+
 		private const int DAY = 86400;
+
 		private const int DARK_ELIXIR_BUDGET_FACTOR = 50;
+
 		private const int MISSION_CATEGORY = 5;
 
-		// Rows of variables.csv.
 		private const int REENGAGEMENT_PROGRESS = 38;
+
 		private const int LAST_REENGAGED = 101;
+
 		private const int SEEN_NEW_TOWN_HALL = 118;
+
+		private bool
+			b_value113,
+			b_value114,
+			b_value116;
+
+		private int
+			i_lastTime,
+			i_numTimes,
+			i_absence,
+			i_trainingBoostTime,
+			i_starBonusBoostTime,
+			i_value28,
+			i_value64,
+			i_value120,
+			i_value124,
+			i_value128,
+			i_value132;
 
 		private readonly LogicLevel m_level;
 		private readonly LogicArrayList<LogicDataSlot> m_builderUpgrades = new LogicArrayList<LogicDataSlot>();
@@ -55,30 +90,13 @@ namespace Supercell.Magic.Logic.Manager
 
 		private LogicJSONObject m_loadedObject;
 
-		private int i_lastTime;
-		private int i_numTimes;
-		private int i_absence;
-		private int i_trainingBoostTime;
-		private int i_starBonusBoostTime;
-		private int i_value28;
-		private int i_value64; // how often reinforcements came
-		private bool b_value113;
-		private bool b_value114;
-		private bool b_value116;
-		private int i_value120;
-		private int i_value124;
-		private int i_value128;
-		private int i_value132;
-
 		public LogicReengagementManager(LogicLevel level)
 		{
 			m_level = level;
 		}
 
-		public bool GetValue113()
-		{
-			return b_value113;
-		}
+		public bool GetValue113() =>
+			b_value113;
 
 		public void SetValue113(bool value)
 		{
@@ -90,25 +108,17 @@ namespace Supercell.Magic.Logic.Manager
 			b_value114 = value;
 		}
 
-		public int GetValue120()
-		{
-			return i_value120;
-		}
+		public int GetValue120() =>
+			i_value120;
 
-		public int GetValue124()
-		{
-			return i_value124;
-		}
+		public int GetValue124() =>
+			i_value124;
 
-		public int GetValue128()
-		{
-			return i_value128;
-		}
+		public int GetValue128() =>
+			i_value128;
 
-		public int GetValue132()
-		{
-			return i_value132;
-		}
+		public int GetValue132() =>
+			i_value132;
 
 		public void Load(LogicJSONObject jsonObject, LogicAvatar avatar)
 		{
@@ -255,15 +265,11 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		// LogicReengagementManager::canShowPopup (0x100E16258).
-		public bool CanShowPopup()
-		{
-			return !IsFlowActive() || (HasFinishedPart(PART_DAILY_LOGIN) && HasFinishedPart(PART_APOLOGY));
-		}
+		public bool CanShowPopup() =>
+			!IsFlowActive() || (HasFinishedPart(PART_DAILY_LOGIN) && HasFinishedPart(PART_APOLOGY));
 
-		public bool HasFinishedPart(int part)
-		{
-			return (m_level.GetPlayerAvatar().GetVariableById(LogicReengagementManager.REENGAGEMENT_PROGRESS) & part) == 0;
-		}
+		public bool HasFinishedPart(int part) =>
+			(m_level.GetPlayerAvatar().GetVariableById(LogicReengagementManager.REENGAGEMENT_PROGRESS) & part) == 0;
 
 		/// <summary>Whether the part is open and the one before it is done.</summary>
 		public bool IsPartActive(int part)
@@ -289,10 +295,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetTrainingBoostMultiplier()
-		{
-			return i_value28;
-		}
+		public int GetTrainingBoostMultiplier() =>
+			i_value28;
 
 		public void ResetTrainingBoostMultiplier()
 		{
@@ -706,10 +710,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>Low levels go first, and the laboratory before everything.</summary>
-		private static int GetUpgradePriority(LogicBuilding building)
-		{
-			return building.GetUnitUpgradeComponent() != null ? -1 : building.GetUpgradeLevel();
-		}
+		private static int GetUpgradePriority(LogicBuilding building) =>
+			building.GetUnitUpgradeComponent() != null ? -1 : building.GetUpgradeLevel();
 
 		private void UpgradeBuildings(LogicArrayList<LogicBuilding> buildings, int budget)
 		{
@@ -866,10 +868,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private static int GetBudgetCost(LogicResourceData resourceData, int cost)
-		{
-			return resourceData == LogicDataTables.GetDarkElixirData() ? LogicReengagementManager.DARK_ELIXIR_BUDGET_FACTOR * cost : cost;
-		}
+		private static int GetBudgetCost(LogicResourceData resourceData, int cost) =>
+			resourceData == LogicDataTables.GetDarkElixirData() ? LogicReengagementManager.DARK_ELIXIR_BUDGET_FACTOR * cost : cost;
 
 		private void Shuffle(LogicArrayList<LogicCombatItemData> items)
 		{
@@ -1107,10 +1107,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public bool GetValue116()
-		{
-			return b_value116;
-		}
+		public bool GetValue116() =>
+			b_value116;
 
 		public void SetValue116(bool value)
 		{

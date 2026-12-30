@@ -8,20 +8,25 @@ namespace Supercell.Magic.Logic.Data
 {
 	public sealed class LogicDeployStepData : LogicData
 	{
-		private int i_radius;
-		private bool b_waitUntilDestroyed;
-		private int i_duration;
-		private bool b_forceLocation;
-		private bool b_showObject;
-		private bool b_useAbility;
-		private bool b_waitForMoveCommand;
-		private bool b_forceType;
+		private bool
+			b_waitUntilDestroyed,
+			b_forceLocation,
+			b_showObject,
+			b_useAbility,
+			b_waitForMoveCommand,
+			b_forceType,
+			b_forceExactLocation,
+			b_pauseGame;
+
+		private int
+			i_radius,
+			i_duration,
+			i_slowdownPercentage,
+			i_objectGID;
+
 		private string m_value136 = string.Empty;
+
 		private LogicData m_deployType;
-		private int i_slowdownPercentage;
-		private bool b_forceExactLocation;
-		private int i_objectGID;
-		private bool b_pauseGame;
 		private readonly LogicArrayList<int> m_posX = new();
 		private readonly LogicArrayList<int> m_posY = new();
 		private readonly LogicArrayList<int> m_deployCount = new();

@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Lets clans find and invite the player.</summary>
 	public sealed class LogicSetPlayerAvailableForRecruitingCommand : LogicCommand
 	{
-		private bool b_available;
-		private bool b_recommended;
+		private bool
+			b_available,
+			b_recommended;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_recommended);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_PLAYER_AVAILABLE_FOR_RECRUITING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_PLAYER_AVAILABLE_FOR_RECRUITING;
 
 		public override int Execute(LogicLevel level)
 		{

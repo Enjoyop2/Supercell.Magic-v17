@@ -5,6 +5,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 	public class FriendListUpdateMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 21784;
+
 		private FriendEntry m_friendEntry;
 
 		public FriendListUpdateMessage() : this(0)
@@ -31,15 +32,11 @@ namespace Supercell.Magic.Logic.Message.Friend
 			m_friendEntry.Encode(m_stream);
 		}
 
-		public override short GetMessageType()
-		{
-			return FriendListUpdateMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			FriendListUpdateMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 26;
-		}
+		public override int GetServiceNodeType() =>
+			26;
 
 		public override void Destruct()
 		{

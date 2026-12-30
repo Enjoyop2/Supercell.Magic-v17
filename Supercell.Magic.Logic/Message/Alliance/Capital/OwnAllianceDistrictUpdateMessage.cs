@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 23268;
 
-		private LogicLong m_lockedForEditingByAvatarId;
 		private int i_value144;
+
+		private LogicLong m_lockedForEditingByAvatarId;
 
 		public OwnAllianceDistrictUpdateMessage() : base(0) { }
 

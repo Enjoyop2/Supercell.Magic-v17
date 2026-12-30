@@ -8,10 +8,11 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicUnitSlot
 	{
-		private LogicData m_data;
+		private int
+			i_level,
+			i_count;
 
-		private int i_level;
-		private int i_count;
+		private LogicData m_data;
 
 		public LogicUnitSlot(LogicData data, int level, int count)
 		{
@@ -45,20 +46,14 @@ namespace Supercell.Magic.Logic.Util
 			encoder.WriteVInt(persistedLevel);
 		}
 
-		public LogicData GetData()
-		{
-			return m_data;
-		}
+		public LogicData GetData() =>
+			m_data;
 
-		public int GetCount()
-		{
-			return i_count;
-		}
+		public int GetCount() =>
+			i_count;
 
-		public int GetLevel()
-		{
-			return i_level;
-		}
+		public int GetLevel() =>
+			i_level;
 
 		public void GetChecksum(ChecksumHelper checksumHelper)
 		{
@@ -79,10 +74,8 @@ namespace Supercell.Magic.Logic.Util
 			i_count = count;
 		}
 
-		public LogicUnitSlot Clone()
-		{
-			return new LogicUnitSlot(m_data, i_level, i_count);
-		}
+		public LogicUnitSlot Clone() =>
+			new LogicUnitSlot(m_data, i_level, i_count);
 
 		public static LogicArrayList<LogicUnitSlot> CloneArray(LogicArrayList<LogicUnitSlot> slots)
 		{

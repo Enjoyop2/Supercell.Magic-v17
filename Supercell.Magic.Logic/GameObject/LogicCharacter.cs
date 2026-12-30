@@ -12,47 +12,49 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicCharacter : LogicGameObject
 	{
-		private int i_dieTime; // 280
-		private int i_value284;
-		private int i_value288;
-		private int i_value292;
-		private int i_upgradeLevel; // 296
-		private int i_spawnDelay; // 300
-		private int i_spawnTimer; // 304
-		private int i_noClipping; // 308
-		private int i_abilityTriggerTime; // 336
-		private int i_abilityTime; // 340
-		private int i_value344;
-		private int i_abilityCooldown; // 348
-		private int i_summonSpawnCount; // 352
-		private int i_abilityAttackCount; // 356
-		private int i_value360;
-		private int i_value364;
-		private int i_autoMergeSize; // 368
-		private int i_autoMergeTime; // 372
-		private int i_value396;
-		private int i_duplicateLifeTime; // 440
-		private int i_rageAloneTime; // 444
-		private int i_activationTimeState; // 448
-		private int i_activationTime; // 452
-		private int i_loseHpTime; // 456
-		private int i_value460;
-		private int i_value516;
-		private int i_value520;
+		private bool
+			b_ejected,
+			b_hasSpawnDelay,
+			b_retributionSpellCreated,
+			b_isClonedUnit,
+			b_flying,
+			b_spawnedFromAllianceCastle,
+			b_value391,
+			b_value392,
+			b_recalled,
+			b_value394,
+			b_value395,
+			b_value512,
+			b_value536;
 
-		private bool b_ejected; // 384
-		private bool b_hasSpawnDelay; // 385
-		private bool b_retributionSpellCreated; // 387
-		private bool b_isClonedUnit; // 388
-		private bool b_flying; // 389
-		private bool b_spawnedFromAllianceCastle; // 390
-		private bool b_value391;
-		private bool b_value392;
-		private bool b_recalled; // 393
-		private bool b_value394;
-		private bool b_value395;
-		private bool b_value512;
-		private bool b_value536;
+		private int
+			i_dieTime,
+			i_value284,
+			i_value288,
+			i_value292,
+			i_upgradeLevel,
+			i_spawnDelay,
+			i_spawnTimer,
+			i_noClipping,
+			i_abilityTriggerTime,
+			i_abilityTime,
+			i_value344,
+			i_abilityCooldown,
+			i_summonSpawnCount,
+			i_abilityAttackCount,
+			i_value360,
+			i_value364,
+			i_autoMergeSize,
+			i_autoMergeTime,
+			i_value396,
+			i_duplicateLifeTime,
+			i_rageAloneTime,
+			i_activationTimeState,
+			i_activationTime,
+			i_loseHpTime,
+			i_value460,
+			i_value516,
+			i_value520;
 
 		private LogicSpell m_auraSpell; // 400
 		private LogicSpell m_abilitySpell; // 424
@@ -173,55 +175,35 @@ namespace Supercell.Magic.Logic.GameObject
 			m_value408.Clear();
 		}
 
-		public LogicCharacterData GetCharacterData()
-		{
-			return (LogicCharacterData)m_data;
-		}
+		public LogicCharacterData GetCharacterData() =>
+			(LogicCharacterData)m_data;
 
-		public LogicAttackerItemData GetAttackerItemData()
-		{
-			return GetCombatComponentData();
-		}
+		public LogicAttackerItemData GetAttackerItemData() =>
+			GetCombatComponentData();
 
-		public LogicAttackerItemData GetCombatComponentData()
-		{
-			return GetCharacterData().GetAttackerItemData(i_upgradeLevel);
-		}
+		public LogicAttackerItemData GetCombatComponentData() =>
+			GetCharacterData().GetAttackerItemData(i_upgradeLevel);
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.CHARACTER;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.CHARACTER;
 
-		public override bool IsHero()
-		{
-			return GetCharacterData().GetDataType() == LogicDataType.HERO;
-		}
+		public override bool IsHero() =>
+			GetCharacterData().GetDataType() == LogicDataType.HERO;
 
-		public override bool IsFlying()
-		{
-			return b_flying;
-		}
+		public override bool IsFlying() =>
+			b_flying;
 
-		public override bool IsSiegeMachine()
-		{
-			return GetCharacterData().GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE;
-		}
+		public override bool IsSiegeMachine() =>
+			GetCharacterData().GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE;
 
-		public override bool IsValidTarget272()
-		{
-			return i_spawnDelay <= 0 && i_spawnTimer < 1;
-		}
+		public override bool IsValidTarget272() =>
+			i_spawnDelay <= 0 && i_spawnTimer < 1;
 
-		public int GetUpgradeLevel()
-		{
-			return i_upgradeLevel;
-		}
+		public int GetUpgradeLevel() =>
+			i_upgradeLevel;
 
-		public int GetSpawnDelay()
-		{
-			return i_spawnDelay;
-		}
+		public int GetSpawnDelay() =>
+			i_spawnDelay;
 
 		public void SetSpawnDelay(int ms)
 		{
@@ -233,41 +215,29 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public int GetSpawnIdleTime()
-		{
-			return i_spawnTimer;
-		}
+		public int GetSpawnIdleTime() =>
+			i_spawnTimer;
 
 		public void SetSpawnTimer(int ms)
 		{
 			i_spawnTimer = ms;
 		}
 
-		public int GetSummonTroopCount()
-		{
-			return m_spawnedTroops.Size();
-		}
+		public int GetSummonTroopCount() =>
+			m_spawnedTroops.Size();
 
-		public LogicCharacterData GetSummoner()
-		{
-			return m_summoner;
-		}
+		public LogicCharacterData GetSummoner() =>
+			m_summoner;
 
-		public int GetAbilityTime()
-		{
-			return i_abilityTime;
-		}
+		public int GetAbilityTime() =>
+			i_abilityTime;
 
 		/// <summary>The level of the extra power with which the hero uses its ability.</summary>
-		public int GetValue344()
-		{
-			return i_value344;
-		}
+		public int GetValue344() =>
+			i_value344;
 
-		public bool GetIsClonedUnit()
-		{
-			return b_isClonedUnit;
-		}
+		public bool GetIsClonedUnit() =>
+			b_isClonedUnit;
 
 		public void SetIsClonedUnit(bool clonedUnit, int lifeTime)
 		{
@@ -282,10 +252,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public int GetDuplicateLifeTime()
-		{
-			return i_duplicateLifeTime;
-		}
+		public int GetDuplicateLifeTime() =>
+			i_duplicateLifeTime;
 
 		public void SetValue464(LogicCharacterData value)
 		{
@@ -293,16 +261,12 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The unit that spawned this one.</summary>
-		public LogicCharacter GetValue472()
-		{
-			return m_value472;
-		}
+		public LogicCharacter GetValue472() =>
+			m_value472;
 
 		/// <summary>The hitpoints in percent that the unit had when it killed itself.</summary>
-		public int GetValue516()
-		{
-			return i_value516;
-		}
+		public int GetValue516() =>
+			i_value516;
 
 		public void SetSpawnedFromAllianceCastle()
 		{
@@ -315,36 +279,26 @@ namespace Supercell.Magic.Logic.GameObject
 			return hitpointComponent != null ? hitpointComponent.GetMaxHitpoints() : 0;
 		}
 
-		public bool GetValue391()
-		{
-			return b_value391;
-		}
+		public bool GetValue391() =>
+			b_value391;
 
-		public bool GetRecalled()
-		{
-			return b_recalled;
-		}
+		public bool GetRecalled() =>
+			b_recalled;
 
 		/// <summary>Whether the recalled unit has been deployed again.</summary>
-		public bool GetValue394()
-		{
-			return b_value394;
-		}
+		public bool GetValue394() =>
+			b_value394;
 
-		public bool GetValue395()
-		{
-			return b_value395;
-		}
+		public bool GetValue395() =>
+			b_value395;
 
 		public void SetValue395(bool value)
 		{
 			b_value395 = value;
 		}
 
-		public bool GetValue512()
-		{
-			return b_value512;
-		}
+		public bool GetValue512() =>
+			b_value512;
 
 		/// <summary>Whether another unit is attached to this one.</summary>
 		public void SetValue512(bool value)
@@ -353,16 +307,12 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The equipment of the hero.</summary>
-		public LogicArrayList<LogicCharacterItemData> GetValue480()
-		{
-			return m_value480;
-		}
+		public LogicArrayList<LogicCharacterItemData> GetValue480() =>
+			m_value480;
 
 		/// <summary>The upgrade levels of GetValue480.</summary>
-		public LogicArrayList<int> GetValue496()
-		{
-			return m_value496;
-		}
+		public LogicArrayList<int> GetValue496() =>
+			m_value496;
 
 		public void SetUpgradeLevel(int upgLevel)
 		{
@@ -1057,10 +1007,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return spawnedCharacter;
 		}
 
-		public override LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams)
-		{
-			return CheckSpawning(spawnEventParams);
-		}
+		public override LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams) =>
+			CheckSpawning(spawnEventParams);
 
 		public void SetupSpawnedCharacter(LogicCharacter character, int team)
 		{
@@ -1303,30 +1251,20 @@ namespace Supercell.Magic.Logic.GameObject
 			return movementComponent != null ? movementComponent.GetMovementSystem().GetDirection() : 0;
 		}
 
-		public override int GetWidthInTiles()
-		{
-			return 1;
-		}
+		public override int GetWidthInTiles() =>
+			1;
 
-		public override int GetHeightInTiles()
-		{
-			return 1;
-		}
+		public override int GetHeightInTiles() =>
+			1;
 
-		public override int GetMidX()
-		{
-			return GetX();
-		}
+		public override int GetMidX() =>
+			GetX();
 
-		public override int GetMidY()
-		{
-			return GetY();
-		}
+		public override int GetMidY() =>
+			GetY();
 
-		public override bool IsStaticObject()
-		{
-			return false;
-		}
+		public override bool IsStaticObject() =>
+			false;
 
 		public override void Tick()
 		{
@@ -1873,10 +1811,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return true;
 		}
 
-		public bool GetIsOldSpecialAbilityUnlocked()
-		{
-			return GetCharacterData().GetSpecialAbilityLevel(i_upgradeLevel) > 0;
-		}
+		public bool GetIsOldSpecialAbilityUnlocked() =>
+			GetCharacterData().GetSpecialAbilityLevel(i_upgradeLevel) > 0;
 
 		public bool GetIsOldSpecialAbilityActive()
 		{
@@ -1944,10 +1880,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return specialAbilityComponent != null && specialAbilityComponent.HealOnActivationPending();
 		}
 
-		public bool GetWaitingForDieDamage()
-		{
-			return GetCharacterData().GetDieDamageDelay() > i_dieTime;
-		}
+		public bool GetWaitingForDieDamage() =>
+			GetCharacterData().GetDieDamageDelay() > i_dieTime;
 
 		public void Eject(LogicVector2 position)
 		{
@@ -1967,10 +1901,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public int GetEjectTime()
-		{
-			return b_ejected ? i_dieTime + 1 : 0;
-		}
+		public int GetEjectTime() =>
+			b_ejected ? i_dieTime + 1 : 0;
 
 		public void ResourcesStolen(int damage, int hp)
 		{
@@ -2085,15 +2017,11 @@ namespace Supercell.Magic.Logic.GameObject
 			i_value364 = 0;
 		}
 
-		public override int GetTargetedEffectOffset()
-		{
-			return IsHero() && b_flying ? LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() : GetCharacterData().GetTargetedEffectOffset();
-		}
+		public override int GetTargetedEffectOffset() =>
+			IsHero() && b_flying ? LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() : GetCharacterData().GetTargetedEffectOffset();
 
-		public override int GetHitEffectOffset()
-		{
-			return IsHero() && b_flying ? -1414 * LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() / 1000 : GetCharacterData().GetHitEffectOffset();
-		}
+		public override int GetHitEffectOffset() =>
+			IsHero() && b_flying ? -1414 * LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() / 1000 : GetCharacterData().GetHitEffectOffset();
 
 		public void DoAutoMergeForAttacker()
 		{
@@ -2381,9 +2309,7 @@ namespace Supercell.Magic.Logic.GameObject
 			return consideredAttackingUnit || specialAbilityComponent != null && specialAbilityComponent.HasUnusedOrActiveAttackingAbility();
 		}
 
-		public bool GetWaitDieDamage()
-		{
-			return GetWaitingForDieDamage();
-		}
+		public bool GetWaitDieDamage() =>
+			GetWaitingForDieDamage();
 	}
 }

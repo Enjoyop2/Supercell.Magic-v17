@@ -6,36 +6,32 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 {
 	public class Village2BattleProgressAttackEntry : Village2AttackEntry
 	{
-		private int i_resultType;
+		private bool b_battleEnded;
 
-		private int i_attackerStars;
-		private int i_attackerDestructionPercentage;
+		private int
+			i_resultType,
+			i_attackerStars,
+			i_attackerDestructionPercentage,
+			i_opponentStars,
+			i_opponentDestructionPercentage,
+			i_goldCount,
+			i_elixirCount,
+			i_scoreCount,
+			i_attackerReplayShardId,
+			i_opponentReplayShardId,
+			i_attackerReplayMajorVersion,
+			i_attackerReplayBuildVersion,
+			i_attackerReplayContentVersion,
+			i_opponentReplayMajorVersion,
+			i_opponentReplayBuildVersion,
+			i_opponentReplayContentVersion;
 
-		private int i_opponentStars;
-		private int i_opponentDestructionPercentage;
-
-		private int i_goldCount;
-		private int i_elixirCount;
-		private int i_scoreCount;
-
-		private int i_attackerReplayShardId;
-		private int i_opponentReplayShardId;
-
-		private int i_attackerReplayMajorVersion;
-		private int i_attackerReplayBuildVersion;
-		private int i_attackerReplayContentVersion;
-
-		private int i_opponentReplayMajorVersion;
-		private int i_opponentReplayBuildVersion;
-		private int i_opponentReplayContentVersion;
+		private string
+			s_attackerBattleLog,
+			s_opponentBattleLog;
 
 		private LogicLong m_attackerReplayId;
 		private LogicLong m_opponentReplayId;
-
-		private string s_attackerBattleLog;
-		private string s_opponentBattleLog;
-
-		private bool b_battleEnded;
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
@@ -123,215 +119,171 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 			s_opponentBattleLog = stream.ReadString(900000);
 		}
 
-		public override int GetAttackEntryType()
-		{
-			return Village2AttackEntry.ATTACK_ENTRY_TYPE_BATTLE_PROGRESS;
-		}
+		public override int GetAttackEntryType() =>
+			Village2AttackEntry.ATTACK_ENTRY_TYPE_BATTLE_PROGRESS;
 
-		public bool IsBattleEnded()
-		{
-			return b_battleEnded;
-		}
+		public bool IsBattleEnded() =>
+			b_battleEnded;
 
 		public void SetBattleEnded(bool ended)
 		{
 			b_battleEnded = ended;
 		}
 
-		public int GetResultType()
-		{
-			return i_resultType;
-		}
+		public int GetResultType() =>
+			i_resultType;
 
 		public void SetResultType(int value)
 		{
 			i_resultType = value;
 		}
 
-		public int GetAttackerStars()
-		{
-			return i_attackerStars;
-		}
+		public int GetAttackerStars() =>
+			i_attackerStars;
 
 		public void SetAttackerStars(int value)
 		{
 			i_attackerStars = value;
 		}
 
-		public int GetAttackerDestructionPercentage()
-		{
-			return i_attackerDestructionPercentage;
-		}
+		public int GetAttackerDestructionPercentage() =>
+			i_attackerDestructionPercentage;
 
 		public void SetAttackerDestructionPercentage(int value)
 		{
 			i_attackerDestructionPercentage = value;
 		}
 
-		public int GetOpponentStars()
-		{
-			return i_opponentStars;
-		}
+		public int GetOpponentStars() =>
+			i_opponentStars;
 
 		public void SetOpponentStars(int value)
 		{
 			i_opponentStars = value;
 		}
 
-		public int GetOpponentDestructionPercentage()
-		{
-			return i_opponentDestructionPercentage;
-		}
+		public int GetOpponentDestructionPercentage() =>
+			i_opponentDestructionPercentage;
 
 		public void SetOpponentDestructionPercentage(int value)
 		{
 			i_opponentDestructionPercentage = value;
 		}
 
-		public int GetGoldCount()
-		{
-			return i_goldCount;
-		}
+		public int GetGoldCount() =>
+			i_goldCount;
 
 		public void SetGoldCount(int value)
 		{
 			i_goldCount = value;
 		}
 
-		public int GetElixirCount()
-		{
-			return i_elixirCount;
-		}
+		public int GetElixirCount() =>
+			i_elixirCount;
 
 		public void SetElixirCount(int value)
 		{
 			i_elixirCount = value;
 		}
 
-		public int GetScoreCount()
-		{
-			return i_scoreCount;
-		}
+		public int GetScoreCount() =>
+			i_scoreCount;
 
 		public void SetScoreCount(int value)
 		{
 			i_scoreCount = value;
 		}
 
-		public int GetAttackerReplayShardId()
-		{
-			return i_attackerReplayShardId;
-		}
+		public int GetAttackerReplayShardId() =>
+			i_attackerReplayShardId;
 
 		public void SetAttackerReplayShardId(int value)
 		{
 			i_attackerReplayShardId = value;
 		}
 
-		public int GetOpponentReplayShardId()
-		{
-			return i_opponentReplayShardId;
-		}
+		public int GetOpponentReplayShardId() =>
+			i_opponentReplayShardId;
 
 		public void SetOpponentReplayShardId(int value)
 		{
 			i_opponentReplayShardId = value;
 		}
 
-		public int GetAttackerReplayMajorVersion()
-		{
-			return i_attackerReplayMajorVersion;
-		}
+		public int GetAttackerReplayMajorVersion() =>
+			i_attackerReplayMajorVersion;
 
 		public void SetAttackerReplayMajorVersion(int value)
 		{
 			i_attackerReplayMajorVersion = value;
 		}
 
-		public int GetAttackerReplayBuildVersion()
-		{
-			return i_attackerReplayBuildVersion;
-		}
+		public int GetAttackerReplayBuildVersion() =>
+			i_attackerReplayBuildVersion;
 
 		public void SetAttackerReplayBuildVersion(int value)
 		{
 			i_attackerReplayBuildVersion = value;
 		}
 
-		public int GetAttackerReplayContentVersion()
-		{
-			return i_attackerReplayContentVersion;
-		}
+		public int GetAttackerReplayContentVersion() =>
+			i_attackerReplayContentVersion;
 
 		public void SetAttackerReplayContentVersion(int value)
 		{
 			i_attackerReplayContentVersion = value;
 		}
 
-		public int GetOpponentReplayMajorVersion()
-		{
-			return i_opponentReplayMajorVersion;
-		}
+		public int GetOpponentReplayMajorVersion() =>
+			i_opponentReplayMajorVersion;
 
 		public void SetOpponentReplayMajorVersion(int value)
 		{
 			i_opponentReplayMajorVersion = value;
 		}
 
-		public int GetOpponentReplayBuildVersion()
-		{
-			return i_opponentReplayBuildVersion;
-		}
+		public int GetOpponentReplayBuildVersion() =>
+			i_opponentReplayBuildVersion;
 
 		public void SetOpponentReplayBuildVersion(int value)
 		{
 			i_opponentReplayBuildVersion = value;
 		}
 
-		public int GetOpponentReplayContentVersion()
-		{
-			return i_opponentReplayContentVersion;
-		}
+		public int GetOpponentReplayContentVersion() =>
+			i_opponentReplayContentVersion;
 
 		public void SetOpponentReplayContentVersion(int value)
 		{
 			i_opponentReplayContentVersion = value;
 		}
 
-		public LogicLong GetAttackerReplayId()
-		{
-			return m_attackerReplayId;
-		}
+		public LogicLong GetAttackerReplayId() =>
+			m_attackerReplayId;
 
 		public void SetAttackerReplayId(LogicLong value)
 		{
 			m_attackerReplayId = value;
 		}
 
-		public LogicLong GetOpponentReplayId()
-		{
-			return m_opponentReplayId;
-		}
+		public LogicLong GetOpponentReplayId() =>
+			m_opponentReplayId;
 
 		public void SetOpponentReplayId(LogicLong value)
 		{
 			m_opponentReplayId = value;
 		}
 
-		public string GetAttackerBattleLog()
-		{
-			return s_attackerBattleLog;
-		}
+		public string GetAttackerBattleLog() =>
+			s_attackerBattleLog;
 
 		public void SetAttackerBattleLog(string value)
 		{
 			s_attackerBattleLog = value;
 		}
 
-		public string GetOpponentBattleLog()
-		{
-			return s_opponentBattleLog;
-		}
+		public string GetOpponentBattleLog() =>
+			s_opponentBattleLog;
 
 		public void SetOpponentBattleLog(string value)
 		{

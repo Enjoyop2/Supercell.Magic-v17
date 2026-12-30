@@ -16,17 +16,19 @@ namespace Supercell.Magic.Logic.Unit
 	{
 		public const int TUTORIAL_MAX_CAPACITY = 20;
 
+		private bool
+			b_locked,
+			b_boostPause;
+
+		private int i_nextProduction;
+		private readonly int
+			m_villageType,
+			m_unitProductionType;
+
 		private LogicLevel m_level;
 		private LogicTimer m_timer;
 		private LogicTimer m_boostTimer;
 		private readonly LogicArrayList<LogicUnitProductionSlot> m_slots;
-
-		private readonly int m_villageType;
-		private readonly int m_unitProductionType;
-		private int i_nextProduction;
-
-		private bool b_locked;
-		private bool b_boostPause;
 
 		public LogicUnitProduction(LogicLevel level, int unitProductionType, int villageType)
 		{
@@ -61,25 +63,19 @@ namespace Supercell.Magic.Logic.Unit
 		}
 
 		/// <summary>The combat item type of the queue: troops, spells or siege machines.</summary>
-		public int GetUnitProductionType()
-		{
-			return m_unitProductionType;
-		}
+		public int GetUnitProductionType() =>
+			m_unitProductionType;
 
-		public bool IsLocked()
-		{
-			return b_locked;
-		}
+		public bool IsLocked() =>
+			b_locked;
 
 		public void SetLocked(bool state)
 		{
 			b_locked = state;
 		}
 
-		public bool IsBoostPaused()
-		{
-			return b_boostPause;
-		}
+		public bool IsBoostPaused() =>
+			b_boostPause;
 
 		public void SetBoostPause(bool state)
 		{
@@ -96,13 +92,8 @@ namespace Supercell.Magic.Logic.Unit
 			return 0;
 		}
 
-		public int GetMaxBoostTimeSecs()
-		{
-			return m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL
-				? LogicDataTables.GetGlobals().GetSpellFactoryBoostSecs()
-				: LogicDataTables.GetGlobals().GetBarracksBoostSecs();
-		}
-
+		public int GetMaxBoostTimeSecs() =>
+			m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? LogicDataTables.GetGlobals().GetSpellFactoryBoostSecs() : LogicDataTables.GetGlobals().GetBarracksBoostSecs();
 
 		public int GetRemainingSeconds()
 		{
@@ -198,26 +189,18 @@ namespace Supercell.Magic.Logic.Unit
 			return remainingMS;
 		}
 
-		public int GetSpeedUpCost()
-		{
-			return LogicGamePlayUtil.GetSpeedUpCost(GetTotalRemainingMS() / 1000, m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? 1 : 4, m_villageType);
-		}
+		public int GetSpeedUpCost() =>
+			LogicGamePlayUtil.GetSpeedUpCost(GetTotalRemainingMS() / 1000, m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? 1 : 4, m_villageType);
 
-		public bool IsTutorialCapacityFull()
-		{
-			return m_level.GetHomeOwnerAvatar().GetUnitsTotalCapacity() + GetTotalCount() >= LogicUnitProduction.TUTORIAL_MAX_CAPACITY;
-		}
+		public bool IsTutorialCapacityFull() =>
+			m_level.GetHomeOwnerAvatar().GetUnitsTotalCapacity() + GetTotalCount() >= LogicUnitProduction.TUTORIAL_MAX_CAPACITY;
 
-		public int GetMaxTrainCount()
-		{
-			return m_level.GetComponentManagerById(m_villageType).GetTotalMaxHousing(m_unitProductionType) * 2;
-		}
+		public int GetMaxTrainCount() =>
+			m_level.GetComponentManagerById(m_villageType).GetTotalMaxHousing(m_unitProductionType) * 2;
 
 		/// <summary>The housing space for ready units of this type.</summary>
-		public int GetMaxArmyCapacity()
-		{
-			return m_level.GetComponentManagerById(m_villageType).GetTotalMaxHousing(m_unitProductionType);
-		}
+		public int GetMaxArmyCapacity() =>
+			m_level.GetComponentManagerById(m_villageType).GetTotalMaxHousing(m_unitProductionType);
 
 		public bool IsInQueue(LogicCombatItemData data)
 		{
@@ -240,25 +223,17 @@ namespace Supercell.Magic.Logic.Unit
 				   homeOwnerAvatar.GetCombatItemTotalCapacity(m_unitProductionType);
 		}
 
-		public int GetTutorialMax()
-		{
-			return LogicUnitProduction.TUTORIAL_MAX_CAPACITY;
-		}
+		public int GetTutorialMax() =>
+			LogicUnitProduction.TUTORIAL_MAX_CAPACITY;
 
-		public int GetTutorialCount()
-		{
-			return m_level.GetHomeOwnerAvatar().GetUnitsTotalCapacity() + GetTotalCount();
-		}
+		public int GetTutorialCount() =>
+			m_level.GetHomeOwnerAvatar().GetUnitsTotalCapacity() + GetTotalCount();
 
-		public int GetSlotCount()
-		{
-			return m_slots.Size();
-		}
+		public int GetSlotCount() =>
+			m_slots.Size();
 
-		public int GetTrainingCount(int idx)
-		{
-			return m_slots[idx].GetCount();
-		}
+		public int GetTrainingCount(int idx) =>
+			m_slots[idx].GetCount();
 
 		public LogicCombatItemData GetCurrentlyTrainedUnit()
 		{
@@ -1022,17 +997,11 @@ namespace Supercell.Magic.Logic.Unit
 			return false;
 		}
 
-		public bool CanBeBoosted()
-		{
-			return m_boostTimer == null && GetMaxBoostTimeSecs() > 0 && GetBoostCost() > 0;
-		}
+		public bool CanBeBoosted() =>
+			m_boostTimer == null && GetMaxBoostTimeSecs() > 0 && GetBoostCost() > 0;
 
-		public int GetBoostCost()
-		{
-			return m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL
-				? m_level.GetGameMode().GetCalendar().GetSpellProductionBoostCost()
-				: m_level.GetGameMode().GetCalendar().GetUnitProductionBoostCost();
-		}
+		public int GetBoostCost() =>
+			m_unitProductionType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? m_level.GetGameMode().GetCalendar().GetSpellProductionBoostCost() : m_level.GetGameMode().GetCalendar().GetUnitProductionBoostCost();
 
 		public void Boost(int boostSecs, bool booster)
 		{

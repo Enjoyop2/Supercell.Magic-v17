@@ -14,10 +14,10 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDonateAllianceUnitCommand : LogicServerCommand
 	{
+		private bool b_quickDonate;
+
 		private LogicLong m_streamId;
 		private LogicCombatItemData m_unitData;
-
-		private bool b_quickDonate;
 
 		public void SetData(LogicCombatItemData data, LogicLong streamId, bool quickDonate)
 		{
@@ -178,9 +178,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DONATE_ALLIANCE_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DONATE_ALLIANCE_UNIT;
 	}
 }

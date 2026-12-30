@@ -13,12 +13,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicTrainUnitCommand : LogicCommand
 	{
-		private LogicCombatItemData m_unitData;
+		private int
+			i_unitType,
+			i_trainCount,
+			i_gameObjectId,
+			i_slotId;
 
-		private int i_unitType;
-		private int i_trainCount;
-		private int i_gameObjectId;
-		private int i_slotId;
+		private LogicCombatItemData m_unitData;
 
 		public LogicTrainUnitCommand()
 		{
@@ -53,10 +54,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRAIN_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRAIN_UNIT;
 
 		public override void Destruct()
 		{

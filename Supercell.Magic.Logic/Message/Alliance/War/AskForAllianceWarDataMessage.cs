@@ -8,9 +8,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 16833;
 
+		private int i_value160;
+
 		private LogicLong m_allianceId;
 		private LogicLong m_warId;
-		private int i_value160;
 
 		public AskForAllianceWarDataMessage() : base(0)
 		{

@@ -11,12 +11,13 @@ namespace Supercell.Magic.Logic.Level
 {
 	public sealed class LogicTile
 	{
+		private int i_pathFinderCost;
+
 		private byte m_passableFlag;
 		private readonly byte m_tileX;
 		private readonly byte m_tileY;
 
 		private short m_roomIndex;
-		private int i_pathFinderCost;
 
 		private LogicArrayList<LogicGameObject> m_gameObjects;
 
@@ -47,15 +48,11 @@ namespace Supercell.Magic.Logic.Level
 			RefreshSubTiles();
 		}
 
-		public bool IsPassablePathFinder(int x, int y)
-		{
-			return ((uint)x | (uint)y) <= 1 && ((1 << (x + 2 * y)) & m_passableFlag) == 0;
-		}
+		public bool IsPassablePathFinder(int x, int y) =>
+			((uint)x | (uint)y) <= 1 && ((1 << (x + 2 * y)) & m_passableFlag) == 0;
 
-		public bool IsPassablePathFinder(int pos)
-		{
-			return ((1 << pos) & m_passableFlag) == 0;
-		}
+		public bool IsPassablePathFinder(int pos) =>
+			((1 << pos) & m_passableFlag) == 0;
 
 		public bool IsBuildable(LogicGameObject gameObject)
 		{
@@ -137,25 +134,17 @@ namespace Supercell.Magic.Logic.Level
 			return null;
 		}
 
-		public LogicGameObject GetGameObject(int idx)
-		{
-			return m_gameObjects[idx];
-		}
+		public LogicGameObject GetGameObject(int idx) =>
+			m_gameObjects[idx];
 
-		public int GetGameObjectCount()
-		{
-			return m_gameObjects.Size();
-		}
+		public int GetGameObjectCount() =>
+			m_gameObjects.Size();
 
-		public bool IsFullyNotPassable()
-		{
-			return (m_passableFlag & 0xF) == 0xF;
-		}
+		public bool IsFullyNotPassable() =>
+			(m_passableFlag & 0xF) == 0xF;
 
-		public short GetRoomIdx()
-		{
-			return m_roomIndex;
-		}
+		public short GetRoomIdx() =>
+			m_roomIndex;
 
 		public void SetRoomIdx(short index)
 		{
@@ -276,25 +265,17 @@ namespace Supercell.Magic.Logic.Level
 			RefreshSubTiles();
 		}
 
-		public byte GetPassableFlag()
-		{
-			return (byte)((m_passableFlag >> 4) & 1);
-		}
+		public byte GetPassableFlag() =>
+			(byte)((m_passableFlag >> 4) & 1);
 
-		public int GetX()
-		{
-			return m_tileX;
-		}
+		public int GetX() =>
+			m_tileX;
 
-		public int GetY()
-		{
-			return m_tileY;
-		}
+		public int GetY() =>
+			m_tileY;
 
-		public bool IsPassableFlag()
-		{
-			return (m_passableFlag & 16) >> 4 != 0;
-		}
+		public bool IsPassableFlag() =>
+			(m_passableFlag & 16) >> 4 != 0;
 
 		public bool HasWall()
 		{
@@ -311,10 +292,8 @@ namespace Supercell.Magic.Logic.Level
 			return false;
 		}
 
-		public bool IsFullyPassable()
-		{
-			return (m_passableFlag & 0xF) == 0;
-		}
+		public bool IsFullyPassable() =>
+			(m_passableFlag & 0xF) == 0;
 
 		public bool IsJumpSpellActive()
 		{
@@ -385,15 +364,11 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		public bool GetSubtilePassable(int subTile)
-		{
-			return ((1 << subTile) & m_passableFlag) == 0;
-		}
+		public bool GetSubtilePassable(int subTile) =>
+			((1 << subTile) & m_passableFlag) == 0;
 
-		public bool IsPassable()
-		{
-			return (m_passableFlag & 0x10) != 0;
-		}
+		public bool IsPassable() =>
+			(m_passableFlag & 0x10) != 0;
 
 		public bool IsJumpable()
 		{

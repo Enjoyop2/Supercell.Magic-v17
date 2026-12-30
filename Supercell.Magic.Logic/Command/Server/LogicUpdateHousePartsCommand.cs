@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>A member of the clan has changed the own house in the Clan Capital.</summary>
 	public sealed class LogicUpdateHousePartsCommand : LogicServerCommand
 	{
-		private AllianceDistrictCapitalHouseData m_houseData;
 		private int i_value32;
+
+		private AllianceDistrictCapitalHouseData m_houseData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -30,15 +31,11 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_value32);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_HOUSE_PARTS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_HOUSE_PARTS;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

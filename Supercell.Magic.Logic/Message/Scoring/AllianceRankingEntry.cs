@@ -8,13 +8,17 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	public class AllianceRankingEntry : RankingEntry
 	{
 		public const string JSON_ATTRIBUTE_BADGE_ID = "badgeId";
+
 		public const string JSON_ATTRIBUTE_EXP_LEVEL = "xpLvl";
+
 		public const string JSON_ATTRIBUTE_MEMBER_COUNT = "memberCnt";
+
 		public const string JSON_ATTRIBUTE_ORIGIN = "origin";
 
-		private int i_allianceBadgeData;
-		private int i_expLevel;
-		private int i_numberOfMembers;
+		private int
+			i_allianceBadgeData,
+			i_expLevel,
+			i_numberOfMembers;
 
 		private LogicData m_region;
 
@@ -71,40 +75,32 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			i_expLevel = 0;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public int GetNumberOfMembers()
-		{
-			return i_numberOfMembers;
-		}
+		public int GetNumberOfMembers() =>
+			i_numberOfMembers;
 
 		public void SetNumberOfMembers(int value)
 		{
 			i_numberOfMembers = value;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public LogicData GetRegion()
-		{
-			return m_region;
-		}
+		public LogicData GetRegion() =>
+			m_region;
 
 		public void SetRegion(LogicData data)
 		{

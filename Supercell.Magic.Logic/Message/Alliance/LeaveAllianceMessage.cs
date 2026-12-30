@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return LeaveAllianceMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LeaveAllianceMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{

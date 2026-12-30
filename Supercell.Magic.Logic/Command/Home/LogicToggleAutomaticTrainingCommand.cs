@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_AUTOMATIC_TRAINING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_AUTOMATIC_TRAINING;
 
 		public override int Execute(LogicLevel level)
 		{

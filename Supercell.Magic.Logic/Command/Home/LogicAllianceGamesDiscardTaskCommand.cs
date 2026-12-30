@@ -28,9 +28,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_GAMES_DISCARD_TASK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_GAMES_DISCARD_TASK;
 	}
 }

@@ -11,10 +11,11 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>Moves the player into the Legend League (1) or back to the other battles (0).</summary>
 	public sealed class LogicSetMatchmakingTypeCommand : LogicServerCommand
 	{
-		private int i_matchmakingType;
-		private int i_shieldEndTime;
-		private int i_value32;
-		private int i_value36;
+		private int
+			i_matchmakingType,
+			i_shieldEndTime,
+			i_value32,
+			i_value36;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -36,10 +37,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteInt(i_value36);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_MATCHMAKING_TYPE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_MATCHMAKING_TYPE;
 
 		public override int Execute(LogicLevel level)
 		{

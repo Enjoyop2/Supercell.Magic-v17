@@ -24,20 +24,16 @@ namespace Supercell.Magic.Logic.Avatar
 			this.ProgressType = ((LogicTaskData)task.Data).GetProgressType();
 		}
 
-		public int GetExpirationTime()
-		{
-			return this.ExpirationTime;
-		}
+		public int GetExpirationTime() =>
+			this.ExpirationTime;
 
 		public void SetExpirationTime(int value)
 		{
 			this.ExpirationTime = value;
 		}
 
-		public int GetProgress()
-		{
-			return this.Progress;
-		}
+		public int GetProgress() =>
+			this.Progress;
 
 		public void SetProgress(int value)
 		{
@@ -66,10 +62,8 @@ namespace Supercell.Magic.Logic.Avatar
 			this.Progress = LogicMath.Min(this.Progress, task.Quantity);
 		}
 
-		public bool IsTaskComplete(LogicTask task)
-		{
-			return this.Progress >= task.Quantity;
-		}
+		public bool IsTaskComplete(LogicTask task) =>
+			this.Progress >= task.Quantity;
 
 		public void Decode(ByteStream stream)
 		{

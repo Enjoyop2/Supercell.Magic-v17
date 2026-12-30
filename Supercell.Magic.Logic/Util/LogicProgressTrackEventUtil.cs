@@ -12,7 +12,9 @@ namespace Supercell.Magic.Logic.Util
 	public static class LogicProgressTrackEventUtil
 	{
 		private const int EVENT_VARIABLE = 126;
+
 		private const int EVENT_FINISHED_VARIABLE = 130;
+
 		public const int BOOSTED_TROOP_VARIABLE = 140;
 
 		/// <returns>The event of the player at home or in an attack. Null once its track has ended.</returns>

@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_tacticalViewTime);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TACTICAL_VIEW_TIME_RECORD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TACTICAL_VIEW_TIME_RECORD;
 
 		public override int Execute(LogicLevel level)
 		{

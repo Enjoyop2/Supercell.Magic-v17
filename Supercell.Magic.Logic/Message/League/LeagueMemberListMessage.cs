@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Message.League
 		public const int MESSAGE_TYPE = 23805;
 
 		private int i_nextEndTimeSeconds;
+
 		private LogicArrayList<LeagueMemberEntry> m_leagueMemberList;
 
 		public LeagueMemberListMessage() : this(0)
@@ -62,15 +63,11 @@ namespace Supercell.Magic.Logic.Message.League
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return LeagueMemberListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LeagueMemberListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{
@@ -80,10 +77,8 @@ namespace Supercell.Magic.Logic.Message.League
 			m_leagueMemberList = null;
 		}
 
-		public int GetNextEndTimeSeconds()
-		{
-			return i_nextEndTimeSeconds;
-		}
+		public int GetNextEndTimeSeconds() =>
+			i_nextEndTimeSeconds;
 
 		public void SetNextEndTimeSeconds(int value)
 		{

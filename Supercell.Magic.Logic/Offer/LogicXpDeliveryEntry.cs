@@ -20,10 +20,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_amount = stream.ReadVInt();
 		}
 
-		public override int GetDeliveryEntryType()
-		{
-			return 4;
-		}
+		public override int GetDeliveryEntryType() =>
+			4;
 
 		public override bool Deliver(LogicLevel level, LogicDeliveryResult result)
 		{

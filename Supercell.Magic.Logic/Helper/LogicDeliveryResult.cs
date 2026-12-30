@@ -16,19 +16,13 @@ namespace Supercell.Magic.Logic.Helper
 			m_compensations.Add(compensation);
 		}
 
-		public int GetDeliverableCount()
-		{
-			return m_deliverables.Size();
-		}
+		public int GetDeliverableCount() =>
+			m_deliverables.Size();
 
-		public LogicDeliverable GetDeliverable(int index)
-		{
-			return m_deliverables[index];
-		}
+		public LogicDeliverable GetDeliverable(int index) =>
+			m_deliverables[index];
 
-		public LogicDeliverableBundle GetCompensation(int index)
-		{
-			return m_compensations[index];
-		}
+		public LogicDeliverableBundle GetCompensation(int index) =>
+			m_compensations[index];
 	}
 }

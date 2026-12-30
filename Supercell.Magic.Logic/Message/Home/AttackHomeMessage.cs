@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 14868;
 
-		private LogicLong m_homeId;
 		private int i_attackSource;
+
+		private LogicLong m_homeId;
 		private LogicLong m_avatarStreamEntryId;
 
 		public AttackHomeMessage() : this(0)
@@ -39,15 +40,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteLong(m_avatarStreamEntryId);
 		}
 
-		public override short GetMessageType()
-		{
-			return AttackHomeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AttackHomeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -70,20 +67,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_homeId = value;
 		}
 
-		public int GetAttackSource()
-		{
-			return i_attackSource;
-		}
+		public int GetAttackSource() =>
+			i_attackSource;
 
 		public void SetAttackSource(int value)
 		{
 			i_attackSource = value;
 		}
 
-		public LogicLong GetAvatarStreamEntryId()
-		{
-			return m_avatarStreamEntryId;
-		}
+		public LogicLong GetAvatarStreamEntryId() =>
+			m_avatarStreamEntryId;
 
 		public void SetAvatarStreamEntryId(LogicLong value)
 		{

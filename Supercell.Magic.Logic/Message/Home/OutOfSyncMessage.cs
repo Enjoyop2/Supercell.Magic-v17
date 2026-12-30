@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 29388;
 
-		private int i_subtick;
-		private int i_clientChecksum;
-		private int i_serverChecksum;
+		private int
+			i_subtick,
+			i_clientChecksum,
+			i_serverChecksum;
 
 		private LogicJSONObject m_debugJSON;
 
@@ -61,15 +62,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return OutOfSyncMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			OutOfSyncMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -77,30 +74,24 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_debugJSON = null;
 		}
 
-		public int GetServerChecksum()
-		{
-			return i_serverChecksum;
-		}
+		public int GetServerChecksum() =>
+			i_serverChecksum;
 
 		public void SetServerChecksum(int value)
 		{
 			i_serverChecksum = value;
 		}
 
-		public int GetClientChecksum()
-		{
-			return i_clientChecksum;
-		}
+		public int GetClientChecksum() =>
+			i_clientChecksum;
 
 		public void SetClientChecksum(int value)
 		{
 			i_clientChecksum = value;
 		}
 
-		public int GetSubTick()
-		{
-			return i_subtick;
-		}
+		public int GetSubTick() =>
+			i_subtick;
 
 		public void SetSubTick(int value)
 		{

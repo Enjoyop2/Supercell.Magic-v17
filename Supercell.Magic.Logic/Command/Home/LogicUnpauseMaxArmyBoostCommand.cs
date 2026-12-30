@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UNPAUSE_MAX_ARMY_BOOST;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UNPAUSE_MAX_ARMY_BOOST;
 
 		public override int Execute(LogicLevel level)
 		{

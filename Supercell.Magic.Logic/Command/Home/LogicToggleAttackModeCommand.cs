@@ -8,11 +8,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleAttackModeCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_layout;
+		private bool
+			b_draftMode,
+			b_updateListener;
 
-		private bool b_draftMode;
-		private bool b_updateListener;
+		private int
+			i_gameObjectId,
+			i_layout;
 
 		public LogicToggleAttackModeCommand()
 		{
@@ -47,15 +49,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_draftMode);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_ATTACK_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_ATTACK_MODE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

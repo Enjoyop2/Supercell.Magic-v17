@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicGameObjectResourceTypeDiscountConf: what an event takes off everything that costs one resource.</summary>
 	public class LogicGameObjectResourceTypeDiscountConf : LogicDiscountConf
 	{
+		private int
+			i_discountPercentageTime,
+			i_discountPercentageCost;
+
 		private LogicData m_resourceData;
-		private int i_discountPercentageTime;
-		private int i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -29,19 +31,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public LogicData GetResourceData()
-		{
-			return m_resourceData;
-		}
+		public LogicData GetResourceData() =>
+			m_resourceData;
 
-		public override int GetDiscountPercentageTime()
-		{
-			return i_discountPercentageTime;
-		}
+		public override int GetDiscountPercentageTime() =>
+			i_discountPercentageTime;
 
-		public override int GetDiscountPercentageCost()
-		{
-			return i_discountPercentageCost;
-		}
+		public override int GetDiscountPercentageCost() =>
+			i_discountPercentageCost;
 	}
 }

@@ -31,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_TRAINING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_TRAINING;
 
 		public override void Destruct()
 		{

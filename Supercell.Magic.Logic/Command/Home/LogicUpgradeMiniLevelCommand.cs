@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeMiniLevelCommand : LogicCommand
 	{
-		private int i_costType;
-		private int i_gameObjectId;
+		private int
+			i_costType,
+			i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_MINI_LEVEL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_MINI_LEVEL;
 
 		public override int Execute(LogicLevel level)
 		{
@@ -120,14 +119,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 
-		public int GetCostType()
-		{
-			return i_costType;
-		}
+		public int GetCostType() =>
+			i_costType;
 	}
 }

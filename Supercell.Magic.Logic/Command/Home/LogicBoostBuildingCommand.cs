@@ -12,7 +12,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicBoostBuildingCommand : LogicCommand
 	{
 		private bool b_allOfType;
+
 		private int i_gameObjectId;
+
 		private LogicBoosterData m_boosterData;
 
 		public LogicBoostBuildingCommand()
@@ -36,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_boosterData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BOOST_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BOOST_BUILDING;
 
 		public override void Destruct()
 		{

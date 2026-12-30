@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 25364;
 
-		private AllianceWarMemberEntry m_allianceWarMemberEntry;
 		private int i_value152;
+
+		private AllianceWarMemberEntry m_allianceWarMemberEntry;
 
 		public AllianceWarAttackEventMessage() : base(0)
 		{

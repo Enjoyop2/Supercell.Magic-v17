@@ -12,8 +12,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Starts the next level of one module of a seasonal defense, for a resource or with a hammer.</summary>
 	public sealed class LogicUpgradeSeasonalDefenseModuleCommand : LogicCommand
 	{
-		private int i_costType;
-		private int i_gameObjectId;
+		private int
+			i_costType,
+			i_gameObjectId;
+
 		private LogicSeasonalDefenseModuleData m_moduleData;
 
 		public override void Decode(ByteStream stream)
@@ -33,10 +35,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_moduleData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_SEASONAL_DEFENSE_MODULE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_SEASONAL_DEFENSE_MODULE;
 
 		public override int Execute(LogicLevel level)
 		{
@@ -115,19 +115,13 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 
-		public int GetCostType()
-		{
-			return i_costType;
-		}
+		public int GetCostType() =>
+			i_costType;
 
-		public LogicSeasonalDefenseModuleData GetModuleData()
-		{
-			return m_moduleData;
-		}
+		public LogicSeasonalDefenseModuleData GetModuleData() =>
+			m_moduleData;
 	}
 }

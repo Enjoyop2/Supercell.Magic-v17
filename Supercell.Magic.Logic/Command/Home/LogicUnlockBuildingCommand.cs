@@ -32,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UNLOCK_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UNLOCK_BUILDING;
 
 		public override void Destruct()
 		{
@@ -84,9 +82,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return -1;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 	}
 }

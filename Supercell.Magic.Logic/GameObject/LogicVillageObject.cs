@@ -14,11 +14,13 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicVillageObject : LogicGameObject
 	{
-		private LogicTimer m_constructionTimer;
+		private bool
+			b_locked,
+			b_upgrading;
 
-		private bool b_locked;
-		private bool b_upgrading;
 		private int i_upgLevel;
+
+		private LogicTimer m_constructionTimer;
 
 		public LogicVillageObject(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -82,10 +84,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicVillageObjectData GetVillageObjectData()
-		{
-			return (LogicVillageObjectData)m_data;
-		}
+		public LogicVillageObjectData GetVillageObjectData() =>
+			(LogicVillageObjectData)m_data;
 
 		public bool CanUpgrade(bool callListener)
 		{
@@ -237,10 +237,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return false;
 		}
 
-		public int GetRequiredTownHallLevelForUpgrade()
-		{
-			return GetVillageObjectData().GetRequiredTownHallLevel(LogicMath.Min(i_upgLevel + 1, GetVillageObjectData().GetUpgradeLevelCount() - 1));
-		}
+		public int GetRequiredTownHallLevelForUpgrade() =>
+			GetVillageObjectData().GetRequiredTownHallLevel(LogicMath.Min(i_upgLevel + 1, GetVillageObjectData().GetUpgradeLevelCount() - 1));
 
 		public int GetRemainingConstructionTime()
 		{
@@ -523,34 +521,24 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.VILLAGE_OBJECT;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.VILLAGE_OBJECT;
 
-		public override int GetWidthInTiles()
-		{
-			return 0;
-		}
+		public override int GetWidthInTiles() =>
+			0;
 
-		public override int GetHeightInTiles()
-		{
-			return 0;
-		}
+		public override int GetHeightInTiles() =>
+			0;
 
-		public int GetUpgradeLevel()
-		{
-			return i_upgLevel;
-		}
+		public int GetUpgradeLevel() =>
+			i_upgLevel;
 
 		public void SetUpgradeLevel(int upgLevel)
 		{
 			i_upgLevel = upgLevel;
 		}
 
-		public bool IsConstructing()
-		{
-			return m_constructionTimer != null;
-		}
+		public bool IsConstructing() =>
+			m_constructionTimer != null;
 	}
 }

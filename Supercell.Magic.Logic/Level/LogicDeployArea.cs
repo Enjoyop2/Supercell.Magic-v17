@@ -8,20 +8,25 @@ namespace Supercell.Magic.Logic.Level
 	/// <summary>The tiles on which an attacker may put units when the village marks them itself.</summary>
 	public class LogicDeployArea
 	{
+		private bool b_value48;
+		private readonly bool m_value37;
+
+		private int m_value32 = 1;
+		private readonly int
+			m_width,
+			m_height;
+
+		private readonly bool[] m_value72;
+
+		private readonly int[] m_value0;
+
 		private static readonly int[] NEIGHBOUR_OFFSETS_X = { -1, 1, 0, 0, -1, -1, 1, 1 };
 		private static readonly int[] NEIGHBOUR_OFFSETS_Y = { 0, 0, -1, 1, -1, 1, -1, 1 };
 
-		private readonly int[] m_value0; // per tile: 1 deployable, 2 next to a building, 3 blocked; above the low two bits the area number, or for 2 and 3 the count of buildings around
 		private readonly sbyte[] m_value8; // per tile: -1 without a wall, else the count of deployable neighbours; bit 6 for a deco that blocks a single tile
 		private readonly LogicLevel m_level;
-		private readonly int m_width;
-		private readonly int m_height;
-		private int m_value32 = 1; // the next area number
-		private readonly bool m_value37;
 		private LogicCompoundArea m_value40;
-		private bool b_value48; // only the marked tiles, whatever stands on them
 		private readonly LogicArrayList<int> m_value56; // open tiles of a fill: the tile above bit 12, the area number below
-		private readonly bool[] m_value72; // per tile: already in the list of open tiles
 
 		public LogicDeployArea(LogicLevel level)
 		{
@@ -236,10 +241,8 @@ namespace Supercell.Magic.Logic.Level
 			FillWalls();
 		}
 
-		public bool CanDeploy(int x, int y)
-		{
-			return x >= 0 && y >= 0 && m_width > x && m_height > y && (m_value0[x + m_width * y] & 3) == 1;
-		}
+		public bool CanDeploy(int x, int y) =>
+			x >= 0 && y >= 0 && m_width > x && m_height > y && (m_value0[x + m_width * y] & 3) == 1;
 
 		public void FillNeighbours(int tileIndex, int x, int y, int areaIndex)
 		{

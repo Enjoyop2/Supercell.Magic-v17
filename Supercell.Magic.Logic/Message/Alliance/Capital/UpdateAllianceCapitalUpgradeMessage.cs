@@ -7,9 +7,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 23215;
 
+		private int
+			i_value168,
+			i_value172;
+
 		private string m_value152 = string.Empty;
-		private int i_value168;
-		private int i_value172;
+
 		private AllianceCapitalUpgradeEntry m_value144;
 
 		public UpdateAllianceCapitalUpgradeMessage() : base(0) { }

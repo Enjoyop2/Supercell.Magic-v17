@@ -9,17 +9,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	/// <summary>Game.i64 encode at 0x100cdf398.</summary>
 	public sealed class WarLeagueWarEntry
 	{
+		private int
+			i_warDay,
+			i_value20,
+			i_allianceAStars,
+			i_allianceADestructionPercentage,
+			i_allianceAAttacks,
+			i_allianceBStars,
+			i_allianceBDestructionPercentage,
+			i_allianceBAttacks,
+			i_prepDayStartTime;
+
 		private LogicLong m_allianceIdA;
 		private LogicLong m_allianceIdB;
-		private int i_warDay;
-		private int i_value20;
-		private int i_allianceAStars;
-		private int i_allianceADestructionPercentage;
-		private int i_allianceAAttacks;
-		private int i_allianceBStars;
-		private int i_allianceBDestructionPercentage;
-		private int i_allianceBAttacks;
-		private int i_prepDayStartTime;
 		private LogicArrayList<LogicWarStats> m_warStats;
 
 		public void Decode(ByteStream stream)
@@ -147,9 +149,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			return WarLeagueResultUtil.IsWinner(i_allianceBStars, i_allianceBDestructionPercentage, i_allianceAStars, i_allianceADestructionPercentage) ? 2 : 3;
 		}
 
-		public bool DidAllianceWin(LogicLong id)
-		{
-			return LogicLong.Equals(m_allianceIdA, id) ? GetResult() == 1 : LogicLong.Equals(m_allianceIdB, id) && GetResult() == 2;
-		}
+		public bool DidAllianceWin(LogicLong id) =>
+			LogicLong.Equals(m_allianceIdA, id) ? GetResult() == 1 : LogicLong.Equals(m_allianceIdB, id) && GetResult() == 2;
 	}
 }

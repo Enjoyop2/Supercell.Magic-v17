@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicDataSlot
 	{
-		private LogicData m_data;
 		private int i_count;
+
+		private LogicData m_data;
 
 		public LogicDataSlot(LogicData data, int count)
 		{
@@ -17,10 +18,8 @@ namespace Supercell.Magic.Logic.Util
 			i_count = count;
 		}
 
-		public LogicDataSlot Clone()
-		{
-			return new LogicDataSlot(m_data, i_count);
-		}
+		public LogicDataSlot Clone() =>
+			new LogicDataSlot(m_data, i_count);
 
 		public void Destruct()
 		{
@@ -65,15 +64,11 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		public LogicData GetData()
-		{
-			return m_data;
-		}
+		public LogicData GetData() =>
+			m_data;
 
-		public int GetCount()
-		{
-			return i_count;
-		}
+		public int GetCount() =>
+			i_count;
 
 		public void GetChecksum(ChecksumHelper checksumHelper)
 		{

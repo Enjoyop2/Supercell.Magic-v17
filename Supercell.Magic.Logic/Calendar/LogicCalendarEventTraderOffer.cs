@@ -15,8 +15,11 @@ namespace Supercell.Magic.Logic.Calendar
 		private const int GEM_DONATION_VARIABLE = 40;
 
 		private bool b_personallyTargeted;
-		private int i_offerCount;
-		private int i_specialOfferCount;
+
+		private int
+			i_offerCount,
+			i_specialOfferCount;
+
 		private long m_activeFreeItemMask;
 
 		private readonly LogicArrayList<LogicData> m_items = new LogicArrayList<LogicData>();
@@ -207,25 +210,17 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventTraderOffer.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventTraderOffer.EVENT_TYPE;
 
-		public bool IsPersonallyTargeted()
-		{
-			return b_personallyTargeted;
-		}
+		public bool IsPersonallyTargeted() =>
+			b_personallyTargeted;
 
-		public int GetCycleId()
-		{
-			return GetId();
-		}
+		public int GetCycleId() =>
+			GetId();
 
-		public int GetItemCount()
-		{
-			return m_activeFreeItems.Size() + m_items.Size();
-		}
+		public int GetItemCount() =>
+			m_activeFreeItems.Size() + m_items.Size();
 
 		public int GetSectionStartingIndex(int section)
 		{
@@ -275,10 +270,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return costs[LogicMath.Min(boughtCount, costs.Size() - 1)];
 		}
 
-		public int GetFreeItemIndex(int index)
-		{
-			return index < m_activeFreeItems.Size() ? m_activeFreeItems[index] : -1;
-		}
+		public int GetFreeItemIndex(int index) =>
+			index < m_activeFreeItems.Size() ? m_activeFreeItems[index] : -1;
 
 		public int GetFreeItemEndTime(int index)
 		{
@@ -286,10 +279,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return freeIndex == -1 ? -1 : LogicMath.Min(GetEndTime(), GetStartTime() + 60 * m_freeEnds[freeIndex]);
 		}
 
-		public long GetActiveFreeItemMask()
-		{
-			return m_activeFreeItemMask;
-		}
+		public long GetActiveFreeItemMask() =>
+			m_activeFreeItemMask;
 
 		public void SetActiveFreeItemMask(long value)
 		{

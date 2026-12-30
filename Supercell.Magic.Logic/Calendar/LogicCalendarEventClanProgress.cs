@@ -13,17 +13,22 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 48;
 
 		private const int DIAMOND_SOURCE = 28;
+
 		private const int REWARD_BOX_SOURCE = 11;
+
 		private const int BOOSTER_SOURCE = 22;
 
-		private LogicData m_sourceResource;
-		private int i_contributionStartTime;
-		private int i_contributionEndTime;
-		private int m_boostStartTime = -1;
-		private int m_boostEndTime = -1;
-		private int i_boostPercentage;
-		private int i_minTownHallLevel;
 		private bool b_hasClanLocking;
+
+		private int
+			i_contributionStartTime,
+			i_contributionEndTime,
+			m_boostStartTime = -1,
+			m_boostEndTime = -1,
+			i_boostPercentage,
+			i_minTownHallLevel;
+
+		private LogicData m_sourceResource;
 
 		private LogicEventRewardTrackConfig m_rewardTrack;
 
@@ -107,10 +112,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventClanProgress.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventClanProgress.EVENT_TYPE;
 
 		/// <summary>An event that the player did not see before starts with an empty resource and a new track.</summary>
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
@@ -154,59 +157,37 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
-		}
+		public bool IsActiveForPlayer(int timestamp, int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 
-		public bool IsShownForPlayer(int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel;
-		}
+		public bool IsShownForPlayer(int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel;
 
-		public override long GetMaximumProgress()
-		{
-			return m_rewardTrack.GetTiers()[m_rewardTrack.GetTiers().Size() - 1].GetProgress();
-		}
+		public override long GetMaximumProgress() =>
+			m_rewardTrack.GetTiers()[m_rewardTrack.GetTiers().Size() - 1].GetProgress();
 
-		public LogicData GetSourceResource()
-		{
-			return m_sourceResource;
-		}
+		public LogicData GetSourceResource() =>
+			m_sourceResource;
 
-		public int GetContributionStartTime()
-		{
-			return i_contributionStartTime;
-		}
+		public int GetContributionStartTime() =>
+			i_contributionStartTime;
 
-		public int GetContributionEndTime()
-		{
-			return i_contributionEndTime;
-		}
+		public int GetContributionEndTime() =>
+			i_contributionEndTime;
 
-		public int GetBoostStartTime()
-		{
-			return m_boostStartTime;
-		}
+		public int GetBoostStartTime() =>
+			m_boostStartTime;
 
-		public int GetBoostEndTime()
-		{
-			return m_boostEndTime;
-		}
+		public int GetBoostEndTime() =>
+			m_boostEndTime;
 
-		public int GetBoostPercentage()
-		{
-			return i_boostPercentage;
-		}
+		public int GetBoostPercentage() =>
+			i_boostPercentage;
 
-		public LogicEventRewardTrackConfig GetRewardTrack()
-		{
-			return m_rewardTrack;
-		}
+		public LogicEventRewardTrackConfig GetRewardTrack() =>
+			m_rewardTrack;
 
-		public bool HasClanLocking()
-		{
-			return b_hasClanLocking;
-		}
+		public bool HasClanLocking() =>
+			b_hasClanLocking;
 	}
 }

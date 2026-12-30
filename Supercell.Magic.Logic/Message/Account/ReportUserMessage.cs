@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 12289;
 
-		private int i_value144;
+		private int
+			i_value144,
+			i_value160;
+
 		private LogicLong m_reportedAvatarId;
-		private int i_value160;
 
 		public ReportUserMessage() : this(0)
 		{
@@ -43,15 +45,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt(i_value160);
 		}
 
-		public override short GetMessageType()
-		{
-			return ReportUserMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ReportUserMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

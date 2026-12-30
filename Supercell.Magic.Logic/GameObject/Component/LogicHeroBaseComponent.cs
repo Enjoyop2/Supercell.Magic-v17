@@ -15,15 +15,15 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	{
 		public const int PATROL_PATHS = 8;
 
+		private bool b_sharedHeroCombatData;
+
+		private int i_upgLevel;
+
 		private LogicTimer m_timer;
 		private LogicArrayList<LogicVector2> m_patrolPath;
 
 		private readonly LogicHeroTickDataHelper m_tickDataHelper;
 		private LogicHeroData m_hero;
-
-		private int i_upgLevel;
-
-		private bool b_sharedHeroCombatData;
 
 		public LogicHeroBaseComponent(LogicGameObject gameObject, LogicHeroData data) : base(gameObject)
 		{
@@ -54,10 +54,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.HERO_BASE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.HERO_BASE;
 
 		public void FinishUpgrading()
 		{
@@ -70,20 +68,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetUpgradeLevel()
-		{
-			return m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_hero);
-		}
+		public int GetUpgradeLevel() =>
+			m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_hero);
 
-		public bool IsUpgrading()
-		{
-			return m_timer != null;
-		}
+		public bool IsUpgrading() =>
+			m_timer != null;
 
-		public LogicTimer GetUpgradeTimer()
-		{
-			return m_timer;
-		}
+		public LogicTimer GetUpgradeTimer() =>
+			m_timer;
 
 		public int GetRemainingUpgradeSeconds()
 		{
@@ -115,10 +107,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return 0;
 		}
 
-		public LogicHeroData GetHeroData()
-		{
-			return m_hero;
-		}
+		public LogicHeroData GetHeroData() =>
+			m_hero;
 
 		public void SetSharedHeroCombatData(bool value)
 		{
@@ -302,10 +292,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicGamePlayUtil.ApplyHeroFastForwardVariables(building, m_timer, m_hero, LogicGamePlayUtil.CalcHeroFastForwardVariables(building, time));
 		}
 
-		public LogicArrayList<LogicVector2> GetPatrolPath()
-		{
-			return m_patrolPath;
-		}
+		public LogicArrayList<LogicVector2> GetPatrolPath() =>
+			m_patrolPath;
 
 		/// <summary>The hero goes on at the nearest point of the new path.</summary>
 		public void RefreshPatrolPath()
@@ -486,10 +474,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool IsMaxLevel()
-		{
-			return m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_hero) >= m_hero.GetUpgradeLevelCount() - 1;
-		}
+		public bool IsMaxLevel() =>
+			m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_hero) >= m_hero.GetUpgradeLevelCount() - 1;
 
 		public bool SetSleep(bool enabled)
 		{

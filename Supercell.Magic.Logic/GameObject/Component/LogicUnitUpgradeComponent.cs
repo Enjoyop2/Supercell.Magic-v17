@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_temporaryUpgradeSlot.StopUpgrading();
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.UNIT_UPGRADE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.UNIT_UPGRADE;
 
-		public LogicUnitUpgradeSlot GetUpgradeSlot()
-		{
-			return m_upgradeSlot;
-		}
+		public LogicUnitUpgradeSlot GetUpgradeSlot() =>
+			m_upgradeSlot;
 
 		/// <summary>The slot of the temporary researcher: only in the home village laboratory.</summary>
 		public LogicUnitUpgradeSlot GetTemporaryUpgradeSlot()
@@ -135,25 +131,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_upgradeSlot.StopUpgrading();
 		}
 
-		public int GetRemainingSeconds()
-		{
-			return m_upgradeSlot.GetRemainingSeconds();
-		}
+		public int GetRemainingSeconds() =>
+			m_upgradeSlot.GetRemainingSeconds();
 
-		public int GetRemainingMS()
-		{
-			return m_upgradeSlot.GetRemainingMS();
-		}
+		public int GetRemainingMS() =>
+			m_upgradeSlot.GetRemainingMS();
 
-		public int GetTotalSeconds()
-		{
-			return m_upgradeSlot.GetUpgradeTime();
-		}
+		public int GetTotalSeconds() =>
+			m_upgradeSlot.GetUpgradeTime();
 
-		public LogicCombatItemData GetCurrentlyUpgradedUnit()
-		{
-			return m_upgradeSlot.GetUnit();
-		}
+		public LogicCombatItemData GetCurrentlyUpgradedUnit() =>
+			m_upgradeSlot.GetUnit();
 
 		public override void Save(LogicJSONObject root, int villageType)
 		{
@@ -210,15 +198,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool SpeedUp(int costType)
-		{
-			return SpeedUp(m_upgradeSlot, costType);
-		}
+		public bool SpeedUp(int costType) =>
+			SpeedUp(m_upgradeSlot, costType);
 
-		public bool SpeedUpTemp(int costType)
-		{
-			return SpeedUp(m_temporaryUpgradeSlot, costType);
-		}
+		public bool SpeedUpTemp(int costType) =>
+			SpeedUp(m_temporaryUpgradeSlot, costType);
 
 		private bool SpeedUp(LogicUnitUpgradeSlot slot, int costType)
 		{

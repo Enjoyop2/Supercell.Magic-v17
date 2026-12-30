@@ -46,10 +46,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_id = LogicJSONHelper.GetInt(jsonObject, "id");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 4;
-		}
+		public override int GetDeliverableType() =>
+			4;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -73,10 +71,8 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public int GetId()
-		{
-			return i_id;
-		}
+		public int GetId() =>
+			i_id;
 
 		public void SetId(int value)
 		{

@@ -4,10 +4,11 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicEffectData : LogicData
 	{
-		private static LogicEffectData m_pRecall; // LogicEffectData::sm_pRecall
+		private bool
+			b_looping,
+			b_targeted;
 
-		private bool b_looping;
-		private bool b_targeted;
+		private static LogicEffectData m_pRecall; // LogicEffectData::sm_pRecall
 
 		public LogicEffectData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -21,10 +22,8 @@ namespace Supercell.Magic.Logic.Data
 			LogicEffectData.m_pRecall = LogicDataTables.GetEffectByName("Recall Disappear", caller);
 		}
 
-		internal static LogicEffectData GetRecall()
-		{
-			return LogicEffectData.m_pRecall;
-		}
+		internal static LogicEffectData GetRecall() =>
+			LogicEffectData.m_pRecall;
 
 		public override void CreateReferences()
 		{
@@ -35,14 +34,10 @@ namespace Supercell.Magic.Logic.Data
 			b_targeted = GetBooleanValue("Targeted", 0);
 		}
 
-		public bool GetLooping()
-		{
-			return b_looping;
-		}
+		public bool GetLooping() =>
+			b_looping;
 
-		public bool GetTargeted()
-		{
-			return b_targeted;
-		}
+		public bool GetTargeted() =>
+			b_targeted;
 	}
 }

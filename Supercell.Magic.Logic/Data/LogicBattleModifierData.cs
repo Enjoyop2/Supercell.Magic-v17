@@ -8,15 +8,19 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private int i_modifierCount;
 
-		private bool[] ab_attacker;
-		private bool[] ab_defender;
+		private bool[]
+			ab_attacker,
+			ab_defender,
+			ab_spells,
+			ab_heroes;
+
+		private int[]
+			ai_damageMultiplier,
+			ai_hpMultiplier,
+			ai_commonEquipmentLevelCap,
+			ai_epicEquipmentLevelCap;
+
 		private LogicBuildingClassData[] m_buildingClass;
-		private bool[] ab_spells;
-		private bool[] ab_heroes;
-		private int[] ai_damageMultiplier;
-		private int[] ai_hpMultiplier;
-		private int[] ai_commonEquipmentLevelCap;
-		private int[] ai_epicEquipmentLevelCap;
 
 		public LogicBattleModifierData(CSVRow row, LogicDataTable table) : base(row, table)
 		{

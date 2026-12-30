@@ -7,12 +7,15 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicCompoundBuildingData (capital_ruins): the ruin of one or more capital objects.</summary>
 	public class LogicCompoundBuildingData : LogicGameObjectData
 	{
-		private int i_width;
-		private int i_height;
-		private int i_requiredHallLevel;
+		private int
+			i_width,
+			i_height,
+			i_requiredHallLevel,
+			i_repairCost;
+
+		private int[] ai_value168;
+
 		private LogicResourceData m_repairResource;
-		private int i_repairCost;
-		private int[] ai_value168; // For each tile the index of the object on it, -1 without one.
 		private byte[] m_value216; // For each tile the quarters that block the way (bits 0-3), 16 when none does.
 		private readonly LogicArrayList<LogicCompoundBuildingObject> m_objects = new LogicArrayList<LogicCompoundBuildingObject>();
 
@@ -191,46 +194,30 @@ namespace Supercell.Magic.Logic.Data
 			return index < 0 ? null : m_objects[index];
 		}
 
-		public byte GetValue216(int x, int y)
-		{
-			return m_value216[x + i_width * y];
-		}
+		public byte GetValue216(int x, int y) =>
+			m_value216[x + i_width * y];
 
-		public LogicArrayList<LogicCompoundBuildingObject> GetObjects()
-		{
-			return m_objects;
-		}
+		public LogicArrayList<LogicCompoundBuildingObject> GetObjects() =>
+			m_objects;
 
-		public LogicResourceData GetRepairResource()
-		{
-			return m_repairResource;
-		}
+		public LogicResourceData GetRepairResource() =>
+			m_repairResource;
 
 		/// <summary>What the clan pays for the repair, in capital resources.</summary>
-		public int GetRepairCost()
-		{
-			return i_repairCost;
-		}
+		public int GetRepairCost() =>
+			i_repairCost;
 
 		/// <summary>The level of the capital hall that a repair needs.</summary>
-		public int GetRequiredHallLevel()
-		{
-			return i_requiredHallLevel;
-		}
+		public int GetRequiredHallLevel() =>
+			i_requiredHallLevel;
 
-		public int GetWidth()
-		{
-			return i_width;
-		}
+		public int GetWidth() =>
+			i_width;
 
-		public int GetHeight()
-		{
-			return i_height;
-		}
+		public int GetHeight() =>
+			i_height;
 
-		public override bool IsCapitalObject()
-		{
-			return true;
-		}
+		public override bool IsCapitalObject() =>
+			true;
 	}
 }

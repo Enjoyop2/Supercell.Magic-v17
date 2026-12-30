@@ -8,19 +8,22 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicVillagerApprenticeData: a helper of the village who boosts one upgrade, or trades resources.</summary>
 	public class LogicVillagerApprenticeData : LogicData
 	{
-		public const int TYPE_BUILDER = 1;
-		public const int TYPE_RESEARCHER = 2;
-		public const int TYPE_ALCHEMIST = 3;
+		public const int
+			TYPE_BUILDER = 1,
+			TYPE_RESEARCHER = 2,
+			TYPE_ALCHEMIST = 3;
 
 		private int i_type;
-		private LogicResourceData m_costResource;
 
-		private int[] ai_requiredTownHallLevel;
-		private int[] ai_cost;
-		private int[] ai_boostMultiplier;
-		private int[] ai_boostTimeSeconds;
-		private int[] ai_maxSourceResourceMultiplier;
-		private int[] ai_resourceConvertionMultiplier;
+		private int[]
+			ai_requiredTownHallLevel,
+			ai_cost,
+			ai_boostMultiplier,
+			ai_boostTimeSeconds,
+			ai_maxSourceResourceMultiplier,
+			ai_resourceConvertionMultiplier;
+
+		private LogicResourceData m_costResource;
 
 		private LogicArrayList<LogicResourceData> m_sourceResources;
 		private LogicArrayList<LogicResourceData> m_targetResources;
@@ -99,50 +102,32 @@ namespace Supercell.Magic.Logic.Data
 			return numbers;
 		}
 
-		public int GetApprenticeType()
-		{
-			return i_type;
-		}
+		public int GetApprenticeType() =>
+			i_type;
 
-		public int GetLevelCount()
-		{
-			return ai_boostMultiplier.Length;
-		}
+		public int GetLevelCount() =>
+			ai_boostMultiplier.Length;
 
-		public LogicResourceData GetCostResource()
-		{
-			return m_costResource;
-		}
+		public LogicResourceData GetCostResource() =>
+			m_costResource;
 
-		public int GetRequiredTownHallLevel(int level)
-		{
-			return ai_requiredTownHallLevel[level];
-		}
+		public int GetRequiredTownHallLevel(int level) =>
+			ai_requiredTownHallLevel[level];
 
-		public int GetCost(int level)
-		{
-			return ai_cost[level];
-		}
+		public int GetCost(int level) =>
+			ai_cost[level];
 
-		public int GetBoostMultiplier(int level)
-		{
-			return ai_boostMultiplier[level];
-		}
+		public int GetBoostMultiplier(int level) =>
+			ai_boostMultiplier[level];
 
-		public int GetBoostTimeSeconds(int level)
-		{
-			return ai_boostTimeSeconds[level];
-		}
+		public int GetBoostTimeSeconds(int level) =>
+			ai_boostTimeSeconds[level];
 
-		public int GetMaxSourceResourceMultiplier(int level)
-		{
-			return ai_maxSourceResourceMultiplier[level];
-		}
+		public int GetMaxSourceResourceMultiplier(int level) =>
+			ai_maxSourceResourceMultiplier[level];
 
-		public int GetResourceConvertionMultiplier(int level)
-		{
-			return ai_resourceConvertionMultiplier[level];
-		}
+		public int GetResourceConvertionMultiplier(int level) =>
+			ai_resourceConvertionMultiplier[level];
 
 		/// <summary>How much of a resource the first level can take in one trade, 0 for a resource that it does not take.</summary>
 		public int GetMaxSourceResourceBase(LogicResourceData data)
@@ -158,9 +143,7 @@ namespace Supercell.Magic.Logic.Data
 			return index != -1 ? m_maxTargetResource[index] : 0;
 		}
 
-		public LogicArrayList<LogicResourceData> GetSourceResources()
-		{
-			return m_sourceResources;
-		}
+		public LogicArrayList<LogicResourceData> GetSourceResources() =>
+			m_sourceResources;
 	}
 }

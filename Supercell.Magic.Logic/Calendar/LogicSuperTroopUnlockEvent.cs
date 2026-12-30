@@ -41,14 +41,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicSuperTroopUnlockEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicSuperTroopUnlockEvent.EVENT_TYPE;
 
-		public override bool SupportsVisibleTime()
-		{
-			return GetSCFile() != null && GetImageFile() != null;
-		}
+		public override bool SupportsVisibleTime() =>
+			GetSCFile() != null && GetImageFile() != null;
 	}
 }

@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 16008;
 
-		private LogicLong m_entryId;
 		private int m_layout = -1;
+
+		private LogicLong m_entryId;
 
 		public AcceptChallengeMessage() : base(0)
 		{

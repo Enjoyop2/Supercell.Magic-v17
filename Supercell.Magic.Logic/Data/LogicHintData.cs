@@ -5,11 +5,12 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicHintData : LogicData
 	{
-		private int i_townHallLevelMin;
-		private int i_townHallLevelMax;
-		private int i_villageType;
-
 		private bool b_hiddenYoungPlayer;
+
+		private int
+			i_townHallLevelMin,
+			i_townHallLevelMax,
+			i_villageType;
 
 		private string s_iOSTID;
 
@@ -44,9 +45,7 @@ namespace Supercell.Magic.Logic.Data
 			return string.IsNullOrEmpty(tid) ? s_iOSTID : tid;
 		}
 
-		public bool IsHiddenYoungPlayer()
-		{
-			return b_hiddenYoungPlayer;
-		}
+		public bool IsHiddenYoungPlayer() =>
+			b_hiddenYoungPlayer;
 	}
 }

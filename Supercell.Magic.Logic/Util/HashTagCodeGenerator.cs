@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Util
 		public static readonly HashTagCodeGenerator m_instance = new HashTagCodeGenerator();
 
 		public const string CONVERSION_TAG = "#";
+
 		public const string CONVERSION_CHARS = "0289PYLQGRJCUV";
 
 		private readonly LogicLongToCodeConverterUtil m_codeConverterUtil;
@@ -17,10 +18,8 @@ namespace Supercell.Magic.Logic.Util
 			m_codeConverterUtil = new LogicLongToCodeConverterUtil(HashTagCodeGenerator.CONVERSION_TAG, HashTagCodeGenerator.CONVERSION_CHARS);
 		}
 
-		public string ToCode(LogicLong logicLong)
-		{
-			return m_codeConverterUtil.ToCode(logicLong);
-		}
+		public string ToCode(LogicLong logicLong) =>
+			m_codeConverterUtil.ToCode(logicLong);
 
 		public LogicLong ToId(string value)
 		{

@@ -9,15 +9,17 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicOffer
 	{
+		private bool b_available;
+
+		private int
+			i_state,
+			i_payCount,
+			i_activationTimestamp;
+
 		private readonly LogicLevel m_level;
 		private readonly LogicOfferConfiguration m_configuration;
 
 		private LogicDeliverableBundle m_deliverableBundle;
-
-		private bool b_available;
-		private int i_state;
-		private int i_payCount;
-		private int i_activationTimestamp;
 
 		public LogicOffer(LogicOfferConfiguration configuration, LogicLevel level)
 		{
@@ -25,39 +27,27 @@ namespace Supercell.Magic.Logic.Offer
 			m_level = level;
 		}
 
-		public LogicOfferConfiguration GetConfiguration()
-		{
-			return m_configuration;
-		}
+		public LogicOfferConfiguration GetConfiguration() =>
+			m_configuration;
 
-		public int GetUid()
-		{
-			return m_configuration.GetUid();
-		}
+		public int GetUid() =>
+			m_configuration.GetUid();
 
 		public int GetOriginalId() => LogicOfferConfiguration.ToOriginalId(GetUid());
 		public int GetBillingPackageGlobalId() => m_configuration.GetBillingPackage()?.GetGlobalID() ?? 0;
 
-		public bool IsChronosOffer()
-		{
-			return LogicOfferConfiguration.IsChronosOfferUid(m_configuration.GetUid());
-		}
+		public bool IsChronosOffer() =>
+			LogicOfferConfiguration.IsChronosOfferUid(m_configuration.GetUid());
 
-		public bool IsScidExclusiveOffer()
-		{
-			return m_configuration.IsScidExclusive();
-		}
+		public bool IsScidExclusiveOffer() =>
+			m_configuration.IsScidExclusive();
 
 		/// <summary>What <see cref="CheckAvailable" /> said at the last refresh.</summary>
-		public bool IsAvailable()
-		{
-			return b_available;
-		}
+		public bool IsAvailable() =>
+			b_available;
 
-		public int GetState()
-		{
-			return i_state;
-		}
+		public int GetState() =>
+			i_state;
 
 		public void SetState(int value)
 		{
@@ -69,23 +59,15 @@ namespace Supercell.Magic.Logic.Offer
 			i_payCount += count;
 		}
 
-		public int GetRemainingNumberAvailable()
-		{
-			return LogicMath.Max(0, m_configuration.GetAmountCanBePurchased() - i_payCount);
-		}
+		public int GetRemainingNumberAvailable() =>
+			LogicMath.Max(0, m_configuration.GetAmountCanBePurchased() - i_payCount);
 
 		/// <summary>The deliverables of the refreshed offer with the amounts of this player.</summary>
-		public LogicDeliverableBundle GetDeliverableBundle()
-		{
-			return m_deliverableBundle;
-		}
+		public LogicDeliverableBundle GetDeliverableBundle() =>
+			m_deliverableBundle;
 
-		public bool ContainsPass()
-		{
-			return m_deliverableBundle != null &&
-				   (m_deliverableBundle.HasDeliverableWithType(10) || m_deliverableBundle.HasDeliverableWithType(14) ||
-					m_deliverableBundle.HasDeliverableWithType(18) || m_deliverableBundle.HasDeliverableWithType(22));
-		}
+		public bool ContainsPass() =>
+			m_deliverableBundle != null && (m_deliverableBundle.HasDeliverableWithType(10) || m_deliverableBundle.HasDeliverableWithType(14) || m_deliverableBundle.HasDeliverableWithType(18) || m_deliverableBundle.HasDeliverableWithType(22));
 
 		public int GetSecondsToStart()
 		{

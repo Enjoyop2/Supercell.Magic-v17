@@ -9,9 +9,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 29500;
 
-		private int i_eventId;
-		private int i_value156;
-		private int i_resultCode;
+		private int
+			i_eventId,
+			i_value156,
+			i_resultCode;
+
 		private LogicArrayList<RankingEntry> m_resultsList;
 
 		public AllianceGamesResultsMessage() : base(0)

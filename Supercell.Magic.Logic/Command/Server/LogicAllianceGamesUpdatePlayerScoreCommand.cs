@@ -6,8 +6,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceGamesUpdatePlayerScoreCommand : LogicServerCommand
 	{
-		private int i_gamesId;
-		private int i_score;
+		private int
+			i_gamesId,
+			i_score;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -54,10 +55,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_GAMES_UPDATE_PLAYER_SCORE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_GAMES_UPDATE_PLAYER_SCORE;
 
 		public int GetGamesId() => i_gamesId;
 

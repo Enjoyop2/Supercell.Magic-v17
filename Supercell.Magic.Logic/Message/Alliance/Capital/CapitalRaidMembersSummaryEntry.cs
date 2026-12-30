@@ -5,13 +5,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidMembersSummaryEntry (0x100d340d4 / 0x100d3417c).</summary>
 	public sealed class CapitalRaidMembersSummaryEntry
 	{
-		private int i_value16;
-		private int i_value12;
-		private int i_value4;
-		private int i_value0;
-		private int i_value24;
-		private int i_value8;
-		private int i_value20;
+		private int
+			i_value16,
+			i_value12,
+			i_value4,
+			i_value0,
+			i_value24,
+			i_value8,
+			i_value20;
 
 		public int GetValue16() => i_value16;
 

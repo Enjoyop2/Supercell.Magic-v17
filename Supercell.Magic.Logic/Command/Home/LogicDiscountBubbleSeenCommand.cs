@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_timestamp);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DISCOUNT_BUBBLE_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DISCOUNT_BUBBLE_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

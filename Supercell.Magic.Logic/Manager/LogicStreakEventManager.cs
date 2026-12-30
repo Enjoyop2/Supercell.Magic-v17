@@ -12,26 +12,33 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicStreakEventManager: the event that rewards attacks on days in a row.</summary>
 	public class LogicStreakEventManager : LogicEventManagerBase
 	{
-		public const int TRANSITION_ADVANCED = 1;
-		public const int TRANSITION_BROKEN = 2;
+		public const int
+			TRANSITION_ADVANCED = 1,
+			TRANSITION_BROKEN = 2;
 
 		public const int LEAGUE_BONUS_VARIABLE = 134;
+
 		private const int EVENT_VARIABLE = 135;
-		public const int GOLD_BANK_VARIABLE = 136;
-		public const int ELIXIR_BANK_VARIABLE = 137;
-		public const int DARK_ELIXIR_BANK_VARIABLE = 138;
-		public const int BANK_MULTIPLIER_VARIABLE = 139;
+
+		public const int
+			GOLD_BANK_VARIABLE = 136,
+			ELIXIR_BANK_VARIABLE = 137,
+			DARK_ELIXIR_BANK_VARIABLE = 138,
+			BANK_MULTIPLIER_VARIABLE = 139;
+
 		private const int TASK_REQUIREMENT_VARIABLE = 144;
 
-		private int i_currentStreakTier;
-		private int i_lastTierChangeAttackTimestamp;
-		private int i_nextResetTime;
 		private bool b_streakBroken;
-		private int i_streakStartTime;
-		private int i_tierUnlockOffset;
-		private int i_streakStateTransition;
-		private int i_nextUnlockTime;
-		private int m_streakTaskUnlockSeen = -1;
+
+		private int
+			i_currentStreakTier,
+			i_lastTierChangeAttackTimestamp,
+			i_nextResetTime,
+			i_streakStartTime,
+			i_tierUnlockOffset,
+			i_streakStateTransition,
+			i_nextUnlockTime,
+			m_streakTaskUnlockSeen = -1;
 
 		private readonly LogicArrayList<int> m_streakTiersRushed = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_claimedLeagueBonus = new LogicArrayList<int>();
@@ -40,40 +47,26 @@ namespace Supercell.Magic.Logic.Manager
 		{
 		}
 
-		protected override int GetEventType()
-		{
-			return LogicCalendarEventStreak.EVENT_TYPE;
-		}
+		protected override int GetEventType() =>
+			LogicCalendarEventStreak.EVENT_TYPE;
 
-		protected override int GetEventVariableId()
-		{
-			return LogicStreakEventManager.EVENT_VARIABLE;
-		}
+		protected override int GetEventVariableId() =>
+			LogicStreakEventManager.EVENT_VARIABLE;
 
-		protected override LogicArrayList<LogicDataSlot> GetFreeRewards()
-		{
-			return GetStreakEvent()?.GetFreeRewards();
-		}
+		protected override LogicArrayList<LogicDataSlot> GetFreeRewards() =>
+			GetStreakEvent()?.GetFreeRewards();
 
-		protected override LogicArrayList<LogicDataSlot> GetPremiumRewards()
-		{
-			return null;
-		}
+		protected override LogicArrayList<LogicDataSlot> GetPremiumRewards() =>
+			null;
 
-		private LogicCalendarEventStreak GetStreakEvent()
-		{
-			return (LogicCalendarEventStreak)m_event;
-		}
+		private LogicCalendarEventStreak GetStreakEvent() =>
+			(LogicCalendarEventStreak)m_event;
 
-		public int GetCurrentStreakTier()
-		{
-			return i_currentStreakTier;
-		}
+		public int GetCurrentStreakTier() =>
+			i_currentStreakTier;
 
-		protected override bool IsActiveForPlayer(LogicCalendarEvent calendarEvent)
-		{
-			return base.IsActiveForPlayer(calendarEvent) && m_level.GetTownHallLevel(0) + 1 >= ((LogicCalendarEventStreak)calendarEvent).GetMinTownHallLevel();
-		}
+		protected override bool IsActiveForPlayer(LogicCalendarEvent calendarEvent) =>
+			base.IsActiveForPlayer(calendarEvent) && m_level.GetTownHallLevel(0) + 1 >= ((LogicCalendarEventStreak)calendarEvent).GetMinTownHallLevel();
 
 		protected override void StartEvent(LogicCalendarEvent calendarEvent)
 		{
@@ -233,20 +226,14 @@ namespace Supercell.Magic.Logic.Manager
 			m_avatar.GetChangeListener()?.Slot216(1000L * (i_nextUnlockTime - currentTime));
 		}
 
-		private int GetCycleDuration()
-		{
-			return 60 * GetStreakEvent().GetStreakCycleDurationMinutes();
-		}
+		private int GetCycleDuration() =>
+			60 * GetStreakEvent().GetStreakCycleDurationMinutes();
 
-		public int GetTimeToUnlockSeconds()
-		{
-			return i_currentStreakTier == 0 || m_streakTiersRushed.IndexOf(i_currentStreakTier) != -1 ? 0 : i_nextUnlockTime - GetCurrentTime();
-		}
+		public int GetTimeToUnlockSeconds() =>
+			i_currentStreakTier == 0 || m_streakTiersRushed.IndexOf(i_currentStreakTier) != -1 ? 0 : i_nextUnlockTime - GetCurrentTime();
 
-		public int GetRushGemCost()
-		{
-			return LogicMath.Max(GetStreakEvent().GetRushGemCostPercent() * LogicGamePlayUtil.GetSpeedUpCost(GetTimeToUnlockSeconds(), 0, 0) / 100, 1);
-		}
+		public int GetRushGemCost() =>
+			LogicMath.Max(GetStreakEvent().GetRushGemCostPercent() * LogicGamePlayUtil.GetSpeedUpCost(GetTimeToUnlockSeconds(), 0, 0) / 100, 1);
 
 		/// <summary>Opens the next tier before its cycle starts.</summary>
 		public void RushStreak()
@@ -258,10 +245,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetContinueStreakGemCost()
-		{
-			return i_currentStreakTier * GetStreakEvent().GetContinueStreakGemCostPerCycle();
-		}
+		public int GetContinueStreakGemCost() =>
+			i_currentStreakTier * GetStreakEvent().GetContinueStreakGemCostPerCycle();
 
 		/// <param name="continueStreak">Keeps the tier, as if the streak had started in time for it.</param>
 		public void StreakBreakSeen(bool continueStreak)
@@ -324,20 +309,14 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public override bool HasUnlockedReward(int index, bool premium)
-		{
-			return (!premium || m_premiumPurchased) && i_currentStreakTier > index;
-		}
+		public override bool HasUnlockedReward(int index, bool premium) =>
+			(!premium || m_premiumPurchased) && i_currentStreakTier > index;
 
-		public override bool HasClaimedReward(int index, bool premium)
-		{
-			return IsOnlyLeagueBoostTier(index) ? m_claimedLeagueBonus.IndexOf(index) != -1 : base.HasClaimedReward(index, premium);
-		}
+		public override bool HasClaimedReward(int index, bool premium) =>
+			IsOnlyLeagueBoostTier(index) ? m_claimedLeagueBonus.IndexOf(index) != -1 : base.HasClaimedReward(index, premium);
 
-		public bool IsOnlyLeagueBoostTier(int tier)
-		{
-			return GetReward(tier, false) == null;
-		}
+		public bool IsOnlyLeagueBoostTier(int tier) =>
+			GetReward(tier, false) == null;
 
 		public bool ClaimLeagueBoostForTier(int tier)
 		{

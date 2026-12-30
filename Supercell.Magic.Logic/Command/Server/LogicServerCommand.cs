@@ -17,10 +17,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			i_id = -1;
 		}
 
-		public int GetId()
-		{
-			return i_id;
-		}
+		public int GetId() =>
+			i_id;
 
 		public void SetId(int id)
 		{
@@ -41,9 +39,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_id);
 		}
 
-		public sealed override bool IsServerCommand()
-		{
-			return true;
-		}
+		public sealed override bool IsServerCommand() =>
+			true;
 	}
 }

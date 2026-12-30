@@ -147,10 +147,8 @@ namespace Supercell.Magic.Logic.Mode
 		}
 
 		/// <summary>The entry that may be delivered now, or null. Players send the command themselves, so only return what really waits for them.</summary>
-		public virtual LogicDeliveryEntry CanDeliver(LogicDeliveryEntry entry)
-		{
-			return null;
-		}
+		public virtual LogicDeliveryEntry CanDeliver(LogicDeliveryEntry entry) =>
+			null;
 
 		public virtual void Delivered(LogicDeliveryEntry entry, LogicDeliveryResult result)
 		{
@@ -168,10 +166,8 @@ namespace Supercell.Magic.Logic.Mode
 		{
 		}
 
-		public virtual LogicJSONObject ParseCompressedHomeJSON(byte[] compressed, int length)
-		{
-			return null;
-		}
+		public virtual LogicJSONObject ParseCompressedHomeJSON(byte[] compressed, int length) =>
+			null;
 
 		public virtual void StarBonusResourceDelivered(LogicResourceData data, int count)
 		{
@@ -516,10 +512,8 @@ namespace Supercell.Magic.Logic.Mode
 		}
 
 		/// <summary>v17.360.13 slot +2152, its name is not proven: may a player that is muted send this message?</summary>
-		public virtual bool Slot2152(string message)
-		{
-			return true;
-		}
+		public virtual bool Slot2152(string message) =>
+			true;
 
 		public virtual void AllianceUnitDeploymentMethodChanged(bool allianceUnits, LogicCombatItemData siegeMachineData)
 		{

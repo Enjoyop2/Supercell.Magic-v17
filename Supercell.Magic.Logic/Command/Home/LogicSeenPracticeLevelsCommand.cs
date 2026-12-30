@@ -6,10 +6,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen the practice levels.</summary>
 	public sealed class LogicSeenPracticeLevelsCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_PRACTICE_LEVELS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_PRACTICE_LEVELS;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -9,8 +9,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 15476;
 
-		private int i_value152;
-		private int i_value156;
+		private int
+			i_value152,
+			i_value156;
+
 		private LogicCapitalDistrictData m_value144;
 
 		public PrioritizeAllianceCapitalUpgradeMessage() : base(0) { }

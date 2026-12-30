@@ -11,6 +11,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicEquipCharacterItemCommand : LogicCommand
 	{
 		private int i_slot;
+
 		private LogicCharacterItemData m_itemData;
 		private LogicCharacterData m_characterData;
 
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_characterData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.EQUIP_CHARACTER_ITEM;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.EQUIP_CHARACTER_ITEM;
 
 		public override int Execute(LogicLevel level)
 		{

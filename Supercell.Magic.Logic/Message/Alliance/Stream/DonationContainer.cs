@@ -70,10 +70,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public bool CanAddUnit(LogicCombatItemData data, int allianceLevel)
 		{
@@ -193,10 +191,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public int GetDonationCount()
-		{
-			return m_donationData.Size();
-		}
+		public int GetDonationCount() =>
+			m_donationData.Size();
 
 		public int GetDonationCount(LogicCombatItemData data)
 		{
@@ -262,15 +258,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			return count;
 		}
 
-		public LogicCombatItemData GetUnitByIndex(int idx)
-		{
-			return m_donationData[idx];
-		}
+		public LogicCombatItemData GetUnitByIndex(int idx) =>
+			m_donationData[idx];
 
-		public int GetUnitLevelByIndex(int idx)
-		{
-			return m_donationLevel[idx];
-		}
+		public int GetUnitLevelByIndex(int idx) =>
+			m_donationLevel[idx];
 
 		public LogicJSONObject Save()
 		{

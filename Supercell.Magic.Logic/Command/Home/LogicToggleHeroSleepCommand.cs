@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicToggleHeroSleepCommand : LogicCommand
 	{
 		private bool b_enabled;
+
 		private int i_gameObjectId;
 
 		public LogicToggleHeroSleepCommand()
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_HERO_SLEEP;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_HERO_SLEEP;
 
 		public override void Destruct()
 		{

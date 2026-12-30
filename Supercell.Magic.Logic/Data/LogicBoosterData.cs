@@ -4,10 +4,6 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicBoosterData : LogicData
 	{
-		private int
-			i_maxItems,
-			i_diamondValue;
-
 		private bool
 			b_enabled,
 			b_troop,
@@ -25,6 +21,10 @@ namespace Supercell.Magic.Logic.Data
 			b_boostLaboratory,
 			b_boostPetShop,
 			b_chargeBBStarBonus;
+
+		private int
+			i_maxItems,
+			i_diamondValue;
 
 		private LogicResourceData
 			m_fillStorageResource;
@@ -64,50 +64,38 @@ namespace Supercell.Magic.Logic.Data
 		public bool IsEnabled() =>
 			b_enabled;
 
-
 		public bool IsTroop() =>
 			b_troop;
-
 
 		public bool IsBuilding() =>
 			b_building;
 
-
 		public bool IsSpell() =>
 			b_spell;
-
 
 		public bool IsHero() =>
 			b_hero;
 
-
 		public bool IsSuperTroop() =>
 			b_superTroop;
-
 
 		public bool IsFinishUpgrade() =>
 			b_finishUpgrade;
 
-
 		public bool IsStartAndFinishUpgrade() =>
 			b_startAndFinishUpgrade;
-
 
 		public bool IsChargeBBStarBonus() =>
 			b_chargeBBStarBonus;
 
-
 		public int GetMaxItems() =>
 			i_maxItems;
-
 
 		public int GetDiamondValue() =>
 			i_diamondValue;
 
-
 		public LogicResourceData GetFillStorageResource() =>
 			m_fillStorageResource;
-
 
 		public int GetDuration()
 		{

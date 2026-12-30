@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceDistrictCapitalHouseData
 	{
-		private LogicLong m_value32;
 		private string s_value24;
+
+		private LogicLong m_value32;
 		private LogicArrayList<LogicData> m_value8;
 
 		public AllianceDistrictCapitalHouseData()
@@ -63,15 +64,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		}
 
 		/// <summary>The name of the owner.</summary>
-		public string GetValue24()
-		{
-			return s_value24;
-		}
+		public string GetValue24() =>
+			s_value24;
 
-		public LogicLong GetValue32()
-		{
-			return m_value32;
-		}
+		public LogicLong GetValue32() =>
+			m_value32;
 
 		public AllianceDistrictCapitalHouseData Clone()
 		{
@@ -85,9 +82,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return clone;
 		}
 
-		public LogicArrayList<LogicData> GetValue8()
-		{
-			return m_value8;
-		}
+		public LogicArrayList<LogicData> GetValue8() =>
+			m_value8;
 	}
 }

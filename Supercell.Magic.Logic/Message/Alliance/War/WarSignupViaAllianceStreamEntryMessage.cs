@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 11614;
 
 		private bool b_value152;
+
 		private LogicLong m_streamEntryId;
 
 		public WarSignupViaAllianceStreamEntryMessage() : base(0)

@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 29077;
 
 		private int i_failureCode;
+
 		private LogicLong m_value152;
 
 		public AllianceWarAttackAvatarFailedMessage() : base(0)

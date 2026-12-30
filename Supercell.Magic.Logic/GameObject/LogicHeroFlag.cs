@@ -22,16 +22,12 @@ namespace Supercell.Magic.Logic.GameObject
 			m_defendingHeroDraft = new LogicHeroData[LogicLevel.LAYOUT_COUNT];
 		}
 
-		public LogicHeroFlagData GetHeroFlagData()
-		{
-			return (LogicHeroFlagData)m_data;
-		}
+		public LogicHeroFlagData GetHeroFlagData() =>
+			(LogicHeroFlagData)m_data;
 
 		/// <summary>The hero that defends in a layout, or in its draft.</summary>
-		public LogicHeroData GetDefendingHero(int layout, bool draft)
-		{
-			return draft ? m_defendingHeroDraft[layout] : m_defendingHero[layout];
-		}
+		public LogicHeroData GetDefendingHero(int layout, bool draft) =>
+			draft ? m_defendingHeroDraft[layout] : m_defendingHero[layout];
 
 		public void SetDefendingHero(LogicHeroData hero, int layout, bool draft)
 		{
@@ -39,10 +35,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_listener.RefreshState();
 		}
 
-		public LogicArrayList<LogicVector2> GetPatrolPath()
-		{
-			return m_patrolPath;
-		}
+		public LogicArrayList<LogicVector2> GetPatrolPath() =>
+			m_patrolPath;
 
 		/// <summary>Takes over the hero that is already on the map, at the nearest point of the flag's path.</summary>
 		public void RefreshPatrolPath()
@@ -107,35 +101,23 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.HERO_FLAG;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.HERO_FLAG;
 
-		public override int GetWidthInTiles()
-		{
-			return GetHeroFlagData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetHeroFlagData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetHeroFlagData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetHeroFlagData().GetHeight();
 
-		public override int PassableSubtilesAtEdge()
-		{
-			return GetHeroFlagData().GetPassableSubtilesAtEdge();
-		}
+		public override int PassableSubtilesAtEdge() =>
+			GetHeroFlagData().GetPassableSubtilesAtEdge();
 
-		public override bool IsPassable()
-		{
-			return false;
-		}
+		public override bool IsPassable() =>
+			false;
 
-		public override bool IsUnbuildable()
-		{
-			return true;
-		}
+		public override bool IsUnbuildable() =>
+			true;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

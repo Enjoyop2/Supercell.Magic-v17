@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 16351;
 
-		private LogicCharacterData m_allianceWarUnitCharacterData;
 		private int i_allianceWarUnitLevel;
+
+		private LogicCharacterData m_allianceWarUnitCharacterData;
 
 		public AllianceWarRemoveDonationMessage() : base(0)
 		{

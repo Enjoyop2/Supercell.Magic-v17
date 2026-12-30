@@ -35,20 +35,14 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicSpecialAbilityData GetSpecialAbility()
-		{
-			return m_specialAbility;
-		}
+		public LogicSpecialAbilityData GetSpecialAbility() =>
+			m_specialAbility;
 
-		public LogicArrayList<LogicSeasonalDefenseModuleData> GetModules()
-		{
-			return m_modules;
-		}
+		public LogicArrayList<LogicSeasonalDefenseModuleData> GetModules() =>
+			m_modules;
 
 		/// <summary>The levels that all modules together need for each level of the archetype.</summary>
-		public LogicArrayList<int> GetTotalModuleLevelThresholds()
-		{
-			return m_totalModuleLevelThresholds;
-		}
+		public LogicArrayList<int> GetTotalModuleLevelThresholds() =>
+			m_totalModuleLevelThresholds;
 	}
 }

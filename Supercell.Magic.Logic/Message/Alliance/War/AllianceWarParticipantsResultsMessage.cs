@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 27999;
 
 		private int i_result;
+
 		private LogicArrayList<LogicLong> m_value152 = new LogicArrayList<LogicLong>();
 
 		public AllianceWarParticipantsResultsMessage() : base(0)

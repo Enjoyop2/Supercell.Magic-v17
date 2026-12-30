@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player switches the help of a practice map on or off, and can start it again.</summary>
 	public sealed class LogicToggleDeployStepsCommand : LogicCommand
 	{
-		private bool b_enabled;
-		private bool b_restart;
+		private bool
+			b_enabled,
+			b_restart;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteBoolean(b_restart);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_DEPLOY_STEPS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_DEPLOY_STEPS;
 
 		public override int Execute(LogicLevel level)
 		{

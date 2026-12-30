@@ -12,9 +12,10 @@ namespace Supercell.Magic.Logic.Avatar
 {
 	public sealed class LogicBattlePassSeason
 	{
-		public const int TYPE_BATTLE_PASS = 0;
-		public const int TYPE_STARTER_PASS = 1;
-		public const int TYPE_REENGAGEMENT = 2;
+		public const int
+			TYPE_BATTLE_PASS = 0,
+			TYPE_STARTER_PASS = 1,
+			TYPE_REENGAGEMENT = 2;
 
 		public const int NO_END = 0x7FFFFFFF;
 
@@ -95,30 +96,20 @@ namespace Supercell.Magic.Logic.Avatar
 			this.SeasonValue144 = globals.GetBattlePassStartingBuilderSeasonBankSize();
 		}
 
-		public bool IsTimed()
-		{
-			return this.Type == LogicBattlePassSeason.TYPE_BATTLE_PASS || this.Type == LogicBattlePassSeason.TYPE_REENGAGEMENT && this.EndTime != LogicBattlePassSeason.NO_END;
-		}
+		public bool IsTimed() =>
+			this.Type == LogicBattlePassSeason.TYPE_BATTLE_PASS || this.Type == LogicBattlePassSeason.TYPE_REENGAGEMENT && this.EndTime != LogicBattlePassSeason.NO_END;
 
-		public bool IsActive(int timestamp)
-		{
-			return !IsTimed() || this.StartTime <= timestamp && this.EndTime >= timestamp;
-		}
+		public bool IsActive(int timestamp) =>
+			!IsTimed() || this.StartTime <= timestamp && this.EndTime >= timestamp;
 
-		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
-		{
-			return IsActive(timestamp) && this.MinimumTownHall <= townHallLevel && this.MaximumTownHall >= townHallLevel;
-		}
+		public bool IsActiveForPlayer(int timestamp, int townHallLevel) =>
+			IsActive(timestamp) && this.MinimumTownHall <= townHallLevel && this.MaximumTownHall >= townHallLevel;
 
-		public bool OffersDailyTasks()
-		{
-			return this.Type == LogicBattlePassSeason.TYPE_BATTLE_PASS;
-		}
+		public bool OffersDailyTasks() =>
+			this.Type == LogicBattlePassSeason.TYPE_BATTLE_PASS;
 
-		public LogicArrayList<LogicData> GetTaskSet(int index)
-		{
-			return this.TaskSets[index];
-		}
+		public LogicArrayList<LogicData> GetTaskSet(int index) =>
+			this.TaskSets[index];
 
 		public void AddTaskSet(LogicArrayList<LogicData> taskSet)
 		{

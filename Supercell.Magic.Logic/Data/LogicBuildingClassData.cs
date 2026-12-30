@@ -4,17 +4,18 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicBuildingClassData : LogicData
 	{
-		private bool b_townHall2Class;
-		private bool b_townHallClass;
-		private bool b_wallClass;
-		private bool b_workerClass;
-		private bool b_canBuy;
-		private bool b_shopCategoryResource;
-		private bool b_shopCategoryArmy;
-		private bool b_shopCategoryDefense;
-		private bool b_npc;
-		private bool b_nonFunctional;
-		private bool b_anyBuilding;
+		private bool
+			b_townHall2Class,
+			b_townHallClass,
+			b_wallClass,
+			b_workerClass,
+			b_canBuy,
+			b_shopCategoryResource,
+			b_shopCategoryArmy,
+			b_shopCategoryDefense,
+			b_npc,
+			b_nonFunctional,
+			b_anyBuilding;
 
 		private LogicBuildingClassData m_parentClass;
 
@@ -77,59 +78,37 @@ namespace Supercell.Magic.Logic.Data
 			return buildingClass == data;
 		}
 
-		public bool IsNpc()
-		{
-			return b_npc;
-		}
+		public bool IsNpc() =>
+			b_npc;
 
-		public bool IsNonFunctional()
-		{
-			return b_nonFunctional;
-		}
+		public bool IsNonFunctional() =>
+			b_nonFunctional;
 
-		public bool IsAnyBuilding()
-		{
-			return b_anyBuilding;
-		}
+		public bool IsAnyBuilding() =>
+			b_anyBuilding;
 
-		public bool IsWorker()
-		{
-			return b_workerClass;
-		}
+		public bool IsWorker() =>
+			b_workerClass;
 
-		public bool IsTownHall()
-		{
-			return b_townHallClass;
-		}
+		public bool IsTownHall() =>
+			b_townHallClass;
 
-		public bool IsTownHall2()
-		{
-			return b_townHall2Class;
-		}
+		public bool IsTownHall2() =>
+			b_townHall2Class;
 
-		public bool IsWall()
-		{
-			return b_wallClass;
-		}
+		public bool IsWall() =>
+			b_wallClass;
 
-		public bool CanBuy()
-		{
-			return b_canBuy;
-		}
+		public bool CanBuy() =>
+			b_canBuy;
 
-		public bool IsShopCategoryResource()
-		{
-			return b_shopCategoryResource;
-		}
+		public bool IsShopCategoryResource() =>
+			b_shopCategoryResource;
 
-		public bool IsShopCategoryArmy()
-		{
-			return b_shopCategoryArmy;
-		}
+		public bool IsShopCategoryArmy() =>
+			b_shopCategoryArmy;
 
-		public bool IsShopCategoryDefense()
-		{
-			return b_shopCategoryDefense;
-		}
+		public bool IsShopCategoryDefense() =>
+			b_shopCategoryDefense;
 	}
 }

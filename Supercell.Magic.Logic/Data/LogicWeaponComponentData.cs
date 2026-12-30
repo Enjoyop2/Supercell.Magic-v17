@@ -8,29 +8,32 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicWeaponComponentData: one upgrade level of a weapon.</summary>
 	public class LogicWeaponComponentData
 	{
-		private string s_exportName;
-		private int i_upgradeTime;
-		private int i_upgradeCost;
-		private int i_strengthWeight;
-		private int i_attackRange;
-		private int i_attackSpeed;
-		private int i_damage;
-		private int i_dieDamage;
-		private int i_dieDamageRadius;
-		private int i_dieDamageDelay;
-		private int i_pushback;
-		private int i_cooldownOverride;
-		private int i_numMultiTargets;
-		private int i_damageToTriggerSpell;
-		private int i_spellOnDamageCount;
+		private bool
+			b_airTargets,
+			b_groundTargets,
+			b_multiTargets,
+			b_multiHitsTarget,
+			b_selfAsAoeCenter,
+			b_customTargetHitBuildingInRange,
+			b_attackCenterOnDeath;
 
-		private bool b_airTargets;
-		private bool b_groundTargets;
-		private bool b_multiTargets;
-		private bool b_multiHitsTarget;
-		private bool b_selfAsAoeCenter;
-		private bool b_customTargetHitBuildingInRange;
-		private bool b_attackCenterOnDeath;
+		private int
+			i_upgradeTime,
+			i_upgradeCost,
+			i_strengthWeight,
+			i_attackRange,
+			i_attackSpeed,
+			i_damage,
+			i_dieDamage,
+			i_dieDamageRadius,
+			i_dieDamageDelay,
+			i_pushback,
+			i_cooldownOverride,
+			i_numMultiTargets,
+			i_damageToTriggerSpell,
+			i_spellOnDamageCount;
+
+		private string s_exportName;
 
 		private LogicResourceData m_upgradeResource;
 		private LogicProjectileData m_projectileData;
@@ -81,46 +84,30 @@ namespace Supercell.Magic.Logic.Data
 			b_multiHitsTarget = row.GetClampedBooleanValue("MultiHitsTarget", upgLevel);
 		}
 
-		public LogicResourceData GetUpgradeResource()
-		{
-			return m_upgradeResource;
-		}
+		public LogicResourceData GetUpgradeResource() =>
+			m_upgradeResource;
 
-		public int GetUpgradeCost(LogicLevel level, LogicGameObjectData data, int upgLevel)
-		{
-			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(i_upgradeCost, level, data, upgLevel);
-		}
+		public int GetUpgradeCost(LogicLevel level, LogicGameObjectData data, int upgLevel) =>
+			LogicGamePlayUtil.CalcBuildingCostWithDiscounts(i_upgradeCost, level, data, upgLevel);
 
-		public int GetUpgradeTime(LogicLevel level, LogicGameObjectData data, int upgLevel)
-		{
-			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(i_upgradeTime, level, data, upgLevel);
-		}
+		public int GetUpgradeTime(LogicLevel level, LogicGameObjectData data, int upgLevel) =>
+			LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(i_upgradeTime, level, data, upgLevel);
 
-		public int GetUpgradeTimeUnmodified()
-		{
-			return i_upgradeTime;
-		}
+		public int GetUpgradeTimeUnmodified() =>
+			i_upgradeTime;
 
-		public int GetStrengthWeight()
-		{
-			return i_strengthWeight;
-		}
+		public int GetStrengthWeight() =>
+			i_strengthWeight;
 
-		public int GetAttackRange()
-		{
-			return i_attackRange;
-		}
+		public int GetAttackRange() =>
+			i_attackRange;
 
-		public int GetAttackSpeed()
-		{
-			return i_attackSpeed;
-		}
+		public int GetAttackSpeed() =>
+			i_attackSpeed;
 
 		// The first field is returned directly by LogicBuilding::getExportWeaponModeName (0x100AEC154).
-		public string GetExportName()
-		{
-			return s_exportName;
-		}
+		public string GetExportName() =>
+			s_exportName;
 
 		public int GetDPS()
 		{
@@ -128,119 +115,73 @@ namespace Supercell.Magic.Logic.Data
 			return LogicGamePlayUtil.SingleHitToDPS(i_numMultiTargets * i_damage, i_attackSpeed);
 		}
 
-		public int GetDamage()
-		{
-			return i_damage;
-		}
+		public int GetDamage() =>
+			i_damage;
 
-		public int GetDieDamage()
-		{
-			return i_dieDamage;
-		}
+		public int GetDieDamage() =>
+			i_dieDamage;
 
-		public int GetDieDamageRadius()
-		{
-			return i_dieDamageRadius;
-		}
+		public int GetDieDamageRadius() =>
+			i_dieDamageRadius;
 
-		public int GetDieDamageDelay()
-		{
-			return i_dieDamageDelay;
-		}
+		public int GetDieDamageDelay() =>
+			i_dieDamageDelay;
 
-		public int GetPushback()
-		{
-			return i_pushback;
-		}
+		public int GetPushback() =>
+			i_pushback;
 
-		public int GetCooldownOverride()
-		{
-			return i_cooldownOverride;
-		}
+		public int GetCooldownOverride() =>
+			i_cooldownOverride;
 
-		public int GetNumMultiTargets()
-		{
-			return i_numMultiTargets;
-		}
+		public int GetNumMultiTargets() =>
+			i_numMultiTargets;
 
-		public int GetDamageToTriggerSpell()
-		{
-			return i_damageToTriggerSpell;
-		}
+		public int GetDamageToTriggerSpell() =>
+			i_damageToTriggerSpell;
 
-		public int GetSpellOnDamageCount()
-		{
-			return i_spellOnDamageCount;
-		}
+		public int GetSpellOnDamageCount() =>
+			i_spellOnDamageCount;
 
-		public bool GetAirTargets()
-		{
-			return b_airTargets;
-		}
+		public bool GetAirTargets() =>
+			b_airTargets;
 
-		public bool GetGroundTargets()
-		{
-			return b_groundTargets;
-		}
+		public bool GetGroundTargets() =>
+			b_groundTargets;
 
-		public bool GetMultiTargets()
-		{
-			return b_multiTargets;
-		}
+		public bool GetMultiTargets() =>
+			b_multiTargets;
 
-		public bool GetMultiHitsTarget()
-		{
-			return b_multiHitsTarget;
-		}
+		public bool GetMultiHitsTarget() =>
+			b_multiHitsTarget;
 
-		public bool GetSelfAsAoeCenter()
-		{
-			return b_selfAsAoeCenter;
-		}
+		public bool GetSelfAsAoeCenter() =>
+			b_selfAsAoeCenter;
 
-		public bool GetCustomTargetHitBuildingInRange()
-		{
-			return b_customTargetHitBuildingInRange;
-		}
+		public bool GetCustomTargetHitBuildingInRange() =>
+			b_customTargetHitBuildingInRange;
 
-		public bool GetAttackCenterOnDeath()
-		{
-			return b_attackCenterOnDeath;
-		}
+		public bool GetAttackCenterOnDeath() =>
+			b_attackCenterOnDeath;
 
-		public LogicProjectileData GetProjectile()
-		{
-			return m_projectileData;
-		}
+		public LogicProjectileData GetProjectile() =>
+			m_projectileData;
 
-		public LogicEffectData GetDieDamageEffect()
-		{
-			return m_value104;
-		}
+		public LogicEffectData GetDieDamageEffect() =>
+			m_value104;
 
-		public LogicSpellData GetDieDamageSpell()
-		{
-			return m_dieDamageSpellData;
-		}
+		public LogicSpellData GetDieDamageSpell() =>
+			m_dieDamageSpellData;
 
-		public LogicSpellData GetSpellOnDamage()
-		{
-			return m_spellOnDamageData;
-		}
+		public LogicSpellData GetSpellOnDamage() =>
+			m_spellOnDamageData;
 
-		public LogicEffectData GetAttackEffect()
-		{
-			return m_attackEffectData;
-		}
+		public LogicEffectData GetAttackEffect() =>
+			m_attackEffectData;
 
-		public LogicEffectData GetAttackEffect2()
-		{
-			return m_attackEffect2Data;
-		}
+		public LogicEffectData GetAttackEffect2() =>
+			m_attackEffect2Data;
 
-		public LogicEffectData GetHitEffect()
-		{
-			return m_hitEffectData;
-		}
+		public LogicEffectData GetHitEffect() =>
+			m_hitEffectData;
 	}
 }

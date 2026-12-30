@@ -13,9 +13,11 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player places a troop or the hero of a camp in an attack on a Builder Base.</summary>
 	public sealed class LogicBuilderBasePlaceAttackerCommand : LogicCommand
 	{
-		private int i_y;
+		private int
+			i_y,
+			i_x;
+
 		private LogicData m_slotData;
-		private int i_x;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -35,10 +37,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_x);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_PLACE_ATTACKER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_PLACE_ATTACKER;
 
 		public override int Execute(LogicLevel level)
 		{

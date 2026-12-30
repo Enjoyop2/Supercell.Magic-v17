@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_tierIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_CLAN_PROGRESS_EVENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_CLAN_PROGRESS_EVENT_REWARD;
 
 		public override int Execute(LogicLevel level)
 		{

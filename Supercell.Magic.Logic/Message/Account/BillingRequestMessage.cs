@@ -4,12 +4,14 @@ namespace Supercell.Magic.Logic.Message.Account
 {
 	public abstract class BillingRequestMessage : PiranhaMessage
 	{
-		private string s_tid;
-		private string s_prodId;
-		private string s_currencyCode;
-		private string s_price;
-		private string s_creatorTag;
 		private int i_currentVillageType;
+
+		private string
+			s_tid,
+			s_prodId,
+			s_currencyCode,
+			s_price,
+			s_creatorTag;
 
 		protected BillingRequestMessage() : this(0)
 		{
@@ -50,10 +52,8 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteVInt(i_currentVillageType);
 		}
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -67,60 +67,48 @@ namespace Supercell.Magic.Logic.Message.Account
 			i_currentVillageType = -1;
 		}
 
-		public string GetTID()
-		{
-			return s_tid;
-		}
+		public string GetTID() =>
+			s_tid;
 
 		public void SetTID(string value)
 		{
 			s_tid = value;
 		}
 
-		public string GetProdID()
-		{
-			return s_prodId;
-		}
+		public string GetProdID() =>
+			s_prodId;
 
 		public void SetProdID(string value)
 		{
 			s_prodId = value;
 		}
 
-		public string GetCurrencyCode()
-		{
-			return s_currencyCode;
-		}
+		public string GetCurrencyCode() =>
+			s_currencyCode;
 
 		public void SetCurrencyCode(string value)
 		{
 			s_currencyCode = value;
 		}
 
-		public string GetPrice()
-		{
-			return s_price;
-		}
+		public string GetPrice() =>
+			s_price;
 
 		public void SetPrice(string value)
 		{
 			s_price = value;
 		}
 
-		public string GetCreatorTag()
-		{
-			return s_creatorTag;
-		}
+		public string GetCreatorTag() =>
+			s_creatorTag;
 
 		public void SetCreatorTag(string value)
 		{
 			s_creatorTag = value;
 		}
 
-		public int GetCurrentVillageType()
-		{
-			return i_currentVillageType;
-		}
+		public int GetCurrentVillageType() =>
+			i_currentVillageType;
 
 		public void SetCurrentVillageType(int value)
 		{

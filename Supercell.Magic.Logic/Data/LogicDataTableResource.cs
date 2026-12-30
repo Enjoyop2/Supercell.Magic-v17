@@ -2,10 +2,11 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicDataTableResource
 	{
+		private int i_type;
+
 		private string s_fileName;
 
 		private LogicDataType m_tableIndex;
-		private int i_type;
 
 		public LogicDataTableResource(string fileName, LogicDataType tableIndex, int type)
 		{
@@ -21,19 +22,13 @@ namespace Supercell.Magic.Logic.Data
 			i_type = 0;
 		}
 
-		public string GetFileName()
-		{
-			return s_fileName;
-		}
+		public string GetFileName() =>
+			s_fileName;
 
-		public LogicDataType GetTableIndex()
-		{
-			return m_tableIndex;
-		}
+		public LogicDataType GetTableIndex() =>
+			m_tableIndex;
 
-		public int GetTableType()
-		{
-			return i_type;
-		}
+		public int GetTableType() =>
+			i_type;
 	}
 }

@@ -6,17 +6,18 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLeagueVillage2Data : LogicData
 	{
-		private int i_trophyLimitLow;
-		private int i_trophyLimitHigh;
-		private int i_seasonTrophyReset;
-		private int i_maxDiamondCost;
-		private int i_starBonusNumStars;
-		private int i_starBonusGold;
-		private int i_starBonusElixir;
-		private int i_goldRewardBase;
-		private int i_elixirRewardBase;
-		private int i_trophyLoseMultiplier;
-		private int i_nextTrophyLoseMultiplier;
+		private int
+			i_trophyLimitLow,
+			i_trophyLimitHigh,
+			i_seasonTrophyReset,
+			i_maxDiamondCost,
+			i_starBonusNumStars,
+			i_starBonusGold,
+			i_starBonusElixir,
+			i_goldRewardBase,
+			i_elixirRewardBase,
+			i_trophyLoseMultiplier,
+			i_nextTrophyLoseMultiplier;
 
 		private LogicArrayList<int> m_rewardStar;
 
@@ -66,20 +67,14 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetStarBonusNumStars()
-		{
-			return i_starBonusNumStars;
-		}
+		public int GetStarBonusNumStars() =>
+			i_starBonusNumStars;
 
-		public int GetStarBonusGold()
-		{
-			return i_starBonusGold;
-		}
+		public int GetStarBonusGold() =>
+			i_starBonusGold;
 
-		public int GetStarBonusElixir()
-		{
-			return i_starBonusElixir;
-		}
+		public int GetStarBonusElixir() =>
+			i_starBonusElixir;
 
 		/// <summary>The gold for an attack: a fixed part, and one for every star.</summary>
 		public int GetAttackGoldReward(int stars)
@@ -107,35 +102,23 @@ namespace Supercell.Magic.Logic.Data
 			return LogicMath.Max(elixir, 0);
 		}
 
-		public int GetTrophyLimitLow()
-		{
-			return i_trophyLimitLow;
-		}
+		public int GetTrophyLimitLow() =>
+			i_trophyLimitLow;
 
-		public int GetTrophyLimitHigh()
-		{
-			return i_trophyLimitHigh;
-		}
+		public int GetTrophyLimitHigh() =>
+			i_trophyLimitHigh;
 
-		public int GetTrophyLoseMultiplier()
-		{
-			return i_trophyLoseMultiplier;
-		}
+		public int GetTrophyLoseMultiplier() =>
+			i_trophyLoseMultiplier;
 
 		/// <summary>The multiplier of the league above, or the own one of the last league.</summary>
-		public int GetNextTrophyLoseMultiplier()
-		{
-			return i_nextTrophyLoseMultiplier;
-		}
+		public int GetNextTrophyLoseMultiplier() =>
+			i_nextTrophyLoseMultiplier;
 
-		public int GetSeasonTrophyReset()
-		{
-			return i_seasonTrophyReset;
-		}
+		public int GetSeasonTrophyReset() =>
+			i_seasonTrophyReset;
 
-		public int GetMaxDiamondCost()
-		{
-			return i_maxDiamondCost;
-		}
+		public int GetMaxDiamondCost() =>
+			i_maxDiamondCost;
 	}
 }

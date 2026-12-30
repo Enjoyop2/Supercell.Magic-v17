@@ -6,9 +6,10 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicDeeplinkData : LogicData
 	{
-		private string[] as_parameterType;
-		private string[] as_parameterName;
-		private string[] as_description;
+		private string[]
+			as_parameterType,
+			as_parameterName,
+			as_description;
 
 		public LogicDeeplinkData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -33,20 +34,14 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public string GetParameterType(int index)
-		{
-			return as_parameterType[index];
-		}
+		public string GetParameterType(int index) =>
+			as_parameterType[index];
 
-		public string GetParameterName(int index)
-		{
-			return as_parameterName[index];
-		}
+		public string GetParameterName(int index) =>
+			as_parameterName[index];
 
-		public string GetDescription(int index)
-		{
-			return as_description[index];
-		}
+		public string GetDescription(int index) =>
+			as_description[index];
 
 		public static LogicDeeplinkData GetDeeplinkDataByName(string name)
 		{

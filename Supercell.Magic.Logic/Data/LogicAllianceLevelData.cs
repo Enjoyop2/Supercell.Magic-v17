@@ -4,9 +4,7 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicAllianceLevelData : LogicData
 	{
-
-		private bool
-			b_visible;
+		private bool b_visible;
 
 		private int
 			i_expPoints,
@@ -78,7 +76,6 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-
 			i_troopDonationUpgrade = GetIntegerValue("TroopDonationUpgrade", 0);
 
 			if (previousLevel != null)
@@ -123,38 +120,29 @@ namespace Supercell.Magic.Logic.Data
 		public bool IsVisible() => 
 			b_visible;
 
-
 		public int GetExpPoints() =>
 			i_expPoints;
-
 
 		public int GetTroopRequestCooldown() =>
 			i_troopRequestCooldown;
 
-
 		public int GetSpellDonationLimit() =>
 			i_spellDonationLimit;
-
 
 		public int GetSiegeDonationLimit() =>
 			i_siegeDonationLimit;
 
-
 		public int GetTroopDonationLimit() =>
 			i_troopDonationLimit;
-
 
 		public int GetTroopDonationUpgrade() =>
 			i_troopDonationUpgrade;
 
-
 		public int GetWarLootCapacityPercent() =>
 			i_warLootCapacityPercent;
 
-
 		public int GetWarLootMultiplierPercent() =>
 			i_warLootMultiplierPercent;
-
 
 		public int GetBadgeLevel() =>
 			i_badgeLevel;

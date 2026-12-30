@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public const int MESSAGE_TYPE = 15758;
 
 		private int i_type;
+
 		private LogicLong m_challengeEntryId;
 
 		public StartFriendlySpectateMessage() : base(0)

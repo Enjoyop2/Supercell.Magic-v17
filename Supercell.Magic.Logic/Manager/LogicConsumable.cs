@@ -12,23 +12,29 @@ namespace Supercell.Magic.Logic.Manager
 	public class LogicConsumable
 	{
 		private const int DEACTIVATION_CRITERIA_TIME = 2;
+
 		private const int DEACTIVATION_CRITERIA_BATTLES = 4;
+
 		private const int DEACTIVATION_CRITERIA_INSTANT_TRAINING = 8;
+
 		private const int DEACTIVATION_CRITERIA_CC_REFILL = 16;
 
-		private LogicConsumableData m_data;
 		private bool b_isActive;
+
+		private int
+			i_maxBattles,
+			i_battleCount,
+			i_totalTimeSeconds,
+			i_deactivationCriteria,
+			i_totalInstantTrainingHouseSpace,
+			i_usedInstantTrainingHouseSpace,
+			i_totalFreeCCRefillHouseSpace,
+			i_usedFreeCCRefillHouseSpace,
+			i_maxInstantTraining,
+			i_usedInstantTraining;
+
+		private LogicConsumableData m_data;
 		private LogicTimer m_timer;
-		private int i_maxBattles;
-		private int i_battleCount;
-		private int i_totalTimeSeconds;
-		private int i_deactivationCriteria;
-		private int i_totalInstantTrainingHouseSpace;
-		private int i_usedInstantTrainingHouseSpace;
-		private int i_totalFreeCCRefillHouseSpace;
-		private int i_usedFreeCCRefillHouseSpace;
-		private int i_maxInstantTraining;
-		private int i_usedInstantTraining;
 
 		public LogicConsumable()
 		{
@@ -129,10 +135,8 @@ namespace Supercell.Magic.Logic.Manager
 			return jsonObject;
 		}
 
-		public bool IsActive()
-		{
-			return b_isActive;
-		}
+		public bool IsActive() =>
+			b_isActive;
 
 		/// <summary>Starts a new consumable, and stops one that reached any of its limits.</summary>
 		public void Tick(LogicLevel level)
@@ -179,30 +183,20 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicConsumableData GetData()
-		{
-			return m_data;
-		}
+		public LogicConsumableData GetData() =>
+			m_data;
 
-		public int GetBattlesRemaining()
-		{
-			return i_maxBattles - i_battleCount;
-		}
+		public int GetBattlesRemaining() =>
+			i_maxBattles - i_battleCount;
 
-		public int GetTimeRemaining(LogicLevel level)
-		{
-			return m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) : 0;
-		}
+		public int GetTimeRemaining(LogicLevel level) =>
+			m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) : 0;
 
-		public int GetTimeRemainingMS(LogicLevel level)
-		{
-			return m_timer != null ? m_timer.GetRemainingMS(level.GetLogicTime()) : 0;
-		}
+		public int GetTimeRemainingMS(LogicLevel level) =>
+			m_timer != null ? m_timer.GetRemainingMS(level.GetLogicTime()) : 0;
 
-		public int GetCCRefillRemaining()
-		{
-			return i_totalFreeCCRefillHouseSpace - i_usedFreeCCRefillHouseSpace;
-		}
+		public int GetCCRefillRemaining() =>
+			i_totalFreeCCRefillHouseSpace - i_usedFreeCCRefillHouseSpace;
 
 		public void IncreaseBattleCount()
 		{
@@ -273,9 +267,7 @@ namespace Supercell.Magic.Logic.Manager
 			SetActivationData(level, true);
 		}
 
-		private bool HasDeactivationCriteria(int criteria)
-		{
-			return (i_deactivationCriteria & criteria) != 0;
-		}
+		private bool HasDeactivationCriteria(int criteria) =>
+			(i_deactivationCriteria & criteria) != 0;
 	}
 }

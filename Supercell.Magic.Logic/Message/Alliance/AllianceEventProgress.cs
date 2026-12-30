@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceEventProgress
 	{
+		private int i_value56;
+
 		private readonly SortedDictionary<long, AllianceEventAvatarContribution> m_value8;
 		private LogicLong m_value48;
-		private int i_value56;
 
 		public AllianceEventProgress()
 		{

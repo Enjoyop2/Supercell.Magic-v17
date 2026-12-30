@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteInt(i_id);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REVOKE_AVATAR_BAN_INFO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REVOKE_AVATAR_BAN_INFO;
 
 		public override int Execute(LogicLevel level)
 		{

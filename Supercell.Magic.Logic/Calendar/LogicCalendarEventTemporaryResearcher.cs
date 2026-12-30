@@ -13,9 +13,10 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int SECONDS_PER_MONTH = 30 * 86400;
 
-		private int i_requiredTownHallLevel;
-		private int i_monthCost;
-		private int i_minCost;
+		private int
+			i_requiredTownHallLevel,
+			i_monthCost,
+			i_minCost;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -37,10 +38,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventTemporaryResearcher.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventTemporaryResearcher.EVENT_TYPE;
 
 		public int GetRequiredTownHallLevel() => i_requiredTownHallLevel;
 

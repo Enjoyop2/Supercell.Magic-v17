@@ -10,18 +10,19 @@ namespace Supercell.Magic.Logic.Worker
 {
 	public class LogicWorkerManager
 	{
+		private bool
+			b_loadingFinished,
+			b_value77;
+
+		private int i_freeTemporaryWorkers;
+
 		private LogicLevel m_level;
 		private LogicArrayList<LogicGameObject> m_workers;
 		private LogicArrayList<LogicGameObject> m_workerTargets;
 		private LogicArrayList<LogicGameObject> m_temporaryWorkerTargets;
-		private int i_freeTemporaryWorkers;
-
-		private bool b_loadingFinished;
 
 		// The building that waits for the master builder while the home loads.
 		private LogicGameObject m_value56;
-		// Whether the master builder is gearing up a building.
-		private bool b_value77;
 
 		public LogicWorkerManager(LogicLevel level)
 		{
@@ -83,15 +84,11 @@ namespace Supercell.Magic.Logic.Worker
 			return false;
 		}
 
-		private static int GetWorkerType(LogicGameObject worker)
-		{
-			return ((LogicBuilding)worker).GetBuildingData().GetWorkerType();
-		}
+		private static int GetWorkerType(LogicGameObject worker) =>
+			((LogicBuilding)worker).GetBuildingData().GetWorkerType();
 
-		public int GetTotalWorkers()
-		{
-			return m_workers.Size();
-		}
+		public int GetTotalWorkers() =>
+			m_workers.Size();
 
 		/// <summary>v17.360.13 LogicWorkerManager::getWorkersByType (0x100E7FBF0)</summary>
 		public int GetWorkersByType(int workerType)
@@ -115,10 +112,8 @@ namespace Supercell.Magic.Logic.Worker
 		}
 
 		/// <summary>What each worker works at, null for a free worker.</summary>
-		public LogicArrayList<LogicGameObject> GetWorkerTargets()
-		{
-			return m_workerTargets;
-		}
+		public LogicArrayList<LogicGameObject> GetWorkerTargets() =>
+			m_workerTargets;
 
 		/// <summary>
 		///     Gives every loaded construction the builder it was saved with. Until then the worker buildings may still be missing.
@@ -472,15 +467,11 @@ namespace Supercell.Magic.Logic.Worker
 			return gameObject;
 		}
 
-		private LogicSeasonalDefenseComponent GetSeasonalDefenseComponent()
-		{
-			return m_level.GetGameObjectManager().GetSeasonalDefenseBuilding()?.GetSeasonalDefenseComponent();
-		}
+		private LogicSeasonalDefenseComponent GetSeasonalDefenseComponent() =>
+			m_level.GetGameObjectManager().GetSeasonalDefenseBuilding()?.GetSeasonalDefenseComponent();
 
-		private LogicHeroTavernComponent GetHeroTavernComponent()
-		{
-			return m_level.GetGameObjectManager().GetHeroTavern()?.GetHeroTavernComponent();
-		}
+		private LogicHeroTavernComponent GetHeroTavernComponent() =>
+			m_level.GetGameObjectManager().GetHeroTavern()?.GetHeroTavernComponent();
 
 		public bool FinishTaskOfOneWorker()
 		{
@@ -559,10 +550,8 @@ namespace Supercell.Magic.Logic.Worker
 		}
 
 		/// <summary>How many buildings a goblin builder works at.</summary>
-		public int GetTemporaryWorkers()
-		{
-			return m_temporaryWorkerTargets.Size();
-		}
+		public int GetTemporaryWorkers() =>
+			m_temporaryWorkerTargets.Size();
 
 		/// <summary>How many goblin builders the player can have in the home village.</summary>
 		public int GetTemporaryWorkersUnlocked()
@@ -594,10 +583,8 @@ namespace Supercell.Magic.Logic.Worker
 			return workerCount < calendarEvent.GetRequiredWorkerCount() ? 0 : calendarEvent.GetTemporaryWorkerCount();
 		}
 
-		public bool HasFreeTemporaryWorker()
-		{
-			return i_freeTemporaryWorkers > 0;
-		}
+		public bool HasFreeTemporaryWorker() =>
+			i_freeTemporaryWorkers > 0;
 
 		public bool AddTemporaryWorker()
 		{

@@ -9,26 +9,28 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 23654;
 
+		private int
+			i_serverMajorVersion,
+			i_serverBuildVersion,
+			i_contentVersion,
+			i_sessionCount,
+			i_playTimeSeconds,
+			i_daysSinceStartedPlaying,
+			i_startupCooldownSeconds;
+
+		private string
+			s_passToken,
+			s_facebookId,
+			s_gamecenterId,
+			s_serverEnvironment,
+			s_facebookAppId,
+			s_serverTime,
+			s_accountCreatedDate,
+			s_googleServiceId,
+			s_region;
+
 		private LogicLong m_accountId;
 		private LogicLong m_homeId;
-
-		private string s_passToken;
-		private string s_facebookId;
-		private string s_gamecenterId;
-		private string s_serverEnvironment;
-		private string s_facebookAppId;
-		private string s_serverTime;
-		private string s_accountCreatedDate;
-		private string s_googleServiceId;
-		private string s_region;
-
-		private int i_serverMajorVersion;
-		private int i_serverBuildVersion;
-		private int i_contentVersion;
-		private int i_sessionCount;
-		private int i_playTimeSeconds;
-		private int i_daysSinceStartedPlaying;
-		private int i_startupCooldownSeconds;
 
 		private LogicArrayList<string> m_contentUrlList;
 		private LogicArrayList<string> m_chronosContentUrlList;
@@ -250,15 +252,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteString(this.AccountMetadata360);
 		}
 
-		public override short GetMessageType()
-		{
-			return LoginOkMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LoginOkMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -278,200 +276,160 @@ namespace Supercell.Magic.Logic.Message.Account
 			s_region = null;
 		}
 
-		public LogicLong GetAccountId()
-		{
-			return m_accountId;
-		}
+		public LogicLong GetAccountId() =>
+			m_accountId;
 
 		public void SetAccountId(LogicLong value)
 		{
 			m_accountId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public string GetPassToken()
-		{
-			return s_passToken;
-		}
+		public string GetPassToken() =>
+			s_passToken;
 
 		public void SetPassToken(string value)
 		{
 			s_passToken = value;
 		}
 
-		public string GetFacebookId()
-		{
-			return s_facebookId;
-		}
+		public string GetFacebookId() =>
+			s_facebookId;
 
 		public void SetFacebookId(string value)
 		{
 			s_facebookId = value;
 		}
 
-		public string GetGamecenterId()
-		{
-			return s_gamecenterId;
-		}
+		public string GetGamecenterId() =>
+			s_gamecenterId;
 
 		public void SetGamecenterId(string value)
 		{
 			s_gamecenterId = value;
 		}
 
-		public string GetServerEnvironment()
-		{
-			return s_serverEnvironment;
-		}
+		public string GetServerEnvironment() =>
+			s_serverEnvironment;
 
 		public void SetServerEnvironment(string value)
 		{
 			s_serverEnvironment = value;
 		}
 
-		public string GetFacebookAppId()
-		{
-			return s_facebookAppId;
-		}
+		public string GetFacebookAppId() =>
+			s_facebookAppId;
 
 		public void SetFacebookAppId(string value)
 		{
 			s_facebookAppId = value;
 		}
 
-		public string GetServerTime()
-		{
-			return s_serverTime;
-		}
+		public string GetServerTime() =>
+			s_serverTime;
 
 		public void SetServerTime(string value)
 		{
 			s_serverTime = value;
 		}
 
-		public string GetAccountCreatedDate()
-		{
-			return s_accountCreatedDate;
-		}
+		public string GetAccountCreatedDate() =>
+			s_accountCreatedDate;
 
 		public void SetAccountCreatedDate(string value)
 		{
 			s_accountCreatedDate = value;
 		}
 
-		public string GetGoogleServiceId()
-		{
-			return s_googleServiceId;
-		}
+		public string GetGoogleServiceId() =>
+			s_googleServiceId;
 
 		public void SetGoogleServiceId(string value)
 		{
 			s_googleServiceId = value;
 		}
 
-		public string GetRegion()
-		{
-			return s_region;
-		}
+		public string GetRegion() =>
+			s_region;
 
 		public void SetRegion(string value)
 		{
 			s_region = value;
 		}
 
-		public int GetServerMajorVersion()
-		{
-			return i_serverMajorVersion;
-		}
+		public int GetServerMajorVersion() =>
+			i_serverMajorVersion;
 
 		public void SetServerMajorVersion(int value)
 		{
 			i_serverMajorVersion = value;
 		}
 
-		public int GetServerBuildVersion()
-		{
-			return i_serverBuildVersion;
-		}
+		public int GetServerBuildVersion() =>
+			i_serverBuildVersion;
 
 		public void SetServerBuildVersion(int value)
 		{
 			i_serverBuildVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public int GetSessionCount()
-		{
-			return i_sessionCount;
-		}
+		public int GetSessionCount() =>
+			i_sessionCount;
 
 		public void SetSessionCount(int value)
 		{
 			i_sessionCount = value;
 		}
 
-		public int GetPlayTimeSeconds()
-		{
-			return i_playTimeSeconds;
-		}
+		public int GetPlayTimeSeconds() =>
+			i_playTimeSeconds;
 
 		public void SetPlayTimeSeconds(int value)
 		{
 			i_playTimeSeconds = value;
 		}
 
-		public int GetDaysSinceStartedPlaying()
-		{
-			return i_daysSinceStartedPlaying;
-		}
+		public int GetDaysSinceStartedPlaying() =>
+			i_daysSinceStartedPlaying;
 
 		public void SetDaysSinceStartedPlaying(int value)
 		{
 			i_daysSinceStartedPlaying = value;
 		}
 
-		public int GetStartupCooldownSeconds()
-		{
-			return i_startupCooldownSeconds;
-		}
+		public int GetStartupCooldownSeconds() =>
+			i_startupCooldownSeconds;
 
 		public void SetStartupCooldownSeconds(int value)
 		{
 			i_startupCooldownSeconds = value;
 		}
 
-		public LogicArrayList<string> GetContentUrlList()
-		{
-			return m_contentUrlList;
-		}
+		public LogicArrayList<string> GetContentUrlList() =>
+			m_contentUrlList;
 
 		public void SetContentUrlList(LogicArrayList<string> value)
 		{
 			m_contentUrlList = value;
 		}
 
-		public LogicArrayList<string> GetChronosContentUrlList()
-		{
-			return m_chronosContentUrlList;
-		}
+		public LogicArrayList<string> GetChronosContentUrlList() =>
+			m_chronosContentUrlList;
 
 		public void SetChronosContentUrlList(LogicArrayList<string> value)
 		{

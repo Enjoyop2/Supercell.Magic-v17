@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 23717;
 
 		private int i_value176;
+
 		private CapitalRaidAllianceEntry m_visitedAllianceEntry;
 		private CapitalLoadingContext m_visitedCapitalContext;
 		private LogicClientHome m_visitedClientHome;

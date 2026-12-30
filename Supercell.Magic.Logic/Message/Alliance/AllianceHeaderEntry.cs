@@ -10,33 +10,38 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceHeaderEntry
 	{
-		private LogicLong m_allianceId;
+		private bool
+			b_publishWarLog,
+			b_allowWarChallenges,
+			b_districtsEnabled,
+			b_familyFriendly;
+
+		private int
+			i_allianceBadgeInfo,
+			i_numberOfMembers,
+			i_score,
+			i_duelScore,
+			i_requiredScore,
+			i_requiredDuelScore,
+			i_requiredTownHallLevel,
+			i_warWinCount,
+			i_warLostCount,
+			i_warTieCount,
+			i_allianceWarFrequency,
+			i_expPoints,
+			i_expLevel,
+			i_warWinStreak,
+			i_warNotAllowedTimer,
+			i_warLeague,
+			i_capitalScore;
+
 		private string s_allianceName;
-		private int i_allianceBadgeInfo;
+
+		private LogicLong m_allianceId;
 		private AllianceType m_allianceType;
-		private int i_numberOfMembers;
-		private int i_score;
-		private int i_duelScore;
-		private int i_requiredScore;
-		private int i_requiredDuelScore;
-		private int i_requiredTownHallLevel;
-		private int i_warWinCount;
-		private int i_warLostCount;
-		private int i_warTieCount;
 		private LogicData m_localeData;
 		private LogicData m_chatLanguage;
-		private int i_allianceWarFrequency;
 		private LogicData m_region;
-		private int i_expPoints;
-		private int i_expLevel;
-		private int i_warWinStreak;
-		private bool b_publishWarLog;
-		private int i_warNotAllowedTimer;
-		private bool b_allowWarChallenges;
-		private int i_warLeague;
-		private bool b_districtsEnabled;
-		private int i_capitalScore;
-		private bool b_familyFriendly;
 		private LogicArrayList<LogicData> m_tagList;
 
 		public AllianceHeaderEntry()
@@ -161,130 +166,104 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeInfo()
-		{
-			return i_allianceBadgeInfo;
-		}
+		public int GetAllianceBadgeInfo() =>
+			i_allianceBadgeInfo;
 
 		public void SetAllianceBadgeInfo(int value)
 		{
 			i_allianceBadgeInfo = value;
 		}
 
-		public AllianceType GetAllianceType()
-		{
-			return m_allianceType;
-		}
+		public AllianceType GetAllianceType() =>
+			m_allianceType;
 
 		public void SetAllianceType(AllianceType value)
 		{
 			m_allianceType = value;
 		}
 
-		public int GetNumberOfMembers()
-		{
-			return i_numberOfMembers;
-		}
+		public int GetNumberOfMembers() =>
+			i_numberOfMembers;
 
 		public void SetNumberOfMembers(int value)
 		{
 			i_numberOfMembers = value;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
 		public void SetScore(int value)
 		{
 			i_score = value;
 		}
 
-		public int GetDuelScore()
-		{
-			return i_duelScore;
-		}
+		public int GetDuelScore() =>
+			i_duelScore;
 
 		public void SetDuelScore(int value)
 		{
 			i_duelScore = value;
 		}
 
-		public int GetRequiredScore()
-		{
-			return i_requiredScore;
-		}
+		public int GetRequiredScore() =>
+			i_requiredScore;
 
 		public void SetRequiredScore(int value)
 		{
 			i_requiredScore = value;
 		}
 
-		public int GetRequiredDuelScore()
-		{
-			return i_requiredDuelScore;
-		}
+		public int GetRequiredDuelScore() =>
+			i_requiredDuelScore;
 
 		public void SetRequiredDuelScore(int value)
 		{
 			i_requiredDuelScore = value;
 		}
 
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTownHallLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTownHallLevel;
 
 		public void SetRequiredTownHallLevel(int value)
 		{
 			i_requiredTownHallLevel = value;
 		}
 
-		public int GetWarWinCount()
-		{
-			return i_warWinCount;
-		}
+		public int GetWarWinCount() =>
+			i_warWinCount;
 
 		public void SetWarWinCount(int value)
 		{
 			i_warWinCount = value;
 		}
 
-		public int GetWarLostCount()
-		{
-			return i_warLostCount;
-		}
+		public int GetWarLostCount() =>
+			i_warLostCount;
 
 		public void SetWarLostCount(int value)
 		{
 			i_warLostCount = value;
 		}
 
-		public int GetWarTieCount()
-		{
-			return i_warTieCount;
-		}
+		public int GetWarTieCount() =>
+			i_warTieCount;
 
 		public void SetWarTieCount(int value)
 		{
@@ -294,130 +273,104 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public LogicData GetLocaleData() => m_localeData;
 		public void SetLocaleData(LogicData value) => m_localeData = value;
 
-		public LogicData GetChatLanguage()
-		{
-			return m_chatLanguage;
-		}
+		public LogicData GetChatLanguage() =>
+			m_chatLanguage;
 
 		public void SetChatLanguage(LogicData value)
 		{
 			m_chatLanguage = value;
 		}
 
-		public int GetAllianceWarFrequency()
-		{
-			return i_allianceWarFrequency;
-		}
+		public int GetAllianceWarFrequency() =>
+			i_allianceWarFrequency;
 
 		public void SetAllianceWarFrequency(int value)
 		{
 			i_allianceWarFrequency = value;
 		}
 
-		public LogicData GetRegion()
-		{
-			return m_region;
-		}
+		public LogicData GetRegion() =>
+			m_region;
 
 		public void SetRegion(LogicData value)
 		{
 			m_region = value;
 		}
 
-		public int GetExpPoints()
-		{
-			return i_expPoints;
-		}
+		public int GetExpPoints() =>
+			i_expPoints;
 
 		public void SetExpPoints(int value)
 		{
 			i_expPoints = value;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public int GetWarWinStreak()
-		{
-			return i_warWinStreak;
-		}
+		public int GetWarWinStreak() =>
+			i_warWinStreak;
 
 		public void SetWarWinStreak(int value)
 		{
 			i_warWinStreak = value;
 		}
 
-		public bool GetPublishWarLog()
-		{
-			return b_publishWarLog;
-		}
+		public bool GetPublishWarLog() =>
+			b_publishWarLog;
 
 		public void SetPublishWarLog(bool value)
 		{
 			b_publishWarLog = value;
 		}
 
-		public int GetWarNotAllowedTimer()
-		{
-			return i_warNotAllowedTimer;
-		}
+		public int GetWarNotAllowedTimer() =>
+			i_warNotAllowedTimer;
 
 		public void SetWarNotAllowedTimer(int value)
 		{
 			i_warNotAllowedTimer = value;
 		}
 
-		public bool GetAllowWarChallenges()
-		{
-			return b_allowWarChallenges;
-		}
+		public bool GetAllowWarChallenges() =>
+			b_allowWarChallenges;
 
 		public void SetAllowWarChallenges(bool value)
 		{
 			b_allowWarChallenges = value;
 		}
 
-		public bool GetDistrictsEnabled()
-		{
-			return b_districtsEnabled;
-		}
+		public bool GetDistrictsEnabled() =>
+			b_districtsEnabled;
 
 		public void SetDistrictsEnabled(bool value)
 		{
 			b_districtsEnabled = value;
 		}
 
-		public int GetCapitalScore()
-		{
-			return i_capitalScore;
-		}
+		public int GetCapitalScore() =>
+			i_capitalScore;
 
 		public void SetCapitalScore(int value)
 		{
 			i_capitalScore = value;
 		}
 
-		public bool GetFamilyFriendly()
-		{
-			return b_familyFriendly;
-		}
+		public bool GetFamilyFriendly() =>
+			b_familyFriendly;
 
 		public void SetFamilyFriendly(bool value)
 		{
 			b_familyFriendly = value;
 		}
 
-		public LogicArrayList<LogicData> GetTagList()
-		{
-			return m_tagList;
-		}
+		public LogicArrayList<LogicData> GetTagList() =>
+			m_tagList;
 
 		public void SetTagList(LogicArrayList<LogicData> value)
 		{
@@ -440,10 +393,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return table.GetItemAt(i_warLeague);
 		}
 
-		public bool IsDeleted()
-		{
-			return i_numberOfMembers == 0;
-		}
+		public bool IsDeleted() =>
+			i_numberOfMembers == 0;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

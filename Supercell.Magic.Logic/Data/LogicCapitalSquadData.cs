@@ -44,9 +44,7 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetValue136()
-		{
-			return m_value136;
-		}
+		public LogicArrayList<LogicUnitSlot> GetValue136() =>
+			m_value136;
 	}
 }

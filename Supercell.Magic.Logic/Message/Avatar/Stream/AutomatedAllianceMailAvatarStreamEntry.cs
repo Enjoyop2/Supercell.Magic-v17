@@ -5,13 +5,17 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AutomatedAllianceMailAvatarStreamEntry : AvatarStreamEntry
 	{
-		private string s_message;
+		private int
+			i_value64,
+			i_leaderInactiveDays,
+			i_daysToRotation;
+
+		private string
+			s_message,
+			s_value56,
+			s_newLeaderCandidateName;
+
 		private LogicLong m_allianceId;
-		private string s_value56;
-		private int i_value64;
-		private string s_newLeaderCandidateName;
-		private int i_leaderInactiveDays;
-		private int i_daysToRotation;
 
 		public AutomatedAllianceMailAvatarStreamEntry()
 		{
@@ -59,35 +63,23 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			i_daysToRotation = -1;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
-		public string GetNewLeaderCandidateName()
-		{
-			return s_newLeaderCandidateName;
-		}
+		public string GetNewLeaderCandidateName() =>
+			s_newLeaderCandidateName;
 
-		public int GetLeaderInactiveDays()
-		{
-			return i_leaderInactiveDays;
-		}
+		public int GetLeaderInactiveDays() =>
+			i_leaderInactiveDays;
 
-		public int GetDaysToRotation()
-		{
-			return i_daysToRotation;
-		}
+		public int GetDaysToRotation() =>
+			i_daysToRotation;
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.AUTOMATED_ALLIANCE_MAIL;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.AUTOMATED_ALLIANCE_MAIL;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

@@ -11,49 +11,51 @@ namespace Supercell.Magic.Logic.GameObject
 	{
 		public const int MAX_BOUNCES = 4;
 
-		private int i_minAttackRange;
-		private int i_maxAttackRange;
-		private int i_bounceCount;
-		private int i_damage;
-		private int i_damageTime;
-		private int i_damageRadius;
-		private int i_groupsId;
-		private int i_randomHitRange;
-		private int i_shockwaveAngle;
-		private int i_shockwavePushStrength;
-		private int i_shockwaveArcLength;
-		private int i_shockwaveExpandRadius;
-		private int i_myTeam;
-		private int i_value416; // 0 hits air, 1 ground, 2 both.
-		private int i_penetratingRadius;
-		private int i_penetratingExtraRange;
-		private int i_hitBuildingCount;
-		private int i_preferredTargetDamageMod;
-		private int i_value572;
-		private int i_pushBack;
-		private int i_pushBackTime;
-		private int i_pushBackHousingLimit;
-		private int i_frostOnHitTime;
-		private int i_frostOnHitPercent;
-		private int i_stunTime;
-		private int i_speedMod;
-		private int i_statusEffectTime;
-		private int i_travelTime;
-		private int i_stopToTargetTime;
-		private int i_retargetTimer;
-		private int i_areaShieldSpeed;
-		private int i_areaShieldDelay;
-		private int i_value596;
-		private int i_value600;
-		private int i_value624;
+		private bool
+			b_bounceProjectile,
+			b_targetGroups,
+			b_penetrating,
+			b_dummy,
+			b_targetReached,
+			b_value576,
+			b_value577;
 
-		private bool b_bounceProjectile;
-		private bool b_targetGroups;
-		private bool b_penetrating;
-		private bool b_dummy;
-		private bool b_targetReached;
-		private bool b_value576; // Is pulling its target.
-		private bool b_value577; // Will pull its target.
+		private int
+			i_minAttackRange,
+			i_maxAttackRange,
+			i_bounceCount,
+			i_damage,
+			i_damageTime,
+			i_damageRadius,
+			i_groupsId,
+			i_randomHitRange,
+			i_shockwaveAngle,
+			i_shockwavePushStrength,
+			i_shockwaveArcLength,
+			i_shockwaveExpandRadius,
+			i_myTeam,
+			i_value416,
+			i_penetratingRadius,
+			i_penetratingExtraRange,
+			i_hitBuildingCount,
+			i_preferredTargetDamageMod,
+			i_value572,
+			i_pushBack,
+			i_pushBackTime,
+			i_pushBackHousingLimit,
+			i_frostOnHitTime,
+			i_frostOnHitPercent,
+			i_stunTime,
+			i_speedMod,
+			i_statusEffectTime,
+			i_travelTime,
+			i_stopToTargetTime,
+			i_retargetTimer,
+			i_areaShieldSpeed,
+			i_areaShieldDelay,
+			i_value596,
+			i_value600,
+			i_value624;
 
 		private LogicGameObject m_groups;
 		private LogicGameObject m_target;
@@ -92,15 +94,11 @@ namespace Supercell.Magic.Logic.GameObject
 			m_bouncePositions = new LogicVector2[LogicProjectile.MAX_BOUNCES];
 		}
 
-		public LogicProjectileData GetProjectileData()
-		{
-			return (LogicProjectileData)m_data;
-		}
+		public LogicProjectileData GetProjectileData() =>
+			(LogicProjectileData)m_data;
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.PROJECTILE;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.PROJECTILE;
 
 		public override void Destruct()
 		{
@@ -157,35 +155,25 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override int GetWidthInTiles()
-		{
-			return 0;
-		}
+		public override int GetWidthInTiles() =>
+			0;
 
-		public override int GetHeightInTiles()
-		{
-			return 0;
-		}
+		public override int GetHeightInTiles() =>
+			0;
 
-		public override bool ShouldDestruct()
-		{
-			return b_targetReached && i_damageTime == -0x80000000 && !b_value576;
-		}
+		public override bool ShouldDestruct() =>
+			b_targetReached && i_damageTime == -0x80000000 && !b_value576;
 
-		public override bool IsUnbuildable()
-		{
-			return true;
-		}
+		public override bool IsUnbuildable() =>
+			true;
 
 		public void SetDummyProjectile(bool dummy)
 		{
 			b_dummy = dummy;
 		}
 
-		public LogicEffectData GetHitEffect()
-		{
-			return m_hitEffect;
-		}
+		public LogicEffectData GetHitEffect() =>
+			m_hitEffect;
 
 		public void SetHitEffect(LogicEffectData hitEffect, LogicEffectData hitEffect2)
 		{
@@ -452,10 +440,8 @@ namespace Supercell.Magic.Logic.GameObject
 			i_penetratingExtraRange = extraRange;
 		}
 
-		public int GetMyTeam()
-		{
-			return i_myTeam;
-		}
+		public int GetMyTeam() =>
+			i_myTeam;
 
 		public void SetMyTeam(int team)
 		{
@@ -499,20 +485,14 @@ namespace Supercell.Magic.Logic.GameObject
 			i_stunTime = time;
 		}
 
-		public int GetTargetX()
-		{
-			return m_targetPosition.m_x >> 3;
-		}
+		public int GetTargetX() =>
+			m_targetPosition.m_x >> 3;
 
-		public int GetTargetY()
-		{
-			return m_targetPosition.m_y >> 3;
-		}
+		public int GetTargetY() =>
+			m_targetPosition.m_y >> 3;
 
-		public int GetDirection()
-		{
-			return m_unk152.GetAngle();
-		}
+		public int GetDirection() =>
+			m_unk152.GetAngle();
 
 		public void AddNewTargetPosToList(LogicVector2 pos)
 		{

@@ -26,27 +26,29 @@ namespace Supercell.Magic.Logic.Mode
 	{
 		private const int REPLAY_LEAD_IN_SUB_TICKS = 187;
 
-		private bool b_battleOver;
-		private bool b_liveReplayMode;
-		private bool b_value14; // the live replay has all commands of the attack
-		private bool b_value116;
+		private bool
+			b_battleOver,
+			b_liveReplayMode,
+			b_value14,
+			b_value116;
 
-		private int i_state;
-		private int i_visitType;
-		private int i_currentTimestamp;
-		private int i_debugFastForwardSecs;
-		private int i_shieldTime;
-		private int i_guardTime;
-		private int i_personalBreakTime;
-		private int i_startGuardTime;
-		private int i_secondsSinceLastMaintenance;
-		private int i_reengagementSeconds;
-		private int i_value80; // sub tick up to which the commands of a replay are known
-		private int m_value84 = -1; // milliseconds until the next stage of the battle, -1 when no stage change is going on
-		private int i_value88; // remaining attack seconds while waiting for the next stage
-		private int i_villageType;
-		private int i_legendMatchmakingStartTimestamp;
-		private int i_legendMatchmakingEndTimestamp;
+		private int
+			i_state,
+			i_visitType,
+			i_currentTimestamp,
+			i_debugFastForwardSecs,
+			i_shieldTime,
+			i_guardTime,
+			i_personalBreakTime,
+			i_startGuardTime,
+			i_secondsSinceLastMaintenance,
+			i_reengagementSeconds,
+			i_value80,
+			m_value84 = -1,
+			i_value88,
+			i_villageType,
+			i_legendMatchmakingStartTimestamp,
+			i_legendMatchmakingEndTimestamp;
 
 		private readonly LogicLevel m_level;
 		private readonly LogicCommandManager m_commandManager;
@@ -67,10 +69,8 @@ namespace Supercell.Magic.Logic.Mode
 			i_currentTimestamp = -1;
 		}
 
-		public int GetValue84()
-		{
-			return m_value84;
-		}
+		public int GetValue84() =>
+			m_value84;
 
 		public void Destruct()
 		{
@@ -132,10 +132,8 @@ namespace Supercell.Magic.Logic.Mode
 			return checksum;
 		}
 
-		public LogicBattleModifierData GetBattleModifierData()
-		{
-			return m_battleModifierData;
-		}
+		public LogicBattleModifierData GetBattleModifierData() =>
+			m_battleModifierData;
 
 		private void SetBattleModifierData(LogicBattleModifierData data)
 		{
@@ -147,66 +145,44 @@ namespace Supercell.Magic.Logic.Mode
 			}
 		}
 
-		public LogicCommandManager GetCommandManager()
-		{
-			return m_commandManager;
-		}
+		public LogicCommandManager GetCommandManager() =>
+			m_commandManager;
 
-		public LogicLevel GetLevel()
-		{
-			return m_level;
-		}
+		public LogicLevel GetLevel() =>
+			m_level;
 
-		public LogicConfiguration GetConfiguration()
-		{
-			return m_configuration;
-		}
+		public LogicConfiguration GetConfiguration() =>
+			m_configuration;
 
-		public LogicCalendar GetCalendar()
-		{
-			return m_calendar;
-		}
+		public LogicCalendar GetCalendar() =>
+			m_calendar;
 
-		public LogicReplay GetReplay()
-		{
-			return m_replay;
-		}
+		public LogicReplay GetReplay() =>
+			m_replay;
 
-		public int GetCurrentTime()
-		{
-			return 16 * m_level.GetLogicTime().GetTick() / 1000 + i_currentTimestamp + i_debugFastForwardSecs;
-		}
+		public int GetCurrentTime() =>
+			16 * m_level.GetLogicTime().GetTick() / 1000 + i_currentTimestamp + i_debugFastForwardSecs;
 
-		public int GetStartTime()
-		{
-			return i_currentTimestamp;
-		}
+		public int GetStartTime() =>
+			i_currentTimestamp;
 
-		public int GetDebugFastForwardSecs()
-		{
-			return i_debugFastForwardSecs;
-		}
+		public int GetDebugFastForwardSecs() =>
+			i_debugFastForwardSecs;
 
 		public void SetDebugFastForwardSecs(int secs)
 		{
 			i_debugFastForwardSecs = secs;
 		}
 
-		public int GetSecondsSinceLastMaintenance()
-		{
-			return i_secondsSinceLastMaintenance;
-		}
+		public int GetSecondsSinceLastMaintenance() =>
+			i_secondsSinceLastMaintenance;
 
-		public int GetReengagementSeconds()
-		{
-			return i_reengagementSeconds;
-		}
+		public int GetReengagementSeconds() =>
+			i_reengagementSeconds;
 
 		/// <returns>true in a friendly challenge and in a friendly versus battle</returns>
-		public bool GetValue116()
-		{
-			return b_value116;
-		}
+		public bool GetValue116() =>
+			b_value116;
 
 		public int GetVisitType()
 		{
@@ -564,15 +540,11 @@ namespace Supercell.Magic.Logic.Mode
 			}
 		}
 
-		public int GetState()
-		{
-			return i_state;
-		}
+		public int GetState() =>
+			i_state;
 
-		public int GetShieldRemainingSeconds()
-		{
-			return LogicMath.Max(LogicTime.GetTicksInSeconds(i_shieldTime - m_level.GetLogicTime().GetTick()), 0);
-		}
+		public int GetShieldRemainingSeconds() =>
+			LogicMath.Max(LogicTime.GetTicksInSeconds(i_shieldTime - m_level.GetLogicTime().GetTick()), 0);
 
 		public void SetShieldRemainingSeconds(int secs)
 		{
@@ -616,10 +588,8 @@ namespace Supercell.Magic.Logic.Mode
 			i_startGuardTime = startGuardTime;
 		}
 
-		public int GetPersonalBreakRemainingSeconds()
-		{
-			return LogicMath.Max(LogicTime.GetTicksInSeconds(i_personalBreakTime - m_level.GetLogicTime().GetTick()), 0);
-		}
+		public int GetPersonalBreakRemainingSeconds() =>
+			LogicMath.Max(LogicTime.GetTicksInSeconds(i_personalBreakTime - m_level.GetLogicTime().GetTick()), 0);
 
 		public void SetPersonalBreakRemainingSeconds(int secs)
 		{
@@ -758,10 +728,8 @@ namespace Supercell.Magic.Logic.Mode
 			return npcLevelAttackTime >= 1 && GetRemainingAttackSeconds(false) == npcLevelAttackTime;
 		}
 
-		public bool IsBattleOver()
-		{
-			return b_battleOver;
-		}
+		public bool IsBattleOver() =>
+			b_battleOver;
 
 		/// <param name="noMinimum">false: a running battle has at least 1 second left</param>
 		public int GetRemainingAttackSeconds(bool noMinimum)
@@ -786,10 +754,8 @@ namespace Supercell.Magic.Logic.Mode
 			return LogicMath.Max(remainingSecs, noMinimum ? 0 : 1);
 		}
 
-		public int GetAttackTimerSecondsRemaining()
-		{
-			return m_battleTimer != null ? m_battleTimer.GetRemainingSeconds(m_level.GetLogicTime()) : 0;
-		}
+		public int GetAttackTimerSecondsRemaining() =>
+			m_battleTimer != null ? m_battleTimer.GetRemainingSeconds(m_level.GetLogicTime()) : 0;
 
 		/// <param name="previousAttackStars">the stars that the clan already has on this home</param>
 		/// <param name="warType">1 a friendly war, 2 a war of the clan war league</param>
@@ -982,15 +948,11 @@ namespace Supercell.Magic.Logic.Mode
 			}
 		}
 
-		public int GetSubticksBehindLiveReplayFeed()
-		{
-			return b_liveReplayMode ? i_value80 - m_level.GetLogicTime().GetTick() : 0;
-		}
+		public int GetSubticksBehindLiveReplayFeed() =>
+			b_liveReplayMode ? i_value80 - m_level.GetLogicTime().GetTick() : 0;
 
-		public bool IsLiveReplayFullyPlayed()
-		{
-			return b_liveReplayMode && b_value14 && i_value80 <= m_level.GetLogicTime().GetTick();
-		}
+		public bool IsLiveReplayFullyPlayed() =>
+			b_liveReplayMode && b_value14 && i_value80 <= m_level.GetLogicTime().GetTick();
 
 		/// <summary>A live replay shows the clock of the attack, any other one the time until its end.</summary>
 		public int GetRemainingReplaySeconds()
@@ -1009,15 +971,11 @@ namespace Supercell.Magic.Logic.Mode
 		}
 
 		/// <summary>The player looks at a home that they or their clan may attack.</summary>
-		public bool IsScouting()
-		{
-			return i_state == 4 && (i_visitType > 9 || i_visitType >= 1 && i_visitType <= 5);
-		}
+		public bool IsScouting() =>
+			i_state == 4 && (i_visitType > 9 || i_visitType >= 1 && i_visitType <= 5);
 
-		public bool IsWarScout()
-		{
-			return i_state == 4 && (i_visitType == 1 || i_visitType == 4 || i_visitType == 5);
-		}
+		public bool IsWarScout() =>
+			i_state == 4 && (i_visitType == 1 || i_visitType == 4 || i_visitType == 5);
 
 		/// <summary>War layouts do not show the obstacles of the home.</summary>
 		public bool GetHideObstacles()
@@ -1031,10 +989,8 @@ namespace Supercell.Magic.Logic.Mode
 		}
 
 		/// <summary>Days since 1970.</summary>
-		public int GetCurrentDayIndex()
-		{
-			return GetCurrentTime() / 86400;
-		}
+		public int GetCurrentDayIndex() =>
+			GetCurrentTime() / 86400;
 
 		public LogicAvatar GetClonedHomeOwner()
 		{
@@ -1062,15 +1018,11 @@ namespace Supercell.Magic.Logic.Mode
 		}
 
 		/// <summary>The guard starts when the shield ends.</summary>
-		public bool IsVillageGuardActive()
-		{
-			return GetShieldRemainingSeconds() == 0 && GetVillageGuardRemainingSeconds() > 0;
-		}
+		public bool IsVillageGuardActive() =>
+			GetShieldRemainingSeconds() == 0 && GetVillageGuardRemainingSeconds() > 0;
 
-		public int GetTimeUntilVillageGuardEndSeconds()
-		{
-			return GetShieldRemainingSeconds() + GetVillageGuardRemainingSeconds();
-		}
+		public int GetTimeUntilVillageGuardEndSeconds() =>
+			GetShieldRemainingSeconds() + GetVillageGuardRemainingSeconds();
 
 		/// <param name="secondsUntilStart">0: the search starts when it ends</param>
 		public void SetLegendMatchmakingTimestamps(int secondsUntilEnd, int secondsUntilStart)

@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 15520;
 
-		private int i_value148;
-		private int i_value144;
+		private int
+			i_value148,
+			i_value144;
 
 		public ChangeAllianceCapitalScoreDebugMessage() : base(0) { }
 

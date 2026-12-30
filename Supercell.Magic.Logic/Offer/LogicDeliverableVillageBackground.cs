@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_villageBackgroundData = (LogicVillageBackgroundData)LogicJSONHelper.GetLogicData(jsonObject, "villageBackground");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 12;
-		}
+		public override int GetDeliverableType() =>
+			12;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -51,30 +49,20 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return !level.HasVillageBackground(m_villageBackgroundData, true);
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			!level.HasVillageBackground(m_villageBackgroundData, true);
 
-		public override bool IsRevokable()
-		{
-			return true;
-		}
+		public override bool IsRevokable() =>
+			true;
 
-		public override LogicData GetData()
-		{
-			return m_villageBackgroundData;
-		}
+		public override LogicData GetData() =>
+			m_villageBackgroundData;
 
-		public LogicVillageBackgroundData GetVillageBackgroundData()
-		{
-			return m_villageBackgroundData;
-		}
+		public LogicVillageBackgroundData GetVillageBackgroundData() =>
+			m_villageBackgroundData;
 
 		public void SetVillageBackgroundData(LogicVillageBackgroundData data)
 		{

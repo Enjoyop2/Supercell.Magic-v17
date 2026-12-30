@@ -7,22 +7,25 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicResourceData : LogicData
 	{
-		private string s_resourceIconExportName;
-		private string s_hudInstanceName;
-		private string s_capFullTID;
-		private string s_bundleIconExportName;
+		private bool
+			b_premiumCurrency,
+			b_uncapped,
+			b_bankedResource,
+			b_warResource;
 
-		private int i_stealLimitMid;
-		private int i_stealLimitBig;
-		private int i_textRed;
-		private int i_textGreen;
-		private int i_textBlue;
-		private int i_villageType;
+		private int
+			i_stealLimitMid,
+			i_stealLimitBig,
+			i_textRed,
+			i_textGreen,
+			i_textBlue,
+			i_villageType;
 
-		private bool b_premiumCurrency;
-		private bool b_uncapped;
-		private bool b_bankedResource;
-		private bool b_warResource;
+		private string
+			s_resourceIconExportName,
+			s_hudInstanceName,
+			s_capFullTID,
+			s_bundleIconExportName;
 
 		private LogicEffectData m_collectEffect;
 		private LogicEffectData m_stealEffect;
@@ -79,16 +82,12 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicResourceData GetWarResourceReferenceData()
-		{
-			return b_warResource ? m_resourceReferenceData : null;
-		}
+		public LogicResourceData GetWarResourceReferenceData() =>
+			b_warResource ? m_resourceReferenceData : null;
 
 		/// <summary>The resource that a war or banked resource is turned into.</summary>
-		public LogicResourceData GetResourceReferenceData()
-		{
-			return m_resourceReferenceData;
-		}
+		public LogicResourceData GetResourceReferenceData() =>
+			m_resourceReferenceData;
 
 		/// <summary>The resource that saves up a part of this one, or null.</summary>
 		public LogicResourceData GetBankedResourceData()
@@ -108,106 +107,65 @@ namespace Supercell.Magic.Logic.Data
 			return null;
 		}
 
-		public bool IsRemovedFromHomeOwnerWhenLooted()
-		{
-			return LogicDataTables.GetSourElixirData() != this;
-		}
+		public bool IsRemovedFromHomeOwnerWhenLooted() =>
+			LogicDataTables.GetSourElixirData() != this;
 
-		public bool IsBankedResource()
-		{
-			return b_bankedResource;
-		}
+		public bool IsBankedResource() =>
+			b_bankedResource;
 
-		public bool IsUncapped()
-		{
-			return b_uncapped;
-		}
+		public bool IsUncapped() =>
+			b_uncapped;
 
-		public LogicEffectData GetCollectEffect()
-		{
-			return m_collectEffect;
-		}
+		public LogicEffectData GetCollectEffect() =>
+			m_collectEffect;
 
-		public string GetResourceIconExportName()
-		{
-			return s_resourceIconExportName;
-		}
+		public string GetResourceIconExportName() =>
+			s_resourceIconExportName;
 
-		public LogicEffectData GetStealEffect()
-		{
-			return m_stealEffect;
-		}
+		public LogicEffectData GetStealEffect() =>
+			m_stealEffect;
 
-		public int GetStealLimitMid()
-		{
-			return i_stealLimitMid;
-		}
+		public int GetStealLimitMid() =>
+			i_stealLimitMid;
 
-		public LogicEffectData GetStealEffectMid()
-		{
-			return m_stealEffectMid;
-		}
+		public LogicEffectData GetStealEffectMid() =>
+			m_stealEffectMid;
 
-		public int GetStealLimitBig()
-		{
-			return i_stealLimitBig;
-		}
+		public int GetStealLimitBig() =>
+			i_stealLimitBig;
 
-		public LogicEffectData GetStealEffectBig()
-		{
-			return m_stealEffectBig;
-		}
+		public LogicEffectData GetStealEffectBig() =>
+			m_stealEffectBig;
 
 		/// <summary>The resources a village produces and spends: no gems, war loot, treasury, capital or uncapped event resources.</summary>
-		public bool IsNormalResource()
-		{
-			return !b_premiumCurrency && !b_uncapped && !b_bankedResource && !b_warResource &&
-				   !IsCapitalResource();
-		}
+		public bool IsNormalResource() =>
+			!b_premiumCurrency && !b_uncapped && !b_bankedResource && !b_warResource && !IsCapitalResource();
 
-		public bool IsCapitalResource()
-		{
-			return GetName().StartsWith("Capital", StringComparison.Ordinal);
-		}
+		public bool IsCapitalResource() =>
+			GetName().StartsWith("Capital", StringComparison.Ordinal);
 
-		public bool IsPremiumCurrency()
-		{
-			return b_premiumCurrency;
-		}
+		public bool IsPremiumCurrency() =>
+			b_premiumCurrency;
 
-		public string GetHudInstanceName()
-		{
-			return s_hudInstanceName;
-		}
+		public string GetHudInstanceName() =>
+			s_hudInstanceName;
 
-		public string GetCapFullTID()
-		{
-			return s_capFullTID;
-		}
+		public string GetCapFullTID() =>
+			s_capFullTID;
 
-		public int GetTextRed()
-		{
-			return i_textRed;
-		}
+		public int GetTextRed() =>
+			i_textRed;
 
-		public int GetTextGreen()
-		{
-			return i_textGreen;
-		}
+		public int GetTextGreen() =>
+			i_textGreen;
 
-		public int GetTextBlue()
-		{
-			return i_textBlue;
-		}
+		public int GetTextBlue() =>
+			i_textBlue;
 
-		public string GetBundleIconExportName()
-		{
-			return s_bundleIconExportName;
-		}
+		public string GetBundleIconExportName() =>
+			s_bundleIconExportName;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 	}
 }

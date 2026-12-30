@@ -15,26 +15,30 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicTrap : LogicGameObject
 	{
+		private bool
+			b_upgrading,
+			b_disarmed;
+
+		private int
+			i_upgLevel,
+			i_numSpawns,
+			i_fadeTime,
+			i_spawnInitDelay,
+			i_hitTime,
+			i_hitCount,
+			i_actionTime,
+			i_value452,
+			i_value456;
+
+		private readonly bool[]
+			m_useAirMode,
+			m_draftUseAirMode;
+
+		private readonly int[]
+			m_direction,
+			m_draftDirection;
+
 		private LogicTimer m_constructionTimer;
-
-		private bool b_upgrading;
-		private bool b_disarmed;
-
-		private int i_upgLevel;
-		private int i_numSpawns;
-		private int i_fadeTime;
-		private int i_spawnInitDelay;
-		private int i_hitTime; // 132
-		private int i_hitCount; // 136
-		private int i_actionTime; // 128
-		private int i_value452; // what the clan has paid for the next level of a Clan Capital trap
-		private int i_value456; // the number of attacks on the district in which the trap went off
-
-		private readonly bool[] m_useAirMode;
-		private readonly bool[] m_draftUseAirMode;
-
-		private readonly int[] m_direction;
-		private readonly int[] m_draftDirection;
 
 		public LogicTrap(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -58,10 +62,8 @@ namespace Supercell.Magic.Logic.GameObject
 			i_spawnInitDelay = trapData.GetSpawnInitialDelayMS() / 64;
 		}
 
-		public LogicTrapData GetTrapData()
-		{
-			return (LogicTrapData)m_data;
-		}
+		public LogicTrapData GetTrapData() =>
+			(LogicTrapData)m_data;
 
 		public override void Destruct()
 		{
@@ -167,15 +169,11 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsFadingOut()
-		{
-			return i_fadeTime > 0;
-		}
+		public bool IsFadingOut() =>
+			i_fadeTime > 0;
 
-		public bool IsDisarmed()
-		{
-			return b_disarmed;
-		}
+		public bool IsDisarmed() =>
+			b_disarmed;
 
 		public void Repair()
 		{
@@ -627,10 +625,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override bool IsPassable()
-		{
-			return true;
-		}
+		public override bool IsPassable() =>
+			true;
 
 		public override void Tick()
 		{
@@ -1177,40 +1173,26 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.TRAP;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.TRAP;
 
-		public override int GetWidthInTiles()
-		{
-			return GetTrapData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetTrapData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetTrapData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetTrapData().GetHeight();
 
-		public int GetUpgradeLevel()
-		{
-			return i_upgLevel;
-		}
+		public int GetUpgradeLevel() =>
+			i_upgLevel;
 
-		public bool IsConstructing()
-		{
-			return m_constructionTimer != null || i_value452 > 0;
-		}
+		public bool IsConstructing() =>
+			m_constructionTimer != null || i_value452 > 0;
 
-		public bool IsUpgrading()
-		{
-			return IsConstructing() && b_upgrading;
-		}
+		public bool IsUpgrading() =>
+			IsConstructing() && b_upgrading;
 
-		public LogicTimer GetConstructionTimer()
-		{
-			return m_constructionTimer;
-		}
+		public LogicTimer GetConstructionTimer() =>
+			m_constructionTimer;
 
 		public int GetRemainingConstructionTime()
 		{
@@ -1345,10 +1327,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return false;
 		}
 
-		public bool IsMaxUpgradeLevel()
-		{
-			return i_upgLevel >= GetTrapData().GetUpgradeLevelCount() - 1;
-		}
+		public bool IsMaxUpgradeLevel() =>
+			i_upgLevel >= GetTrapData().GetUpgradeLevelCount() - 1;
 
 		public bool SpeedUpConstruction(int costType)
 		{
@@ -1389,20 +1369,14 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>What the clan pays for the next level.</summary>
-		public int GetTotalCapitalConstructionCost()
-		{
-			return GetTrapData().GetBuildCost(i_upgLevel + 1, m_level);
-		}
+		public int GetTotalCapitalConstructionCost() =>
+			GetTrapData().GetBuildCost(i_upgLevel + 1, m_level);
 
-		public override bool HasOngoingCapitalUpgrade()
-		{
-			return i_value452 > 0;
-		}
+		public override bool HasOngoingCapitalUpgrade() =>
+			i_value452 > 0;
 
-		public override bool CanHaveCapitalUpgrade()
-		{
-			return IsCapitalObject() && CanUpgrade(false);
-		}
+		public override bool CanHaveCapitalUpgrade() =>
+			IsCapitalObject() && CanUpgrade(false);
 
 		public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
 		{
@@ -1497,20 +1471,14 @@ namespace Supercell.Magic.Logic.GameObject
 			return draft ? m_draftDirection[layout] : m_direction[layout];
 		}
 
-		public int GetThrowDirX(int direction)
-		{
-			return direction == 0 ? 256 : direction == 2 ? -256 : 0;
-		}
+		public int GetThrowDirX(int direction) =>
+			direction == 0 ? 256 : direction == 2 ? -256 : 0;
 
-		public int GetThrowDirY(int direction)
-		{
-			return direction == 1 ? 256 : direction == 3 ? -256 : 0;
-		}
+		public int GetThrowDirY(int direction) =>
+			direction == 1 ? 256 : direction == 3 ? -256 : 0;
 
-		public int GetAngle(int direction)
-		{
-			return direction >= 1 && direction <= 3 ? 90 * direction : 0;
-		}
+		public int GetAngle(int direction) =>
+			direction >= 1 && direction <= 3 ? 90 * direction : 0;
 
 		public void ToggleDirection(int layout, bool draft)
 		{
@@ -1522,10 +1490,8 @@ namespace Supercell.Magic.Logic.GameObject
 			SetTrapDirection(layout, draft, direction);
 		}
 
-		public int GetDirection(int layout, bool draft)
-		{
-			return GetTrapDirection(layout, draft);
-		}
+		public int GetDirection(int layout, bool draft) =>
+			GetTrapDirection(layout, draft);
 
 		public bool HasAirMode()
 		{

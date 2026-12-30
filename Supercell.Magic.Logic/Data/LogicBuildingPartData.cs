@@ -6,9 +6,12 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicBuildingPartData (building_parts): one part of a customized house.</summary>
 	public class LogicBuildingPartData : LogicData
 	{
-		private int i_capitalRepLevelUnlock;
-		private int m_slotIndex = -1;
+		private int
+			i_capitalRepLevelUnlock,
+			m_slotIndex = -1;
+
 		private string s_layoutSlot;
+
 		private LogicBuildingPartLayoutData m_layout;
 
 		public LogicBuildingPartData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -39,20 +42,14 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The slot of the layout that this part fills.</summary>
-		public int GetSlotIndex()
-		{
-			return m_slotIndex;
-		}
+		public int GetSlotIndex() =>
+			m_slotIndex;
 
 		/// <summary>The capital reputation level that unlocks this part, or -1 when the player gets it another way.</summary>
-		public int GetCapitalRepLevelUnlock()
-		{
-			return i_capitalRepLevelUnlock;
-		}
+		public int GetCapitalRepLevelUnlock() =>
+			i_capitalRepLevelUnlock;
 
-		public LogicBuildingPartLayoutData GetLayout()
-		{
-			return m_layout;
-		}
+		public LogicBuildingPartLayoutData GetLayout() =>
+			m_layout;
 	}
 }

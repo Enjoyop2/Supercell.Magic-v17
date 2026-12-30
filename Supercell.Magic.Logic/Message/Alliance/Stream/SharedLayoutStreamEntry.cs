@@ -25,19 +25,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			s_sharedLayoutCode = null;
 		}
 
-		public string GetSharedLayoutCode()
-		{
-			return s_sharedLayoutCode;
-		}
+		public string GetSharedLayoutCode() =>
+			s_sharedLayoutCode;
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.SHARED_LAYOUT;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.SHARED_LAYOUT;
 	}
 }

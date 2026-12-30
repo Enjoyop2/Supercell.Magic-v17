@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteInt(i_estimatedTimeSeconds);
 		}
 
-		public override short GetMessageType()
-		{
-			return WaitingToGoHomeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			WaitingToGoHomeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public int GetEstimatedTimeSeconds()
-		{
-			return i_estimatedTimeSeconds;
-		}
+		public int GetEstimatedTimeSeconds() =>
+			i_estimatedTimeSeconds;
 
 		public void SetEstimatedTimeSeconds(int value)
 		{

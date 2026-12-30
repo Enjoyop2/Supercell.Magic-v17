@@ -9,8 +9,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Chooses the walls of the Clan Capital that are gates. All others become walls.</summary>
 	public sealed class LogicToggleMultipleWallGatesCommand : LogicCommand
 	{
-		private int i_layoutId;
 		private bool b_draft;
+
+		private int i_layoutId;
+
 		private LogicArrayList<int> m_gates;
 
 		public override void Decode(ByteStream stream)
@@ -47,15 +49,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_MULTIPLE_WALL_GATES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_MULTIPLE_WALL_GATES;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

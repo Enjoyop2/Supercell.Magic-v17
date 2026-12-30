@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Empties an army. A saved one also goes to the end of the list.</summary>
 	public sealed class LogicClearArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutIndex;
-		private int i_loadoutType;
+		private int
+			i_loadoutIndex,
+			i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLEAR_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLEAR_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

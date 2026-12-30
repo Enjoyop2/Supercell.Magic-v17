@@ -8,13 +8,17 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	/// <summary>Game.i64 encode at 0x100cd8388.</summary>
 	public sealed class WarLeagueAllianceEntry
 	{
-		private LogicLong m_allianceId;
-		private string m_allianceName = string.Empty;
-		private int i_allianceBadgeData;
-		private int i_allianceExpLevel;
 		private bool b_value60;
-		private int i_value64;
-		private int i_value68;
+
+		private int
+			i_allianceBadgeData,
+			i_allianceExpLevel,
+			i_value64,
+			i_value68;
+
+		private string m_allianceName = string.Empty;
+
+		private LogicLong m_allianceId;
 		private LogicArrayList<AllianceWarMemberEntry> m_memberList;
 		private LogicArrayList<LogicMultiWarStats> m_warLeagueStats;
 

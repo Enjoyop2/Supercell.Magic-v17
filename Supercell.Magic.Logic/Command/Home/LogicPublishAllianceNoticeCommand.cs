@@ -7,10 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The clan looks for members with a notice, which costs gold.</summary>
 	public sealed class LogicPublishAllianceNoticeCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PUBLISH_ALLIANCE_NOTICE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PUBLISH_ALLIANCE_NOTICE;
 
 		public override int Execute(LogicLevel level)
 		{

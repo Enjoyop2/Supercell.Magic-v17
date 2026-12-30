@@ -60,14 +60,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventSkin.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventSkin.EVENT_TYPE;
 
-		public LogicSkinData GetSkin()
-		{
-			return m_skin;
-		}
+		public LogicSkinData GetSkin() =>
+			m_skin;
 	}
 }

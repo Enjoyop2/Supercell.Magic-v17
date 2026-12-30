@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 20389;
 
-		private AllianceDistrictCapitalHouseData m_value144;
 		private int i_value152;
+
+		private AllianceDistrictCapitalHouseData m_value144;
 
 		public UpdateAllianceDistrictCapitalHousePartsMessage() : base(0) { }
 

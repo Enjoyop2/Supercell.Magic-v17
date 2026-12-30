@@ -8,10 +8,11 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicEventRewardTrack: the tiers of one track of an event and the claimed ones.</summary>
 	public class LogicEventRewardTrack
 	{
-		private int m_endTime = -1;
-		private int m_diamondSource = -1;
-		private int m_rewardBoxSource = -1;
-		private int m_boosterSource = -1;
+		private int
+			m_endTime = -1,
+			m_diamondSource = -1,
+			m_rewardBoxSource = -1,
+			m_boosterSource = -1;
 
 		private readonly LogicArrayList<LogicEventRewardTrackTier> m_tiers = new LogicArrayList<LogicEventRewardTrackTier>();
 		private readonly LogicArrayList<int> m_claimed = new LogicArrayList<int>();
@@ -52,45 +53,31 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetEndTime()
-		{
-			return m_endTime;
-		}
+		public int GetEndTime() =>
+			m_endTime;
 
 		public void SetEndTime(int value)
 		{
 			m_endTime = value;
 		}
 
-		public int GetDiamondSource()
-		{
-			return m_diamondSource;
-		}
+		public int GetDiamondSource() =>
+			m_diamondSource;
 
-		public int GetRewardBoxSource()
-		{
-			return m_rewardBoxSource;
-		}
+		public int GetRewardBoxSource() =>
+			m_rewardBoxSource;
 
-		public int GetBoosterSource()
-		{
-			return m_boosterSource;
-		}
+		public int GetBoosterSource() =>
+			m_boosterSource;
 
-		public LogicArrayList<LogicEventRewardTrackTier> GetTiers()
-		{
-			return m_tiers;
-		}
+		public LogicArrayList<LogicEventRewardTrackTier> GetTiers() =>
+			m_tiers;
 
-		public bool IsTierUnlocked(int tierIndex, long progress)
-		{
-			return tierIndex >= 0 && tierIndex < m_tiers.Size() && m_tiers[tierIndex] != null && m_tiers[tierIndex].GetProgress() <= progress;
-		}
+		public bool IsTierUnlocked(int tierIndex, long progress) =>
+			tierIndex >= 0 && tierIndex < m_tiers.Size() && m_tiers[tierIndex] != null && m_tiers[tierIndex].GetProgress() <= progress;
 
-		public LogicArrayList<int> GetClaimed()
-		{
-			return m_claimed;
-		}
+		public LogicArrayList<int> GetClaimed() =>
+			m_claimed;
 
 		public void SetRewardClaimed(int tierIndex, bool claimed)
 		{
@@ -106,10 +93,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicDataSlot GetRewardIfClaimable(int tierIndex, long progress)
-		{
-			return IsTierUnlocked(tierIndex, progress) && m_claimed.IndexOf(tierIndex) == -1 ? m_tiers[tierIndex].GetReward() : null;
-		}
+		public LogicDataSlot GetRewardIfClaimable(int tierIndex, long progress) =>
+			IsTierUnlocked(tierIndex, progress) && m_claimed.IndexOf(tierIndex) == -1 ? m_tiers[tierIndex].GetReward() : null;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

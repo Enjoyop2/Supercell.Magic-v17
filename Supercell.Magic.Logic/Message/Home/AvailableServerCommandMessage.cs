@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			LogicCommandManager.EncodeCommand(m_stream, m_serverCommand);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvailableServerCommandMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvailableServerCommandMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{

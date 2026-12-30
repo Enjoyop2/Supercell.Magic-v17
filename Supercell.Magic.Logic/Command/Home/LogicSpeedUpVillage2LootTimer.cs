@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_VILLAGE2_LOOT_TIMER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_VILLAGE2_LOOT_TIMER;
 
 		public override void Destruct()
 		{

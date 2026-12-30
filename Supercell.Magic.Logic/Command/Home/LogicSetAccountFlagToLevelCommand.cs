@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetAccountFlagToLevelCommand : LogicCommand
 	{
-		private int i_flag;
 		private bool b_value;
+
+		private int i_flag;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -24,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_ACCOUNT_FLAG_TO_LEVEL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_ACCOUNT_FLAG_TO_LEVEL;
 
 		public override void Destruct()
 		{

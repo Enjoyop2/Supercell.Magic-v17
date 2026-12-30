@@ -44,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SAVE_FRIENDLY_ARMY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SAVE_FRIENDLY_ARMY;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -7,22 +7,26 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public class AllianceWarEntry
 	{
+		private bool
+			b_allianceExpAvailable,
+			b_value1;
+
+		private int
+			i_allianceAttackWinExpMultiplier,
+			i_allianceExpBonusStarsSmall,
+			i_allianceExpBonusStarsLarge,
+			i_allianceExpBonusWarWin,
+			i_allianceExpBonusPercentSmall,
+			i_allianceExpBonusPercentLarge,
+			i_value28,
+			i_value32,
+			i_value36,
+			i_value40,
+			i_value44,
+			i_value48;
+
 		private AllianceWarHeaderEntry m_allianceWarHeaderEntry;
 		private LogicArrayList<AllianceWarMemberEntry> m_allianceWarMemberList;
-		private bool b_allianceExpAvailable;
-		private bool b_value1;
-		private int i_allianceAttackWinExpMultiplier;
-		private int i_allianceExpBonusStarsSmall;
-		private int i_allianceExpBonusStarsLarge;
-		private int i_allianceExpBonusWarWin;
-		private int i_allianceExpBonusPercentSmall;
-		private int i_allianceExpBonusPercentLarge;
-		private int i_value28;
-		private int i_value32;
-		private int i_value36;
-		private int i_value40;
-		private int i_value44;
-		private int i_value48;
 
 		public void Decode(ByteStream stream)
 		{
@@ -120,30 +124,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			i_value48 = 0;
 		}
 
-		public AllianceWarHeaderEntry GetAllianceWarHeaderEntry()
-		{
-			return m_allianceWarHeaderEntry;
-		}
+		public AllianceWarHeaderEntry GetAllianceWarHeaderEntry() =>
+			m_allianceWarHeaderEntry;
 
 		public void SetAllianceWarHeaderEntry(AllianceWarHeaderEntry value)
 		{
 			m_allianceWarHeaderEntry = value;
 		}
 
-		public LogicArrayList<AllianceWarMemberEntry> GetAllianceWarMemberList()
-		{
-			return m_allianceWarMemberList;
-		}
+		public LogicArrayList<AllianceWarMemberEntry> GetAllianceWarMemberList() =>
+			m_allianceWarMemberList;
 
 		public void SetAllianceWarMemberList(LogicArrayList<AllianceWarMemberEntry> value)
 		{
 			m_allianceWarMemberList = value;
 		}
 
-		public bool GetAllianceExpAvailable()
-		{
-			return b_allianceExpAvailable;
-		}
+		public bool GetAllianceExpAvailable() =>
+			b_allianceExpAvailable;
 
 		public void SetAllianceExpAvailable(bool value)
 		{
@@ -152,60 +150,48 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue1(bool value) => b_value1 = value;
 
-		public int GetAllianceAttackWinExpMultiplier()
-		{
-			return i_allianceAttackWinExpMultiplier;
-		}
+		public int GetAllianceAttackWinExpMultiplier() =>
+			i_allianceAttackWinExpMultiplier;
 
 		public void SetAllianceAttackWinExpMultiplier(int value)
 		{
 			i_allianceAttackWinExpMultiplier = value;
 		}
 
-		public int GetAllianceExpBonusStarsSmall()
-		{
-			return i_allianceExpBonusStarsSmall;
-		}
+		public int GetAllianceExpBonusStarsSmall() =>
+			i_allianceExpBonusStarsSmall;
 
 		public void SetAllianceExpBonusStarsSmall(int value)
 		{
 			i_allianceExpBonusStarsSmall = value;
 		}
 
-		public int GetAllianceExpBonusStarsLarge()
-		{
-			return i_allianceExpBonusStarsLarge;
-		}
+		public int GetAllianceExpBonusStarsLarge() =>
+			i_allianceExpBonusStarsLarge;
 
 		public void SetAllianceExpBonusStarsLarge(int value)
 		{
 			i_allianceExpBonusStarsLarge = value;
 		}
 
-		public int GetAllianceExpBonusWarWin()
-		{
-			return i_allianceExpBonusWarWin;
-		}
+		public int GetAllianceExpBonusWarWin() =>
+			i_allianceExpBonusWarWin;
 
 		public void SetAllianceExpBonusWarWin(int value)
 		{
 			i_allianceExpBonusWarWin = value;
 		}
 
-		public int GetAllianceExpBonusPercentSmall()
-		{
-			return i_allianceExpBonusPercentSmall;
-		}
+		public int GetAllianceExpBonusPercentSmall() =>
+			i_allianceExpBonusPercentSmall;
 
 		public void SetAllianceExpBonusPercentSmall(int value)
 		{
 			i_allianceExpBonusPercentSmall = value;
 		}
 
-		public int GetAllianceExpBonusPercentLarge()
-		{
-			return i_allianceExpBonusPercentLarge;
-		}
+		public int GetAllianceExpBonusPercentLarge() =>
+			i_allianceExpBonusPercentLarge;
 
 		public void SetAllianceExpBonusPercentLarge(int value)
 		{
@@ -224,29 +210,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue48(int value) => i_value48 = value;
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceWarHeaderEntry.GetAllianceId();
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceWarHeaderEntry.GetAllianceId();
 
-		public string GetAllianceName()
-		{
-			return m_allianceWarHeaderEntry.GetAllianceName();
-		}
+		public string GetAllianceName() =>
+			m_allianceWarHeaderEntry.GetAllianceName();
 
-		public int GetAllianceBadgeData()
-		{
-			return m_allianceWarHeaderEntry.GetAllianceBadgeInfo();
-		}
+		public int GetAllianceBadgeData() =>
+			m_allianceWarHeaderEntry.GetAllianceBadgeInfo();
 
-		public int GetAllianceExpLevel()
-		{
-			return m_allianceWarHeaderEntry.GetAllianceExpLevel();
-		}
+		public int GetAllianceExpLevel() =>
+			m_allianceWarHeaderEntry.GetAllianceExpLevel();
 
-		public int GetSelectedMemberCount()
-		{
-			return AllianceWarMemberEntry.GetSelectedMemberCount(m_allianceWarMemberList);
-		}
+		public int GetSelectedMemberCount() =>
+			AllianceWarMemberEntry.GetSelectedMemberCount(m_allianceWarMemberList);
 	}
 }

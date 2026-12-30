@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Sets one of three flags for something that the player has seen.</summary>
 	public sealed class LogicSetItemSeenCommand : LogicCommand
 	{
-		private static readonly int[] s_variableFlags = { 1, 8, 16 }; // 0x10163F970
-
 		private int i_item;
+
+		private static readonly int[] s_variableFlags = { 1, 8, 16 }; // 0x10163F970
 
 		public override void Decode(ByteStream stream)
 		{
@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_item);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_ITEM_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_ITEM_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

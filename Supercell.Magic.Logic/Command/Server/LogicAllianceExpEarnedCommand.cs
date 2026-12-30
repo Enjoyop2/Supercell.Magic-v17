@@ -6,11 +6,12 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceExpEarnedCommand : LogicServerCommand
 	{
-		// Game.i64 only hands the "unused" fields, named by their offset, to a game listener that ignores them.
-		private int i_unused24;
-		private int i_unused28;
-		private int i_allianceExpLevel;
 		private bool b_callListener;
+
+		private int
+			i_unused24,
+			i_unused28,
+			i_allianceExpLevel;
 
 		public LogicAllianceExpEarnedCommand()
 		{
@@ -64,9 +65,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_EXP_EARNED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_EXP_EARNED;
 	}
 }

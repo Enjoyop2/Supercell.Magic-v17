@@ -7,10 +7,12 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 16123;
 
+		private string
+			s_passToken,
+			s_unlockCode,
+			s_supercellIDToken;
+
 		private LogicLong m_accountId;
-		private string s_passToken;
-		private string s_unlockCode;
-		private string s_supercellIDToken;
 
 		public UnlockAccountMessage() : this(0)
 		{
@@ -42,15 +44,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteString(s_supercellIDToken);
 		}
 
-		public override short GetMessageType()
-		{
-			return UnlockAccountMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			UnlockAccountMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -62,40 +60,32 @@ namespace Supercell.Magic.Logic.Message.Account
 			s_supercellIDToken = null;
 		}
 
-		public LogicLong GetAccountId()
-		{
-			return m_accountId;
-		}
+		public LogicLong GetAccountId() =>
+			m_accountId;
 
 		public void SetAccountId(LogicLong value)
 		{
 			m_accountId = value;
 		}
 
-		public string GetPassToken()
-		{
-			return s_passToken;
-		}
+		public string GetPassToken() =>
+			s_passToken;
 
 		public void SetPassToken(string value)
 		{
 			s_passToken = value;
 		}
 
-		public string GetUnlockCode()
-		{
-			return s_unlockCode;
-		}
+		public string GetUnlockCode() =>
+			s_unlockCode;
 
 		public void SetUnlockCode(string value)
 		{
 			s_unlockCode = value;
 		}
 
-		public string GetSupercellIDToken()
-		{
-			return s_supercellIDToken;
-		}
+		public string GetSupercellIDToken() =>
+			s_supercellIDToken;
 
 		public void SetSupercellIDToken(string value)
 		{

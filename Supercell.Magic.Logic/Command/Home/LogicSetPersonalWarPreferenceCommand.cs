@@ -40,9 +40,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_PERSONAL_WAR_PREFERENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_PERSONAL_WAR_PREFERENCE;
 	}
 }

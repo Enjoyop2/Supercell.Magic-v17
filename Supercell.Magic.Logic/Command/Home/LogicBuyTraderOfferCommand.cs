@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player buys something from the trader.</summary>
 	public sealed class LogicBuyTraderOfferCommand : LogicCommand
 	{
-		private int i_itemIndex;
-		private int i_cycleId;
+		private int
+			i_itemIndex,
+			i_cycleId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_cycleId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_TRADER_OFFER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_TRADER_OFFER;
 
 		public override int Execute(LogicLevel level)
 		{

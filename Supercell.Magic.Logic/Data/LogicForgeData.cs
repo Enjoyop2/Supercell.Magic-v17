@@ -13,10 +13,11 @@ namespace Supercell.Magic.Logic.Data
 
 		private int i_villageType;
 
-		private int[] ai_cost;
-		private int[] ai_requiredTownHallLevel;
-		private int[] ai_craftAmount;
-		private int[] ai_craftTimeSeconds;
+		private int[]
+			ai_cost,
+			ai_requiredTownHallLevel,
+			ai_craftAmount,
+			ai_craftTimeSeconds;
 
 		private LogicResourceData m_craftResource;
 		private LogicResourceData m_costResource;
@@ -51,41 +52,27 @@ namespace Supercell.Magic.Logic.Data
 			b_freeCraft = ai_cost[0] == 0;
 		}
 
-		public bool IsFreeCraft()
-		{
-			return b_freeCraft;
-		}
+		public bool IsFreeCraft() =>
+			b_freeCraft;
 
 		/// <summary>The village of the Town Hall that decides about the tier.</summary>
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
-		public LogicResourceData GetCraftResource()
-		{
-			return m_craftResource;
-		}
+		public LogicResourceData GetCraftResource() =>
+			m_craftResource;
 
-		public LogicResourceData GetCostResource()
-		{
-			return m_costResource;
-		}
+		public LogicResourceData GetCostResource() =>
+			m_costResource;
 
-		public int GetCost(int tier, LogicLevel level)
-		{
-			return LogicGamePlayUtil.CalcForgeCostWithDiscounts(ai_cost[tier], level, tier);
-		}
+		public int GetCost(int tier, LogicLevel level) =>
+			LogicGamePlayUtil.CalcForgeCostWithDiscounts(ai_cost[tier], level, tier);
 
-		public int GetTierCount()
-		{
-			return ai_requiredTownHallLevel.Length;
-		}
+		public int GetTierCount() =>
+			ai_requiredTownHallLevel.Length;
 
-		public int GetTownHallLevel(int tier)
-		{
-			return ai_requiredTownHallLevel[tier];
-		}
+		public int GetTownHallLevel(int tier) =>
+			ai_requiredTownHallLevel[tier];
 
 		/// <summary>The best tier that the home can make, or -1.</summary>
 		public int GetTier(LogicLevel level)
@@ -103,10 +90,8 @@ namespace Supercell.Magic.Logic.Data
 			return -1;
 		}
 
-		public int GetCraftedResourceCount(int tier)
-		{
-			return ai_craftAmount[tier];
-		}
+		public int GetCraftedResourceCount(int tier) =>
+			ai_craftAmount[tier];
 
 		/// <summary>The time of a new job with the discounts of the home. Without a level it is the time from the data.</summary>
 		public int GetCraftingTime(int tier, LogicLevel level)

@@ -5,34 +5,38 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicProjectileData : LogicGameObjectData
 	{
+		private bool
+			b_trackTarget,
+			b_allowSkinOverride,
+			b_randomHitPositionOnCharacters,
+			b_smallRandomHitPositionOnBuildings,
+			b_hitSpellInheritAffectType,
+			b_useNormalizeLenghtFix,
+			b_smoothDamage,
+			b_returningProjectile,
+			b_hasBunkerTroops,
+			b_hitsGroundAndAir,
+			b_pullTarget,
+			b_scaleDamageByDistance;
+
+		private int
+			i_startOffset,
+			i_speed,
+			i_slowdownDefensePercent,
+			i_hitSpellLevel,
+			i_fixedTravelTime,
+			i_damageDelay,
+			i_targetPosRandomRadius,
+			i_maxTravelTime,
+			i_stopToTargetTime,
+			i_penetratingHitBoxWidth,
+			i_maxHitBuildings,
+			i_maxHitObjects,
+			i_maxBounceDistance,
+			i_retargetRadius,
+			i_retargetTimer;
+
 		private LogicSpellData m_hitSpellData;
-		private int i_startOffset;
-		private int i_speed;
-		private int i_slowdownDefensePercent;
-		private int i_hitSpellLevel;
-		private int i_fixedTravelTime;
-		private int i_damageDelay;
-		private int i_targetPosRandomRadius;
-		private bool b_trackTarget;
-		private bool b_allowSkinOverride;
-		private bool b_randomHitPositionOnCharacters;
-		private bool b_smallRandomHitPositionOnBuildings;
-		private bool b_hitSpellInheritAffectType;
-		private int i_maxTravelTime;
-		private bool b_useNormalizeLenghtFix;
-		private int i_stopToTargetTime;
-		private bool b_smoothDamage;
-		private int i_penetratingHitBoxWidth;
-		private int i_maxHitBuildings;
-		private int i_maxHitObjects;
-		private bool b_returningProjectile;
-		private bool b_hasBunkerTroops;
-		private bool b_hitsGroundAndAir;
-		private bool b_pullTarget;
-		private bool b_scaleDamageByDistance;
-		private int i_maxBounceDistance;
-		private int i_retargetRadius;
-		private int i_retargetTimer;
 		private readonly LogicProjectileVisData m_value232;
 
 		public LogicProjectileData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -107,246 +111,150 @@ namespace Supercell.Magic.Logic.Data
 			b_scaleDamageByDistance = GetBooleanValue("ScaleDamageByDistance", 0);
 		}
 
-		public bool GetAllowSkinOverride()
-		{
-			return b_allowSkinOverride;
-		}
+		public bool GetAllowSkinOverride() =>
+			b_allowSkinOverride;
 
-		public string GetRopeShoot()
-		{
-			return m_value232.GetRopeShoot();
-		}
+		public string GetRopeShoot() =>
+			m_value232.GetRopeShoot();
 
-		public string GetRopePull()
-		{
-			return m_value232.GetRopePull();
-		}
+		public string GetRopePull() =>
+			m_value232.GetRopePull();
 
-		public LogicSpellData GetHitSpell()
-		{
-			return m_hitSpellData;
-		}
+		public LogicSpellData GetHitSpell() =>
+			m_hitSpellData;
 
-		public LogicEffectData GetEffect()
-		{
-			return m_value232.GetEffect();
-		}
+		public LogicEffectData GetEffect() =>
+			m_value232.GetEffect();
 
-		public LogicEffectData GetDestroyedEffect()
-		{
-			return m_value232.GetDestroyedEffect();
-		}
+		public LogicEffectData GetDestroyedEffect() =>
+			m_value232.GetDestroyedEffect();
 
-		public LogicEffectData GetBounceEffect()
-		{
-			return m_value232.GetBounceEffect();
-		}
+		public LogicEffectData GetBounceEffect() =>
+			m_value232.GetBounceEffect();
 
-		public LogicParticleEmitterData GetParticleEmiter()
-		{
-			return m_value232.GetParticleEmiter();
-		}
+		public LogicParticleEmitterData GetParticleEmiter() =>
+			m_value232.GetParticleEmiter();
 
-		public string GetSwf()
-		{
-			return m_value232.GetSwf();
-		}
+		public string GetSwf() =>
+			m_value232.GetSwf();
 
-		public string GetExportName()
-		{
-			return m_value232.GetExportName();
-		}
+		public string GetExportName() =>
+			m_value232.GetExportName();
 
-		public string GetShadowSWF()
-		{
-			return m_value232.GetShadowSWF();
-		}
+		public string GetShadowSWF() =>
+			m_value232.GetShadowSWF();
 
-		public string GetShadowExportName()
-		{
-			return m_value232.GetShadowExportName();
-		}
+		public string GetShadowExportName() =>
+			m_value232.GetShadowExportName();
 
-		public int GetStartHeight()
-		{
-			return m_value232.GetStartHeight();
-		}
+		public int GetStartHeight() =>
+			m_value232.GetStartHeight();
 
-		public int GetStartOffset()
-		{
-			return i_startOffset;
-		}
+		public int GetStartOffset() =>
+			i_startOffset;
 
-		public int GetSpeed()
-		{
-			return i_speed;
-		}
+		public int GetSpeed() =>
+			i_speed;
 
-		public int GetScale()
-		{
-			return m_value232.GetScale();
-		}
+		public int GetScale() =>
+			m_value232.GetScale();
 
-		public int GetSlowdownDefensePercent()
-		{
-			return i_slowdownDefensePercent;
-		}
+		public int GetSlowdownDefensePercent() =>
+			i_slowdownDefensePercent;
 
-		public int GetHitSpellLevel()
-		{
-			return i_hitSpellLevel;
-		}
+		public int GetHitSpellLevel() =>
+			i_hitSpellLevel;
 
-		public int GetBallisticHeight()
-		{
-			return m_value232.GetBallisticHeight();
-		}
+		public int GetBallisticHeight() =>
+			m_value232.GetBallisticHeight();
 
-		public int GetTrajectoryStyle()
-		{
-			return m_value232.GetTrajectoryStyle();
-		}
+		public int GetTrajectoryStyle() =>
+			m_value232.GetTrajectoryStyle();
 
-		public int GetFixedTravelTime()
-		{
-			return i_fixedTravelTime;
-		}
+		public int GetFixedTravelTime() =>
+			i_fixedTravelTime;
 
-		public int GetDamageDelay()
-		{
-			return i_damageDelay;
-		}
+		public int GetDamageDelay() =>
+			i_damageDelay;
 
-		public int GetTargetPosRandomRadius()
-		{
-			return i_targetPosRandomRadius;
-		}
+		public int GetTargetPosRandomRadius() =>
+			i_targetPosRandomRadius;
 
-		public bool IsBallistic()
-		{
-			return m_value232.IsBallistic();
-		}
+		public bool IsBallistic() =>
+			m_value232.IsBallistic();
 
-		public bool GetPlayOnce()
-		{
-			return m_value232.GetPlayOnce();
-		}
+		public bool GetPlayOnce() =>
+			m_value232.GetPlayOnce();
 
-		public bool GetUseRotate()
-		{
-			return m_value232.GetUseRotate();
-		}
+		public bool GetUseRotate() =>
+			m_value232.GetUseRotate();
 
-		public bool GetUseTopLayer()
-		{
-			return m_value232.GetUseTopLayer();
-		}
+		public bool GetUseTopLayer() =>
+			m_value232.GetUseTopLayer();
 
-		public bool GetTrackTarget()
-		{
-			return b_trackTarget;
-		}
+		public bool GetTrackTarget() =>
+			b_trackTarget;
 
-		public bool GetScaleTimeline()
-		{
-			return m_value232.GetScaleTimeline();
-		}
+		public bool GetScaleTimeline() =>
+			m_value232.GetScaleTimeline();
 
-		public bool GetDirectionFrame()
-		{
-			return m_value232.GetDirectionFrame();
-		}
+		public bool GetDirectionFrame() =>
+			m_value232.GetDirectionFrame();
 
-		public bool GetRandomHitPositionOnCharacters()
-		{
-			return b_randomHitPositionOnCharacters;
-		}
+		public bool GetRandomHitPositionOnCharacters() =>
+			b_randomHitPositionOnCharacters;
 
-		public bool GetSmallRandomHitPositionOnBuildings()
-		{
-			return b_smallRandomHitPositionOnBuildings;
-		}
+		public bool GetSmallRandomHitPositionOnBuildings() =>
+			b_smallRandomHitPositionOnBuildings;
 
-		public bool GetHitSpellInheritAffectType()
-		{
-			return b_hitSpellInheritAffectType;
-		}
+		public bool GetHitSpellInheritAffectType() =>
+			b_hitSpellInheritAffectType;
 
-		public int GetMaxTravelTime()
-		{
-			return i_maxTravelTime;
-		}
+		public int GetMaxTravelTime() =>
+			i_maxTravelTime;
 
-		public bool GetUseNormalizeLenghtFix()
-		{
-			return b_useNormalizeLenghtFix;
-		}
+		public bool GetUseNormalizeLenghtFix() =>
+			b_useNormalizeLenghtFix;
 
-		public int GetStopToTargetTime()
-		{
-			return i_stopToTargetTime;
-		}
+		public int GetStopToTargetTime() =>
+			i_stopToTargetTime;
 
-		public bool GetSmoothDamage()
-		{
-			return b_smoothDamage;
-		}
+		public bool GetSmoothDamage() =>
+			b_smoothDamage;
 
-		public int GetPenetratingHitBoxWidth()
-		{
-			return i_penetratingHitBoxWidth;
-		}
+		public int GetPenetratingHitBoxWidth() =>
+			i_penetratingHitBoxWidth;
 
-		public int GetMaxHitBuildings()
-		{
-			return i_maxHitBuildings;
-		}
+		public int GetMaxHitBuildings() =>
+			i_maxHitBuildings;
 
-		public int GetMaxHitObjects()
-		{
-			return i_maxHitObjects;
-		}
+		public int GetMaxHitObjects() =>
+			i_maxHitObjects;
 
-		public bool GetReturningProjectile()
-		{
-			return b_returningProjectile;
-		}
+		public bool GetReturningProjectile() =>
+			b_returningProjectile;
 
-		public bool HasBunkerTroops()
-		{
-			return b_hasBunkerTroops;
-		}
+		public bool HasBunkerTroops() =>
+			b_hasBunkerTroops;
 
-		public bool GetHitsGroundAndAir()
-		{
-			return b_hitsGroundAndAir;
-		}
+		public bool GetHitsGroundAndAir() =>
+			b_hitsGroundAndAir;
 
-		public bool GetPullTarget()
-		{
-			return b_pullTarget;
-		}
+		public bool GetPullTarget() =>
+			b_pullTarget;
 
-		public bool GetScaleDamageByDistance()
-		{
-			return b_scaleDamageByDistance;
-		}
+		public bool GetScaleDamageByDistance() =>
+			b_scaleDamageByDistance;
 
 		/// <summary>The square of the longest distance to the next target of a bounce.</summary>
-		public int GetMaxBounceDistance()
-		{
-			return i_maxBounceDistance;
-		}
+		public int GetMaxBounceDistance() =>
+			i_maxBounceDistance;
 
-		public int GetRetargetRadius()
-		{
-			return i_retargetRadius;
-		}
+		public int GetRetargetRadius() =>
+			i_retargetRadius;
 
-		public int GetRetargetTimer()
-		{
-			return i_retargetTimer;
-		}
+		public int GetRetargetTimer() =>
+			i_retargetTimer;
 
 		public int GetDamageFalloffMin(int damageBoostPercent)
 		{

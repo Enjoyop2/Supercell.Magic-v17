@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		public const int MESSAGE_TYPE = 13904;
 
-		private LogicLong m_streamEntryId;
 		private int i_reactionType;
+
+		private LogicLong m_streamEntryId;
 
 		public ReactToAllianceStreamEntryMessage() : this(0)
 		{
@@ -45,15 +46,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return ReactToAllianceStreamEntryMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ReactToAllianceStreamEntryMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{

@@ -10,16 +10,18 @@ namespace Supercell.Magic.Logic.GameObject
 	/// <summary>v17.360.13 LogicSpawnUnitFromBuildingConf: troops which leave a building.</summary>
 	public class LogicSpawnUnitFromBuildingConf
 	{
+		private bool b_showOnBuilding;
+
+		private int
+			i_troopCount,
+			i_troopLevel,
+			i_invulnerableTime,
+			i_forcedSide;
+
 		private static readonly string[] ForcedSides = { "FORCED_SIDE_NONE", "FORCED_SIDE_ATTACKER", "FORCED_SIDE_DEFENDER" };
 
 		private LogicBuildingData m_building;
 		private LogicCharacterData m_troop;
-
-		private int i_troopCount;
-		private int i_troopLevel;
-		private int i_invulnerableTime;
-		private bool b_showOnBuilding;
-		private int i_forcedSide;
 
 		public LogicSpawnUnitFromBuildingConf()
 		{
@@ -65,39 +67,25 @@ namespace Supercell.Magic.Logic.GameObject
 			m_troop = LogicJSONHelper.GetLogicData(jsonObject, "troop") as LogicCharacterData;
 		}
 
-		public LogicBuildingData GetBuilding()
-		{
-			return m_building;
-		}
+		public LogicBuildingData GetBuilding() =>
+			m_building;
 
-		public LogicCharacterData GetTroop()
-		{
-			return m_troop;
-		}
+		public LogicCharacterData GetTroop() =>
+			m_troop;
 
-		public int GetTroopCount()
-		{
-			return i_troopCount;
-		}
+		public int GetTroopCount() =>
+			i_troopCount;
 
-		public int GetTroopLevel()
-		{
-			return i_troopLevel;
-		}
+		public int GetTroopLevel() =>
+			i_troopLevel;
 
-		public int GetInvulnerableTime()
-		{
-			return i_invulnerableTime;
-		}
+		public int GetInvulnerableTime() =>
+			i_invulnerableTime;
 
-		public bool IsShownOnBuilding()
-		{
-			return b_showOnBuilding;
-		}
+		public bool IsShownOnBuilding() =>
+			b_showOnBuilding;
 
-		public int GetForcedSide()
-		{
-			return i_forcedSide;
-		}
+		public int GetForcedSide() =>
+			i_forcedSide;
 	}
 }

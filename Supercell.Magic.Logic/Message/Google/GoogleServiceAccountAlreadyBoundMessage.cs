@@ -8,10 +8,13 @@ namespace Supercell.Magic.Logic.Message.Google
 	{
 		public const int MESSAGE_TYPE = 23494;
 
-		private string s_googleServiceId;
-		private LogicLong m_accountId;
-		private string s_passToken;
 		private bool b_value176;
+
+		private string
+			s_googleServiceId,
+			s_passToken;
+
+		private LogicLong m_accountId;
 		private LogicClientAvatar m_avatar;
 
 		public GoogleServiceAccountAlreadyBoundMessage() : this(0)
@@ -63,15 +66,11 @@ namespace Supercell.Magic.Logic.Message.Google
 			m_avatar.Encode(m_stream);
 		}
 
-		public override short GetMessageType()
-		{
-			return GoogleServiceAccountAlreadyBoundMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			GoogleServiceAccountAlreadyBoundMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

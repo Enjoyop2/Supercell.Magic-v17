@@ -5,22 +5,26 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 {
 	public class BattleReportWarStreamEntry : WarStreamEntry
 	{
+		private int
+			i_stars,
+			i_newStars,
+			i_destructionPercentage,
+			i_duration,
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion,
+			i_replayShardId,
+			i_value132;
+
+		private string
+			s_value56,
+			s_defenderName;
+
 		private LogicLong m_attackerAllianceId;
 		private LogicLong m_attackerAvatarId;
 		private LogicLong m_defenderAllianceId;
 		private LogicLong m_defenderAvatarId;
-		private string s_value56;
-		private string s_defenderName;
-		private int i_stars;
-		private int i_newStars;
-		private int i_destructionPercentage;
-		private int i_duration;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
-		private int i_replayShardId;
 		private LogicLong m_replayId;
-		private int i_value132;
 
 		public BattleReportWarStreamEntry()
 		{
@@ -112,40 +116,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 			i_value132 = 0;
 		}
 
-		public LogicLong GetAttackerAllianceId()
-		{
-			return m_attackerAllianceId;
-		}
+		public LogicLong GetAttackerAllianceId() =>
+			m_attackerAllianceId;
 
 		public void SetAttackerAllianceId(LogicLong value)
 		{
 			m_attackerAllianceId = value;
 		}
 
-		public LogicLong GetAttackerAvatarId()
-		{
-			return m_attackerAvatarId;
-		}
+		public LogicLong GetAttackerAvatarId() =>
+			m_attackerAvatarId;
 
 		public void SetAttackerAvatarId(LogicLong value)
 		{
 			m_attackerAvatarId = value;
 		}
 
-		public LogicLong GetDefenderAllianceId()
-		{
-			return m_defenderAllianceId;
-		}
+		public LogicLong GetDefenderAllianceId() =>
+			m_defenderAllianceId;
 
 		public void SetDefenderAllianceId(LogicLong value)
 		{
 			m_defenderAllianceId = value;
 		}
 
-		public LogicLong GetDefenderAvatarId()
-		{
-			return m_defenderAvatarId;
-		}
+		public LogicLong GetDefenderAvatarId() =>
+			m_defenderAvatarId;
 
 		public void SetDefenderAvatarId(LogicLong value)
 		{
@@ -154,100 +150,80 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 
 		public void SetValue56(string value) => s_value56 = value;
 
-		public string GetDefenderName()
-		{
-			return s_defenderName;
-		}
+		public string GetDefenderName() =>
+			s_defenderName;
 
 		public void SetDefenderName(string value)
 		{
 			s_defenderName = value;
 		}
 
-		public int GetStars()
-		{
-			return i_stars;
-		}
+		public int GetStars() =>
+			i_stars;
 
 		public void SetStars(int value)
 		{
 			i_stars = value;
 		}
 
-		public int GetNewStars()
-		{
-			return i_newStars;
-		}
+		public int GetNewStars() =>
+			i_newStars;
 
 		public void SetNewStars(int value)
 		{
 			i_newStars = value;
 		}
 
-		public int GetDestructionPercentage()
-		{
-			return i_destructionPercentage;
-		}
+		public int GetDestructionPercentage() =>
+			i_destructionPercentage;
 
 		public void SetDestructionPercentage(int value)
 		{
 			i_destructionPercentage = value;
 		}
 
-		public int GetDuration()
-		{
-			return i_duration;
-		}
+		public int GetDuration() =>
+			i_duration;
 
 		public void SetDuration(int value)
 		{
 			i_duration = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
@@ -256,9 +232,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 
 		public void SetValue132(int value) => i_value132 = value;
 
-		public override int GetWarStreamEntryType()
-		{
-			return WarStreamEntry.WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT;
-		}
+		public override int GetWarStreamEntryType() =>
+			WarStreamEntry.WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT;
 	}
 }

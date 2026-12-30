@@ -20,10 +20,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_slot);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_FORGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_FORGE;
 
 		public override void Destruct()
 		{

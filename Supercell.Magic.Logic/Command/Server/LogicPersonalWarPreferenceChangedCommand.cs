@@ -40,9 +40,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PERSONAL_WAR_PREFERENCE_CHANGED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PERSONAL_WAR_PREFERENCE_CHANGED;
 	}
 }

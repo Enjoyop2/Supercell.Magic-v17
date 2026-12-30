@@ -11,10 +11,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicPlacePendingBuildingCommand : LogicCommand
 	{
-		private int i_stage;
-		private int i_x;
-		private int i_y;
-		private int i_upgradeLevel;
+		private int
+			i_stage,
+			i_x,
+			i_y,
+			i_upgradeLevel;
 
 		private LogicGameObjectData m_gameObjectData;
 
@@ -54,10 +55,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_upgradeLevel);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PLACE_PENDING_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PLACE_PENDING_BUILDING;
 
 		public override void Destruct()
 		{
@@ -289,11 +288,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		private bool HasRoomOnStage(LogicLevel level)
-		{
-			return level.GetVillageType() != 1 ||
-				   LogicGamePlayUtil.CanAddToBuilderBaseStage(m_gameObjectData, 1, level, i_stage, level.GetActiveLayout(1), false, null);
-		}
+		private bool HasRoomOnStage(LogicLevel level) =>
+			level.GetVillageType() != 1 || LogicGamePlayUtil.CanAddToBuilderBaseStage(m_gameObjectData, 1, level, i_stage, level.GetActiveLayout(1), false, null);
 
 		private void UpdateDefensiveLayout(LogicLevel level)
 		{

@@ -7,6 +7,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class ReportAllianceNoticeMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 10846;
+
 		private LogicLong m_reportedAllianceId;
 
 		public ReportAllianceNoticeMessage() : this(0) { }

@@ -6,12 +6,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidAttackReplayEntry (0x100d4594c / 0x100d45a28).</summary>
 	public sealed class CapitalRaidAttackReplayEntry
 	{
+		private int
+			i_value40,
+			i_value32,
+			i_value36;
+
 		private LogicLong m_raidId;
 		private LogicLong m_replayId;
-		private int i_value40;
 		private LogicLong m_streamId;
-		private int i_value32;
-		private int i_value36;
 
 		public LogicLong GetRaidId() => m_raidId;
 

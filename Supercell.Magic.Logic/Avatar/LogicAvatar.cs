@@ -21,6 +21,7 @@ namespace Supercell.Magic.Logic.Avatar
 	public abstract class LogicAvatar
 	{
 		public const int ACCOUNT_BOUND_SUPERCELL_ID = 16;
+
 		public const int ACCOUNT_BOUND_LOST_SUPERCELL_ID = 32;
 
 		protected LogicAvatarChangeListener m_listener;
@@ -314,35 +315,27 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicAvatarChangeListener GetChangeListener()
-		{
-			return m_listener;
-		}
+		public LogicAvatarChangeListener GetChangeListener() =>
+			m_listener;
 
 		public void SetChangeListener(LogicAvatarChangeListener listener)
 		{
 			m_listener = listener;
 		}
 
-		public LogicLevel GetLevel()
-		{
-			return m_level;
-		}
+		public LogicLevel GetLevel() =>
+			m_level;
 
 		public void SetLevel(LogicLevel level)
 		{
 			m_level = level;
 		}
 
-		public virtual bool IsClientAvatar()
-		{
-			return false;
-		}
+		public virtual bool IsClientAvatar() =>
+			false;
 
-		public virtual bool IsNpcAvatar()
-		{
-			return false;
-		}
+		public virtual bool IsNpcAvatar() =>
+			false;
 
 		public virtual void GetChecksum(ChecksumHelper checksumHelper)
 		{
@@ -970,30 +963,20 @@ namespace Supercell.Magic.Logic.Avatar
 			unitSlotArray.Clear();
 		}
 
-		public virtual bool DeliverBuilderBaseAttackReward(int goldCount, int elixirCount, int bonusGoldCount, int bonusElixirCount, int stars, int requiredStars)
-		{
-			return false;
-		}
+		public virtual bool DeliverBuilderBaseAttackReward(int goldCount, int elixirCount, int bonusGoldCount, int bonusElixirCount, int stars, int requiredStars) =>
+			false;
 
-		public virtual bool DeliverStarBonus(LogicArrayList<LogicDataSlot> resources)
-		{
-			return false;
-		}
+		public virtual bool DeliverStarBonus(LogicArrayList<LogicDataSlot> resources) =>
+			false;
 
-		public virtual bool AwardWarLoot(int gold, int elixir, int darkElixir, int commonOre, int rareOre, int epicOre, int arrangedWar, LogicLong warInstanceId)
-		{
-			return false;
-		}
+		public virtual bool AwardWarLoot(int gold, int elixir, int darkElixir, int commonOre, int rareOre, int epicOre, int arrangedWar, LogicLong warInstanceId) =>
+			false;
 
-		public virtual bool DeliverWarLoot(LogicLevel level)
-		{
-			return false;
-		}
+		public virtual bool DeliverWarLoot(LogicLevel level) =>
+			false;
 
-		public bool GetHasBeenInArrangedWar()
-		{
-			return GetVariableByName("BeenInArrangedWar") != 0;
-		}
+		public bool GetHasBeenInArrangedWar() =>
+			GetVariableByName("BeenInArrangedWar") != 0;
 
 		public virtual void HandleOverflowMedals(int count)
 		{
@@ -1005,10 +988,8 @@ namespace Supercell.Magic.Logic.Avatar
 			// HandleOverflowCapitalReward.
 		}
 
-		public virtual bool GetHasUnlockedStarBonus()
-		{
-			return false;
-		}
+		public virtual bool GetHasUnlockedStarBonus() =>
+			false;
 
 		public virtual void MaxArmyTickSecond()
 		{
@@ -1045,45 +1026,29 @@ namespace Supercell.Magic.Logic.Avatar
 			// FastForwardStarBonusTimerSeconds.
 		}
 
-		public virtual bool IsInAlliance()
-		{
-			return false;
-		}
+		public virtual bool IsInAlliance() =>
+			false;
 
-		public virtual LogicLong GetAllianceId()
-		{
-			return 0;
-		}
+		public virtual LogicLong GetAllianceId() =>
+			0;
 
-		public virtual int GetAllianceBadgeInfo()
-		{
-			return 0;
-		}
+		public virtual int GetAllianceBadgeInfo() =>
+			0;
 
-		public virtual LogicAvatarAllianceRole GetAllianceRole()
-		{
-			return LogicAvatarAllianceRole.MEMBER;
-		}
+		public virtual LogicAvatarAllianceRole GetAllianceRole() =>
+			LogicAvatarAllianceRole.MEMBER;
 
-		public virtual string GetAllianceName()
-		{
-			return null;
-		}
+		public virtual string GetAllianceName() =>
+			null;
 
-		public virtual int GetExpLevel()
-		{
-			return 1;
-		}
+		public virtual int GetExpLevel() =>
+			1;
 
-		public virtual string GetName()
-		{
-			return null;
-		}
+		public virtual string GetName() =>
+			null;
 
-		public bool IsInExpLevelCap()
-		{
-			return GetExpLevel() >= LogicDataTables.GetExperienceLevelCount();
-		}
+		public bool IsInExpLevelCap() =>
+			GetExpLevel() >= LogicDataTables.GetExperienceLevelCount();
 
 		public bool IsHeroAvailableForAttack(LogicHeroData data)
 		{
@@ -1123,10 +1088,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return data.HasEnoughHealthForDefence(data.GetHeroHitpoints(GetHeroHealth(data), heroUpgLevel), heroUpgLevel);
 		}
 
-		public int GetHeroHealth(LogicHeroData data)
-		{
-			return GetHeroRegenerationSecondsLeft(data, true);
-		}
+		public int GetHeroHealth(LogicHeroData data) =>
+			GetHeroRegenerationSecondsLeft(data, true);
 
 		/// <summary>
 		///     Heroes have two recovery times: one for attacking and one for defending. The first one runs out first.
@@ -1444,10 +1407,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsHeroInLineup(LogicHeroData data)
-		{
-			return m_homeVillageHeroLineUp.IndexOf(data) != -1;
-		}
+		public bool IsHeroInLineup(LogicHeroData data) =>
+			m_homeVillageHeroLineUp.IndexOf(data) != -1;
 
 		public void RefreshHeroLineUpFromTavern()
 		{
@@ -1489,15 +1450,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return LogicGamePlayUtil.GetSpeedUpCost((m_level.GetCalendar().GetHeroHealTimePercent() * GetHeroHealth(data) + 99) / 100, 2, data.GetVillageType());
 		}
 
-		public int GetVariable(LogicVariableData data)
-		{
-			return data != null ? GetVariableById(data.GetId()) : 0;
-		}
+		public int GetVariable(LogicVariableData data) =>
+			data != null ? GetVariableById(data.GetId()) : 0;
 
-		public int GetVariableById(int id)
-		{
-			return id >= 0 && id < m_variables.Size() ? m_variables[id] : 0;
-		}
+		public int GetVariableById(int id) =>
+			id >= 0 && id < m_variables.Size() ? m_variables[id] : 0;
 
 		public void SetVariable(LogicVariableData data, int count)
 		{
@@ -1544,35 +1501,27 @@ namespace Supercell.Magic.Logic.Avatar
 			SetVariable(data, value);
 		}
 
-		public int GetVillageToGoTo()
-		{
-			return GetVariableByName("VillageToGoTo");
-		}
+		public int GetVillageToGoTo() =>
+			GetVariableByName("VillageToGoTo");
 
 		public void SetAccountBoundFlags(int flags)
 		{
 			SetVariableByName("AccountBound", flags);
 		}
 
-		public int GetVillage2BarrackLevel()
-		{
-			return GetVariableByName("Village2BarrackLevel");
-		}
+		public int GetVillage2BarrackLevel() =>
+			GetVariableByName("Village2BarrackLevel");
 
 		public void SetVillage2BarrackLevel(int value)
 		{
 			SetVariableByName("Village2BarrackLevel", value);
 		}
 
-		public bool IsTriggerHeroAbilityOnDeathEnabled()
-		{
-			return GetVariableByName("TriggerHeroAbilityOnDeath") != 0;
-		}
+		public bool IsTriggerHeroAbilityOnDeathEnabled() =>
+			GetVariableByName("TriggerHeroAbilityOnDeath") != 0;
 
-		public bool GetVariableFlag(int flag)
-		{
-			return (GetVariableByName("BooleanFlags") & flag) != 0;
-		}
+		public bool GetVariableFlag(int flag) =>
+			(GetVariableByName("BooleanFlags") & flag) != 0;
 
 		public void SetVariableFlag(int flag, bool value)
 		{
@@ -1585,15 +1534,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsChallengeStarted()
-		{
-			return GetVariableByName("ChallengeStarted") != 0;
-		}
+		public bool IsChallengeStarted() =>
+			GetVariableByName("ChallengeStarted") != 0;
 
-		public int GetUnusedResourceCap(LogicResourceData data)
-		{
-			return LogicMath.Max(GetResourceCap(data) - GetResourceCount(data), 0);
-		}
+		public int GetUnusedResourceCap(LogicResourceData data) =>
+			LogicMath.Max(GetResourceCap(data) - GetResourceCount(data), 0);
 
 		public bool IsAccountBound()
 		{
@@ -1666,10 +1611,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicArrayList<LogicDataSlot> GetResources()
-		{
-			return m_resourceCount;
-		}
+		public LogicArrayList<LogicDataSlot> GetResources() =>
+			m_resourceCount;
 
 		public virtual int GetResourceCount(LogicResourceData data)
 		{
@@ -1734,10 +1677,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsDarkElixirUnlocked()
-		{
-			return GetResourceCap(LogicDataTables.GetDarkElixirData()) > 0;
-		}
+		public bool IsDarkElixirUnlocked() =>
+			GetResourceCap(LogicDataTables.GetDarkElixirData()) > 0;
 
 		/// <summary>The spells of the army and of the clan that can destroy something. v17.360.13 LogicAvatar::getDamagingSpellsTotal (0x1007422D8).</summary>
 		public int GetDamagingSpellsTotal()
@@ -1764,15 +1705,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return count;
 		}
 
-		public int GetSpellsTotalCapacity()
-		{
-			return GetCombatItemTotalCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
-		}
+		public int GetSpellsTotalCapacity() =>
+			GetCombatItemTotalCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
 
-		public int GetUnitsTotalCapacity()
-		{
-			return GetCombatItemTotalCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
-		}
+		public int GetUnitsTotalCapacity() =>
+			GetCombatItemTotalCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
 
 		/// <summary>The housing space that the ready units of this type take.</summary>
 		public int GetCombatItemTotalCapacity(int combatItemType)
@@ -1830,10 +1767,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return count;
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetAllianceUnits()
-		{
-			return m_allianceUnitCount;
-		}
+		public LogicArrayList<LogicUnitSlot> GetAllianceUnits() =>
+			m_allianceUnitCount;
 
 		public int GetAllianceUnitCount(LogicCombatItemData data, int upgLevel)
 		{
@@ -2514,10 +2449,8 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 
 		/// <summary>1 when the player switched the deploy hints of this map off.</summary>
-		public int GetDeployStepDisable(LogicNpcData data)
-		{
-			return data.IsSinglePlayer() ? LogicDataSlot.GetCount(m_deployStepDisable, data) : 0;
-		}
+		public int GetDeployStepDisable(LogicNpcData data) =>
+			data.IsSinglePlayer() ? LogicDataSlot.GetCount(m_deployStepDisable, data) : 0;
 
 		public void SetDeployStepDisable(LogicNpcData data, int count)
 		{
@@ -2632,110 +2565,88 @@ namespace Supercell.Magic.Logic.Avatar
 			// XpGainHelper.
 		}
 
-		public int GetAllianceCastleTotalSiegeMachineCapacity()
-		{
-			return m_allianceCastleTotalSiegeMachineCapacity;
-		}
+		public int GetAllianceCastleTotalSiegeMachineCapacity() =>
+			m_allianceCastleTotalSiegeMachineCapacity;
 
 		public void SetAllianceCastleTotalSiegeMachineCapacity(int value)
 		{
 			m_allianceCastleTotalSiegeMachineCapacity = value;
 		}
 
-		public int GetAllianceCastleUsedSiegeMachineCapacity()
-		{
-			return GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE);
-		}
+		public int GetAllianceCastleUsedSiegeMachineCapacity() =>
+			GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE);
 
 		public void SetAllianceCastleUsedSiegeMachineCapacity(int value)
 		{
 			m_allianceCastleUsedSiegeMachineCapacity = value;
 		}
 
-		public int GetLaboratoryLevel()
-		{
-			return m_laboratoryLevel;
-		}
+		public int GetLaboratoryLevel() =>
+			m_laboratoryLevel;
 
 		public void SetLaboratoryLevel(int value)
 		{
 			m_laboratoryLevel = value;
 		}
 
-		public int GetLaboratoryLevelVillage2()
-		{
-			return m_laboratoryLevelVillage2;
-		}
+		public int GetLaboratoryLevelVillage2() =>
+			m_laboratoryLevelVillage2;
 
 		public void SetLaboratoryLevelVillage2(int value)
 		{
 			m_laboratoryLevelVillage2 = value;
 		}
 
-		public int GetPetShopLevel()
-		{
-			return m_petShopLevel;
-		}
+		public int GetPetShopLevel() =>
+			m_petShopLevel;
 
 		public void SetPetShopLevel(int value)
 		{
 			m_petShopLevel = value;
 		}
 
-		public int GetRecoveryBuildingLevel()
-		{
-			return m_recoveryBuildingLevel;
-		}
+		public int GetRecoveryBuildingLevel() =>
+			m_recoveryBuildingLevel;
 
 		public void SetRecoveryBuildingLevel(int value)
 		{
 			m_recoveryBuildingLevel = value;
 		}
 
-		public int GetBarrackLevel()
-		{
-			return m_barrackLevel;
-		}
+		public int GetBarrackLevel() =>
+			m_barrackLevel;
 
 		public void SetBarrackLevel(int value)
 		{
 			m_barrackLevel = value;
 		}
 
-		public int GetDarkBarrackLevel()
-		{
-			return m_darkBarrackLevel;
-		}
+		public int GetDarkBarrackLevel() =>
+			m_darkBarrackLevel;
 
 		public void SetDarkBarrackLevel(int value)
 		{
 			m_darkBarrackLevel = value;
 		}
 
-		public int GetSpellFactoryLevel()
-		{
-			return m_spellFactoryLevel;
-		}
+		public int GetSpellFactoryLevel() =>
+			m_spellFactoryLevel;
 
 		public void SetSpellFactoryLevel(int value)
 		{
 			m_spellFactoryLevel = value;
 		}
 
-		public int GetDarkSpellFactoryLevel()
-		{
-			return m_darkSpellFactoryLevel;
-		}
+		public int GetDarkSpellFactoryLevel() =>
+			m_darkSpellFactoryLevel;
 
 		public void SetDarkSpellFactoryLevel(int value)
 		{
 			m_darkSpellFactoryLevel = value;
 		}
 
-		public int GetWorkshopLevel()
-		{
-			return m_workshopLevel;
-		}
+		public int GetWorkshopLevel() =>
+			m_workshopLevel;
 
 		public void SetWorkshopLevel(int value)
 		{
@@ -2792,10 +2703,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetBlacksmithLevel()
-		{
-			return m_blacksmithLevel;
-		}
+		public int GetBlacksmithLevel() =>
+			m_blacksmithLevel;
 
 		public void SetBlacksmithLevel(int value)
 		{
@@ -2821,90 +2730,60 @@ namespace Supercell.Magic.Logic.Avatar
 			return hallLevel;
 		}
 
-		public int GetHeroTavernLevel()
-		{
-			return m_heroTavernLevel;
-		}
+		public int GetHeroTavernLevel() =>
+			m_heroTavernLevel;
 
 		public void SetHeroTavernLevel(int value)
 		{
 			m_heroTavernLevel = value;
 		}
 
-		public LogicArrayList<LogicDataSlot> GetHeroRegenTimeSecondary()
-		{
-			return m_heroRegenTimeSecondary;
-		}
+		public LogicArrayList<LogicDataSlot> GetHeroRegenTimeSecondary() =>
+			m_heroRegenTimeSecondary;
 
-		public LogicArrayList<LogicDataSlot> GetLootedNpcDarkElixir()
-		{
-			return m_lootedNpcDarkElixir;
-		}
+		public LogicArrayList<LogicDataSlot> GetLootedNpcDarkElixir() =>
+			m_lootedNpcDarkElixir;
 
-		public LogicArrayList<LogicDataSlot> GetDeployStepDisable()
-		{
-			return m_deployStepDisable;
-		}
+		public LogicArrayList<LogicDataSlot> GetDeployStepDisable() =>
+			m_deployStepDisable;
 
-		public LogicArrayList<LogicDataSlot> GetPreviousHeroMode()
-		{
-			return m_previousHeroMode;
-		}
+		public LogicArrayList<LogicDataSlot> GetPreviousHeroMode() =>
+			m_previousHeroMode;
 
-		public LogicArrayList<LogicDataSlot> GetFreeUnitCount()
-		{
-			return m_freeUnitCount;
-		}
+		public LogicArrayList<LogicDataSlot> GetFreeUnitCount() =>
+			m_freeUnitCount;
 
-		public LogicArrayList<LogicDataSlot> GetBoosters()
-		{
-			return m_boosterCount;
-		}
+		public LogicArrayList<LogicDataSlot> GetBoosters() =>
+			m_boosterCount;
 
-		public LogicArrayList<LogicDataSlot> GetSelectedSkin()
-		{
-			return m_selectedSkin;
-		}
+		public LogicArrayList<LogicDataSlot> GetSelectedSkin() =>
+			m_selectedSkin;
 
-		public LogicArrayList<LogicDataSlot> GetCharacterItemUpgrade()
-		{
-			return m_characterItemUpgrade;
-		}
+		public LogicArrayList<LogicDataSlot> GetCharacterItemUpgrade() =>
+			m_characterItemUpgrade;
 
-		public LogicArrayList<LogicDataSlot> GetCharacterItemEquippedSlot()
-		{
-			return m_characterItemEquippedSlot;
-		}
+		public LogicArrayList<LogicDataSlot> GetCharacterItemEquippedSlot() =>
+			m_characterItemEquippedSlot;
 
-		public LogicArrayList<LogicDataSlot> GetCharacterItemInteractionState()
-		{
-			return m_characterItemInteractionState;
-		}
+		public LogicArrayList<LogicDataSlot> GetCharacterItemInteractionState() =>
+			m_characterItemInteractionState;
 
-		public LogicArrayList<LogicData> GetHomeVillageHeroLineUp()
-		{
-			return m_homeVillageHeroLineUp;
-		}
+		public LogicArrayList<LogicData> GetHomeVillageHeroLineUp() =>
+			m_homeVillageHeroLineUp;
 
-		public int GetNumHeroSlots()
-		{
-			return m_numHeroSlots;
-		}
+		public int GetNumHeroSlots() =>
+			m_numHeroSlots;
 
 		public void SetNumHeroSlots(int value)
 		{
 			m_numHeroSlots = value;
 		}
 
-		public LogicArrayList<LogicData> GetOwnedBuildingParts()
-		{
-			return m_ownedBuildingParts;
-		}
+		public LogicArrayList<LogicData> GetOwnedBuildingParts() =>
+			m_ownedBuildingParts;
 
-		public virtual int GetCapitalReputationLevel()
-		{
-			return 0;
-		}
+		public virtual int GetCapitalReputationLevel() =>
+			0;
 
 		public bool IsBuildingPartOwned(LogicBuildingPartData data)
 		{
@@ -2945,10 +2824,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsCharacterItemClaimed(LogicCharacterItemData data)
-		{
-			return m_characterItemClaimed.IndexOf(data) != -1;
-		}
+		public bool IsCharacterItemClaimed(LogicCharacterItemData data) =>
+			m_characterItemClaimed.IndexOf(data) != -1;
 
 		public void SetCharacterItemClaimed(LogicCharacterItemData data, bool claimed)
 		{
@@ -2970,11 +2847,8 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 
 		/// <summary>The level of the item as if it had been upgraded as far as the blacksmith of the avatar allows.</summary>
-		public int GetCharacterItemUpgradeLevelForBlacksmith(LogicCharacterItemData data)
-		{
-			return LogicMath.Min(LogicMath.Max(GetCharacterItemUpgradeLevel(data), data.GetMaxUpgradeLevelForBlacksmithLevel(m_blacksmithLevel)),
-								 data.GetUpgradeLevelCount());
-		}
+		public int GetCharacterItemUpgradeLevelForBlacksmith(LogicCharacterItemData data) =>
+			LogicMath.Min(LogicMath.Max(GetCharacterItemUpgradeLevel(data), data.GetMaxUpgradeLevelForBlacksmithLevel(m_blacksmithLevel)), data.GetUpgradeLevelCount());
 
 		/// <summary>The same with the best blacksmith that the town hall of the avatar allows.</summary>
 		public int GetCharacterItemUpgradeLevelForTH(LogicCharacterItemData data)
@@ -3075,15 +2949,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return null;
 		}
 
-		public bool IsCharacterItemEquipped(LogicCharacterItemData data)
-		{
-			return LogicDataPair.GetSecond(m_characterItemEquippedCharacter, data) != null;
-		}
+		public bool IsCharacterItemEquipped(LogicCharacterItemData data) =>
+			LogicDataPair.GetSecond(m_characterItemEquippedCharacter, data) != null;
 
-		public int GetCharacterItemInteractionState(LogicCharacterItemData data)
-		{
-			return LogicDataSlot.GetCount(m_characterItemInteractionState, data);
-		}
+		public int GetCharacterItemInteractionState(LogicCharacterItemData data) =>
+			LogicDataSlot.GetCount(m_characterItemInteractionState, data);
 
 		public void SetCharacterItemInteractionState(LogicCharacterItemData data, int state)
 		{
@@ -3180,10 +3050,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool HasPreviousHeroMode(LogicHeroData data)
-		{
-			return LogicDataSlot.GetDataIndex(m_previousHeroMode, data) != -1 && LogicDataSlot.GetCount(m_previousHeroMode, data) != -1;
-		}
+		public bool HasPreviousHeroMode(LogicHeroData data) =>
+			LogicDataSlot.GetDataIndex(m_previousHeroMode, data) != -1 && LogicDataSlot.GetCount(m_previousHeroMode, data) != -1;
 
 		public void SetPreviousHeroMode(LogicHeroData data, int mode)
 		{
@@ -3432,30 +3300,20 @@ namespace Supercell.Magic.Logic.Avatar
 			return true;
 		}
 
-		public LogicArrayList<LogicData> GetCharacterItemClaimed()
-		{
-			return m_characterItemClaimed;
-		}
+		public LogicArrayList<LogicData> GetCharacterItemClaimed() =>
+			m_characterItemClaimed;
 
-		public LogicArrayList<LogicDataPair> GetSelectedPet()
-		{
-			return m_selectedPet;
-		}
+		public LogicArrayList<LogicDataPair> GetSelectedPet() =>
+			m_selectedPet;
 
-		public LogicArrayList<LogicDataPair> GetBuilderBaseChangedUnitSlots()
-		{
-			return m_builderBaseChangedUnitSlots;
-		}
+		public LogicArrayList<LogicDataPair> GetBuilderBaseChangedUnitSlots() =>
+			m_builderBaseChangedUnitSlots;
 
-		public LogicArrayList<LogicDataPair> GetCharacterItemEquippedCharacter()
-		{
-			return m_characterItemEquippedCharacter;
-		}
+		public LogicArrayList<LogicDataPair> GetCharacterItemEquippedCharacter() =>
+			m_characterItemEquippedCharacter;
 
-		public LogicArrayList<LogicBuilderBaseUnitSlot> GetBuilderBaseUnitSlots()
-		{
-			return m_builderBaseUnitSlots;
-		}
+		public LogicArrayList<LogicBuilderBaseUnitSlot> GetBuilderBaseUnitSlots() =>
+			m_builderBaseUnitSlots;
 
 		/// <summary>The clan troops that fit in the clan castle: those that a battle can use.</summary>
 		public virtual void RefreshBattleAllianceUnits()
@@ -3501,15 +3359,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetBattleAllianceUnits()
-		{
-			return m_battleAllianceUnitCount;
-		}
+		public LogicArrayList<LogicUnitSlot> GetBattleAllianceUnits() =>
+			m_battleAllianceUnitCount;
 
-		public int GetBattleAllianceUnitCount(LogicCombatItemData data, int upgLevel)
-		{
-			return LogicUnitSlot.GetCount(m_battleAllianceUnitCount, data, upgLevel);
-		}
+		public int GetBattleAllianceUnitCount(LogicCombatItemData data, int upgLevel) =>
+			LogicUnitSlot.GetCount(m_battleAllianceUnitCount, data, upgLevel);
 
 		/// <param name="idx">counts single siege machines, not slots</param>
 		public LogicUnitSlot GetAllianceSiegeUnitData(int idx)
@@ -3603,15 +3457,11 @@ namespace Supercell.Magic.Logic.Avatar
 			m_friendlyAllianceUnitCount.Clear();
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetFriendlyAllianceUnits()
-		{
-			return m_friendlyAllianceUnitCount;
-		}
+		public LogicArrayList<LogicUnitSlot> GetFriendlyAllianceUnits() =>
+			m_friendlyAllianceUnitCount;
 
-		public LogicHeroData GetSelectedBuilderBaseHero()
-		{
-			return m_selectedBuilderBaseHero;
-		}
+		public LogicHeroData GetSelectedBuilderBaseHero() =>
+			m_selectedBuilderBaseHero;
 
 		public void SetSelectedBuilderBaseHero(LogicHeroData value)
 		{
@@ -3623,30 +3473,24 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicData GetUpgradingPet()
-		{
-			return m_upgradingPet;
-		}
+		public LogicData GetUpgradingPet() =>
+			m_upgradingPet;
 
 		public void SetUpgradingPet(LogicData value)
 		{
 			m_upgradingPet = value;
 		}
 
-		public bool GetConsumableMaxOutTroops()
-		{
-			return m_consumableMaxOutTroops;
-		}
+		public bool GetConsumableMaxOutTroops() =>
+			m_consumableMaxOutTroops;
 
 		public void SetConsumableMaxOutTroops(bool value)
 		{
 			m_consumableMaxOutTroops = value;
 		}
 
-		public bool GetMaxedOutArmy()
-		{
-			return m_maxedOutArmy;
-		}
+		public bool GetMaxedOutArmy() =>
+			m_maxedOutArmy;
 
 		/// <summary>The army boost: in Game.i64 troops, siege machines and spells fight at the highest level of the town hall while this is on. Nothing reads it for a battle here yet.</summary>
 		public void SetMaxedOutArmy(bool value)
@@ -3654,10 +3498,8 @@ namespace Supercell.Magic.Logic.Avatar
 			m_maxedOutArmy = value;
 		}
 
-		public bool GetBoosterHp()
-		{
-			return m_boosterHp;
-		}
+		public bool GetBoosterHp() =>
+			m_boosterHp;
 
 		/// <summary>The hero potion: in Game.i64 heroes and pets fight at a higher level while this is on. Nothing reads it for a battle here yet.</summary>
 		public void SetBoosterHp(bool value)
@@ -3665,105 +3507,77 @@ namespace Supercell.Magic.Logic.Avatar
 			m_boosterHp = value;
 		}
 
-		public int GetStarBonusMultiplier()
-		{
-			return m_starBonusMultiplier;
-		}
+		public int GetStarBonusMultiplier() =>
+			m_starBonusMultiplier;
 
 		public void SetStarBonusMultiplier(int value)
 		{
 			m_starBonusMultiplier = value;
 		}
 
-		public bool GetConsumableMaxOutSpells()
-		{
-			return m_consumableMaxOutSpells;
-		}
+		public bool GetConsumableMaxOutSpells() =>
+			m_consumableMaxOutSpells;
 
 		public void SetConsumableMaxOutSpells(bool value)
 		{
 			m_consumableMaxOutSpells = value;
 		}
 
-		public bool GetConsumableMaxOutHeroes()
-		{
-			return m_consumableMaxOutHeroes;
-		}
+		public bool GetConsumableMaxOutHeroes() =>
+			m_consumableMaxOutHeroes;
 
 		public void SetConsumableMaxOutHeroes(bool value)
 		{
 			m_consumableMaxOutHeroes = value;
 		}
 
-		public bool GetConsumableMaxOutPets()
-		{
-			return m_consumableMaxOutPets;
-		}
+		public bool GetConsumableMaxOutPets() =>
+			m_consumableMaxOutPets;
 
 		public void SetConsumableMaxOutPets(bool value)
 		{
 			m_consumableMaxOutPets = value;
 		}
 
-		public bool GetConsumableMaxOutEquipment()
-		{
-			return m_consumableMaxOutEquipment;
-		}
+		public bool GetConsumableMaxOutEquipment() =>
+			m_consumableMaxOutEquipment;
 
 		public void SetConsumableMaxOutEquipment(bool value)
 		{
 			m_consumableMaxOutEquipment = value;
 		}
 
-		public bool GetAllowDirectHeroControlWhenAttacked()
-		{
-			return m_allowDirectHeroControlWhenAttacked;
-		}
+		public bool GetAllowDirectHeroControlWhenAttacked() =>
+			m_allowDirectHeroControlWhenAttacked;
 
 		public void SetAllowDirectHeroControlWhenAttacked(bool value)
 		{
 			m_allowDirectHeroControlWhenAttacked = value;
 		}
 
-		public LogicArrayList<LogicDataSlot> GetCombatItemCount(int combatItemType)
-		{
-			return m_combatItemCount[combatItemType];
-		}
+		public LogicArrayList<LogicDataSlot> GetCombatItemCount(int combatItemType) =>
+			m_combatItemCount[combatItemType];
 
-		public LogicArrayList<LogicDataSlot> GetCombatItemUpgrades(int combatItemType)
-		{
-			return m_combatItemUpgrade[combatItemType];
-		}
+		public LogicArrayList<LogicDataSlot> GetCombatItemUpgrades(int combatItemType) =>
+			m_combatItemUpgrade[combatItemType];
 
-		public LogicArrayList<LogicDataSlot> GetPetUpgrades()
-		{
-			return m_combatItemUpgrade[LogicCombatItemData.COMBAT_ITEM_TYPE_PET];
-		}
+		public LogicArrayList<LogicDataSlot> GetPetUpgrades() =>
+			m_combatItemUpgrade[LogicCombatItemData.COMBAT_ITEM_TYPE_PET];
 
-		public LogicArrayList<LogicDataSlot> GetUnits()
-		{
-			return m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER];
-		}
+		public LogicArrayList<LogicDataSlot> GetUnits() =>
+			m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER];
 
-		public LogicArrayList<LogicDataSlot> GetUnitsVillage2()
-		{
-			return m_unitCountVillage2;
-		}
+		public LogicArrayList<LogicDataSlot> GetUnitsVillage2() =>
+			m_unitCountVillage2;
 
-		public LogicArrayList<LogicDataSlot> GetUnitsNewVillage2()
-		{
-			return m_unitCountNewVillage2;
-		}
+		public LogicArrayList<LogicDataSlot> GetUnitsNewVillage2() =>
+			m_unitCountNewVillage2;
 
-		public LogicArrayList<LogicDataSlot> GetSpells()
-		{
-			return m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL];
-		}
+		public LogicArrayList<LogicDataSlot> GetSpells() =>
+			m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL];
 
-		public LogicArrayList<LogicDataSlot> GetResourceCaps()
-		{
-			return m_resourceCap;
-		}
+		public LogicArrayList<LogicDataSlot> GetResourceCaps() =>
+			m_resourceCap;
 
 		public void SetMissionCompleted(LogicData data, bool state)
 		{
@@ -3855,10 +3669,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetAchievementRewardClaimedCount()
-		{
-			return m_achievementRewardClaimed.Size();
-		}
+		public int GetAchievementRewardClaimedCount() =>
+			m_achievementRewardClaimed.Size();
 
 		public bool IsAchievementRewardClaimed(LogicAchievementData data)
 		{
@@ -3898,35 +3710,27 @@ namespace Supercell.Magic.Logic.Avatar
 			return progressCount >= data.GetActionCount();
 		}
 
-		public int GetTownHallLevel()
-		{
-			return m_townHallLevel;
-		}
+		public int GetTownHallLevel() =>
+			m_townHallLevel;
 
-		public int GetTownHallLevel(int villageType)
-		{
-			return villageType == 0 ? m_townHallLevel : m_townHallLevelVillage2;
-		}
+		public int GetTownHallLevel(int villageType) =>
+			villageType == 0 ? m_townHallLevel : m_townHallLevelVillage2;
 
 		public void SetTownHallLevel(int level)
 		{
 			m_townHallLevel = level;
 		}
 
-		public int GetVillage2TownHallLevel()
-		{
-			return m_townHallLevelVillage2;
-		}
+		public int GetVillage2TownHallLevel() =>
+			m_townHallLevelVillage2;
 
 		public void SetVillage2TownHallLevel(int level)
 		{
 			m_townHallLevelVillage2 = level;
 		}
 
-		public int GetAllianceCastleLevel()
-		{
-			return m_allianceCastleLevel;
-		}
+		public int GetAllianceCastleLevel() =>
+			m_allianceCastleLevel;
 
 		public void SetAllianceCastleLevel(int level)
 		{
@@ -3948,15 +3752,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool HasAllianceCastle()
-		{
-			return m_allianceCastleLevel != -1;
-		}
+		public bool HasAllianceCastle() =>
+			m_allianceCastleLevel != -1;
 
-		public int GetAllianceCastleTotalCapacity()
-		{
-			return m_allianceCastleTotalCapacity;
-		}
+		public int GetAllianceCastleTotalCapacity() =>
+			m_allianceCastleTotalCapacity;
 
 		public int GetAllianceCastleTotalCapacity(int combatItemType)
 		{
@@ -3973,15 +3773,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetAllianceCastleTotalSpellCapacity()
-		{
-			return m_allianceCastleTotalSpellCapacity;
-		}
+		public int GetAllianceCastleTotalSpellCapacity() =>
+			m_allianceCastleTotalSpellCapacity;
 
-		public int GetAllianceCastleUsedCapacity()
-		{
-			return GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
-		}
+		public int GetAllianceCastleUsedCapacity() =>
+			GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
 
 		/// <summary>Housing of the units that go into the next battle. v17.360.13 LogicAvatar::getAllianceCastleUsedCapacity (0x100743590)</summary>
 		public int GetAllianceCastleUsedCapacity(int combatItemType)
@@ -4002,15 +3798,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return usedCapacity;
 		}
 
-		public int GetAllianceCastleUsedSpellCapacity()
-		{
-			return GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
-		}
+		public int GetAllianceCastleUsedSpellCapacity() =>
+			GetAllianceCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL);
 
-		public int GetAllianceCastleFreeCapacity()
-		{
-			return m_allianceCastleTotalCapacity - GetAllianceCastleUsedCapacity();
-		}
+		public int GetAllianceCastleFreeCapacity() =>
+			m_allianceCastleTotalCapacity - GetAllianceCastleUsedCapacity();
 
 		/// <summary>Free clan castle housing for one combat item type.</summary>
 		public int GetAllianceCastleFreeCapacity(int combatItemType)
@@ -4028,17 +3820,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool HasAnyFreeAllianceCastleCapacity()
-		{
-			return GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) > 0 ||
-				   GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) > 0 ||
-				   GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) > 0;
-		}
+		public bool HasAnyFreeAllianceCastleCapacity() =>
+			GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) > 0 || GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) > 0 || GetAllianceCastleFreeCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) > 0;
 
-		public int GetAllianceCastleFreeSpellCapacity()
-		{
-			return m_allianceCastleTotalSpellCapacity - GetAllianceCastleUsedSpellCapacity();
-		}
+		public int GetAllianceCastleFreeSpellCapacity() =>
+			m_allianceCastleTotalSpellCapacity - GetAllianceCastleUsedSpellCapacity();
 
 		/// <summary>v17.360.13 LogicAvatar::calculateStrength (0x100745720)</summary>
 		public int CalculateStrength(int villageType)

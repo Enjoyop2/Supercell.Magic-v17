@@ -25,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVLong(m_contribution);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_EVENT_PROGRESS_CONTRIBUTION_FAILED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_EVENT_PROGRESS_CONTRIBUTION_FAILED;
 
 		public override int Execute(LogicLevel level)
 		{

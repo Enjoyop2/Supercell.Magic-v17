@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicNamePresetCommand : LogicCommand
 	{
 		private int i_presetId;
+
 		private string s_name;
 
 		public override void Decode(ByteStream stream)
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.NAME_PRESET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.NAME_PRESET;
 
 		public override void Destruct()
 		{

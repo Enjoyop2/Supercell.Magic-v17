@@ -8,11 +8,8 @@ namespace Supercell.Magic.Logic.Util
 	/// <summary>v17.360.13 EventRewardUtil: the reward of a task or troop event of the calendar.</summary>
 	public static class EventRewardUtil
 	{
-		public static bool CanClaimBoosterReward(LogicClientAvatar playerAvatar, LogicBoosterData boosterData, int count)
-		{
-			return LogicDataTables.GetGlobals().EventRewardOverflowAllowed() ||
-				   LogicMath.Max(boosterData.GetMaxItems() - playerAvatar.GetBoosterCount(boosterData), 0) >= count;
-		}
+		public static bool CanClaimBoosterReward(LogicClientAvatar playerAvatar, LogicBoosterData boosterData, int count) =>
+			LogicDataTables.GetGlobals().EventRewardOverflowAllowed() || LogicMath.Max(boosterData.GetMaxItems() - playerAvatar.GetBoosterCount(boosterData), 0) >= count;
 
 		/// <summary>The boosters that have no room become diamonds.</summary>
 		public static void ClaimEventRewards(LogicLevel level, int xp, int diamonds, LogicBoosterData boosterData, int boosterCount)

@@ -5,16 +5,18 @@ namespace Supercell.Magic.Logic.Message.Scoring
 {
 	public class AvatarDuelRankingEntry : RankingEntry
 	{
-		private int i_expLevel;
-		private int i_duelWinCount;
-		private int i_duelDrawCount;
-		private int i_duelLoseCount;
-		private int i_allianceBadgeData;
-		private int i_value92;
-		private int i_value96;
+		private int
+			i_expLevel,
+			i_duelWinCount,
+			i_duelDrawCount,
+			i_duelLoseCount,
+			i_allianceBadgeData,
+			i_value92,
+			i_value96;
 
-		private string s_country;
-		private string s_allianceName;
+		private string
+			s_country,
+			s_allianceName;
 
 		private LogicLong m_homeId;
 		private LogicLong m_allianceId;
@@ -113,90 +115,72 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			i_allianceBadgeData = -1;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public int GetDuelWinCount()
-		{
-			return i_duelWinCount;
-		}
+		public int GetDuelWinCount() =>
+			i_duelWinCount;
 
 		public void SetDuelWinCount(int value)
 		{
 			i_duelWinCount = value;
 		}
 
-		public int GetDuelLoseCount()
-		{
-			return i_duelLoseCount;
-		}
+		public int GetDuelLoseCount() =>
+			i_duelLoseCount;
 
 		public void SetDuelLoseCount(int value)
 		{
 			i_duelLoseCount = value;
 		}
 
-		public int GetDuelDrawCount()
-		{
-			return i_duelDrawCount;
-		}
+		public int GetDuelDrawCount() =>
+			i_duelDrawCount;
 
 		public void SetDuelDrawCount(int value)
 		{
 			i_duelDrawCount = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public string GetCountry()
-		{
-			return s_country;
-		}
+		public string GetCountry() =>
+			s_country;
 
 		public void SetCountry(string value)
 		{
 			s_country = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{

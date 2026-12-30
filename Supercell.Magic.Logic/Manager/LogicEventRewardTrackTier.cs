@@ -23,15 +23,11 @@ namespace Supercell.Magic.Logic.Manager
 			m_reward = new LogicDataSlot(data, count);
 		}
 
-		public long GetProgress()
-		{
-			return m_progress;
-		}
+		public long GetProgress() =>
+			m_progress;
 
-		public LogicDataSlot GetReward()
-		{
-			return m_reward;
-		}
+		public LogicDataSlot GetReward() =>
+			m_reward;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

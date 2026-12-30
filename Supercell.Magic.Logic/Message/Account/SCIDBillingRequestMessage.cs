@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 10271;
 
-		private LogicBillingPackageData m_value248;
 		private string m_value232 = string.Empty;
+
+		private LogicBillingPackageData m_value248;
 
 		public SCIDBillingRequestMessage() : base(0) { }
 

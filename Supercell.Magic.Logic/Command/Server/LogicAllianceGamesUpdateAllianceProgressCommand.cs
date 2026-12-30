@@ -7,10 +7,12 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceGamesUpdateAllianceProgressCommand : LogicServerCommand
 	{
-		private int i_value24;
+		private int
+			i_value24,
+			i_allianceScore,
+			i_personalScore;
+
 		private LogicLong m_allianceId;
-		private int i_allianceScore;
-		private int i_personalScore;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -59,10 +61,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_GAMES_UPDATE_ALLIANCE_PROGRESS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_GAMES_UPDATE_ALLIANCE_PROGRESS;
 
 		public int GetValue24() => i_value24;
 

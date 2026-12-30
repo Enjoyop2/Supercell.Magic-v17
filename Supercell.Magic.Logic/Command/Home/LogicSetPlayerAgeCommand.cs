@@ -26,10 +26,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteInt(i_age);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_PLAYER_AGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_PLAYER_AGE;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 25874;
 
-		private LogicLong m_accountId;
 		private string s_passToken;
+
+		private LogicLong m_accountId;
 
 		public UnlockAccountOkMessage() : this(0)
 		{
@@ -36,15 +37,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteString(s_passToken);
 		}
 
-		public override short GetMessageType()
-		{
-			return UnlockAccountOkMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			UnlockAccountOkMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

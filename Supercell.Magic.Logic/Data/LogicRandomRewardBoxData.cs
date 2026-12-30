@@ -5,10 +5,12 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicRandomRewardBoxData (random_reward_boxes): the rewards and nested boxes that a treasure box can hold.</summary>
 	public class LogicRandomRewardBoxData : LogicData
 	{
+		private int i_boxRarity;
+
+		private int[] ai_weights;
+
 		private LogicRandomRewardData[] m_rewards;
 		private LogicRandomRewardBoxData[] m_rewardBoxes;
-		private int[] ai_weights;
-		private int i_boxRarity;
 
 		public LogicRandomRewardBoxData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -40,34 +42,22 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetRewardCount()
-		{
-			return m_rewards.Length;
-		}
+		public int GetRewardCount() =>
+			m_rewards.Length;
 
-		public LogicRandomRewardData GetReward(int index)
-		{
-			return m_rewards[index];
-		}
+		public LogicRandomRewardData GetReward(int index) =>
+			m_rewards[index];
 
-		public int GetRewardBoxCount()
-		{
-			return m_rewardBoxes.Length;
-		}
+		public int GetRewardBoxCount() =>
+			m_rewardBoxes.Length;
 
-		public LogicRandomRewardBoxData GetRewardBox(int index)
-		{
-			return m_rewardBoxes[index];
-		}
+		public LogicRandomRewardBoxData GetRewardBox(int index) =>
+			m_rewardBoxes[index];
 
-		public int GetWeight(int index)
-		{
-			return ai_weights[index];
-		}
+		public int GetWeight(int index) =>
+			ai_weights[index];
 
-		public int GetBoxRarity()
-		{
-			return i_boxRarity;
-		}
+		public int GetBoxRarity() =>
+			i_boxRarity;
 	}
 }

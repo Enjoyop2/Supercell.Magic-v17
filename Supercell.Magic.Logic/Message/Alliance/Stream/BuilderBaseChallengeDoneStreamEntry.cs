@@ -5,16 +5,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class BuilderBaseChallengeDoneStreamEntry : StreamEntry
 	{
-		private int i_attackState;
-		private int i_stars;
-		private int i_destructionPercentage;
-		private string s_name2;
+		private int
+			i_attackState,
+			i_stars,
+			i_destructionPercentage,
+			i_replayShardId,
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion;
+
+		private string
+			s_name2,
+			s_value136;
+
 		private LogicLong m_replayId;
-		private int i_replayShardId;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
-		private string s_value136;
 
 		public BuilderBaseChallengeDoneStreamEntry()
 		{
@@ -84,99 +88,79 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			s_value136 = null;
 		}
 
-		public int GetAttackState()
-		{
-			return i_attackState;
-		}
+		public int GetAttackState() =>
+			i_attackState;
 
 		public void SetAttackState(int value)
 		{
 			i_attackState = value;
 		}
 
-		public int GetStars()
-		{
-			return i_stars;
-		}
+		public int GetStars() =>
+			i_stars;
 
 		public void SetStars(int value)
 		{
 			i_stars = value;
 		}
 
-		public int GetDestructionPercentage()
-		{
-			return i_destructionPercentage;
-		}
+		public int GetDestructionPercentage() =>
+			i_destructionPercentage;
 
 		public void SetDestructionPercentage(int value)
 		{
 			i_destructionPercentage = value;
 		}
 
-		public string GetName2()
-		{
-			return s_name2;
-		}
+		public string GetName2() =>
+			s_name2;
 
 		public void SetName2(string value)
 		{
 			s_name2 = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
 			m_replayId = value;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.BUILDER_BASE_CHALLENGE_DONE;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.BUILDER_BASE_CHALLENGE_DONE;
 	}
 }

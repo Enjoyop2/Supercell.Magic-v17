@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 24550;
 
-		private int i_value144;
+		private int
+			i_value144,
+			i_value148;
+
 		private string m_value152 = string.Empty;
-		private int i_value148;
 
 		public BillingRequestFailedMessage() : base(0) { }
 

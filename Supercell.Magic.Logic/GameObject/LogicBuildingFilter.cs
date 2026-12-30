@@ -22,10 +22,7 @@ namespace Supercell.Magic.Logic.GameObject
 			m_buildingClass = data;
 		}
 
-		public override bool TestGameObject(LogicGameObject gameObject)
-		{
-			return base.TestGameObject(gameObject) && gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING &&
-				   (m_buildingClass == null || ((LogicBuilding)gameObject).GetBuildingData().GetBuildingClass().IsA(m_buildingClass));
-		}
+		public override bool TestGameObject(LogicGameObject gameObject) =>
+			base.TestGameObject(gameObject) && gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING && (m_buildingClass == null || ((LogicBuilding)gameObject).GetBuildingData().GetBuildingClass().IsA(m_buildingClass));
 	}
 }

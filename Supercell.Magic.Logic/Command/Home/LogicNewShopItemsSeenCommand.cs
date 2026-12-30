@@ -6,10 +6,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicNewShopItemsSeenCommand : LogicCommand
 	{
-		private LogicDataType m_newShopItemsType;
-		private int i_newShopItemsIndex;
-		private int i_newShopItemsCount;
+		private int
+			i_newShopItemsIndex,
+			i_newShopItemsCount;
 
+		private LogicDataType m_newShopItemsType;
 
 		public LogicNewShopItemsSeenCommand()
 		{
@@ -39,10 +40,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt((int)m_newShopItemsType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.NEW_SHOP_ITEMS_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.NEW_SHOP_ITEMS_SEEN;
 
 		public override void Destruct()
 		{

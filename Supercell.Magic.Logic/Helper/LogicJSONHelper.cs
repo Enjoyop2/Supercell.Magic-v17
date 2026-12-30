@@ -24,15 +24,11 @@ namespace Supercell.Magic.Logic.Helper
 			return false;
 		}
 
-		public static bool GetBool(LogicJSONObject jsonObject, string key, bool defaultValue)
-		{
-			return jsonObject.GetJSONBoolean(key)?.IsTrue() ?? defaultValue;
-		}
+		public static bool GetBool(LogicJSONObject jsonObject, string key, bool defaultValue) =>
+			jsonObject.GetJSONBoolean(key)?.IsTrue() ?? defaultValue;
 
-		public static LogicLong GetLogicLong(LogicJSONObject jsonObject, string key)
-		{
-			return new LogicLong(LogicJSONHelper.GetInt(jsonObject, key + "_hi"), LogicJSONHelper.GetInt(jsonObject, key + "_lo"));
-		}
+		public static LogicLong GetLogicLong(LogicJSONObject jsonObject, string key) =>
+			new LogicLong(LogicJSONHelper.GetInt(jsonObject, key + "_hi"), LogicJSONHelper.GetInt(jsonObject, key + "_lo"));
 
 		public static void SetInt(LogicJSONObject jsonObject, string key, int value)
 		{
@@ -58,15 +54,11 @@ namespace Supercell.Magic.Logic.Helper
 			}
 		}
 
-		public static int GetInt(LogicJSONObject jsonObject, string key)
-		{
-			return LogicJSONHelper.GetInt(jsonObject, key, -1, true);
-		}
+		public static int GetInt(LogicJSONObject jsonObject, string key) =>
+			LogicJSONHelper.GetInt(jsonObject, key, -1, true);
 
-		public static int GetInt(LogicJSONObject jsonObject, string key, int defaultValue)
-		{
-			return LogicJSONHelper.GetInt(jsonObject, key, defaultValue, false);
-		}
+		public static int GetInt(LogicJSONObject jsonObject, string key, int defaultValue) =>
+			LogicJSONHelper.GetInt(jsonObject, key, defaultValue, false);
 
 		public static int GetInt(LogicJSONObject jsonObject, string key, int defaultValue, bool throwIfNotExist)
 		{
@@ -218,10 +210,8 @@ namespace Supercell.Magic.Logic.Helper
 			}
 		}
 
-		public static string GetString(LogicJSONObject jsonObject, string key)
-		{
-			return LogicJSONHelper.GetString(jsonObject, key, string.Empty, true);
-		}
+		public static string GetString(LogicJSONObject jsonObject, string key) =>
+			LogicJSONHelper.GetString(jsonObject, key, string.Empty, true);
 
 		public static string GetString(LogicJSONObject jsonObject, string key, string defaultValue, bool throwIfNotExist)
 		{
@@ -277,10 +267,8 @@ namespace Supercell.Magic.Logic.Helper
 			return data;
 		}
 
-		public static LogicData GetLogicData(LogicJSONObject jsonObject, string key, LogicData defaultValue)
-		{
-			return LogicDataTables.GetDataById(LogicJSONHelper.GetInt(jsonObject, key, -1)) ?? defaultValue;
-		}
+		public static LogicData GetLogicData(LogicJSONObject jsonObject, string key, LogicData defaultValue) =>
+			LogicDataTables.GetDataById(LogicJSONHelper.GetInt(jsonObject, key, -1)) ?? defaultValue;
 
 		public static LogicDeliverable GetLogicDeliverable(LogicJSONObject jsonObject)
 		{

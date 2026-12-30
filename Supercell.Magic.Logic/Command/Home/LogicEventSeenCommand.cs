@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_timestamp);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.EVENT_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.EVENT_SEEN;
 
 		public override void Destruct()
 		{

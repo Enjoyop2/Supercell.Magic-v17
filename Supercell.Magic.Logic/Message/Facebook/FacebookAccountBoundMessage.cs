@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Message.Facebook
 			m_stream.WriteInt(i_resultCode);
 		}
 
-		public override short GetMessageType()
-		{
-			return FacebookAccountBoundMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			FacebookAccountBoundMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -47,10 +43,8 @@ namespace Supercell.Magic.Logic.Message.Facebook
 			i_resultCode = -1;
 		}
 
-		public int GetResultCode()
-		{
-			return i_resultCode;
-		}
+		public int GetResultCode() =>
+			i_resultCode;
 
 		public void SetResultCode(int value)
 		{

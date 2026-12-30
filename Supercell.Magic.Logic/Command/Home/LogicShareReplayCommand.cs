@@ -8,10 +8,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicShareReplayCommand : LogicCommand
 	{
-		private LogicLong m_battleEntryId;
-
 		private bool b_duelReplay;
+
 		private string s_message;
+
+		private LogicLong m_battleEntryId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -44,10 +45,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SHARE_REPLAY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SHARE_REPLAY;
 
 		public override void Destruct()
 		{

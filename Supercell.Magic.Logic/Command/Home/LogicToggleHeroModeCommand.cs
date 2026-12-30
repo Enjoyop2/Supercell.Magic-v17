@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleHeroModeCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_mode;
+		private int
+			i_gameObjectId,
+			i_mode;
 
 		public LogicToggleHeroModeCommand()
 		{
@@ -37,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_HERO_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_HERO_MODE;
 
 		public override void Destruct()
 		{

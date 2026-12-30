@@ -7,13 +7,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidDistrictEntry (0x100d2a308 / 0x100d2a3a8).</summary>
 	public sealed class CapitalRaidDistrictEntry
 	{
-		private int i_value8;
-		private int i_value16;
-		private int i_value20;
+		private int
+			i_value8,
+			i_value16,
+			i_value20,
+			i_value12,
+			i_value24;
+
 		private string m_value32 = string.Empty;
+
 		private LogicCapitalDistrictData m_value0;
-		private int i_value12;
-		private int i_value24;
 
 		public int GetValue8() => i_value8;
 

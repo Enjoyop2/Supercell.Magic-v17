@@ -7,11 +7,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Moves a unit of an army to another place.</summary>
 	public sealed class LogicReorderUnitInArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutType;
-		private int i_loadoutIndex;
-		private int i_fromIndex;
-		private int i_toIndex;
-		private int i_slotType;
+		private int
+			i_loadoutType,
+			i_loadoutIndex,
+			i_fromIndex,
+			i_toIndex,
+			i_slotType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -35,10 +36,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_slotType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REORDER_UNIT_IN_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REORDER_UNIT_IN_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

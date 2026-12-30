@@ -12,6 +12,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSetWarNotesCommand : LogicCommand
 	{
 		private string s_notes;
+
 		private LogicLong m_id;
 
 		public override void Decode(ByteStream stream)
@@ -30,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_WAR_NOTES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_WAR_NOTES;
 
 		public override int Execute(LogicLevel level)
 		{

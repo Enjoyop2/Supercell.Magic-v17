@@ -6,10 +6,13 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicDataTable
 	{
-		private LogicDataType m_tableIndex;
+		private bool
+			b_loaded,
+			b_loaded2;
+
 		private string s_tableName;
-		private bool b_loaded;
-		private bool b_loaded2;
+
+		private LogicDataType m_tableIndex;
 
 		protected CSVTable m_table;
 		protected LogicArrayList<LogicData> m_items;
@@ -611,10 +614,8 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicData GetItemAt(int index)
-		{
-			return m_items[index];
-		}
+		public LogicData GetItemAt(int index) =>
+			m_items[index];
 
 		public LogicData GetDataByName(string name, LogicData caller)
 		{
@@ -652,20 +653,14 @@ namespace Supercell.Magic.Logic.Data
 			return m_items[instanceId];
 		}
 
-		public int GetItemCount()
-		{
-			return m_items.Size();
-		}
+		public int GetItemCount() =>
+			m_items.Size();
 
-		public LogicDataType GetTableIndex()
-		{
-			return m_tableIndex;
-		}
+		public LogicDataType GetTableIndex() =>
+			m_tableIndex;
 
-		public string GetTableName()
-		{
-			return s_tableName;
-		}
+		public string GetTableName() =>
+			s_tableName;
 
 		public void SetName(string name)
 		{

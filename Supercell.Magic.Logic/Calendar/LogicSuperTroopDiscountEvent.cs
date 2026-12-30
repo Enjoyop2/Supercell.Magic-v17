@@ -40,19 +40,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicSuperTroopDiscountEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicSuperTroopDiscountEvent.EVENT_TYPE;
 
-		public override bool SupportsVisibleTime()
-		{
-			return GetSCFile() != null && GetImageFile() != null;
-		}
+		public override bool SupportsVisibleTime() =>
+			GetSCFile() != null && GetImageFile() != null;
 
-		public int GetDiscountedCostPercent()
-		{
-			return i_discountedCostPercent;
-		}
+		public int GetDiscountedCostPercent() =>
+			i_discountedCostPercent;
 	}
 }

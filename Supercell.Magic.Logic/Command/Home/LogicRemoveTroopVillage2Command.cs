@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_TROOP_VILLAGE2;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_TROOP_VILLAGE2;
 
 		public override void Destruct()
 		{

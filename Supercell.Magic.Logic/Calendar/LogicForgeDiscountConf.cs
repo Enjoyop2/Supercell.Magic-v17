@@ -6,10 +6,11 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicForgeDiscountConf: what an event takes off the time and the cost of the forge.</summary>
 	public class LogicForgeDiscountConf : LogicDiscountConf
 	{
-		private int i_minForgeTier;
-		private int i_maxForgeTier;
-		private int i_discountPercentageTime;
-		private int i_discountPercentageCost;
+		private int
+			i_minForgeTier,
+			i_maxForgeTier,
+			i_discountPercentageTime,
+			i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -31,24 +32,16 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public int GetMinForgeTier()
-		{
-			return i_minForgeTier;
-		}
+		public int GetMinForgeTier() =>
+			i_minForgeTier;
 
-		public int GetMaxForgeTier()
-		{
-			return i_maxForgeTier;
-		}
+		public int GetMaxForgeTier() =>
+			i_maxForgeTier;
 
-		public override int GetDiscountPercentageTime()
-		{
-			return i_discountPercentageTime;
-		}
+		public override int GetDiscountPercentageTime() =>
+			i_discountPercentageTime;
 
-		public override int GetDiscountPercentageCost()
-		{
-			return i_discountPercentageCost;
-		}
+		public override int GetDiscountPercentageCost() =>
+			i_discountPercentageCost;
 	}
 }

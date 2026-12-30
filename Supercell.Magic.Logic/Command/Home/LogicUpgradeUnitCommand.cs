@@ -11,10 +11,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeUnitCommand : LogicCommand
 	{
-		private LogicCombatItemData m_unitData;
-		private int i_costType;
-		private int i_gameObjectId;
 		private bool b_temporaryResearcher;
+
+		private int
+			i_costType,
+			i_gameObjectId;
+
+		private LogicCombatItemData m_unitData;
 
 		public LogicUpgradeUnitCommand()
 		{
@@ -41,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_UNIT;
 
 		public override void Destruct()
 		{

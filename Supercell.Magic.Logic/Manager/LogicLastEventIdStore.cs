@@ -13,10 +13,8 @@ namespace Supercell.Magic.Logic.Manager
 		private readonly Dictionary<int, int> m_eventIds = new Dictionary<int, int>();
 
 		/// <returns>-1 when the home met no event of this kind yet.</returns>
-		public int GetLastEventId(int eventType)
-		{
-			return m_eventIds.TryGetValue(eventType, out int eventId) ? eventId : -1;
-		}
+		public int GetLastEventId(int eventType) =>
+			m_eventIds.TryGetValue(eventType, out int eventId) ? eventId : -1;
 
 		public void SetLastEventId(int eventType, int eventId)
 		{
@@ -47,10 +45,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <returns>-1 when the slot had no challenge yet.</returns>
-		public int GetLastNpcChallengeEventId(int slot)
-		{
-			return slot < m_lastNpcChallengeEventIds.Size() ? m_lastNpcChallengeEventIds[slot] : -1;
-		}
+		public int GetLastNpcChallengeEventId(int slot) =>
+			slot < m_lastNpcChallengeEventIds.Size() ? m_lastNpcChallengeEventIds[slot] : -1;
 
 		public void SetLastNpcChallengeEventId(int slot, int eventId)
 		{

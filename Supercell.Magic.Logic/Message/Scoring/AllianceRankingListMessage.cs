@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 24481;
 
-		private int i_villageType;
-		private int i_nextEndTimeSeconds;
+		private int
+			i_villageType,
+			i_nextEndTimeSeconds;
 
 		private LogicArrayList<int> m_diamondPrizes;
 		private LogicArrayList<AllianceRankingEntry> m_allianceRankingList;
@@ -81,15 +82,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_stream.WriteInt(i_villageType);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceRankingListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceRankingListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 28;
-		}
+		public override int GetServiceNodeType() =>
+			28;
 
 		public override void Destruct()
 		{
@@ -99,10 +96,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_diamondPrizes = null;
 		}
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
 		public void SetVillageType(int value)
 		{
@@ -133,10 +128,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_diamondPrizes = list;
 		}
 
-		public int GetNextEndTimeSeconds()
-		{
-			return i_nextEndTimeSeconds;
-		}
+		public int GetNextEndTimeSeconds() =>
+			i_nextEndTimeSeconds;
 
 		public void SetNextEndTimeSeconds(int value)
 		{

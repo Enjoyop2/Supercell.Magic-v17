@@ -4,31 +4,34 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicBillingPackageData : LogicData
 	{
-		private string s_shopItemExportName;
-		private string s_offerItemExportName;
-		private string s_tencentID;
-		private string s_midasProductId;
+		private bool
+			b_enabled,
+			b_existsApple,
+			b_existsAndroid,
+			b_existsAmazon,
+			b_red,
+			b_kunlunOnly,
+			b_isOfferPackage,
+			b_giftCard,
+			b_scidStore,
+			b_passClaimToken,
+			b_value145;
 
-		private int i_diamonds;
-		private int i_usd;
-		private int i_order;
-		private int i_rmb;
-		private int i_lenovoID;
-		private int i_huaweiID;
-		private int i_kunlunID;
-		private int i_regionId;
+		private int
+			i_diamonds,
+			i_usd,
+			i_order,
+			i_rmb,
+			i_lenovoID,
+			i_huaweiID,
+			i_kunlunID,
+			i_regionId;
 
-		private bool b_enabled;
-		private bool b_existsApple;
-		private bool b_existsAndroid;
-		private bool b_existsAmazon;
-		private bool b_red;
-		private bool b_kunlunOnly;
-		private bool b_isOfferPackage;
-		private bool b_giftCard;
-		private bool b_scidStore;
-		private bool b_passClaimToken;
-		private bool b_value145;
+		private string
+			s_shopItemExportName,
+			s_offerItemExportName,
+			s_tencentID,
+			s_midasProductId;
 
 		public LogicBillingPackageData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -66,119 +69,73 @@ namespace Supercell.Magic.Logic.Data
 			b_value145 = i_usd == 0 && i_rmb == 0 && b_isOfferPackage && !b_giftCard && !b_scidStore;
 		}
 
-		public bool IsEnabled()
-		{
-			return b_enabled && (b_value145 || b_existsApple);
-		}
+		public bool IsEnabled() =>
+			b_enabled && (b_value145 || b_existsApple);
 
-		public bool ExistsOnPlatform()
-		{
-			return b_value145 || b_existsApple;
-		}
+		public bool ExistsOnPlatform() =>
+			b_value145 || b_existsApple;
 
-		public bool ExistsApple()
-		{
-			return b_existsApple;
-		}
+		public bool ExistsApple() =>
+			b_existsApple;
 
-		public bool ExistsAndroid()
-		{
-			return b_existsAndroid;
-		}
+		public bool ExistsAndroid() =>
+			b_existsAndroid;
 
-		public bool ExistsAmazon()
-		{
-			return b_existsAmazon;
-		}
+		public bool ExistsAmazon() =>
+			b_existsAmazon;
 
-		public int GetDiamonds()
-		{
-			return i_diamonds;
-		}
+		public int GetDiamonds() =>
+			i_diamonds;
 
-		public int GetUSD()
-		{
-			return i_usd;
-		}
+		public int GetUSD() =>
+			i_usd;
 
-		public string GetShopItemExportName()
-		{
-			return s_shopItemExportName;
-		}
+		public string GetShopItemExportName() =>
+			s_shopItemExportName;
 
-		public string GetOfferItemExportName()
-		{
-			return s_offerItemExportName;
-		}
+		public string GetOfferItemExportName() =>
+			s_offerItemExportName;
 
-		public int GetOrder()
-		{
-			return i_order;
-		}
+		public int GetOrder() =>
+			i_order;
 
-		public int GetRegionId()
-		{
-			return i_regionId;
-		}
+		public int GetRegionId() =>
+			i_regionId;
 
-		public bool IsRED()
-		{
-			return b_red;
-		}
+		public bool IsRED() =>
+			b_red;
 
-		public int GetRMB()
-		{
-			return i_rmb;
-		}
+		public int GetRMB() =>
+			i_rmb;
 
-		public bool IsKunlunOnly()
-		{
-			return b_kunlunOnly;
-		}
+		public bool IsKunlunOnly() =>
+			b_kunlunOnly;
 
-		public int GetLenovoID()
-		{
-			return i_lenovoID;
-		}
+		public int GetLenovoID() =>
+			i_lenovoID;
 
-		public int GetHuaweiID()
-		{
-			return i_huaweiID;
-		}
+		public int GetHuaweiID() =>
+			i_huaweiID;
 
-		public int GetKunlunID()
-		{
-			return i_kunlunID;
-		}
+		public int GetKunlunID() =>
+			i_kunlunID;
 
-		public string GetTencentID()
-		{
-			return s_tencentID;
-		}
+		public string GetTencentID() =>
+			s_tencentID;
 
-		public bool IsOfferPackage()
-		{
-			return b_isOfferPackage;
-		}
+		public bool IsOfferPackage() =>
+			b_isOfferPackage;
 
-		public bool IsGiftCard()
-		{
-			return b_giftCard;
-		}
+		public bool IsGiftCard() =>
+			b_giftCard;
 
-		public bool IsSCIDStore()
-		{
-			return b_scidStore;
-		}
+		public bool IsSCIDStore() =>
+			b_scidStore;
 
-		public string GetMidasProductId()
-		{
-			return s_midasProductId;
-		}
+		public string GetMidasProductId() =>
+			s_midasProductId;
 
-		public bool IsPassClaimToken()
-		{
-			return b_passClaimToken;
-		}
+		public bool IsPassClaimToken() =>
+			b_passClaimToken;
 	}
 }

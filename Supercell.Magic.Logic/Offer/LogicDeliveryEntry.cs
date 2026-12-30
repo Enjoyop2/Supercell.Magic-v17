@@ -8,9 +8,10 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>Something that waits for a player, like the medals of a clan war league, until the server hands it over.</summary>
 	public abstract class LogicDeliveryEntry
 	{
+		private int i_source;
+
 		private long m_id;
 		private LogicLong m_avatarId;
-		private int i_source;
 
 		protected LogicDeliveryEntry(int source = 0)
 		{
@@ -45,9 +46,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public abstract bool Deliver(LogicLevel level, LogicDeliveryResult result);
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 	}
 }

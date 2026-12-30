@@ -11,11 +11,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int SECONDS_PER_MONTH = 30 * 86400;
 
-		private int i_requiredWorkerCount;
-		private int i_requiredTownHallLevel;
-		private int i_temporaryWorkerCount;
-		private int i_monthCost;
-		private int i_minCost;
+		private int
+			i_requiredWorkerCount,
+			i_requiredTownHallLevel,
+			i_temporaryWorkerCount,
+			i_monthCost,
+			i_minCost;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -41,25 +42,17 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventTemporaryWorker.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventTemporaryWorker.EVENT_TYPE;
 
-		public int GetRequiredWorkerCount()
-		{
-			return i_requiredWorkerCount;
-		}
+		public int GetRequiredWorkerCount() =>
+			i_requiredWorkerCount;
 
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTownHallLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTownHallLevel;
 
-		public int GetTemporaryWorkerCount()
-		{
-			return i_temporaryWorkerCount;
-		}
+		public int GetTemporaryWorkerCount() =>
+			i_temporaryWorkerCount;
 
 		/// <summary>What a goblin builder costs for this many seconds of work.</summary>
 		public int GetCost(int secs)

@@ -64,20 +64,14 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicSeasonalDefenseModuleData GetData()
-		{
-			return (LogicSeasonalDefenseModuleData)m_slot.GetData();
-		}
+		public LogicSeasonalDefenseModuleData GetData() =>
+			(LogicSeasonalDefenseModuleData)m_slot.GetData();
 
-		public LogicGameObject GetWorkerTarget()
-		{
-			return m_workerTarget;
-		}
+		public LogicGameObject GetWorkerTarget() =>
+			m_workerTarget;
 
-		public int GetLevel()
-		{
-			return m_slot.GetCount();
-		}
+		public int GetLevel() =>
+			m_slot.GetCount();
 
 		internal void DebugSetLevel(int level)
 		{
@@ -85,30 +79,20 @@ namespace Supercell.Magic.Logic.GameObject
 			RefreshAbilityLevel();
 		}
 
-		public int GetNextLevel()
-		{
-			return LogicMath.Min(GetLevel() + 1, GetData().GetLevelCount() - 1);
-		}
+		public int GetNextLevel() =>
+			LogicMath.Min(GetLevel() + 1, GetData().GetLevelCount() - 1);
 
-		public bool IsAtMaxLevel()
-		{
-			return GetLevel() >= GetData().GetLevelCount() - 1;
-		}
+		public bool IsAtMaxLevel() =>
+			GetLevel() >= GetData().GetLevelCount() - 1;
 
-		public bool IsUpgrading()
-		{
-			return m_upgradeTimer != null;
-		}
+		public bool IsUpgrading() =>
+			m_upgradeTimer != null;
 
-		public LogicTimer GetUpgradeTimer()
-		{
-			return m_upgradeTimer;
-		}
+		public LogicTimer GetUpgradeTimer() =>
+			m_upgradeTimer;
 
-		public int GetRemainingUpgradeSeconds()
-		{
-			return m_upgradeTimer != null ? m_upgradeTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
-		}
+		public int GetRemainingUpgradeSeconds() =>
+			m_upgradeTimer != null ? m_upgradeTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
 
 		/// <summary>The time of one level with the discounts of today. They look at the level that comes next.</summary>
 		public int GetTotalSecondsForUpgrade(int level)

@@ -7,20 +7,22 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	/// <summary>Game.i64 encode at 0x100cdc0c0.</summary>
 	public sealed class WarLeagueHeaderData
 	{
+		private int
+			i_warLeagueState,
+			i_warLeagueType,
+			i_warDay,
+			i_maxWarDays,
+			i_value32,
+			i_value36,
+			i_warDuration,
+			i_warSize,
+			i_warBracketSize,
+			i_value52,
+			i_value56,
+			i_value60,
+			i_value64;
+
 		private LogicLong m_warLeagueId;
-		private int i_warLeagueState;
-		private int i_warLeagueType;
-		private int i_warDay;
-		private int i_maxWarDays;
-		private int i_value32;
-		private int i_value36;
-		private int i_warDuration;
-		private int i_warSize;
-		private int i_warBracketSize;
-		private int i_value52;
-		private int i_value56;
-		private int i_value60;
-		private int i_value64;
 
 		public void Decode(ByteStream stream)
 		{

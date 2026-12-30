@@ -13,10 +13,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			// LogicWarResourceStorageComponent.
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.WAR_RESOURCE_STORAGE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.WAR_RESOURCE_STORAGE;
 
 		public bool HasResourcesToCollect()
 		{

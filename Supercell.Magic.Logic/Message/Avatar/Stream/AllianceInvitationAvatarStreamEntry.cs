@@ -7,12 +7,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AllianceInvitationAvatarStreamEntry : AvatarStreamEntry
 	{
-		private LogicLong m_allianceId;
-		private string s_allianceName;
-		private int i_allianceBadgeData;
-		private LogicLong m_senderHomeId;
-		private int i_allianceExpLevel;
 		private bool b_friendRequest;
+
+		private int
+			i_allianceBadgeData,
+			i_allianceExpLevel;
+
+		private string s_allianceName;
+
+		private LogicLong m_allianceId;
+		private LogicLong m_senderHomeId;
 
 		public AllianceInvitationAvatarStreamEntry()
 		{
@@ -71,70 +75,56 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			b_friendRequest = false;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public LogicLong GetSenderHomeId()
-		{
-			return m_senderHomeId;
-		}
+		public LogicLong GetSenderHomeId() =>
+			m_senderHomeId;
 
 		public void SetSenderHomeId(LogicLong value)
 		{
 			m_senderHomeId = value;
 		}
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
 		public void SetAllianceExpLevel(int value)
 		{
 			i_allianceExpLevel = value;
 		}
 
-		public bool IsFriendRequest()
-		{
-			return b_friendRequest;
-		}
+		public bool IsFriendRequest() =>
+			b_friendRequest;
 
 		public void SetFriendRequest(bool value)
 		{
 			b_friendRequest = value;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.ALLIANCE_INVITATION;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.ALLIANCE_INVITATION;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

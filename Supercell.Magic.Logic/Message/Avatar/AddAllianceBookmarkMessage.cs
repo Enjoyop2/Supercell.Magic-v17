@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_stream.WriteLong(m_allianceId);
 		}
 
-		public override short GetMessageType()
-		{
-			return AddAllianceBookmarkMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AddAllianceBookmarkMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -48,10 +44,8 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_allianceId = null;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{

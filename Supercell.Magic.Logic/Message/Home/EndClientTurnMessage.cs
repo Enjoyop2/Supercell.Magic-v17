@@ -14,14 +14,10 @@ namespace Supercell.Magic.Logic.Message.Home
 			// EndClientTurnMessage.
 		}
 
-		public override short GetMessageType()
-		{
-			return EndClientTurnMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			EndClientTurnMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 	}
 }

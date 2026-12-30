@@ -8,13 +8,15 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 26489;
 
+		private int
+			i_tournamentEndTimeSeconds,
+			i_seasonYear,
+			i_seasonMonth,
+			i_prevSeasonYear,
+			i_prevSeasonMonth;
+
 		private LogicArrayList<AvatarDuelRankingEntry> m_avatarDuelRankingList;
 		private LogicArrayList<AvatarDuelTournamentResultEntry> m_previousSeasonTopPlayers;
-		private int i_tournamentEndTimeSeconds;
-		private int i_seasonYear;
-		private int i_seasonMonth;
-		private int i_prevSeasonYear;
-		private int i_prevSeasonMonth;
 
 		public AvatarDuelRankingListMessage() : this(0)
 		{
@@ -109,15 +111,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_stream.WriteInt(i_prevSeasonMonth);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarDuelRankingListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarDuelRankingListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{
@@ -156,50 +154,40 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_previousSeasonTopPlayers = value;
 		}
 
-		public int GetTournamentEndTimeSeconds()
-		{
-			return i_tournamentEndTimeSeconds;
-		}
+		public int GetTournamentEndTimeSeconds() =>
+			i_tournamentEndTimeSeconds;
 
 		public void SetTournamentEndTimeSeconds(int value)
 		{
 			i_tournamentEndTimeSeconds = value;
 		}
 
-		public int GetSeasonYear()
-		{
-			return i_seasonYear;
-		}
+		public int GetSeasonYear() =>
+			i_seasonYear;
 
 		public void SetSeasonYear(int value)
 		{
 			i_seasonYear = value;
 		}
 
-		public int GetSeasonMonth()
-		{
-			return i_seasonMonth;
-		}
+		public int GetSeasonMonth() =>
+			i_seasonMonth;
 
 		public void SetSeasonMonth(int value)
 		{
 			i_seasonMonth = value;
 		}
 
-		public int GetPrevSeasonYear()
-		{
-			return i_prevSeasonYear;
-		}
+		public int GetPrevSeasonYear() =>
+			i_prevSeasonYear;
 
 		public void SetPrevSeasonYear(int value)
 		{
 			i_prevSeasonYear = value;
 		}
 
-		public int GetPrevSeasonMonth()
-		{
-			return i_prevSeasonMonth;
-		}
+		public int GetPrevSeasonMonth() =>
+			i_prevSeasonMonth;
 
 		public void SetPrevSeasonMonth(int value)
 		{

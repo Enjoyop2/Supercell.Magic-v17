@@ -19,6 +19,15 @@ namespace Supercell.Magic.Logic.GameObject
 	{
 		public const int GAMEOBJECT_TYPE_COUNT = 11;
 
+		private bool b_value269;
+
+		private int
+			i_damageTime,
+			i_preventsHealingTime,
+			i_stealthTime,
+			i_stunTime,
+			i_spellTimer;
+
 		protected readonly LogicGameObjectData m_data;
 		protected readonly LogicLevel m_level;
 		protected readonly LogicComponent[] m_components;
@@ -36,13 +45,6 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicEffectTimerManager m_effectTimerManager;
 		private LogicArrayList<LogicGameObject> m_slaves;
 
-		private int i_damageTime;
-		private int i_preventsHealingTime;
-		private int i_stealthTime;
-		private int i_stunTime;
-		private int i_spellTimer;
-		private bool b_value269;
-
 		public LogicGameObject(LogicGameObjectData data, LogicLevel level, int villageType)
 		{
 			if (villageType >= 2)
@@ -59,10 +61,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_components = new LogicComponent[LogicComponent.COMPONENT_TYPE_COUNT];
 		}
 
-		public int GetStealthTime()
-		{
-			return i_stealthTime;
-		}
+		public int GetStealthTime() =>
+			i_stealthTime;
 
 		public void SetValue269(bool value)
 		{
@@ -99,10 +99,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>Global id of the worker building whose builder works here, 0 when none does.</summary>
-		public int GetWorkerId()
-		{
-			return m_workerId;
-		}
+		public int GetWorkerId() =>
+			m_workerId;
 
 		public void SetWorkerId(int value)
 		{
@@ -110,10 +108,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>A temporary builder works here, none of the worker buildings.</summary>
-		public bool IsTempWorker()
-		{
-			return m_tempWorker;
-		}
+		public bool IsTempWorker() =>
+			m_tempWorker;
 
 		public void SetTempWorker(bool value)
 		{
@@ -135,10 +131,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public virtual LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams)
-		{
-			return null;
-		}
+		public virtual LogicCharacter SpawnEvent(SpawnEventParams spawnEventParams) =>
+			null;
 
 		public void AddComponent(LogicComponent component)
 		{
@@ -165,35 +159,23 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public int GetX()
-		{
-			return m_position.m_x;
-		}
+		public int GetX() =>
+			m_position.m_x;
 
-		public int GetY()
-		{
-			return m_position.m_y;
-		}
+		public int GetY() =>
+			m_position.m_y;
 
-		public int GetTileX()
-		{
-			return m_position.m_x >> 9;
-		}
+		public int GetTileX() =>
+			m_position.m_x >> 9;
 
-		public virtual int GetMidX()
-		{
-			return m_position.m_x + (GetWidthInTiles() << 8);
-		}
+		public virtual int GetMidX() =>
+			m_position.m_x + (GetWidthInTiles() << 8);
 
-		public int GetTileY()
-		{
-			return m_position.m_y >> 9;
-		}
+		public int GetTileY() =>
+			m_position.m_y >> 9;
 
-		public virtual int GetMidY()
-		{
-			return m_position.m_y + (GetHeightInTiles() << 8);
-		}
+		public virtual int GetMidY() =>
+			m_position.m_y + (GetHeightInTiles() << 8);
 
 		public int GetDistanceSquaredTo(LogicGameObject gameObject)
 		{
@@ -203,30 +185,20 @@ namespace Supercell.Magic.Logic.GameObject
 			return midX * midX + midY * midY;
 		}
 
-		public int GetVillageType()
-		{
-			return m_villageType;
-		}
+		public int GetVillageType() =>
+			m_villageType;
 
-		public int GetGlobalID()
-		{
-			return m_globalId;
-		}
+		public int GetGlobalID() =>
+			m_globalId;
 
-		public LogicGameObjectData GetData()
-		{
-			return m_data;
-		}
+		public LogicGameObjectData GetData() =>
+			m_data;
 
-		public LogicLevel GetLevel()
-		{
-			return m_level;
-		}
+		public LogicLevel GetLevel() =>
+			m_level;
 
-		public LogicGameObjectListener GetListener()
-		{
-			return m_listener;
-		}
+		public LogicGameObjectListener GetListener() =>
+			m_listener;
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public LogicComponent GetComponent(LogicComponentType componentType, bool enabledOnly)
@@ -259,80 +231,50 @@ namespace Supercell.Magic.Logic.GameObject
 			return null;
 		}
 
-		public LogicCombatComponent GetCombatComponent()
-		{
-			return (LogicCombatComponent)GetComponent(LogicComponentType.COMBAT);
-		}
+		public LogicCombatComponent GetCombatComponent() =>
+			(LogicCombatComponent)GetComponent(LogicComponentType.COMBAT);
 
-		public LogicHitpointComponent GetHitpointComponent()
-		{
-			return (LogicHitpointComponent)GetComponent(LogicComponentType.HITPOINT);
-		}
+		public LogicHitpointComponent GetHitpointComponent() =>
+			(LogicHitpointComponent)GetComponent(LogicComponentType.HITPOINT);
 
-		public LogicMovementComponent GetMovementComponent()
-		{
-			return (LogicMovementComponent)GetComponent(LogicComponentType.MOVEMENT);
-		}
+		public LogicMovementComponent GetMovementComponent() =>
+			(LogicMovementComponent)GetComponent(LogicComponentType.MOVEMENT);
 
-		public LogicResourceProductionComponent GetResourceProductionComponent()
-		{
-			return (LogicResourceProductionComponent)GetComponent(LogicComponentType.RESOURCE_PRODUCTION);
-		}
+		public LogicResourceProductionComponent GetResourceProductionComponent() =>
+			(LogicResourceProductionComponent)GetComponent(LogicComponentType.RESOURCE_PRODUCTION);
 
-		public LogicSeasonalDefenseComponent GetSeasonalDefenseComponent()
-		{
-			return (LogicSeasonalDefenseComponent)GetComponent(LogicComponentType.SEASONAL_DEFENSE);
-		}
+		public LogicSeasonalDefenseComponent GetSeasonalDefenseComponent() =>
+			(LogicSeasonalDefenseComponent)GetComponent(LogicComponentType.SEASONAL_DEFENSE);
 
-		public LogicWeaponComponent GetWeaponComponent()
-		{
-			return (LogicWeaponComponent)GetComponent(LogicComponentType.WEAPON);
-		}
+		public LogicWeaponComponent GetWeaponComponent() =>
+			(LogicWeaponComponent)GetComponent(LogicComponentType.WEAPON);
 
-		public LogicBuildingCustomizeComponent GetBuildingCustomizeComponent()
-		{
-			return (LogicBuildingCustomizeComponent)GetComponent(LogicComponentType.BUILDING_CUSTOMIZE);
-		}
+		public LogicBuildingCustomizeComponent GetBuildingCustomizeComponent() =>
+			(LogicBuildingCustomizeComponent)GetComponent(LogicComponentType.BUILDING_CUSTOMIZE);
 
-		public LogicAllianceMemberHomeComponent GetAllianceMemberHomeComponent()
-		{
-			return (LogicAllianceMemberHomeComponent)GetComponent(LogicComponentType.ALLIANCE_MEMBER_HOME);
-		}
+		public LogicAllianceMemberHomeComponent GetAllianceMemberHomeComponent() =>
+			(LogicAllianceMemberHomeComponent)GetComponent(LogicComponentType.ALLIANCE_MEMBER_HOME);
 
-		public LogicSpecialAbilityComponent GetSpecialAbilityComponent()
-		{
-			return (LogicSpecialAbilityComponent)GetComponent(LogicComponentType.SPECIAL_ABILITY);
-		}
+		public LogicSpecialAbilityComponent GetSpecialAbilityComponent() =>
+			(LogicSpecialAbilityComponent)GetComponent(LogicComponentType.SPECIAL_ABILITY);
 
-		public LogicHeroBaseComponent GetHeroBaseComponent()
-		{
-			return (LogicHeroBaseComponent)GetComponent(LogicComponentType.HERO_BASE);
-		}
+		public LogicHeroBaseComponent GetHeroBaseComponent() =>
+			(LogicHeroBaseComponent)GetComponent(LogicComponentType.HERO_BASE);
 
-		public LogicBunkerComponent GetBunkerComponent()
-		{
-			return (LogicBunkerComponent)GetComponent(LogicComponentType.BUNKER);
-		}
+		public LogicBunkerComponent GetBunkerComponent() =>
+			(LogicBunkerComponent)GetComponent(LogicComponentType.BUNKER);
 
-		public LogicTriggerComponent GetTriggerComponent()
-		{
-			return (LogicTriggerComponent)GetComponent(LogicComponentType.TRIGGER);
-		}
+		public LogicTriggerComponent GetTriggerComponent() =>
+			(LogicTriggerComponent)GetComponent(LogicComponentType.TRIGGER);
 
-		public LogicSafeResourceStorageComponent GetSafeResourceStorageComponent()
-		{
-			return (LogicSafeResourceStorageComponent)GetComponent(LogicComponentType.SAFE_RESOURCE_STORAGE);
-		}
+		public LogicSafeResourceStorageComponent GetSafeResourceStorageComponent() =>
+			(LogicSafeResourceStorageComponent)GetComponent(LogicComponentType.SAFE_RESOURCE_STORAGE);
 
-		public LogicLayoutComponent GetLayoutComponent()
-		{
-			return (LogicLayoutComponent)GetComponent(LogicComponentType.LAYOUT);
-		}
+		public LogicLayoutComponent GetLayoutComponent() =>
+			(LogicLayoutComponent)GetComponent(LogicComponentType.LAYOUT);
 
-		public LogicDefenceUnitProductionComponent GetDefenceUnitProduction()
-		{
-			return (LogicDefenceUnitProductionComponent)GetComponent(LogicComponentType.DEFENCE_UNIT_PRODUCTION);
-		}
+		public LogicDefenceUnitProductionComponent GetDefenceUnitProduction() =>
+			(LogicDefenceUnitProductionComponent)GetComponent(LogicComponentType.DEFENCE_UNIT_PRODUCTION);
 
 		public void RemoveComponent(LogicComponentType componentType)
 		{
@@ -386,15 +328,11 @@ namespace Supercell.Magic.Logic.GameObject
 			return movementComponent == null || !movementComponent.IsInNotPassablePosition();
 		}
 
-		public int GetFreezePercent()
-		{
-			return m_effectTimerManager != null ? m_effectTimerManager.GetFreezePercent() : 0;
-		}
+		public int GetFreezePercent() =>
+			m_effectTimerManager != null ? m_effectTimerManager.GetFreezePercent() : 0;
 
-		public int GetFreezeTime()
-		{
-			return m_effectTimerManager != null ? m_effectTimerManager.GetFreezeTimeTicks() : 0;
-		}
+		public int GetFreezeTime() =>
+			m_effectTimerManager != null ? m_effectTimerManager.GetFreezeTimeTicks() : 0;
 
 		public int ScaleValueWithFreeze(int value)
 		{
@@ -454,10 +392,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return hitpointComponent != null && hitpointComponent.HasShield() && GetFreezeTime() > 0;
 		}
 
-		public int GetOvergrowthTimeTicks()
-		{
-			return LogicMath.Min(LogicMath.Min(i_stealthTime, GetFreezeTime()), GetHitpointComponent().GetShieldTime());
-		}
+		public int GetOvergrowthTimeTicks() =>
+			LogicMath.Min(LogicMath.Min(i_stealthTime, GetFreezeTime()), GetHitpointComponent().GetShieldTime());
 
 		public void StartSpellTimer(int time)
 		{
@@ -476,15 +412,11 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public int GetSpellTimer()
-		{
-			return i_spellTimer;
-		}
+		public int GetSpellTimer() =>
+			i_spellTimer;
 
-		public bool IsPet()
-		{
-			return m_data.GetDataType() == LogicDataType.PET;
-		}
+		public bool IsPet() =>
+			m_data.GetDataType() == LogicDataType.PET;
 
 		public void AddSlave(LogicGameObject gameObject)
 		{
@@ -499,10 +431,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicArrayList<LogicGameObject> GetSlaves()
-		{
-			return m_slaves;
-		}
+		public LogicArrayList<LogicGameObject> GetSlaves() =>
+			m_slaves;
 
 		public void RemoveSlave(LogicGameObject gameObject)
 		{
@@ -522,26 +452,18 @@ namespace Supercell.Magic.Logic.GameObject
 			i_stealthTime = time;
 		}
 
-		public LogicComponentManager GetComponentManager()
-		{
-			return m_level.GetComponentManagerById(m_villageType);
-		}
+		public LogicComponentManager GetComponentManager() =>
+			m_level.GetComponentManagerById(m_villageType);
 
-		public LogicGameObjectManager GetGameObjectManager()
-		{
-			return m_level.GetGameObjectManagerAt(m_villageType);
-		}
+		public LogicGameObjectManager GetGameObjectManager() =>
+			m_level.GetGameObjectManagerAt(m_villageType);
 
-		public LogicTileMap GetTileMap()
-		{
-			return m_level.GetTileMap(m_stage);
-		}
+		public LogicTileMap GetTileMap() =>
+			m_level.GetTileMap(m_stage);
 
 		/// <summary>The Builder Base stage the object stands on. The home village only has stage 0.</summary>
-		public int GetStage()
-		{
-			return m_stage;
-		}
+		public int GetStage() =>
+			m_stage;
 
 		public void SetStage(int stage)
 		{
@@ -563,10 +485,8 @@ namespace Supercell.Magic.Logic.GameObject
 			GetTileMap().RefreshPassable(this);
 		}
 
-		public LogicVector2 GetPosition()
-		{
-			return m_position;
-		}
+		public LogicVector2 GetPosition() =>
+			m_position;
 
 		public void SetPosition(LogicVector2 vector2)
 		{
@@ -737,36 +657,24 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public virtual int GetDirection()
-		{
-			return 0;
-		}
+		public virtual int GetDirection() =>
+			0;
 
-		public virtual int PassableSubtilesAtEdge()
-		{
-			return 1;
-		}
+		public virtual int PassableSubtilesAtEdge() =>
+			1;
 
-		public virtual LogicGameObjectType GetGameObjectType()
-		{
-			return 0;
-		}
+		public virtual LogicGameObjectType GetGameObjectType() =>
+			0;
 
-		public virtual bool IsStaticObject()
-		{
-			return true;
-		}
+		public virtual bool IsStaticObject() =>
+			true;
 
-		public virtual bool IsHidden()
-		{
-			return false;
-		}
+		public virtual bool IsHidden() =>
+			false;
 
 		/// <summary>False while a character still waits to be spawned. The binary has no name for vtable slot 272.</summary>
-		public virtual bool IsValidTarget272()
-		{
-			return true;
-		}
+		public virtual bool IsValidTarget272() =>
+			true;
 
 		public bool IsAlive()
 		{
@@ -774,10 +682,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return hitpointComponent == null || hitpointComponent.GetHitpoints() > 0;
 		}
 
-		public virtual bool IsBuilding()
-		{
-			return false;
-		}
+		public virtual bool IsBuilding() =>
+			false;
 
 		public virtual bool IsFlying()
 		{
@@ -785,66 +691,42 @@ namespace Supercell.Magic.Logic.GameObject
 			return movementComponent != null && movementComponent.IsFlying();
 		}
 
-		public virtual bool IsPassable()
-		{
-			return true;
-		}
+		public virtual bool IsPassable() =>
+			true;
 
 		/// <summary>Whether one tile of the object, counted from its corner, can be crossed.</summary>
-		public virtual bool IsPassable(int x, int y)
-		{
-			return IsPassable();
-		}
+		public virtual bool IsPassable(int x, int y) =>
+			IsPassable();
 
-		public virtual bool IsUnbuildable()
-		{
-			return true;
-		}
+		public virtual bool IsUnbuildable() =>
+			true;
 
-		public virtual bool IsWall()
-		{
-			return false;
-		}
+		public virtual bool IsWall() =>
+			false;
 
-		public virtual bool IsHero()
-		{
-			return false;
-		}
+		public virtual bool IsHero() =>
+			false;
 
-		public virtual bool IsSiegeMachine()
-		{
-			return false;
-		}
+		public virtual bool IsSiegeMachine() =>
+			false;
 
-		public virtual bool IsJumpable()
-		{
-			return false;
-		}
+		public virtual bool IsJumpable() =>
+			false;
 
-		public virtual int PathFinderCost()
-		{
-			return 0;
-		}
+		public virtual int PathFinderCost() =>
+			0;
 
-		public virtual int GetHeightInTiles()
-		{
-			return 1;
-		}
+		public virtual int GetHeightInTiles() =>
+			1;
 
-		public virtual int GetWidthInTiles()
-		{
-			return 1;
-		}
+		public virtual int GetWidthInTiles() =>
+			1;
 
-		public virtual int GetRemainingBoostTime()
-		{
-			return 0;
-		}
+		public virtual int GetRemainingBoostTime() =>
+			0;
 
-		public virtual bool IsBoostPaused()
-		{
-			return false;
-		}
+		public virtual bool IsBoostPaused() =>
+			false;
 
 		public virtual void OnWeaponUpgradeStarted()
 		{
@@ -857,47 +739,33 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The clan has started to pay for an upgrade of the object.</summary>
-		public virtual bool HasOngoingCapitalUpgrade()
-		{
-			return false;
-		}
+		public virtual bool HasOngoingCapitalUpgrade() =>
+			false;
 
-		public virtual bool CanHaveCapitalUpgrade()
-		{
-			return false;
-		}
+		public virtual bool CanHaveCapitalUpgrade() =>
+			false;
 
 		/// <summary>The upgrade that the clan can pay for, null for none.</summary>
-		public virtual AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
-		{
-			return null;
-		}
+		public virtual AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry() =>
+			null;
 
 		/// <returns>The object that the listeners shall show: the object itself, or what a repaired ruin turned into.</returns>
-		public virtual LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry)
-		{
-			return this;
-		}
+		public virtual LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry) =>
+			this;
 
 		public virtual void StopBoost()
 		{
 			// StopBoost.
 		}
 
-		public virtual int GetMaxFastForwardTime()
-		{
-			return -1;
-		}
+		public virtual int GetMaxFastForwardTime() =>
+			-1;
 
-		public virtual bool ShouldDestruct()
-		{
-			return false;
-		}
+		public virtual bool ShouldDestruct() =>
+			false;
 
-		public virtual int GetStrengthWeight()
-		{
-			return 0;
-		}
+		public virtual int GetStrengthWeight() =>
+			0;
 
 		public virtual void FastForwardTime(int secs)
 		{
@@ -917,20 +785,16 @@ namespace Supercell.Magic.Logic.GameObject
 			// FastForwardBoost.
 		}
 
-		public virtual int GetTargetedEffectOffset()
-		{
-			return 0;
-		}
+		public virtual int GetTargetedEffectOffset() =>
+			0;
 
 		public virtual void OnCausedDamage(LogicGameObject gameObject, int damage)
 		{
 			// OnCausedDamage.
 		}
 
-		public virtual int GetHitEffectOffset()
-		{
-			return 0;
-		}
+		public virtual int GetHitEffectOffset() =>
+			0;
 
 		public virtual void GetChecksum(ChecksumHelper checksum, bool includeGameObjects)
 		{
@@ -1139,10 +1003,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsCapitalObject()
-		{
-			return m_data.IsCapitalObject();
-		}
+		public bool IsCapitalObject() =>
+			m_data.IsCapitalObject();
 
 		/// <summary>The object has no place in the draft of the layout.</summary>
 		public bool IsInEditModeInventory(int layoutId)

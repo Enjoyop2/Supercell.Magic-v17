@@ -11,6 +11,39 @@ namespace Supercell.Magic.Logic.GameObject
 	/// <summary>One ability of a game object: decides when it starts and ends and does what happens once. Times are in milliseconds.</summary>
 	public class LogicSpecialAbility
 	{
+		private bool
+			b_value84,
+			b_value176,
+			b_active,
+			b_value178,
+			b_value179,
+			b_value180,
+			b_value181,
+			b_activatedFromGameSystem;
+
+		private int
+			i_level,
+			i_value184,
+			i_value188,
+			i_value192,
+			i_value196,
+			i_value200,
+			i_value208,
+			i_value212,
+			i_value216,
+			i_value220,
+			i_value224,
+			i_value228,
+			i_value232,
+			i_value236,
+			i_value240,
+			i_value244,
+			i_value248,
+			i_value252,
+			i_value256,
+			i_value260,
+			i_value264;
+
 		private readonly LogicSpecialAbilityData m_data;
 		private readonly LogicGameObject m_parent; // 40
 		private readonly LogicCombatComponent m_combatComponent; // 48
@@ -23,37 +56,6 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicGameObject m_value16; // The object that gave the ability. It is the target and the ability ends with it.
 		private LogicSpell m_value24; // The aura.
 		private LogicGameObject m_value32; // The target at the activation.
-
-		private int i_level; // 80
-		private bool b_value84; // The target was dropped before the first activation.
-		private bool b_value176; // Healed by this activation.
-		private bool b_active; // 177
-		private bool b_value178; // Waits for the activation.
-		private bool b_value179; // Waits for the deactivation.
-		private bool b_value180; // Got the place command.
-		private bool b_value181; // The master died.
-		private bool b_activatedFromGameSystem; // 182
-
-		private int i_value184; // Time of the last player input.
-		private int i_value188; // Time of the last reset of the targeting time.
-		private int i_value192; // Time since the ability exists.
-		private int i_value196; // Time that the current activation lasts.
-		private int i_value200; // Time of the last deactivation.
-		private int i_value208; // Time of the last activation.
-		private int i_value212; // Time when the cooldown started.
-		private int i_value216; // Hitpoints at the activation.
-		private int i_value220; // Hits at the activation.
-		private int i_value224; // Received hits at the activation.
-		private int i_value228; // Number of activations.
-		private int i_value232; // Time when the wait for the activation started.
-		private int i_value236; // Time when the wait for the deactivation started.
-		private int i_value240; // Last interval that spawned troops.
-		private int i_value244; // Last interval that regenerated.
-		private int i_value248; // Spawned troops.
-		private int i_value252; // Damage taken.
-		private int i_value256; // Housing space of the friendly troops that died.
-		private int i_value260; // Bit mask of the activation criteria.
-		private int i_value264; // Bit mask of the deactivation criteria.
 
 		public LogicSpecialAbility(LogicSpecialAbilityData data, LogicSpecialAbilityCombatData combatData, LogicSpecialAbilityComponent specialAbilityComponent, int level)
 		{
@@ -204,20 +206,14 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicSpecialAbilityData GetData()
-		{
-			return m_data;
-		}
+		public LogicSpecialAbilityData GetData() =>
+			m_data;
 
-		public LogicSpecialAbilityCombatData GetCombatData()
-		{
-			return m_combatData;
-		}
+		public LogicSpecialAbilityCombatData GetCombatData() =>
+			m_combatData;
 
-		public int GetLevel()
-		{
-			return i_level;
-		}
+		public int GetLevel() =>
+			i_level;
 
 		public void SetLevel(int level)
 		{
@@ -225,55 +221,39 @@ namespace Supercell.Magic.Logic.GameObject
 			m_combatData = m_data.GetCombatData(level);
 		}
 
-		public bool IsActive()
-		{
-			return b_active;
-		}
+		public bool IsActive() =>
+			b_active;
 
-		public LogicGameObject GetValue16()
-		{
-			return m_value16;
-		}
+		public LogicGameObject GetValue16() =>
+			m_value16;
 
 		public void SetValue16(LogicGameObject gameObject)
 		{
 			m_value16 = gameObject;
 		}
 
-		public bool GetValue176()
-		{
-			return b_value176;
-		}
+		public bool GetValue176() =>
+			b_value176;
 
-		public bool GetValue178()
-		{
-			return b_value178;
-		}
+		public bool GetValue178() =>
+			b_value178;
 
-		public int GetValue192()
-		{
-			return i_value192;
-		}
+		public int GetValue192() =>
+			i_value192;
 
-		public int GetValue208()
-		{
-			return i_value208;
-		}
+		public int GetValue208() =>
+			i_value208;
 
-		public int GetValue212()
-		{
-			return i_value212;
-		}
+		public int GetValue212() =>
+			i_value212;
 
 		public void SetValue212(int value)
 		{
 			i_value212 = value;
 		}
 
-		public int GetValue228()
-		{
-			return i_value228;
-		}
+		public int GetValue228() =>
+			i_value228;
 
 		public void SetValue228(int value)
 		{
@@ -622,18 +602,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool ShouldRetarget()
-		{
-			return (m_combatData.HasProperty(0) ||
-					m_combatData.HasProperty(3) ||
-					m_combatData.HasProperty(12) ||
-					m_combatData.HasProperty(5) ||
-					m_combatData.HasProperty(6) ||
-					m_combatData.HasProperty(33) ||
-					m_combatData.HasProperty(7) ||
-					m_combatData.HasProperty(50) ||
-					m_combatData.HasProperty(52)) && !m_combatData.HasProperty(55);
-		}
+		public bool ShouldRetarget() =>
+			(m_combatData.HasProperty(0) || m_combatData.HasProperty(3) || m_combatData.HasProperty(12) || m_combatData.HasProperty(5) || m_combatData.HasProperty(6) || m_combatData.HasProperty(33) || m_combatData.HasProperty(7) || m_combatData.HasProperty(50) || m_combatData.HasProperty(52)) && !m_combatData.HasProperty(55);
 
 		public void Retarget()
 		{
@@ -1386,20 +1356,14 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool HasPropertyActive(int property)
-		{
-			return b_active && m_combatData.HasProperty(property);
-		}
+		public bool HasPropertyActive(int property) =>
+			b_active && m_combatData.HasProperty(property);
 
-		public bool HasProperty(int property)
-		{
-			return m_combatData.HasProperty(property);
-		}
+		public bool HasProperty(int property) =>
+			m_combatData.HasProperty(property);
 
-		public bool IsConsideredAttackingAbility()
-		{
-			return m_data.IsConsideredAttackingAbility(i_level);
-		}
+		public bool IsConsideredAttackingAbility() =>
+			m_data.IsConsideredAttackingAbility(i_level);
 
 		public bool HasTroopsLeftToSpawn()
 		{

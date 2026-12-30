@@ -6,37 +6,41 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLeagueData : LogicData
 	{
-		private string s_leagueBannerIcon;
-		private string s_leagueBannerIconNum;
-		private string s_leagueBannerIconHUD;
+		private bool
+			b_useStarBonus,
+			b_ignoredByServer,
+			b_demoteEnabled,
+			b_promoteEnabled;
 
-		private int i_goldReward;
-		private int i_elixirReward;
-		private int i_darkElixirReward;
-		private int i_goldRewardStarBonus;
-		private int i_elixirRewardStarBonus;
-		private int i_darkElixirRewardStarBonus;
-		private int i_commonOreRewardStarBonus;
-		private int i_rareOreRewardStarBonus;
-		private int i_epicOreRewardStarBonus;
-		private int i_placementLimitLow;
-		private int i_placementLimitHigh;
-		private int i_demoteLimit;
-		private int i_promoteLimit;
-		private int i_allocateAmount;
-		private int i_saverCount;
-		private int i_villageGuardInMins;
-		private int i_shieldReductionInHours;
+		private int
+			i_goldReward,
+			i_elixirReward,
+			i_darkElixirReward,
+			i_goldRewardStarBonus,
+			i_elixirRewardStarBonus,
+			i_darkElixirRewardStarBonus,
+			i_commonOreRewardStarBonus,
+			i_rareOreRewardStarBonus,
+			i_epicOreRewardStarBonus,
+			i_placementLimitLow,
+			i_placementLimitHigh,
+			i_demoteLimit,
+			i_promoteLimit,
+			i_allocateAmount,
+			i_saverCount,
+			i_villageGuardInMins,
+			i_shieldReductionInHours;
 
-		private int[] ai_bucketPlacementRangeLow;
-		private int[] ai_bucketPlacementRangeHigh;
-		private int[] ai_bucketPlacementSoftLimit;
-		private int[] ai_bucketPlacementHardLimit;
+		private string
+			s_leagueBannerIcon,
+			s_leagueBannerIconNum,
+			s_leagueBannerIconHUD;
 
-		private bool b_useStarBonus;
-		private bool b_ignoredByServer;
-		private bool b_demoteEnabled;
-		private bool b_promoteEnabled;
+		private int[]
+			ai_bucketPlacementRangeLow,
+			ai_bucketPlacementRangeHigh,
+			ai_bucketPlacementSoftLimit,
+			ai_bucketPlacementHardLimit;
 
 		public LogicLeagueData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -88,70 +92,44 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetBucketPlacementRangeLow(int index)
-		{
-			return ai_bucketPlacementRangeLow[index];
-		}
+		public int GetBucketPlacementRangeLow(int index) =>
+			ai_bucketPlacementRangeLow[index];
 
-		public int GetBucketPlacementRangeHigh(int index)
-		{
-			return ai_bucketPlacementRangeHigh[index];
-		}
+		public int GetBucketPlacementRangeHigh(int index) =>
+			ai_bucketPlacementRangeHigh[index];
 
-		public int GetBucketPlacementSoftLimit(int index)
-		{
-			return ai_bucketPlacementSoftLimit[index];
-		}
+		public int GetBucketPlacementSoftLimit(int index) =>
+			ai_bucketPlacementSoftLimit[index];
 
-		public int GetBucketPlacementHardLimit(int index)
-		{
-			return ai_bucketPlacementHardLimit[index];
-		}
+		public int GetBucketPlacementHardLimit(int index) =>
+			ai_bucketPlacementHardLimit[index];
 
-		public string GetLeagueBannerIcon()
-		{
-			return s_leagueBannerIcon;
-		}
+		public string GetLeagueBannerIcon() =>
+			s_leagueBannerIcon;
 
-		public string GetLeagueBannerIconNum()
-		{
-			return s_leagueBannerIconNum;
-		}
+		public string GetLeagueBannerIconNum() =>
+			s_leagueBannerIconNum;
 
-		public string GetLeagueBannerIconHUD()
-		{
-			return s_leagueBannerIconHUD;
-		}
+		public string GetLeagueBannerIconHUD() =>
+			s_leagueBannerIconHUD;
 
-		public int GetGoldReward()
-		{
-			return i_goldReward;
-		}
+		public int GetGoldReward() =>
+			i_goldReward;
 
-		public int GetElixirReward()
-		{
-			return i_elixirReward;
-		}
+		public int GetElixirReward() =>
+			i_elixirReward;
 
-		public int GetDarkElixirReward()
-		{
-			return i_darkElixirReward;
-		}
+		public int GetDarkElixirReward() =>
+			i_darkElixirReward;
 
-		public bool IsUseStarBonus()
-		{
-			return b_useStarBonus;
-		}
+		public bool IsUseStarBonus() =>
+			b_useStarBonus;
 
-		public int GetGoldRewardStarBonus()
-		{
-			return i_goldRewardStarBonus;
-		}
+		public int GetGoldRewardStarBonus() =>
+			i_goldRewardStarBonus;
 
-		public int GetElixirRewardStarBonus()
-		{
-			return i_elixirRewardStarBonus;
-		}
+		public int GetElixirRewardStarBonus() =>
+			i_elixirRewardStarBonus;
 
 		public void GetStarBonusRewardResources(LogicArrayList<LogicDataSlot> resources, int multiplier)
 		{
@@ -177,64 +155,40 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetDarkElixirRewardStarBonus()
-		{
-			return i_darkElixirRewardStarBonus;
-		}
+		public int GetDarkElixirRewardStarBonus() =>
+			i_darkElixirRewardStarBonus;
 
-		public int GetPlacementLimitLow()
-		{
-			return i_placementLimitLow;
-		}
+		public int GetPlacementLimitLow() =>
+			i_placementLimitLow;
 
-		public int GetPlacementLimitHigh()
-		{
-			return i_placementLimitHigh;
-		}
+		public int GetPlacementLimitHigh() =>
+			i_placementLimitHigh;
 
-		public int GetDemoteLimit()
-		{
-			return i_demoteLimit;
-		}
+		public int GetDemoteLimit() =>
+			i_demoteLimit;
 
-		public int GetPromoteLimit()
-		{
-			return i_promoteLimit;
-		}
+		public int GetPromoteLimit() =>
+			i_promoteLimit;
 
-		public bool IsIgnoredByServer()
-		{
-			return b_ignoredByServer;
-		}
+		public bool IsIgnoredByServer() =>
+			b_ignoredByServer;
 
-		public bool IsDemoteEnabled()
-		{
-			return b_demoteEnabled;
-		}
+		public bool IsDemoteEnabled() =>
+			b_demoteEnabled;
 
-		public bool IsPromoteEnabled()
-		{
-			return b_promoteEnabled;
-		}
+		public bool IsPromoteEnabled() =>
+			b_promoteEnabled;
 
-		public int GetAllocateAmount()
-		{
-			return i_allocateAmount;
-		}
+		public int GetAllocateAmount() =>
+			i_allocateAmount;
 
-		public int GetSaverCount()
-		{
-			return i_saverCount;
-		}
+		public int GetSaverCount() =>
+			i_saverCount;
 
-		public int GetVillageGuardInMins()
-		{
-			return i_villageGuardInMins;
-		}
+		public int GetVillageGuardInMins() =>
+			i_villageGuardInMins;
 
-		public int GetShieldReductionInHours()
-		{
-			return i_shieldReductionInHours;
-		}
+		public int GetShieldReductionInHours() =>
+			i_shieldReductionInHours;
 	}
 }

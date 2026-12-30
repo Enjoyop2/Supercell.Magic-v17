@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>v17.360.13 LogicDeliverableConsumable: a snack. It waits one day in the intermediate storage.</summary>
 	public class LogicDeliverableConsumable : LogicDeliverable
 	{
-		private LogicConsumableData m_consumableData;
 		private int i_source;
+
+		private LogicConsumableData m_consumableData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -44,10 +45,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 19;
-		}
+		public override int GetDeliverableType() =>
+			19;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -56,14 +55,10 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override LogicData GetData()
-		{
-			return m_consumableData;
-		}
+		public override LogicData GetData() =>
+			m_consumableData;
 
-		public LogicConsumableData GetConsumableData()
-		{
-			return m_consumableData;
-		}
+		public LogicConsumableData GetConsumableData() =>
+			m_consumableData;
 	}
 }

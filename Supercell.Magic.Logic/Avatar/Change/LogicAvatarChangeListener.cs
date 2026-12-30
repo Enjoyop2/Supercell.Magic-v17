@@ -199,10 +199,8 @@ namespace Supercell.Magic.Logic.Avatar.Change
 		{
 		}
 
-		public virtual int GetCurrentTimestamp()
-		{
-			return -1;
-		}
+		public virtual int GetCurrentTimestamp() =>
+			-1;
 
 		/// <summary>v17.360.13 slot +1000, its name is not proven: the avatar became available for recruiting or stopped to be.</summary>
 		public virtual void Slot1000()
@@ -295,10 +293,8 @@ namespace Supercell.Magic.Logic.Avatar.Change
 		}
 
 		/// <summary>v17.360.13 slot +40, its name is not proven: false when the player cannot take the name.</summary>
-		public virtual bool Slot40(string name)
-		{
-			return true;
-		}
+		public virtual bool Slot40(string name) =>
+			true;
 
 		/// <summary>v17.360.13 slot +136, its name is not proven: a building was used up by a merge.</summary>
 		public virtual void Slot136(int globalId, int dataId, int upgradeLevel)

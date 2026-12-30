@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_CHANGE_HERO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_CHANGE_HERO;
 
 		public override int Execute(LogicLevel level)
 		{

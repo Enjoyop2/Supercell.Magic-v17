@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicUpdatePurchaseCountCommand : LogicServerCommand
 	{
-		private int i_offerUid;
-		private int i_count;
+		private int
+			i_offerUid,
+			i_count;
 
 		public int GetOfferUid() => i_offerUid;
 
@@ -46,10 +47,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_PURCHASE_COUNT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_PURCHASE_COUNT;
 
 		public void SetDatas(int offerUid, int count)
 		{

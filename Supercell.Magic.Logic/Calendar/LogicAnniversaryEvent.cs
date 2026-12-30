@@ -12,8 +12,9 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 26;
 
-		private bool b_availableInVillage;
-		private bool b_availableInBuilderBase;
+		private bool
+			b_availableInVillage,
+			b_availableInBuilderBase;
 
 		private readonly LogicArrayList<LogicNpcData> m_levels = new LogicArrayList<LogicNpcData>();
 		private readonly LogicArrayList<int> m_levelUnlockTimes = new LogicArrayList<int>();
@@ -86,10 +87,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicAnniversaryEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicAnniversaryEvent.EVENT_TYPE;
 
 		/// <summary>The event starts with its maps empty.</summary>
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
@@ -107,20 +106,14 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public LogicArrayList<LogicNpcData> GetLevels() => m_levels;
 
-		public LogicArrayList<LogicData> GetRewardTypes()
-		{
-			return m_rewardTypes;
-		}
+		public LogicArrayList<LogicData> GetRewardTypes() =>
+			m_rewardTypes;
 
-		public LogicArrayList<int> GetRewardQuantities()
-		{
-			return m_rewardQuantities;
-		}
+		public LogicArrayList<int> GetRewardQuantities() =>
+			m_rewardQuantities;
 
-		public bool HasPlayableLevel(int timestamp)
-		{
-			return m_levels.Size() > 0 && m_levelUnlockTimes[0] <= timestamp;
-		}
+		public bool HasPlayableLevel(int timestamp) =>
+			m_levels.Size() > 0 && m_levelUnlockTimes[0] <= timestamp;
 
 		public bool IsLevelTimeRequirementMet(LogicNpcData level, int timestamp)
 		{
@@ -153,14 +146,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return stars;
 		}
 
-		public bool CanClaimReward(int rewardIndex, LogicClientAvatar avatar)
-		{
-			return GetTotalStars(avatar) >= m_rewardStars[rewardIndex];
-		}
+		public bool CanClaimReward(int rewardIndex, LogicClientAvatar avatar) =>
+			GetTotalStars(avatar) >= m_rewardStars[rewardIndex];
 
-		public bool HasClaimedReward(int rewardIndex, LogicLevel level)
-		{
-			return level.GetClaimedAnniversaryRewards().IndexOf(rewardIndex) != -1;
-		}
+		public bool HasClaimedReward(int rewardIndex, LogicLevel level) =>
+			level.GetClaimedAnniversaryRewards().IndexOf(rewardIndex) != -1;
 	}
 }

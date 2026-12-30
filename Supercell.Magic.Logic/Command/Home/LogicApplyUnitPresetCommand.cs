@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicApplyUnitPresetCommand : LogicCommand
 	{
-		private int i_presetId;
 		private bool b_value16;
+
+		private int i_presetId;
 
 		public LogicApplyUnitPresetCommand()
 		{
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.APPLY_UNIT_PRESET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.APPLY_UNIT_PRESET;
 
 		public override int Execute(LogicLevel level)
 		{
@@ -169,9 +168,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return LogicApplyUnitPresetCommand.GetTrainingOrder(data) < LogicApplyUnitPresetCommand.GetTrainingOrder(other);
 		}
 
-		private static int GetTrainingOrder(LogicCombatItemData data)
-		{
-			return 1000 * data.GetProductionQueueType() + 100 * data.GetUnitOfType() + data.GetRequiredProductionHouseLevel();
-		}
+		private static int GetTrainingOrder(LogicCombatItemData data) =>
+			1000 * data.GetProductionQueueType() + 100 * data.GetUnitOfType() + data.GetRequiredProductionHouseLevel();
 	}
 }

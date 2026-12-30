@@ -48,9 +48,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.RESET_AVATAR_NAME_CHANGE_STATE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.RESET_AVATAR_NAME_CHANGE_STATE;
 	}
 }

@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 19269;
 
-		private LogicLong m_targetAvatarId;
 		private int i_visitType;
+
+		private LogicLong m_targetAvatarId;
 		private LogicLong m_warId;
 
 		public AllianceWarVisitMessage() : base(0)

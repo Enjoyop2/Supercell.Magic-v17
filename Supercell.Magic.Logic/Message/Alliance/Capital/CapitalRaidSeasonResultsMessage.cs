@@ -9,12 +9,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 27660;
 
-		private int i_value172;
+		private int
+			i_value172,
+			i_value176,
+			i_value180,
+			i_value168;
+
 		private CapitalRaidAllianceEntry m_value144;
-		private int i_value176;
-		private int i_value180;
 		private LogicArrayList<CapitalRaidSummaryEntry> m_capitalRaidSummaryEntries;
-		private int i_value168;
 		private LogicArrayList<CapitalRaidMemberEntry> m_capitalRaidMembersList;
 
 		public CapitalRaidSeasonResultsMessage() : base(0) { }

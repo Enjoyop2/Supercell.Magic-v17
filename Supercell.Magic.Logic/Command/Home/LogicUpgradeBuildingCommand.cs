@@ -10,9 +10,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeBuildingCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_costType;
-		private int i_mergeTargetId;
+		private int
+			i_gameObjectId,
+			i_costType,
+			i_mergeTargetId;
 
 		public LogicUpgradeBuildingCommand()
 		{
@@ -43,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_BUILDING;
 
 		public override void Destruct()
 		{
@@ -298,10 +297,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			return -38;
 		}
 
-		private static bool CanUpgradeVillage2TH(LogicLevel level)
-		{
-			return level.GetVillageType() == 1 && LogicUpgradeBuildingCommand.HasPlacedAllBuildingsInVillageType(level, 1);
-		}
+		private static bool CanUpgradeVillage2TH(LogicLevel level) =>
+			level.GetVillageType() == 1 && LogicUpgradeBuildingCommand.HasPlacedAllBuildingsInVillageType(level, 1);
 
 		private static bool CanUpgradeVillageTH(LogicLevel level)
 		{
@@ -395,14 +392,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			return unplaced;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 
-		public int GetCostType()
-		{
-			return i_costType;
-		}
+		public int GetCostType() =>
+			i_costType;
 	}
 }

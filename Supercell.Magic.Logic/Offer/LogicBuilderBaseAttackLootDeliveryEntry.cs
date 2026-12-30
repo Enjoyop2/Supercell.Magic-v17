@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>The loot and the star bonus of a Builder Base attack. The trophies choose the league that pays.</summary>
 	public sealed class LogicBuilderBaseAttackLootDeliveryEntry : LogicDeliveryEntry
 	{
-		private int i_trophies;
-		private int i_stars;
+		private int
+			i_trophies,
+			i_stars;
 
 		public LogicBuilderBaseAttackLootDeliveryEntry() : base(6)
 		{
@@ -31,10 +32,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_trophies = stream.ReadVInt();
 		}
 
-		public override int GetDeliveryEntryType()
-		{
-			return 8;
-		}
+		public override int GetDeliveryEntryType() =>
+			8;
 
 		public override bool Deliver(LogicLevel level, LogicDeliveryResult result)
 		{

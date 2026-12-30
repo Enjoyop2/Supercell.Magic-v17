@@ -7,53 +7,54 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicTownhallLevelData : LogicData
 	{
+		private int
+			i_attackCost,
+			i_attackCostVillage2,
+			i_maxHousingSpace,
+			i_friendlyCost,
+			i_resourceStorageLootPercentage,
+			i_darkElixirStorageLootPercentage,
+			i_resourceStorageLootCap,
+			i_darkElixirStorageLootCap,
+			i_warPrizeResourceCap,
+			i_warPrizeDarkElixirCap,
+			i_warPrizeCommonOreCap,
+			i_warPrizeRareOreCap,
+			i_warPrizeEpicOreCap,
+			i_warPrizeAllianceExpCap,
+			i_legendPrizeGoldCap,
+			i_legendPrizeElixirCap,
+			i_legendPrizeDarkElixirCap,
+			i_cartLootCapResource,
+			i_cartLootReengagementResource,
+			i_cartLootCapDarkElixir,
+			i_cartLootReengagementDarkElixir,
+			i_reengagementBuildingBudget,
+			i_reengagementHeroBudget,
+			i_heroBoostHours,
+			i_powerBoostHours,
+			i_starBonusBoostHours,
+			i_resourceProductionBoostHours,
+			i_reengagementWallBudget,
+			i_reengagementLabBudget,
+			i_elixirCartStorageCap,
+			i_strengthMaxTroopTypes,
+			i_strengthMaxSpellTypes,
+			i_strengthMaxSiegeTypes,
+			i_packElixir,
+			i_packGold,
+			i_packDarkElixir,
+			i_packGold2,
+			i_packElixir2,
+			i_duelPrizeResourceCap,
+			i_unlockStage,
+			i_resourceScalingPercentage,
+			i_resourceScalingPercentage2;
+
 		private LogicArrayList<int> m_buildingCaps;
 		private LogicArrayList<int> m_buildingGearupCaps;
 		private LogicArrayList<int> m_trapCaps;
 		private LogicArrayList<int> m_treasuryCaps;
-
-		private int i_attackCost;
-		private int i_attackCostVillage2;
-		private int i_maxHousingSpace;
-		private int i_friendlyCost;
-		private int i_resourceStorageLootPercentage;
-		private int i_darkElixirStorageLootPercentage;
-		private int i_resourceStorageLootCap;
-		private int i_darkElixirStorageLootCap;
-		private int i_warPrizeResourceCap;
-		private int i_warPrizeDarkElixirCap;
-		private int i_warPrizeCommonOreCap;
-		private int i_warPrizeRareOreCap;
-		private int i_warPrizeEpicOreCap;
-		private int i_warPrizeAllianceExpCap;
-		private int i_legendPrizeGoldCap;
-		private int i_legendPrizeElixirCap;
-		private int i_legendPrizeDarkElixirCap;
-		private int i_cartLootCapResource;
-		private int i_cartLootReengagementResource;
-		private int i_cartLootCapDarkElixir;
-		private int i_cartLootReengagementDarkElixir;
-		private int i_reengagementBuildingBudget;
-		private int i_reengagementHeroBudget;
-		private int i_heroBoostHours;
-		private int i_powerBoostHours;
-		private int i_starBonusBoostHours;
-		private int i_resourceProductionBoostHours;
-		private int i_reengagementWallBudget;
-		private int i_reengagementLabBudget;
-		private int i_elixirCartStorageCap;
-		private int i_strengthMaxTroopTypes;
-		private int i_strengthMaxSpellTypes;
-		private int i_strengthMaxSiegeTypes;
-		private int i_packElixir;
-		private int i_packGold;
-		private int i_packDarkElixir;
-		private int i_packGold2;
-		private int i_packElixir2;
-		private int i_duelPrizeResourceCap;
-		private int i_unlockStage;
-		private int i_resourceScalingPercentage;
-		private int i_resourceScalingPercentage2;
 
 		public LogicTownhallLevelData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -185,20 +186,14 @@ namespace Supercell.Magic.Logic.Data
 			return i_resourceStorageLootPercentage;
 		}
 
-		public int GetAttackCost()
-		{
-			return i_attackCost;
-		}
+		public int GetAttackCost() =>
+			i_attackCost;
 
-		public int GetAttackCostVillage2()
-		{
-			return i_attackCostVillage2;
-		}
+		public int GetAttackCostVillage2() =>
+			i_attackCostVillage2;
 
-		public int GetFriendlyCost()
-		{
-			return i_friendlyCost;
-		}
+		public int GetFriendlyCost() =>
+			i_friendlyCost;
 
 		public int GetStorageLootCap(LogicResourceData data)
 		{
@@ -215,35 +210,23 @@ namespace Supercell.Magic.Logic.Data
 			return 0;
 		}
 
-		public int GetWarPrizeResourceCap()
-		{
-			return i_warPrizeResourceCap;
-		}
+		public int GetWarPrizeResourceCap() =>
+			i_warPrizeResourceCap;
 
-		public int GetWarPrizeDarkElixirCap()
-		{
-			return i_warPrizeDarkElixirCap;
-		}
+		public int GetWarPrizeDarkElixirCap() =>
+			i_warPrizeDarkElixirCap;
 
-		public int GetWarPrizeCommonOreCap()
-		{
-			return i_warPrizeCommonOreCap;
-		}
+		public int GetWarPrizeCommonOreCap() =>
+			i_warPrizeCommonOreCap;
 
-		public int GetWarPrizeRareOreCap()
-		{
-			return i_warPrizeRareOreCap;
-		}
+		public int GetWarPrizeRareOreCap() =>
+			i_warPrizeRareOreCap;
 
-		public int GetWarPrizeEpicOreCap()
-		{
-			return i_warPrizeEpicOreCap;
-		}
+		public int GetWarPrizeEpicOreCap() =>
+			i_warPrizeEpicOreCap;
 
-		public int GetWarPrizeAllianceExpCap()
-		{
-			return i_warPrizeAllianceExpCap;
-		}
+		public int GetWarPrizeAllianceExpCap() =>
+			i_warPrizeAllianceExpCap;
 
 		public int GetResourceCapLegendPrize(LogicResourceData data)
 		{
@@ -275,25 +258,17 @@ namespace Supercell.Magic.Logic.Data
 			return data == LogicDataTables.GetElixir2Data() ? i_elixirCartStorageCap : 0;
 		}
 
-		public int GetReengagementBuildingBudget()
-		{
-			return i_reengagementBuildingBudget;
-		}
+		public int GetReengagementBuildingBudget() =>
+			i_reengagementBuildingBudget;
 
-		public int GetReengagementHeroBudget()
-		{
-			return i_reengagementHeroBudget;
-		}
+		public int GetReengagementHeroBudget() =>
+			i_reengagementHeroBudget;
 
-		public int GetReengagementWallBudget()
-		{
-			return i_reengagementWallBudget;
-		}
+		public int GetReengagementWallBudget() =>
+			i_reengagementWallBudget;
 
-		public int GetReengagementLabBudget()
-		{
-			return i_reengagementLabBudget;
-		}
+		public int GetReengagementLabBudget() =>
+			i_reengagementLabBudget;
 
 		public int GetResourceReengagementLootCart(LogicResourceData data)
 		{
@@ -377,107 +352,67 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetUnlockedBuildingCount(LogicBuildingData data)
-		{
-			return m_buildingCaps[data.GetInstanceID()];
-		}
+		public int GetUnlockedBuildingCount(LogicBuildingData data) =>
+			m_buildingCaps[data.GetInstanceID()];
 
-		public int GetUnlockedBuildingGearupCount(LogicBuildingData data)
-		{
-			return m_buildingGearupCaps[data.GetInstanceID()];
-		}
+		public int GetUnlockedBuildingGearupCount(LogicBuildingData data) =>
+			m_buildingGearupCaps[data.GetInstanceID()];
 
-		public int GetUnlockedTrapCount(LogicTrapData data)
-		{
-			return m_trapCaps[data.GetInstanceID()];
-		}
+		public int GetUnlockedTrapCount(LogicTrapData data) =>
+			m_trapCaps[data.GetInstanceID()];
 
-		public LogicArrayList<int> GetTreasuryCaps()
-		{
-			return m_treasuryCaps;
-		}
+		public LogicArrayList<int> GetTreasuryCaps() =>
+			m_treasuryCaps;
 
-		public int GetStrengthMaxTroopTypes()
-		{
-			return i_strengthMaxTroopTypes;
-		}
+		public int GetStrengthMaxTroopTypes() =>
+			i_strengthMaxTroopTypes;
 
-		public int GetStrengthMaxSpellTypes()
-		{
-			return i_strengthMaxSpellTypes;
-		}
+		public int GetStrengthMaxSpellTypes() =>
+			i_strengthMaxSpellTypes;
 
-		public int GetStrengthMaxSiegeTypes()
-		{
-			return i_strengthMaxSiegeTypes;
-		}
+		public int GetStrengthMaxSiegeTypes() =>
+			i_strengthMaxSiegeTypes;
 
-		public int GetPackElixir()
-		{
-			return i_packElixir;
-		}
+		public int GetPackElixir() =>
+			i_packElixir;
 
-		public int GetPackGold()
-		{
-			return i_packGold;
-		}
+		public int GetPackGold() =>
+			i_packGold;
 
-		public int GetPackDarkElixir()
-		{
-			return i_packDarkElixir;
-		}
+		public int GetPackDarkElixir() =>
+			i_packDarkElixir;
 
-		public int GetPackGold2()
-		{
-			return i_packGold2;
-		}
+		public int GetPackGold2() =>
+			i_packGold2;
 
-		public int GetPackElixir2()
-		{
-			return i_packElixir2;
-		}
+		public int GetPackElixir2() =>
+			i_packElixir2;
 
-		public int GetDuelPrizeResourceCap()
-		{
-			return i_duelPrizeResourceCap;
-		}
+		public int GetDuelPrizeResourceCap() =>
+			i_duelPrizeResourceCap;
 
 		/// <summary>The last Builder Base stage that a Builder Hall of this level opens.</summary>
-		public int GetUnlockStage()
-		{
-			return i_unlockStage;
-		}
+		public int GetUnlockStage() =>
+			i_unlockStage;
 
 		/// <summary>The part of a scaled resource reward that this town hall gets.</summary>
-		public int GetResourceScalingPercentage()
-		{
-			return i_resourceScalingPercentage;
-		}
+		public int GetResourceScalingPercentage() =>
+			i_resourceScalingPercentage;
 
 		/// <summary>The part of a scaled Builder Base resource reward that this builder hall gets.</summary>
-		public int GetResourceScalingPercentage2()
-		{
-			return i_resourceScalingPercentage2;
-		}
+		public int GetResourceScalingPercentage2() =>
+			i_resourceScalingPercentage2;
 
-		public int GetHeroBoostHours()
-		{
-			return i_heroBoostHours;
-		}
+		public int GetHeroBoostHours() =>
+			i_heroBoostHours;
 
-		public int GetPowerBoostHours()
-		{
-			return i_powerBoostHours;
-		}
+		public int GetPowerBoostHours() =>
+			i_powerBoostHours;
 
-		public int GetStarBonusBoostHours()
-		{
-			return i_starBonusBoostHours;
-		}
+		public int GetStarBonusBoostHours() =>
+			i_starBonusBoostHours;
 
-		public int GetResourceProductionBoostHours()
-		{
-			return i_resourceProductionBoostHours;
-		}
+		public int GetResourceProductionBoostHours() =>
+			i_resourceProductionBoostHours;
 	}
 }

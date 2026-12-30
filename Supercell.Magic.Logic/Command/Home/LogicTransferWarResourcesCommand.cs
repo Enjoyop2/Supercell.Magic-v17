@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRANSFER_WAR_RESOURCES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRANSFER_WAR_RESOURCES;
 
 		public override void Destruct()
 		{

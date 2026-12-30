@@ -9,19 +9,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicSpawnerComponent : LogicComponent
 	{
+		private bool b_initialSpawnDone;
+
+		private int i_lifeTimeSpawns;
+		private readonly int
+			m_radius,
+			m_intervalSeconds,
+			m_spawnCount,
+			m_maxSpawned,
+			m_maxLifetimeSpawns;
+
 		private LogicArrayList<int> m_spawned;
 		private LogicMersenneTwisterRandom m_randomizer;
 		private LogicTimer m_timer;
 		private LogicGameObjectData m_spawnData;
-
-		private readonly int m_radius;
-		private readonly int m_intervalSeconds;
-		private readonly int m_spawnCount;
-		private readonly int m_maxSpawned;
-		private readonly int m_maxLifetimeSpawns;
-		private int i_lifeTimeSpawns;
-
-		private bool b_initialSpawnDone;
 
 		public LogicSpawnerComponent(LogicGameObject gameObject, LogicGameObjectData spawnData, int radius, int intervalSeconds, int spawnCount, int maxSpawned,
 								   int maxLifetimeSpawns) : base(gameObject)
@@ -55,10 +56,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_randomizer = null;
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.SPAWNER;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.SPAWNER;
 
 		public override void Tick()
 		{

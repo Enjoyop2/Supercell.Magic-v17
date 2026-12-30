@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Util
 	/// <summary>A string that travels only compressed: its length as little endian int, then the zlib data.</summary>
 	public class LogicCompressedString
 	{
-		private byte[] m_compressedData;
 		private int i_compressedLength;
+
+		private byte[] m_compressedData;
 
 		public LogicCompressedString()
 		{

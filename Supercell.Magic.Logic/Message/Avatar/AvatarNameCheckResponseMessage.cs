@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		public const int MESSAGE_TYPE = 21156;
 
 		private bool b_invalid;
-		private ErrorCode m_errorCode;
+
 		private string s_filteredName;
+
+		private ErrorCode m_errorCode;
 
 		public AvatarNameCheckResponseMessage() : this(0)
 		{
@@ -38,15 +40,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_stream.WriteString(s_filteredName);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarNameCheckResponseMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarNameCheckResponseMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -57,20 +55,16 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			s_filteredName = null;
 		}
 
-		public bool IsInvalid()
-		{
-			return b_invalid;
-		}
+		public bool IsInvalid() =>
+			b_invalid;
 
 		public void SetInvalid(bool value)
 		{
 			b_invalid = value;
 		}
 
-		public ErrorCode GetErrorCode()
-		{
-			return m_errorCode;
-		}
+		public ErrorCode GetErrorCode() =>
+			m_errorCode;
 
 		public void SetErrorCode(ErrorCode value)
 		{

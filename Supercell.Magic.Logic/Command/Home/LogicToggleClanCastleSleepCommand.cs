@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicToggleClanCastleSleepCommand : LogicCommand
 	{
 		private bool b_sleep;
+
 		private int i_gameObjectId;
 
 		public LogicToggleClanCastleSleepCommand()
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TOGGLE_CLAN_CASTLE_SLEEP;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TOGGLE_CLAN_CASTLE_SLEEP;
 
 		public override void Destruct()
 		{

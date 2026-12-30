@@ -5,15 +5,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class BuilderBaseReplayStreamEntry : StreamEntry
 	{
-		private string s_value120;
-		private string s_value152;
-		private int i_replayShardId;
-		private LogicLong m_replayId;
-		private int i_value172;
-		private string s_value136;
-		private int i_value176;
-		private int i_value168;
 		private bool b_value112;
+
+		private int
+			i_replayShardId,
+			i_value172,
+			i_value176,
+			i_value168;
+
+		private string
+			s_value120,
+			s_value152,
+			s_value136;
+
+		private LogicLong m_replayId;
 
 		public BuilderBaseReplayStreamEntry()
 		{
@@ -124,14 +129,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			b_value112 = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.BUILDER_BASE_REPLAY;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.BUILDER_BASE_REPLAY;
 	}
 }

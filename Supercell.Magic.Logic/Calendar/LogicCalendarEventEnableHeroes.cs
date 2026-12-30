@@ -25,15 +25,11 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventEnableHeroes.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventEnableHeroes.EVENT_TYPE;
 
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
 		{

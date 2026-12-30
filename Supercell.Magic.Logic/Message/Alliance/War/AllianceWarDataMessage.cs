@@ -10,11 +10,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 29499;
 
+		private int
+			i_stateChangeTime,
+			i_amountOfAttacks;
+
 		private AllianceWarHeaderData m_allianceWarHeaderData;
-		private int i_stateChangeTime;
 		private AllianceWarEntry m_ownAllianceWarEntry;
 		private AllianceWarEntry m_opponentAllianceWarEntry;
-		private int i_amountOfAttacks;
 		private LogicArrayList<WarStreamEntry> m_warStreamEntries;
 		private LogicData m_battleModifierData;
 
@@ -105,15 +107,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			ByteStreamHelper.WriteDataReference(m_stream, m_battleModifierData);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceWarDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceWarDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -140,10 +138,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_allianceWarHeaderData = value;
 		}
 
-		public int GetStateChangeTime()
-		{
-			return i_stateChangeTime;
-		}
+		public int GetStateChangeTime() =>
+			i_stateChangeTime;
 
 		public void SetStateChangeTime(int value)
 		{
@@ -174,10 +170,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_opponentAllianceWarEntry = value;
 		}
 
-		public int GetAmountOfAttacks()
-		{
-			return i_amountOfAttacks;
-		}
+		public int GetAmountOfAttacks() =>
+			i_amountOfAttacks;
 
 		public void SetAmountOfAttacks(int value)
 		{

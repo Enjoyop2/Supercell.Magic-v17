@@ -13,6 +13,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		private const int MAX_SLOTS = 200;
 
 		private int i_presetId;
+
 		private readonly LogicArrayList<LogicDataSlot> m_slots;
 
 		public LogicSaveUnitPresetCommand()
@@ -47,10 +48,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SAVE_UNIT_PRESET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SAVE_UNIT_PRESET;
 
 		public override void Destruct()
 		{

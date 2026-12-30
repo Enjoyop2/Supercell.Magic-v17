@@ -41,10 +41,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_GAMES_TASK_COMPLETED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_GAMES_TASK_COMPLETED;
 
 		public LogicTask GetTask() => m_task;
 

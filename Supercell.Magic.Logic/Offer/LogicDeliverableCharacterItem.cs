@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_characterItemData = (LogicCharacterItemData)LogicJSONHelper.GetLogicData(jsonObject, "characterItem");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 15;
-		}
+		public override int GetDeliverableType() =>
+			15;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -50,25 +48,17 @@ namespace Supercell.Magic.Logic.Offer
 			return level.GetHomeOwnerAvatar().CommodityCountChangeHelper(0, m_characterItemData, 1) > 0;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return m_characterItemData.IsClaimable() && !level.GetPlayerAvatar().IsCharacterItemClaimed(m_characterItemData);
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			m_characterItemData.IsClaimable() && !level.GetPlayerAvatar().IsCharacterItemClaimed(m_characterItemData);
 
-		public override LogicData GetData()
-		{
-			return m_characterItemData;
-		}
+		public override LogicData GetData() =>
+			m_characterItemData;
 
-		public LogicCharacterItemData GetCharacterItemData()
-		{
-			return m_characterItemData;
-		}
+		public LogicCharacterItemData GetCharacterItemData() =>
+			m_characterItemData;
 
 		public void SetCharacterItemData(LogicCharacterItemData data)
 		{

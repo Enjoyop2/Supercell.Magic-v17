@@ -11,6 +11,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 23784;
 
 		private bool b_value152;
+
 		private LogicArrayList<AllianceRankingEntry> m_allianceCapitalRankingList;
 
 		public AllianceCapitalRankingListMessage() : base(0) { }

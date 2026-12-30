@@ -6,10 +6,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player looked at the offers of the trader.</summary>
 	public sealed class LogicSetSeenTraderOfferCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_SEEN_TRADER_OFFER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_SEEN_TRADER_OFFER;
 
 		public override int Execute(LogicLevel level)
 		{

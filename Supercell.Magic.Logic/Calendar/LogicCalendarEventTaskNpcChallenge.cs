@@ -10,10 +10,11 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicCalendarEventTaskNpcChallenge: win the stars of a map that comes with the event.</summary>
 	public class LogicCalendarEventTaskNpcChallenge : LogicCalendarEventTask
 	{
+		private int i_villageType;
+
 		private LogicCalendarInlineFile m_challengeData;
 		private LogicCalendarInlineFile m_levelJSON;
 		private LogicNpcData m_eventSlot;
-		private int i_villageType;
 
 		public override void Destruct()
 		{
@@ -108,29 +109,19 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEvent.EVENT_TYPE_TASK_NPC_CHALLENGE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEvent.EVENT_TYPE_TASK_NPC_CHALLENGE;
 
-		public LogicNpcData GetEventSlot()
-		{
-			return m_eventSlot;
-		}
+		public LogicNpcData GetEventSlot() =>
+			m_eventSlot;
 
-		public LogicCalendarInlineFile GetChallengeData()
-		{
-			return m_challengeData;
-		}
+		public LogicCalendarInlineFile GetChallengeData() =>
+			m_challengeData;
 
-		public LogicCalendarInlineFile GetLevelJSON()
-		{
-			return m_levelJSON;
-		}
+		public LogicCalendarInlineFile GetLevelJSON() =>
+			m_levelJSON;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 	}
 }

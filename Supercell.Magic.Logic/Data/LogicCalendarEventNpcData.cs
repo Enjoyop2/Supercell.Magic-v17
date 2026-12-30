@@ -11,11 +11,10 @@ namespace Supercell.Magic.Logic.Data
 	{
 		public sealed class LogicCalendarEventNpcData : LogicNpcData
 		{
+			private int i_eventId;
+
 			private readonly LogicArrayList<LogicDeployStepData>
 				m_deployStepDatas = new();
-
-			private int
-				i_eventId;
 
 			private LogicNpcData
 				m_eventSlot;
@@ -27,7 +26,6 @@ namespace Supercell.Magic.Logic.Data
 			public LogicCalendarEventNpcData() : this(null, null)
 			{
 			}
-
 
 			public override void CreateReferences()
 			{
@@ -51,14 +49,11 @@ namespace Supercell.Magic.Logic.Data
 			public void SetEventSlot(LogicNpcData slot) =>
 				m_eventSlot = slot;
 
-
 			public LogicNpcData GetEventSlot() =>
 				m_eventSlot;
 
-
 			public void SetEventId(int eventId) =>
 				i_eventId = eventId;
-
 
 			// Copy the event payload owned by the NPC avatar (0x1009E0094).
 			public LogicCalendarEventNpcData Clone()

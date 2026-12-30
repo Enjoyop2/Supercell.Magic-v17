@@ -9,9 +9,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyDecoCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_stage;
+		private int
+			i_x,
+			i_y,
+			i_stage;
+
 		private LogicDecoData m_decoData;
 
 		public LogicBuyDecoCommand()
@@ -46,10 +48,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_x);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_DECO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_DECO;
 
 		public override void Destruct()
 		{

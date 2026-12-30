@@ -17,10 +17,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BREAK_SHIELD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BREAK_SHIELD;
 
 		public override void Destruct()
 		{

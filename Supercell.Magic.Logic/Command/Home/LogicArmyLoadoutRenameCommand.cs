@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int MAX_NAME_LENGTH = 16;
 
-		private string m_name = string.Empty;
 		private int i_loadoutIndex;
+
+		private string m_name = string.Empty;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ARMY_LOADOUT_RENAME;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ARMY_LOADOUT_RENAME;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -19,12 +19,41 @@ namespace Supercell.Magic.Logic.Manager
 		private const int DAY = 86400;
 
 		private const int EVENT_VARIABLE = 126;
+
 		private const int EVENT_FINISHED_VARIABLE = 130;
+
 		private const int BOOSTED_TROOP_VARIABLE = 140;
 
 		private const int STORAGE_SOURCE = 11;
+
 		private const int REWARD_BOX_SOURCE = 6;
+
 		private const int FREE_DIAMOND_REASON = 26;
+
+		private bool
+			b_eventTrackFinished,
+			b_debugUnlockAllCombatItems,
+			b_premium,
+			b_seenEventStart,
+			b_trackEndNotification,
+			b_trackEndDecoNotification,
+			b_eventEndNotification;
+
+		private int
+			i_extraTokenRewardAmount,
+			i_extraTokensClaimed,
+			i_cachedActiveEventId,
+			i_eventEndTimestamp,
+			i_trackEndTimestamp,
+			i_version,
+			i_eventStartTHLevel,
+			i_eventStartBHLevel,
+			i_score,
+			i_lastSeenScore,
+			i_lastPremiumEnded,
+			i_trackEndNotificationTimestamp,
+			i_eventEndNotificationGold,
+			i_eventEndNotificationTimestamp;
 
 		private readonly LogicLevel m_level;
 
@@ -32,28 +61,7 @@ namespace Supercell.Magic.Logic.Manager
 		private LogicCalendar m_calendar;
 		private LogicCalendarEventProgressTrack m_activeEvent;
 
-		private int i_extraTokenRewardAmount;
-		private int i_extraTokensClaimed;
-		private int i_cachedActiveEventId;
-		private int i_eventEndTimestamp;
-		private int i_trackEndTimestamp;
-		private bool b_eventTrackFinished;
-		private bool b_debugUnlockAllCombatItems;
 		private long m_resourceLastCollected;
-		private int i_version;
-		private int i_eventStartTHLevel;
-		private int i_eventStartBHLevel;
-		private bool b_premium;
-		private int i_score;
-		private int i_lastSeenScore;
-		private bool b_seenEventStart;
-		private int i_lastPremiumEnded;
-		private bool b_trackEndNotification;
-		private bool b_trackEndDecoNotification;
-		private int i_trackEndNotificationTimestamp;
-		private bool b_eventEndNotification;
-		private int i_eventEndNotificationGold;
-		private int i_eventEndNotificationTimestamp;
 
 		private readonly LogicArrayList<int> m_extraTokenResourceCosts = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_freeRewards = new LogicArrayList<int>();
@@ -69,22 +77,16 @@ namespace Supercell.Magic.Logic.Manager
 			m_level = level;
 		}
 
-		public LogicCalendarEventProgressTrack GetActiveEvent()
-		{
-			return m_activeEvent;
-		}
+		public LogicCalendarEventProgressTrack GetActiveEvent() =>
+			m_activeEvent;
 
 		/// <summary>The player can still move on on the track.</summary>
-		public bool IsEventTrackActive()
-		{
-			return m_activeEvent != null && !b_eventTrackFinished;
-		}
+		public bool IsEventTrackActive() =>
+			m_activeEvent != null && !b_eventTrackFinished;
 
 		/// <summary>The shop and the rewards stay open after the track is over.</summary>
-		public bool IsEventShopActive()
-		{
-			return m_activeEvent != null;
-		}
+		public bool IsEventShopActive() =>
+			m_activeEvent != null;
 
 		/// <summary>The super troop that the player can use for free after claiming it on the track.</summary>
 		public LogicCombatItemData GetEventSuperTroop()
@@ -104,30 +106,22 @@ namespace Supercell.Magic.Logic.Manager
 			return m_activeEvent.GetProgressTrackEndTime() - GetCurrentTime() > 3600 * hours;
 		}
 
-		public bool HasPremiumEventAccess()
-		{
-			return b_premium;
-		}
+		public bool HasPremiumEventAccess() =>
+			b_premium;
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
-		public int GetLastSeenScore()
-		{
-			return i_lastSeenScore;
-		}
+		public int GetLastSeenScore() =>
+			i_lastSeenScore;
 
 		public void SetLastSeenScore(int value)
 		{
 			i_lastSeenScore = value;
 		}
 
-		public bool HasSeenEventStart()
-		{
-			return b_seenEventStart;
-		}
+		public bool HasSeenEventStart() =>
+			b_seenEventStart;
 
 		public void SetSeenEventStart(bool value)
 		{
@@ -140,27 +134,17 @@ namespace Supercell.Magic.Logic.Manager
 			b_debugUnlockAllCombatItems = true;
 		}
 
-		public bool IsDebugUnlockAllCombatItems()
-		{
-			return b_debugUnlockAllCombatItems;
-		}
+		public bool IsDebugUnlockAllCombatItems() =>
+			b_debugUnlockAllCombatItems;
 
-		private int GetCurrentTime()
-		{
-			return m_level.GetGameMode().GetCurrentTime();
-		}
+		private int GetCurrentTime() =>
+			m_level.GetGameMode().GetCurrentTime();
 
-		public static LogicCalendarEventProgressTrack FindEventById(LogicCalendar calendar, int id)
-		{
-			return calendar.GetCalendarEventById(id) as LogicCalendarEventProgressTrack;
-		}
+		public static LogicCalendarEventProgressTrack FindEventById(LogicCalendar calendar, int id) =>
+			calendar.GetCalendarEventById(id) as LogicCalendarEventProgressTrack;
 
-		public bool CanStartEvent(LogicCalendarEventProgressTrack calendarEvent)
-		{
-			return m_calendar != null && m_level.GetState() == 1 && m_avatar != null &&
-				   m_avatar.GetVariableById(LogicProgressTrackEventManager.EVENT_VARIABLE) != calendarEvent.GetId() &&
-				   calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_level.GetTownHallLevel(0));
-		}
+		public bool CanStartEvent(LogicCalendarEventProgressTrack calendarEvent) =>
+			m_calendar != null && m_level.GetState() == 1 && m_avatar != null && m_avatar.GetVariableById(LogicProgressTrackEventManager.EVENT_VARIABLE) != calendarEvent.GetId() && calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_level.GetTownHallLevel(0));
 
 		public void StartEvent(LogicCalendarEventProgressTrack calendarEvent, int timestamp)
 		{
@@ -340,15 +324,11 @@ namespace Supercell.Magic.Logic.Manager
 			return true;
 		}
 
-		public bool HasCompletedEvent()
-		{
-			return i_score >= GetEventCompletionScore();
-		}
+		public bool HasCompletedEvent() =>
+			i_score >= GetEventCompletionScore();
 
-		private int GetEventCompletionScore()
-		{
-			return m_tierScores.Size() != 0 ? m_tierScores[m_tierScores.Size() - 1] : 0;
-		}
+		private int GetEventCompletionScore() =>
+			m_tierScores.Size() != 0 ? m_tierScores[m_tierScores.Size() - 1] : 0;
 
 		private void RemoveEventTombstones()
 		{
@@ -460,20 +440,14 @@ namespace Supercell.Magic.Logic.Manager
 			return -1;
 		}
 
-		private LogicDataSlot GetReward(int tier, bool premium)
-		{
-			return premium ? m_premiumTierRewards[tier] : m_freeTierRewards[tier];
-		}
+		private LogicDataSlot GetReward(int tier, bool premium) =>
+			premium ? m_premiumTierRewards[tier] : m_freeTierRewards[tier];
 
-		private LogicArrayList<int> GetClaimedRewards(bool premium)
-		{
-			return premium ? m_premiumRewards : m_freeRewards;
-		}
+		private LogicArrayList<int> GetClaimedRewards(bool premium) =>
+			premium ? m_premiumRewards : m_freeRewards;
 
-		public bool HasClaimedReward(int tier, bool premium)
-		{
-			return GetClaimedRewards(premium).IndexOf(tier) != -1;
-		}
+		public bool HasClaimedReward(int tier, bool premium) =>
+			GetClaimedRewards(premium).IndexOf(tier) != -1;
 
 		public bool HasUnlockedReward(int tier, bool premium)
 		{
@@ -486,11 +460,8 @@ namespace Supercell.Magic.Logic.Manager
 			return (!premium || b_premium) && m_tierScores[tier] <= i_score;
 		}
 
-		public bool CanClaimReward(int tier, bool premium, bool alternative)
-		{
-			return !HasClaimedReward(tier, premium) && HasUnlockedReward(tier, premium) && GetReward(tier, premium) != null &&
-				   IsRewardClaimable(GetReward(tier, premium), alternative);
-		}
+		public bool CanClaimReward(int tier, bool premium, bool alternative) =>
+			!HasClaimedReward(tier, premium) && HasUnlockedReward(tier, premium) && GetReward(tier, premium) != null && IsRewardClaimable(GetReward(tier, premium), alternative);
 
 		/// <param name="alternative">Takes gems for the part that does not fit.</param>
 		private bool IsRewardClaimable(LogicDataSlot reward, bool alternative)
@@ -532,16 +503,12 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private static bool HasGemAlternative(LogicData data)
-		{
-			return data.GetDataType() == LogicDataType.BOOSTER || data.GetDataType() == LogicDataType.RESOURCE;
-		}
+		private static bool HasGemAlternative(LogicData data) =>
+			data.GetDataType() == LogicDataType.BOOSTER || data.GetDataType() == LogicDataType.RESOURCE;
 
 		/// <summary>The Builder Base needs its second hall before it can store something.</summary>
-		private bool CanStoreResource(LogicResourceData data)
-		{
-			return data.GetVillageType() != 1 || m_avatar.GetVillage2TownHallLevel() >= 1;
-		}
+		private bool CanStoreResource(LogicResourceData data) =>
+			data.GetVillageType() != 1 || m_avatar.GetVillage2TownHallLevel() >= 1;
 
 		/// <summary>The part of a reward that the town hall of the start of the event gets, in percent.</summary>
 		private int GetRewardScaleFactor(LogicData data)
@@ -557,10 +524,8 @@ namespace Supercell.Magic.Logic.Manager
 				: LogicDataTables.GetTownHallLevel(i_eventStartTHLevel).GetResourceScalingPercentage();
 		}
 
-		private int GetScaledCount(LogicDataSlot reward)
-		{
-			return GetRewardScaleFactor(reward.GetData()) * reward.GetCount() / 100;
-		}
+		private int GetScaledCount(LogicDataSlot reward) =>
+			GetRewardScaleFactor(reward.GetData()) * reward.GetCount() / 100;
 
 		/// <summary>The part of a reward that the player has room for.</summary>
 		private int GetFittingCount(LogicDataSlot reward)
@@ -769,10 +734,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public bool HasClaimedAllExtraTokens()
-		{
-			return i_extraTokensClaimed >= m_extraTokenResourceCosts.Size();
-		}
+		public bool HasClaimedAllExtraTokens() =>
+			i_extraTokensClaimed >= m_extraTokenResourceCosts.Size();
 
 		/// <summary>The event resource above the last tier pays for more tokens.</summary>
 		public bool CanClaimExtraTokens()
@@ -929,12 +892,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>The super troop that the player claimed on the track trains faster.</summary>
-		public int ScaleTrainingTime(LogicCombatItemData data, int trainingTime)
-		{
-			return IsEventTrackActive() && m_activeEvent.IsFreeSuperLicenceGrantedForCombatItem(data, m_level)
-				? (100 - m_activeEvent.GetFreeSuperTroopTrainingBoostPct()) * trainingTime / 100
-				: trainingTime;
-		}
+		public int ScaleTrainingTime(LogicCombatItemData data, int trainingTime) =>
+			IsEventTrackActive() && m_activeEvent.IsFreeSuperLicenceGrantedForCombatItem(data, m_level) ? (100 - m_activeEvent.GetFreeSuperTroopTrainingBoostPct()) * trainingTime / 100 : trainingTime;
 
 		/// <summary>The event resource that comes by itself, up to a maximum. A player who never collected it finds the maximum.</summary>
 		private int GetPassiveEventResourceAvailableForCollecting(long timestamp)
@@ -957,10 +916,8 @@ namespace Supercell.Magic.Logic.Manager
 			return resourceCount < maxResource ? (int)resourceCount : maxResource;
 		}
 
-		public bool CanCollectPassiveEventResource()
-		{
-			return m_avatar != null && GetPassiveEventResourceAvailableForCollecting(GetCurrentTime()) > 0;
-		}
+		public bool CanCollectPassiveEventResource() =>
+			m_avatar != null && GetPassiveEventResourceAvailableForCollecting(GetCurrentTime()) > 0;
 
 		public int CollectPassiveEventResource()
 		{

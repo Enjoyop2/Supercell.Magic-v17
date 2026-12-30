@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_type);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_VILLAGER_APPRENTICE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_VILLAGER_APPRENTICE;
 
 		public override void Destruct()
 		{

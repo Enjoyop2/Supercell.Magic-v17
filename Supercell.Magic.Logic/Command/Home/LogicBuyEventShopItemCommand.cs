@@ -12,8 +12,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int SOURCE_EVENT_SHOP = 4;
 
-		private int i_itemIndex;
-		private int i_eventId;
+		private int
+			i_itemIndex,
+			i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_eventId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_EVENT_SHOP_ITEM;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_EVENT_SHOP_ITEM;
 
 		public override int Execute(LogicLevel level)
 		{

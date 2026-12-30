@@ -91,9 +91,7 @@ namespace Supercell.Magic.Logic.Battle
 			commandArray.Add(commandObject);
 		}
 
-		public LogicJSONObject GetJson()
-		{
-			return m_replayObject;
-		}
+		public LogicJSONObject GetJson() =>
+			m_replayObject;
 	}
 }

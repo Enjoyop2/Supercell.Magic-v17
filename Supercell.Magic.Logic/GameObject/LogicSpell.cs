@@ -14,21 +14,47 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicSpell : LogicGameObject
 	{
-		private int i_upgradeLevel;
-		private int i_deployEffect2Cooldown;
-		private int i_playEffectOffsetX;
-		private int i_playEffectOffsetY;
-		private int i_deployTime;
-		private int i_chargingTime;
-		private int i_hitTime;
-		private int i_chargingCount;
-		private int i_hitCount;
-		private int i_team;
-		private int i_duplicateHousingSpace;
-		private int i_duplicateCharacterOffset;
-		private int i_duplicateCharacterPositionOffset;
-		private int i_duplicateCharacterUpgradeLevel;
-		private int i_value380; // The stealth time that the last unit found for cloning had.
+		private bool
+			b_hitsCompleted,
+			b_deployed,
+			b_preDeployEffectPlayed,
+			b_allowDestruction,
+			b_value323,
+			b_value324,
+			b_value326,
+			b_value327,
+			b_value328,
+			b_value329;
+
+		private int
+			i_upgradeLevel,
+			i_deployEffect2Cooldown,
+			i_playEffectOffsetX,
+			i_playEffectOffsetY,
+			i_deployTime,
+			i_chargingTime,
+			i_hitTime,
+			i_chargingCount,
+			i_hitCount,
+			i_team,
+			i_duplicateHousingSpace,
+			i_duplicateCharacterOffset,
+			i_duplicateCharacterPositionOffset,
+			i_duplicateCharacterUpgradeLevel,
+			i_value380,
+			i_value396,
+			i_value400,
+			i_value404,
+			i_value408,
+			i_value412,
+			i_value416,
+			i_totalDamageBoostPercent,
+			i_value424,
+			i_value428,
+			i_value432,
+			i_value436,
+			i_value464,
+			i_value468;
 
 		private readonly LogicVector2 m_randomOffset;
 		private LogicCharacterData m_duplicateCharacterData;
@@ -39,31 +65,6 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicCharacter m_value440;
 		private LogicGameObject m_value448;
 		private LogicCharacterData m_value456;
-
-		private int i_value396;
-		private int i_value400;
-		private int i_value404;
-		private int i_value408;
-		private int i_value412; // The number of attacks on a district that the spell has seen after the one it was cast in.
-		private int i_value416; // The housing space that a recall spell can still take back.
-		private int i_totalDamageBoostPercent;
-		private int i_value424; // Housing of the dead ground units, in percent.
-		private int i_value428; // Housing of the dead ground units that has been used up by the units of the graveyard, in percent.
-		private int i_value432; // The same as i_value424 for air units.
-		private int i_value436; // The same as i_value428 for air units.
-		private int i_value464;
-		private int i_value468;
-
-		private bool b_hitsCompleted;
-		private bool b_deployed;
-		private bool b_preDeployEffectPlayed;
-		private bool b_allowDestruction;
-		private bool b_value323; // The spell is the area effect of a defensive building.
-		private bool b_value324;
-		private bool b_value326; // The spell comes from an earlier attack and has not been counted for this one.
-		private bool b_value327; // The first hit is done.
-		private bool b_value328;
-		private bool b_value329; // The chained spell has not been cast yet.
 
 		public LogicSpell(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -114,10 +115,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The only object that this spell affects, null when it affects everything in its radius.</summary>
-		public LogicGameObject GetValue448()
-		{
-			return m_value448;
-		}
+		public LogicGameObject GetValue448() =>
+			m_value448;
 
 		/// <summary>The clan castle troop that the spell brings.</summary>
 		public void SetValue456(LogicCombatItemData data, int upgLevel, int count)
@@ -127,15 +126,11 @@ namespace Supercell.Magic.Logic.GameObject
 			i_value468 = count;
 		}
 
-		public LogicSpellData GetSpellData()
-		{
-			return (LogicSpellData)m_data;
-		}
+		public LogicSpellData GetSpellData() =>
+			(LogicSpellData)m_data;
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.SPELL;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.SPELL;
 
 		public void InitAsDefensiveAoe()
 		{
@@ -143,10 +138,8 @@ namespace Supercell.Magic.Logic.GameObject
 			b_value324 = false;
 		}
 
-		public int GetUpgradeLevel()
-		{
-			return i_upgradeLevel;
-		}
+		public int GetUpgradeLevel() =>
+			i_upgradeLevel;
 
 		public void SetUpgradeLevel(int upgLevel)
 		{
@@ -923,15 +916,11 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override int GetMidX()
-		{
-			return GetX();
-		}
+		public override int GetMidX() =>
+			GetX();
 
-		public override int GetMidY()
-		{
-			return GetY();
-		}
+		public override int GetMidY() =>
+			GetY();
 
 		public void FindUnitsToClone()
 		{
@@ -1548,11 +1537,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>v17.360.13 LogicSpell::canPersist (0x100B2D154): whether the spell stays on the district for the next attack.</summary>
-		public bool CanPersist()
-		{
-			return i_value412 < GetSpellData().GetCapitalAttackCount() && GetSpellData().GetNumberOfHits(i_upgradeLevel) <= 0 && !b_hitsCompleted &&
-				   !b_value323 && b_allowDestruction;
-		}
+		public bool CanPersist() =>
+			i_value412 < GetSpellData().GetCapitalAttackCount() && GetSpellData().GetNumberOfHits(i_upgradeLevel) <= 0 && !b_hitsCompleted && !b_value323 && b_allowDestruction;
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
@@ -1931,29 +1917,21 @@ namespace Supercell.Magic.Logic.GameObject
 				   i_value428 + unitHousing + i_value436 <= 100 * data.GetGraveyardHousing(i_upgradeLevel);
 		}
 
-		public bool GetHitsCompleted()
-		{
-			return b_hitsCompleted;
-		}
+		public bool GetHitsCompleted() =>
+			b_hitsCompleted;
 
-		public bool IsDeployed()
-		{
-			return b_deployed;
-		}
+		public bool IsDeployed() =>
+			b_deployed;
 
-		public int GetTeam()
-		{
-			return i_team;
-		}
+		public int GetTeam() =>
+			i_team;
 
 		public void SetTeam(int team)
 		{
 			i_team = team;
 		}
 
-		public override bool IsStaticObject()
-		{
-			return false;
-		}
+		public override bool IsStaticObject() =>
+			false;
 	}
 }

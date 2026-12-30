@@ -11,10 +11,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicMoveBuildingCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_stage;
-		private int i_gameObjectId;
+		private int
+			i_x,
+			i_y,
+			i_stage,
+			i_gameObjectId;
 
 		public LogicMoveBuildingCommand()
 		{
@@ -48,10 +49,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_y);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MOVE_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MOVE_BUILDING;
 
 		public override void Destruct()
 		{

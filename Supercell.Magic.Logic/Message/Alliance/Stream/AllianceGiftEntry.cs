@@ -8,8 +8,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class AllianceGiftEntry : StreamEntry
 	{
-		private int i_itemsLeft;
-		private int i_giftSize;
+		private int
+			i_itemsLeft,
+			i_giftSize;
+
 		private LogicArrayList<LogicLong> m_value104;
 
 		public override void Decode(ByteStream stream)
@@ -70,50 +72,38 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value104 = null;
 		}
 
-		public int GetItemsLeft()
-		{
-			return i_itemsLeft;
-		}
+		public int GetItemsLeft() =>
+			i_itemsLeft;
 
 		public void SetItemsLeft(int value)
 		{
 			i_itemsLeft = value;
 		}
 
-		public int GetGiftSize()
-		{
-			return i_giftSize;
-		}
+		public int GetGiftSize() =>
+			i_giftSize;
 
 		public void SetGiftSize(int value)
 		{
 			i_giftSize = value;
 		}
 
-		public LogicArrayList<LogicLong> GetValue104()
-		{
-			return m_value104;
-		}
+		public LogicArrayList<LogicLong> GetValue104() =>
+			m_value104;
 
 		public void SetValue104(LogicArrayList<LogicLong> value)
 		{
 			m_value104 = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.ALLIANCE_GIFT;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.ALLIANCE_GIFT;
 
-		public bool GetCanPlayerCollect(LogicLong avatarId)
-		{
-			return avatarId != null && !LogicLong.Equals(GetSenderAvatarId(), avatarId) && !HasPlayerCollected(avatarId);
-		}
+		public bool GetCanPlayerCollect(LogicLong avatarId) =>
+			avatarId != null && !LogicLong.Equals(GetSenderAvatarId(), avatarId) && !HasPlayerCollected(avatarId);
 
 		public bool HasPlayerCollected(LogicLong avatarId)
 		{

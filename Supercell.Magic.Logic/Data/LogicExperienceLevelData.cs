@@ -17,14 +17,10 @@ namespace Supercell.Magic.Logic.Data
 			i_expPoints = GetIntegerValue("ExpPoints", 0);
 		}
 
-		public int GetMaxExpPoints()
-		{
-			return i_expPoints;
-		}
+		public int GetMaxExpPoints() =>
+			i_expPoints;
 
-		public static int GetLevelCap()
-		{
-			return LogicDataTables.GetTable(LogicDataType.EXPERIENCE_LEVEL).GetItemCount();
-		}
+		public static int GetLevelCap() =>
+			LogicDataTables.GetTable(LogicDataType.EXPERIENCE_LEVEL).GetItemCount();
 	}
 }

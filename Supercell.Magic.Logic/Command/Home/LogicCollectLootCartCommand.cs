@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteLong(m_collectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COLLECT_LOOT_CART;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COLLECT_LOOT_CART;
 
 		public override void Destruct()
 		{

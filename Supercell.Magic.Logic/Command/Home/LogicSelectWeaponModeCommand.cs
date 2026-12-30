@@ -7,10 +7,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a spell tower another one of its weapons in one layout.</summary>
 	public sealed class LogicSelectWeaponModeCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_layout;
-		private int i_weaponMode;
 		private bool b_draftMode;
+
+		private int
+			i_gameObjectId,
+			i_layout,
+			i_weaponMode;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_WEAPON_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_WEAPON_MODE;
 
 		public override int Execute(LogicLevel level)
 		{

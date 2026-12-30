@@ -7,10 +7,11 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarTargeting
 	{
-		private int i_minTownHallLevel;
-		private int i_maxTownHallLevel;
-		private int i_minGemsLevel;
-		private int i_maxGemsLevel;
+		private int
+			i_minTownHallLevel,
+			i_maxTownHallLevel,
+			i_minGemsLevel,
+			i_maxGemsLevel;
 
 		public LogicCalendarTargeting(LogicJSONObject jsonObject)
 		{

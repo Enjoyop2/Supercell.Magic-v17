@@ -4,9 +4,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class CapitalLeagueChangedStreamEntry : StreamEntry
 	{
-		private int i_value100;
-		private int i_value104;
-		private int i_value96;
+		private int
+			i_value100,
+			i_value104,
+			i_value96;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -35,14 +36,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_value96 = 0;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.CAPITAL_LEAGUE_CHANGED;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.CAPITAL_LEAGUE_CHANGED;
 	}
 }

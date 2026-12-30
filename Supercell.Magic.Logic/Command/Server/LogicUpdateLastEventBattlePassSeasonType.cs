@@ -45,9 +45,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_LAST_EVENT_BATTLE_PASS_SEASON_TYPE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_LAST_EVENT_BATTLE_PASS_SEASON_TYPE;
 	}
 }

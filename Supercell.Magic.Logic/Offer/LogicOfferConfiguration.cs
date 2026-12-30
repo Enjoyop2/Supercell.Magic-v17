@@ -6,29 +6,32 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>What a shop offer holds and who can buy it when. It comes from a calendar event or from a gem bundle.</summary>
 	public class LogicOfferConfiguration
 	{
+		private readonly bool
+			m_availableFrontPage,
+			m_availableTreasurePage,
+			m_availableCosmeticsPage,
+			m_personallyTargeted,
+			m_timed,
+			m_enabled,
+			m_gemShopOffer,
+			m_scidExclusive;
+
+		private readonly int
+			m_startTime,
+			m_endTime,
+			m_availableSeconds,
+			m_uid,
+			m_impressionId = 1,
+			m_townHallLimitMin,
+			m_townHallLimitMax,
+			m_amountCanBePurchased,
+			m_linkedPackageId,
+			m_villageType;
+
 		private readonly LogicDeliverableBundle m_deliverableBundle;
 		private readonly LogicBillingPackageData m_billingPackageData;
 
-		private readonly bool m_availableFrontPage;
-		private readonly bool m_availableTreasurePage;
-		private readonly bool m_availableCosmeticsPage;
-		private readonly bool m_personallyTargeted;
 		private readonly LogicBillingPackageData m_replaceBillingPackage;
-		private readonly bool m_timed;
-		private readonly bool m_enabled;
-		private readonly bool m_gemShopOffer;
-		private readonly bool m_scidExclusive;
-
-		private readonly int m_startTime;
-		private readonly int m_endTime;
-		private readonly int m_availableSeconds;
-		private readonly int m_uid;
-		private readonly int m_impressionId = 1;
-		private readonly int m_townHallLimitMin;
-		private readonly int m_townHallLimitMax;
-		private readonly int m_amountCanBePurchased;
-		private readonly int m_linkedPackageId;
-		private readonly int m_villageType;
 
 		public LogicOfferConfiguration(LogicCalendarEventOffer calendarEvent, int storeGroup)
 		{
@@ -71,17 +74,13 @@ namespace Supercell.Magic.Logic.Offer
 			m_villageType = data.GetVillageType();
 		}
 
-		public static int ChronosIdToUid(int id)
-		{
-			return -id;
-		}
+		public static int ChronosIdToUid(int id) =>
+			-id;
 
 		public static int ToOriginalId(int uid) => uid < 0 ? -uid : uid;
 
-		public static bool IsChronosOfferUid(int uid)
-		{
-			return uid < 0;
-		}
+		public static bool IsChronosOfferUid(int uid) =>
+			uid < 0;
 
 		public bool IsAvailableAtTownHall(int townHallLevel, int townHallLevelVillage2)
 		{
@@ -91,15 +90,11 @@ namespace Supercell.Magic.Logic.Offer
 				   (m_townHallLimitMax == 0 || level <= m_townHallLimitMax);
 		}
 
-		public LogicDeliverableBundle GetDeliverableBundle()
-		{
-			return m_deliverableBundle;
-		}
+		public LogicDeliverableBundle GetDeliverableBundle() =>
+			m_deliverableBundle;
 
-		public LogicBillingPackageData GetBillingPackage()
-		{
-			return m_billingPackageData;
-		}
+		public LogicBillingPackageData GetBillingPackage() =>
+			m_billingPackageData;
 
 		public bool IsAvailableFrontPage() => m_availableFrontPage;
 		public bool IsAvailableTreasurePage() => m_availableTreasurePage;
@@ -108,61 +103,39 @@ namespace Supercell.Magic.Logic.Offer
 		public int GetVillageType() => m_villageType;
 		public LogicBillingPackageData GetReplaceBillingPackage() => m_replaceBillingPackage;
 
-		public bool IsTimed()
-		{
-			return m_timed;
-		}
+		public bool IsTimed() =>
+			m_timed;
 
-		public bool IsEnabled()
-		{
-			return m_enabled;
-		}
+		public bool IsEnabled() =>
+			m_enabled;
 
-		public bool IsGemShopOffer()
-		{
-			return m_gemShopOffer;
-		}
+		public bool IsGemShopOffer() =>
+			m_gemShopOffer;
 
 		/// <summary>The offer is sold in the web store only.</summary>
-		public bool IsScidExclusive()
-		{
-			return m_scidExclusive;
-		}
+		public bool IsScidExclusive() =>
+			m_scidExclusive;
 
-		public int GetStartTime()
-		{
-			return m_startTime;
-		}
+		public int GetStartTime() =>
+			m_startTime;
 
-		public int GetEndTime()
-		{
-			return m_endTime;
-		}
+		public int GetEndTime() =>
+			m_endTime;
 
 		/// <summary>How long the offer stays after the player first could buy it; 0 for an offer with its own start and end.</summary>
-		public int GetAvailableSeconds()
-		{
-			return m_availableSeconds;
-		}
+		public int GetAvailableSeconds() =>
+			m_availableSeconds;
 
-		public int GetUid()
-		{
-			return m_uid;
-		}
+		public int GetUid() =>
+			m_uid;
 
-		public int GetImpressionId()
-		{
-			return m_impressionId;
-		}
+		public int GetImpressionId() =>
+			m_impressionId;
 
-		public int GetAmountCanBePurchased()
-		{
-			return m_amountCanBePurchased;
-		}
+		public int GetAmountCanBePurchased() =>
+			m_amountCanBePurchased;
 
-		public int GetLinkedPackageId()
-		{
-			return m_linkedPackageId;
-		}
+		public int GetLinkedPackageId() =>
+			m_linkedPackageId;
 	}
 }

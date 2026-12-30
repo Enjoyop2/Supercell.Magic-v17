@@ -9,14 +9,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidSummaryEntry (0x100d4240c / 0x100d425cc).</summary>
 	public sealed class CapitalRaidSummaryEntry
 	{
+		private int
+			i_value52,
+			i_value48;
+
 		private LogicArrayList<CapitalRaidDistrictSummaryEntry> m_value40;
 		private LogicLong m_value24;
 		private CapitalRaidAllianceEntry m_value32;
-		private int i_value52;
 		private LogicLong m_value8;
 		private CapitalRaidAllianceEntry m_value16;
 		private LogicLong m_value0;
-		private int i_value48;
 
 		public LogicArrayList<CapitalRaidDistrictSummaryEntry> GetValue40() => m_value40;
 

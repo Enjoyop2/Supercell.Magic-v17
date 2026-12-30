@@ -7,9 +7,7 @@ namespace Supercell.Magic.Logic.Offer
 		{
 		}
 
-		public override int GetDeliveryEntryType()
-		{
-			return 5;
-		}
+		public override int GetDeliveryEntryType() =>
+			5;
 	}
 }

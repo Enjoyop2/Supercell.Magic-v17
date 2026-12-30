@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Friend
 			m_stream.WriteLong(m_avatarId);
 		}
 
-		public override short GetMessageType()
-		{
-			return StartFriendLiveSpectateMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			StartFriendLiveSpectateMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 26;
-		}
+		public override int GetServiceNodeType() =>
+			26;
 
 		public override void Destruct()
 		{
@@ -48,10 +44,8 @@ namespace Supercell.Magic.Logic.Message.Friend
 			m_avatarId = null;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{

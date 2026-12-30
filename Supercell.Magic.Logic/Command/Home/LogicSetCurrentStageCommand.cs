@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_stage);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_CURRENT_STAGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_CURRENT_STAGE;
 
 		public override void Destruct()
 		{

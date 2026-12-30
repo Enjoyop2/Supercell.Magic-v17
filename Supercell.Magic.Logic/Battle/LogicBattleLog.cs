@@ -15,6 +15,50 @@ namespace Supercell.Magic.Logic.Battle
 {
 	public class LogicBattleLog
 	{
+		private bool
+			b_battleStarted,
+			b_battleEnded,
+			b_townhallDestroyed,
+			b_startTownHallDestroyed,
+			b_allianceUsed,
+			b_maxOutArmyUsed,
+			b_heroPotionUsed,
+			b_legendaryMatch;
+
+		private int
+			i_battleTime,
+			i_prepTime,
+			i_tacticalViewTime,
+			i_villageType,
+			i_stage,
+			i_battleModifier,
+			i_boostedEventTroop,
+			i_attackerBuilderHallLevel,
+			i_defenderBuilderHallLevel,
+			i_attackerStars,
+			i_attackerScore,
+			i_defenderScore,
+			i_deployedHousingSpace,
+			i_destructionPercentage,
+			i_startDestructionPercentage,
+			i_startStars,
+			i_totalDefenseBonus,
+			i_capitalAttackBonus,
+			i_originalAttackerScore,
+			i_originalDefenderScore,
+			i_attackerAllianceBadgeId,
+			i_defenderAllianceBadgeId,
+			i_armyDeploymentPercentage,
+			i_lootMultiplierByTownHallDiff,
+			m_attackerAllianceLevel = -1,
+			m_defenderAllianceLevel = -1;
+
+		private string
+			m_attackerAllianceName = string.Empty,
+			m_defenderAllianceName = string.Empty,
+			m_attackerName = string.Empty,
+			m_defenderName = string.Empty;
+
 		private LogicLevel m_level;
 		private LogicLong m_attackerHomeId = new LogicLong();
 		private LogicLong m_defenderHomeId = new LogicLong();
@@ -40,47 +84,6 @@ namespace Supercell.Magic.Logic.Battle
 
 		private LogicUnitSlot m_value456; // the first siege machine of the attack
 
-		private int i_battleTime;
-		private int i_prepTime;
-		private int i_tacticalViewTime;
-		private int i_villageType;
-		private int i_stage;
-		private int i_battleModifier; // global ID, 0 without one
-		private int i_boostedEventTroop; // global ID
-		private int i_attackerBuilderHallLevel;
-		private int i_defenderBuilderHallLevel;
-		private int i_attackerStars;
-		private int i_attackerScore;
-		private int i_defenderScore;
-		private int i_deployedHousingSpace;
-		private int i_destructionPercentage;
-		private int i_startDestructionPercentage;
-		private int i_startStars;
-		private int i_totalDefenseBonus;
-		private int i_capitalAttackBonus;
-		private int i_originalAttackerScore;
-		private int i_originalDefenderScore;
-		private int i_attackerAllianceBadgeId;
-		private int i_defenderAllianceBadgeId;
-		private int i_armyDeploymentPercentage;
-		private int i_lootMultiplierByTownHallDiff;
-		private int m_attackerAllianceLevel = -1;
-		private int m_defenderAllianceLevel = -1;
-
-		private string m_attackerAllianceName = string.Empty;
-		private string m_defenderAllianceName = string.Empty;
-		private string m_attackerName = string.Empty;
-		private string m_defenderName = string.Empty;
-
-		private bool b_battleStarted;
-		private bool b_battleEnded;
-		private bool b_townhallDestroyed;
-		private bool b_startTownHallDestroyed;
-		private bool b_allianceUsed;
-		private bool b_maxOutArmyUsed;
-		private bool b_heroPotionUsed;
-		private bool b_legendaryMatch;
-
 		public LogicBattleLog(LogicLevel level)
 		{
 			m_level = level;
@@ -99,30 +102,24 @@ namespace Supercell.Magic.Logic.Battle
 			m_defenderAllianceId = null;
 		}
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
 		public void SetVillageType(int value)
 		{
 			i_villageType = value;
 		}
 
-		public int GetStage()
-		{
-			return i_stage;
-		}
+		public int GetStage() =>
+			i_stage;
 
 		public void SetStage(int stage)
 		{
 			i_stage = stage;
 		}
 
-		public int GetBattleModifier()
-		{
-			return i_battleModifier;
-		}
+		public int GetBattleModifier() =>
+			i_battleModifier;
 
 		public void SetBattleModifier(int globalId)
 		{
@@ -130,10 +127,8 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <returns>the first siege machine of the attack, null without one</returns>
-		public LogicUnitSlot GetValue456()
-		{
-			return m_value456;
-		}
+		public LogicUnitSlot GetValue456() =>
+			m_value456;
 
 		public void SetMaxOutArmyUsed(bool used)
 		{
@@ -187,40 +182,30 @@ namespace Supercell.Magic.Logic.Battle
 			m_seasonalModules.AddAll(modules);
 		}
 
-		public int GetStars()
-		{
-			return (i_destructionPercentage >= 50 ? 1 : 0) + (i_destructionPercentage == 100 ? 1 : 0) + (b_townhallDestroyed ? 1 : 0);
-		}
+		public int GetStars() =>
+			(i_destructionPercentage >= 50 ? 1 : 0) + (i_destructionPercentage == 100 ? 1 : 0) + (b_townhallDestroyed ? 1 : 0);
 
-		public bool GetTownHallDestroyed()
-		{
-			return b_townhallDestroyed;
-		}
+		public bool GetTownHallDestroyed() =>
+			b_townhallDestroyed;
 
-		public int GetCapitalAttackBonus()
-		{
-			return i_capitalAttackBonus;
-		}
+		public int GetCapitalAttackBonus() =>
+			i_capitalAttackBonus;
 
 		public void SetCapitalAttackBonus(int count)
 		{
 			i_capitalAttackBonus = count;
 		}
 
-		public int GetStartStars()
-		{
-			return i_startStars;
-		}
+		public int GetStartStars() =>
+			i_startStars;
 
 		public void SetStartStars(int stars)
 		{
 			i_startStars = stars;
 		}
 
-		public int GetStartDestructionPercentage()
-		{
-			return i_startDestructionPercentage;
-		}
+		public int GetStartDestructionPercentage() =>
+			i_startDestructionPercentage;
 
 		public void SetStartDestructionPercentage(int percentage)
 		{
@@ -238,28 +223,20 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <summary>v17.360.13 LogicBattleLog::getStolenResource (0x1007829E4)</summary>
-		public int GetStolenResource(LogicResourceData data)
-		{
-			return LogicDataSlot.GetCount(m_stolenResources, data);
-		}
+		public int GetStolenResource(LogicResourceData data) =>
+			LogicDataSlot.GetCount(m_stolenResources, data);
 
 		/// <summary>v17.360.13 LogicBattleLog::getExtraStolenResource (0x100782D7C)</summary>
-		public int GetExtraStolenResource(LogicResourceData data)
-		{
-			return LogicDataSlot.GetCount(m_extraStolenResources, data);
-		}
+		public int GetExtraStolenResource(LogicResourceData data) =>
+			LogicDataSlot.GetCount(m_extraStolenResources, data);
 
 		/// <summary>v17.360.13 LogicBattleLog::getTotalResources (0x1007829EC)</summary>
-		public int GetTotalResources(LogicResourceData data)
-		{
-			return m_totalResources[data.GetInstanceID()].GetCount();
-		}
+		public int GetTotalResources(LogicResourceData data) =>
+			m_totalResources[data.GetInstanceID()].GetCount();
 
 		/// <summary>What can still be stolen. v17.360.13 LogicBattleLog::getAvailableResourcesForHUD (0x100782990)</summary>
-		public int GetAvailableResourcesForHUD(LogicResourceData data)
-		{
-			return LogicMath.Max(GetTotalResources(data) - GetStolenResource(data), 0);
-		}
+		public int GetAvailableResourcesForHUD(LogicResourceData data) =>
+			LogicMath.Max(GetTotalResources(data) - GetStolenResource(data), 0);
 
 		/// <summary>v17.360.13 LogicBattleLog::increaseStolenResourceCount (0x100781020)</summary>
 		public void IncreaseStolenResourceCount(LogicResourceData data, int count, int extraCount)
@@ -273,26 +250,18 @@ namespace Supercell.Magic.Logic.Battle
 			LogicDataSlot.AddCount(m_stolenResources, data, count);
 		}
 
-		public LogicArrayList<LogicDataSlot> GetCastedSpells()
-		{
-			return m_castedSpellCount;
-		}
+		public LogicArrayList<LogicDataSlot> GetCastedSpells() =>
+			m_castedSpellCount;
 
-		public LogicArrayList<LogicDataSlot> GetCastedUnits()
-		{
-			return m_castedUnitCount;
-		}
+		public LogicArrayList<LogicDataSlot> GetCastedUnits() =>
+			m_castedUnitCount;
 
-		public LogicArrayList<LogicUnitSlot> GetCastedAllianceUnits()
-		{
-			return m_castedAllianceUnitCount;
-		}
+		public LogicArrayList<LogicUnitSlot> GetCastedAllianceUnits() =>
+			m_castedAllianceUnitCount;
 
 		/// <summary>v17.360.13 LogicBattleLog::getCombatCost (0x100781014)</summary>
-		public int GetCombatCost(LogicResourceData data)
-		{
-			return LogicDataSlot.GetCount(m_costCount, data);
-		}
+		public int GetCombatCost(LogicResourceData data) =>
+			LogicDataSlot.GetCount(m_costCount, data);
 
 		/// <summary>v17.360.13 LogicBattleLog::forceBattleStarted (0x100782A3C)</summary>
 		public void ForceBattleStarted()
@@ -332,11 +301,8 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <summary>v17.360.13 LogicBattleLog::hasDeployedUnitsOrSpells (0x100782350)</summary>
-		public bool HasDeployedUnitsOrSpells()
-		{
-			return m_castedUnitCount.Size() > 0 || m_castedSpellCount.Size() > 0 || m_castedAllianceUnitCount.Size() > 0 ||
-				   m_castedAllianceSpellCount.Size() > 0;
-		}
+		public bool HasDeployedUnitsOrSpells() =>
+			m_castedUnitCount.Size() > 0 || m_castedSpellCount.Size() > 0 || m_castedAllianceUnitCount.Size() > 0 || m_castedAllianceSpellCount.Size() > 0;
 
 		/// <summary>The attacker used this unit, their own one or one of the clan.</summary>
 		public bool IsDeployed(LogicData data)
@@ -357,10 +323,8 @@ namespace Supercell.Magic.Logic.Battle
 			return false;
 		}
 
-		public bool GetBattleEnded()
-		{
-			return b_battleEnded;
-		}
+		public bool GetBattleEnded() =>
+			b_battleEnded;
 
 		public void SetBattleEnded(int battleTime)
 		{
@@ -372,10 +336,8 @@ namespace Supercell.Magic.Logic.Battle
 		internal int GetBattleTime() => i_battleTime;
 		internal int GetPrepTime() => i_prepTime;
 
-		public int GetTacticalViewTime()
-		{
-			return i_tacticalViewTime;
-		}
+		public int GetTacticalViewTime() =>
+			i_tacticalViewTime;
 
 		public void SetTacticalViewTime(int value)
 		{
@@ -392,10 +354,8 @@ namespace Supercell.Magic.Logic.Battle
 			m_attackerHomeId = homeId;
 		}
 
-		public LogicLong GetDefenderHomeId()
-		{
-			return m_defenderHomeId;
-		}
+		public LogicLong GetDefenderHomeId() =>
+			m_defenderHomeId;
 
 		public void SetDefenderHomeId(LogicLong homeId)
 		{
@@ -484,10 +444,8 @@ namespace Supercell.Magic.Logic.Battle
 			b_allianceUsed = true;
 		}
 
-		public bool IsAllianceUsed()
-		{
-			return b_allianceUsed;
-		}
+		public bool IsAllianceUsed() =>
+			b_allianceUsed;
 
 		/// <summary>v17.360.13 LogicBattleLog::calculateAvailableResources (0x10078239C)</summary>
 		public void CalculateAvailableResources(LogicLevel level, int matchType)
@@ -721,10 +679,8 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <summary>v17.360.13 LogicBattleLog::getSkin (0x10078191C)</summary>
-		public LogicSkinData GetSkin(LogicCharacterData characterData)
-		{
-			return (LogicSkinData)LogicDataTables.GetDataById(LogicDataSlot.GetCount(m_skins, characterData), LogicDataType.SKIN);
-		}
+		public LogicSkinData GetSkin(LogicCharacterData characterData) =>
+			(LogicSkinData)LogicDataTables.GetDataById(LogicDataSlot.GetCount(m_skins, characterData), LogicDataType.SKIN);
 
 		/// <summary>The same list keeps which items a hero has and which level an item has. v17.360.13 LogicBattleLog::addCharacterItem (0x100781940)</summary>
 		public void AddCharacterItem(LogicCharacterData characterData, LogicCharacterItemData itemData, int upgLevel)
@@ -734,16 +690,12 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <summary>v17.360.13 LogicBattleLog::getCharacterItem (0x100781AA4)</summary>
-		public LogicCharacterItemData GetCharacterItem(LogicCharacterData characterData, int index)
-		{
-			return (LogicCharacterItemData)LogicDataTables.GetDataById(LogicDataSlot.GetCount(m_characterItems, characterData, index), LogicDataType.CHARACTER_ITEM);
-		}
+		public LogicCharacterItemData GetCharacterItem(LogicCharacterData characterData, int index) =>
+			(LogicCharacterItemData)LogicDataTables.GetDataById(LogicDataSlot.GetCount(m_characterItems, characterData, index), LogicDataType.CHARACTER_ITEM);
 
 		/// <summary>v17.360.13 LogicBattleLog::getCharacterItemLevel (0x100781AC4)</summary>
-		public int GetCharacterItemLevel(LogicCharacterItemData itemData)
-		{
-			return LogicDataSlot.GetCount(m_characterItems, itemData);
-		}
+		public int GetCharacterItemLevel(LogicCharacterItemData itemData) =>
+			LogicDataSlot.GetCount(m_characterItems, itemData);
 
 		/// <summary>v17.360.13 LogicBattleLog::incrementDestroyedBuildingCount (0x100782B20)</summary>
 		public void IncrementDestroyedBuildingCount(LogicBuilding building, int upgLevel)
@@ -802,16 +754,12 @@ namespace Supercell.Magic.Logic.Battle
 		}
 
 		/// <summary>v17.360.13 LogicBattleLog::getCombatItemLevel (0x100782DBC)</summary>
-		public int GetCombatItemLevel(LogicData data)
-		{
-			return LogicDataSlot.GetCount(m_unitLevelCount, data);
-		}
+		public int GetCombatItemLevel(LogicData data) =>
+			LogicDataSlot.GetCount(m_unitLevelCount, data);
 
 		/// <summary>v17.360.13 LogicBattleLog::getDeployedUnitCountByData (0x100782DA8)</summary>
-		public int GetDeployedUnitCountByData(LogicCharacterData data)
-		{
-			return LogicDataSlot.GetCount(m_castedUnitCount, data);
-		}
+		public int GetDeployedUnitCountByData(LogicCharacterData data) =>
+			LogicDataSlot.GetCount(m_castedUnitCount, data);
 
 		/// <summary>v17.360.13 LogicBattleLog::getDeployedUnitCount (0x100782DC8)</summary>
 		public int GetDeployedUnitCount()
@@ -845,25 +793,17 @@ namespace Supercell.Magic.Logic.Battle
 			return b_maxOutArmyUsed;
 		}
 
-		public int GetDestructionPercentage()
-		{
-			return i_destructionPercentage;
-		}
+		public int GetDestructionPercentage() =>
+			i_destructionPercentage;
 
-		public int GetDeployedHousingSpace()
-		{
-			return i_deployedHousingSpace;
-		}
+		public int GetDeployedHousingSpace() =>
+			i_deployedHousingSpace;
 
-		public int GetArmyDeploymentPercentage()
-		{
-			return i_armyDeploymentPercentage;
-		}
+		public int GetArmyDeploymentPercentage() =>
+			i_armyDeploymentPercentage;
 
-		public LogicArrayList<LogicDataSlot> GetStolenResources()
-		{
-			return m_stolenResources;
-		}
+		public LogicArrayList<LogicDataSlot> GetStolenResources() =>
+			m_stolenResources;
 
 		public void SetDestructionPercentage(int percentage)
 		{
@@ -877,19 +817,11 @@ namespace Supercell.Magic.Logic.Battle
 			}
 		}
 
-		public LogicJSONObject GenerateDefenderJSON()
-		{
-			return GenerateBattleLogJSON(m_attackerHomeId, m_attackerAllianceId, i_attackerAllianceBadgeId, m_attackerAllianceName,
-											  i_defenderAllianceBadgeId, m_attackerAllianceLevel, m_defenderAllianceLevel,
-											  i_defenderBuilderHallLevel, i_attackerBuilderHallLevel);
-		}
+		public LogicJSONObject GenerateDefenderJSON() =>
+			GenerateBattleLogJSON(m_attackerHomeId, m_attackerAllianceId, i_attackerAllianceBadgeId, m_attackerAllianceName, i_defenderAllianceBadgeId, m_attackerAllianceLevel, m_defenderAllianceLevel, i_defenderBuilderHallLevel, i_attackerBuilderHallLevel);
 
-		public LogicJSONObject GenerateAttackerJSON()
-		{
-			return GenerateBattleLogJSON(m_defenderHomeId, m_defenderAllianceId, i_defenderAllianceBadgeId, m_defenderAllianceName,
-											  i_attackerAllianceBadgeId, m_defenderAllianceLevel, m_attackerAllianceLevel,
-											  i_attackerBuilderHallLevel, i_defenderBuilderHallLevel);
-		}
+		public LogicJSONObject GenerateAttackerJSON() =>
+			GenerateBattleLogJSON(m_defenderHomeId, m_defenderAllianceId, i_defenderAllianceBadgeId, m_defenderAllianceName, i_attackerAllianceBadgeId, m_defenderAllianceLevel, m_attackerAllianceLevel, i_attackerBuilderHallLevel, i_defenderBuilderHallLevel);
 
 		public LogicJSONObject GenerateBattleLogJSON(LogicLong homeId, LogicLong allianceId, int allianceBadgeId, string allianceName, int allianceBadgeId2, int allianceExpLevel,
 													 int allianceExpLevel2, int builderHallLevel, int builderHallLevel2)

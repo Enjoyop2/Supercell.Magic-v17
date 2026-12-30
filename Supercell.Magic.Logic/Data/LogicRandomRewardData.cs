@@ -6,13 +6,16 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicRandomRewardData : LogicData
 	{
 		private int i_rewardType;
-		private string s_rewardId;
-		private string s_iconSWF;
 
-		private int[] ai_minAmounts;
-		private int[] ai_maxAmounts;
-		private int[] ai_requiredTownHallLevels;
-		private int[] ai_requiredBuilderHallLevels;
+		private string
+			s_rewardId,
+			s_iconSWF;
+
+		private int[]
+			ai_minAmounts,
+			ai_maxAmounts,
+			ai_requiredTownHallLevels,
+			ai_requiredBuilderHallLevels;
 
 		public LogicRandomRewardData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -68,44 +71,28 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The data type of the reward, or -1.</summary>
-		public int GetRewardType()
-		{
-			return i_rewardType;
-		}
+		public int GetRewardType() =>
+			i_rewardType;
 
-		public string GetRewardId()
-		{
-			return s_rewardId;
-		}
+		public string GetRewardId() =>
+			s_rewardId;
 
-		public string GetIconSWF()
-		{
-			return s_iconSWF;
-		}
+		public string GetIconSWF() =>
+			s_iconSWF;
 
-		public int GetLevelCount()
-		{
-			return ai_requiredTownHallLevels.Length;
-		}
+		public int GetLevelCount() =>
+			ai_requiredTownHallLevels.Length;
 
-		public int GetMinAmount(int index)
-		{
-			return ai_minAmounts[index];
-		}
+		public int GetMinAmount(int index) =>
+			ai_minAmounts[index];
 
-		public int GetMaxAmount(int index)
-		{
-			return ai_maxAmounts[index];
-		}
+		public int GetMaxAmount(int index) =>
+			ai_maxAmounts[index];
 
-		public int GetRequiredTownHallLevel(int index)
-		{
-			return ai_requiredTownHallLevels[index];
-		}
+		public int GetRequiredTownHallLevel(int index) =>
+			ai_requiredTownHallLevels[index];
 
-		public int GetRequiredBuilderHallLevel(int index)
-		{
-			return ai_requiredBuilderHallLevels[index];
-		}
+		public int GetRequiredBuilderHallLevel(int index) =>
+			ai_requiredBuilderHallLevels[index];
 	}
 }

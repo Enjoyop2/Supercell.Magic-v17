@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicLeagueNotificationsSeenCommand : LogicCommand
 	{
-		private int i_lastLeagueRank;
-		private int i_lastSeasonSeen;
+		private int
+			i_lastLeagueRank,
+			i_lastSeasonSeen;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -24,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.LEAGUE_NOTIFICATIONS_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.LEAGUE_NOTIFICATIONS_SEEN;
 
 		public override void Destruct()
 		{

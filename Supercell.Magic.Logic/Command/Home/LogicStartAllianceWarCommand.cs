@@ -50,11 +50,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		internal static bool HasTooManyPlayerIds(LogicArrayList<LogicLong> excludedPlayerIds, LogicArrayList<LogicLong> includedPlayerIds)
-		{
-			return excludedPlayerIds.Size() > LogicDataTables.GetGlobals().GetWarMaxExcludeMembers() ||
-				   includedPlayerIds.Size() > LogicStartAllianceWarCommand.MAX_PLAYER_IDS;
-		}
+		internal static bool HasTooManyPlayerIds(LogicArrayList<LogicLong> excludedPlayerIds, LogicArrayList<LogicLong> includedPlayerIds) =>
+			excludedPlayerIds.Size() > LogicDataTables.GetGlobals().GetWarMaxExcludeMembers() || includedPlayerIds.Size() > LogicStartAllianceWarCommand.MAX_PLAYER_IDS;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -72,10 +69,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicStartAllianceWarCommand.EncodePlayerIds(encoder, m_includedPlayerIds);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_ALLIANCE_WAR;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_ALLIANCE_WAR;
 
 		public override void Destruct()
 		{

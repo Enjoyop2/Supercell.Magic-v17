@@ -60,10 +60,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			ByteStreamHelper.WriteDataReference(encoder, m_characterData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRIGGER_UNIT_ABILITY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRIGGER_UNIT_ABILITY;
 
 		public override int Execute(LogicLevel level)
 		{

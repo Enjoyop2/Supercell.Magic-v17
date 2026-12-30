@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public class LogicAllianceGamesFinaliseAllianceScoreCommand : LogicCommand
 	{
 		private int i_gamesId;
+
 		private LogicLong m_allianceId;
 
 		public override void Decode(ByteStream stream)
@@ -52,9 +53,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_GAMES_FINALISE_ALLIANCE_SCORE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_GAMES_FINALISE_ALLIANCE_SCORE;
 	}
 }

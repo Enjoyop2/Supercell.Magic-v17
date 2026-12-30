@@ -45,10 +45,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEND_WAR_LEAGUE_BONUSES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEND_WAR_LEAGUE_BONUSES;
 
 		public override int Execute(LogicLevel level)
 		{

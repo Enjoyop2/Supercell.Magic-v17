@@ -8,9 +8,11 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The clan that the player helps in the event of the clan, as long as the event lasts.</summary>
 	public sealed class LogicAllianceEventProgressUpdateAvatarLockedAllianceCommand : LogicServerCommand
 	{
-		private long m_allianceId;
 		private bool b_locked;
+
 		private int i_eventId;
+
+		private long m_allianceId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -30,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_eventId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_EVENT_PROGRESS_UPDATE_AVATAR_LOCKED_ALLIANCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_EVENT_PROGRESS_UPDATE_AVATAR_LOCKED_ALLIANCE;
 
 		public override int Execute(LogicLevel level)
 		{

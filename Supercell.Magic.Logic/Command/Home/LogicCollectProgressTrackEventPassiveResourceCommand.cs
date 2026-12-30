@@ -23,9 +23,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COLLECT_PROGRESS_TRACK_EVENT_PASSIVE_RESOURCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COLLECT_PROGRESS_TRACK_EVENT_PASSIVE_RESOURCE;
 	}
 }

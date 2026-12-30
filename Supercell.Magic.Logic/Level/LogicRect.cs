@@ -4,10 +4,11 @@ namespace Supercell.Magic.Logic.Level
 {
 	public sealed class LogicRect
 	{
-		private readonly int m_startX;
-		private readonly int m_startY;
-		private readonly int m_endX;
-		private readonly int m_endY;
+		private readonly int
+			m_startX,
+			m_startY,
+			m_endX,
+			m_endY;
 
 		public LogicRect(int startX, int startY, int endX, int endY)
 		{
@@ -22,25 +23,17 @@ namespace Supercell.Magic.Logic.Level
 			// Destruct.
 		}
 
-		public int GetStartX()
-		{
-			return m_startX;
-		}
+		public int GetStartX() =>
+			m_startX;
 
-		public int GetStartY()
-		{
-			return m_startY;
-		}
+		public int GetStartY() =>
+			m_startY;
 
-		public int GetEndX()
-		{
-			return m_endX;
-		}
+		public int GetEndX() =>
+			m_endX;
 
-		public int GetEndY()
-		{
-			return m_endY;
-		}
+		public int GetEndY() =>
+			m_endY;
 
 		public bool IsInside(int x, int y)
 		{
@@ -109,10 +102,8 @@ namespace Supercell.Magic.Logic.Level
 			return true;
 		}
 
-		public static bool AreRectanglesIntersecting(int startX1, int startY1, int endX1, int endY1, int startX2, int startY2, int endX2, int endY2)
-		{
-			return endX2 >= startX1 && endY2 >= startY1 && endX1 >= startX2 && endY1 >= startY2;
-		}
+		public static bool AreRectanglesIntersecting(int startX1, int startY1, int endX1, int endY1, int startX2, int startY2, int endX2, int endY2) =>
+			endX2 >= startX1 && endY2 >= startY1 && endX1 >= startX2 && endY1 >= startY2;
 
 		/// <summary>The rectangle is given by one corner and the two corners next to it.</summary>
 		public static bool IsPointInsideRectangle(int x1, int y1, int x2, int y2, int x3, int y3, int x, int y)
@@ -131,9 +122,7 @@ namespace Supercell.Magic.Logic.Level
 				   side2 <= (x3 - x1) * (x3 - x1) + (y3 - y1) * (y3 - y1);
 		}
 
-		public static bool IsPointInsideRectangle(int startX, int startY, int endX, int endY, int x, int y)
-		{
-			return x >= startX && y >= startY && x <= endX && y <= endY;
-		}
+		public static bool IsPointInsideRectangle(int startX, int startY, int endX, int endY, int x, int y) =>
+			x >= startX && y >= startY && x <= endX && y <= endY;
 	}
 }

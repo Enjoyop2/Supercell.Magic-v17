@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Saves an army that the player put together or got from someone else.</summary>
 	public sealed class LogicSaveArmyToLoadoutCommand : LogicCommand
 	{
-		private string m_name = string.Empty;
 		private int i_loadoutIndex;
+
+		private string m_name = string.Empty;
+
 		private LogicArmyLoadout m_loadout = new LogicArmyLoadout(LogicArmyLoadout.TYPE_SAVED);
 
 		public override void Decode(ByteStream stream)
@@ -30,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			m_loadout.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SAVE_ARMY_TO_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SAVE_ARMY_TO_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

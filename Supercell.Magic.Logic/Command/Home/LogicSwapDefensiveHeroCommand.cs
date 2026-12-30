@@ -9,9 +9,12 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapDefensiveHeroCommand : LogicCommand
 	{
-		private int i_layoutId;
 		private bool b_draft;
-		private int i_gameObjectId;
+
+		private int
+			i_layoutId,
+			i_gameObjectId;
+
 		private LogicHeroData m_heroData;
 
 		public LogicSwapDefensiveHeroCommand()
@@ -37,10 +40,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWAP_DEFENSIVE_HERO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWAP_DEFENSIVE_HERO;
 
 		public override void Destruct()
 		{

@@ -6,8 +6,9 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicVillageObjectLocatorData: where a scenery shows a village object.</summary>
 	public class LogicVillageObjectLocatorData
 	{
-		private LogicVillageObjectData m_villageObjectData;
 		private string s_locator;
+
+		private LogicVillageObjectData m_villageObjectData;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -24,14 +25,10 @@ namespace Supercell.Magic.Logic.Data
 			return jsonObject;
 		}
 
-		public LogicVillageObjectData GetVillageObjectData()
-		{
-			return m_villageObjectData;
-		}
+		public LogicVillageObjectData GetVillageObjectData() =>
+			m_villageObjectData;
 
-		public string GetLocator()
-		{
-			return s_locator;
-		}
+		public string GetLocator() =>
+			s_locator;
 	}
 }

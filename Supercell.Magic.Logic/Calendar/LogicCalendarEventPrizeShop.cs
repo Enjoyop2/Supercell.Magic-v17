@@ -40,14 +40,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventPrizeShop.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventPrizeShop.EVENT_TYPE;
 
-		public LogicArrayList<LogicPrizeShopItem> GetItems()
-		{
-			return m_items;
-		}
+		public LogicArrayList<LogicPrizeShopItem> GetItems() =>
+			m_items;
 	}
 }

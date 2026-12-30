@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Server
 	{
 		private const int REENGAGEMENT_BATTLE_FAILED = 130;
 
-		private int i_errorCode;
-		private int i_failedCommandType;
+		private int
+			i_errorCode,
+			i_failedCommandType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -28,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_failedCommandType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COMMAND_FAILED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COMMAND_FAILED;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForAllianceBookmarksFullDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForAllianceBookmarksFullDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

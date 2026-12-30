@@ -8,13 +8,16 @@ namespace Supercell.Magic.Logic.Message.Battle
 	{
 		public const int MESSAGE_TYPE = 21850;
 
+		private bool b_value180;
+
+		private int
+			i_value168,
+			i_value172,
+			i_value176;
+
 		private LogicClientHome m_home;
 		private LogicClientAvatar m_defenderAvatar;
 		private LogicClientAvatar m_attackerAvatar;
-		private int i_value168;
-		private int i_value172;
-		private int i_value176;
-		private bool b_value180;
 
 		// v17.360.13 BuilderBaseBattleDataMessage::decode (0x100D1DF8C)
 		public override void Decode()

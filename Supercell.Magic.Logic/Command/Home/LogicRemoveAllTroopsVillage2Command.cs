@@ -7,10 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Empties every camp of the Builder Base.</summary>
 	public sealed class LogicRemoveAllTroopsVillage2Command : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_ALL_TROOPS_VILLAGE2;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_ALL_TROOPS_VILLAGE2;
 
 		public override int Execute(LogicLevel level)
 		{

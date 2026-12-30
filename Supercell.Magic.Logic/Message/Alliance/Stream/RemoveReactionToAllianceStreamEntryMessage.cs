@@ -41,15 +41,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return RemoveReactionToAllianceStreamEntryMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			RemoveReactionToAllianceStreamEntryMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{

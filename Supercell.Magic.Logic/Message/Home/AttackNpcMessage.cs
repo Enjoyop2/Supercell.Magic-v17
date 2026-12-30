@@ -32,15 +32,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			ByteStreamHelper.WriteDataReference(m_stream, m_npcData);
 		}
 
-		public override short GetMessageType()
-		{
-			return AttackNpcMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AttackNpcMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -48,10 +44,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_npcData = null;
 		}
 
-		public LogicNpcData GetNpcData()
-		{
-			return m_npcData;
-		}
+		public LogicNpcData GetNpcData() =>
+			m_npcData;
 
 		public void SetNpcData(LogicNpcData data)
 		{

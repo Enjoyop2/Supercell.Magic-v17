@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimGamesPersonalRewardCommand : LogicCommand
 	{
-		private int i_threshold;
-		private int i_index;
 		private bool b_alternate;
+
+		private int
+			i_threshold,
+			i_index;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -43,9 +45,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return allianceGamesManager.ClaimPersonalReward(i_threshold, i_index, b_alternate) ? 0 : -3;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_GAMES_PERSONAL_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_GAMES_PERSONAL_REWARD;
 	}
 }

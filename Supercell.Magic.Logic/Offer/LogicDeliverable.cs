@@ -37,41 +37,27 @@ namespace Supercell.Magic.Logic.Offer
 			// ReadFromJSON.
 		}
 
-		public virtual int GetDeliverableType()
-		{
-			return -1;
-		}
+		public virtual int GetDeliverableType() =>
+			-1;
 
-		public virtual LogicDeliverableBundle Compensate(LogicLevel level)
-		{
-			return null;
-		}
+		public virtual LogicDeliverableBundle Compensate(LogicLevel level) =>
+			null;
 
-		public virtual bool Deliver(LogicLevel level)
-		{
-			return true;
-		}
+		public virtual bool Deliver(LogicLevel level) =>
+			true;
 
 		/// <summary>With <paramref name="checkLimits" /> the reward also has to fit below the limit of the player.</summary>
-		public virtual bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return true;
-		}
+		public virtual bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			true;
 
-		public virtual bool IsAvailable(LogicLevel level, int count)
-		{
-			return true;
-		}
+		public virtual bool IsAvailable(LogicLevel level, int count) =>
+			true;
 
-		public virtual bool IsRevokable()
-		{
-			return false;
-		}
+		public virtual bool IsRevokable() =>
+			false;
 
-		public bool IsRevoke()
-		{
-			return b_revoke;
-		}
+		public bool IsRevoke() =>
+			b_revoke;
 
 		/// <summary>A revoked deliverable takes back what a refunded purchase gave.</summary>
 		public virtual void SetRevoke(bool revoke)
@@ -79,10 +65,8 @@ namespace Supercell.Magic.Logic.Offer
 			b_revoke = revoke;
 		}
 
-		public virtual LogicData GetData()
-		{
-			return null;
-		}
+		public virtual LogicData GetData() =>
+			null;
 
 		public virtual LogicDeliverable Clone()
 		{
@@ -97,9 +81,7 @@ namespace Supercell.Magic.Logic.Offer
 		}
 
 		/// <summary>A copy with the amounts that depend on the player filled in.</summary>
-		public virtual LogicDeliverable CloneFinal(LogicClientAvatar avatar)
-		{
-			return Clone();
-		}
+		public virtual LogicDeliverable CloneFinal(LogicClientAvatar avatar) =>
+			Clone();
 	}
 }

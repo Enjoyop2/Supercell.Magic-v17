@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Unit
 	/// <summary>v17.360.13 LogicClanCastleArmySlot: donated units, which have a level of their own.</summary>
 	public class LogicClanCastleArmySlot : LogicArmySlot
 	{
-		private int i_count;
-		private int i_level;
+		private int
+			i_count,
+			i_level;
 
 		public LogicClanCastleArmySlot()
 		{
@@ -24,15 +25,11 @@ namespace Supercell.Magic.Logic.Unit
 			i_level = level;
 		}
 
-		public override int GetSlotType()
-		{
-			return LogicArmySlotType.CLAN_CASTLE;
-		}
+		public override int GetSlotType() =>
+			LogicArmySlotType.CLAN_CASTLE;
 
-		public override int GetCount()
-		{
-			return i_count;
-		}
+		public override int GetCount() =>
+			i_count;
 
 		public override bool TrySetCount(int count)
 		{
@@ -45,10 +42,8 @@ namespace Supercell.Magic.Logic.Unit
 			return true;
 		}
 
-		public int GetLevel()
-		{
-			return i_level;
-		}
+		public int GetLevel() =>
+			i_level;
 
 		public override bool TrySetLevel(int level)
 		{
@@ -56,10 +51,8 @@ namespace Supercell.Magic.Logic.Unit
 			return true;
 		}
 
-		public override LogicArmySlot Clone()
-		{
-			return new LogicClanCastleArmySlot(GetCombatItemData(), i_count, i_level);
-		}
+		public override LogicArmySlot Clone() =>
+			new LogicClanCastleArmySlot(GetCombatItemData(), i_count, i_level);
 
 		public override int GetHashCode()
 		{

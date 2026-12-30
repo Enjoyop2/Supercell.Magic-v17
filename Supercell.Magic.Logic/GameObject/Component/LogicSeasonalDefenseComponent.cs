@@ -36,10 +36,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.SEASONAL_DEFENSE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.SEASONAL_DEFENSE;
 
 		public override void Destruct()
 		{
@@ -138,10 +136,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return count - totalLevel;
 		}
 
-		public LogicSpecialAbilityData GetCurrentArchetype(int layoutId, bool draftMode)
-		{
-			return draftMode ? m_currentArchetypeDraft[layoutId] : m_currentArchetype[layoutId];
-		}
+		public LogicSpecialAbilityData GetCurrentArchetype(int layoutId, bool draftMode) =>
+			draftMode ? m_currentArchetypeDraft[layoutId] : m_currentArchetype[layoutId];
 
 		/// <summary>Gives a layout another defense. The platform shows it at once, even when the layout is not in use.</summary>
 		public void SetArchetype(LogicSpecialAbilityData archetype, int layoutId, bool draftMode)
@@ -198,10 +194,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return logicArchetype != null && logicArchetype.IsUpgrading();
 		}
 
-		public LogicSeasonalDefenseModuleData GetUpgradingModuleForArchetype(LogicSpecialAbilityData archetype)
-		{
-			return GetLogicArchetype(archetype).GetUpgradingModule().GetData();
-		}
+		public LogicSeasonalDefenseModuleData GetUpgradingModuleForArchetype(LogicSpecialAbilityData archetype) =>
+			GetLogicArchetype(archetype).GetUpgradingModule().GetData();
 
 		/// <summary>The platform is as strong as the defense with the most module levels.</summary>
 		public int GetStrengthWeight()
@@ -217,10 +211,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return LogicDataTables.GetGlobals().GetSeasonalDefenseStrengthWeight(totalLevel);
 		}
 
-		public LogicSeasonalDefenseModule GetLogicModule(LogicSeasonalDefenseModuleData data)
-		{
-			return GetLogicArchetype(data)?.GetLogicModule(data);
-		}
+		public LogicSeasonalDefenseModule GetLogicModule(LogicSeasonalDefenseModuleData data) =>
+			GetLogicArchetype(data)?.GetLogicModule(data);
 
 		/// <summary>The module whose builder stands at the given object.</summary>
 		public LogicSeasonalDefenseModule GetLogicModule(LogicGameObject workerTarget)
@@ -426,10 +418,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			jsonObject.Put("m_pSeasonalDefenseData", LogicSeasonalDefenseComponent.SaveData(m_seasonalDefenseData));
 		}
 
-		private static LogicJSONNode SaveData(LogicData data)
-		{
-			return data != null ? (LogicJSONNode)new LogicJSONNumber(data.GetGlobalID()) : new LogicJSONNull();
-		}
+		private static LogicJSONNode SaveData(LogicData data) =>
+			data != null ? (LogicJSONNode)new LogicJSONNumber(data.GetGlobalID()) : new LogicJSONNull();
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -499,10 +489,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		private static LogicData LoadData(LogicJSONNode node, LogicDataType dataType)
-		{
-			return LogicDataTables.GetDataById((node as LogicJSONNumber)?.GetIntValue() ?? 0, dataType);
-		}
+		private static LogicData LoadData(LogicJSONNode node, LogicDataType dataType) =>
+			LogicDataTables.GetDataById((node as LogicJSONNumber)?.GetIntValue() ?? 0, dataType);
 
 		/// <returns>-1 for a module of another season</returns>
 		public int GetModuleNextLevel(LogicSeasonalDefenseModuleData data)

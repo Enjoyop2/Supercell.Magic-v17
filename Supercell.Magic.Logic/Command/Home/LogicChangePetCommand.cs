@@ -38,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_PET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_PET;
 
 		public override int Execute(LogicLevel level)
 		{

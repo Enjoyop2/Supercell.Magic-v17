@@ -5,6 +5,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceInvitationSendFailedMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 28314;
+
 		private Reason m_reason;
 
 		public AllianceInvitationSendFailedMessage() : this(0)
@@ -29,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteInt((int)m_reason);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceInvitationSendFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceInvitationSendFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public Reason GetReason()
-		{
-			return m_reason;
-		}
+		public Reason GetReason() =>
+			m_reason;
 
 		public void SetReason(Reason value)
 		{

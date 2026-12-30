@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 13261;
 
 		private bool b_value152;
+
 		private LogicCapitalDistrictData m_value144;
 
 		public GoOwnAllianceDistrictMessage() : base(0) { }

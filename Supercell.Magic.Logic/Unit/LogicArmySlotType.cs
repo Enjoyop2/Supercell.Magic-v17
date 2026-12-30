@@ -6,22 +6,19 @@ namespace Supercell.Magic.Logic.Unit
 	/// <summary>v17.360.13 LogicArmySlotType: the kinds of slots in an army loadout.</summary>
 	public static class LogicArmySlotType
 	{
-		public const int TROOP = 0;
-		public const int SPELL = 1;
-		public const int SIEGE = 2;
-		public const int CLAN_CASTLE = 3;
-		public const int HERO = 4;
-		public const int COUNT = 5;
+		public const int
+			TROOP = 0,
+			SPELL = 1,
+			SIEGE = 2,
+			CLAN_CASTLE = 3,
+			HERO = 4,
+			COUNT = 5;
 
-		public static bool IsDonation(int type)
-		{
-			return type == LogicArmySlotType.CLAN_CASTLE;
-		}
+		public static bool IsDonation(int type) =>
+			type == LogicArmySlotType.CLAN_CASTLE;
 
-		public static bool IsUnit(int type)
-		{
-			return (uint)type < LogicArmySlotType.HERO;
-		}
+		public static bool IsUnit(int type) =>
+			(uint)type < LogicArmySlotType.HERO;
 
 		/// <summary>The slot type of the units of a production queue.</summary>
 		public static int GetUnitSlotType(int queueType)
@@ -41,10 +38,8 @@ namespace Supercell.Magic.Logic.Unit
 		}
 
 		/// <summary>The production queue of the units in a slot for troops, spells or siege machines.</summary>
-		public static int GetQueueType(int unitSlotType)
-		{
-			return unitSlotType == LogicArmySlotType.SIEGE ? LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE : unitSlotType;
-		}
+		public static int GetQueueType(int unitSlotType) =>
+			unitSlotType == LogicArmySlotType.SIEGE ? LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE : unitSlotType;
 
 		public static bool IsCombatItemAllowed(int type, LogicCombatItemData data)
 		{

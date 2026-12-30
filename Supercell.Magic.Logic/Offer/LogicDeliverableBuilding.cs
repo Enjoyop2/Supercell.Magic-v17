@@ -10,10 +10,11 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverableBuilding : LogicDeliverable
 	{
-		private LogicBuildingData m_buildingData;
+		private int
+			i_buildingLevel,
+			i_buildingCount;
 
-		private int i_buildingLevel;
-		private int i_buildingCount;
+		private LogicBuildingData m_buildingData;
 
 		public override void Destruct()
 		{
@@ -69,10 +70,8 @@ namespace Supercell.Magic.Logic.Offer
 			}
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 2;
-		}
+		public override int GetDeliverableType() =>
+			2;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -90,10 +89,8 @@ namespace Supercell.Magic.Logic.Offer
 			return false;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
 		public override bool IsAvailable(LogicLevel level, int count)
 		{
@@ -167,35 +164,27 @@ namespace Supercell.Magic.Logic.Offer
 			}
 		}
 
-		public override LogicData GetData()
-		{
-			return m_buildingData;
-		}
+		public override LogicData GetData() =>
+			m_buildingData;
 
-		public LogicBuildingData GetBuildingData()
-		{
-			return m_buildingData;
-		}
+		public LogicBuildingData GetBuildingData() =>
+			m_buildingData;
 
 		public void SetBuildingData(LogicBuildingData data)
 		{
 			m_buildingData = data;
 		}
 
-		public int GetBuildingLevel()
-		{
-			return i_buildingLevel;
-		}
+		public int GetBuildingLevel() =>
+			i_buildingLevel;
 
 		public void SetBuildingLevel(int value)
 		{
 			i_buildingLevel = value;
 		}
 
-		public int GetBuildingCount()
-		{
-			return i_buildingCount;
-		}
+		public int GetBuildingCount() =>
+			i_buildingCount;
 
 		public void SetBuildingCount(int value)
 		{

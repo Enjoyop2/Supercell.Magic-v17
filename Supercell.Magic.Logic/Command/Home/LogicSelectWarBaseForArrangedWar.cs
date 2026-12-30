@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_WAR_BASE_FOR_ARRANGED_WAR;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_WAR_BASE_FOR_ARRANGED_WAR;
 
 		public override int Execute(LogicLevel level)
 		{

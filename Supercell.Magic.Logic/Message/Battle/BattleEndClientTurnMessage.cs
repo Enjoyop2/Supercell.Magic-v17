@@ -16,14 +16,10 @@ namespace Supercell.Magic.Logic.Message.Battle
 			// BattleEndClientTurnMessage.
 		}
 
-		public override short GetMessageType()
-		{
-			return BattleEndClientTurnMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			BattleEndClientTurnMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 27;
-		}
+		public override int GetServiceNodeType() =>
+			27;
 	}
 }

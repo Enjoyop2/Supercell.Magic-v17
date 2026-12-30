@@ -10,31 +10,37 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 18;
 
+		private bool
+			b_isFree,
+			b_nightMode,
+			b_update,
+			b_isLarge;
+
+		private int
+			i_homeType,
+			i_requiredTHLevel,
+			i_maxZoom;
+
+		private string
+			s_foregroundExportName,
+			s_backgroundExportName,
+			s_additiveLayerExportName,
+			s_topLayerExportName,
+			s_tid,
+			s_makeCreator,
+			s_animatedIconExportName,
+			s_enterAnimExportName,
+			s_enterAnimEffectName;
+
 		private LogicVillageBackgroundData m_villageBackground;
-		private bool b_isFree;
-		private bool b_nightMode;
-		private bool b_update;
-		private string s_foregroundExportName;
-		private string s_backgroundExportName;
-		private string s_additiveLayerExportName;
-		private string s_topLayerExportName;
-		private string s_tid;
-		private string s_makeCreator;
-		private int i_homeType;
-		private int i_requiredTHLevel;
-		private int i_maxZoom;
-		private bool b_isLarge;
 		private LogicCalendarFile m_sceneryScFile;
 		private LogicCalendarFile m_baseScFile;
 		private LogicCalendarFile m_buildingBasesScFile;
 		private LogicCalendarFile m_iconFile;
 		private LogicCalendarFile m_animatedIconScFile;
-		private string s_animatedIconExportName;
 		private LogicCalendarFile m_thumbnailFile;
 		private LogicCalendarFile m_musicFile;
 		private LogicCalendarFile m_enterAnimScFile;
-		private string s_enterAnimExportName;
-		private string s_enterAnimEffectName;
 
 		private readonly LogicArrayList<string> m_parallaxLayers = new LogicArrayList<string>();
 		private readonly LogicArrayList<int> m_parallaxStrengths = new LogicArrayList<int>();
@@ -322,34 +328,22 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventVillageBackground.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventVillageBackground.EVENT_TYPE;
 
-		public LogicVillageBackgroundData GetVillageBackground()
-		{
-			return m_villageBackground;
-		}
+		public LogicVillageBackgroundData GetVillageBackground() =>
+			m_villageBackground;
 
-		public bool IsFree()
-		{
-			return b_isFree;
-		}
+		public bool IsFree() =>
+			b_isFree;
 
-		public int GetHomeType()
-		{
-			return i_homeType;
-		}
+		public int GetHomeType() =>
+			i_homeType;
 
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTHLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTHLevel;
 	}
 }

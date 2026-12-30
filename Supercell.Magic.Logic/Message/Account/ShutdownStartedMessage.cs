@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt(i_secondsUntilShutdown);
 		}
 
-		public override short GetMessageType()
-		{
-			return ShutdownStartedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ShutdownStartedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public int GetSecondsUntilShutdown()
-		{
-			return i_secondsUntilShutdown;
-		}
+		public int GetSecondsUntilShutdown() =>
+			i_secondsUntilShutdown;
 
 		public void SetSecondsUntilShutdown(int value)
 		{

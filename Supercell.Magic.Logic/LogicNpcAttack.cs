@@ -11,16 +11,18 @@ namespace Supercell.Magic.Logic
 {
 	public class LogicNpcAttack
 	{
+		private bool
+			b_unitsDeployed,
+			b_unitsDeployStarted;
+
+		private int
+			i_placePositionX,
+			i_placePositionY,
+			i_nextUnit;
+
 		private LogicLevel m_level;
 		private LogicNpcAvatar m_npcAvatar;
 		private LogicBuildingClassData m_buildingClass;
-
-		private bool b_unitsDeployed;
-		private bool b_unitsDeployStarted;
-
-		private int i_placePositionX;
-		private int i_placePositionY;
-		private int i_nextUnit;
 
 		public LogicNpcAttack(LogicLevel level)
 		{

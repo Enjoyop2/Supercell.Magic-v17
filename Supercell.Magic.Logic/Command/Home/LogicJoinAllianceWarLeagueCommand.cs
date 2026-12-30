@@ -11,6 +11,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicJoinAllianceWarLeagueCommand : LogicCommand
 	{
 		private int i_value32;
+
 		private LogicArrayList<LogicLong> m_excludedPlayerIds;
 		private LogicArrayList<LogicLong> m_includedPlayerIds;
 
@@ -100,10 +101,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.JOIN_ALLIANCE_WAR_LEAGUE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.JOIN_ALLIANCE_WAR_LEAGUE;
 
 		public override int Execute(LogicLevel level)
 		{

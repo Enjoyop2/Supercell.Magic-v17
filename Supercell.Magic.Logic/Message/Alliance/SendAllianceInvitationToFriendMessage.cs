@@ -7,10 +7,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 19576;
 
+		private string
+			s_facebookId,
+			s_gameCenterId,
+			s_openId;
+
 		private LogicLong m_avatarId;
-		private string s_facebookId;
-		private string s_gameCenterId;
-		private string s_openId;
 
 		public SendAllianceInvitationToFriendMessage() : base(0) { }
 

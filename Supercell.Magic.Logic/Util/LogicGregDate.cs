@@ -2,11 +2,11 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicGregDate
 	{
-		private int i_year;
-		private int i_month;
-		private int i_day;
-
-		private int i_index;
+		private int
+			i_year,
+			i_month,
+			i_day,
+			i_index;
 
 		public LogicGregDate(int year, int month, int day)
 		{
@@ -60,24 +60,16 @@ namespace Supercell.Magic.Logic.Util
 						   - 719469;
 		}
 
-		public int GetYear()
-		{
-			return i_year;
-		}
+		public int GetYear() =>
+			i_year;
 
-		public int GetMonth()
-		{
-			return i_month;
-		}
+		public int GetMonth() =>
+			i_month;
 
-		public int GetDay()
-		{
-			return i_day;
-		}
+		public int GetDay() =>
+			i_day;
 
-		public int GetIndex()
-		{
-			return i_index;
-		}
+		public int GetIndex() =>
+			i_index;
 	}
 }

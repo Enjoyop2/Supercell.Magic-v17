@@ -13,6 +13,7 @@ namespace Supercell.Magic.Logic.Manager
 	public static class LogicEventRewardTrackUtil
 	{
 		private const int DAY = 86400;
+
 		private const int BOOSTED_TROOP_VARIABLE = 140;
 
 		public static LogicClientAvatar GetClientAvatar(LogicLevel level)

@@ -30,9 +30,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_LAST_SEEN_FINISHED_TASK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_LAST_SEEN_FINISHED_TASK;
 	}
 }

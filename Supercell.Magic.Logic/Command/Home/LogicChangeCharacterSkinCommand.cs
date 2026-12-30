@@ -28,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_characterData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_CHARACTER_SKIN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_CHARACTER_SKIN;
 
 		public override int Execute(LogicLevel level)
 		{

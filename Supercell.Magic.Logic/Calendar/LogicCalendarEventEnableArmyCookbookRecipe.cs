@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 52;
 
 		private string s_cookbookRecipe;
+
 		private LogicCookbookArmyData m_cookbookData;
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -27,14 +28,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventEnableArmyCookbookRecipe.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventEnableArmyCookbookRecipe.EVENT_TYPE;
 
-		public LogicCookbookArmyData GetCookbookData()
-		{
-			return m_cookbookData;
-		}
+		public LogicCookbookArmyData GetCookbookData() =>
+			m_cookbookData;
 	}
 }

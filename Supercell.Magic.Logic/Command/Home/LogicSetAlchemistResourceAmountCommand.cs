@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_amount);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_ALCHEMIST_RESOURCE_AMOUNT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_ALCHEMIST_RESOURCE_AMOUNT;
 
 		public override void Destruct()
 		{

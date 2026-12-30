@@ -52,14 +52,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value96 = null;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.WAR_LEAGUE_BONUSES;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.WAR_LEAGUE_BONUSES;
 	}
 }

@@ -11,8 +11,9 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>v17.360.13 LogicDeliverableVillagerApprentice: a helper of the village that the player does not have yet.</summary>
 	public class LogicDeliverableVillagerApprentice : LogicDeliverable
 	{
-		private LogicVillagerApprenticeData m_villagerApprenticeData;
 		private int i_villagerLevel;
+
+		private LogicVillagerApprenticeData m_villagerApprenticeData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -46,10 +47,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_villagerLevel = LogicMath.Clamp(LogicJSONHelper.GetInt(jsonObject, "villagerLevel", 0), 0, m_villagerApprenticeData.GetLevelCount() - 1);
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 17;
-		}
+		public override int GetDeliverableType() =>
+			17;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -62,10 +61,8 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
 		public override bool IsAvailable(LogicLevel level, int count)
 		{
@@ -73,19 +70,13 @@ namespace Supercell.Magic.Logic.Offer
 			return apprentice != null && apprentice.GetLevel() < 0 && apprentice.GetState() == LogicVillagerApprentice.STATE_LOCKED;
 		}
 
-		public override LogicData GetData()
-		{
-			return m_villagerApprenticeData;
-		}
+		public override LogicData GetData() =>
+			m_villagerApprenticeData;
 
-		public LogicVillagerApprenticeData GetVillagerApprenticeData()
-		{
-			return m_villagerApprenticeData;
-		}
+		public LogicVillagerApprenticeData GetVillagerApprenticeData() =>
+			m_villagerApprenticeData;
 
-		public int GetVillagerLevel()
-		{
-			return i_villagerLevel;
-		}
+		public int GetVillagerLevel() =>
+			i_villagerLevel;
 	}
 }

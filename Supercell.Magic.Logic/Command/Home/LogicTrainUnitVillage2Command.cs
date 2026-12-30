@@ -11,6 +11,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicTrainUnitVillage2Command : LogicCommand
 	{
 		private int i_gameObjectId;
+
 		private LogicCharacterData m_unitData;
 
 		public LogicTrainUnitVillage2Command()
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRAIN_UNIT_VILLAGE2;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRAIN_UNIT_VILLAGE2;
 
 		public override void Destruct()
 		{

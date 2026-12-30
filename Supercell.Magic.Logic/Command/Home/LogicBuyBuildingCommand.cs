@@ -10,9 +10,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyBuildingCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_stage;
+		private int
+			i_x,
+			i_y,
+			i_stage;
+
 		private LogicBuildingData m_buildingData;
 
 		public LogicBuyBuildingCommand()
@@ -47,10 +49,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_x);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_BUILDING;
 
 		public override void Destruct()
 		{
@@ -151,9 +151,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public LogicBuildingData GetBuildingData()
-		{
-			return m_buildingData;
-		}
+		public LogicBuildingData GetBuildingData() =>
+			m_buildingData;
 	}
 }

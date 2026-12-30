@@ -5,12 +5,15 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class FriendlyChallengeDoneAvatarStreamEntry : AvatarStreamEntry
 	{
-		private LogicLong m_value48;
+		private int
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion,
+			i_replayShardId;
+
 		private string s_battleLogJSON;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
-		private int i_replayShardId;
+
+		private LogicLong m_value48;
 		private LogicLong m_replayId;
 
 		public FriendlyChallengeDoneAvatarStreamEntry()
@@ -70,40 +73,26 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			m_replayId = null;
 		}
 
-		public string GetBattleLogJSON()
-		{
-			return s_battleLogJSON;
-		}
+		public string GetBattleLogJSON() =>
+			s_battleLogJSON;
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.FRIENDLY_CHALLENGE_DONE;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.FRIENDLY_CHALLENGE_DONE;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

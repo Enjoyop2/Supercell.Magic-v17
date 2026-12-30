@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 24462;
 
-		private int i_attackerSpectatorCount;
-		private int i_defenderSpectatorCount;
+		private int
+			i_attackerSpectatorCount,
+			i_defenderSpectatorCount;
 
 		public LiveReplaySpectatorCountMessage() : base(0)
 		{

@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 24407;
 
 		private int i_reason;
+
 		private LogicLong m_allianceId;
 
 		public AllianceDataFailedForFriendlyWarMessage() : base(0)

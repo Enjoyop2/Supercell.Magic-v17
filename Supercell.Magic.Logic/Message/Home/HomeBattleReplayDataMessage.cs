@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteBytes(m_compressedReplayDataJSON, GetCompressedReplayDataJSONLength());
 		}
 
-		public override short GetMessageType()
-		{
-			return HomeBattleReplayDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			HomeBattleReplayDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -59,9 +55,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_compressedReplayDataJSON = value;
 		}
 
-		public int GetCompressedReplayDataJSONLength()
-		{
-			return m_compressedReplayDataJSON != null ? m_compressedReplayDataJSON.Length : 0;
-		}
+		public int GetCompressedReplayDataJSONLength() =>
+			m_compressedReplayDataJSON != null ? m_compressedReplayDataJSON.Length : 0;
 	}
 }

@@ -23,15 +23,11 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteLong(m_avatarId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_DISTRICT_MEMBER_LEAVE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_DISTRICT_MEMBER_LEAVE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

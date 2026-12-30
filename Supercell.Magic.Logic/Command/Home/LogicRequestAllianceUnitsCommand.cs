@@ -12,9 +12,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicRequestAllianceUnitsCommand : LogicCommand
 	{
-		private string s_message;
-		private readonly LogicArrayList<LogicDataSlot> m_requiredUnits = new LogicArrayList<LogicDataSlot>();
 		private bool b_max;
+
+		private string s_message;
+
+		private readonly LogicArrayList<LogicDataSlot> m_requiredUnits = new LogicArrayList<LogicDataSlot>();
 
 		public override void Decode(ByteStream stream)
 		{
@@ -47,10 +49,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_max);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REQUEST_ALLIANCE_UNITS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REQUEST_ALLIANCE_UNITS;
 
 		public override void Destruct()
 		{

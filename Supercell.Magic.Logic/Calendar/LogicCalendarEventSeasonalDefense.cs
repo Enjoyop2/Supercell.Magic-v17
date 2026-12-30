@@ -36,20 +36,14 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventSeasonalDefense.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventSeasonalDefense.EVENT_TYPE;
 
-		public LogicSeasonalDefenseConf GetConfig()
-		{
-			return m_config;
-		}
+		public LogicSeasonalDefenseConf GetConfig() =>
+			m_config;
 
 		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
 		{

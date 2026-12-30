@@ -11,20 +11,22 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicDailyLoginManager: the rewards for coming back every day.</summary>
 	public class LogicDailyLoginManager
 	{
+		private int
+			m_activeEventId = -1,
+			m_activeVariantId = -1,
+			m_startTime = -1,
+			m_lastCollectTime = -1,
+			m_lastCollectedRewardIndex = -1,
+			m_minHoursToCollect = -1,
+			m_maxHoursToCollect = -1,
+			i_value68;
+
 		private readonly LogicLevel m_level;
 		private readonly LogicArrayList<LogicDataSlot> m_dailyRewards = new LogicArrayList<LogicDataSlot>();
 
 		private LogicJSONObject m_loadedObject;
 
-		private int m_activeEventId = -1;
-		private int m_activeVariantId = -1;
-		private int m_startTime = -1;
-		private int m_lastCollectTime = -1;
-		private int m_lastCollectedRewardIndex = -1;
-		private int m_minHoursToCollect = -1;
-		private int m_maxHoursToCollect = -1;
 		internal bool m_value64;
-		private int i_value68;
 
 		public LogicDailyLoginManager(LogicLevel level)
 		{
@@ -190,10 +192,8 @@ namespace Supercell.Magic.Logic.Manager
 			m_value64 = true;
 		}
 
-		public int GetLastCollectedRewardIndex()
-		{
-			return m_lastCollectedRewardIndex;
-		}
+		public int GetLastCollectedRewardIndex() =>
+			m_lastCollectedRewardIndex;
 
 		public bool CollectReward(int index)
 		{

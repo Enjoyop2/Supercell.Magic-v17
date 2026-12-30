@@ -7,10 +7,10 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicChallengeUpdatedCommand : LogicServerCommand
 	{
+		private int i_challengeState;
+
 		private LogicLong m_challengeId;
 		private LogicLong m_argsId;
-
-		private int i_challengeState;
 
 		public override void Destruct()
 		{
@@ -64,9 +64,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHALLENGE_UPDATED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHALLENGE_UPDATED;
 	}
 }

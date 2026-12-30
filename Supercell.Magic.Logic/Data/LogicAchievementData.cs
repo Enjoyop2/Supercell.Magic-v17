@@ -277,50 +277,38 @@ namespace Supercell.Magic.Logic.Data
 		public int GetVillageType() =>
 			i_villageType;
 
-
 		public int GetActionType() =>
 			i_actionType;
-
 
 		public int GetDiamondReward() =>
 			i_diamondReward;
 
-
 		public int GetExpReward() =>
 			i_expReward;
-
 
 		public int GetActionCount() =>
 			i_actionCount;
 
-
 		public int GetLevel() =>
 			i_level;
-
 
 		public int GetActionDataLevel() =>
 			i_actionDataLevel;
 
-
 		public string GetCompletedTID() =>
 			s_completedTID;
-
 
 		public string GetAndroidID() =>
 			s_androidId;
 
-
 		public LogicArrayList<LogicAchievementData> GetAchievementLevels() =>
 			m_achievementLevel;
-
 
 		public LogicBuildingData GetBuildingData() =>
 			m_buildingData;
 
-
 		public LogicResourceData GetResourceData() =>
 			m_resourceData;
-
 
 		public LogicCharacterData GetCharacterData() =>
 			m_characterData;

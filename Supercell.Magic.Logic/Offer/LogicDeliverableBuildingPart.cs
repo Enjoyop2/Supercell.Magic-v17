@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_buildingPartData = (LogicBuildingPartData)LogicJSONHelper.GetLogicData(jsonObject, "buildingPart");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 13;
-		}
+		public override int GetDeliverableType() =>
+			13;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -52,25 +50,17 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return !level.GetPlayerAvatar().IsBuildingPartOwned(m_buildingPartData);
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			!level.GetPlayerAvatar().IsBuildingPartOwned(m_buildingPartData);
 
-		public override LogicData GetData()
-		{
-			return m_buildingPartData;
-		}
+		public override LogicData GetData() =>
+			m_buildingPartData;
 
-		public LogicBuildingPartData GetBuildingPartData()
-		{
-			return m_buildingPartData;
-		}
+		public LogicBuildingPartData GetBuildingPartData() =>
+			m_buildingPartData;
 
 		public void SetBuildingPartData(LogicBuildingPartData data)
 		{

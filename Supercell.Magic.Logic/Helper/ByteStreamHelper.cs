@@ -21,10 +21,8 @@ namespace Supercell.Magic.Logic.Helper
 				values.Add(stream.ReadVInt());
 		}
 
-		public static LogicData ReadDataReference(ByteStream stream)
-		{
-			return LogicDataTables.GetDataById(stream.ReadInt());
-		}
+		public static LogicData ReadDataReference(ByteStream stream) =>
+			LogicDataTables.GetDataById(stream.ReadInt());
 
 		public static LogicData ReadDataReference(ByteStream stream, LogicDataType tableIndex)
 		{
@@ -35,10 +33,8 @@ namespace Supercell.Magic.Logic.Helper
 			return null;
 		}
 
-		public static LogicData ReadDataReference(ByteStream stream, LogicDataType tableIndex, LogicDataType otherTableIndex)
-		{
-			return LogicDataTables.GetDataById(stream.ReadInt(), tableIndex, otherTableIndex);
-		}
+		public static LogicData ReadDataReference(ByteStream stream, LogicDataType tableIndex, LogicDataType otherTableIndex) =>
+			LogicDataTables.GetDataById(stream.ReadInt(), tableIndex, otherTableIndex);
 
 		public static void WriteDataReference(ChecksumEncoder encoder, LogicData data)
 		{

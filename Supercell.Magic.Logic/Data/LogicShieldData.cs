@@ -4,12 +4,12 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicShieldData : LogicData
 	{
-		private int i_diamondsCost;
-		private int i_cooldownSecs;
-		private int i_scoreLimit;
-
-		private int i_timeHours;
-		private int i_guardTimeHours;
+		private int
+			i_diamondsCost,
+			i_cooldownSecs,
+			i_scoreLimit,
+			i_timeHours,
+			i_guardTimeHours;
 
 		public LogicShieldData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -27,29 +27,19 @@ namespace Supercell.Magic.Logic.Data
 			i_guardTimeHours = GetIntegerValue("GuardTimeH", 0);
 		}
 
-		public int GetDiamondsCost()
-		{
-			return i_diamondsCost;
-		}
+		public int GetDiamondsCost() =>
+			i_diamondsCost;
 
-		public int GetCooldownSecs()
-		{
-			return i_cooldownSecs;
-		}
+		public int GetCooldownSecs() =>
+			i_cooldownSecs;
 
-		public int GetScoreLimit()
-		{
-			return i_scoreLimit;
-		}
+		public int GetScoreLimit() =>
+			i_scoreLimit;
 
-		public int GetTimeHours()
-		{
-			return i_timeHours;
-		}
+		public int GetTimeHours() =>
+			i_timeHours;
 
-		public int GetGuardTimeHours()
-		{
-			return i_guardTimeHours;
-		}
+		public int GetGuardTimeHours() =>
+			i_guardTimeHours;
 	}
 }

@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public const int MESSAGE_TYPE = 17782;
 
 		private bool b_value144;
+
 		private LogicReengagementReducedDifficulty m_value152;
 
 		public AttackMatchedHomeMessage() : this(0)
@@ -50,15 +51,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AttackMatchedHomeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AttackMatchedHomeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -68,20 +65,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_value152 = null;
 		}
 
-		public bool GetValue144()
-		{
-			return b_value144;
-		}
+		public bool GetValue144() =>
+			b_value144;
 
 		public void SetValue144(bool value)
 		{
 			b_value144 = value;
 		}
 
-		public LogicReengagementReducedDifficulty GetValue152()
-		{
-			return m_value152;
-		}
+		public LogicReengagementReducedDifficulty GetValue152() =>
+			m_value152;
 
 		public void SetValue152(LogicReengagementReducedDifficulty value)
 		{

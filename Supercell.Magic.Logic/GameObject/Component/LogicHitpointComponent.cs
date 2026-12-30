@@ -13,48 +13,47 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicHitpointComponent : LogicComponent
 	{
-		private int i_team;
-		private int i_originalHp;
-		private int i_maxHp;
-		private int i_hp;
-		private int i_maxRegenerationTime;
-		private int i_regenTime;
-		private int i_lastDamageTime;
+		private bool
+			b_regenerationEnabled,
+			b_value49;
 
-		private bool b_regenerationEnabled;
-		private bool b_value49;
+		private int
+			i_team,
+			i_originalHp,
+			i_maxHp,
+			i_hp,
+			i_maxRegenerationTime,
+			i_regenTime,
+			i_lastDamageTime,
+			i_extraHpTime,
+			i_value56,
+			i_value60,
+			i_value64,
+			i_value68,
+			i_damagePermilCount,
+			i_poisonTime,
+			i_poisonInitTime,
+			i_poisonDamage,
+			i_immortality,
+			i_value252,
+			i_value256,
+			i_value260,
+			i_value264,
+			i_value268,
+			i_value272,
+			i_value276,
+			i_value280,
+			i_value284;
 
-		private int i_extraHpTime; // 52
-		private int i_value56;
-		private int i_value60;
-		private int i_value64;
-		private int i_value68;
+		private readonly int[]
+			m_healingTime,
+			m_healingId,
+			m_healingAmount;
 
 		private LogicEffectData m_dieEffect;
 		private LogicEffectData m_dieEffect2;
 
-		private int i_damagePermilCount; // 88
-		private int i_poisonTime; // 92
-		private int i_poisonInitTime; // 96
-		private int i_poisonDamage; // 100
-
 		private readonly LogicStatusEffectTimer m_shield; // 104
-
-		private int i_immortality; // 152
-
-		private readonly int[] m_healingTime; // 156
-		private readonly int[] m_healingId; // 188
-		private readonly int[] m_healingAmount; // 220
-
-		private int i_value252;
-		private int i_value256;
-		private int i_value260;
-		private int i_value264;
-		private int i_value268;
-		private int i_value272;
-		private int i_value276;
-		private int i_value280;
-		private int i_value284;
 
 		private LogicArrayList<LogicCombatComponent> m_hitByCharacterListeners; // 288
 
@@ -120,38 +119,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_value284 = 0;
 		}
 
-		public bool GetValue49()
-		{
-			return b_value49;
-		}
+		public bool GetValue49() =>
+			b_value49;
 
-		public int GetImmortality()
-		{
-			return i_immortality;
-		}
+		public int GetImmortality() =>
+			i_immortality;
 
 		/// <summary>All the hitpoints that the object has lost.</summary>
-		public int GetValue252()
-		{
-			return i_value252;
-		}
+		public int GetValue252() =>
+			i_value252;
 
 		/// <summary>The units that came out of the object because of the damage it took.</summary>
-		public int GetValue256()
-		{
-			return i_value256;
-		}
+		public int GetValue256() =>
+			i_value256;
 
 		/// <summary>The hits that the object has received.</summary>
-		public int GetValue268()
-		{
-			return i_value268;
-		}
+		public int GetValue268() =>
+			i_value268;
 
-		public int GetValue272()
-		{
-			return i_value272;
-		}
+		public int GetValue272() =>
+			i_value272;
 
 		/// <summary>For so many ticks nothing heals the object.</summary>
 		public void SetValue276(int value)
@@ -159,10 +146,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_value276 = value;
 		}
 
-		public int GetValue280()
-		{
-			return i_value280;
-		}
+		public int GetValue280() =>
+			i_value280;
 
 		/// <summary>For so many ticks the object has just been hit by something that it is immune to.</summary>
 		public void SetValue280(int value)
@@ -185,10 +170,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_value272 = i_hp / LogicMath.Max(ms / 64, 1);
 		}
 
-		public int GetShieldTime()
-		{
-			return m_shield.GetTotalDuration();
-		}
+		public int GetShieldTime() =>
+			m_shield.GetTotalDuration();
 
 		public void SetShield(int ms, int percent)
 		{
@@ -691,10 +674,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_damagePermilCount += 1;
 		}
 
-		public int GetDamagePermilCount()
-		{
-			return i_damagePermilCount;
-		}
+		public int GetDamagePermilCount() =>
+			i_damagePermilCount;
 
 		public void SetMaxHitpoints(int hp)
 		{
@@ -755,10 +736,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return false;
 		}
 
-		public bool IsEnemyForTeam(int team)
-		{
-			return i_team != team && i_hp > 0;
-		}
+		public bool IsEnemyForTeam(int team) =>
+			i_team != team && i_hp > 0;
 
 		public override void Tick()
 		{
@@ -939,10 +918,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetTeam()
-		{
-			return i_team;
-		}
+		public int GetTeam() =>
+			i_team;
 
 		public void SetTeam(int team)
 		{
@@ -1048,10 +1025,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_dieEffect2 = dieEffect2;
 		}
 
-		public bool IsDamagedRecently(int ticks)
-		{
-			return i_lastDamageTime < ticks;
-		}
+		public bool IsDamagedRecently(int ticks) =>
+			i_lastDamageTime < ticks;
 
 		public int GetOriginalMaxHitpoints()
 		{
@@ -1158,10 +1133,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_poisonInitTime = 640;
 		}
 
-		public int GetPoisonTimeRemaining()
-		{
-			return (i_poisonTime << 6) / 10 + i_poisonInitTime;
-		}
+		public int GetPoisonTimeRemaining() =>
+			(i_poisonTime << 6) / 10 + i_poisonInitTime;
 
 		public void ClearPoison()
 		{
@@ -1191,19 +1164,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_hitByCharacterListeners.Add(combatComponent);
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.HITPOINT;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.HITPOINT;
 
-		public int GetHitpoints()
-		{
-			return i_hp;
-		}
+		public int GetHitpoints() =>
+			i_hp;
 
-		public int GetMaxHitpoints()
-		{
-			return i_maxHp;
-		}
+		public int GetMaxHitpoints() =>
+			i_maxHp;
 	}
 }

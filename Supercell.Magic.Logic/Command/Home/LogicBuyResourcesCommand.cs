@@ -9,12 +9,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyResourcesCommand : LogicCommand
 	{
+		private int
+			i_resourceCount,
+			i_resource2Count;
+
 		private LogicCommand m_command;
 		private LogicResourceData m_resourceData;
 		private LogicResourceData m_resource2Data;
-
-		private int i_resourceCount;
-		private int i_resource2Count;
 
 		public LogicBuyResourcesCommand()
 		{
@@ -52,10 +53,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_RESOURCES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_RESOURCES;
 
 		public override void Destruct()
 		{

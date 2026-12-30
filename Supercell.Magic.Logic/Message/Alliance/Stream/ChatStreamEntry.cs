@@ -27,25 +27,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			s_message = null;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.CHAT;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.CHAT;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

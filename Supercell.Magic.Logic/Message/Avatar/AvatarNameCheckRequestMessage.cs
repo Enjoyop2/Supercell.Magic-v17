@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_stream.WriteString(s_name);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarNameCheckRequestMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarNameCheckRequestMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -47,10 +43,8 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			s_name = null;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{

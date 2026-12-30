@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_LEGEND_LEAGUE_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_LEGEND_LEAGUE_LAYOUT;
 
 		public override int Execute(LogicLevel level)
 		{

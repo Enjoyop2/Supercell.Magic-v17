@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	public class LogicDeliverOfferPurchaseCommand : LogicServerCommand
 	{
 		private int i_offerId;
+
 		private string s_transactionId;
 
 		private LogicDeliverableBundle m_deliverableBundle;
@@ -86,10 +87,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DELIVER_OFFER_PURCHASE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DELIVER_OFFER_PURCHASE;
 
 		public void SetDatas(int offerId, string transactionId, LogicDeliverableBundle deliverableBundle, LogicBillingPackageData billingPackageData)
 		{

@@ -5,52 +5,55 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicObstacleData : LogicGameObjectData
 	{
+		private bool
+			b_passable,
+			b_isFadedAndPassableInCombat,
+			b_isBuildable,
+			b_isTombstone,
+			b_legacyLootCart,
+			b_lightsOn,
+			b_tallGrass,
+			b_tallGrassSpawnPoint,
+			b_jumpable,
+			b_isWater;
+
+		private int
+			i_lootCount,
+			i_clearCost,
+			i_clearTimeSecs,
+			i_fadeTimeMs,
+			i_respawnWeight,
+			i_lootMultiplierVersion2,
+			i_width,
+			i_height,
+			i_passableSubtilesAtEdge,
+			i_tombGroup,
+			i_appearancePeriodHours,
+			i_minRespawnTimeHours,
+			i_spawnRadius,
+			i_spawnIntervalSeconds,
+			i_spawnCount,
+			i_maxSpawned,
+			i_maxLifetimeSpawns,
+			i_redMul,
+			i_greenMul,
+			i_blueMul,
+			i_village2RespawnCount,
+			i_respawnStage,
+			i_variationCount,
+			i_lootHighlightPercentage,
+			i_collectLootOnSelect;
+
+		private string
+			s_exportName,
+			s_exportNameBase,
+			s_highlightExportName;
+
 		private LogicResourceData m_clearResourceData;
 		private LogicResourceData m_lootResourceData;
 		private LogicEffectData m_clearEffect;
 		private LogicEffectData m_pickUpEffect;
 		private LogicObstacleData m_spawnObstacle;
-
-		private string s_exportName;
-		private string s_exportNameBase;
-		private string s_highlightExportName;
-
-		private bool b_passable;
-		private bool b_isFadedAndPassableInCombat;
-		private bool b_isBuildable;
-		private bool b_isTombstone;
-		private bool b_legacyLootCart;
-		private bool b_lightsOn;
-		private bool b_tallGrass;
-		private bool b_tallGrassSpawnPoint;
-		private bool b_jumpable;
-		private bool b_isWater;
-
-		private int i_lootCount;
-		private int i_clearCost;
-		private int i_clearTimeSecs;
-		private int i_fadeTimeMs;
-		private int i_respawnWeight;
-		private int i_lootMultiplierVersion2;
-		private int i_width;
-		private int i_height;
-		private int i_passableSubtilesAtEdge;
-		private int i_tombGroup;
-		private int i_appearancePeriodHours;
-		private int i_minRespawnTimeHours;
-		private int i_spawnRadius;
-		private int i_spawnIntervalSeconds;
-		private int i_spawnCount;
-		private int i_maxSpawned;
-		private int i_maxLifetimeSpawns;
-		private int i_redMul;
-		private int i_greenMul;
-		private int i_blueMul;
-		private int i_village2RespawnCount;
-		private int i_respawnStage;
-		private int i_variationCount;
-		private int i_lootHighlightPercentage;
-		private int i_collectLootOnSelect;
 
 		public LogicObstacleData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -151,226 +154,138 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetRespawnWeight()
-		{
-			return i_respawnWeight;
-		}
+		public int GetRespawnWeight() =>
+			i_respawnWeight;
 
-		public int GetClearTime()
-		{
-			return i_clearTimeSecs;
-		}
+		public int GetClearTime() =>
+			i_clearTimeSecs;
 
-		public LogicResourceData GetClearResourceData()
-		{
-			return m_clearResourceData;
-		}
+		public LogicResourceData GetClearResourceData() =>
+			m_clearResourceData;
 
-		public LogicResourceData GetLootResourceData()
-		{
-			return m_lootResourceData;
-		}
+		public LogicResourceData GetLootResourceData() =>
+			m_lootResourceData;
 
-		public int GetLootCount()
-		{
-			return i_lootCount;
-		}
+		public int GetLootCount() =>
+			i_lootCount;
 
-		public int GetClearCost()
-		{
-			return i_clearCost;
-		}
+		public int GetClearCost() =>
+			i_clearCost;
 
-		public int GetLootMultiplierVersion2()
-		{
-			return i_lootMultiplierVersion2;
-		}
+		public int GetLootMultiplierVersion2() =>
+			i_lootMultiplierVersion2;
 
-		public int GetFadeTimeMs()
-		{
-			return i_fadeTimeMs;
-		}
+		public int GetFadeTimeMs() =>
+			i_fadeTimeMs;
 
-		public bool IsBuildable()
-		{
-			return b_isBuildable;
-		}
+		public bool IsBuildable() =>
+			b_isBuildable;
 
-		public bool IsLegacyLootCart()
-		{
-			return b_legacyLootCart;
-		}
+		public bool IsLegacyLootCart() =>
+			b_legacyLootCart;
 
-		public string GetExportName()
-		{
-			return s_exportName;
-		}
+		public string GetExportName() =>
+			s_exportName;
 
-		public string GetExportNameBase()
-		{
-			return s_exportNameBase;
-		}
+		public string GetExportNameBase() =>
+			s_exportNameBase;
 
-		public int GetWidth()
-		{
-			return i_width;
-		}
+		public int GetWidth() =>
+			i_width;
 
-		public int GetHeight()
-		{
-			return i_height;
-		}
+		public int GetHeight() =>
+			i_height;
 
-		public int GetPassableSubtilesAtEdge()
-		{
-			return i_passableSubtilesAtEdge;
-		}
+		public int GetPassableSubtilesAtEdge() =>
+			i_passableSubtilesAtEdge;
 
-		public bool IsFadedAndPassableInCombat()
-		{
-			return b_isFadedAndPassableInCombat;
-		}
+		public bool IsFadedAndPassableInCombat() =>
+			b_isFadedAndPassableInCombat;
 
-		public bool IsPassable()
-		{
-			return b_passable;
-		}
+		public bool IsPassable() =>
+			b_passable;
 
-		public int GetTombGroup()
-		{
-			return i_tombGroup;
-		}
+		public int GetTombGroup() =>
+			i_tombGroup;
 
-		public LogicEffectData GetClearEffect()
-		{
-			return m_clearEffect;
-		}
+		public LogicEffectData GetClearEffect() =>
+			m_clearEffect;
 
-		public LogicEffectData GetPickUpEffect()
-		{
-			return m_pickUpEffect;
-		}
+		public LogicEffectData GetPickUpEffect() =>
+			m_pickUpEffect;
 
-		public LogicObstacleData GetSpawnObstacle()
-		{
-			return m_spawnObstacle;
-		}
+		public LogicObstacleData GetSpawnObstacle() =>
+			m_spawnObstacle;
 
-		public bool IsTombstone()
-		{
-			return b_isTombstone;
-		}
+		public bool IsTombstone() =>
+			b_isTombstone;
 
-		public int GetAppearancePeriodHours()
-		{
-			return i_appearancePeriodHours;
-		}
+		public int GetAppearancePeriodHours() =>
+			i_appearancePeriodHours;
 
-		public int GetMinRespawnTimeHours()
-		{
-			return i_minRespawnTimeHours;
-		}
+		public int GetMinRespawnTimeHours() =>
+			i_minRespawnTimeHours;
 
-		public int GetSpawnRadius()
-		{
-			return i_spawnRadius;
-		}
+		public int GetSpawnRadius() =>
+			i_spawnRadius;
 
-		public int GetSpawnIntervalSeconds()
-		{
-			return i_spawnIntervalSeconds;
-		}
+		public int GetSpawnIntervalSeconds() =>
+			i_spawnIntervalSeconds;
 
-		public int GetSpawnCount()
-		{
-			return i_spawnCount;
-		}
+		public int GetSpawnCount() =>
+			i_spawnCount;
 
-		public int GetMaxSpawned()
-		{
-			return i_maxSpawned;
-		}
+		public int GetMaxSpawned() =>
+			i_maxSpawned;
 
-		public int GetMaxLifetimeSpawns()
-		{
-			return i_maxLifetimeSpawns;
-		}
+		public int GetMaxLifetimeSpawns() =>
+			i_maxLifetimeSpawns;
 
-		public int GetRedMul()
-		{
-			return i_redMul;
-		}
+		public int GetRedMul() =>
+			i_redMul;
 
-		public int GetGreenMul()
-		{
-			return i_greenMul;
-		}
+		public int GetGreenMul() =>
+			i_greenMul;
 
-		public int GetBlueMul()
-		{
-			return i_blueMul;
-		}
+		public int GetBlueMul() =>
+			i_blueMul;
 
-		public bool IsLightsOn()
-		{
-			return b_lightsOn;
-		}
+		public bool IsLightsOn() =>
+			b_lightsOn;
 
-		public int GetVillage2RespawnCount()
-		{
-			return i_village2RespawnCount;
-		}
+		public int GetVillage2RespawnCount() =>
+			i_village2RespawnCount;
 
 		/// <summary>The Builder Base stage where it grows back.</summary>
-		public int GetRespawnStage()
-		{
-			return i_respawnStage;
-		}
+		public int GetRespawnStage() =>
+			i_respawnStage;
 
-		public int GetVariationCount()
-		{
-			return i_variationCount;
-		}
+		public int GetVariationCount() =>
+			i_variationCount;
 
-		public bool IsTallGrass()
-		{
-			return b_tallGrass;
-		}
+		public bool IsTallGrass() =>
+			b_tallGrass;
 
-		public bool IsJumpable()
-		{
-			return b_jumpable;
-		}
+		public bool IsJumpable() =>
+			b_jumpable;
 
-		public bool IsWater()
-		{
-			return b_isWater;
-		}
+		public bool IsWater() =>
+			b_isWater;
 
-		public bool IsTallGrassSpawnPoint()
-		{
-			return b_tallGrassSpawnPoint;
-		}
+		public bool IsTallGrassSpawnPoint() =>
+			b_tallGrassSpawnPoint;
 
-		public int GetLootHighlightPercentage()
-		{
-			return i_lootHighlightPercentage;
-		}
+		public int GetLootHighlightPercentage() =>
+			i_lootHighlightPercentage;
 
-		public string GetHighlightExportName()
-		{
-			return s_highlightExportName;
-		}
+		public string GetHighlightExportName() =>
+			s_highlightExportName;
 
 		/// <summary>How much of the loot the player gets each time.</summary>
-		public int GetCollectLootOnSelect()
-		{
-			return i_collectLootOnSelect;
-		}
+		public int GetCollectLootOnSelect() =>
+			i_collectLootOnSelect;
 
-		public bool IsBonusGembox()
-		{
-			return GetName() == "Bonus Gembox";
-		}
+		public bool IsBonusGembox() =>
+			GetName() == "Bonus Gembox";
 	}
 }

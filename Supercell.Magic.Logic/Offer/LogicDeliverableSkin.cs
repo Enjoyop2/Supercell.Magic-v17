@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_skinData = (LogicSkinData)LogicJSONHelper.GetLogicData(jsonObject, "skin");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 9;
-		}
+		public override int GetDeliverableType() =>
+			9;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -51,30 +49,20 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return !level.HasSkin(m_skinData);
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			!level.HasSkin(m_skinData);
 
-		public override bool IsRevokable()
-		{
-			return true;
-		}
+		public override bool IsRevokable() =>
+			true;
 
-		public override LogicData GetData()
-		{
-			return m_skinData;
-		}
+		public override LogicData GetData() =>
+			m_skinData;
 
-		public LogicSkinData GetSkinData()
-		{
-			return m_skinData;
-		}
+		public LogicSkinData GetSkinData() =>
+			m_skinData;
 
 		public void SetSkinData(LogicSkinData data)
 		{

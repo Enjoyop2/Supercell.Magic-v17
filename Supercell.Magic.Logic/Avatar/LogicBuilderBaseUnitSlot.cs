@@ -9,11 +9,15 @@ namespace Supercell.Magic.Logic.Avatar
 {
 	public sealed class LogicBuilderBaseUnitSlot
 	{
+		private bool b_value48;
+
+		private int
+			i_stage,
+			i_unitCount,
+			i_totalUnitCount;
+
 		private LogicData m_slot;
 		private LogicData m_unit;
-		private int i_stage;
-		private int i_unitCount;
-		private int i_totalUnitCount;
 
 		public LogicData Slot
 		{
@@ -39,13 +43,8 @@ namespace Supercell.Magic.Logic.Avatar
 		// The deployed units are used by the checksum, outside the avatar wire record.
 		private readonly LogicArrayList<LogicCharacter> m_units = new LogicArrayList<LogicCharacter>();
 
-		// True once a unit of the slot was placed.
-		private bool b_value48;
-
-		public LogicArrayList<LogicCharacter> GetUnits()
-		{
-			return m_units;
-		}
+		public LogicArrayList<LogicCharacter> GetUnits() =>
+			m_units;
 
 		public void AddUnit(LogicCharacter character)
 		{
@@ -68,10 +67,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return true;
 		}
 
-		public bool ContainsUnit(LogicCharacter character)
-		{
-			return m_units.IndexOf(character) != -1;
-		}
+		public bool ContainsUnit(LogicCharacter character) =>
+			m_units.IndexOf(character) != -1;
 
 		public bool ContainsUnitByData(LogicCharacterData data)
 		{
@@ -110,10 +107,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return highest;
 		}
 
-		public bool HasRecalledUnits()
-		{
-			return GetRecalledUnitCount() > 0;
-		}
+		public bool HasRecalledUnits() =>
+			GetRecalledUnitCount() > 0;
 
 		public int GetRecalledUnitCount()
 		{
@@ -133,10 +128,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return count;
 		}
 
-		public bool GetValue48()
-		{
-			return b_value48;
-		}
+		public bool GetValue48() =>
+			b_value48;
 
 		// Inlined store at +48 in LogicAvatar::refreshBuilderBaseUnitCounts (0x10073ED58).
 		internal void SetValue48(bool value)
@@ -199,9 +192,7 @@ namespace Supercell.Magic.Logic.Avatar
 			LogicJSONHelper.PutDataToObjectAsInt(json, "unit", this.Unit);
 		}
 
-		public bool IsHeroSlot()
-		{
-			return this.Slot?.GetBooleanValue("Hero", 0) == true;
-		}
+		public bool IsHeroSlot() =>
+			this.Slot?.GetBooleanValue("Hero", 0) == true;
 	}
 }

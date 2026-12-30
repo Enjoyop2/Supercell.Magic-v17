@@ -191,10 +191,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return null;
 		}
 
-		public AllianceWarHeaderData GetCurrentWar()
-		{
-			return m_value0.Size() != 0 ? m_value0[0] : null;
-		}
+		public AllianceWarHeaderData GetCurrentWar() =>
+			m_value0.Size() != 0 ? m_value0[0] : null;
 
 		/// <summary>The first war that is not of type 3 and not in state 6. Falls back to the last one looked at.</summary>
 		public AllianceWarHeaderData GetCurrentClientRelevantWar()

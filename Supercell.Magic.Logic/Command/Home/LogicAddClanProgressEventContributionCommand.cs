@@ -9,10 +9,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player gives all collected resources to the event of the clan.</summary>
 	public sealed class LogicAddClanProgressEventContributionCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ADD_CLAN_PROGRESS_EVENT_CONTRIBUTION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ADD_CLAN_PROGRESS_EVENT_CONTRIBUTION;
 
 		public override int Execute(LogicLevel level)
 		{

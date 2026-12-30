@@ -48,9 +48,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRANSACTIONS_REVOKED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRANSACTIONS_REVOKED;
 	}
 }

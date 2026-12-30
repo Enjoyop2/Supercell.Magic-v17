@@ -11,10 +11,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a hero in an army a pet, or takes the pet away.</summary>
 	public sealed class LogicSelectPetInArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutIndex;
+		private int
+			i_loadoutIndex,
+			i_heroSlotIndex,
+			i_loadoutType;
+
 		private LogicPetData m_petData;
-		private int i_heroSlotIndex;
-		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -36,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_PET_IN_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_PET_IN_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

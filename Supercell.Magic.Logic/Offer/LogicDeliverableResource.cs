@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverableResource : LogicDeliverable
 	{
-		private LogicResourceData m_resourceData;
 		private int i_resourceAmount;
+
+		private LogicResourceData m_resourceData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -43,10 +44,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_resourceAmount = LogicJSONHelper.GetInt(jsonObject, "resourceAmount");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 1;
-		}
+		public override int GetDeliverableType() =>
+			1;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -166,30 +165,22 @@ namespace Supercell.Magic.Logic.Offer
 			return bundle;
 		}
 
-		public override bool IsRevokable()
-		{
-			return true;
-		}
+		public override bool IsRevokable() =>
+			true;
 
-		public override LogicData GetData()
-		{
-			return m_resourceData;
-		}
+		public override LogicData GetData() =>
+			m_resourceData;
 
-		public LogicResourceData GetResourceData()
-		{
-			return m_resourceData;
-		}
+		public LogicResourceData GetResourceData() =>
+			m_resourceData;
 
 		public void SetResourceData(LogicResourceData data)
 		{
 			m_resourceData = data;
 		}
 
-		public int GetResourceAmount()
-		{
-			return i_resourceAmount;
-		}
+		public int GetResourceAmount() =>
+			i_resourceAmount;
 
 		public void SetResourceAmount(int value)
 		{

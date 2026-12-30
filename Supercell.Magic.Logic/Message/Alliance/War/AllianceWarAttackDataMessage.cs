@@ -11,11 +11,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 22908;
 
+		private int
+			i_currentTimeSecondsSinceEpoch,
+			i_warType;
+
 		private LogicClientAvatar m_attackerAvatar;
 		private LogicClientHome m_defenderClientHome;
 		private LogicClientAvatar m_defenderAvatar;
-		private int i_currentTimeSecondsSinceEpoch;
-		private int i_warType;
 		private LogicData m_value176;
 
 		public AllianceWarAttackDataMessage() : base(0)

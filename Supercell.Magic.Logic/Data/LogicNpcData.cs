@@ -16,8 +16,7 @@ namespace Supercell.Magic.Logic.Data
 			TYPE_TROOP_INTRO = 3,
 			TYPE_EVENT_SLOT = 4;
 
-		private const int
-			GEAR_COUNT = 2;
+		private const int GEAR_COUNT = 2;
 
 		private bool
 			b_allowSpecialBuildings,
@@ -467,22 +466,16 @@ namespace Supercell.Magic.Logic.Data
 			return units;
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetClonedAllianceUnits()
-		{
-			return LogicUnitSlot.CloneArray(m_allianceUnitCount);
-		}
+		public LogicArrayList<LogicUnitSlot> GetClonedAllianceUnits() =>
+			LogicUnitSlot.CloneArray(m_allianceUnitCount);
 
 		/// <summary>The army that this NPC gives to the player, null without one.</summary>
-		public LogicArrayList<LogicUnitSlot> GetClonedFixedArmyUnits()
-		{
-			return m_fixedArmyUnits.Size() != 0 ? LogicUnitSlot.CloneArray(m_fixedArmyUnits) : null;
-		}
+		public LogicArrayList<LogicUnitSlot> GetClonedFixedArmyUnits() =>
+			m_fixedArmyUnits.Size() != 0 ? LogicUnitSlot.CloneArray(m_fixedArmyUnits) : null;
 
 		/// <summary>The clan castle troops and spells of the fixed army, null without any.</summary>
-		public LogicArrayList<LogicUnitSlot> GetClonedFixedArmyAllianceUnits()
-		{
-			return m_fixedArmyAllianceUnits.Size() != 0 ? LogicUnitSlot.CloneArray(m_fixedArmyAllianceUnits) : null;
-		}
+		public LogicArrayList<LogicUnitSlot> GetClonedFixedArmyAllianceUnits() =>
+			m_fixedArmyAllianceUnits.Size() != 0 ? LogicUnitSlot.CloneArray(m_fixedArmyAllianceUnits) : null;
 
 		public LogicArrayList<LogicDataSlot> GetClonedDefendingHeroLevels()
 		{
@@ -496,40 +489,26 @@ namespace Supercell.Magic.Logic.Data
 			return levels;
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetFixedArmyPets()
-		{
-			return m_fixedArmyPets;
-		}
+		public LogicArrayList<LogicUnitSlot> GetFixedArmyPets() =>
+			m_fixedArmyPets;
 
-		public LogicArrayList<LogicUnitSlot> GetFixedArmyGear()
-		{
-			return m_fixedArmyGear;
-		}
+		public LogicArrayList<LogicUnitSlot> GetFixedArmyGear() =>
+			m_fixedArmyGear;
 
-		public LogicArrayList<LogicSkinData> GetFixedArmySkins()
-		{
-			return m_fixedArmySkins;
-		}
+		public LogicArrayList<LogicSkinData> GetFixedArmySkins() =>
+			m_fixedArmySkins;
 
-		public LogicSkinData GetDefendingHeroSkin(int idx)
-		{
-			return m_defendingHeroSkins[idx];
-		}
+		public LogicSkinData GetDefendingHeroSkin(int idx) =>
+			m_defendingHeroSkins[idx];
 
-		public LogicData GetDeployStep(int idx)
-		{
-			return m_deploySteps[idx];
-		}
+		public LogicData GetDeployStep(int idx) =>
+			m_deploySteps[idx];
 
-		public int GetDeployStepCount()
-		{
-			return m_deploySteps.Size();
-		}
+		public int GetDeployStepCount() =>
+			m_deploySteps.Size();
 
-		public LogicArrayList<LogicVillageBackgroundData> GetVillageBackgrounds()
-		{
-			return m_villageBackgrounds;
-		}
+		public LogicArrayList<LogicVillageBackgroundData> GetVillageBackgrounds() =>
+			m_villageBackgrounds;
 
 		public bool IsUnlockedInMap(LogicClientAvatar avatar)
 		{
@@ -598,15 +577,11 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>0 classic, 1 challenge, 2 tutorial, 3 troop introduction, 4 event slot.</summary>
-		public int GetNpcType()
-		{
-			return i_type;
-		}
+		public int GetNpcType() =>
+			i_type;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
 		/// <summary>2 an attack on goblins, 9 a duel against goblins in the Builder Base, 12 an attack on a capital district.</summary>
 		public int GetMatchType()
@@ -619,133 +594,82 @@ namespace Supercell.Magic.Logic.Data
 			return i_villageType != 0 ? 9 : 2;
 		}
 
-		public bool UseNpcGraphicsVariants()
-		{
-			return i_type == LogicNpcData.TYPE_CLASSIC;
-		}
+		public bool UseNpcGraphicsVariants() =>
+			i_type == LogicNpcData.TYPE_CLASSIC;
 
-		public LogicCapitalDistrictData GetCapitalDistrict()
-		{
-			return m_capitalDistrict;
-		}
+		public LogicCapitalDistrictData GetCapitalDistrict() =>
+			m_capitalDistrict;
 
 		/// <summary>The player steers the heroes of this battle by hand.</summary>
-		public bool GetDirectHeroControls()
-		{
-			return b_directHeroControls;
-		}
+		public bool GetDirectHeroControls() =>
+			b_directHeroControls;
 
-		public bool IsHeroAutoAbilityStepDisabled()
-		{
-			return b_heroAutoAbilityStepDisabled;
-		}
+		public bool IsHeroAutoAbilityStepDisabled() =>
+			b_heroAutoAbilityStepDisabled;
 
-		public int GetAttackTimeSeconds()
-		{
-			return i_attackTimeSeconds;
-		}
+		public int GetAttackTimeSeconds() =>
+			i_attackTimeSeconds;
 
-		public bool GetAllowSpecialBuildings()
-		{
-			return b_allowSpecialBuildings;
-		}
+		public bool GetAllowSpecialBuildings() =>
+			b_allowSpecialBuildings;
 
-		public int GetTutorialUnlockTownHallLevel()
-		{
-			return i_tutorialUnlockTownHallLevel;
-		}
+		public int GetTutorialUnlockTownHallLevel() =>
+			i_tutorialUnlockTownHallLevel;
 
-		public int GetTutorialTownHallLevel()
-		{
-			return i_tutorialTownHallLevel;
-		}
+		public int GetTutorialTownHallLevel() =>
+			i_tutorialTownHallLevel;
 
-		public int GetMinRecommendedTownHallLevel()
-		{
-			return i_minRecommendedTownHallLevel;
-		}
+		public int GetMinRecommendedTownHallLevel() =>
+			i_minRecommendedTownHallLevel;
 
-		public string GetTutorialInfoTID()
-		{
-			return s_tutorialInfoTID;
-		}
+		public string GetTutorialInfoTID() =>
+			s_tutorialInfoTID;
 
-		public string GetMapInstanceName()
-		{
-			return s_mapInstanceName;
-		}
+		public string GetMapInstanceName() =>
+			s_mapInstanceName;
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
-		public string GetLevelFile()
-		{
-			return s_levelFile;
-		}
+		public string GetLevelFile() =>
+			s_levelFile;
 
-		public int GetGoldCount()
-		{
-			return i_goldCount;
-		}
+		public int GetGoldCount() =>
+			i_goldCount;
 
-		public int GetElixirCount()
-		{
-			return i_elixirCount;
-		}
+		public int GetElixirCount() =>
+			i_elixirCount;
 
-		public int GetDarkElixirCount()
-		{
-			return i_darkElixirCount;
-		}
+		public int GetDarkElixirCount() =>
+			i_darkElixirCount;
 
 		/// <param name="multiplier">In percent, see GetLootMultiplier.</param>
-		public int GetGold(int multiplier)
-		{
-			return (i_goldCount * multiplier + 50) / 100;
-		}
+		public int GetGold(int multiplier) =>
+			(i_goldCount * multiplier + 50) / 100;
 
-		public int GetElixir(int multiplier)
-		{
-			return (i_elixirCount * multiplier + 50) / 100;
-		}
+		public int GetElixir(int multiplier) =>
+			(i_elixirCount * multiplier + 50) / 100;
 
-		public int GetDarkElixir(int multiplier)
-		{
-			return (i_darkElixirCount * multiplier + 50) / 100;
-		}
+		public int GetDarkElixir(int multiplier) =>
+			(i_darkElixirCount * multiplier + 50) / 100;
 
-		public int GetLootMultiplier(int townHallLevel)
-		{
-			return (i_type == LogicNpcData.TYPE_EVENT_SLOT || i_type == LogicNpcData.TYPE_CHALLENGE) && m_capitalDistrict == null
-				? LogicDataTables.GetTownHallLevel(townHallLevel).GetResourceScalingPercentage()
-				: 100;
-		}
+		public int GetLootMultiplier(int townHallLevel) =>
+			(i_type == LogicNpcData.TYPE_EVENT_SLOT || i_type == LogicNpcData.TYPE_CHALLENGE) && m_capitalDistrict == null ? LogicDataTables.GetTownHallLevel(townHallLevel).GetResourceScalingPercentage() : 100;
 
-		public bool IsAlwaysUnlocked()
-		{
-			return b_alwaysUnlocked;
-		}
+		public bool IsAlwaysUnlocked() =>
+			b_alwaysUnlocked;
 
-		public string GetPlayerName()
-		{
-			return s_playerName;
-		}
+		public string GetPlayerName() =>
+			s_playerName;
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
-		public int GetAllianceBadge()
-		{
-			return i_allianceBadge;
-		}
+		public int GetAllianceBadge() =>
+			i_allianceBadge;
 
 		public bool UseFullMapSize() =>
 			b_useFullMapSize;
-
 
 		public bool IsSinglePlayer() =>
 			b_singlePlayer;

@@ -9,11 +9,13 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceDistrictEntry
 	{
+		private int
+			i_value16,
+			i_value20,
+			i_value24,
+			i_value28;
+
 		private LogicData m_value8;
-		private int i_value16;
-		private int i_value20;
-		private int i_value24;
-		private int i_value28;
 		private LogicArrayList<LogicDataSlot> m_value32;
 		private LogicArrayList<int> m_value40;
 
@@ -136,26 +138,20 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return clone;
 		}
 
-		public LogicData GetValue8()
-		{
-			return m_value8;
-		}
+		public LogicData GetValue8() =>
+			m_value8;
 
 		public void SetValue8(LogicData value)
 		{
 			m_value8 = value;
 		}
 
-		public int GetValue16()
-		{
-			return i_value16;
-		}
+		public int GetValue16() =>
+			i_value16;
 
 		/// <summary>What the buildings of the district are worth in a raid.</summary>
-		public int GetValue28()
-		{
-			return i_value28;
-		}
+		public int GetValue28() =>
+			i_value28;
 
 		public void SetValue28(int value)
 		{
@@ -163,24 +159,18 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		}
 
 		/// <summary>The number of upgrades that the clan has finished in the district.</summary>
-		public int GetValue24()
-		{
-			return i_value24;
-		}
+		public int GetValue24() =>
+			i_value24;
 
 		public void SetValue24(int value)
 		{
 			i_value24 = value;
 		}
 
-		public LogicArrayList<LogicDataSlot> GetValue32()
-		{
-			return m_value32;
-		}
+		public LogicArrayList<LogicDataSlot> GetValue32() =>
+			m_value32;
 
-		public LogicArrayList<int> GetValue40()
-		{
-			return m_value40;
-		}
+		public LogicArrayList<int> GetValue40() =>
+			m_value40;
 	}
 }

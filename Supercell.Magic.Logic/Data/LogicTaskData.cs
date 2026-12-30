@@ -9,6 +9,27 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicTaskData : LogicData
 	{
+		private static readonly Dictionary<string, int> m_groupIds = new Dictionary<string, int>();
+
+		private static readonly Dictionary<int, LogicArrayList<LogicTaskData>> m_groupTasks = new Dictionary<int, LogicArrayList<LogicTaskData>>();
+
+		private bool b_disabled;
+
+		private int
+			i_score,
+			i_durationSeconds,
+			i_selectionWeight,
+			i_reviveCost,
+			i_groupId,
+			i_minTownHallLevel,
+			i_maxTownHallLevel,
+			i_minBuilderHallLevel,
+			i_maxBuilderHallLevel;
+
+		private string
+			s_set,
+			s_group;
+
 		private static readonly string[] m_typeNames =
 		{
 			"DestroyBuilding", "WinHomeBattles", "WinBuilderBattles", "WinHomeBattles3Stars",
@@ -37,8 +58,6 @@ namespace Supercell.Magic.Logic.Data
 			LogicDataType.HERO, LogicDataType.NPC, LogicDataType.RESOURCE, LogicDataType.CHARACTER_ITEM
 		};
 
-		private static readonly Dictionary<string, int> m_groupIds = new Dictionary<string, int>();
-		private static readonly Dictionary<int, LogicArrayList<LogicTaskData>> m_groupTasks = new Dictionary<int, LogicArrayList<LogicTaskData>>();
 		private static int m_nextGroupId = 1;
 
 		protected LogicTaskObjectiveType m_type;
@@ -47,19 +66,6 @@ namespace Supercell.Magic.Logic.Data
 		protected int m_quantity2;
 		protected int m_data1;
 		protected int m_data2;
-
-		private string s_set;
-		private string s_group;
-		private int i_score;
-		private int i_durationSeconds;
-		private int i_selectionWeight;
-		private int i_reviveCost;
-		private int i_groupId;
-		private int i_minTownHallLevel;
-		private int i_maxTownHallLevel;
-		private int i_minBuilderHallLevel;
-		private int i_maxBuilderHallLevel;
-		private bool b_disabled;
 
 		public LogicTaskData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -162,103 +168,65 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The tables that a task parameter may name, in the order of the search.</summary>
-		public static LogicDataType[] GetAllAllowedDataParamTypes()
-		{
-			return LogicTaskData.m_allowedDataParamTypes;
-		}
+		public static LogicDataType[] GetAllAllowedDataParamTypes() =>
+			LogicTaskData.m_allowedDataParamTypes;
 
-		public LogicTaskObjectiveType GetObjectiveType()
-		{
-			return m_type;
-		}
+		public LogicTaskObjectiveType GetObjectiveType() =>
+			m_type;
 
-		public int GetProgressType()
-		{
-			return m_progressType;
-		}
+		public int GetProgressType() =>
+			m_progressType;
 
-		public string GetSet()
-		{
-			return s_set;
-		}
+		public string GetSet() =>
+			s_set;
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
-		public int GetDurationSeconds()
-		{
-			return i_durationSeconds;
-		}
+		public int GetDurationSeconds() =>
+			i_durationSeconds;
 
-		public int GetQuantity()
-		{
-			return m_quantity;
-		}
+		public int GetQuantity() =>
+			m_quantity;
 
-		public int GetQuantity2()
-		{
-			return m_quantity2;
-		}
+		public int GetQuantity2() =>
+			m_quantity2;
 
-		public int GetSelectionWeight()
-		{
-			return i_selectionWeight;
-		}
+		public int GetSelectionWeight() =>
+			i_selectionWeight;
 
 		/// <returns>The global id of the first parameter, or 0.</returns>
-		public int GetData1()
-		{
-			return m_data1;
-		}
+		public int GetData1() =>
+			m_data1;
 
 		/// <returns>The global id of the second parameter, or 0.</returns>
-		public int GetData2()
-		{
-			return m_data2;
-		}
+		public int GetData2() =>
+			m_data2;
 
-		public int GetReviveCost()
-		{
-			return i_reviveCost;
-		}
+		public int GetReviveCost() =>
+			i_reviveCost;
 
-		public bool IsDisabled()
-		{
-			return b_disabled;
-		}
+		public bool IsDisabled() =>
+			b_disabled;
 
 		/// <returns>0 for a task without a group.</returns>
-		public int GetGroupId()
-		{
-			return i_groupId;
-		}
+		public int GetGroupId() =>
+			i_groupId;
 
-		public LogicArrayList<LogicTaskData> GetGroupTasks()
-		{
-			return LogicTaskData.m_groupTasks.TryGetValue(i_groupId, out LogicArrayList<LogicTaskData> tasks) ? tasks : null;
-		}
+		public LogicArrayList<LogicTaskData> GetGroupTasks() =>
+			LogicTaskData.m_groupTasks.TryGetValue(i_groupId, out LogicArrayList<LogicTaskData> tasks) ? tasks : null;
 
-		public int GetMinTownHallLevel()
-		{
-			return i_minTownHallLevel;
-		}
+		public int GetMinTownHallLevel() =>
+			i_minTownHallLevel;
 
-		public int GetMaxTownHallLevel()
-		{
-			return i_maxTownHallLevel;
-		}
+		public int GetMaxTownHallLevel() =>
+			i_maxTownHallLevel;
 
-		public int GetMinBuilderHallLevel()
-		{
-			return i_minBuilderHallLevel;
-		}
+		public int GetMinBuilderHallLevel() =>
+			i_minBuilderHallLevel;
 
-		public int GetMaxBuilderHallLevel()
-		{
-			return i_maxBuilderHallLevel;
-		}
+		public int GetMaxBuilderHallLevel() =>
+			i_maxBuilderHallLevel;
 
 		/// <summary>False for a goal that is read from the state of the home, like the level of a building.</summary>
 		public bool IsTrackingIncremental()

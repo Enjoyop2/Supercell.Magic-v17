@@ -33,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_PRIVACY_PREFERENCES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_PRIVACY_PREFERENCES;
 
 		public override int Execute(LogicLevel level)
 		{

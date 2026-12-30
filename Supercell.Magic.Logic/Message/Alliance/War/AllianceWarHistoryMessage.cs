@@ -9,9 +9,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 29023;
 
+		private bool b_ownAlliance;
+
 		private LogicArrayList<AllianceWarResultEntry> m_allianceWarHistoryList;
 		private LogicLong m_allianceId;
-		private bool b_ownAlliance;
 
 		public AllianceWarHistoryMessage() : this(0)
 		{
@@ -74,15 +75,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_stream.WriteBoolean(b_ownAlliance);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceWarHistoryMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceWarHistoryMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -117,10 +114,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_allianceId = value;
 		}
 
-		public bool IsOwnAlliance()
-		{
-			return b_ownAlliance;
-		}
+		public bool IsOwnAlliance() =>
+			b_ownAlliance;
 
 		public void SetOwnAlliance(bool value)
 		{

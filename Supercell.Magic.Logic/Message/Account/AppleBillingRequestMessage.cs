@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 12833;
 
-		private byte[] m_receiptData;
 		private int i_receiptDataLength;
+
+		private byte[] m_receiptData;
 
 		public AppleBillingRequestMessage() : this(0)
 		{
@@ -41,10 +42,8 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteBytes(m_receiptData, i_receiptDataLength);
 		}
 
-		public override short GetMessageType()
-		{
-			return AppleBillingRequestMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AppleBillingRequestMessage.MESSAGE_TYPE;
 
 		public override void Destruct()
 		{
@@ -54,10 +53,8 @@ namespace Supercell.Magic.Logic.Message.Account
 			i_receiptDataLength = 0;
 		}
 
-		public byte[] GetReceiptData()
-		{
-			return m_receiptData;
-		}
+		public byte[] GetReceiptData() =>
+			m_receiptData;
 
 		public void SetReceiptData(byte[] data, int length)
 		{

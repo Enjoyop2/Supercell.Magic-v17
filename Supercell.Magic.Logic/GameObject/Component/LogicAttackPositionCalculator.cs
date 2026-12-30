@@ -14,25 +14,29 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	{
 		private const int PARTS = 8;
 
+		private bool m_value69 = true;
+		private readonly bool m_value68;
+
+		private int i_value64;
+		private readonly int
+			m_value16,
+			m_attackDistance,
+			m_midX,
+			m_midY,
+			m_width,
+			m_height;
+
+		private readonly bool[] m_value70 = new bool[LogicAttackPositionCalculator.PARTS];
+
+		private int[] ai_temperatureMap;
+		private readonly int[]
+			m_value80 = new int[LogicAttackPositionCalculator.PARTS],
+			m_value112 = new int[LogicAttackPositionCalculator.PARTS];
+
 		private readonly LogicMovementComponent m_movementComponent;
 		private readonly LogicGameObject m_gameObject;
 		private readonly LogicTileMap m_tileMap;
 		private readonly LogicVector2 m_position;
-
-		private readonly int m_value16; // the subtiles along a side of the level
-		private readonly int m_attackDistance;
-		private readonly int m_midX;
-		private readonly int m_midY;
-		private readonly int m_width;
-		private readonly int m_height;
-		private readonly bool m_value68; // stop at the first point that can be used
-
-		private int[] ai_temperatureMap;
-		private int i_value64; // the temperature from which the target is in range
-		private bool m_value69 = true; // no point can be used so far
-		private readonly bool[] m_value70 = new bool[LogicAttackPositionCalculator.PARTS]; // per part: no open point so far
-		private readonly int[] m_value80 = new int[LogicAttackPositionCalculator.PARTS]; // per part: the result of the last point
-		private readonly int[] m_value112 = new int[LogicAttackPositionCalculator.PARTS]; // per part: the tile of the last point
 
 		public LogicAttackPositionCalculator(LogicMovementComponent movementComponent, LogicGameObject gameObject, int attackDistance, LogicVector2 position, int width,
 											 int height, LogicTileMap tileMap, bool value68)
@@ -56,10 +60,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool GetValue69()
-		{
-			return m_value69;
-		}
+		public bool GetValue69() =>
+			m_value69;
 
 		public int ProcessPoint(int offsetX, int offsetY, int part, int prevOffsetX, int prevOffsetY, bool corner)
 		{

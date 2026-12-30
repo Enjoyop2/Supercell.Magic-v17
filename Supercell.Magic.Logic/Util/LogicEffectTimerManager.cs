@@ -19,24 +19,16 @@ namespace Supercell.Magic.Logic.Util
 			m_freezeTimer.Add(percent, time, delay);
 		}
 
-		public bool IsFrozen()
-		{
-			return m_freezeTimer.GetStrength() > 0;
-		}
+		public bool IsFrozen() =>
+			m_freezeTimer.GetStrength() > 0;
 
-		public bool IsFullyFrozen()
-		{
-			return m_freezeTimer.GetStrength() > 99;
-		}
+		public bool IsFullyFrozen() =>
+			m_freezeTimer.GetStrength() > 99;
 
-		public int GetFreezePercent()
-		{
-			return m_freezeTimer.GetStrength();
-		}
+		public int GetFreezePercent() =>
+			m_freezeTimer.GetStrength();
 
-		public int GetFreezeTimeTicks()
-		{
-			return m_freezeTimer.GetTotalDuration();
-		}
+		public int GetFreezeTimeTicks() =>
+			m_freezeTimer.GetTotalDuration();
 	}
 }

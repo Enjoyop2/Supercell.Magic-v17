@@ -23,9 +23,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_BATTLE_PASS_SEASON;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_BATTLE_PASS_SEASON;
 	}
 }

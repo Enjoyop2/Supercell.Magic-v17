@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player looks at another layout, and the platform becomes the defense that it is there.</summary>
 	public sealed class LogicRefreshSeasonalDefenseCommand : LogicCommand
 	{
-		private int i_layout;
 		private bool b_draftMode;
+
+		private int i_layout;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layout);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REFRESH_SEASONAL_DEFENSE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REFRESH_SEASONAL_DEFENSE;
 
 		public override int Execute(LogicLevel level)
 		{

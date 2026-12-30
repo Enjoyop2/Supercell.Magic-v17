@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteStringReference(s_creatorTag);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_SET_CREATOR_TAG;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_SET_CREATOR_TAG;
 
 		public override int Execute(LogicLevel level)
 		{

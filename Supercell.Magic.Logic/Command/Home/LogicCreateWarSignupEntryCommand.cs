@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteStringReference(s_message);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CREATE_WAR_SIGNUP_ENTRY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CREATE_WAR_SIGNUP_ENTRY;
 
 		public override int Execute(LogicLevel level)
 		{

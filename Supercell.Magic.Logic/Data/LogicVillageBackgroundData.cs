@@ -8,18 +8,22 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicVillageBackgroundData (village_backgrounds): a scenery.</summary>
 	public class LogicVillageBackgroundData : LogicData
 	{
-		public const int HOME_TYPE_HOME = 0;
-		public const int HOME_TYPE_WAR = 1;
-		public const int HOME_TYPE_BUILDER_BASE = 2;
-		public const int HOME_TYPE_NPC = 3;
-		public const int HOME_TYPE_CAPITAL = 4;
+		public const int
+			HOME_TYPE_HOME = 0,
+			HOME_TYPE_WAR = 1,
+			HOME_TYPE_BUILDER_BASE = 2,
+			HOME_TYPE_NPC = 3,
+			HOME_TYPE_CAPITAL = 4;
 
-		private bool b_enableByCalendar;
-		private bool b_defaultBackground;
-		private bool b_freeBackground;
-		private int i_homeType;
-		private int i_requiredTownHallLevel;
-		private int i_purchasePrice;
+		private bool
+			b_enableByCalendar,
+			b_defaultBackground,
+			b_freeBackground;
+
+		private int
+			i_homeType,
+			i_requiredTownHallLevel,
+			i_purchasePrice;
 
 		public LogicVillageBackgroundData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -62,35 +66,23 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public override bool IsEnableByCalendar()
-		{
-			return b_enableByCalendar;
-		}
+		public override bool IsEnableByCalendar() =>
+			b_enableByCalendar;
 
-		public bool IsDefaultBackground()
-		{
-			return b_defaultBackground;
-		}
+		public bool IsDefaultBackground() =>
+			b_defaultBackground;
 
-		public bool IsFreeBackground()
-		{
-			return b_freeBackground;
-		}
+		public bool IsFreeBackground() =>
+			b_freeBackground;
 
-		public int GetHomeType()
-		{
-			return i_homeType;
-		}
+		public int GetHomeType() =>
+			i_homeType;
 
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTownHallLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTownHallLevel;
 
-		public bool IsPlayerBackground()
-		{
-			return i_homeType < LogicVillageBackgroundData.HOME_TYPE_NPC;
-		}
+		public bool IsPlayerBackground() =>
+			i_homeType < LogicVillageBackgroundData.HOME_TYPE_NPC;
 
 		/// <summary>The price of the offer of the calendar, or the price that the scenery always has. 0 when it is not for sale.</summary>
 		public int GetDiamondPurchasePrice(LogicCalendar calendar)

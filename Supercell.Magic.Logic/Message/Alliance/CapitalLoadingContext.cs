@@ -100,15 +100,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			};
 		}
 
-		public AllianceCapitalInfo GetCapitalInfo()
-		{
-			return m_capitalInfo;
-		}
+		public AllianceCapitalInfo GetCapitalInfo() =>
+			m_capitalInfo;
 
 		/// <summary>The district that the level shows.</summary>
-		public LogicCapitalDistrictData GetValue0()
-		{
-			return m_value0;
-		}
+		public LogicCapitalDistrictData GetValue0() =>
+			m_value0;
 	}
 }

@@ -7,6 +7,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class AllianceNoticesMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 23193;
+
 		private LogicArrayList<AllianceNotice> m_notices;
 
 		public AllianceNoticesMessage() : this(0) { }

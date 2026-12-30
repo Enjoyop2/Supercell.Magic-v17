@@ -16,14 +16,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// <summary>The Hero Hall: unlocked heroes, their upgrades and the attack line-up.</summary>
 	public sealed class LogicHeroTavernComponent : LogicComponent
 	{
+		private int i_numHeroSlots;
+
 		private readonly LogicArrayList<LogicTimer> m_timers;
 		internal readonly LogicArrayList<LogicHeroData> m_heroes;
 		private readonly LogicArrayList<int> m_targetLevels;
 		private readonly LogicArrayList<LogicGameObject> m_workerTargets;
 		private readonly LogicArrayList<LogicHeroData> m_attackingHeroes;
 		private readonly LogicHeroTickDataHelper m_tickDataHelper;
-
-		private int i_numHeroSlots;
 
 		public LogicHeroTavernComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_tickDataHelper = new LogicHeroTickDataHelper();
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.HERO_TAVERN;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.HERO_TAVERN;
 
 		public override void Tick()
 		{
@@ -231,10 +229,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			homeOwnerAvatar.RefreshHeroLineUpFromTavern();
 		}
 
-		public int GetNumHeroSlots()
-		{
-			return i_numHeroSlots;
-		}
+		public int GetNumHeroSlots() =>
+			i_numHeroSlots;
 
 		public bool IsMissingPlacedFlags()
 		{
@@ -251,20 +247,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_parent.GetLevel().GetHomeOwnerAvatar().RefreshHeroLineUpFromTavern();
 		}
 
-		public LogicArrayList<LogicHeroData> GetAttackingLineUp()
-		{
-			return m_attackingHeroes;
-		}
+		public LogicArrayList<LogicHeroData> GetAttackingLineUp() =>
+			m_attackingHeroes;
 
-		public LogicHeroData GetHeroFromAttackingLineUp(int index)
-		{
-			return index >= 0 && index < m_attackingHeroes.Size() ? m_attackingHeroes[index] : null;
-		}
+		public LogicHeroData GetHeroFromAttackingLineUp(int index) =>
+			index >= 0 && index < m_attackingHeroes.Size() ? m_attackingHeroes[index] : null;
 
-		public bool IsHeroUnlocked(LogicHeroData hero)
-		{
-			return m_heroes.IndexOf(hero) != -1;
-		}
+		public bool IsHeroUnlocked(LogicHeroData hero) =>
+			m_heroes.IndexOf(hero) != -1;
 
 		public bool IsHeroUpgrading(LogicHeroData hero)
 		{
@@ -278,10 +268,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return index != -1 ? m_timers[index] : null;
 		}
 
-		public int GetRemainingUpgradeSecondsForHero(LogicHeroData hero)
-		{
-			return IsHeroUpgrading(hero) ? m_timers[m_heroes.IndexOf(hero)].GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
-		}
+		public int GetRemainingUpgradeSecondsForHero(LogicHeroData hero) =>
+			IsHeroUpgrading(hero) ? m_timers[m_heroes.IndexOf(hero)].GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
 
 		public LogicHeroData GetHeroFromWorkerTarget(LogicGameObject workerTarget)
 		{
@@ -321,11 +309,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return i_numHeroSlots != LogicDataTables.GetGlobals().GetHeroSlotCount(((LogicBuilding)m_parent).GetUpgradeLevel());
 		}
 
-		private bool ShouldHeroBeUnlocked(LogicHeroData hero)
-		{
-			return hero.GetVillageType() == m_parent.GetVillageType() &&
-				   ((LogicBuilding)m_parent).GetUpgradeLevel() >= hero.GetRequiredHeroTavernLevel(0);
-		}
+		private bool ShouldHeroBeUnlocked(LogicHeroData hero) =>
+			hero.GetVillageType() == m_parent.GetVillageType() && ((LogicBuilding)m_parent).GetUpgradeLevel() >= hero.GetRequiredHeroTavernLevel(0);
 
 		/// <summary>Unlocks the heroes and attack slots of the hall's level and fills the new slots.</summary>
 		public void AttemptToUnlockNewHeroes()
@@ -639,9 +624,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return hero != null ? hero.GetUpgradeTime(GetAvatarLevelForHero(hero), m_parent.GetLevel()) : 0;
 		}
 
-		public int GetAvatarLevelForHero(LogicHeroData hero)
-		{
-			return m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(hero);
-		}
+		public int GetAvatarLevelForHero(LogicHeroData hero) =>
+			m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(hero);
 	}
 }

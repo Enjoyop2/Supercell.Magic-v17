@@ -32,15 +32,11 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsChatMuted(long timestamp)
-		{
-			return IsActive(3, timestamp) || IsActive(4, timestamp) || IsActive(7, timestamp);
-		}
+		public bool IsChatMuted(long timestamp) =>
+			IsActive(3, timestamp) || IsActive(4, timestamp) || IsActive(7, timestamp);
 
-		public bool IsAllianceModificationDisabled(long timestamp)
-		{
-			return IsActive(7, timestamp);
-		}
+		public bool IsAllianceModificationDisabled(long timestamp) =>
+			IsActive(7, timestamp);
 
 		private LogicBanInformation GetEntry(int id)
 		{

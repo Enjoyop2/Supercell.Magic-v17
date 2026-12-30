@@ -11,9 +11,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player sends the controlled hero to a place or to a target.</summary>
 	public sealed class LogicMoveControlledCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_globalID;
+		private int
+			i_x,
+			i_y,
+			i_globalID;
 
 		public LogicMoveControlledCommand()
 		{
@@ -43,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_globalID);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MOVE_CONTROLLED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MOVE_CONTROLLED;
 
 		public override int Execute(LogicLevel level)
 		{

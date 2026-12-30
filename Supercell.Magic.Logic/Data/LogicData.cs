@@ -7,6 +7,8 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicData
 	{
+		private bool b_deprecated;
+
 		protected readonly int m_globalId;
 
 		protected short m_tidIndex;
@@ -14,7 +16,6 @@ namespace Supercell.Magic.Logic.Data
 		protected short m_iconExportNameIndex;
 		protected short m_iconSWFIndex;
 
-		private bool b_deprecated;
 		private readonly LogicArrayList<int> m_statBars = new LogicArrayList<int>();
 
 		protected CSVRow m_row;
@@ -80,15 +81,11 @@ namespace Supercell.Magic.Logic.Data
 			m_row = row;
 		}
 
-		public int GetArraySize(string column)
-		{
-			return m_row.GetArraySize(column);
-		}
+		public int GetArraySize(string column) =>
+			m_row.GetArraySize(column);
 
-		public LogicDataType GetDataType()
-		{
-			return m_table != null ? m_table.GetTableIndex() : (LogicDataType)(-1);
-		}
+		public LogicDataType GetDataType() =>
+			m_table != null ? m_table.GetTableIndex() : (LogicDataType)(-1);
 
 		public virtual bool IsCapitalObject()
 		{
@@ -111,15 +108,11 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetGlobalID()
-		{
-			return m_globalId;
-		}
+		public int GetGlobalID() =>
+			m_globalId;
 
-		public int GetInstanceID()
-		{
-			return GlobalID.GetInstanceID(m_globalId);
-		}
+		public int GetInstanceID() =>
+			GlobalID.GetInstanceID(m_globalId);
 
 		public int GetColumnIndex(string name)
 		{
@@ -133,45 +126,29 @@ namespace Supercell.Magic.Logic.Data
 			return m_row.GetColumnIndexByName(name);
 		}
 
-		public string GetDebuggerName()
-		{
-			return m_row.GetName() + " (" + m_table.GetTableName() + ")";
-		}
+		public string GetDebuggerName() =>
+			m_row.GetName() + " (" + m_table.GetTableName() + ")";
 
-		public bool GetBooleanValue(string columnName, int index)
-		{
-			return m_row.GetBooleanValue(columnName, index);
-		}
+		public bool GetBooleanValue(string columnName, int index) =>
+			m_row.GetBooleanValue(columnName, index);
 
-		public bool GetClampedBooleanValue(string columnName, int index)
-		{
-			return m_row.GetClampedBooleanValue(columnName, index);
-		}
+		public bool GetClampedBooleanValue(string columnName, int index) =>
+			m_row.GetClampedBooleanValue(columnName, index);
 
-		public int GetIntegerValue(string columnName, int index)
-		{
-			return m_row.GetIntegerValue(columnName, index);
-		}
+		public int GetIntegerValue(string columnName, int index) =>
+			m_row.GetIntegerValue(columnName, index);
 
-		public int GetClampedIntegerValue(string columnName, int index)
-		{
-			return m_row.GetClampedIntegerValue(columnName, index);
-		}
+		public int GetClampedIntegerValue(string columnName, int index) =>
+			m_row.GetClampedIntegerValue(columnName, index);
 
-		public string GetValue(string columnName, int index)
-		{
-			return m_row.GetValue(columnName, index);
-		}
+		public string GetValue(string columnName, int index) =>
+			m_row.GetValue(columnName, index);
 
-		public string GetClampedValue(string columnName, int index)
-		{
-			return m_row.GetClampedValue(columnName, index);
-		}
+		public string GetClampedValue(string columnName, int index) =>
+			m_row.GetClampedValue(columnName, index);
 
-		public string GetName()
-		{
-			return m_row.GetName();
-		}
+		public string GetName() =>
+			m_row.GetName();
 
 		public virtual string GetTID()
 		{
@@ -195,15 +172,11 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>v17.360.13 LogicData::createReferences (0x100A142D0) reads it for the rows of every table.</summary>
-		public bool IsDeprecated()
-		{
-			return b_deprecated;
-		}
+		public bool IsDeprecated() =>
+			b_deprecated;
 
-		public virtual bool IsEnableByCalendar()
-		{
-			return false;
-		}
+		public virtual bool IsEnableByCalendar() =>
+			false;
 
 	}
 

@@ -39,10 +39,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_giftLimit = LogicJSONHelper.GetInt(jsonObject, "giftLimit");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 6;
-		}
+		public override int GetDeliverableType() =>
+			6;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -54,10 +52,8 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return level.GetHomeOwnerAvatar().IsInAlliance();
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			level.GetHomeOwnerAvatar().IsInAlliance();
 
 		public override LogicDeliverable Clone()
 		{
@@ -73,10 +69,8 @@ namespace Supercell.Magic.Logic.Offer
 			return clanGift;
 		}
 
-		public int GetGiftLimit()
-		{
-			return i_giftLimit;
-		}
+		public int GetGiftLimit() =>
+			i_giftLimit;
 
 		public void SetGiftLimit(int value)
 		{

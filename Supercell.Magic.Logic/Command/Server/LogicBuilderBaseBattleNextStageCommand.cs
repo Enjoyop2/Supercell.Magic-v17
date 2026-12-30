@@ -9,10 +9,11 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>Brings the second stage of the Builder Base that the player attacks.</summary>
 	public sealed class LogicBuilderBaseBattleNextStageCommand : LogicServerCommand
 	{
+		private int i_stage;
+
 		private string s_uncompressedHomeJson;
 
 		private LogicCompressedString m_value32;
-		private int i_stage;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -39,10 +40,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_stage);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_BATTLE_NEXT_STAGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_BATTLE_NEXT_STAGE;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -8,17 +8,21 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	// AllianceSearchOptions getters 0x10014143C..0x100141558, default preferences 0x100C381CC.
 	public sealed class AllianceSearchPreferences
 	{
-		private int i_allianceWarFreq;
+		private bool
+			b_onlyJoinable,
+			b_familyFriendly;
+
+		private int
+			i_allianceWarFreq,
+			i_minMembers,
+			i_maxMembers,
+			i_minTrophies,
+			i_minTrophiesBuilderBase,
+			i_minLevel,
+			i_minTownHallLevel;
+
 		private LogicData m_allianceChatLocale;
 		private LogicData m_allianceRegion;
-		private int i_minMembers;
-		private int i_maxMembers;
-		private int i_minTrophies;
-		private int i_minTrophiesBuilderBase;
-		private int i_minLevel;
-		private int i_minTownHallLevel;
-		private bool b_onlyJoinable;
-		private bool b_familyFriendly;
 		private LogicArrayList<LogicData> m_tags;
 
 		public AllianceSearchPreferences()

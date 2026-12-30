@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A building of the Clan Capital.</summary>
 	public class LogicCapitalBuildingData : LogicBuildingData
 	{
-		private bool b_value1416; // the house of a member
-		private LogicCombatItemData m_value1424; // the troop or the spell that this building trains
+		private bool b_value1416;
+
 		private int[] ai_capitalHallLevel;
+
+		private LogicCombatItemData m_value1424; // the troop or the spell that this building trains
 
 		public LogicCapitalBuildingData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -56,21 +58,15 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>v17.360.13 LogicCapitalBuildingData::getRequiredCapitalHallLevel (0x1009E2F08).</summary>
-		public int GetRequiredCapitalHallLevel(int upgLevel)
-		{
-			return ai_capitalHallLevel[upgLevel];
-		}
+		public int GetRequiredCapitalHallLevel(int upgLevel) =>
+			ai_capitalHallLevel[upgLevel];
 
 		/// <summary>v17.360.13 0x1009E2F14.</summary>
-		public bool GetValue1416()
-		{
-			return b_value1416;
-		}
+		public bool GetValue1416() =>
+			b_value1416;
 
 		/// <summary>v17.360.13 0x1009E2F1C.</summary>
-		public LogicCombatItemData GetValue1424()
-		{
-			return m_value1424;
-		}
+		public LogicCombatItemData GetValue1424() =>
+			m_value1424;
 	}
 }

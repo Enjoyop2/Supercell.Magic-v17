@@ -8,14 +8,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ChallengeDoneStreamEntry : StreamEntry
 	{
-		private string s_battleLogJSON;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
-		private int i_value128;
 		private bool b_value132;
+
+		private int
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion,
+			i_value128,
+			i_replayShardId;
+
+		private string s_battleLogJSON;
+
 		private LogicLong m_replayId;
-		private int i_replayShardId;
 
 		public ChallengeDoneStreamEntry()
 		{
@@ -77,70 +81,56 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_replayShardId = -1;
 		}
 
-		public string GetBattleLogJSON()
-		{
-			return s_battleLogJSON;
-		}
+		public string GetBattleLogJSON() =>
+			s_battleLogJSON;
 
 		public void SetBattleLogJSON(string value)
 		{
 			s_battleLogJSON = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
 			m_replayId = value;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.CHALLENGE_DONE;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.CHALLENGE_DONE;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

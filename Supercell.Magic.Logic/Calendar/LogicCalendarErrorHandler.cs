@@ -44,14 +44,10 @@ namespace Supercell.Magic.Logic.Calendar
 			Debugger.Warning(string.Format("Warning in calendar event {0}, function {1}, parameter {2}: {3}", LogicCalendarErrorHandler.ToString(calendarEvent), LogicCalendarErrorHandler.ToString(function), parameter, message));
 		}
 
-		private static string ToString(LogicCalendarEvent calendarEvent)
-		{
-			return calendarEvent != null ? calendarEvent.GetId().ToString() : "<null>";
-		}
+		private static string ToString(LogicCalendarEvent calendarEvent) =>
+			calendarEvent != null ? calendarEvent.GetId().ToString() : "<null>";
 
-		private static string ToString(LogicCalendarFunction function)
-		{
-			return function != null ? function.GetName() : "<null>";
-		}
+		private static string ToString(LogicCalendarFunction function) =>
+			function != null ? function.GetName() : "<null>";
 	}
 }

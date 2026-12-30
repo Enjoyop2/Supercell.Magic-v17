@@ -13,8 +13,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSaveBaseLayoutCommand : LogicCommand
 	{
-		private int i_layoutId;
-		private int i_state;
+		private int
+			i_layoutId,
+			i_state;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,15 +32,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SAVE_BASE_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SAVE_BASE_LAYOUT;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

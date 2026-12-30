@@ -13,13 +13,15 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Makes a saved army the one for friendly challenges.</summary>
 	public sealed class LogicSetFriendlyArmyLoadoutCommand : LogicCommand
 	{
-		private const int SOURCE_SAVED = 0;
-		private const int SOURCE_COOKBOOK = 1;
-		private const int SOURCE_CALENDAR_EVENT = 2;
+		private const int
+			SOURCE_SAVED = 0,
+			SOURCE_COOKBOOK = 1,
+			SOURCE_CALENDAR_EVENT = 2;
 
-		private int i_loadoutIndex;
-		private int i_calendarEventId;
-		private int i_source;
+		private int
+			i_loadoutIndex,
+			i_calendarEventId,
+			i_source;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -39,10 +41,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_source);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_FRIENDLY_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_FRIENDLY_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

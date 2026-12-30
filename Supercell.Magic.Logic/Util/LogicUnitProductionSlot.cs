@@ -4,10 +4,11 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicUnitProductionSlot
 	{
-		private LogicData m_data;
+		private bool b_terminate;
 
 		private int i_count;
-		private bool b_terminate;
+
+		private LogicData m_data;
 
 		public LogicUnitProductionSlot(LogicData data, int count, bool terminate)
 		{
@@ -22,25 +23,19 @@ namespace Supercell.Magic.Logic.Util
 			i_count = 0;
 		}
 
-		public LogicData GetData()
-		{
-			return m_data;
-		}
+		public LogicData GetData() =>
+			m_data;
 
-		public int GetCount()
-		{
-			return i_count;
-		}
+		public int GetCount() =>
+			i_count;
 
 		public void SetCount(int count)
 		{
 			i_count = count;
 		}
 
-		public bool IsTerminate()
-		{
-			return b_terminate;
-		}
+		public bool IsTerminate() =>
+			b_terminate;
 
 		public void SetTerminate(bool terminate)
 		{

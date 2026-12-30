@@ -4,9 +4,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public sealed class LogicMultiWarStats : LogicWarStats
 	{
-		private int i_warCount;
-		private int i_warWins;
-		private int i_personalMedalsReward;
+		private int
+			i_warCount,
+			i_warWins,
+			i_personalMedalsReward;
 
 		public override void Destruct()
 		{
@@ -34,20 +35,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			i_personalMedalsReward = stream.ReadInt();
 		}
 
-		public int GetWarCount()
-		{
-			return i_warCount;
-		}
+		public int GetWarCount() =>
+			i_warCount;
 
-		public int GetWarWins()
-		{
-			return i_warWins;
-		}
+		public int GetWarWins() =>
+			i_warWins;
 
-		public int GetPersonalMedalsReward()
-		{
-			return i_personalMedalsReward;
-		}
+		public int GetPersonalMedalsReward() =>
+			i_personalMedalsReward;
 
 		public void SetWarCount(int value) => i_warCount = value;
 

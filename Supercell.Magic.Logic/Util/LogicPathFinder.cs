@@ -14,24 +14,28 @@ namespace Supercell.Magic.Logic.Util
 	{
 		public const int SAVED_PATHS = 30;
 
-		private bool b_costStrategyMode;
-		private bool b_lineOfSightClear;
-		private bool b_value18; // the line of sight starts and ends at the exact positions, not at the sub tiles
+		private bool
+			b_costStrategyMode,
+			b_lineOfSightClear,
+			b_value18;
 
-		private readonly int m_mapWidth;
-		private readonly int m_mapHeight;
-		private int i_costStrategy;
-		private int i_pathLength;
-		private int i_pathStartX;
-		private int i_pathStartY;
-		private int i_heapLength;
-		private int i_savingPathIndex;
+		private int
+			i_costStrategy,
+			i_pathLength,
+			i_pathStartX,
+			i_pathStartY,
+			i_heapLength,
+			i_savingPathIndex;
+		private readonly int
+			m_mapWidth,
+			m_mapHeight;
 
-		private readonly int[] m_pathState;
-		private readonly int[] m_parentBuffer;
-		private readonly int[] m_pathBuffer;
-		private readonly int[] m_heapBuffer;
-		private readonly int[] m_pathCost;
+		private readonly int[]
+			m_pathState,
+			m_parentBuffer,
+			m_pathBuffer,
+			m_heapBuffer,
+			m_pathCost;
 
 		private LogicVector2 m_pathPointOutput;
 		private readonly LogicSavedPath[] m_savedPaths;
@@ -388,20 +392,14 @@ namespace Supercell.Magic.Logic.Util
 			return result;
 		}
 
-		public int GetParent(int index)
-		{
-			return m_parentBuffer[index];
-		}
+		public int GetParent(int index) =>
+			m_parentBuffer[index];
 
-		public LogicTileMap GetTileMap()
-		{
-			return m_tileMap;
-		}
+		public LogicTileMap GetTileMap() =>
+			m_tileMap;
 
-		public int GetPathLength()
-		{
-			return i_pathLength;
-		}
+		public int GetPathLength() =>
+			i_pathLength;
 
 		public void GetPathPoint(LogicVector2 position, int idx)
 		{
@@ -788,20 +786,14 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		public bool IsLineOfSightClear()
-		{
-			return b_lineOfSightClear;
-		}
+		public bool IsLineOfSightClear() =>
+			b_lineOfSightClear;
 
-		public bool IsReachable(int x, int y)
-		{
-			return m_tileMap.GetPathFinderCost(x, y) < (b_costStrategyMode ? 0x7FFFFFFF : 1);
-		}
+		public bool IsReachable(int x, int y) =>
+			m_tileMap.GetPathFinderCost(x, y) < (b_costStrategyMode ? 0x7FFFFFFF : 1);
 
-		public int Sign(int value)
-		{
-			return value > 0 ? 1 : value >> 31;
-		}
+		public int Sign(int value) =>
+			value > 0 ? 1 : value >> 31;
 
 		public LogicSavedPath GetSavedPath(int startTile, int endTile)
 		{

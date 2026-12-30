@@ -13,8 +13,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int MAX_ITEMS = 50;
 
-		private LogicArrayList<LogicVillageBackgroundData> m_backgrounds;
 		private int i_homeType;
+
+		private LogicArrayList<LogicVillageBackgroundData> m_backgrounds;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -52,10 +53,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_homeType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_RANDOM_BACKGROUNDS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_RANDOM_BACKGROUNDS;
 
 		public override int Execute(LogicLevel level)
 		{

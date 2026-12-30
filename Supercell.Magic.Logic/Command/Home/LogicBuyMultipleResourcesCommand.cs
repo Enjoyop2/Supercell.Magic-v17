@@ -65,10 +65,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_MULTIPLE_RESOURCES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_MULTIPLE_RESOURCES;
 
 		public override int Execute(LogicLevel level)
 		{

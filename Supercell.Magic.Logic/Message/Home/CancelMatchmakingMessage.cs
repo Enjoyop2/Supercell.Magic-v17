@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return CancelMatchmakingMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			CancelMatchmakingMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

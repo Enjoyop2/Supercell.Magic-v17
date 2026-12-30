@@ -9,13 +9,16 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	/// <summary>v17.360.13 AllianceCapitalUpgradeEntry: an upgrade in the Clan Capital that members pay for together.</summary>
 	public class AllianceCapitalUpgradeEntry
 	{
+		private bool b_value32;
+
+		private int
+			i_value16,
+			i_value36,
+			i_value40,
+			i_value44;
+
 		private LogicCapitalDistrictData m_value8;
 		private LogicData m_value24;
-		private int i_value16;
-		private int i_value36;
-		private int i_value40;
-		private int i_value44;
-		private bool b_value32;
 
 		public AllianceCapitalUpgradeEntry()
 		{
@@ -34,40 +37,28 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		}
 
 		/// <summary>The district of the object.</summary>
-		public LogicCapitalDistrictData GetValue8()
-		{
-			return m_value8;
-		}
+		public LogicCapitalDistrictData GetValue8() =>
+			m_value8;
 
 		/// <summary>The global id of the object.</summary>
-		public int GetValue16()
-		{
-			return i_value16;
-		}
+		public int GetValue16() =>
+			i_value16;
 
 		/// <summary>The data of the object.</summary>
-		public LogicData GetValue24()
-		{
-			return m_value24;
-		}
+		public LogicData GetValue24() =>
+			m_value24;
 
 		/// <summary>The weapon of the building is upgraded and not the building.</summary>
-		public bool IsValue32()
-		{
-			return b_value32;
-		}
+		public bool IsValue32() =>
+			b_value32;
 
 		/// <summary>The level of the object before the upgrade.</summary>
-		public int GetValue36()
-		{
-			return i_value36;
-		}
+		public int GetValue36() =>
+			i_value36;
 
 		/// <summary>What the clan has paid so far.</summary>
-		public int GetValue40()
-		{
-			return i_value40;
-		}
+		public int GetValue40() =>
+			i_value40;
 
 		public void SetValue40(int value)
 		{

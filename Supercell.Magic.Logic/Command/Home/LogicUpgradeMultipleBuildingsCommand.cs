@@ -9,9 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeMultipleBuildingsCommand : LogicCommand
 	{
-		private readonly LogicArrayList<int> m_gameObjectIds;
-
 		private int i_costType;
+
+		private readonly LogicArrayList<int> m_gameObjectIds;
 
 		public LogicUpgradeMultipleBuildingsCommand()
 		{
@@ -58,10 +58,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_MULTIPLE_BUILDINGS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_MULTIPLE_BUILDINGS;
 
 		public override void Destruct()
 		{
@@ -179,9 +177,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public LogicArrayList<int> GetGameObjectIds()
-		{
-			return m_gameObjectIds;
-		}
+		public LogicArrayList<int> GetGameObjectIds() =>
+			m_gameObjectIds;
 	}
 }

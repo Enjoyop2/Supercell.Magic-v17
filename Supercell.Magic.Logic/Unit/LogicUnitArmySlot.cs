@@ -9,10 +9,8 @@ namespace Supercell.Magic.Logic.Unit
 	{
 		private int i_count;
 
-		public override int GetCount()
-		{
-			return i_count;
-		}
+		public override int GetCount() =>
+			i_count;
 
 		public override bool TrySetCount(int count)
 		{

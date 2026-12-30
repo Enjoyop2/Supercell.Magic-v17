@@ -9,9 +9,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpConstructionCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_villageType;
-		private int i_boosterType;
+		private int
+			i_gameObjectId,
+			i_villageType,
+			i_boosterType;
+
 		private LogicSpecialAbilityData m_specialAbilityData;
 
 		public LogicSpeedUpConstructionCommand()
@@ -45,10 +47,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_CONSTRUCTION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_CONSTRUCTION;
 
 		public override void Destruct()
 		{

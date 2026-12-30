@@ -12,54 +12,39 @@ namespace Supercell.Magic.Logic.GameObject
 	/// <summary>v17.360.13 LogicCompoundBuilding: a ruin of the clan capital.</summary>
 	public class LogicCompoundBuilding : LogicGameObject
 	{
-		private int i_repair;
 		private bool b_repaired;
+
+		private int i_repair;
 
 		public LogicCompoundBuilding(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
 			// LogicCompoundBuilding.
 		}
 
-		public LogicCompoundBuildingData GetCompoundBuildingData()
-		{
-			return (LogicCompoundBuildingData)m_data;
-		}
+		public LogicCompoundBuildingData GetCompoundBuildingData() =>
+			(LogicCompoundBuildingData)m_data;
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.COMPOUND_BUILDING;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.COMPOUND_BUILDING;
 
-		public override int GetWidthInTiles()
-		{
-			return GetCompoundBuildingData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetCompoundBuildingData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetCompoundBuildingData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetCompoundBuildingData().GetHeight();
 
-		public override int PassableSubtilesAtEdge()
-		{
-			return 0;
-		}
+		public override int PassableSubtilesAtEdge() =>
+			0;
 
-		public override bool IsPassable()
-		{
-			return false;
-		}
+		public override bool IsPassable() =>
+			false;
 
 		/// <summary>v17.360.13 LogicCompoundBuilding::isPassable (0x100AF790C).</summary>
-		public override bool IsPassable(int x, int y)
-		{
-			return (GetCompoundBuildingData().GetValue216(x, y) & 0xF) == 0;
-		}
+		public override bool IsPassable(int x, int y) =>
+			(GetCompoundBuildingData().GetValue216(x, y) & 0xF) == 0;
 
-		public override bool ShouldDestruct()
-		{
-			return b_repaired;
-		}
+		public override bool ShouldDestruct() =>
+			b_repaired;
 
 		/// <summary>v17.360.13 LogicCompoundBuilding::canRepair (0x100AF793C): whether the clan can start the repair.</summary>
 		public bool CanRepair(bool callListener)
@@ -92,20 +77,14 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>v17.360.13 LogicCompoundBuilding::getNeededRepairProgress (0x100AF7A08).</summary>
-		public int GetNeededRepairProgress()
-		{
-			return i_repair < 1 ? 0 : LogicMath.Max(0, GetCompoundBuildingData().GetRepairCost() - i_repair);
-		}
+		public int GetNeededRepairProgress() =>
+			i_repair < 1 ? 0 : LogicMath.Max(0, GetCompoundBuildingData().GetRepairCost() - i_repair);
 
-		public override bool HasOngoingCapitalUpgrade()
-		{
-			return i_repair > 0;
-		}
+		public override bool HasOngoingCapitalUpgrade() =>
+			i_repair > 0;
 
-		public override bool CanHaveCapitalUpgrade()
-		{
-			return CanRepair(false);
-		}
+		public override bool CanHaveCapitalUpgrade() =>
+			CanRepair(false);
 
 		public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
 		{

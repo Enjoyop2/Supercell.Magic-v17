@@ -9,9 +9,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapBuildingEditModeCommand : LogicCommand
 	{
-		private int i_gameObject1;
-		private int i_gameObject2;
-		private int i_layoutId;
+		private int
+			i_gameObject1,
+			i_gameObject2,
+			i_layoutId;
 
 		public LogicSwapBuildingEditModeCommand()
 		{
@@ -43,15 +44,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWAP_BUILDING_EDIT_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWAP_BUILDING_EDIT_MODE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The server sold a shield to a player of the Legend League.</summary>
 	public sealed class LogicBuyLegendShieldCommand : LogicServerCommand
 	{
-		private LogicShieldData m_shieldData;
 		private int i_shieldSeconds;
+
+		private LogicShieldData m_shieldData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -28,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_LEGEND_SHIELD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_LEGEND_SHIELD;
 
 		public override int Execute(LogicLevel level)
 		{

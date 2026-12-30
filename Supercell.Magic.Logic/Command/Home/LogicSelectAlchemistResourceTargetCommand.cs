@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_resourceData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_ALCHEMIST_RESOURCE_TARGET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_ALCHEMIST_RESOURCE_TARGET;
 
 		public override void Destruct()
 		{

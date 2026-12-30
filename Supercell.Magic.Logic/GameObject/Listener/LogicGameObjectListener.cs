@@ -175,15 +175,11 @@ namespace Supercell.Magic.Logic.GameObject.Listener
 		{
 		}
 
-		public virtual LogicEffectData GetAbilityEffect()
-		{
-			return null;
-		}
+		public virtual LogicEffectData GetAbilityEffect() =>
+			null;
 
-		public virtual LogicEffectData GetAbilityActivationEffect()
-		{
-			return null;
-		}
+		public virtual LogicEffectData GetAbilityActivationEffect() =>
+			null;
 
 		public virtual void PlayTargetedEffect(LogicEffectData data, LogicGameObject gameObject, LogicVector2 target)
 		{

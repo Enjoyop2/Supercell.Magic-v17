@@ -14,9 +14,10 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicResearcherApprentice: the apprentice who speeds up one upgrade of the Laboratory.</summary>
 	public class LogicResearcherApprentice : LogicVillagerApprentice
 	{
-		private int i_targetId;
-		private int i_recurrentTargetId;
-		private int i_totalSavedTime;
+		private int
+			i_targetId,
+			i_recurrentTargetId,
+			i_totalSavedTime;
 
 		// For each target: when a job began, when it would have ended without the help, and so on.
 		private readonly Dictionary<int, LogicArrayList<int>> m_jobTimestamps = new Dictionary<int, LogicArrayList<int>>();
@@ -195,15 +196,11 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetBoostMultiplier()
-		{
-			return m_level >= 0 ? m_data.GetBoostMultiplier(m_level) : 0;
-		}
+		public int GetBoostMultiplier() =>
+			m_level >= 0 ? m_data.GetBoostMultiplier(m_level) : 0;
 
-		public bool IsAllocatedJob(int targetId)
-		{
-			return i_targetId == targetId;
-		}
+		public bool IsAllocatedJob(int targetId) =>
+			i_targetId == targetId;
 
 		/// <summary>Closes the books of all upgrades that ended while the apprentice was not there.</summary>
 		protected override void RefreshPreviousJobs(LogicLevel level)
@@ -220,10 +217,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private int GetLastTimestamp()
-		{
-			return m_jobTimestamps.TryGetValue(i_targetId, out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
-		}
+		private int GetLastTimestamp() =>
+			m_jobTimestamps.TryGetValue(i_targetId, out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
 
 		private void UpdateJobTimestamp(int timestamp)
 		{

@@ -8,7 +8,6 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicDeco : LogicGameObject
 	{
-		// The look of a decoration that has several.
 		private int i_animationIndex;
 
 		public LogicDeco(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
@@ -21,10 +20,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_level.GetOfferManager().RefreshStatus();
 		}
 
-		public LogicDecoData GetDecoData()
-		{
-			return (LogicDecoData)m_data;
-		}
+		public LogicDecoData GetDecoData() =>
+			(LogicDecoData)m_data;
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
@@ -50,25 +47,17 @@ namespace Supercell.Magic.Logic.GameObject
 			i_animationIndex = LogicJSONHelper.GetInt(jsonObject, "ai", 0);
 		}
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.DECO;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.DECO;
 
-		public override int GetWidthInTiles()
-		{
-			return GetDecoData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetDecoData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetDecoData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetDecoData().GetHeight();
 
-		public override int PassableSubtilesAtEdge()
-		{
-			return GetDecoData().GetPassableSubtilesAtEdge();
-		}
+		public override int PassableSubtilesAtEdge() =>
+			GetDecoData().GetPassableSubtilesAtEdge();
 
 		public override bool IsPassable()
 		{
@@ -89,9 +78,7 @@ namespace Supercell.Magic.Logic.GameObject
 			i_animationIndex = index;
 		}
 
-		public int GetSelectedAnimIndex()
-		{
-			return i_animationIndex;
-		}
+		public int GetSelectedAnimIndex() =>
+			i_animationIndex;
 	}
 }

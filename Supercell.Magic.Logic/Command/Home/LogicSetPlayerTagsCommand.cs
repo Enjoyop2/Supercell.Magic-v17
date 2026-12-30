@@ -46,10 +46,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_PLAYER_TAGS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_PLAYER_TAGS;
 
 		public override int Execute(LogicLevel level)
 		{

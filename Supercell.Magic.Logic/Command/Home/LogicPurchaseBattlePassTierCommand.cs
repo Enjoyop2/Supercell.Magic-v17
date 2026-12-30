@@ -37,9 +37,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PURCHASE_BATTLE_PASS_TIER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PURCHASE_BATTLE_PASS_TIER;
 	}
 }

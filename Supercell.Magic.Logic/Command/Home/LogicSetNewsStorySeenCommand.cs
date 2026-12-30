@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_lastNewsStorySeen);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_NEWS_STORY_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_NEWS_STORY_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

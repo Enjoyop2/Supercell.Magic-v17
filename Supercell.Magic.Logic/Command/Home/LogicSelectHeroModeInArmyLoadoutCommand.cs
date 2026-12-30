@@ -11,10 +11,11 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Switches the mode of a hero in an army.</summary>
 	public sealed class LogicSelectHeroModeInArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutType;
-		private int i_heroMode;
-		private int i_loadoutIndex;
-		private int i_heroSlotIndex;
+		private int
+			i_loadoutType,
+			i_heroMode,
+			i_loadoutIndex,
+			i_heroSlotIndex;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -36,10 +37,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_heroSlotIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_HERO_MODE_IN_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_HERO_MODE_IN_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

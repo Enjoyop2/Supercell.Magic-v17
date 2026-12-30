@@ -40,40 +40,26 @@ namespace Supercell.Magic.Logic.Avatar
 			get; set;
 		}
 
-		public LogicTaskData GetTaskData()
-		{
-			return (LogicTaskData)this.Data;
-		}
+		public LogicTaskData GetTaskData() =>
+			(LogicTaskData)this.Data;
 
-		public LogicBuildingData GetBuildingParam()
-		{
-			return (LogicBuildingData)GetParamOfType(LogicDataType.BUILDING);
-		}
+		public LogicBuildingData GetBuildingParam() =>
+			(LogicBuildingData)GetParamOfType(LogicDataType.BUILDING);
 
-		public LogicResourceData GetResourceParam()
-		{
-			return (LogicResourceData)GetParamOfType(LogicDataType.RESOURCE);
-		}
+		public LogicResourceData GetResourceParam() =>
+			(LogicResourceData)GetParamOfType(LogicDataType.RESOURCE);
 
-		public LogicSpellData GetSpellParam()
-		{
-			return (LogicSpellData)GetParamOfType(LogicDataType.SPELL);
-		}
+		public LogicSpellData GetSpellParam() =>
+			(LogicSpellData)GetParamOfType(LogicDataType.SPELL);
 
-		public LogicHeroData GetHeroParam()
-		{
-			return (LogicHeroData)GetParamOfType(LogicDataType.HERO);
-		}
+		public LogicHeroData GetHeroParam() =>
+			(LogicHeroData)GetParamOfType(LogicDataType.HERO);
 
-		public LogicLeagueData GetLeagueParam()
-		{
-			return (LogicLeagueData)GetParamOfType(LogicDataType.LEAGUE);
-		}
+		public LogicLeagueData GetLeagueParam() =>
+			(LogicLeagueData)GetParamOfType(LogicDataType.LEAGUE);
 
-		public LogicNpcData GetNpcParam()
-		{
-			return (LogicNpcData)GetParamOfType(LogicDataType.NPC);
-		}
+		public LogicNpcData GetNpcParam() =>
+			(LogicNpcData)GetParamOfType(LogicDataType.NPC);
 
 		/// <summary>A unit or a hero.</summary>
 		public LogicCombatItemData GetCharacterParam()

@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverableScaledResource : LogicDeliverable
 	{
-		private LogicResourceData m_scaledResourceData;
 		private int i_scaledResourceMultiplier;
+
+		private LogicResourceData m_scaledResourceData;
 
 		public override void Destruct()
 		{
@@ -48,10 +49,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_scaledResourceMultiplier = LogicJSONHelper.GetInt(jsonObject, "scaledResourceMultiplier");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 7;
-		}
+		public override int GetDeliverableType() =>
+			7;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -102,25 +101,19 @@ namespace Supercell.Magic.Logic.Offer
 			return resource;
 		}
 
-		public override LogicData GetData()
-		{
-			return m_scaledResourceData;
-		}
+		public override LogicData GetData() =>
+			m_scaledResourceData;
 
-		public LogicResourceData GetScaledResourceData()
-		{
-			return m_scaledResourceData;
-		}
+		public LogicResourceData GetScaledResourceData() =>
+			m_scaledResourceData;
 
 		public void SetScaledResourceData(LogicResourceData data)
 		{
 			m_scaledResourceData = data;
 		}
 
-		public int GetScaledResourceMultiplier()
-		{
-			return i_scaledResourceMultiplier;
-		}
+		public int GetScaledResourceMultiplier() =>
+			i_scaledResourceMultiplier;
 
 		public void SetScaledResourceMultiplier(int value)
 		{

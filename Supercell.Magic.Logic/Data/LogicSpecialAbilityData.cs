@@ -10,55 +10,63 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>An ability (special_abilities): when it starts and ends, and per level what it changes meanwhile.</summary>
 	public class LogicSpecialAbilityData : LogicData
 	{
+		private bool b_isCapitalAbility;
+
+		private int i_levelCount;
+
+		private string
+			s_swf,
+			s_iconExportName,
+			s_bigPictureSWF,
+			s_hideOnActivationClipName,
+			s_hideOnDepletionClipName;
+
+		private bool[]
+			ab_spawnRemainingTroopsOnDeath,
+			ab_simulatePlayerInputOnDeath,
+			ab_activationCanOverrideActiveAbility,
+			ab_deactivateWhenAnyCriteriaMet,
+			ab_activeAfterPlayerInput,
+			ab_activeAfterPlaceCommand,
+			ab_activeOnDeath,
+			ab_activeOnMasterDeath,
+			ab_deactivateAfterPlayerInput,
+			ab_deactivateAfterMasterDies,
+			ab_deactivateWhenAllSpawnsDone,
+			ab_triggerCooldownOnDeactivation,
+			ab_activateFromGameSystem,
+			ab_activeOnBattleBegin,
+			ab_deactivateFromGameSystem,
+			ab_deactivateAfterTargetingTimeReset;
+
+		private int[]
+			ai_infoScreenAttribute1,
+			ai_infoScreenAttribute1Divider,
+			ai_preActivationDelayTime,
+			ai_preDeactivationDelayTime,
+			ai_maxActivations,
+			ai_activeAfterTime,
+			ai_activeAfterTakingDamage,
+			ai_activeOnExtraPowerLevel,
+			ai_activeAfterNumHits,
+			ai_activateAfterNumReceivedHits,
+			ai_activeAfterFriendlyHousingSpaceDied,
+			ai_deactivateAfterTime,
+			ai_deactivateAfterNumberOfHits,
+			ai_deactivateAfterTakingDamage,
+			ai_deactivateAfterNumReceivedHits,
+			ai_activeAfterTimeTargeting,
+			ai_deactivateAfterTimeTargeting,
+			ai_activationCooldown,
+			ai_growthScale;
+
+		private string[]
+			as_animation,
+			as_bigPicture;
+
 		private readonly LogicArrayList<LogicSpecialAbilityCombatData> m_combatData;
 		private readonly LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> m_extraAbilities;
 		private readonly LogicArrayList<LogicArrayList<int>> m_extraAbilityLevels;
-
-		private int i_levelCount;
-		private bool b_isCapitalAbility;
-		private string s_swf;
-		private string s_iconExportName;
-		private string[] as_animation;
-		private string s_bigPictureSWF;
-		private string s_hideOnActivationClipName;
-		private string s_hideOnDepletionClipName;
-		private string[] as_bigPicture;
-
-		private int[] ai_infoScreenAttribute1;
-		private int[] ai_infoScreenAttribute1Divider;
-		private int[] ai_preActivationDelayTime;
-		private int[] ai_preDeactivationDelayTime;
-		private int[] ai_maxActivations;
-		private bool[] ab_spawnRemainingTroopsOnDeath;
-		private bool[] ab_simulatePlayerInputOnDeath;
-		private bool[] ab_activationCanOverrideActiveAbility;
-		private bool[] ab_deactivateWhenAnyCriteriaMet;
-		private int[] ai_activeAfterTime;
-		private int[] ai_activeAfterTakingDamage;
-		private bool[] ab_activeAfterPlayerInput;
-		private bool[] ab_activeAfterPlaceCommand;
-		private int[] ai_activeOnExtraPowerLevel;
-		private int[] ai_activeAfterNumHits;
-		private int[] ai_activateAfterNumReceivedHits;
-		private bool[] ab_activeOnDeath;
-		private bool[] ab_activeOnMasterDeath;
-		private int[] ai_activeAfterFriendlyHousingSpaceDied;
-		private int[] ai_deactivateAfterTime;
-		private int[] ai_deactivateAfterNumberOfHits;
-		private int[] ai_deactivateAfterTakingDamage;
-		private int[] ai_deactivateAfterNumReceivedHits;
-		private bool[] ab_deactivateAfterPlayerInput;
-		private bool[] ab_deactivateAfterMasterDies;
-		private bool[] ab_deactivateWhenAllSpawnsDone;
-		private bool[] ab_triggerCooldownOnDeactivation;
-		private bool[] ab_activateFromGameSystem;
-		private bool[] ab_activeOnBattleBegin;
-		private bool[] ab_deactivateFromGameSystem;
-		private int[] ai_activeAfterTimeTargeting;
-		private int[] ai_deactivateAfterTimeTargeting;
-		private bool[] ab_deactivateAfterTargetingTimeReset;
-		private int[] ai_activationCooldown;
-		private int[] ai_growthScale;
 
 		public LogicSpecialAbilityData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -203,245 +211,149 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		private static LogicArrayList<LogicSpecialAbilityData> GetLastFoundAbilityArrayForIndex(int index, LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> arrays)
-		{
-			return arrays.Size() != 0 ? arrays[LogicMath.Min(index, arrays.Size() - 1)] : null;
-		}
+		private static LogicArrayList<LogicSpecialAbilityData> GetLastFoundAbilityArrayForIndex(int index, LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> arrays) =>
+			arrays.Size() != 0 ? arrays[LogicMath.Min(index, arrays.Size() - 1)] : null;
 
-		private static LogicArrayList<int> GetLastFoundValueArrayForIndex(int index, LogicArrayList<LogicArrayList<int>> arrays)
-		{
-			return arrays.Size() != 0 ? arrays[LogicMath.Min(index, arrays.Size() - 1)] : null;
-		}
+		private static LogicArrayList<int> GetLastFoundValueArrayForIndex(int index, LogicArrayList<LogicArrayList<int>> arrays) =>
+			arrays.Size() != 0 ? arrays[LogicMath.Min(index, arrays.Size() - 1)] : null;
 
-		public LogicSpecialAbilityCombatData GetCombatData(int level)
-		{
-			return m_combatData[level];
-		}
+		public LogicSpecialAbilityCombatData GetCombatData(int level) =>
+			m_combatData[level];
 
-		public bool IsConsideredAttackingAbility(int level)
-		{
-			return m_combatData[level].IsConsideredAttackingAbility();
-		}
+		public bool IsConsideredAttackingAbility(int level) =>
+			m_combatData[level].IsConsideredAttackingAbility();
 
 		/// <summary>The abilities that the owner has as well while this one is active. Null when there are none.</summary>
-		public LogicArrayList<LogicSpecialAbilityData> GetExtraAbilities(int level)
-		{
-			return LogicSpecialAbilityData.GetLastFoundAbilityArrayForIndex(level, m_extraAbilities);
-		}
+		public LogicArrayList<LogicSpecialAbilityData> GetExtraAbilities(int level) =>
+			LogicSpecialAbilityData.GetLastFoundAbilityArrayForIndex(level, m_extraAbilities);
 
-		public LogicArrayList<int> GetExtraAbilityLevels(int level)
-		{
-			return LogicSpecialAbilityData.GetLastFoundValueArrayForIndex(level, m_extraAbilityLevels);
-		}
+		public LogicArrayList<int> GetExtraAbilityLevels(int level) =>
+			LogicSpecialAbilityData.GetLastFoundValueArrayForIndex(level, m_extraAbilityLevels);
 
-		public int GetLevelCount()
-		{
-			return i_levelCount;
-		}
+		public int GetLevelCount() =>
+			i_levelCount;
 
-		public bool IsCapitalAbility()
-		{
-			return b_isCapitalAbility;
-		}
+		public bool IsCapitalAbility() =>
+			b_isCapitalAbility;
 
-		public string GetSWF()
-		{
-			return s_swf;
-		}
+		public string GetSWF() =>
+			s_swf;
 
-		public string GetBigPictureSWF()
-		{
-			return s_bigPictureSWF;
-		}
+		public string GetBigPictureSWF() =>
+			s_bigPictureSWF;
 
-		public string GetBigPictureExportName(int level)
-		{
-			return as_bigPicture[level];
-		}
+		public string GetBigPictureExportName(int level) =>
+			as_bigPicture[level];
 
-		public string GetHideOnActivationClipName()
-		{
-			return s_hideOnActivationClipName;
-		}
+		public string GetHideOnActivationClipName() =>
+			s_hideOnActivationClipName;
 
-		public string GetHideOnDepletionClipName()
-		{
-			return s_hideOnDepletionClipName;
-		}
+		public string GetHideOnDepletionClipName() =>
+			s_hideOnDepletionClipName;
 
-		public int GetInfoScreenAttribute1(int level)
-		{
-			return ai_infoScreenAttribute1[level];
-		}
+		public int GetInfoScreenAttribute1(int level) =>
+			ai_infoScreenAttribute1[level];
 
-		public int GetInfoScreenAttribute1Divider(int level)
-		{
-			return ai_infoScreenAttribute1Divider[level];
-		}
+		public int GetInfoScreenAttribute1Divider(int level) =>
+			ai_infoScreenAttribute1Divider[level];
 
-		public int GetPreActivationDelayTime(int level)
-		{
-			return ai_preActivationDelayTime[level];
-		}
+		public int GetPreActivationDelayTime(int level) =>
+			ai_preActivationDelayTime[level];
 
-		public int GetPreDeactivationDelayTime(int level)
-		{
-			return ai_preDeactivationDelayTime[level];
-		}
+		public int GetPreDeactivationDelayTime(int level) =>
+			ai_preDeactivationDelayTime[level];
 
-		public int GetMaxActivations(int level)
-		{
-			return ai_maxActivations[level];
-		}
+		public int GetMaxActivations(int level) =>
+			ai_maxActivations[level];
 
-		public bool GetSpawnRemainingTroopsOnDeath(int level)
-		{
-			return ab_spawnRemainingTroopsOnDeath[level];
-		}
+		public bool GetSpawnRemainingTroopsOnDeath(int level) =>
+			ab_spawnRemainingTroopsOnDeath[level];
 
-		public bool GetSimulatePlayerInputOnDeath(int level)
-		{
-			return ab_simulatePlayerInputOnDeath[level];
-		}
+		public bool GetSimulatePlayerInputOnDeath(int level) =>
+			ab_simulatePlayerInputOnDeath[level];
 
-		public bool GetActivationCanOverrideActiveAbility(int level)
-		{
-			return ab_activationCanOverrideActiveAbility[level];
-		}
+		public bool GetActivationCanOverrideActiveAbility(int level) =>
+			ab_activationCanOverrideActiveAbility[level];
 
-		public bool GetDeactivateWhenAnyCriteriaMet(int level)
-		{
-			return ab_deactivateWhenAnyCriteriaMet[level];
-		}
+		public bool GetDeactivateWhenAnyCriteriaMet(int level) =>
+			ab_deactivateWhenAnyCriteriaMet[level];
 
-		public int GetActiveAfterTime(int level)
-		{
-			return ai_activeAfterTime[level];
-		}
+		public int GetActiveAfterTime(int level) =>
+			ai_activeAfterTime[level];
 
-		public int GetActiveAfterTakingDamage(int level)
-		{
-			return ai_activeAfterTakingDamage[level];
-		}
+		public int GetActiveAfterTakingDamage(int level) =>
+			ai_activeAfterTakingDamage[level];
 
-		public bool GetActiveAfterPlayerInput(int level)
-		{
-			return ab_activeAfterPlayerInput[level];
-		}
+		public bool GetActiveAfterPlayerInput(int level) =>
+			ab_activeAfterPlayerInput[level];
 
-		public bool GetActiveAfterPlaceCommand(int level)
-		{
-			return ab_activeAfterPlaceCommand[level];
-		}
+		public bool GetActiveAfterPlaceCommand(int level) =>
+			ab_activeAfterPlaceCommand[level];
 
-		public int GetActiveOnExtraPowerLevel(int level)
-		{
-			return ai_activeOnExtraPowerLevel[level];
-		}
+		public int GetActiveOnExtraPowerLevel(int level) =>
+			ai_activeOnExtraPowerLevel[level];
 
-		public int GetActiveAfterNumHits(int level)
-		{
-			return ai_activeAfterNumHits[level];
-		}
+		public int GetActiveAfterNumHits(int level) =>
+			ai_activeAfterNumHits[level];
 
-		public int GetActivateAfterNumReceivedHits(int level)
-		{
-			return ai_activateAfterNumReceivedHits[level];
-		}
+		public int GetActivateAfterNumReceivedHits(int level) =>
+			ai_activateAfterNumReceivedHits[level];
 
-		public bool GetActiveOnDeath(int level)
-		{
-			return ab_activeOnDeath[level];
-		}
+		public bool GetActiveOnDeath(int level) =>
+			ab_activeOnDeath[level];
 
-		public bool GetActiveOnMasterDeath(int level)
-		{
-			return ab_activeOnMasterDeath[level];
-		}
+		public bool GetActiveOnMasterDeath(int level) =>
+			ab_activeOnMasterDeath[level];
 
-		public int GetActiveAfterFriendlyHousingSpaceDied(int level)
-		{
-			return ai_activeAfterFriendlyHousingSpaceDied[level];
-		}
+		public int GetActiveAfterFriendlyHousingSpaceDied(int level) =>
+			ai_activeAfterFriendlyHousingSpaceDied[level];
 
-		public int GetDeactivateAfterTime(int level)
-		{
-			return ai_deactivateAfterTime[level];
-		}
+		public int GetDeactivateAfterTime(int level) =>
+			ai_deactivateAfterTime[level];
 
-		public int GetDeactivateAfterNumberOfHits(int level)
-		{
-			return ai_deactivateAfterNumberOfHits[level];
-		}
+		public int GetDeactivateAfterNumberOfHits(int level) =>
+			ai_deactivateAfterNumberOfHits[level];
 
-		public int GetDeactivateAfterTakingDamage(int level)
-		{
-			return ai_deactivateAfterTakingDamage[level];
-		}
+		public int GetDeactivateAfterTakingDamage(int level) =>
+			ai_deactivateAfterTakingDamage[level];
 
-		public int GetDeactivateAfterNumReceivedHits(int level)
-		{
-			return ai_deactivateAfterNumReceivedHits[level];
-		}
+		public int GetDeactivateAfterNumReceivedHits(int level) =>
+			ai_deactivateAfterNumReceivedHits[level];
 
-		public bool GetDeactivateAfterPlayerInput(int level)
-		{
-			return ab_deactivateAfterPlayerInput[level];
-		}
+		public bool GetDeactivateAfterPlayerInput(int level) =>
+			ab_deactivateAfterPlayerInput[level];
 
-		public bool GetDeactivateAfterMasterDies(int level)
-		{
-			return ab_deactivateAfterMasterDies[level];
-		}
+		public bool GetDeactivateAfterMasterDies(int level) =>
+			ab_deactivateAfterMasterDies[level];
 
-		public bool GetDeactivateWhenAllSpawnsDone(int level)
-		{
-			return ab_deactivateWhenAllSpawnsDone[level];
-		}
+		public bool GetDeactivateWhenAllSpawnsDone(int level) =>
+			ab_deactivateWhenAllSpawnsDone[level];
 
-		public bool GetTriggerCooldownOnDeactivation(int level)
-		{
-			return ab_triggerCooldownOnDeactivation[level];
-		}
+		public bool GetTriggerCooldownOnDeactivation(int level) =>
+			ab_triggerCooldownOnDeactivation[level];
 
-		public bool GetActivateFromGameSystem(int level)
-		{
-			return ab_activateFromGameSystem[level];
-		}
+		public bool GetActivateFromGameSystem(int level) =>
+			ab_activateFromGameSystem[level];
 
-		public bool GetActiveOnBattleBegin(int level)
-		{
-			return ab_activeOnBattleBegin[level];
-		}
+		public bool GetActiveOnBattleBegin(int level) =>
+			ab_activeOnBattleBegin[level];
 
-		public bool GetDeactivateFromGameSystem(int level)
-		{
-			return ab_deactivateFromGameSystem[level];
-		}
+		public bool GetDeactivateFromGameSystem(int level) =>
+			ab_deactivateFromGameSystem[level];
 
-		public int GetActiveAfterTimeTargeting(int level)
-		{
-			return ai_activeAfterTimeTargeting[level];
-		}
+		public int GetActiveAfterTimeTargeting(int level) =>
+			ai_activeAfterTimeTargeting[level];
 
-		public int GetDeactivateAfterTimeTargeting(int level)
-		{
-			return ai_deactivateAfterTimeTargeting[level];
-		}
+		public int GetDeactivateAfterTimeTargeting(int level) =>
+			ai_deactivateAfterTimeTargeting[level];
 
-		public bool GetDeactivateAfterTargetingTimeReset(int level)
-		{
-			return ab_deactivateAfterTargetingTimeReset[level];
-		}
+		public bool GetDeactivateAfterTargetingTimeReset(int level) =>
+			ab_deactivateAfterTargetingTimeReset[level];
 
-		public int GetActivationCooldown(int level)
-		{
-			return ai_activationCooldown[level];
-		}
+		public int GetActivationCooldown(int level) =>
+			ai_activationCooldown[level];
 
-		public int GetGrowthScale(int level)
-		{
-			return ai_growthScale[level];
-		}
+		public int GetGrowthScale(int level) =>
+			ai_growthScale[level];
 	}
 }

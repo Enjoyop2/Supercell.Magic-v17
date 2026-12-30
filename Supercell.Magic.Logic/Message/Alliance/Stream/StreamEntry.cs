@@ -9,18 +9,23 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public abstract class StreamEntry
 	{
+		private bool
+			b_removed,
+			b_lastRead;
+
+		private int
+			i_senderLevel,
+			i_senderLeagueType,
+			i_ageSeconds,
+			i_pinState;
+
+		private string s_senderName;
+
 		private LogicLong m_id;
 		private LogicLong m_senderAvatarId;
 		private LogicLong m_homeId;
-		private bool b_removed;
-		private bool b_lastRead;
-		private string s_senderName;
-		private int i_senderLevel;
-		private int i_senderLeagueType;
 		private LogicAvatarAllianceRole m_senderRole;
-		private int i_ageSeconds;
 		private AllianceStreamEntryReactionSet m_reactionSet;
-		private int i_pinState;
 		private LogicArrayList<ChatTagMeta> m_value88;
 
 		protected StreamEntry()
@@ -146,30 +151,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value88 = null;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public LogicLong GetSenderAvatarId()
-		{
-			return m_senderAvatarId;
-		}
+		public LogicLong GetSenderAvatarId() =>
+			m_senderAvatarId;
 
 		public void SetSenderAvatarId(LogicLong value)
 		{
 			m_senderAvatarId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
@@ -181,75 +180,59 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			b_lastRead = value;
 		}
 
-		public string GetSenderName()
-		{
-			return s_senderName;
-		}
+		public string GetSenderName() =>
+			s_senderName;
 
 		public void SetSenderName(string value)
 		{
 			s_senderName = value;
 		}
 
-		public int GetSenderLevel()
-		{
-			return i_senderLevel;
-		}
+		public int GetSenderLevel() =>
+			i_senderLevel;
 
 		public void SetSenderLevel(int value)
 		{
 			i_senderLevel = value;
 		}
 
-		public int GetSenderLeagueType()
-		{
-			return i_senderLeagueType;
-		}
+		public int GetSenderLeagueType() =>
+			i_senderLeagueType;
 
 		public void SetSenderLeagueType(int value)
 		{
 			i_senderLeagueType = value;
 		}
 
-		public LogicAvatarAllianceRole GetSenderRole()
-		{
-			return m_senderRole;
-		}
+		public LogicAvatarAllianceRole GetSenderRole() =>
+			m_senderRole;
 
 		public void SetSenderRole(LogicAvatarAllianceRole value)
 		{
 			m_senderRole = value;
 		}
 
-		public int GetAgeSeconds()
-		{
-			return i_ageSeconds;
-		}
+		public int GetAgeSeconds() =>
+			i_ageSeconds;
 
 		public void SetAgeSeconds(int value)
 		{
 			i_ageSeconds = value;
 		}
 
-		public AllianceStreamEntryReactionSet GetReactionSet()
-		{
-			return m_reactionSet;
-		}
+		public AllianceStreamEntryReactionSet GetReactionSet() =>
+			m_reactionSet;
 
-		public int GetPinState()
-		{
-			return i_pinState;
-		}
+		public int GetPinState() =>
+			i_pinState;
 
 		public void SetPinState(int value)
 		{
 			i_pinState = value;
 		}
 
-		public LogicArrayList<ChatTagMeta> GetValue88()
-		{
-			return m_value88;
-		}
+		public LogicArrayList<ChatTagMeta> GetValue88() =>
+			m_value88;
 
 		public void SetValue88(LogicArrayList<ChatTagMeta> value)
 		{
@@ -261,20 +244,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			b_removed = true;
 		}
 
-		public bool IsRemoved()
-		{
-			return b_removed;
-		}
+		public bool IsRemoved() =>
+			b_removed;
 
-		public bool IsSpam()
-		{
-			return ((m_id.GetHigherInt() >> 30) & 1) != 0;
-		}
+		public bool IsSpam() =>
+			((m_id.GetHigherInt() >> 30) & 1) != 0;
 
-		public virtual bool IsReactable()
-		{
-			return false;
-		}
+		public virtual bool IsReactable() =>
+			false;
 
 		public abstract StreamEntryType GetStreamEntryType();
 

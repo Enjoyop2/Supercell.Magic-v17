@@ -15,10 +15,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// </summary>
 	public class LogicWeaponComponent : LogicComponent
 	{
+		private int
+			i_weaponLevel,
+			m_value36 = -1;
+
 		private readonly LogicWeaponData m_weaponData;
 		private LogicTimer m_upgradeTimer;
-		private int i_weaponLevel;
-		private int m_value36 = -1; // what the clan has paid for the next level in the Clan Capital, -1 for no upgrade
 
 		public LogicWeaponComponent(LogicGameObject gameObject, LogicWeaponData data) : base(gameObject)
 		{
@@ -76,31 +78,21 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.WEAPON;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.WEAPON;
 
-		public LogicWeaponData GetWeaponData()
-		{
-			return m_weaponData;
-		}
+		public LogicWeaponData GetWeaponData() =>
+			m_weaponData;
 
-		public int GetWeaponLevel()
-		{
-			return i_weaponLevel;
-		}
+		public int GetWeaponLevel() =>
+			i_weaponLevel;
 
-		public int GetValue36()
-		{
-			return m_value36;
-		}
+		public int GetValue36() =>
+			m_value36;
 
 		/// <summary>What the clan pays for the next level.</summary>
-		public int GetTotalCapitalUpgradeCost()
-		{
-			return m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeCost(m_parent.GetLevel(), m_weaponData, i_weaponLevel + 1);
-		}
+		public int GetTotalCapitalUpgradeCost() =>
+			m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeCost(m_parent.GetLevel(), m_weaponData, i_weaponLevel + 1);
 
 		public void SetWeaponLevel(int level)
 		{
@@ -124,35 +116,23 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public LogicWeaponComponentData GetWeaponComponentData()
-		{
-			return m_weaponData.GetComponentData(i_weaponLevel);
-		}
+		public LogicWeaponComponentData GetWeaponComponentData() =>
+			m_weaponData.GetComponentData(i_weaponLevel);
 
-		public bool IsUpgrading()
-		{
-			return m_upgradeTimer != null || m_value36 >= 0;
-		}
+		public bool IsUpgrading() =>
+			m_upgradeTimer != null || m_value36 >= 0;
 
-		public LogicTimer GetUpgradeTimer()
-		{
-			return m_upgradeTimer;
-		}
+		public LogicTimer GetUpgradeTimer() =>
+			m_upgradeTimer;
 
-		public int GetRemainingUpgradeTime()
-		{
-			return m_upgradeTimer != null ? m_upgradeTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
-		}
+		public int GetRemainingUpgradeTime() =>
+			m_upgradeTimer != null ? m_upgradeTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) : 0;
 
-		public bool IsMaxUpgradeLevel()
-		{
-			return i_weaponLevel >= m_weaponData.GetUpgradeLevelCount() - 1;
-		}
+		public bool IsMaxUpgradeLevel() =>
+			i_weaponLevel >= m_weaponData.GetUpgradeLevelCount() - 1;
 
-		public bool CanUpgrade()
-		{
-			return !IsUpgrading() && !IsMaxUpgradeLevel() && !m_weaponData.CopyOwnerUpgradeLevel();
-		}
+		public bool CanUpgrade() =>
+			!IsUpgrading() && !IsMaxUpgradeLevel() && !m_weaponData.CopyOwnerUpgradeLevel();
 
 		public void StartUpgrade(bool updateListener)
 		{

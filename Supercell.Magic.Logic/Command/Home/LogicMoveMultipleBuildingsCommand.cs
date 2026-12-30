@@ -59,15 +59,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MOVE_MULTIPLE_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MOVE_MULTIPLE_BUILDING;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

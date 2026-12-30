@@ -5,12 +5,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class PlayerWarningStreamEntry : AvatarStreamEntry
 	{
-		private string s_value56;
-		private string s_value48;
-		private string s_value64;
 		private bool b_value72;
-		private LogicLong m_value80;
+
 		private int i_value88;
+
+		private string
+			s_value56,
+			s_value48,
+			s_value64;
+
+		private LogicLong m_value80;
 
 		public PlayerWarningStreamEntry()
 		{
@@ -53,9 +57,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			i_value88 = 6;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.PLAYER_WARNING;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.PLAYER_WARNING;
 	}
 }

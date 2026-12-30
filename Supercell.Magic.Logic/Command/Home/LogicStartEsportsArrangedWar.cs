@@ -10,10 +10,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The clan starts a friendly war with the rules of a tournament.</summary>
 	public sealed class LogicStartEsportsArrangedWar : LogicCommand
 	{
+		private int i_eventId;
+
+		private string s_message;
+
 		private LogicLong m_enemyAllianceId;
 		private LogicArrayList<LogicLong> m_playerIds;
-		private string s_message;
-		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -78,10 +80,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_eventId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_ESPORTS_ARRANGED_WAR;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_ESPORTS_ARRANGED_WAR;
 
 		public override int Execute(LogicLevel level)
 		{

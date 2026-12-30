@@ -7,18 +7,23 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	public class RankingEntry
 	{
 		private const string JSON_ATTRIBUTE_ID = "id";
+
 		private const string JSON_ATTRIBUTE_NAME = "name";
+
 		private const string JSON_ATTRIBUTE_ORDER = "o";
+
 		private const string JSON_ATTRIBUTE_PREVIOUS_ORDER = "prevO";
+
 		private const string JSON_ATTRIBUTE_SCORE = "scr";
 
-		private LogicLong m_id;
+		private int
+			i_order,
+			i_previousOrder,
+			i_score;
 
 		private string s_name;
 
-		private int i_order;
-		private int i_previousOrder;
-		private int i_score;
+		private LogicLong m_id;
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
@@ -59,50 +64,40 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			i_previousOrder = 0;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string name)
 		{
 			s_name = name;
 		}
 
-		public int GetOrder()
-		{
-			return i_order;
-		}
+		public int GetOrder() =>
+			i_order;
 
 		public void SetOrder(int order)
 		{
 			i_order = order;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
 		public void SetScore(int value)
 		{
 			i_score = value;
 		}
 
-		public int GetPreviousOrder()
-		{
-			return i_previousOrder;
-		}
+		public int GetPreviousOrder() =>
+			i_previousOrder;
 
 		public void SetPreviousOrder(int order)
 		{

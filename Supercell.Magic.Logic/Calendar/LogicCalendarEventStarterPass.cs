@@ -28,9 +28,7 @@ namespace Supercell.Magic.Logic.Calendar
 			SaveLimits(jsonObject);
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventStarterPass.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventStarterPass.EVENT_TYPE;
 	}
 }

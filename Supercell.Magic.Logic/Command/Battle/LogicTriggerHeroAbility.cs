@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TRIGGER_HERO_ABILITY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TRIGGER_HERO_ABILITY;
 
 		public override void Destruct()
 		{

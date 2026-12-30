@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 20878;
 
-		private string m_value144 = string.Empty;
-		private string m_value160 = string.Empty;
 		private int m_value176 = -1;
+
+		private string
+			m_value144 = string.Empty,
+			m_value160 = string.Empty;
 
 		public KunlunBillingProcessedByServerMessage() : base(0) { }
 

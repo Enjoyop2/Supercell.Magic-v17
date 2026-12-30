@@ -42,10 +42,8 @@ namespace Supercell.Magic.Logic.Offer
 			}
 		}
 
-		public override int GetDeliveryEntryType()
-		{
-			return 3;
-		}
+		public override int GetDeliveryEntryType() =>
+			3;
 
 		public override bool Deliver(LogicLevel level, LogicDeliveryResult result)
 		{

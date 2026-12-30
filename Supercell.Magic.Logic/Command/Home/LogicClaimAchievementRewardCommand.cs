@@ -32,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_ACHIEVEMENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_ACHIEVEMENT_REWARD;
 
 		public override void Destruct()
 		{

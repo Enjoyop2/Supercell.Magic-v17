@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBoostUnitProduction : LogicCommand
 	{
-		private int i_productionType;
-		private int i_boostResource;
+		private int
+			i_productionType,
+			i_boostResource;
 
 		public LogicBoostUnitProduction()
 		{
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BOOST_UNIT_PRODUCTION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BOOST_UNIT_PRODUCTION;
 
 		public override void Destruct()
 		{

@@ -28,9 +28,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_PROGRESS_TRACK_EVENT_EXTRA_TOKENS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_PROGRESS_TRACK_EVENT_EXTRA_TOKENS;
 	}
 }

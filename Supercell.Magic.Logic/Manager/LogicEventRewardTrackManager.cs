@@ -103,12 +103,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicEventRewardTrack GetTrack(int eventId, int trackId)
-		{
-			return m_trackMaps.TryGetValue(eventId, out Dictionary<int, LogicEventRewardTrack> tracks) && tracks.TryGetValue(trackId, out LogicEventRewardTrack track)
-				? track
-				: null;
-		}
+		public LogicEventRewardTrack GetTrack(int eventId, int trackId) =>
+			m_trackMaps.TryGetValue(eventId, out Dictionary<int, LogicEventRewardTrack> tracks) && tracks.TryGetValue(trackId, out LogicEventRewardTrack track) ? track : null;
 
 		/// <summary>A track that is there already stays.</summary>
 		public bool AddTrack(int eventId, int trackId, LogicEventRewardTrack track)

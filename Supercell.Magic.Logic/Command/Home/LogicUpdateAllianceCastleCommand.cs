@@ -11,8 +11,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Chooses the troops that defend the Clan Castle in friendly challenges (0) or in the Legend League (1).</summary>
 	public sealed class LogicUpdateAllianceCastleCommand : LogicCommand
 	{
-		private LogicArrayList<LogicUnitSlot> m_units;
 		private int i_type;
+
+		private LogicArrayList<LogicUnitSlot> m_units;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -68,10 +69,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_type);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_ALLIANCE_CASTLE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_ALLIANCE_CASTLE;
 
 		public override int Execute(LogicLevel level)
 		{

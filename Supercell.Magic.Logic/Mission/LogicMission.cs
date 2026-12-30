@@ -13,13 +13,14 @@ namespace Supercell.Magic.Logic.Mission
 	{
 		private const int CATEGORY_VILLAGER_APPRENTICES = 11;
 
+		private bool b_finished;
+
+		private int
+			i_progress,
+			i_requireProgress;
+
 		private LogicLevel m_level;
 		private LogicMissionData m_data;
-
-		private int i_progress;
-		private int i_requireProgress;
-
-		private bool b_finished;
 
 		public LogicMission(LogicMissionData data, LogicLevel level)
 		{
@@ -59,20 +60,14 @@ namespace Supercell.Magic.Logic.Mission
 			i_requireProgress = 0;
 		}
 
-		public int GetMissionType()
-		{
-			return m_data.GetMissionType();
-		}
+		public int GetMissionType() =>
+			m_data.GetMissionType();
 
-		public LogicMissionData GetMissionData()
-		{
-			return m_data;
-		}
+		public LogicMissionData GetMissionData() =>
+			m_data;
 
-		public int GetProgress()
-		{
-			return i_progress;
-		}
+		public int GetProgress() =>
+			i_progress;
 
 		public void RefreshProgress()
 		{
@@ -389,10 +384,8 @@ namespace Supercell.Magic.Logic.Mission
 			}
 		}
 
-		public bool IsFinished()
-		{
-			return b_finished;
-		}
+		public bool IsFinished() =>
+			b_finished;
 
 		public void AddRewardUnits()
 		{

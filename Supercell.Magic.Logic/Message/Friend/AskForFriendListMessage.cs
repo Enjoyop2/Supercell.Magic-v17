@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.Message.Friend
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForFriendListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForFriendListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 26;
-		}
+		public override int GetServiceNodeType() =>
+			26;
 
 		public override void Destruct()
 		{

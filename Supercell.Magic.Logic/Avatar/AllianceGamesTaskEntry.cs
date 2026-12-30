@@ -6,12 +6,13 @@ namespace Supercell.Magic.Logic.Avatar
 	/// <summary>v17.360.13 AllianceGamesTaskEntry: a task of the clan games and the member who works on it.</summary>
 	public class AllianceGamesTaskEntry
 	{
+		private int
+			i_startTime,
+			i_expirationTime,
+			i_progress;
+
 		private LogicTask m_task;
 		private LogicLong m_ownerAvatarId;
-
-		private int i_startTime;
-		private int i_expirationTime;
-		private int i_progress;
 
 		public void Encode(ChecksumEncoder encoder)
 		{
@@ -43,59 +44,47 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicTask GetTask()
-		{
-			return m_task;
-		}
+		public LogicTask GetTask() =>
+			m_task;
 
 		public void SetTask(LogicTask task)
 		{
 			m_task = task;
 		}
 
-		public LogicLong GetOwnerAvatarId()
-		{
-			return m_ownerAvatarId;
-		}
+		public LogicLong GetOwnerAvatarId() =>
+			m_ownerAvatarId;
 
 		public void SetOwnerAvatarId(LogicLong ownerAvatarId)
 		{
 			m_ownerAvatarId = ownerAvatarId;
 		}
 
-		public int GetExpirationTime()
-		{
-			return i_expirationTime;
-		}
+		public int GetExpirationTime() =>
+			i_expirationTime;
 
 		public void SetExpirationTime(int expirationTime)
 		{
 			i_expirationTime = expirationTime;
 		}
 
-		public int GetProgress()
-		{
-			return i_progress;
-		}
+		public int GetProgress() =>
+			i_progress;
 
 		public void SetProgress(int progress)
 		{
 			i_progress = progress;
 		}
 
-		public int GetStartTime()
-		{
-			return i_startTime;
-		}
+		public int GetStartTime() =>
+			i_startTime;
 
 		public void SetStartTime(int startTime)
 		{
 			i_startTime = startTime;
 		}
 
-		public bool IsReserved()
-		{
-			return m_ownerAvatarId != null;
-		}
+		public bool IsReserved() =>
+			m_ownerAvatarId != null;
 	}
 }

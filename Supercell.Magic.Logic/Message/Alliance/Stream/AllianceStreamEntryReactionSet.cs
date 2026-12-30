@@ -41,10 +41,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_reactions = new LogicArrayList<AllianceStreamEntryReaction>();
 		}
 
-		public LogicArrayList<AllianceStreamEntryReaction> GetReactions()
-		{
-			return m_reactions;
-		}
+		public LogicArrayList<AllianceStreamEntryReaction> GetReactions() =>
+			m_reactions;
 
 		public bool SetReaction(LogicLong avatarId, int reactionType)
 		{

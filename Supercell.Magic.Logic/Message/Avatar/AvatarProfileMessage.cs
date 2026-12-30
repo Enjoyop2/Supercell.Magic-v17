@@ -32,15 +32,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_avatarProfileFullEntry.Encode(m_stream);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarProfileMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarProfileMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

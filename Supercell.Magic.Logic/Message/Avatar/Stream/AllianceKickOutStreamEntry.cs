@@ -8,10 +8,13 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AllianceKickOutStreamEntry : AvatarStreamEntry
 	{
-		private string s_message;
-		private LogicLong m_allianceId;
-		private string s_allianceName;
 		private int i_allianceBadgeData;
+
+		private string
+			s_message,
+			s_allianceName;
+
+		private LogicLong m_allianceId;
 		private LogicLong m_senderHomeId;
 
 		public AllianceKickOutStreamEntry()
@@ -65,60 +68,48 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			m_senderHomeId = null;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public LogicLong GetSenderHomeId()
-		{
-			return m_senderHomeId;
-		}
+		public LogicLong GetSenderHomeId() =>
+			m_senderHomeId;
 
 		public void SetSenderHomeId(LogicLong value)
 		{
 			m_senderHomeId = value;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.ALLIANCE_KICKOUT;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.ALLIANCE_KICKOUT;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

@@ -138,10 +138,8 @@ namespace Supercell.Magic.Logic.Util
 		}
 
 		/// <summary>v17.360.13 LogicStrengthUtil::calculateStrength (0x100E717C8)</summary>
-		public static float CalculateStrength(LogicSpellData data, int upgradeLevel)
-		{
-			return data.IsProductionEnabled() ? data.GetStrengthWeight(upgradeLevel) / 10f : 0f;
-		}
+		public static float CalculateStrength(LogicSpellData data, int upgradeLevel) =>
+			data.IsProductionEnabled() ? data.GetStrengthWeight(upgradeLevel) / 10f : 0f;
 
 		/// <summary>v17.360.13 LogicStrengthUtil::removeStrongestPetStrengthTotal (0x100E7131C)</summary>
 		public static float RemoveStrongestPetStrengthTotal(LogicArrayList<LogicPetData> pets, float[] strengths, int townHallLevel)

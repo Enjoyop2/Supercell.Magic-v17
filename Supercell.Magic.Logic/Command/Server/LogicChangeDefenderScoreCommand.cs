@@ -9,9 +9,11 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The trophies that a defense in the Legend League brought or cost.</summary>
 	public sealed class LogicChangeDefenderScoreCommand : LogicServerCommand
 	{
+		private bool
+			b_defenseWon,
+			b_value29;
+
 		private int i_scoreChange;
-		private bool b_defenseWon;
-		private bool b_value29;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteBoolean(b_value29);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_DEFENDER_SCORE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_DEFENDER_SCORE;
 
 		public override int Execute(LogicLevel level)
 		{

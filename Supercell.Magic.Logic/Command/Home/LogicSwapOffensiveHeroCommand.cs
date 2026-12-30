@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSwapOffensiveHeroCommand : LogicCommand
 	{
 		private int i_slot;
+
 		private LogicHeroData m_heroData;
 
 		public LogicSwapOffensiveHeroCommand()
@@ -38,10 +39,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWAP_OFFENSIVE_HERO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWAP_OFFENSIVE_HERO;
 
 		public override int Execute(LogicLevel level)
 		{

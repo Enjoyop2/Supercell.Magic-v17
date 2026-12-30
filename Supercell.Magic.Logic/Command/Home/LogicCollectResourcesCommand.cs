@@ -33,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COLLECT_RESOURCES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COLLECT_RESOURCES;
 
 		public override void Destruct()
 		{

@@ -10,9 +10,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Takes all units of one kind out of an army: troops, spells, siege machines or clan castle troops.</summary>
 	public sealed class LogicRemoveAllUnitsFromArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutIndex;
-		private int i_slotType;
-		private int i_loadoutType;
+		private int
+			i_loadoutIndex,
+			i_slotType,
+			i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_ALL_UNITS_FROM_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_ALL_UNITS_FROM_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

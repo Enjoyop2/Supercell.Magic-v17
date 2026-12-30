@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The server did not publish the notice of the clan and gives the gold back.</summary>
 	public sealed class LogicPublishAllianceNoticeFailedCommand : LogicServerCommand
 	{
-		private int i_errorCode;
-		private int i_goldCount;
+		private int
+			i_errorCode,
+			i_goldCount;
 
 		public int GetErrorCode() => i_errorCode;
 		public void SetErrorCode(int value) => i_errorCode = value;
@@ -32,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_goldCount);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PUBLISH_ALLIANCE_NOTICE_FAILED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PUBLISH_ALLIANCE_NOTICE_FAILED;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Time
 {
 	public class LogicTimer
 	{
-		private int i_remainingTime;
-		private int i_endTimestamp;
-		private int i_fastForward;
+		private int
+			i_remainingTime,
+			i_endTimestamp,
+			i_fastForward;
 
 		public LogicTimer()
 		{
@@ -23,15 +24,11 @@ namespace Supercell.Magic.Logic.Time
 			i_fastForward = 0;
 		}
 
-		public int GetRemainingSeconds(LogicTime time)
-		{
-			return LogicTime.GetRemainingTicksInSeconds((long)i_remainingTime - time.GetTick() - i_fastForward);
-		}
+		public int GetRemainingSeconds(LogicTime time) =>
+			LogicTime.GetRemainingTicksInSeconds((long)i_remainingTime - time.GetTick() - i_fastForward);
 
-		public int GetRemainingMS(LogicTime time)
-		{
-			return 16 * (i_remainingTime - time.GetTick() - i_fastForward);
-		}
+		public int GetRemainingMS(LogicTime time) =>
+			16 * (i_remainingTime - time.GetTick() - i_fastForward);
 
 		public void StartTimer(int totalSecs, LogicTime time, bool setEndTimestamp, int currentTimestamp)
 		{
@@ -87,10 +84,8 @@ namespace Supercell.Magic.Logic.Time
 			}
 		}
 
-		public int GetEndTimestamp()
-		{
-			return i_endTimestamp;
-		}
+		public int GetEndTimestamp() =>
+			i_endTimestamp;
 
 		public void SetEndTimestamp(int endTimestamp)
 		{
@@ -100,10 +95,8 @@ namespace Supercell.Magic.Logic.Time
 			}
 		}
 
-		public int GetFastForward()
-		{
-			return i_fastForward;
-		}
+		public int GetFastForward() =>
+			i_fastForward;
 
 		/// <summary>Skips time that a boost gives on top of the real time. A sub tick is 16 ms.</summary>
 		public void AddSpecialFastForwardedSeconds(int secs)

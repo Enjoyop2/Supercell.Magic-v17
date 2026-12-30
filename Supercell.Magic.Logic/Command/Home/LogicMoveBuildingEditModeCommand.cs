@@ -9,11 +9,12 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicMoveBuildingEditModeCommand : LogicCommand
 	{
-		private int i_stage;
-		private int i_layoutId;
-		private int i_x;
-		private int i_y;
-		private int i_gameObjectId;
+		private int
+			i_stage,
+			i_layoutId,
+			i_x,
+			i_y,
+			i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -37,15 +38,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MOVE_BUILDING_EDIT_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MOVE_BUILDING_EDIT_MODE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

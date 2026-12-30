@@ -7,6 +7,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicPauseTrainingCommand : LogicCommand
 	{
 		private bool b_paused;
+
 		private int i_index;
 
 		public override void Decode(ByteStream stream)
@@ -25,10 +26,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PAUSE_TRAINING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PAUSE_TRAINING;
 
 		public override int Execute(LogicLevel level)
 		{

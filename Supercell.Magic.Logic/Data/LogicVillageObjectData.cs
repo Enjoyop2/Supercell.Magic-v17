@@ -7,33 +7,36 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicVillageObjectData : LogicGameObjectData
 	{
-		private int i_upgradeLevelCount;
-		private int i_tileX100;
-		private int i_tileY100;
-		private int i_animX;
-		private int i_animY;
-		private int i_animID;
-		private int i_animDir;
-		private int i_animVisibilityOdds;
-		private int i_unitHousing;
-		private int i_goToStage;
+		private bool
+			b_shipyard,
+			b_rowBoat,
+			b_clanGate,
+			b_heroTavern,
+			b_forge,
+			b_seasonalDefenseUpgradeObject,
+			b_lootCart,
+			b_disabled,
+			b_automaticUpgrades,
+			b_requiresBuilder,
+			b_hasInfoScreen,
+			b_housesUnits;
 
-		private int[] ai_buildTime;
-		private int[] ai_buildCost;
-		private int[] ai_requiredTownHallLevel;
+		private int
+			i_upgradeLevelCount,
+			i_tileX100,
+			i_tileY100,
+			i_animX,
+			i_animY,
+			i_animID,
+			i_animDir,
+			i_animVisibilityOdds,
+			i_unitHousing,
+			i_goToStage;
 
-		private bool b_shipyard;
-		private bool b_rowBoat;
-		private bool b_clanGate;
-		private bool b_heroTavern;
-		private bool b_forge;
-		private bool b_seasonalDefenseUpgradeObject;
-		private bool b_lootCart;
-		private bool b_disabled;
-		private bool b_automaticUpgrades;
-		private bool b_requiresBuilder;
-		private bool b_hasInfoScreen;
-		private bool b_housesUnits;
+		private int[]
+			ai_buildTime,
+			ai_buildCost,
+			ai_requiredTownHallLevel;
 
 		private LogicResourceData m_buildResourceData;
 		private LogicEffectData m_pickUpEffect;
@@ -101,142 +104,88 @@ namespace Supercell.Magic.Logic.Data
 			m_buildResourceData = LogicDataTables.GetResourceByName(GetValue("BuildResource", 0), this);
 		}
 
-		public bool IsShipyard()
-		{
-			return b_shipyard;
-		}
+		public bool IsShipyard() =>
+			b_shipyard;
 
-		public bool IsRowBoat()
-		{
-			return b_rowBoat;
-		}
+		public bool IsRowBoat() =>
+			b_rowBoat;
 
-		public bool IsLootCart()
-		{
-			return b_lootCart;
-		}
+		public bool IsLootCart() =>
+			b_lootCart;
 
 		/// <summary>Builders stand at this object while they upgrade a module of a seasonal defense.</summary>
-		public bool IsSeasonalDefenseUpgradeObject()
-		{
-			return b_seasonalDefenseUpgradeObject;
-		}
+		public bool IsSeasonalDefenseUpgradeObject() =>
+			b_seasonalDefenseUpgradeObject;
 
 		/// <summary>Builders stand at this object while they upgrade a hero of the Hero Hall.</summary>
-		public bool IsHeroTavern()
-		{
-			return b_heroTavern;
-		}
+		public bool IsHeroTavern() =>
+			b_heroTavern;
 
 		/// <summary>Builders stand at this object while they work for the forge.</summary>
-		public bool IsForge()
-		{
-			return b_forge;
-		}
+		public bool IsForge() =>
+			b_forge;
 
-		public bool IsClanGate()
-		{
-			return b_clanGate;
-		}
+		public bool IsClanGate() =>
+			b_clanGate;
 
-		public int GetBuildTime(int index)
-		{
-			return ai_buildTime[index];
-		}
+		public int GetBuildTime(int index) =>
+			ai_buildTime[index];
 
-		public int GetBuildCost(int index)
-		{
-			return ai_buildCost[index];
-		}
+		public int GetBuildCost(int index) =>
+			ai_buildCost[index];
 
-		public int GetRequiredTownHallLevel(int index)
-		{
-			return ai_requiredTownHallLevel[index];
-		}
+		public int GetRequiredTownHallLevel(int index) =>
+			ai_requiredTownHallLevel[index];
 
-		public int GetUpgradeLevelCount()
-		{
-			return i_upgradeLevelCount;
-		}
+		public int GetUpgradeLevelCount() =>
+			i_upgradeLevelCount;
 
-		public LogicResourceData GetBuildResource()
-		{
-			return m_buildResourceData;
-		}
+		public LogicResourceData GetBuildResource() =>
+			m_buildResourceData;
 
-		public bool IsDisabled()
-		{
-			return b_disabled;
-		}
+		public bool IsDisabled() =>
+			b_disabled;
 
-		public int GetTileX100()
-		{
-			return i_tileX100;
-		}
+		public int GetTileX100() =>
+			i_tileX100;
 
-		public int GetTileY100()
-		{
-			return i_tileY100;
-		}
+		public int GetTileY100() =>
+			i_tileY100;
 
-		public bool IsAutomaticUpgrades()
-		{
-			return b_automaticUpgrades;
-		}
+		public bool IsAutomaticUpgrades() =>
+			b_automaticUpgrades;
 
-		public bool IsRequiresBuilder()
-		{
-			return b_requiresBuilder;
-		}
+		public bool IsRequiresBuilder() =>
+			b_requiresBuilder;
 
-		public LogicEffectData GetPickUpEffect()
-		{
-			return m_pickUpEffect;
-		}
+		public LogicEffectData GetPickUpEffect() =>
+			m_pickUpEffect;
 
-		public int GetAnimX()
-		{
-			return i_animX;
-		}
+		public int GetAnimX() =>
+			i_animX;
 
-		public int GetAnimY()
-		{
-			return i_animY;
-		}
+		public int GetAnimY() =>
+			i_animY;
 
-		public int GetAnimID()
-		{
-			return i_animID;
-		}
+		public int GetAnimID() =>
+			i_animID;
 
-		public int GetAnimDir()
-		{
-			return i_animDir;
-		}
+		public int GetAnimDir() =>
+			i_animDir;
 
-		public int GetGoToStage()
-		{
-			return i_goToStage;
-		}
+		public int GetGoToStage() =>
+			i_goToStage;
 
-		public int GetAnimVisibilityOdds()
-		{
-			return i_animVisibilityOdds;
-		}
+		public int GetAnimVisibilityOdds() =>
+			i_animVisibilityOdds;
 
-		public bool IsHasInfoScreen()
-		{
-			return b_hasInfoScreen;
-		}
+		public bool IsHasInfoScreen() =>
+			b_hasInfoScreen;
 
-		public int GetUnitHousing()
-		{
-			return i_unitHousing;
-		}
+		public int GetUnitHousing() =>
+			i_unitHousing;
 
-		public bool IsHousesUnits()
-		{
-			return b_housesUnits;
-		}
+		public bool IsHousesUnits() =>
+			b_housesUnits;
 	}
 }

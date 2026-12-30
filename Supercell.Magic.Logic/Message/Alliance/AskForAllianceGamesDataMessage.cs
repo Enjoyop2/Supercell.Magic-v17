@@ -7,7 +7,6 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 10405;
 
-
 		public AskForAllianceGamesDataMessage() : base(0)
 		{
 		}

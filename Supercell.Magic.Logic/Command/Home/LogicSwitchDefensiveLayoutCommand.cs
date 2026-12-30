@@ -25,15 +25,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWITCH_DEFENSIVE_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWITCH_DEFENSIVE_LAYOUT;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

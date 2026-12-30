@@ -6,6 +6,7 @@ namespace Supercell.Magic.Logic.Message.League
 	public class AskForLeagueMemberListMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 13586;
+
 		private LogicLong m_leagueInstanceId;
 
 		public AskForLeagueMemberListMessage() : this(0)
@@ -43,15 +44,11 @@ namespace Supercell.Magic.Logic.Message.League
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForLeagueMemberListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForLeagueMemberListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 15;
-		}
+		public override int GetServiceNodeType() =>
+			15;
 
 		public override void Destruct()
 		{
@@ -59,10 +56,8 @@ namespace Supercell.Magic.Logic.Message.League
 			m_leagueInstanceId = null;
 		}
 
-		public LogicLong GetLeagueInstanceId()
-		{
-			return m_leagueInstanceId;
-		}
+		public LogicLong GetLeagueInstanceId() =>
+			m_leagueInstanceId;
 
 		public void SetLeagueInstanceId(LogicLong id)
 		{

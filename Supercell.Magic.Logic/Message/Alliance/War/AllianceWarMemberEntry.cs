@@ -10,52 +10,58 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public class AllianceWarMemberEntry
 	{
+		private bool
+			b_underAttack,
+			b_selectedForWar;
+
+		private int
+			i_stars,
+			i_destructionPercentage,
+			i_duration,
+			i_numberOfAttacks,
+			i_numberOfDefences,
+			i_awardedGold,
+			i_awardedElixir,
+			i_awardedDarkElixir,
+			i_value144,
+			i_value148,
+			i_value152,
+			i_lootGold,
+			i_lootElixir,
+			i_lootDarkElixir,
+			i_value168,
+			i_value172,
+			i_value176,
+			i_clanExpReward,
+			i_attackStrength,
+			i_defenseStrength,
+			i_state,
+			i_townHallLevel,
+			i_mapPosition,
+			i_attackerMapPosition,
+			i_underAttackStars,
+			i_value216,
+			i_underAttackDurationSeconds,
+			i_value204,
+			i_castleLevel,
+			i_castleTotalCapacity,
+			i_castleUsedCapacity;
+
+		private string
+			s_name,
+			s_attackerName,
+			s_donationMessage,
+			s_notes;
+
 		private LogicLong m_allianceId;
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
-		private string s_name;
-		private int i_stars;
-		private int i_destructionPercentage;
-		private int i_duration;
-		private int i_numberOfAttacks;
-		private int i_numberOfDefences;
-		private int i_awardedGold;
-		private int i_awardedElixir;
-		private int i_awardedDarkElixir;
-		private int i_value144;
-		private int i_value148;
-		private int i_value152;
-		private int i_lootGold;
-		private int i_lootElixir;
-		private int i_lootDarkElixir;
-		private int i_value168;
-		private int i_value172;
-		private int i_value176;
-		private int i_clanExpReward;
-		private int i_attackStrength;
-		private int i_defenseStrength;
-		private int i_state;
-		private int i_townHallLevel;
-		private int i_mapPosition;
-		private bool b_underAttack;
-		private string s_attackerName;
-		private int i_attackerMapPosition;
-		private int i_underAttackStars;
-		private int i_value216;
-		private int i_underAttackDurationSeconds;
 		private LogicLong m_warId;
 		private LogicLong m_snapshotId;
 		private LogicLong m_bestAttackWarStreamId;
-		private int i_value204;
-		private int i_castleLevel;
-		private int i_castleTotalCapacity;
-		private string s_donationMessage;
-		private int i_castleUsedCapacity;
 		private LogicArrayList<DonationContainer> m_donations;
 		private LogicArrayList<LogicLong> m_calledForAvatars;
 		private LogicLong m_lastNotesEditorAvatar;
-		private string s_notes;
-		private bool b_selectedForWar;
 
 		public AllianceWarMemberEntry()
 		{
@@ -337,120 +343,96 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			b_selectedForWar = true;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{
 			m_avatarId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public int GetStars()
-		{
-			return i_stars;
-		}
+		public int GetStars() =>
+			i_stars;
 
 		public void SetStars(int value)
 		{
 			i_stars = value;
 		}
 
-		public int GetDestructionPercentage()
-		{
-			return i_destructionPercentage;
-		}
+		public int GetDestructionPercentage() =>
+			i_destructionPercentage;
 
 		public void SetDestructionPercentage(int value)
 		{
 			i_destructionPercentage = value;
 		}
 
-		public int GetDuration()
-		{
-			return i_duration;
-		}
+		public int GetDuration() =>
+			i_duration;
 
 		public void SetDuration(int value)
 		{
 			i_duration = value;
 		}
 
-		public int GetNumberOfAttacks()
-		{
-			return i_numberOfAttacks;
-		}
+		public int GetNumberOfAttacks() =>
+			i_numberOfAttacks;
 
 		public void SetNumberOfAttacks(int value)
 		{
 			i_numberOfAttacks = value;
 		}
 
-		public int GetNumberOfDefences()
-		{
-			return i_numberOfDefences;
-		}
+		public int GetNumberOfDefences() =>
+			i_numberOfDefences;
 
 		public void SetNumberOfDefences(int value)
 		{
 			i_numberOfDefences = value;
 		}
 
-		public int GetAwardedGold()
-		{
-			return i_awardedGold;
-		}
+		public int GetAwardedGold() =>
+			i_awardedGold;
 
 		public void SetAwardedGold(int value)
 		{
 			i_awardedGold = value;
 		}
 
-		public int GetAwardedElixir()
-		{
-			return i_awardedElixir;
-		}
+		public int GetAwardedElixir() =>
+			i_awardedElixir;
 
 		public void SetAwardedElixir(int value)
 		{
 			i_awardedElixir = value;
 		}
 
-		public int GetAwardedDarkElixir()
-		{
-			return i_awardedDarkElixir;
-		}
+		public int GetAwardedDarkElixir() =>
+			i_awardedDarkElixir;
 
 		public void SetAwardedDarkElixir(int value)
 		{
@@ -463,30 +445,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue152(int value) => i_value152 = value;
 
-		public int GetLootGold()
-		{
-			return i_lootGold;
-		}
+		public int GetLootGold() =>
+			i_lootGold;
 
 		public void SetLootGold(int value)
 		{
 			i_lootGold = value;
 		}
 
-		public int GetLootElixir()
-		{
-			return i_lootElixir;
-		}
+		public int GetLootElixir() =>
+			i_lootElixir;
 
 		public void SetLootElixir(int value)
 		{
 			i_lootElixir = value;
 		}
 
-		public int GetLootDarkElixir()
-		{
-			return i_lootDarkElixir;
-		}
+		public int GetLootDarkElixir() =>
+			i_lootDarkElixir;
 
 		public void SetLootDarkElixir(int value)
 		{
@@ -499,100 +475,80 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue176(int value) => i_value176 = value;
 
-		public int GetClanExpReward()
-		{
-			return i_clanExpReward;
-		}
+		public int GetClanExpReward() =>
+			i_clanExpReward;
 
 		public void SetClanExpReward(int value)
 		{
 			i_clanExpReward = value;
 		}
 
-		public int GetAttackStrength()
-		{
-			return i_attackStrength;
-		}
+		public int GetAttackStrength() =>
+			i_attackStrength;
 
 		public void SetAttackStrength(int value)
 		{
 			i_attackStrength = value;
 		}
 
-		public int GetDefenseStrength()
-		{
-			return i_defenseStrength;
-		}
+		public int GetDefenseStrength() =>
+			i_defenseStrength;
 
 		public void SetDefenseStrength(int value)
 		{
 			i_defenseStrength = value;
 		}
 
-		public int GetState()
-		{
-			return i_state;
-		}
+		public int GetState() =>
+			i_state;
 
 		public void SetState(int value)
 		{
 			i_state = value;
 		}
 
-		public int GetTownHallLevel()
-		{
-			return i_townHallLevel;
-		}
+		public int GetTownHallLevel() =>
+			i_townHallLevel;
 
 		public void SetTownHallLevel(int value)
 		{
 			i_townHallLevel = value;
 		}
 
-		public int GetMapPosition()
-		{
-			return i_mapPosition;
-		}
+		public int GetMapPosition() =>
+			i_mapPosition;
 
 		public void SetMapPosition(int value)
 		{
 			i_mapPosition = value;
 		}
 
-		public bool IsUnderAttack()
-		{
-			return b_underAttack;
-		}
+		public bool IsUnderAttack() =>
+			b_underAttack;
 
 		public void SetUnderAttack(bool value)
 		{
 			b_underAttack = value;
 		}
 
-		public string GetAttackerName()
-		{
-			return s_attackerName;
-		}
+		public string GetAttackerName() =>
+			s_attackerName;
 
 		public void SetAttackerName(string value)
 		{
 			s_attackerName = value;
 		}
 
-		public int GetAttackerMapPosition()
-		{
-			return i_attackerMapPosition;
-		}
+		public int GetAttackerMapPosition() =>
+			i_attackerMapPosition;
 
 		public void SetAttackerMapPosition(int value)
 		{
 			i_attackerMapPosition = value;
 		}
 
-		public int GetUnderAttackStars()
-		{
-			return i_underAttackStars;
-		}
+		public int GetUnderAttackStars() =>
+			i_underAttackStars;
 
 		public void SetUnderAttackStars(int value)
 		{
@@ -601,40 +557,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue216(int value) => i_value216 = value;
 
-		public int GetUnderAttackDurationSeconds()
-		{
-			return i_underAttackDurationSeconds;
-		}
+		public int GetUnderAttackDurationSeconds() =>
+			i_underAttackDurationSeconds;
 
 		public void SetUnderAttackDurationSeconds(int value)
 		{
 			i_underAttackDurationSeconds = value;
 		}
 
-		public LogicLong GetWarId()
-		{
-			return m_warId;
-		}
+		public LogicLong GetWarId() =>
+			m_warId;
 
 		public void SetWarId(LogicLong value)
 		{
 			m_warId = value;
 		}
 
-		public LogicLong GetSnapshotId()
-		{
-			return m_snapshotId;
-		}
+		public LogicLong GetSnapshotId() =>
+			m_snapshotId;
 
 		public void SetSnapshotId(LogicLong value)
 		{
 			m_snapshotId = value;
 		}
 
-		public LogicLong GetBestAttackWarStreamId()
-		{
-			return m_bestAttackWarStreamId;
-		}
+		public LogicLong GetBestAttackWarStreamId() =>
+			m_bestAttackWarStreamId;
 
 		public void SetBestAttackWarStreamId(LogicLong value)
 		{
@@ -643,67 +591,53 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue204(int value) => i_value204 = value;
 
-		public int GetCastleLevel()
-		{
-			return i_castleLevel;
-		}
+		public int GetCastleLevel() =>
+			i_castleLevel;
 
 		public void SetCastleLevel(int value)
 		{
 			i_castleLevel = value;
 		}
 
-		public int GetCastleTotalCapacity()
-		{
-			return i_castleTotalCapacity;
-		}
+		public int GetCastleTotalCapacity() =>
+			i_castleTotalCapacity;
 
 		public void SetCastleTotalCapacity(int value)
 		{
 			i_castleTotalCapacity = value;
 		}
 
-		public string GetDonationMessage()
-		{
-			return s_donationMessage;
-		}
+		public string GetDonationMessage() =>
+			s_donationMessage;
 
 		public void SetDonationMessage(string value)
 		{
 			s_donationMessage = value;
 		}
 
-		public int GetCastleUsedCapacity()
-		{
-			return i_castleUsedCapacity;
-		}
+		public int GetCastleUsedCapacity() =>
+			i_castleUsedCapacity;
 
 		public void SetCastleUsedCapacity(int value) => i_castleUsedCapacity = value;
 
-		public LogicLong GetLastNotesEditorAvatar()
-		{
-			return m_lastNotesEditorAvatar;
-		}
+		public LogicLong GetLastNotesEditorAvatar() =>
+			m_lastNotesEditorAvatar;
 
 		public void SetLastNotesEditorAvatar(LogicLong value)
 		{
 			m_lastNotesEditorAvatar = value;
 		}
 
-		public string GetNotes()
-		{
-			return s_notes;
-		}
+		public string GetNotes() =>
+			s_notes;
 
 		public void SetNotes(string value)
 		{
 			s_notes = value;
 		}
 
-		public bool IsSelectedForWar()
-		{
-			return b_selectedForWar;
-		}
+		public bool IsSelectedForWar() =>
+			b_selectedForWar;
 
 		public void SetSelectedForWar(bool value)
 		{
@@ -722,15 +656,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			return clone;
 		}
 
-		public int GetCalledForAvatarCount()
-		{
-			return m_calledForAvatars.Size();
-		}
+		public int GetCalledForAvatarCount() =>
+			m_calledForAvatars.Size();
 
-		public LogicLong GetCalledForAvatar(int idx)
-		{
-			return m_calledForAvatars[idx];
-		}
+		public LogicLong GetCalledForAvatar(int idx) =>
+			m_calledForAvatars[idx];
 
 		public void AddCalledForAvatar(LogicLong avatarId)
 		{
@@ -770,10 +700,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			LogicDonationHelper.SetUnitLevel(m_donations, avatarId, data, upgLevel);
 		}
 
-		public bool CanAddDonation(LogicLong avatarId, LogicCharacterData data, int allianceLevel)
-		{
-			return GetDonationStatus(avatarId, data, allianceLevel) == 0;
-		}
+		public bool CanAddDonation(LogicLong avatarId, LogicCharacterData data, int allianceLevel) =>
+			GetDonationStatus(avatarId, data, allianceLevel) == 0;
 
 		public int GetDonationStatus(LogicLong avatarId, LogicCharacterData data, int allianceLevel)
 		{
@@ -807,16 +735,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			return data.GetHousingSpace() > freeCapacity ? 2 : 0;
 		}
 
-		public bool CanDonateAnything(LogicLong avatarId, int allianceLevel)
-		{
-			return !LogicLong.Equals(avatarId, m_avatarId) && !IsCastleFull() &&
-				   LogicDonationHelper.CanDonateAnything(m_donations, avatarId, allianceLevel, false, false);
-		}
+		public bool CanDonateAnything(LogicLong avatarId, int allianceLevel) =>
+			!LogicLong.Equals(avatarId, m_avatarId) && !IsCastleFull() && LogicDonationHelper.CanDonateAnything(m_donations, avatarId, allianceLevel, false, false);
 
-		public bool IsCastleFull()
-		{
-			return LogicDonationHelper.GetTotalDonationCapacity(m_donations, LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= i_castleTotalCapacity;
-		}
+		public bool IsCastleFull() =>
+			LogicDonationHelper.GetTotalDonationCapacity(m_donations, LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= i_castleTotalCapacity;
 
 		public bool DiscardDonation(LogicCharacterData data, int upgLevel)
 		{
@@ -832,19 +755,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			return discarded;
 		}
 
-		public int GetTotalDonateCount(LogicLong avatarId)
-		{
-			return LogicDonationHelper.GetTotalDonateCount(m_donations, avatarId, LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
-		}
+		public int GetTotalDonateCount(LogicLong avatarId) =>
+			LogicDonationHelper.GetTotalDonateCount(m_donations, avatarId, LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER);
 
-		public int GetDonateCount(LogicLong avatarId, LogicCharacterData data)
-		{
-			return LogicDonationHelper.GetDonateCount(m_donations, avatarId, data);
-		}
+		public int GetDonateCount(LogicLong avatarId, LogicCharacterData data) =>
+			LogicDonationHelper.GetDonateCount(m_donations, avatarId, data);
 
-		public bool AreTroopsDeployed()
-		{
-			return i_underAttackDurationSeconds >= 0;
-		}
+		public bool AreTroopsDeployed() =>
+			i_underAttackDurationSeconds >= 0;
 	}
 }

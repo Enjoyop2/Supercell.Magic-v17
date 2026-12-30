@@ -11,10 +11,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			// LogicBuyLayoutSlotCommand.
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_LAYOUT_SLOT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_LAYOUT_SLOT;
 
 		public override void Destruct()
 		{

@@ -12,11 +12,13 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Changes a piece of equipment of a hero in an army.</summary>
 	public sealed class LogicSelectHeroItemInArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutIndex;
+		private int
+			i_loadoutIndex,
+			i_heroSlotIndex,
+			i_itemSlotIndex,
+			i_loadoutType;
+
 		private LogicCharacterItemData m_itemData;
-		private int i_heroSlotIndex;
-		private int i_itemSlotIndex;
-		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -40,10 +42,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_HERO_ITEM_IN_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_HERO_ITEM_IN_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

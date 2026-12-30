@@ -10,9 +10,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 19025;
 
+		private bool b_quickDonate;
+
 		private LogicCharacterData m_allianceWarUnitCharacterData;
 		private LogicLong m_avatarId;
-		private bool b_quickDonate;
 
 		public DonateAllianceWarUnitMessage() : base(0)
 		{

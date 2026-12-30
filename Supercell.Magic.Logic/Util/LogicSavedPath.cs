@@ -4,13 +4,15 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicSavedPath
 	{
+		private int
+			i_size,
+			i_length,
+			i_startTile,
+			i_endTile,
+			i_strategy,
+			i_extractCount;
+
 		private int[] ai_path;
-		private int i_size;
-		private int i_length;
-		private int i_startTile;
-		private int i_endTile;
-		private int i_strategy;
-		private int i_extractCount;
 
 		public LogicSavedPath(int size)
 		{
@@ -31,10 +33,8 @@ namespace Supercell.Magic.Logic.Util
 			i_extractCount = 0;
 		}
 
-		public int GetLength()
-		{
-			return i_length;
-		}
+		public int GetLength() =>
+			i_length;
 
 		public void StorePath(int[] path, int length, int startTile, int endTile, int costStrategy)
 		{
@@ -59,9 +59,7 @@ namespace Supercell.Magic.Logic.Util
 			Array.Copy(ai_path, path, i_length);
 		}
 
-		public bool IsEqual(int startTile, int endTile, int costStrategy)
-		{
-			return i_startTile == startTile && i_endTile == endTile && i_strategy == costStrategy;
-		}
+		public bool IsEqual(int startTile, int endTile, int costStrategy) =>
+			i_startTile == startTile && i_endTile == endTile && i_strategy == costStrategy;
 	}
 }

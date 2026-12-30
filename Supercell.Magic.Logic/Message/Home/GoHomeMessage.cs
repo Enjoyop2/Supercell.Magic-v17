@@ -6,10 +6,12 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 10936;
 
-		private int i_mode;
-		private int i_editLayout;
-		private int i_antihackFlags;
 		private bool b_value156;
+
+		private int
+			i_mode,
+			i_editLayout,
+			i_antihackFlags;
 
 		public GoHomeMessage() : this(0)
 		{
@@ -46,15 +48,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteBoolean(b_value156);
 		}
 
-		public override short GetMessageType()
-		{
-			return GoHomeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			GoHomeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -66,40 +64,32 @@ namespace Supercell.Magic.Logic.Message.Home
 			b_value156 = false;
 		}
 
-		public int GetMode()
-		{
-			return i_mode;
-		}
+		public int GetMode() =>
+			i_mode;
 
 		public void SetMode(int value)
 		{
 			i_mode = value;
 		}
 
-		public int GetEditLayout()
-		{
-			return i_editLayout;
-		}
+		public int GetEditLayout() =>
+			i_editLayout;
 
 		public void SetEditLayout(int value)
 		{
 			i_editLayout = value;
 		}
 
-		public int GetAntihackFlags()
-		{
-			return i_antihackFlags;
-		}
+		public int GetAntihackFlags() =>
+			i_antihackFlags;
 
 		public void SetAntihackFlags(int value)
 		{
 			i_antihackFlags = value;
 		}
 
-		public bool GetValue156()
-		{
-			return b_value156;
-		}
+		public bool GetValue156() =>
+			b_value156;
 
 		public void SetValue156(bool value)
 		{

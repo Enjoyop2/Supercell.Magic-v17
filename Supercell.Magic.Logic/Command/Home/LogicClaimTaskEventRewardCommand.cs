@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A claimed task has one step more than its goal.</summary>
 	public class LogicClaimTaskEventRewardCommand : LogicCommand
 	{
-		private int i_eventId;
 		private bool b_alternative;
+
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -82,9 +83,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_TASK_EVENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_TASK_EVENT_REWARD;
 	}
 }

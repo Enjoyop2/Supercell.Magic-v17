@@ -6,10 +6,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player goes to the Clan Capital.</summary>
 	public sealed class LogicEnterCapitalCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ENTER_CAPITAL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ENTER_CAPITAL;
 
 		public override int Execute(LogicLevel level)
 		{

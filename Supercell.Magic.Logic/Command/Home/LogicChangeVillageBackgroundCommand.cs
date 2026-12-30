@@ -10,8 +10,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a village another scenery.</summary>
 	public sealed class LogicChangeVillageBackgroundCommand : LogicCommand
 	{
-		private int i_homeType;
-		private int i_stage;
+		private int
+			i_homeType,
+			i_stage;
+
 		private LogicVillageBackgroundData m_backgroundData;
 
 		public override void Decode(ByteStream stream)
@@ -32,10 +34,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_backgroundData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_VILLAGE_BACKGROUND;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_VILLAGE_BACKGROUND;
 
 		public override int Execute(LogicLevel level)
 		{

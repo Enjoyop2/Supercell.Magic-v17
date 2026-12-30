@@ -18,42 +18,46 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicBuilding : LogicGameObject
 	{
-		private int i_gear;
-		private int i_upgLevel;
-		private int i_direction;
-		private int i_selectedWallTime;
-		private int i_dieTime;
-		private int m_currentMiniLevel = -1;
-		private int i_value512;
-		private int i_value516;
-		private int i_value416;
-		private int i_value520;
-		private int i_value524;
-		private int i_value528;
+		private bool
+			b_value348,
+			b_value349,
+			m_value350 = true,
+			b_locked,
+			b_hidden,
+			b_hasAreaOfEffectSpell,
+			b_gearing,
+			b_upgrading,
+			b_mergeCompleted,
+			b_boostPause,
+			b_value351,
+			b_value352,
+			b_value353;
 
-		private bool b_value348;
-		private bool b_value349;
-		private bool m_value350 = true;
-		private bool b_locked;
-		private bool b_hidden;
-		private bool b_hasAreaOfEffectSpell;
-		private bool b_gearing;
-		private int i_value400; // what the clan has paid for the next level of a Clan Capital building
-		private int i_value404; // the Capital Gold that the attacker gets for this building
-		private bool b_upgrading;
+		private int
+			i_gear,
+			i_upgLevel,
+			i_direction,
+			i_selectedWallTime,
+			i_dieTime,
+			m_currentMiniLevel = -1,
+			i_value512,
+			i_value516,
+			i_value416,
+			i_value520,
+			i_value524,
+			i_value528,
+			i_value400,
+			i_value404,
+			i_mergeGameObjectId1,
+			i_mergeGameObjectId2,
+			i_gate,
+			i_gateDraft;
+
+		private readonly int[]
+			m_weaponMode = new int[LogicLevel.LAYOUT_COUNT],
+			m_draftWeaponMode = new int[LogicLevel.LAYOUT_COUNT];
+
 		internal bool m_upgradingMiniLevel;
-		private bool b_mergeCompleted;
-		private int i_mergeGameObjectId1;
-		private int i_mergeGameObjectId2;
-		private int i_gate; // one bit for each layout in which this wall of the Clan Capital is a gate
-		private int i_gateDraft;
-		private bool b_boostPause;
-		private bool b_value351;
-		private bool b_value352;
-		private bool b_value353;
-
-		private readonly int[] m_weaponMode = new int[LogicLevel.LAYOUT_COUNT];
-		private readonly int[] m_draftWeaponMode = new int[LogicLevel.LAYOUT_COUNT];
 
 		private LogicTimer m_constructionTimer;
 		private LogicTimer m_boostCooldownTimer;
@@ -226,16 +230,12 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The event resource that an attack can take from the building.</summary>
-		public int GetValue512()
-		{
-			return i_value512;
-		}
+		public int GetValue512() =>
+			i_value512;
 
 		/// <summary>What is left of GetValue512.</summary>
-		public int GetValue516()
-		{
-			return i_value516;
-		}
+		public int GetValue516() =>
+			i_value516;
 
 		public void SetValue516(int value)
 		{
@@ -248,10 +248,8 @@ namespace Supercell.Magic.Logic.GameObject
 			i_direction = value;
 		}
 
-		public LogicBuildingData GetBuildingData()
-		{
-			return (LogicBuildingData)m_data;
-		}
+		public LogicBuildingData GetBuildingData() =>
+			(LogicBuildingData)m_data;
 
 		/// <summary>Gives the building the weapon that it uses in the current layout, or else the one of its level.</summary>
 		public void RefreshWeapon(bool refreshCombat)
@@ -320,10 +318,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return data.GetExportName();
 		}
 
-		public int GetWeaponMode(int layoutId, bool draftMode)
-		{
-			return draftMode ? m_draftWeaponMode[layoutId] : m_weaponMode[layoutId];
-		}
+		public int GetWeaponMode(int layoutId, bool draftMode) =>
+			draftMode ? m_draftWeaponMode[layoutId] : m_weaponMode[layoutId];
 
 		public void SetWeaponMode(int index, int layoutId, bool draftMode)
 		{
@@ -445,50 +441,32 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public LogicUnitProductionComponent GetUnitProductionComponent()
-		{
-			return (LogicUnitProductionComponent)GetComponent(LogicComponentType.UNIT_PRODUCTION);
-		}
+		public LogicUnitProductionComponent GetUnitProductionComponent() =>
+			(LogicUnitProductionComponent)GetComponent(LogicComponentType.UNIT_PRODUCTION);
 
-		public LogicUnitStorageComponent GetUnitStorageComponent()
-		{
-			return (LogicUnitStorageComponent)GetComponent(LogicComponentType.UNIT_STORAGE);
-		}
+		public LogicUnitStorageComponent GetUnitStorageComponent() =>
+			(LogicUnitStorageComponent)GetComponent(LogicComponentType.UNIT_STORAGE);
 
-		public LogicResourceStorageComponent GetResourceStorageComponentComponent()
-		{
-			return (LogicResourceStorageComponent)GetComponent(LogicComponentType.RESOURCE_STORAGE);
-		}
+		public LogicResourceStorageComponent GetResourceStorageComponentComponent() =>
+			(LogicResourceStorageComponent)GetComponent(LogicComponentType.RESOURCE_STORAGE);
 
-		public LogicHeroTavernComponent GetHeroTavernComponent()
-		{
-			return (LogicHeroTavernComponent)GetComponent(LogicComponentType.HERO_TAVERN);
-		}
+		public LogicHeroTavernComponent GetHeroTavernComponent() =>
+			(LogicHeroTavernComponent)GetComponent(LogicComponentType.HERO_TAVERN);
 
-		public LogicUnitUpgradeComponent GetUnitUpgradeComponent()
-		{
-			return (LogicUnitUpgradeComponent)GetComponent(LogicComponentType.UNIT_UPGRADE);
-		}
+		public LogicUnitUpgradeComponent GetUnitUpgradeComponent() =>
+			(LogicUnitUpgradeComponent)GetComponent(LogicComponentType.UNIT_UPGRADE);
 
-		public LogicWarResourceStorageComponent GetWarResourceStorageComponent()
-		{
-			return (LogicWarResourceStorageComponent)GetComponent(LogicComponentType.WAR_RESOURCE_STORAGE);
-		}
+		public LogicWarResourceStorageComponent GetWarResourceStorageComponent() =>
+			(LogicWarResourceStorageComponent)GetComponent(LogicComponentType.WAR_RESOURCE_STORAGE);
 
-		public LogicVillage2UnitComponent GetVillage2UnitComponent(bool enabledOnly)
-		{
-			return (LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT, enabledOnly);
-		}
+		public LogicVillage2UnitComponent GetVillage2UnitComponent(bool enabledOnly) =>
+			(LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT, enabledOnly);
 
-		public LogicVillage2UnitComponent GetVillage2UnitComponent()
-		{
-			return (LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT);
-		}
+		public LogicVillage2UnitComponent GetVillage2UnitComponent() =>
+			(LogicVillage2UnitComponent)GetComponent(LogicComponentType.VILLAGE2_UNIT);
 
-		public LogicTimer GetConstructionTimer()
-		{
-			return m_constructionTimer;
-		}
+		public LogicTimer GetConstructionTimer() =>
+			m_constructionTimer;
 
 		public int GetRemainingConstructionTime()
 		{
@@ -520,20 +498,16 @@ namespace Supercell.Magic.Logic.GameObject
 			return 0;
 		}
 
-		public int GetGearLevel()
-		{
-			return i_gear;
-		}
+		public int GetGearLevel() =>
+			i_gear;
 
 		public void SetGearLevel(int value)
 		{
 			i_gear = value;
 		}
 
-		public LogicAttackerItemData GetAttackerItemData()
-		{
-			return GetBuildingData().GetAttackerItemData(i_upgLevel);
-		}
+		public LogicAttackerItemData GetAttackerItemData() =>
+			GetBuildingData().GetAttackerItemData(i_upgLevel);
 
 		public override int GetRemainingBoostTime()
 		{
@@ -759,40 +733,30 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The index of the last finished mini level, or -1.</summary>
-		public int GetMiniLevel()
-		{
-			return m_currentMiniLevel;
-		}
+		public int GetMiniLevel() =>
+			m_currentMiniLevel;
 
 		public void SetMiniLevel(int level)
 		{
 			m_currentMiniLevel = level;
 		}
 
-		public int GetValue404()
-		{
-			return i_value404;
-		}
+		public int GetValue404() =>
+			i_value404;
 
 		public void SetValue404(int count)
 		{
 			i_value404 = count;
 		}
 
-		public bool IsConstructing()
-		{
-			return m_constructionTimer != null || i_value400 > 0;
-		}
+		public bool IsConstructing() =>
+			m_constructionTimer != null || i_value400 > 0;
 
-		public bool IsUpgrading()
-		{
-			return IsConstructing() && (b_upgrading || m_upgradingMiniLevel);
-		}
+		public bool IsUpgrading() =>
+			IsConstructing() && (b_upgrading || m_upgradingMiniLevel);
 
-		public bool IsGearing()
-		{
-			return m_constructionTimer != null && b_gearing;
-		}
+		public bool IsGearing() =>
+			m_constructionTimer != null && b_gearing;
 
 		public bool IsUpgradingAnything()
 		{
@@ -801,10 +765,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return IsUpgrading() || weaponComponent != null && weaponComponent.IsUpgrading();
 		}
 
-		public bool IsLocked()
-		{
-			return b_locked;
-		}
+		public bool IsLocked() =>
+			b_locked;
 
 		public void SetLocked(bool locked)
 		{
@@ -817,30 +779,22 @@ namespace Supercell.Magic.Logic.GameObject
 			SetUpgradeLevel(0);
 		}
 
-		public override bool IsBuilding()
-		{
-			return true;
-		}
+		public override bool IsBuilding() =>
+			true;
 
-		public override bool IsBoostPaused()
-		{
-			return b_boostPause;
-		}
+		public override bool IsBoostPaused() =>
+			b_boostPause;
 
 		public void SetBoostPause(bool state)
 		{
 			b_boostPause = state;
 		}
 
-		public int GetUpgradeLevel()
-		{
-			return i_upgLevel;
-		}
+		public int GetUpgradeLevel() =>
+			i_upgLevel;
 
-		public override bool IsWall()
-		{
-			return GetBuildingData().IsWall();
-		}
+		public override bool IsWall() =>
+			GetBuildingData().IsWall();
 
 		public override bool IsPassable()
 		{
@@ -907,15 +861,11 @@ namespace Supercell.Magic.Logic.GameObject
 			return false;
 		}
 
-		public override int GetWidthInTiles()
-		{
-			return GetBuildingData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetBuildingData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetBuildingData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetBuildingData().GetHeight();
 
 		public override int PassableSubtilesAtEdge()
 		{
@@ -1721,10 +1671,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>Mini levels start after the last real level.</summary>
-		private bool IsMiniLevelAvailable()
-		{
-			return GetBuildingData().GetMiniLevelData() != null && i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
-		}
+		private bool IsMiniLevelAvailable() =>
+			GetBuildingData().GetMiniLevelData() != null && i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
 		{
@@ -2009,10 +1957,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsMaxUpgradeLevel()
-		{
-			return i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
-		}
+		public bool IsMaxUpgradeLevel() =>
+			i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
 
 		public int GetRequiredTownHallLevelForUpgrade()
 		{
@@ -2188,22 +2134,14 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		// v17.360.13 LogicBuilding::allowBoostPausing (0x100AEA1A4)
-		public bool AllowBoostPausing()
-		{
-			return GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null ||
-				   GetComponent(LogicComponentType.HERO_TAVERN) != null;
-		}
+		public bool AllowBoostPausing() =>
+			GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null || GetComponent(LogicComponentType.HERO_TAVERN) != null;
 
-		public bool CanStopBoost()
-		{
-			return GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null ||
-				   GetBuildingData().IsClockTower();
-		}
+		public bool CanStopBoost() =>
+			GetComponent(LogicComponentType.UNIT_PRODUCTION) != null || GetComponent(LogicComponentType.HERO_BASE) != null || GetBuildingData().IsClockTower();
 
-		public int GetBoostCost()
-		{
-			return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), i_upgLevel);
-		}
+		public int GetBoostCost() =>
+			m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), i_upgLevel);
 
 		public bool SpeedUpConstruction(int costType)
 		{
@@ -2397,16 +2335,12 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsGate(int layoutId, bool draft)
-		{
-			return ((draft ? i_gateDraft : i_gate) >> layoutId & 1) != 0;
-		}
+		public bool IsGate(int layoutId, bool draft) =>
+			((draft ? i_gateDraft : i_gate) >> layoutId & 1) != 0;
 
 		/// <summary>A building used up by a merge leaves the map on the next tick.</summary>
-		public override bool ShouldDestruct()
-		{
-			return b_mergeCompleted;
-		}
+		public override bool ShouldDestruct() =>
+			b_mergeCompleted;
 
 		public void StartUpgrading(bool updateListener, bool gearup, bool miniLevel = false)
 		{
@@ -3283,20 +3217,14 @@ namespace Supercell.Magic.Logic.GameObject
 			checksum.EndObject();
 		}
 
-		public override int GetDirection()
-		{
-			return i_direction / 1000;
-		}
+		public override int GetDirection() =>
+			i_direction / 1000;
 
-		public override bool IsHidden()
-		{
-			return b_hidden;
-		}
+		public override bool IsHidden() =>
+			b_hidden;
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.BUILDING;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.BUILDING;
 
 		public LogicAttackerItemData GetSharedHeroCombatData(int heroUpgLevel)
 		{
@@ -3714,10 +3642,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return resourceStorageComponent != null ? resourceStorageComponent.GetStoredResource() : GetResourceProductionComponent()?.GetResourceData();
 		}
 
-		public LogicAttackerItemData GetCombatComponentData()
-		{
-			return m_shareHeroCombatData ?? GetBuildingData().GetAttackerItemData(i_upgLevel);
-		}
+		public LogicAttackerItemData GetCombatComponentData() =>
+			m_shareHeroCombatData ?? GetBuildingData().GetAttackerItemData(i_upgLevel);
 
 		public void AttachAttacker()
 		{
@@ -3736,15 +3662,11 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsShootyTownHall()
-		{
-			return GetBuildingData().IsTownHall() && GetCombatComponentData().GetDamage(0) > 0;
-		}
+		public bool IsShootyTownHall() =>
+			GetBuildingData().IsTownHall() && GetCombatComponentData().GetDamage(0) > 0;
 
-		public bool IsSpawingTroopsAfterDeath()
-		{
-			return GetBuildingData().GetSecondaryTroop() != null;
-		}
+		public bool IsSpawingTroopsAfterDeath() =>
+			GetBuildingData().GetSecondaryTroop() != null;
 
 		public void CastSpellOnDamageEvent()
 		{
@@ -3776,26 +3698,18 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>What the clan pays for the next level.</summary>
-		public int GetTotalCapitalConstructionCost()
-		{
-			return GetBuildingData().GetBuildCost(i_upgLevel + 1, m_level);
-		}
+		public int GetTotalCapitalConstructionCost() =>
+			GetBuildingData().GetBuildCost(i_upgLevel + 1, m_level);
 
 		/// <summary>What the clan still has to pay for the upgrade that has started.</summary>
-		public int GetRemainingCapitalDonationProgress()
-		{
-			return i_value400 < 1 ? 0 : LogicMath.Max(GetTotalCapitalConstructionCost() - i_value400, 0);
-		}
+		public int GetRemainingCapitalDonationProgress() =>
+			i_value400 < 1 ? 0 : LogicMath.Max(GetTotalCapitalConstructionCost() - i_value400, 0);
 
-		public override bool HasOngoingCapitalUpgrade()
-		{
-			return i_value400 > 0;
-		}
+		public override bool HasOngoingCapitalUpgrade() =>
+			i_value400 > 0;
 
-		public override bool CanHaveCapitalUpgrade()
-		{
-			return CanUpgrade(false);
-		}
+		public override bool CanHaveCapitalUpgrade() =>
+			CanUpgrade(false);
 
 		public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
 		{
@@ -3873,14 +3787,10 @@ namespace Supercell.Magic.Logic.GameObject
 			return false;
 		}
 
-		public LogicMiniLevelData GetMiniLevelData()
-		{
-			return GetBuildingData().GetMiniLevelData();
-		}
+		public LogicMiniLevelData GetMiniLevelData() =>
+			GetBuildingData().GetMiniLevelData();
 
-		public bool HasMiniLevelUpgrades()
-		{
-			return IsMiniLevelAvailable() && m_currentMiniLevel < GetBuildingData().GetMiniLevelData().GetLevelCount() - 1;
-		}
+		public bool HasMiniLevelUpgrades() =>
+			IsMiniLevelAvailable() && m_currentMiniLevel < GetBuildingData().GetMiniLevelData().GetLevelCount() - 1;
 	}
 }

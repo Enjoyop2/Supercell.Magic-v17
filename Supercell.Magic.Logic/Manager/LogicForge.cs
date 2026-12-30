@@ -14,6 +14,7 @@ namespace Supercell.Magic.Logic.Manager
 	public class LogicForge
 	{
 		public const int SLOT_COUNT = 6;
+
 		public const int BATTLE_PASS_SLOT = 5;
 
 		private readonly LogicLevel m_level;
@@ -87,20 +88,14 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>The forge opens with the mission that brings the player to the clan capital.</summary>
-		public bool IsUnlocked()
-		{
-			return m_level.GetHomeOwnerAvatar().IsMissionCompleted(LogicDataTables.GetCapitalIntroMissionData());
-		}
+		public bool IsUnlocked() =>
+			m_level.GetHomeOwnerAvatar().IsMissionCompleted(LogicDataTables.GetCapitalIntroMissionData());
 
-		public int GetRequiredTownHallLevelForSlot(int slot)
-		{
-			return LogicDataTables.GetGlobals().GetForgeSlotsRequiredTownHall()[slot];
-		}
+		public int GetRequiredTownHallLevelForSlot(int slot) =>
+			LogicDataTables.GetGlobals().GetForgeSlotsRequiredTownHall()[slot];
 
-		public bool IsSlotUnlocked(int slot)
-		{
-			return IsUnlocked() && GetRequiredTownHallLevelForSlot(slot) <= m_level.GetTownHallLevel(0);
-		}
+		public bool IsSlotUnlocked(int slot) =>
+			IsUnlocked() && GetRequiredTownHallLevelForSlot(slot) <= m_level.GetTownHallLevel(0);
 
 		/// <summary>The slot whose builder works at this object, or -1.</summary>
 		public int GetSlot(LogicGameObject workerTarget)
@@ -116,15 +111,11 @@ namespace Supercell.Magic.Logic.Manager
 			return -1;
 		}
 
-		public LogicForgeData GetData(int slot)
-		{
-			return m_jobs[slot].GetData();
-		}
+		public LogicForgeData GetData(int slot) =>
+			m_jobs[slot].GetData();
 
-		public int GetTier(int slot)
-		{
-			return m_jobs[slot].GetTier();
-		}
+		public int GetTier(int slot) =>
+			m_jobs[slot].GetTier();
 
 		public int GetCraftedResourceAmount(int slot)
 		{
@@ -132,15 +123,11 @@ namespace Supercell.Magic.Logic.Manager
 			return data != null ? data.GetCraftedResourceCount(m_jobs[slot].GetTier()) : -1;
 		}
 
-		public LogicTimer GetCraftTimer(int slot)
-		{
-			return m_jobs[slot].GetTimer();
-		}
+		public LogicTimer GetCraftTimer(int slot) =>
+			m_jobs[slot].GetTimer();
 
-		public int GetCraftTimeRemaining(int slot)
-		{
-			return m_jobs[slot].GetTimeRemaining(m_level);
-		}
+		public int GetCraftTimeRemaining(int slot) =>
+			m_jobs[slot].GetTimeRemaining(m_level);
 
 		public int GetCraftTimeRemaining(LogicGameObject workerTarget)
 		{
@@ -148,10 +135,8 @@ namespace Supercell.Magic.Logic.Manager
 			return slot != -1 ? GetCraftTimeRemaining(slot) : 0;
 		}
 
-		public bool IsVacant(int slot)
-		{
-			return !m_jobs[slot].HasTimer();
-		}
+		public bool IsVacant(int slot) =>
+			!m_jobs[slot].HasTimer();
 
 		public int GetAllocatedWorkerCount()
 		{
@@ -178,10 +163,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>The first slot makes only the free craft, the others make only what costs something.</summary>
-		public bool CanStartCrafting(int slot, LogicForgeData data)
-		{
-			return IsSlotUnlocked(slot) && IsVacant(slot) && slot != 0 != data.IsFreeCraft() && data.GetTier(m_level) >= 0;
-		}
+		public bool CanStartCrafting(int slot, LogicForgeData data) =>
+			IsSlotUnlocked(slot) && IsVacant(slot) && slot != 0 != data.IsFreeCraft() && data.GetTier(m_level) >= 0;
 
 		public void StartCrafting(int slot, LogicForgeData data)
 		{

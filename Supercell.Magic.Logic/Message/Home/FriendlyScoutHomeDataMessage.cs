@@ -12,11 +12,13 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 26532;
 
-		private int i_currentTimestamp;
+		private int
+			i_currentTimestamp,
+			i_visitType;
+
 		private LogicLong m_visitedAvatarId;
 		private LogicLong m_accountId;
 		private LogicClientHome m_logicClientHome;
-		private int i_visitType;
 		private LogicClientAvatar m_visitorAvatar;
 		private LogicLong m_streamEntryId;
 		private CapitalLoadingContext m_capitalContext;
@@ -97,15 +99,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			ByteStreamHelper.WriteDataReference(m_stream, m_battleModifierData);
 		}
 
-		public override short GetMessageType()
-		{
-			return FriendlyScoutHomeDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			FriendlyScoutHomeDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -122,10 +120,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_battleModifierData = null;
 		}
 
-		public int GetCurrentTimestamp()
-		{
-			return i_currentTimestamp;
-		}
+		public int GetCurrentTimestamp() =>
+			i_currentTimestamp;
 
 		public void SetCurrentTimestamp(int value)
 		{
@@ -144,10 +140,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_visitedAvatarId = value;
 		}
 
-		public LogicLong GetAccountId()
-		{
-			return m_accountId;
-		}
+		public LogicLong GetAccountId() =>
+			m_accountId;
 
 		public void SetAccountId(LogicLong value)
 		{
@@ -166,10 +160,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_logicClientHome = value;
 		}
 
-		public int GetVisitType()
-		{
-			return i_visitType;
-		}
+		public int GetVisitType() =>
+			i_visitType;
 
 		public void SetVisitType(int value)
 		{
@@ -212,10 +204,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_capitalContext = value;
 		}
 
-		public LogicData GetBattleModifierData()
-		{
-			return m_battleModifierData;
-		}
+		public LogicData GetBattleModifierData() =>
+			m_battleModifierData;
 
 		public void SetBattleModifierData(LogicData value)
 		{

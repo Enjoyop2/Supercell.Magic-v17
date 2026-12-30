@@ -5,8 +5,10 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarFile
 	{
-		private readonly string m_path;
-		private readonly string m_checksumSha1;
+		private readonly string
+			m_path,
+			m_checksumSha1;
+
 		private readonly LogicCalendarKey m_key;
 
 		public LogicCalendarFile(LogicJSONObject jsonObject)
@@ -31,9 +33,7 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public string GetPath()
-		{
-			return m_path;
-		}
+		public string GetPath() =>
+			m_path;
 	}
 }

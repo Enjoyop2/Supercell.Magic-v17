@@ -14,13 +14,15 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicObstacle : LogicGameObject
 	{
-		private LogicTimer m_clearTimer;
-
-		private int i_lootMultiplyVersion;
-		private int i_lootCount;
-		private int i_value312;
-		private int i_fadeTime;
 		private bool b_shoveled;
+
+		private int
+			i_lootMultiplyVersion,
+			i_lootCount,
+			i_value312,
+			i_fadeTime;
+
+		private LogicTimer m_clearTimer;
 
 		public LogicObstacle(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -56,10 +58,8 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>How many units died at this tombstone.</summary>
-		public int GetValue312()
-		{
-			return i_value312;
-		}
+		public int GetValue312() =>
+			i_value312;
 
 		public void SetValue312(int value)
 		{
@@ -72,10 +72,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return !GetObstacleData().IsTombstone() || i_value312 >= (m_level.GetValue1296() != null ? 3 : 1);
 		}
 
-		public LogicObstacleData GetObstacleData()
-		{
-			return (LogicObstacleData)m_data;
-		}
+		public LogicObstacleData GetObstacleData() =>
+			(LogicObstacleData)m_data;
 
 		public override void Destruct()
 		{
@@ -90,10 +88,8 @@ namespace Supercell.Magic.Logic.GameObject
 			i_fadeTime = 0;
 		}
 
-		public override int PassableSubtilesAtEdge()
-		{
-			return GetObstacleData().GetPassableSubtilesAtEdge();
-		}
+		public override int PassableSubtilesAtEdge() =>
+			GetObstacleData().GetPassableSubtilesAtEdge();
 
 		public override bool IsPassable()
 		{
@@ -156,10 +152,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override bool ShouldDestruct()
-		{
-			return i_fadeTime >= GetFadingOutTime();
-		}
+		public override bool ShouldDestruct() =>
+			i_fadeTime >= GetFadingOutTime();
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
@@ -294,36 +288,24 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.OBSTACLE;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.OBSTACLE;
 
-		public override bool IsJumpable()
-		{
-			return GetObstacleData().IsJumpable();
-		}
+		public override bool IsJumpable() =>
+			GetObstacleData().IsJumpable();
 
-		public override bool IsUnbuildable()
-		{
-			return !GetObstacleData().IsBuildable();
-		}
+		public override bool IsUnbuildable() =>
+			!GetObstacleData().IsBuildable();
 
-		public override int GetWidthInTiles()
-		{
-			return GetObstacleData().GetWidth();
-		}
+		public override int GetWidthInTiles() =>
+			GetObstacleData().GetWidth();
 
-		public override int GetHeightInTiles()
-		{
-			return GetObstacleData().GetHeight();
-		}
+		public override int GetHeightInTiles() =>
+			GetObstacleData().GetHeight();
 
 		/// <summary>Obstacles dug up with a shovel can be moved like decorations.</summary>
-		public bool IsShoveled()
-		{
-			return b_shoveled;
-		}
+		public bool IsShoveled() =>
+			b_shoveled;
 
 		public void SetShoveled()
 		{
@@ -334,35 +316,23 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public bool IsTombstone()
-		{
-			return GetObstacleData().IsTombstone();
-		}
+		public bool IsTombstone() =>
+			GetObstacleData().IsTombstone();
 
-		public bool IsGrassTombstone()
-		{
-			return GetObstacleData().GetTombGroup() == 4;
-		}
+		public bool IsGrassTombstone() =>
+			GetObstacleData().GetTombGroup() == 4;
 
-		public int GetTombGroup()
-		{
-			return GetObstacleData().GetTombGroup();
-		}
+		public int GetTombGroup() =>
+			GetObstacleData().GetTombGroup();
 
-		public int GetFadeTime()
-		{
-			return i_fadeTime;
-		}
+		public int GetFadeTime() =>
+			i_fadeTime;
 
-		public int GetFadingOutTime()
-		{
-			return GetObstacleData().GetFadeTimeMs();
-		}
+		public int GetFadingOutTime() =>
+			GetObstacleData().GetFadeTimeMs();
 
-		public int GetLootMultiplyVersion()
-		{
-			return i_lootMultiplyVersion;
-		}
+		public int GetLootMultiplyVersion() =>
+			i_lootMultiplyVersion;
 
 		public void SetLootMultiplyVersion(int version)
 		{
@@ -389,20 +359,14 @@ namespace Supercell.Magic.Logic.GameObject
 			return 0;
 		}
 
-		public bool IsFadingOut()
-		{
-			return i_fadeTime > 0;
-		}
+		public bool IsFadingOut() =>
+			i_fadeTime > 0;
 
-		public bool CanStartClearing()
-		{
-			return m_clearTimer == null && i_fadeTime == 0 && !IsCapitalObject();
-		}
+		public bool CanStartClearing() =>
+			m_clearTimer == null && i_fadeTime == 0 && !IsCapitalObject();
 
-		public bool IsClearingOnGoing()
-		{
-			return m_clearTimer != null;
-		}
+		public bool IsClearingOnGoing() =>
+			m_clearTimer != null;
 
 		public void StartClearing()
 		{
@@ -569,9 +533,7 @@ namespace Supercell.Magic.Logic.GameObject
 			return true;
 		}
 
-		public int GetTotalClearingTime()
-		{
-			return GetObstacleData().GetClearTime();
-		}
+		public int GetTotalClearingTime() =>
+			GetObstacleData().GetClearTime();
 	}
 }

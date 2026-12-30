@@ -5,11 +5,12 @@ namespace Supercell.Magic.Logic.Avatar
 	/// <summary>A timer that lives in avatar variables: the sub tick and the timestamp at which it ends and, when it can be paused, the ticks left.</summary>
 	public class LogicVariableTimer
 	{
-		private readonly LogicClientAvatar m_avatar;
+		private readonly int
+			m_endSubTickVariable,
+			m_endTimestampVariable,
+			m_pausedTicksVariable;
 
-		private readonly int m_endSubTickVariable;
-		private readonly int m_endTimestampVariable;
-		private readonly int m_pausedTicksVariable;
+		private readonly LogicClientAvatar m_avatar;
 
 		/// <param name="pausedTicksVariable">-1 for a timer that cannot be paused.</param>
 		public LogicVariableTimer(LogicClientAvatar avatar, int endSubTickVariable, int endTimestampVariable, int pausedTicksVariable)
@@ -20,10 +21,8 @@ namespace Supercell.Magic.Logic.Avatar
 			m_pausedTicksVariable = pausedTicksVariable;
 		}
 
-		public bool IsPaused()
-		{
-			return m_avatar.GetVariableById(m_pausedTicksVariable) > 0;
-		}
+		public bool IsPaused() =>
+			m_avatar.GetVariableById(m_pausedTicksVariable) > 0;
 
 		public int GetSecondsRemaining()
 		{
@@ -32,10 +31,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return IsPaused() || remainingTicks < 1 ? 0 : (int)((16L * remainingTicks + 999) / 1000);
 		}
 
-		public int GetPausedSecondsRemaining()
-		{
-			return (int)((16L * m_avatar.GetVariableById(m_pausedTicksVariable) + 999) / 1000);
-		}
+		public int GetPausedSecondsRemaining() =>
+			(int)((16L * m_avatar.GetVariableById(m_pausedTicksVariable) + 999) / 1000);
 
 		/// <summary>Adds the seconds to those that are left.</summary>
 		public void Start(int secs, int passedSecs)
@@ -112,15 +109,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return remainingSecs;
 		}
 
-		private static int GetTicks(int secs)
-		{
-			return (int)(1000L * secs / 16);
-		}
+		private static int GetTicks(int secs) =>
+			(int)(1000L * secs / 16);
 
-		private int GetTick()
-		{
-			return m_avatar.GetLevel().GetLogicTime().GetTick();
-		}
+		private int GetTick() =>
+			m_avatar.GetLevel().GetLogicTime().GetTick();
 
 		private void SetEnd(int ticks, int secs)
 		{

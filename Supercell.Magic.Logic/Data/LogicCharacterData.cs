@@ -10,19 +10,108 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicCharacterData : LogicCombatItemData
 	{
-		public const int SPECIAL_ABILITY_TYPE_SPECIAL_PROJECTILE = 0;
-		public const int SPECIAL_ABILITY_TYPE_RAGE_ALONE = 1;
-		public const int SPECIAL_ABILITY_TYPE_POISON_TARGET = 2;
-		public const int SPECIAL_ABILITY_TYPE_SHOOT_PROJECTILES_ON_DEATH = 3;
-		public const int SPECIAL_ABILITY_TYPE_PHOENIX_EGG = 4;
-		public const int SPECIAL_ABILITY_TYPE_STUN_TARGET_ON_SURFACING = 5;
+		public const int
+			SPECIAL_ABILITY_TYPE_SPECIAL_PROJECTILE = 0,
+			SPECIAL_ABILITY_TYPE_RAGE_ALONE = 1,
+			SPECIAL_ABILITY_TYPE_POISON_TARGET = 2,
+			SPECIAL_ABILITY_TYPE_SHOOT_PROJECTILES_ON_DEATH = 3,
+			SPECIAL_ABILITY_TYPE_PHOENIX_EGG = 4,
+			SPECIAL_ABILITY_TYPE_STUN_TARGET_ON_SURFACING = 5;
+
+		private bool
+			b_flying,
+			b_jumper,
+			b_isUnderground,
+			b_isSecondaryTroop,
+			b_attackMultipleBuildings,
+			b_balloonGoblin,
+			b_randomizeSecSpawnDist,
+			b_smoothJump,
+			b_scaleByTH,
+			b_triggersTraps,
+			b_boostedIfAlone,
+			b_pickNewTargetAfterPushback,
+			b_noDieDamageForSuicide,
+			b_dontSpawnSecondaryWhenEjected,
+			b_noClipping,
+			b_avoidNoiseInAttackPositionSelection,
+			b_carryOverToNextStage,
+			b_forceRetaliation,
+			b_value889,
+			b_doesNotOpenCC,
+			b_value890,
+			b_meteoriteGolemSmall;
+
+		private int
+			i_donateXP,
+			i_itemSlotCount,
+			i_speed,
+			i_pushbackSpeed,
+			i_hitEffectOffset,
+			i_targetedEffectOffset,
+			i_specialAbilityType,
+			i_unlockedBarrackLevel,
+			i_dieDamageRadius,
+			i_dieDamageDelay,
+			i_secondarySpawnDistance,
+			i_secondarySpawnOffset,
+			i_maxTrainingCount,
+			i_movementOffsetAmount,
+			i_movementOffsetSpeed,
+			i_spawnIdle,
+			i_autoMergeDistance,
+			i_autoMergeGroupSize,
+			i_invisibilityRadius,
+			i_healthReductionPerSecond,
+			i_friendlyGroupWeight,
+			i_enemyGroupWeight,
+			i_chainShootingDistance,
+			i_boostRadius,
+			i_boostDamagePerfect,
+			i_boostAttackSpeed,
+			i_loseHpPerTick,
+			i_loseHpInterval,
+			i_jumpHeightPercent,
+			i_pushbackAfterHit,
+			i_wallMovementCost,
+			i_bunkerDegenerationTime,
+			i_bunkerSpawnDist,
+			i_spawnWhenDamaged,
+			i_value1028,
+			i_darkCrownHousing,
+			i_deathShowTimeMS;
+
+		private string
+			s_specialAbilityIcon,
+			s_specialAbilityHideClipName,
+			s_customDefenderIcon,
+			s_specialAbilityName,
+			s_specialAbilityInfo,
+			s_bigPictureSWF,
+			s_auraTID,
+			s_auraDescTID,
+			s_auraBigPictureExportName;
+
+		private int[]
+			ai_secondaryTroopCount,
+			ai_attackCount,
+			ai_abilityAttackCount,
+			ai_dieDamage,
+			ai_scale,
+			ai_auraSpellLevel,
+			ai_retributionSpellLevel,
+			ai_retributionSpellTriggerHealth,
+			ai_defenseBonus,
+			ai_evolveOnDamageDealt,
+			ai_evolveTime;
+
+		private string[] as_animation;
 
 		private LogicCharacterData m_secondaryTroopData;
 		private LogicSpellData m_specialAbilitySpellData;
 		private LogicObstacleData m_tombstoneData;
 		private LogicEffectData m_moveStartsEffect;
 
-		private string[] as_animation;
 		private LogicEffectData[] m_deployEffect2;
 		private LogicEffectData[] m_undergroundEffect;
 		private LogicEffectData[] m_underwaterEffect;
@@ -38,50 +127,9 @@ namespace Supercell.Magic.Logic.Data
 		private LogicSpellData[] m_auraSpellData;
 		private LogicSpellData[] m_retributionSpellData;
 
-		private bool b_flying;
-		private bool b_jumper;
-		private bool b_isUnderground;
-		private bool b_isSecondaryTroop;
-		private int i_donateXP;
-		private bool b_attackMultipleBuildings;
-		private int i_itemSlotCount;
 		private LogicSkinData m_defaultSkin;
 		private LogicArrayList<LogicData> m_defaultItems;
 		private LogicCapitalSquadData m_squad;
-		private bool b_balloonGoblin;
-		private bool b_randomizeSecSpawnDist;
-		private bool b_smoothJump;
-		private bool b_scaleByTH;
-		private bool b_triggersTraps;
-		private bool b_boostedIfAlone;
-		private bool b_pickNewTargetAfterPushback;
-
-		private int i_speed;
-		private int i_pushbackSpeed;
-		private int i_hitEffectOffset;
-		private int i_targetedEffectOffset;
-		private int i_specialAbilityType;
-		private int i_unlockedBarrackLevel;
-		private int i_dieDamageRadius;
-		private int i_dieDamageDelay;
-		private int i_secondarySpawnDistance;
-		private int i_secondarySpawnOffset;
-		private int i_maxTrainingCount;
-		private int i_movementOffsetAmount;
-		private int i_movementOffsetSpeed;
-		private int i_spawnIdle;
-		private int i_autoMergeDistance;
-		private int i_autoMergeGroupSize;
-		private int i_invisibilityRadius;
-		private int i_healthReductionPerSecond;
-		private int i_friendlyGroupWeight;
-		private int i_enemyGroupWeight;
-		private int i_chainShootingDistance;
-		private int i_boostRadius;
-		private int i_boostDamagePerfect;
-		private int i_boostAttackSpeed;
-		private int i_loseHpPerTick;
-		private int i_loseHpInterval;
 
 		protected int[] m_hitpoints;
 		protected int[] m_unitsInCamp;
@@ -91,60 +139,18 @@ namespace Supercell.Magic.Logic.Data
 		protected int[] m_specialAbilityAttribute2;
 		protected int[] m_specialAbilityAttribute3;
 
-		private int[] ai_secondaryTroopCount;
-		private int[] ai_attackCount;
-		private int[] ai_abilityAttackCount;
-		private int[] ai_dieDamage;
-		private int[] ai_scale;
-		private int[] ai_auraSpellLevel;
-		private int[] ai_retributionSpellLevel;
-		private int[] ai_retributionSpellTriggerHealth;
-
-		private string s_specialAbilityIcon;
-		private string s_specialAbilityHideClipName;
-		private string s_customDefenderIcon;
-		private int i_jumpHeightPercent;
-
-		private string s_specialAbilityName;
-		private string s_specialAbilityInfo;
-		private string s_bigPictureSWF;
-		private string s_auraTID;
-		private string s_auraDescTID;
-		private string s_auraBigPictureExportName;
-
 		protected LogicAttackerItemData[] m_attackerItemData;
 
-		private int[] ai_defenseBonus;
 		private LogicEffectData m_spawnWhenDamagedEffectData;
-		private bool b_noDieDamageForSuicide;
-		private bool b_dontSpawnSecondaryWhenEjected;
-		private bool b_noClipping;
-		private int i_pushbackAfterHit;
 		private LogicEffectData m_loseHpEffectData;
 		private LogicData m_preferredMovementTargetData;
-		private bool b_avoidNoiseInAttackPositionSelection;
 		private LogicCharacterData m_defensiveTroopData;
-		private int i_wallMovementCost;
-		private int i_bunkerDegenerationTime;
-		private int i_bunkerSpawnDist;
-		private int i_spawnWhenDamaged;
-		private int i_value1028;
-		private int i_darkCrownHousing;
-		private bool b_carryOverToNextStage;
-		private bool b_forceRetaliation;
-		private int i_deathShowTimeMS;
 		private LogicCharacterData[] m_evolveToCharacterData;
 		private LogicEffectData[] m_evolveEffectData;
-		private int[] ai_evolveOnDamageDealt;
-		private int[] ai_evolveTime;
 		private LogicArrayList<LogicSpecialAbilityData>[] m_specialAbilities;
 		private LogicArrayList<int>[] m_specialAbilitiesLevel;
 		private LogicArrayList<LogicCharacterData> m_bunkerTroops;
 		private int[][] m_bunkerTroopCount;
-		private bool b_value889;
-		private bool b_doesNotOpenCC;
-		private bool b_value890;
-		private bool b_meteoriteGolemSmall;
 
 		public LogicCharacterData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -480,26 +486,18 @@ namespace Supercell.Magic.Logic.Data
 			return -1;
 		}
 
-		public int GetSpecialAbilityType()
-		{
-			return i_specialAbilityType;
-		}
+		public int GetSpecialAbilityType() =>
+			i_specialAbilityType;
 
-		public override int GetRequiredProductionHouseLevel()
-		{
-			return i_unlockedBarrackLevel;
-		}
+		public override int GetRequiredProductionHouseLevel() =>
+			i_unlockedBarrackLevel;
 
-		public LogicAttackerItemData GetAttackerItemData(int idx)
-		{
-			return m_attackerItemData[idx];
-		}
+		public LogicAttackerItemData GetAttackerItemData(int idx) =>
+			m_attackerItemData[idx];
 
 		/// <summary>v17.360.13 LogicCharacterData::doesHealing (0x1009F53EC).</summary>
-		public bool DoesHealing()
-		{
-			return m_attackerItemData[0].GetDamage(0) < 0;
-		}
+		public bool DoesHealing() =>
+			m_attackerItemData[0].GetDamage(0) < 0;
 
 		/// <summary>A unit that only heals does not attack.</summary>
 		public bool IsConsideredAttackingUnit(int upgLevel, bool checkSpecialAbilities)
@@ -520,191 +518,117 @@ namespace Supercell.Magic.Logic.Data
 			return m_attackerItemData[upgLevel].GetDamage(0) >= 0 || m_secondaryTroopData != null || GetEvolveToCharacter(upgLevel) != null;
 		}
 
-		public override bool IsUnderground()
-		{
-			return b_isUnderground;
-		}
+		public override bool IsUnderground() =>
+			b_isUnderground;
 
-		public int GetHitpoints(int index)
-		{
-			return m_hitpoints[index];
-		}
+		public int GetHitpoints(int index) =>
+			m_hitpoints[index];
 
-		public int GetUnitsInCamp(int index)
-		{
-			return m_unitsInCamp[index];
-		}
+		public int GetUnitsInCamp(int index) =>
+			m_unitsInCamp[index];
 
-		public LogicSkinData GetDefaultSkin()
-		{
-			return m_defaultSkin;
-		}
+		public LogicSkinData GetDefaultSkin() =>
+			m_defaultSkin;
 
 		/// <summary>The squad that a troop of the Clan Capital comes as, or null.</summary>
-		public LogicCapitalSquadData GetSquad()
-		{
-			return m_squad;
-		}
+		public LogicCapitalSquadData GetSquad() =>
+			m_squad;
 
-		public int GetItemSlotCount()
-		{
-			return i_itemSlotCount;
-		}
+		public int GetItemSlotCount() =>
+			i_itemSlotCount;
 
-		public LogicArrayList<LogicData> GetDefaultItems()
-		{
-			return m_defaultItems;
-		}
+		public LogicArrayList<LogicData> GetDefaultItems() =>
+			m_defaultItems;
 
-		public bool IsSecondaryTroop()
-		{
-			return b_isSecondaryTroop;
-		}
+		public bool IsSecondaryTroop() =>
+			b_isSecondaryTroop;
 
-		public int GetSpeed()
-		{
-			return i_speed;
-		}
+		public int GetSpeed() =>
+			i_speed;
 
-		public int GetSpecialAbilityLevel(int upgLevel)
-		{
-			return m_specialAbilityLevel[upgLevel];
-		}
+		public int GetSpecialAbilityLevel(int upgLevel) =>
+			m_specialAbilityLevel[upgLevel];
 
-		public int GetSpecialAbilityAttribute(int upgLevel)
-		{
-			return m_specialAbilityAttribute[upgLevel];
-		}
+		public int GetSpecialAbilityAttribute(int upgLevel) =>
+			m_specialAbilityAttribute[upgLevel];
 
-		public int GetSpecialAbilityAttribute2(int upgLevel)
-		{
-			return m_specialAbilityAttribute2[upgLevel];
-		}
+		public int GetSpecialAbilityAttribute2(int upgLevel) =>
+			m_specialAbilityAttribute2[upgLevel];
 
-		public int GetSpecialAbilityAttribute3(int upgLevel)
-		{
-			return m_specialAbilityAttribute3[upgLevel];
-		}
+		public int GetSpecialAbilityAttribute3(int upgLevel) =>
+			m_specialAbilityAttribute3[upgLevel];
 
-		public int GetAbilityAttackCount(int upgLevel)
-		{
-			return ai_abilityAttackCount[upgLevel];
-		}
+		public int GetAbilityAttackCount(int upgLevel) =>
+			ai_abilityAttackCount[upgLevel];
 
-		public bool GetAttackMultipleBuildings()
-		{
-			return b_attackMultipleBuildings;
-		}
+		public bool GetAttackMultipleBuildings() =>
+			b_attackMultipleBuildings;
 
-		public LogicCharacterData GetSecondaryTroop()
-		{
-			return m_secondaryTroopData;
-		}
+		public LogicCharacterData GetSecondaryTroop() =>
+			m_secondaryTroopData;
 
-		public LogicSpellData GetSpecialAbilitySpell()
-		{
-			return m_specialAbilitySpellData;
-		}
+		public LogicSpellData GetSpecialAbilitySpell() =>
+			m_specialAbilitySpellData;
 
-		public LogicObstacleData GetTombstone()
-		{
-			return m_tombstoneData;
-		}
+		public LogicObstacleData GetTombstone() =>
+			m_tombstoneData;
 
-		public LogicEffectData GetMoveStartsEffect()
-		{
-			return m_moveStartsEffect;
-		}
+		public LogicEffectData GetMoveStartsEffect() =>
+			m_moveStartsEffect;
 
-		public bool GetRandomizeSecSpawnDist()
-		{
-			return b_randomizeSecSpawnDist;
-		}
+		public bool GetRandomizeSecSpawnDist() =>
+			b_randomizeSecSpawnDist;
 
-		public bool GetSmoothJump()
-		{
-			return b_smoothJump;
-		}
+		public bool GetSmoothJump() =>
+			b_smoothJump;
 
-		public bool GetScaleByTH()
-		{
-			return b_scaleByTH;
-		}
+		public bool GetScaleByTH() =>
+			b_scaleByTH;
 
-		public bool GetTriggersTraps()
-		{
-			return b_triggersTraps;
-		}
+		public bool GetTriggersTraps() =>
+			b_triggersTraps;
 
-		public bool GetBoostedIfAlone()
-		{
-			return b_boostedIfAlone;
-		}
+		public bool GetBoostedIfAlone() =>
+			b_boostedIfAlone;
 
-		public bool GetPickNewTargetAfterPushback()
-		{
-			return b_pickNewTargetAfterPushback;
-		}
+		public bool GetPickNewTargetAfterPushback() =>
+			b_pickNewTargetAfterPushback;
 
-		public int GetPushbackSpeed()
-		{
-			return i_pushbackSpeed;
-		}
+		public int GetPushbackSpeed() =>
+			i_pushbackSpeed;
 
-		public int GetHitEffectOffset()
-		{
-			return i_hitEffectOffset;
-		}
+		public int GetHitEffectOffset() =>
+			i_hitEffectOffset;
 
-		public int GetTargetedEffectOffset()
-		{
-			return i_targetedEffectOffset;
-		}
+		public int GetTargetedEffectOffset() =>
+			i_targetedEffectOffset;
 
-		public int GetDieDamageRadius()
-		{
-			return i_dieDamageRadius;
-		}
+		public int GetDieDamageRadius() =>
+			i_dieDamageRadius;
 
-		public int GetDieDamage(int upgLevel)
-		{
-			return LogicGamePlayUtil.DPSToSingleHit(ai_dieDamage[upgLevel], 1000);
-		}
+		public int GetDieDamage(int upgLevel) =>
+			LogicGamePlayUtil.DPSToSingleHit(ai_dieDamage[upgLevel], 1000);
 
-		public int GetDieDamageDelay()
-		{
-			return i_dieDamageDelay;
-		}
+		public int GetDieDamageDelay() =>
+			i_dieDamageDelay;
 
-		public LogicEffectData GetDieEffect(int upgLevel)
-		{
-			return m_dieEffectData[upgLevel];
-		}
+		public LogicEffectData GetDieEffect(int upgLevel) =>
+			m_dieEffectData[upgLevel];
 
-		public LogicEffectData GetDieEffect2(int upgLevel)
-		{
-			return m_dieEffect2Data[upgLevel];
-		}
+		public LogicEffectData GetDieEffect2(int upgLevel) =>
+			m_dieEffect2Data[upgLevel];
 
-		public LogicEffectData GetSpecialAbilityEffect(int upgLevel)
-		{
-			return m_specialAbilityEffectData[upgLevel];
-		}
+		public LogicEffectData GetSpecialAbilityEffect(int upgLevel) =>
+			m_specialAbilityEffectData[upgLevel];
 
-		public int GetSecondarySpawnDistance()
-		{
-			return i_secondarySpawnDistance;
-		}
+		public int GetSecondarySpawnDistance() =>
+			i_secondarySpawnDistance;
 
-		public int GetSecondarySpawnOffset()
-		{
-			return i_secondarySpawnOffset;
-		}
+		public int GetSecondarySpawnOffset() =>
+			i_secondarySpawnOffset;
 
-		public int GetJumpHeightPercent()
-		{
-			return i_jumpHeightPercent;
-		}
+		public int GetJumpHeightPercent() =>
+			i_jumpHeightPercent;
 
 		public string GetSpecialAbilityIconName(string name, int upgLevel, bool fallback)
 		{
@@ -733,191 +657,117 @@ namespace Supercell.Magic.Logic.Data
 			return fallback ? s_specialAbilityIcon : string.Empty;
 		}
 
-		public LogicEffectData GetMovingEffect(int upgLevel)
-		{
-			return m_movingEffect[upgLevel];
-		}
+		public LogicEffectData GetMovingEffect(int upgLevel) =>
+			m_movingEffect[upgLevel];
 
-		public int GetMaxTrainingCount()
-		{
-			return i_maxTrainingCount;
-		}
+		public int GetMaxTrainingCount() =>
+			i_maxTrainingCount;
 
-		public int GetMovementOffsetAmount()
-		{
-			return i_movementOffsetAmount;
-		}
+		public int GetMovementOffsetAmount() =>
+			i_movementOffsetAmount;
 
-		public int GetMovementOffsetSpeed()
-		{
-			return i_movementOffsetSpeed;
-		}
+		public int GetMovementOffsetSpeed() =>
+			i_movementOffsetSpeed;
 
-		public int GetSpawnIdle()
-		{
-			return i_spawnIdle;
-		}
+		public int GetSpawnIdle() =>
+			i_spawnIdle;
 
-		public int GetAutoMergeDistance()
-		{
-			return i_autoMergeDistance;
-		}
+		public int GetAutoMergeDistance() =>
+			i_autoMergeDistance;
 
-		public int GetAutoMergeGroupSize()
-		{
-			return i_autoMergeGroupSize;
-		}
+		public int GetAutoMergeGroupSize() =>
+			i_autoMergeGroupSize;
 
-		public int GetInvisibilityRadius()
-		{
-			return i_invisibilityRadius;
-		}
+		public int GetInvisibilityRadius() =>
+			i_invisibilityRadius;
 
-		public int GetHealthReductionPerSecond()
-		{
-			return i_healthReductionPerSecond;
-		}
+		public int GetHealthReductionPerSecond() =>
+			i_healthReductionPerSecond;
 
 		/// <summary>The housing space that counts for abilities that start when friendly troops die.</summary>
-		public int GetDarkCrownHousing()
-		{
-			return i_darkCrownHousing;
-		}
+		public int GetDarkCrownHousing() =>
+			i_darkCrownHousing;
 
-		public int GetFriendlyGroupWeight()
-		{
-			return i_friendlyGroupWeight;
-		}
+		public int GetFriendlyGroupWeight() =>
+			i_friendlyGroupWeight;
 
-		public int GetEnemyGroupWeight()
-		{
-			return i_enemyGroupWeight;
-		}
+		public int GetEnemyGroupWeight() =>
+			i_enemyGroupWeight;
 
-		public int GetChainShootingDistance()
-		{
-			return i_chainShootingDistance;
-		}
+		public int GetChainShootingDistance() =>
+			i_chainShootingDistance;
 
-		public int GetBoostRadius()
-		{
-			return i_boostRadius;
-		}
+		public int GetBoostRadius() =>
+			i_boostRadius;
 
-		public int GetBoostDamagePerfect()
-		{
-			return i_boostDamagePerfect;
-		}
+		public int GetBoostDamagePerfect() =>
+			i_boostDamagePerfect;
 
-		public int GetBoostAttackSpeed()
-		{
-			return i_boostAttackSpeed;
-		}
+		public int GetBoostAttackSpeed() =>
+			i_boostAttackSpeed;
 
-		public int GetLoseHpPerTick()
-		{
-			return i_loseHpPerTick;
-		}
+		public int GetLoseHpPerTick() =>
+			i_loseHpPerTick;
 
-		public int GetLoseHpInterval()
-		{
-			return i_loseHpInterval;
-		}
+		public int GetLoseHpInterval() =>
+			i_loseHpInterval;
 
-		public string GetSpecialAbilityName()
-		{
-			return s_specialAbilityName;
-		}
+		public string GetSpecialAbilityName() =>
+			s_specialAbilityName;
 
-		public string GetSpecialAbilityInfo()
-		{
-			return s_specialAbilityInfo;
-		}
+		public string GetSpecialAbilityInfo() =>
+			s_specialAbilityInfo;
 
-		public string GetBigPictureSWF()
-		{
-			return s_bigPictureSWF;
-		}
+		public string GetBigPictureSWF() =>
+			s_bigPictureSWF;
 
-		public string GetAuraTID()
-		{
-			return s_auraTID;
-		}
+		public string GetAuraTID() =>
+			s_auraTID;
 
-		public LogicSpellData GetAuraSpell(int upgLevel)
-		{
-			return m_auraSpellData[upgLevel];
-		}
+		public LogicSpellData GetAuraSpell(int upgLevel) =>
+			m_auraSpellData[upgLevel];
 
-		public int GetAuraSpellLevel(int upgLevel)
-		{
-			return ai_auraSpellLevel[upgLevel];
-		}
+		public int GetAuraSpellLevel(int upgLevel) =>
+			ai_auraSpellLevel[upgLevel];
 
-		public LogicSpellData GetRetributionSpell(int upgLevel)
-		{
-			return m_retributionSpellData[upgLevel];
-		}
+		public LogicSpellData GetRetributionSpell(int upgLevel) =>
+			m_retributionSpellData[upgLevel];
 
-		public int GetRetributionSpellLevel(int upgLevel)
-		{
-			return ai_retributionSpellLevel[upgLevel];
-		}
+		public int GetRetributionSpellLevel(int upgLevel) =>
+			ai_retributionSpellLevel[upgLevel];
 
-		public int GetRetributionSpellTriggerHealth(int upgLevel)
-		{
-			return ai_retributionSpellTriggerHealth[upgLevel];
-		}
+		public int GetRetributionSpellTriggerHealth(int upgLevel) =>
+			ai_retributionSpellTriggerHealth[upgLevel];
 
-		public string GetAuraDescTID()
-		{
-			return s_auraDescTID;
-		}
+		public string GetAuraDescTID() =>
+			s_auraDescTID;
 
-		public string GetAuraBigPictureExportName()
-		{
-			return s_auraBigPictureExportName;
-		}
+		public string GetAuraBigPictureExportName() =>
+			s_auraBigPictureExportName;
 
-		public bool IsFlying()
-		{
-			return b_flying;
-		}
+		public bool IsFlying() =>
+			b_flying;
 
-		public bool IsJumper()
-		{
-			return b_jumper;
-		}
+		public bool IsJumper() =>
+			b_jumper;
 
-		public bool IsBalloonGoblin()
-		{
-			return b_balloonGoblin;
-		}
+		public bool IsBalloonGoblin() =>
+			b_balloonGoblin;
 
-		public bool IsUnlockedForBarrackLevel(int barrackLevel)
-		{
-			return IsEnabledBySuperLicence() || i_unlockedBarrackLevel != -1 && i_unlockedBarrackLevel <= barrackLevel;
-		}
+		public bool IsUnlockedForBarrackLevel(int barrackLevel) =>
+			IsEnabledBySuperLicence() || i_unlockedBarrackLevel != -1 && i_unlockedBarrackLevel <= barrackLevel;
 
-		public int GetDonateXP()
-		{
-			return i_donateXP != 0 ? i_donateXP : GetHousingSpace();
-		}
+		public int GetDonateXP() =>
+			i_donateXP != 0 ? i_donateXP : GetHousingSpace();
 
-		public int GetStrengthWeight(int upgLevel)
-		{
-			return m_strengthWeight[upgLevel];
-		}
+		public int GetStrengthWeight(int upgLevel) =>
+			m_strengthWeight[upgLevel];
 
-		public int GetSecondaryTroopCount(int upgLevel)
-		{
-			return ai_secondaryTroopCount[upgLevel];
-		}
+		public int GetSecondaryTroopCount(int upgLevel) =>
+			ai_secondaryTroopCount[upgLevel];
 
-		public int GetAttackCount(int upgLevel)
-		{
-			return ai_attackCount[upgLevel];
-		}
+		public int GetAttackCount(int upgLevel) =>
+			ai_attackCount[upgLevel];
 
 		public override int GetCombatItemType()
 		{
@@ -925,136 +775,84 @@ namespace Supercell.Magic.Logic.Data
 			return GetUnitOfType() == 3 ? LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE : LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER;
 		}
 
-		public int GetDefenseBonus(int upgLevel)
-		{
-			return ai_defenseBonus[upgLevel];
-		}
+		public int GetDefenseBonus(int upgLevel) =>
+			ai_defenseBonus[upgLevel];
 
-		public LogicEffectData GetSpawnWhenDamagedEffect()
-		{
-			return m_spawnWhenDamagedEffectData;
-		}
+		public LogicEffectData GetSpawnWhenDamagedEffect() =>
+			m_spawnWhenDamagedEffectData;
 
-		public bool GetNoDieDamageForSuicide()
-		{
-			return b_noDieDamageForSuicide;
-		}
+		public bool GetNoDieDamageForSuicide() =>
+			b_noDieDamageForSuicide;
 
-		public bool GetDontSpawnSecondaryWhenEjected()
-		{
-			return b_dontSpawnSecondaryWhenEjected;
-		}
+		public bool GetDontSpawnSecondaryWhenEjected() =>
+			b_dontSpawnSecondaryWhenEjected;
 
-		public bool GetNoClipping()
-		{
-			return b_noClipping;
-		}
+		public bool GetNoClipping() =>
+			b_noClipping;
 
-		public int GetPushbackAfterHit()
-		{
-			return i_pushbackAfterHit;
-		}
+		public int GetPushbackAfterHit() =>
+			i_pushbackAfterHit;
 
-		public LogicEffectData GetLoseHpEffect()
-		{
-			return m_loseHpEffectData;
-		}
+		public LogicEffectData GetLoseHpEffect() =>
+			m_loseHpEffectData;
 
-		public LogicData GetPreferredMovementTarget()
-		{
-			return m_preferredMovementTargetData;
-		}
+		public LogicData GetPreferredMovementTarget() =>
+			m_preferredMovementTargetData;
 
-		public bool GetAvoidNoiseInAttackPositionSelection()
-		{
-			return b_avoidNoiseInAttackPositionSelection;
-		}
+		public bool GetAvoidNoiseInAttackPositionSelection() =>
+			b_avoidNoiseInAttackPositionSelection;
 
-		public LogicCharacterData GetDefensiveTroop()
-		{
-			return m_defensiveTroopData;
-		}
+		public LogicCharacterData GetDefensiveTroop() =>
+			m_defensiveTroopData;
 
-		public int GetWallMovementCost()
-		{
-			return i_wallMovementCost;
-		}
+		public int GetWallMovementCost() =>
+			i_wallMovementCost;
 
-		public int GetBunkerDegenerationTime()
-		{
-			return i_bunkerDegenerationTime;
-		}
+		public int GetBunkerDegenerationTime() =>
+			i_bunkerDegenerationTime;
 
-		public int GetBunkerSpawnDist()
-		{
-			return i_bunkerSpawnDist;
-		}
+		public int GetBunkerSpawnDist() =>
+			i_bunkerSpawnDist;
 
-		public override int GetImmunityType()
-		{
-			return GetUnitOfType() == 3 ? 1 : 2;
-		}
+		public override int GetImmunityType() =>
+			GetUnitOfType() == 3 ? 1 : 2;
 
-		public int GetSpawnWhenDamaged()
-		{
-			return i_spawnWhenDamaged;
-		}
+		public int GetSpawnWhenDamaged() =>
+			i_spawnWhenDamaged;
 
 		/// <summary>How many units come out each time the object has lost GetSpawnWhenDamaged hitpoints.</summary>
-		public int GetValue1028()
-		{
-			return i_value1028;
-		}
+		public int GetValue1028() =>
+			i_value1028;
 
-		public bool GetCarryOverToNextStage()
-		{
-			return b_carryOverToNextStage;
-		}
+		public bool GetCarryOverToNextStage() =>
+			b_carryOverToNextStage;
 
-		public bool GetForceRetaliation()
-		{
-			return b_forceRetaliation;
-		}
+		public bool GetForceRetaliation() =>
+			b_forceRetaliation;
 
-		public int GetDeathShowTimeMS()
-		{
-			return i_deathShowTimeMS;
-		}
+		public int GetDeathShowTimeMS() =>
+			i_deathShowTimeMS;
 
-		public LogicEffectData GetDieDamageEffect(int upgLevel)
-		{
-			return m_dieDamageEffectData[upgLevel];
-		}
+		public LogicEffectData GetDieDamageEffect(int upgLevel) =>
+			m_dieDamageEffectData[upgLevel];
 
-		public LogicCharacterData GetEvolveToCharacter(int upgLevel)
-		{
-			return m_evolveToCharacterData[upgLevel];
-		}
+		public LogicCharacterData GetEvolveToCharacter(int upgLevel) =>
+			m_evolveToCharacterData[upgLevel];
 
-		public LogicEffectData GetEvolveEffect(int upgLevel)
-		{
-			return m_evolveEffectData[upgLevel];
-		}
+		public LogicEffectData GetEvolveEffect(int upgLevel) =>
+			m_evolveEffectData[upgLevel];
 
-		public int GetEvolveOnDamageDealt(int upgLevel)
-		{
-			return ai_evolveOnDamageDealt[upgLevel];
-		}
+		public int GetEvolveOnDamageDealt(int upgLevel) =>
+			ai_evolveOnDamageDealt[upgLevel];
 
-		public int GetEvolveTime(int upgLevel)
-		{
-			return ai_evolveTime[upgLevel];
-		}
+		public int GetEvolveTime(int upgLevel) =>
+			ai_evolveTime[upgLevel];
 
-		public LogicArrayList<LogicSpecialAbilityData> GetSpecialAbilities(int upgLevel)
-		{
-			return m_specialAbilities[upgLevel];
-		}
+		public LogicArrayList<LogicSpecialAbilityData> GetSpecialAbilities(int upgLevel) =>
+			m_specialAbilities[upgLevel];
 
-		public LogicArrayList<int> GetSpecialAbilitiesLevel(int upgLevel)
-		{
-			return m_specialAbilitiesLevel[upgLevel];
-		}
+		public LogicArrayList<int> GetSpecialAbilitiesLevel(int upgLevel) =>
+			m_specialAbilitiesLevel[upgLevel];
 
 		public bool HasSpecialAbilities(int upgLevel)
 		{
@@ -1125,20 +923,14 @@ namespace Supercell.Magic.Logic.Data
 			return false;
 		}
 
-		public int GetBunkerUnitTypeCount()
-		{
-			return m_bunkerTroops.Size();
-		}
+		public int GetBunkerUnitTypeCount() =>
+			m_bunkerTroops.Size();
 
-		public LogicCharacterData GetBunkerTroopType(int idx)
-		{
-			return m_bunkerTroops[idx];
-		}
+		public LogicCharacterData GetBunkerTroopType(int idx) =>
+			m_bunkerTroops[idx];
 
-		public int GetBunkerTroopCount(int idx, int upgLevel)
-		{
-			return m_bunkerTroopCount[idx][upgLevel];
-		}
+		public int GetBunkerTroopCount(int idx, int upgLevel) =>
+			m_bunkerTroopCount[idx][upgLevel];
 
 		public bool GetProjetileConsumesBunkerTroops()
 		{
@@ -1147,25 +939,17 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The units whose death counts as a killed boss.</summary>
-		public bool GetValue889()
-		{
-			return b_value889;
-		}
+		public bool GetValue889() =>
+			b_value889;
 
-		public bool GetDoesNotOpenCC()
-		{
-			return b_doesNotOpenCC;
-		}
+		public bool GetDoesNotOpenCC() =>
+			b_doesNotOpenCC;
 
 		/// <summary>The units of the birthday events have "Party" in their name.</summary>
-		public bool GetValue890()
-		{
-			return b_value890;
-		}
+		public bool GetValue890() =>
+			b_value890;
 
-		public bool IsMeteoriteGolemSmall()
-		{
-			return b_meteoriteGolemSmall;
-		}
+		public bool IsMeteoriteGolemSmall() =>
+			b_meteoriteGolemSmall;
 	}
 }

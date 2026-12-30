@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicSkinData (skins).</summary>
 	public class LogicSkinData : LogicData
 	{
+		private bool
+			b_isDefaultSkin,
+			b_enabledByCalendar;
+
 		private LogicCharacterData m_character;
-		private bool b_isDefaultSkin;
-		private bool b_enabledByCalendar;
 
 		public LogicSkinData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -29,25 +31,17 @@ namespace Supercell.Magic.Logic.Data
 													 LogicDataTables.GetTable(LogicDataType.CHARACTER).GetDataByName(character, null));
 		}
 
-		public LogicCharacterData GetCharacter()
-		{
-			return m_character;
-		}
+		public LogicCharacterData GetCharacter() =>
+			m_character;
 
-		public override bool IsCapitalObject()
-		{
-			return m_character != null && m_character.IsCapitalObject();
-		}
+		public override bool IsCapitalObject() =>
+			m_character != null && m_character.IsCapitalObject();
 
-		public bool IsDefaultSkin()
-		{
-			return b_isDefaultSkin;
-		}
+		public bool IsDefaultSkin() =>
+			b_isDefaultSkin;
 
-		public override bool IsEnableByCalendar()
-		{
-			return b_enabledByCalendar;
-		}
+		public override bool IsEnableByCalendar() =>
+			b_enabledByCalendar;
 
 		public bool CanPurchaseWithDiamonds(LogicCalendar calendar)
 		{
@@ -55,9 +49,7 @@ namespace Supercell.Magic.Logic.Data
 			return purchaseEvent != null && calendar.GetLevel().GetGameMode().GetCurrentTime() >= purchaseEvent.GetStartTime();
 		}
 
-		public int GetDiamondPurchasePrice(LogicCalendar calendar)
-		{
-			return LogicEnableSkinPurchaseEvent.FindEventForSkin(calendar, this)?.GetPrice() ?? 0;
-		}
+		public int GetDiamondPurchasePrice(LogicCalendar calendar) =>
+			LogicEnableSkinPurchaseEvent.FindEventForSkin(calendar, this)?.GetPrice() ?? 0;
 	}
 }

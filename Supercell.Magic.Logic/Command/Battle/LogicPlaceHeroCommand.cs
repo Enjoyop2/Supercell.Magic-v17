@@ -15,8 +15,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicPlaceHeroCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
+		private int
+			i_x,
+			i_y;
 
 		private LogicHeroData m_data;
 
@@ -49,10 +50,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_x);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PLACE_HERO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PLACE_HERO;
 
 		public override void Destruct()
 		{

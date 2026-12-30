@@ -11,66 +11,51 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicForgeJob: one slot of the forge.</summary>
 	public class LogicForgeJob
 	{
+		private int i_tier;
+		private readonly int m_slot;
+
 		private LogicForgeData m_data;
 		private LogicTimer m_timer;
 		private LogicGameObject m_workerTarget;
-		private int i_tier;
-		private readonly int m_slot;
 
 		public LogicForgeJob(int slot)
 		{
 			m_slot = slot;
 		}
 
-		public LogicForgeData GetData()
-		{
-			return m_data;
-		}
+		public LogicForgeData GetData() =>
+			m_data;
 
 		public void SetData(LogicForgeData data)
 		{
 			m_data = data;
 		}
 
-		public int GetTier()
-		{
-			return i_tier;
-		}
+		public int GetTier() =>
+			i_tier;
 
 		public void SetTier(int tier)
 		{
 			i_tier = tier;
 		}
 
-		public int GetSlot()
-		{
-			return m_slot;
-		}
+		public int GetSlot() =>
+			m_slot;
 
-		public int GetVillageType()
-		{
-			return 0;
-		}
+		public int GetVillageType() =>
+			0;
 
-		public LogicGameObject GetWorkerTarget()
-		{
-			return m_workerTarget;
-		}
+		public LogicGameObject GetWorkerTarget() =>
+			m_workerTarget;
 
-		public bool HasTimer()
-		{
-			return m_timer != null;
-		}
+		public bool HasTimer() =>
+			m_timer != null;
 
-		public LogicTimer GetTimer()
-		{
-			return m_timer;
-		}
+		public LogicTimer GetTimer() =>
+			m_timer;
 
-		public int GetTimeRemaining(LogicLevel level)
-		{
-			return m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) : 0;
-		}
+		public int GetTimeRemaining(LogicLevel level) =>
+			m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) : 0;
 
 		public void StartTimer(int secs, LogicLevel level)
 		{
@@ -89,10 +74,8 @@ namespace Supercell.Magic.Logic.Manager
 			m_data = null;
 		}
 
-		public bool CanCollect(LogicLevel level)
-		{
-			return m_timer != null && m_timer.GetRemainingSeconds(level.GetLogicTime()) < 1;
-		}
+		public bool CanCollect(LogicLevel level) =>
+			m_timer != null && m_timer.GetRemainingSeconds(level.GetLogicTime()) < 1;
 
 		/// <summary>The object that the builder of this slot works at. It stands where the forge stands.</summary>
 		public LogicGameObject CreateWorkerTarget(LogicLevel level)
@@ -199,9 +182,7 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public bool HasWorkerAllocated()
-		{
-			return m_workerTarget != null && (m_workerTarget.GetWorkerId() != 0 || m_workerTarget.IsTempWorker());
-		}
+		public bool HasWorkerAllocated() =>
+			m_workerTarget != null && (m_workerTarget.GetWorkerId() != 0 || m_workerTarget.IsTempWorker());
 	}
 }

@@ -6,10 +6,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// <summary>v17.360.13 LogicAllianceMemberHomeComponent: the clan member who lives in a player house of the Clan Capital.</summary>
 	public class LogicAllianceMemberHomeComponent : LogicComponent
 	{
-		private LogicLong m_avatarId;
-		private string s_name;
-		private int i_slot;
 		private bool b_occupied;
+
+		private int i_slot;
+
+		private string s_name;
+
+		private LogicLong m_avatarId;
 
 		public LogicAllianceMemberHomeComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -18,30 +21,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_slot = -1;
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.ALLIANCE_MEMBER_HOME;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.ALLIANCE_MEMBER_HOME;
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public bool IsOccupied()
-		{
-			return b_occupied;
-		}
+		public bool IsOccupied() =>
+			b_occupied;
 
 		public void Occupy(LogicLong avatarId)
 		{

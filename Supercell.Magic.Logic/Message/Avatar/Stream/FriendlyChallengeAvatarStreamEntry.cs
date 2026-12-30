@@ -5,12 +5,17 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class FriendlyChallengeAvatarStreamEntry : AvatarStreamEntry
 	{
-		private LogicLong m_value56;
-		private string s_allianceName;
-		private int i_allianceBadgeData;
-		private int i_allianceExpLevel;
 		private bool b_builderBase;
-		private string s_message;
+
+		private int
+			i_allianceBadgeData,
+			i_allianceExpLevel;
+
+		private string
+			s_allianceName,
+			s_message;
+
+		private LogicLong m_value56;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -48,35 +53,23 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			s_message = null;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
-		public bool GetBuilderBase()
-		{
-			return b_builderBase;
-		}
+		public bool GetBuilderBase() =>
+			b_builderBase;
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.FRIENDLY_CHALLENGE;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.FRIENDLY_CHALLENGE;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

@@ -20,10 +20,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_offerUid);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_OFFER_PURCHASE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_OFFER_PURCHASE;
 
 		public override void Destruct()
 		{

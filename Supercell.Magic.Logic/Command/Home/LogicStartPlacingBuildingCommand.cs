@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_buildingData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_PLACING_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_PLACING_BUILDING;
 
 		public override int Execute(LogicLevel level)
 		{

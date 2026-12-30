@@ -8,12 +8,13 @@ namespace Supercell.Magic.Logic.Home
 {
 	public class LogicClientHome
 	{
+		private int
+			i_shieldDurationSeconds,
+			i_guardDurationSeconds,
+			i_personalBreakSeconds;
+
 		private LogicLong m_homeId;
 		private LogicHomeChangeListener m_listener;
-
-		private int i_shieldDurationSeconds;
-		private int i_guardDurationSeconds;
-		private int i_personalBreakSeconds;
 
 		private LogicCompressibleString m_compressibleHomeJson;
 		private LogicCompressibleString m_compressibleGlobalJson;
@@ -90,50 +91,34 @@ namespace Supercell.Magic.Logic.Home
 			m_compressibleGlobalJson.Decode(stream);
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public int GetShieldDurationSeconds()
-		{
-			return i_shieldDurationSeconds;
-		}
+		public int GetShieldDurationSeconds() =>
+			i_shieldDurationSeconds;
 
-		public int GetGuardDurationSeconds()
-		{
-			return i_guardDurationSeconds;
-		}
+		public int GetGuardDurationSeconds() =>
+			i_guardDurationSeconds;
 
-		public int GetPersonalBreakSeconds()
-		{
-			return i_personalBreakSeconds;
-		}
+		public int GetPersonalBreakSeconds() =>
+			i_personalBreakSeconds;
 
-		public LogicCompressibleString GetEventsJSON()
-		{
-			return m_compressibleCalendarJson;
-		}
+		public LogicCompressibleString GetEventsJSON() =>
+			m_compressibleCalendarJson;
 
-		public LogicCompressibleString GetGlobalsJSON()
-		{
-			return m_compressibleGlobalJson;
-		}
+		public LogicCompressibleString GetGlobalsJSON() =>
+			m_compressibleGlobalJson;
 
-		public LogicCompressibleString GetCompressibleHomeJSON()
-		{
-			return m_compressibleHomeJson;
-		}
+		public LogicCompressibleString GetCompressibleHomeJSON() =>
+			m_compressibleHomeJson;
 
-		public string GetHomeJSON()
-		{
-			return m_compressibleHomeJson.Get();
-		}
+		public string GetHomeJSON() =>
+			m_compressibleHomeJson.Get();
 
 		public void SetUncompressedHomeJSON(string json)
 		{
@@ -156,15 +141,11 @@ namespace Supercell.Magic.Logic.Home
 		}
 
 		/// <summary>Hands the compressed village over. The home does not keep it.</summary>
-		public byte[] RemoveCompressedHomeJson()
-		{
-			return m_compressibleHomeJson.RemoveCompressed();
-		}
+		public byte[] RemoveCompressedHomeJson() =>
+			m_compressibleHomeJson.RemoveCompressed();
 
-		public LogicJSONObject GetGlobalsJsonObject()
-		{
-			return m_globalsJsonObject;
-		}
+		public LogicJSONObject GetGlobalsJsonObject() =>
+			m_globalsJsonObject;
 
 		public void SetGlobalsJsonObject(LogicJSONObject value)
 		{
@@ -186,10 +167,8 @@ namespace Supercell.Magic.Logic.Home
 			i_personalBreakSeconds = secs;
 		}
 
-		public LogicHomeChangeListener GetChangeListener()
-		{
-			return m_listener;
-		}
+		public LogicHomeChangeListener GetChangeListener() =>
+			m_listener;
 
 		public void SetChangeListener(LogicHomeChangeListener listener)
 		{

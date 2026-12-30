@@ -15,10 +15,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.END_COMBAT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.END_COMBAT;
 
 		public override void Destruct()
 		{

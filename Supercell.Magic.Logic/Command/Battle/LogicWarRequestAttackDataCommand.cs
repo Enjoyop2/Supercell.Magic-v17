@@ -5,10 +5,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The attacker of a war looked long enough: the hidden objects of the base come from the server, and the attack counts.</summary>
 	public sealed class LogicWarRequestAttackDataCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.WAR_REQUEST_ATTACK_DATA;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.WAR_REQUEST_ATTACK_DATA;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -13,10 +13,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicCastSpellCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_upgLevel;
 		private bool b_allianceSpell;
+
+		private int
+			i_x,
+			i_y,
+			i_upgLevel;
 
 		private LogicData m_data;
 
@@ -42,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_upgLevel);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CAST_SPELL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CAST_SPELL;
 
 		public override void Destruct()
 		{

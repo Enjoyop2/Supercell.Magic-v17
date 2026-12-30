@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class AllianceEventStreamEntry : StreamEntry
 	{
+		private string s_eventAvatarName;
+
 		private AllianceEventStreamEntryType m_eventType;
 		private LogicLong m_eventAvatarId;
-		private string s_eventAvatarName;
 
 		public AllianceEventStreamEntry()
 		{
@@ -44,45 +45,35 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			s_eventAvatarName = string.Empty;
 		}
 
-		public AllianceEventStreamEntryType GetEventType()
-		{
-			return m_eventType;
-		}
+		public AllianceEventStreamEntryType GetEventType() =>
+			m_eventType;
 
 		public void SetEventType(AllianceEventStreamEntryType value)
 		{
 			m_eventType = value;
 		}
 
-		public LogicLong GetEventAvatarId()
-		{
-			return m_eventAvatarId;
-		}
+		public LogicLong GetEventAvatarId() =>
+			m_eventAvatarId;
 
 		public void SetEventAvatarId(LogicLong value)
 		{
 			m_eventAvatarId = value;
 		}
 
-		public string GetEventAvatarName()
-		{
-			return s_eventAvatarName;
-		}
+		public string GetEventAvatarName() =>
+			s_eventAvatarName;
 
 		public void SetEventAvatarName(string value)
 		{
 			s_eventAvatarName = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.ALLIANCE_EVENT;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.ALLIANCE_EVENT;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Message.Avatar
 	{
 		public const int MESSAGE_TYPE = 11734;
 
+		private bool b_search;
+
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
-		private bool b_search;
 
 		public AskForAvatarProfileMessage() : this(0)
 		{
@@ -54,15 +55,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_stream.WriteBoolean(b_search);
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForAvatarProfileMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForAvatarProfileMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -97,10 +94,8 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_homeId = value;
 		}
 
-		public bool IsSearch()
-		{
-			return b_search;
-		}
+		public bool IsSearch() =>
+			b_search;
 
 		public void SetSearch(bool value)
 		{

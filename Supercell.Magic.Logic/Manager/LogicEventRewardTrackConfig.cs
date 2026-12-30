@@ -11,15 +11,11 @@ namespace Supercell.Magic.Logic.Manager
 
 		private readonly LogicArrayList<LogicEventRewardTrackTier> m_tiers = new LogicArrayList<LogicEventRewardTrackTier>();
 
-		public bool IsScaleByTH()
-		{
-			return b_scaleByTH;
-		}
+		public bool IsScaleByTH() =>
+			b_scaleByTH;
 
-		public LogicArrayList<LogicEventRewardTrackTier> GetTiers()
-		{
-			return m_tiers;
-		}
+		public LogicArrayList<LogicEventRewardTrackTier> GetTiers() =>
+			m_tiers;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

@@ -122,10 +122,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ACCEPT_ARRANGED_WAR;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ACCEPT_ARRANGED_WAR;
 
 		public override int Execute(LogicLevel level)
 		{

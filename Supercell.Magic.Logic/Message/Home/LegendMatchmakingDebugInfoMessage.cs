@@ -32,15 +32,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			return info;
 		}
 
-		public override short GetMessageType()
-		{
-			return LegendMatchmakingDebugInfoMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LegendMatchmakingDebugInfoMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 50;
-		}
+		public override int GetServiceNodeType() =>
+			50;
 
 		public override void Destruct()
 		{

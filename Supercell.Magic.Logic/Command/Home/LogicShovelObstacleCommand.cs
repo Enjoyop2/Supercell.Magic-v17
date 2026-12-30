@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Uses a shovel. The player can move the obstacle from now on.</summary>
 	public sealed class LogicShovelObstacleCommand : LogicCommand
 	{
-		private int i_layoutId;
-		private int i_gameObjectId;
+		private int
+			i_layoutId,
+			i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SHOVEL_OBSTACLE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SHOVEL_OBSTACLE;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Message.Friend
 {
 	public class FriendAvatarBaseMessage : PiranhaMessage
 	{
-		private int i_avatarIdHigh;
-		private int i_avatarIdLow;
+		private int
+			i_avatarIdHigh,
+			i_avatarIdLow;
 
 		public FriendAvatarBaseMessage() : this(0)
 		{
@@ -34,10 +35,8 @@ namespace Supercell.Magic.Logic.Message.Friend
 			m_stream.WriteInt(i_avatarIdLow);
 		}
 
-		public override int GetServiceNodeType()
-		{
-			return 26;
-		}
+		public override int GetServiceNodeType() =>
+			26;
 
 		public override void Destruct()
 		{
@@ -47,10 +46,8 @@ namespace Supercell.Magic.Logic.Message.Friend
 			i_avatarIdLow = 0;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return new LogicLong(i_avatarIdHigh, i_avatarIdLow);
-		}
+		public LogicLong GetAvatarId() =>
+			new LogicLong(i_avatarIdHigh, i_avatarIdLow);
 
 		public void SetAvatarId(LogicLong avatarId)
 		{

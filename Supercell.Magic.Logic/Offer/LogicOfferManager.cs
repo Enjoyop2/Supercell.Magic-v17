@@ -10,9 +10,10 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicOfferManager
 	{
+		private bool b_enabled;
+
 		private LogicLevel m_level;
 		private LogicJSONObject m_offerObject;
-		private bool b_enabled;
 		private readonly LogicArrayList<LogicOffer> m_offers;
 		private readonly LogicArrayList<LogicOffer>[] m_offersForShopFrontPage = { new(), new() };
 		private readonly LogicArrayList<LogicOffer>[] m_offersForShopTreasurePage = { new(), new() };
@@ -202,15 +203,11 @@ namespace Supercell.Magic.Logic.Offer
 		public LogicArrayList<LogicOffer> GetOffersForShopTreasurePage(int village) => b_enabled ? m_offersForShopTreasurePage[village] : null;
 		public LogicArrayList<LogicOffer> GetOffersForShopCosmeticsPage(int village) => b_enabled ? m_offersForShopCosmeticsPage[village] : null;
 
-		public LogicArrayList<LogicOffer> GetActiveOffers()
-		{
-			return b_enabled ? m_offers : null;
-		}
+		public LogicArrayList<LogicOffer> GetActiveOffers() =>
+			b_enabled ? m_offers : null;
 
-		public LogicArrayList<LogicOffer> GetOffers()
-		{
-			return m_offers;
-		}
+		public LogicArrayList<LogicOffer> GetOffers() =>
+			m_offers;
 
 		/// <summary>Linked offers replace each other. Once one of them is bought out, the whole group is gone.</summary>
 		public bool GetLinkedPackagesBoughtOut(int linkedPackageId)

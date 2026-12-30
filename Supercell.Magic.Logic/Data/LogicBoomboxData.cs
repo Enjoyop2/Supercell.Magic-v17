@@ -4,17 +4,19 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicBoomboxData : LogicData
 	{
-		private string s_baseURL;
-		private string s_baseURLStage;
-		private string s_newsURL;
-		private string s_newsManifestURL;
-		private string s_communityURL;
-		private string s_communityManifestURL;
-		private string s_esportsURL;
-		private string s_esportsManifestURL;
+		private string
+			s_baseURL,
+			s_baseURLStage,
+			s_newsURL,
+			s_newsManifestURL,
+			s_communityURL,
+			s_communityManifestURL,
+			s_esportsURL,
+			s_esportsManifestURL;
 
-		private string[] as_allowedDomains;
-		private string[] as_allowedUrls;
+		private string[]
+			as_allowedDomains,
+			as_allowedUrls;
 
 		public LogicBoomboxData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -49,44 +51,28 @@ namespace Supercell.Magic.Logic.Data
 			s_esportsManifestURL = GetValue("EsportsManifestURL", 0);
 		}
 
-		public string GetBaseURL()
-		{
-			return s_baseURL;
-		}
+		public string GetBaseURL() =>
+			s_baseURL;
 
-		public string GetBaseURLStage()
-		{
-			return s_baseURLStage;
-		}
+		public string GetBaseURLStage() =>
+			s_baseURLStage;
 
-		public string GetNewsURL()
-		{
-			return s_newsURL;
-		}
+		public string GetNewsURL() =>
+			s_newsURL;
 
-		public string GetNewsManifestURL()
-		{
-			return s_newsManifestURL;
-		}
+		public string GetNewsManifestURL() =>
+			s_newsManifestURL;
 
-		public string GetCommunityURL()
-		{
-			return s_communityURL;
-		}
+		public string GetCommunityURL() =>
+			s_communityURL;
 
-		public string GetCommunityManifestURL()
-		{
-			return s_communityManifestURL;
-		}
+		public string GetCommunityManifestURL() =>
+			s_communityManifestURL;
 
-		public string GetEsportsURL()
-		{
-			return s_esportsURL;
-		}
+		public string GetEsportsURL() =>
+			s_esportsURL;
 
-		public string GetEsportsManifestURL()
-		{
-			return s_esportsManifestURL;
-		}
+		public string GetEsportsManifestURL() =>
+			s_esportsManifestURL;
 	}
 }

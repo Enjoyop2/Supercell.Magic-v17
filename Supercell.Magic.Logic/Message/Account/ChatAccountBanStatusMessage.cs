@@ -6,8 +6,10 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 23076;
 
-		private int i_value156;
-		private int i_value152;
+		private int
+			i_value156,
+			i_value152;
+
 		private long m_value144;
 
 		public ChatAccountBanStatusMessage() : this(1)
@@ -38,15 +40,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteLongLong(m_value144);
 		}
 
-		public override short GetMessageType()
-		{
-			return ChatAccountBanStatusMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ChatAccountBanStatusMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

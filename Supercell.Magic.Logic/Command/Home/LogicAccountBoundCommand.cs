@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ACCOUNT_BOUND;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ACCOUNT_BOUND;
 
 		public override void Destruct()
 		{

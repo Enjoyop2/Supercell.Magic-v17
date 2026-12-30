@@ -7,11 +7,13 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicGameObjectDiscountConf: what an event takes off the upgrades of one object.</summary>
 	public class LogicGameObjectDiscountConf : LogicDiscountConf
 	{
+		private int
+			i_minUpgradeLevel,
+			i_maxUpgradeLevel,
+			i_discountPercentageTime,
+			i_discountPercentageCost;
+
 		private LogicData m_data;
-		private int i_minUpgradeLevel;
-		private int i_maxUpgradeLevel;
-		private int i_discountPercentageTime;
-		private int i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -35,29 +37,19 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public LogicData GetData()
-		{
-			return m_data;
-		}
+		public LogicData GetData() =>
+			m_data;
 
-		public int GetMinUpgradeLevel()
-		{
-			return i_minUpgradeLevel;
-		}
+		public int GetMinUpgradeLevel() =>
+			i_minUpgradeLevel;
 
-		public int GetMaxUpgradeLevel()
-		{
-			return i_maxUpgradeLevel;
-		}
+		public int GetMaxUpgradeLevel() =>
+			i_maxUpgradeLevel;
 
-		public override int GetDiscountPercentageTime()
-		{
-			return i_discountPercentageTime;
-		}
+		public override int GetDiscountPercentageTime() =>
+			i_discountPercentageTime;
 
-		public override int GetDiscountPercentageCost()
-		{
-			return i_discountPercentageCost;
-		}
+		public override int GetDiscountPercentageCost() =>
+			i_discountPercentageCost;
 	}
 }

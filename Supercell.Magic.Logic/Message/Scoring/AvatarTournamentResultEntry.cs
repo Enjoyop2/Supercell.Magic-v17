@@ -5,20 +5,24 @@ namespace Supercell.Magic.Logic.Message.Scoring
 {
 	public class AvatarTournamentResultEntry : TournamentResultEntry
 	{
-		private int i_value32;
-		private int i_expLevel;
-		private int i_attackWinCount;
-		private int i_attackLoseCount;
-		private int i_defenseWinCount;
-		private int i_defenseLoseCount;
-		private int i_leagueType;
-		private string s_country;
+		private int
+			i_value32,
+			i_expLevel,
+			i_attackWinCount,
+			i_attackLoseCount,
+			i_defenseWinCount,
+			i_defenseLoseCount,
+			i_leagueType,
+			i_value100,
+			i_value104,
+			i_allianceBadgeData;
+
+		private string
+			s_country,
+			s_allianceName;
+
 		private LogicLong m_homeId;
-		private int i_value100;
-		private int i_value104;
 		private LogicLong m_allianceId;
-		private string s_allianceName;
-		private int i_allianceBadgeData;
 
 		public AvatarTournamentResultEntry()
 		{
@@ -98,110 +102,88 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			i_allianceBadgeData = -1;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public int GetAttackWinCount()
-		{
-			return i_attackWinCount;
-		}
+		public int GetAttackWinCount() =>
+			i_attackWinCount;
 
 		public void SetAttackWinCount(int value)
 		{
 			i_attackWinCount = value;
 		}
 
-		public int GetAttackLoseCount()
-		{
-			return i_attackLoseCount;
-		}
+		public int GetAttackLoseCount() =>
+			i_attackLoseCount;
 
 		public void SetAttackLoseCount(int value)
 		{
 			i_attackLoseCount = value;
 		}
 
-		public int GetDefenseWinCount()
-		{
-			return i_defenseWinCount;
-		}
+		public int GetDefenseWinCount() =>
+			i_defenseWinCount;
 
 		public void SetDefenseWinCount(int value)
 		{
 			i_defenseWinCount = value;
 		}
 
-		public int GetDefenseLoseCount()
-		{
-			return i_defenseLoseCount;
-		}
+		public int GetDefenseLoseCount() =>
+			i_defenseLoseCount;
 
 		public void SetDefenseLoseCount(int value)
 		{
 			i_defenseLoseCount = value;
 		}
 
-		public int GetLeagueType()
-		{
-			return i_leagueType;
-		}
+		public int GetLeagueType() =>
+			i_leagueType;
 
 		public void SetLeagueType(int value)
 		{
 			i_leagueType = value;
 		}
 
-		public string GetCountry()
-		{
-			return s_country;
-		}
+		public string GetCountry() =>
+			s_country;
 
 		public void SetCountry(string value)
 		{
 			s_country = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{

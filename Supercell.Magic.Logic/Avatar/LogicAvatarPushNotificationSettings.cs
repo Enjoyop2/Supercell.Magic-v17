@@ -39,9 +39,7 @@ namespace Supercell.Magic.Logic.Avatar
 			};
 		}
 
-		public bool IsValidValue()
-		{
-			return this.Flags >= 0 && this.Flags < 2;
-		}
+		public bool IsValidValue() =>
+			this.Flags >= 0 && this.Flags < 2;
 	}
 }

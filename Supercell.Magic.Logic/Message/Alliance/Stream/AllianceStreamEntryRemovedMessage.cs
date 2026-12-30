@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_stream.WriteLong(m_streamEntryId);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceStreamEntryRemovedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceStreamEntryRemovedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -48,10 +44,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_streamEntryId = null;
 		}
 
-		public LogicLong GetStreamEntryId()
-		{
-			return m_streamEntryId;
-		}
+		public LogicLong GetStreamEntryId() =>
+			m_streamEntryId;
 
 		public void SetStreamEntryId(LogicLong value)
 		{

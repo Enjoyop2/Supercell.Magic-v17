@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player starts to buy an offer in the web store. The meaning of the two texts is not proven.</summary>
 	public sealed class LogicStartScidOfferPurchaseCommand : LogicCommand
 	{
-		private string s_value16;
-		private string s_value32;
 		private int i_offerUid;
+
+		private string
+			s_value16,
+			s_value32;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -28,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_offerUid);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_SCID_OFFER_PURCHASE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_SCID_OFFER_PURCHASE;
 
 		public override int Execute(LogicLevel level)
 		{

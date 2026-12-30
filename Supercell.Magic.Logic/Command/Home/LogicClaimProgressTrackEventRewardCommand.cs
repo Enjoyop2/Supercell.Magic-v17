@@ -6,8 +6,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimProgressTrackEventRewardCommand : LogicCommand
 	{
-		private bool b_premium;
-		private bool b_alternative;
+		private bool
+			b_premium,
+			b_alternative;
+
 		private int i_tier;
 
 		public override void Decode(ByteStream stream)
@@ -58,9 +60,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return progressTrackEventManager.ClaimReward(i_tier, b_premium, b_alternative) ? 0 : -6;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_PROGRESS_TRACK_EVENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_PROGRESS_TRACK_EVENT_REWARD;
 	}
 }

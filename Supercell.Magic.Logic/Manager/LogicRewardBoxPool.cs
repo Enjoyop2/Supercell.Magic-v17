@@ -21,10 +21,8 @@ namespace Supercell.Magic.Logic.Manager
 			s_poolId = poolId;
 		}
 
-		public Dictionary<string, int> GetBoxes()
-		{
-			return m_boxes;
-		}
+		public Dictionary<string, int> GetBoxes() =>
+			m_boxes;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Lets a village show its chosen sceneries at random, or always the same one.</summary>
 	public sealed class LogicSetRandomBackgroundsModeCommand : LogicCommand
 	{
-		private int i_homeType;
 		private bool b_enabled;
+
+		private int i_homeType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_RANDOM_BACKGROUNDS_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_RANDOM_BACKGROUNDS_MODE;
 
 		public override int Execute(LogicLevel level)
 		{

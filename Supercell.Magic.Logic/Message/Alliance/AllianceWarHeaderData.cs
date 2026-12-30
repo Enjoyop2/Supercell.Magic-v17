@@ -5,9 +5,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceWarHeaderData
 	{
+		private int
+			i_allianceWarState,
+			i_allianceWarType;
+
 		private long m_allianceWarStateId;
-		private int i_allianceWarState;
-		private int i_allianceWarType;
 		private LogicLong m_allianceWarId;
 		private LogicLong m_enemyAllianceId;
 
@@ -64,60 +66,48 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_enemyAllianceId = null;
 		}
 
-		public long GetAllianceWarStateId()
-		{
-			return m_allianceWarStateId;
-		}
+		public long GetAllianceWarStateId() =>
+			m_allianceWarStateId;
 
 		public void SetAllianceWarStateId(long value)
 		{
 			m_allianceWarStateId = value;
 		}
 
-		public int GetAllianceWarState()
-		{
-			return i_allianceWarState;
-		}
+		public int GetAllianceWarState() =>
+			i_allianceWarState;
 
 		public void SetAllianceWarState(int value)
 		{
 			i_allianceWarState = value;
 		}
 
-		public int GetAllianceWarType()
-		{
-			return i_allianceWarType;
-		}
+		public int GetAllianceWarType() =>
+			i_allianceWarType;
 
 		public void SetAllianceWarType(int value)
 		{
 			i_allianceWarType = value;
 		}
 
-		public LogicLong GetAllianceWarId()
-		{
-			return m_allianceWarId;
-		}
+		public LogicLong GetAllianceWarId() =>
+			m_allianceWarId;
 
 		public void SetAllianceWarId(LogicLong value)
 		{
 			m_allianceWarId = value;
 		}
 
-		public LogicLong GetEnemyAllianceId()
-		{
-			return m_enemyAllianceId;
-		}
+		public LogicLong GetEnemyAllianceId() =>
+			m_enemyAllianceId;
 
 		public void SetEnemyAllianceId(LogicLong value)
 		{
 			m_enemyAllianceId = value;
 		}
 
-		public static bool IsRaidType(int type)
-		{
-			return type >= 4 && type <= 6;
-		}
+		public static bool IsRaidType(int type) =>
+			type >= 4 && type <= 6;
 
 		public AllianceWarHeaderData Clone()
 		{

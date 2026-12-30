@@ -9,12 +9,13 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicCalendarEventGameObjectDiscount: cheaper and faster upgrades, and a cheaper forge.</summary>
 	public class LogicCalendarEventGameObjectDiscount : LogicCalendarEvent
 	{
+		private bool b_excludeSupercharges;
+
 		private readonly LogicArrayList<LogicGameObjectDiscountConf> m_configs = new LogicArrayList<LogicGameObjectDiscountConf>();
 		private readonly LogicArrayList<LogicGameObjectResourceTypeDiscountConf> m_resourceTypeDiscounts = new LogicArrayList<LogicGameObjectResourceTypeDiscountConf>();
 		private readonly LogicArrayList<LogicGameObjectDiscountConf> m_exclude = new LogicArrayList<LogicGameObjectDiscountConf>();
 
 		private LogicForgeDiscountConf m_forgeDiscount;
-		private bool b_excludeSupercharges;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -97,10 +98,8 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEvent.EVENT_TYPE_GAME_OBJECT_DISCOUNT;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEvent.EVENT_TYPE_GAME_OBJECT_DISCOUNT;
 
 		/// <summary>The discount for this level of an object, or null. Combat items count their levels from 1, everything else from 0.</summary>
 		public LogicDiscountConf GetGameObjectDiscountConfig(LogicGameObjectData data, int upgLevel)
@@ -165,11 +164,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return null;
 		}
 
-		private static bool IsConfigFor(LogicGameObjectDiscountConf config, LogicGameObjectData data, int upgLevel)
-		{
-			return config.GetData() == data && config.GetMinUpgradeLevel() <= LogicMath.Max(upgLevel + 1, 0) &&
-				   (config.GetMaxUpgradeLevel() < 1 || config.GetMaxUpgradeLevel() > upgLevel);
-		}
+		private static bool IsConfigFor(LogicGameObjectDiscountConf config, LogicGameObjectData data, int upgLevel) =>
+			config.GetData() == data && config.GetMinUpgradeLevel() <= LogicMath.Max(upgLevel + 1, 0) && (config.GetMaxUpgradeLevel() < 1 || config.GetMaxUpgradeLevel() > upgLevel);
 
 		private static int ClampUpgradeLevel(int upgLevel, LogicGameObjectData data, bool excludeSupercharges)
 		{

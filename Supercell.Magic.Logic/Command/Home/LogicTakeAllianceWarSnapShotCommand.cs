@@ -5,10 +5,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The home is saved for the war of the clan.</summary>
 	public sealed class LogicTakeAllianceWarSnapShotCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.TAKE_ALLIANCE_WAR_SNAP_SHOT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.TAKE_ALLIANCE_WAR_SNAP_SHOT;
 
 		public override int Execute(LogicLevel level)
 		{

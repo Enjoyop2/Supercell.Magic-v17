@@ -7,11 +7,12 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicReengagementReducedDifficulty: how many attacks of a returning player meet weaker villages.</summary>
 	public class LogicReengagementReducedDifficulty
 	{
-		private int i_thLevel;
-		private int i_reduction1Level;
-		private int i_reduction2Levels;
-		private int i_reduction3Levels;
-		private int i_reduction4Levels;
+		private int
+			i_thLevel,
+			i_reduction1Level,
+			i_reduction2Levels,
+			i_reduction3Levels,
+			i_reduction4Levels;
 
 		public void Encode(ChecksumEncoder encoder)
 		{
@@ -53,14 +54,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public int GetThLevel()
-		{
-			return i_thLevel;
-		}
+		public int GetThLevel() =>
+			i_thLevel;
 
-		public int GetAttackCount()
-		{
-			return i_reduction1Level + i_reduction2Levels + i_reduction3Levels + i_reduction4Levels;
-		}
+		public int GetAttackCount() =>
+			i_reduction1Level + i_reduction2Levels + i_reduction3Levels + i_reduction4Levels;
 	}
 }

@@ -3,13 +3,15 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicCompoundBuildingObject: one object of a ruin, placed relative to the ruin.</summary>
 	public class LogicCompoundBuildingObject
 	{
-		private readonly LogicGameObjectData m_data;
-		private readonly int m_level;
-		private readonly int m_width;
-		private readonly int m_height;
+		private int
+			i_x,
+			i_y;
+		private readonly int
+			m_level,
+			m_width,
+			m_height;
 
-		private int i_x;
-		private int i_y;
+		private readonly LogicGameObjectData m_data;
 
 		public LogicCompoundBuildingObject(LogicGameObjectData data, int level, int x, int y)
 		{
@@ -21,35 +23,23 @@ namespace Supercell.Magic.Logic.Data
 			m_height = data.GetIntegerValue("Height", 0);
 		}
 
-		public LogicGameObjectData GetData()
-		{
-			return m_data;
-		}
+		public LogicGameObjectData GetData() =>
+			m_data;
 
-		public int GetLevel()
-		{
-			return m_level;
-		}
+		public int GetLevel() =>
+			m_level;
 
-		public int GetX()
-		{
-			return i_x;
-		}
+		public int GetX() =>
+			i_x;
 
-		public int GetY()
-		{
-			return i_y;
-		}
+		public int GetY() =>
+			i_y;
 
-		public int GetWidth()
-		{
-			return m_width;
-		}
+		public int GetWidth() =>
+			m_width;
 
-		public int GetHeight()
-		{
-			return m_height;
-		}
+		public int GetHeight() =>
+			m_height;
 
 		public void Move(int x, int y)
 		{

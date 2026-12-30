@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSwitchLayoutCommand : LogicCommand
 	{
-		private int i_layoutType;
-		private int i_layoutId;
+		private int
+			i_layoutType,
+			i_layoutId;
 
 		public LogicSwitchLayoutCommand()
 		{
@@ -78,15 +79,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_LAYOUT;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		private void ApplyLayout(LogicLevel level, int villageType)
 		{

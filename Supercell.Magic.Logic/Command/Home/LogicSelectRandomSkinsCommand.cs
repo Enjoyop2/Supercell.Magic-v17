@@ -52,10 +52,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_RANDOM_SKINS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_RANDOM_SKINS;
 
 		public override int Execute(LogicLevel level)
 		{

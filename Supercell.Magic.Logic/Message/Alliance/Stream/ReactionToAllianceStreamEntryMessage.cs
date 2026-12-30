@@ -8,9 +8,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		public const int MESSAGE_TYPE = 20873;
 
+		private int i_reactionType;
+
 		private LogicLong m_streamEntryId;
 		private LogicLong m_avatarId;
-		private int i_reactionType;
 
 		public ReactionToAllianceStreamEntryMessage() : this(0)
 		{
@@ -54,15 +55,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return ReactionToAllianceStreamEntryMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ReactionToAllianceStreamEntryMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -72,30 +69,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_avatarId = null;
 		}
 
-		public LogicLong GetStreamEntryId()
-		{
-			return m_streamEntryId;
-		}
+		public LogicLong GetStreamEntryId() =>
+			m_streamEntryId;
 
 		public void SetStreamEntryId(LogicLong value)
 		{
 			m_streamEntryId = value;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{
 			m_avatarId = value;
 		}
 
-		public int GetReactionType()
-		{
-			return i_reactionType;
-		}
+		public int GetReactionType() =>
+			i_reactionType;
 
 		public void SetReactionType(int value)
 		{

@@ -35,27 +35,117 @@ namespace Supercell.Magic.Logic.Level
 	public class LogicLevel
 	{
 		public const int VILLAGE_COUNT = 2;
+
 		public const int LEVEL_EXPANSION_VERSION = 2;
 
 		private const int MAX_FAST_FORWARD_SECONDS = 31536000;
 
 		public const int LEVEL_WIDTH = 25600;
+
 		public const int LEVEL_HEIGHT = 25600;
+
 		public const int NPC_LEVEL_WIDTH = 22528;
+
 		public const int NPC_LEVEL_HEIGHT = 22528;
+
 		public const int VILLAGE2_LEVEL_WIDTH = 20480;
+
 		public const int VILLAGE2_LEVEL_HEIGHT = 20480;
 
 		public const int TILEMAP_SIZE_X = 50;
+
 		public const int TILEMAP_SIZE_Y = 50;
+
 		public const int VILLAGE2_TILEMAP_SIZE_X = 40;
+
 		public const int VILLAGE2_TILEMAP_SIZE_Y = 40;
+
 		public const int STAGE_COUNT = 2;
 
 		public const int LAYOUT_COUNT = 13;
-		public const int ARMY_PRESET_COUNT = 7;
-		public const int SAVED_ARMY_LOADOUT_COUNT = 8;
+
+		public const int
+			ARMY_PRESET_COUNT = 7,
+			SAVED_ARMY_LOADOUT_COUNT = 8;
+
 		public const int BUILDER_BASE_BACKGROUND_COUNT = 2;
+
+		private bool
+			b_value456,
+			b_loadState,
+			b_value472,
+			b_helpOpened,
+			b_warBase,
+			b_editModeShown,
+			b_npcVillage,
+			b_shadow,
+			b_value1216,
+			b_battleStarted,
+			b_battleEndPending,
+			b_value471,
+			b_value666,
+			b_value1184,
+			b_arrangedWarBase,
+			b_value923,
+			b_lastLeagueShuffle,
+			b_value921,
+			b_value922,
+			b_layoutEditShownErase,
+			b_readyForAttack,
+			b_shopPersonalisation,
+			b_parentalConsent,
+			b_resourceFestActive,
+			b_enableHeroesWhileUpgrading,
+			m_autoTrain = true,
+			b_migratedArmyLoadouts,
+			b_value920,
+			b_feedbackTownHallDestroyed,
+			b_feedbackDestruction25,
+			b_feedbackDestruction50,
+			b_feedbackDestruction75,
+			b_requiredReinforcementsMax;
+
+		private int
+			i_currentVillageType,
+			i_warLayout,
+			i_activeLayout,
+			i_activeLayoutVillage2,
+			i_defensiveLayout,
+			i_unlockedGemLayoutCount,
+			i_homeOwnerLeagueType,
+			i_lastLeagueRank,
+			i_lastAllianceLevel,
+			m_lastSeasonSeen = -1,
+			i_lastSeenNews,
+			i_lastNewsStorySeen,
+			i_waveNumber,
+			i_levelExpansionVersion,
+			i_matchType,
+			i_remainingClockTowerBoostTime,
+			i_remainingBuilderBoostTime,
+			i_levelWidth,
+			i_levelHeight,
+			i_aliveBuildingCount,
+			i_destructibleBuildingCount,
+			i_value736,
+			i_warType,
+			i_maxUnlockedStage,
+			i_currentStage,
+			i_numCapitalUpgrades,
+			i_totalCapitalLoot,
+			i_value944,
+			i_stage,
+			i_nextTownHallBoostLevel,
+			i_lastNameChange,
+			i_creatorExpiration,
+			i_lastAdvisedPrivacy,
+			i_sceneryRandomMode,
+			i_value1392;
+
+		private string
+			s_warTroopRequestMessage,
+			s_troopRequestMessage,
+			m_creatorTag = string.Empty;
 
 		private readonly LogicTime m_time;
 		private LogicGameMode m_gameMode;
@@ -137,96 +227,21 @@ namespace Supercell.Magic.Logic.Level
 		private LogicArrayList<int> m_newShopTraps;
 		private LogicArrayList<int> m_newShopDecos;
 
-
-		private int i_currentVillageType;
-		private int i_warLayout;
-		private int i_activeLayout;
-		private int i_activeLayoutVillage2;
-		private int i_defensiveLayout;
-		private int i_unlockedGemLayoutCount;
-		private int i_homeOwnerLeagueType;
-		private int i_lastLeagueRank;
-		private int i_lastAllianceLevel;
-		private int m_lastSeasonSeen = -1;
-		private int i_lastSeenNews;
-		private int i_lastNewsStorySeen;
-		private int i_waveNumber;
-		private int i_levelExpansionVersion;
-		private int i_matchType;
-		private int i_remainingClockTowerBoostTime;
-		private int i_remainingBuilderBoostTime;
-		private int i_levelWidth;
-		private int i_levelHeight;
 		private LogicJSONArray m_warBuildings;
 		private LogicJSONArray m_warTraps;
 		private LogicArrayList<LogicUnitSlot> m_warCastleUnits;
-		private int i_aliveBuildingCount;
-		private int i_destructibleBuildingCount;
-		private bool b_value456; // the client knows about the shield of this battle
-		private int i_value736; // stars of the best attack before this one in a clan war
-		private int i_warType;
 		private LogicNpcData m_npcData;
-		private int i_maxUnlockedStage;
-		private int i_currentStage;
 		private LogicCapitalDistrictData m_value1296; // the district of the Clan Capital
 		private LogicArrayList<LogicVillageBackgroundData> m_npcReplaySceneries; // per stage: how the village of the trainer looks in a replay
 		private AllianceCapitalInfo m_capitalInfo;
 		private AllianceCapitalHouseInfo m_capitalHouseInfo;
-		private int i_numCapitalUpgrades; // the levels of all buildings and traps of the district
-		private int i_totalCapitalLoot;
-		private bool b_loadState; // The district comes from an earlier attack.
-		private bool b_value472;
-		private int i_value944;
-		private int i_stage;
 		internal int m_lastPlayed;
-		private int i_nextTownHallBoostLevel;
-		private int i_lastNameChange;
-		private int i_creatorExpiration;
-		private int i_lastAdvisedPrivacy;
-		private int i_sceneryRandomMode;
 
-		private bool b_helpOpened;
-		private bool b_warBase;
-		private bool b_editModeShown;
-		private bool b_npcVillage;
-		private bool b_shadow;
-		private bool b_value1216; // an attack with a borrowed army and no clock (attack type 2 of loadDirectAttackState)
 		private LogicTimer m_value1224; // until reinforcements for the borrowed army arrive
-		private bool b_battleStarted;
-		private bool b_battleEndPending;
-		private bool b_value471;
-		private bool b_value666;
-		private bool b_value1184; // the player wants to see the deploy steps
-		private bool b_arrangedWarBase;
-		private bool b_value923; // debug: no unit loses hitpoints and the clock stands still
-		private bool b_lastLeagueShuffle;
-		private bool b_value921;
-		private bool b_value922;
-		private bool b_layoutEditShownErase;
-		private bool b_readyForAttack;
-		private bool b_shopPersonalisation;
-		private bool b_parentalConsent;
-		private bool b_resourceFestActive;
-		private bool b_enableHeroesWhileUpgrading;
-		private bool m_autoTrain = true;
-		private bool b_migratedArmyLoadouts;
 
-		// The home came from a battle snapshot.
-		private bool b_value920;
-
-		private bool b_feedbackTownHallDestroyed;
-		private bool b_feedbackDestruction25;
-		private bool b_feedbackDestruction50;
-		private bool b_feedbackDestruction75;
-
-		private string s_warTroopRequestMessage;
-		private string s_troopRequestMessage;
-		private string m_creatorTag = string.Empty;
 		private readonly int[][] m_areaIndices = new int[2][]; // per tile the number of the area it belongs to; the second one is for units that jump over walls
 
 		private LogicArrayList<LogicDataSlot> m_requiredReinforcements = new LogicArrayList<LogicDataSlot>();
-		private bool b_requiredReinforcementsMax;
-		private int i_value1392;
 
 		public LogicLevel(LogicGameMode gameMode)
 		{
@@ -351,46 +366,34 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public LogicGameMode GetGameMode()
-		{
-			return m_gameMode;
-		}
+		public LogicGameMode GetGameMode() =>
+			m_gameMode;
 
 		/// <summary>The event resource that the attack has taken from the buildings.</summary>
-		public int GetValue1392()
-		{
-			return i_value1392;
-		}
+		public int GetValue1392() =>
+			i_value1392;
 
 		public void SetValue1392(int value)
 		{
 			i_value1392 = value;
 		}
 
-		public LogicCalendar GetCalendar()
-		{
-			return m_gameMode.GetCalendar();
-		}
+		public LogicCalendar GetCalendar() =>
+			m_gameMode.GetCalendar();
 
-		public LogicConfiguration GetLiveGlobalManager()
-		{
-			return m_gameMode.GetConfiguration();
-		}
+		public LogicConfiguration GetLiveGlobalManager() =>
+			m_gameMode.GetConfiguration();
 
-		public LogicGameListener GetGameListener()
-		{
-			return m_gameListener;
-		}
+		public LogicGameListener GetGameListener() =>
+			m_gameListener;
 
 		public void SetGameListener(LogicGameListener listener)
 		{
 			m_gameListener = listener;
 		}
 
-		public bool GetValue923()
-		{
-			return b_value923;
-		}
+		public bool GetValue923() =>
+			b_value923;
 
 		public void SetValue923(bool state)
 		{
@@ -417,10 +420,8 @@ namespace Supercell.Magic.Logic.Level
 			b_value922 = opened;
 		}
 
-		public int GetValue736()
-		{
-			return i_value736;
-		}
+		public int GetValue736() =>
+			i_value736;
 
 		public void SetValue736(int stars)
 		{
@@ -434,34 +435,24 @@ namespace Supercell.Magic.Logic.Level
 			return 0;
 		}
 
-		public LogicReplay GetReplay()
-		{
-			return m_gameMode.GetReplay();
-		}
+		public LogicReplay GetReplay() =>
+			m_gameMode.GetReplay();
 
 		/// <summary>The player can watch an attack with the army of a trainer again.</summary>
-		public bool RecordNpcReplay()
-		{
-			return (i_matchType == 12 || i_matchType == 2) && LogicNpcAvatar.GetTrainerAvatar(m_homeOwnerAvatar) != null;
-		}
+		public bool RecordNpcReplay() =>
+			(i_matchType == 12 || i_matchType == 2) && LogicNpcAvatar.GetTrainerAvatar(m_homeOwnerAvatar) != null;
 
 		/// <summary>v17.360.13 LogicLevel::isNpcReplay (0x100BB4CE0)</summary>
-		public bool IsNpcReplay()
-		{
-			return i_matchType == 2 && GetState() == 5;
-		}
+		public bool IsNpcReplay() =>
+			i_matchType == 2 && GetState() == 5;
 
 		/// <summary>The player is in their own home. v17.360.13 LogicLevel::isInHomeState (0x100BA05A8).</summary>
-		public bool IsInHomeState()
-		{
-			return GetState() == 1 || GetState() == 4 && (m_gameMode.GetVisitType() == 7 || m_gameMode.GetVisitType() == 9);
-		}
+		public bool IsInHomeState() =>
+			GetState() == 1 || GetState() == 4 && (m_gameMode.GetVisitType() == 7 || m_gameMode.GetVisitType() == 9);
 
 		/// <summary>A visitor of the own Clan Capital, who only looks at it. v17.360.13 LogicLevel::isCapitalScout (0x100BA09B4).</summary>
-		public bool IsCapitalScout()
-		{
-			return GetState() == 4 && (m_gameMode.GetVisitType() == 10 || m_gameMode.GetVisitType() == 11);
-		}
+		public bool IsCapitalScout() =>
+			GetState() == 4 && (m_gameMode.GetVisitType() == 10 || m_gameMode.GetVisitType() == 11);
 
 		/// <summary>v17.360.13 LogicLevel::allowLayoutChanges (0x100BBC4A0).</summary>
 		/// <param name="value">Whether the change is allowed on a district that is shown without its layout editor.</param>
@@ -476,10 +467,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The layout that is shown, and the war layout of a war base. v17.360.13 LogicLevel::isActiveLayout (0x100BBC4F0).</summary>
-		public bool IsActiveLayout(int layoutId)
-		{
-			return GetActiveLayout(i_currentVillageType) == layoutId || i_currentVillageType == 0 && m_value1296 == null && b_warBase && i_warLayout == layoutId;
-		}
+		public bool IsActiveLayout(int layoutId) =>
+			GetActiveLayout(i_currentVillageType) == layoutId || i_currentVillageType == 0 && m_value1296 == null && b_warBase && i_warLayout == layoutId;
 
 		/// <summary>The buildings of a special event fight in this battle. v17.360.13 LogicLevel::getAllowSpecialBuildings (0x100BBCDC8).</summary>
 		public bool GetAllowSpecialBuildings()
@@ -506,10 +495,8 @@ namespace Supercell.Magic.Logic.Level
 			m_gameObjectManagers[component.GetParent().GetVillageType()].GetComponentManager().RemoveComponent(component);
 		}
 
-		public int GetMatchType()
-		{
-			return i_matchType;
-		}
+		public int GetMatchType() =>
+			i_matchType;
 
 		public void SetMatchType(int matchType, LogicLong revengeId)
 		{
@@ -526,10 +513,8 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public LogicNpcData GetNpcData()
-		{
-			return m_npcData;
-		}
+		public LogicNpcData GetNpcData() =>
+			m_npcData;
 
 		public void SetNpcData(LogicNpcData data)
 		{
@@ -624,37 +609,25 @@ namespace Supercell.Magic.Logic.Level
 			s_warTroopRequestMessage = message;
 		}
 
-		public int GetRemainingClockTowerBoostTime()
-		{
-			return i_remainingClockTowerBoostTime;
-		}
+		public int GetRemainingClockTowerBoostTime() =>
+			i_remainingClockTowerBoostTime;
 
 		/// <summary>The boost of the builders as it was at the start of the sub tick.</summary>
-		public int GetRemainingBuilderBoostTime()
-		{
-			return i_remainingBuilderBoostTime;
-		}
+		public int GetRemainingBuilderBoostTime() =>
+			i_remainingBuilderBoostTime;
 
-		public int GetRemainingBuilderBoostSeconds()
-		{
-			return m_workerManagers[0].GetBoostTimeRemaining();
-		}
+		public int GetRemainingBuilderBoostSeconds() =>
+			m_workerManagers[0].GetBoostTimeRemaining();
 
-		public int GetWarLayout()
-		{
-			return i_warLayout;
-		}
+		public int GetWarLayout() =>
+			i_warLayout;
 
-		public int GetActiveLayout(int villageType)
-		{
-			return villageType == 0 ? i_activeLayout : i_activeLayoutVillage2;
-		}
+		public int GetActiveLayout(int villageType) =>
+			villageType == 0 ? i_activeLayout : i_activeLayoutVillage2;
 
 		/// <summary>The layout that is in use now. 7 is the one for friendly wars.</summary>
-		public int GetLayoutIndex()
-		{
-			return GetLayoutIndex(i_currentVillageType);
-		}
+		public int GetLayoutIndex() =>
+			GetLayoutIndex(i_currentVillageType);
 
 		public int GetLayoutIndex(int villageType)
 		{
@@ -728,15 +701,11 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>Layouts 8 to 11 are bought with gems.</summary>
-		public bool IsLayoutLocked(int layoutId)
-		{
-			return layoutId < 12 && i_unlockedGemLayoutCount + 8 <= layoutId;
-		}
+		public bool IsLayoutLocked(int layoutId) =>
+			layoutId < 12 && i_unlockedGemLayoutCount + 8 <= layoutId;
 
-		public int GetUnlockedGemLayoutCount()
-		{
-			return i_unlockedGemLayoutCount;
-		}
+		public int GetUnlockedGemLayoutCount() =>
+			i_unlockedGemLayoutCount;
 
 		public void NewLayoutBought()
 		{
@@ -749,25 +718,19 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The layout the builder base defends with; the same as the active one unless the player chose another.</summary>
-		public int GetDefensiveLayout()
-		{
-			return i_defensiveLayout;
-		}
+		public int GetDefensiveLayout() =>
+			i_defensiveLayout;
 
 		public void SetDefensiveLayout(int layout)
 		{
 			i_defensiveLayout = layout;
 		}
 
-		public int GetLayoutCooldownEditTicks(int index)
-		{
-			return GetLiveGlobalManager().IsDynamicFeatureFlagOn("SkipCooldownCheckForFC") ? 0 : m_layoutCooldown[index];
-		}
+		public int GetLayoutCooldownEditTicks(int index) =>
+			GetLiveGlobalManager().IsDynamicFeatureFlagOn("SkipCooldownCheckForFC") ? 0 : m_layoutCooldown[index];
 
-		public int GetLayoutState(int idx, int villageType)
-		{
-			return villageType != 1 ? m_layoutState[idx] : m_layoutStateVillage2[idx];
-		}
+		public int GetLayoutState(int idx, int villageType) =>
+			villageType != 1 ? m_layoutState[idx] : m_layoutStateVillage2[idx];
 
 		public void SetLayoutState(int layoutId, int villageType, int state)
 		{
@@ -1104,10 +1067,8 @@ namespace Supercell.Magic.Logic.Level
 			return 0;
 		}
 
-		public LogicArrayList<LogicDataSlot> GetUnplacedBuildings()
-		{
-			return m_unplacedBuildings;
-		}
+		public LogicArrayList<LogicDataSlot> GetUnplacedBuildings() =>
+			m_unplacedBuildings;
 
 		public int GetUnplacedBuildingCountPerData(LogicData data)
 		{
@@ -1216,10 +1177,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>v17.360.13 LogicLevel::getLegacyStoredDecorationCount (0x100BB2EF8)</summary>
-		public int GetLegacyStoredDecorationCount(LogicDecoData data)
-		{
-			return m_storedDecos.TryGetValue(data.GetInstanceID(), out int count) ? count : 0;
-		}
+		public int GetLegacyStoredDecorationCount(LogicDecoData data) =>
+			m_storedDecos.TryGetValue(data.GetInstanceID(), out int count) ? count : 0;
 
 		/// <summary>v17.360.13 LogicLevel::moveAllDecosToLegacyStorage (0x100BB4B50)</summary>
 		public void MoveAllDecosToLegacyStorage()
@@ -1236,60 +1195,38 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public LogicOfferManager GetOfferManager()
-		{
-			return m_offerManager;
-		}
+		public LogicOfferManager GetOfferManager() =>
+			m_offerManager;
 
-		public bool GetValue920()
-		{
-			return b_value920;
-		}
+		public bool GetValue920() =>
+			b_value920;
 
-		public LogicAllianceGamesManager GetAllianceGamesManager()
-		{
-			return m_allianceGamesManager;
-		}
+		public LogicAllianceGamesManager GetAllianceGamesManager() =>
+			m_allianceGamesManager;
 
-		public LogicTraderManager GetTraderManager()
-		{
-			return m_traderManager;
-		}
+		public LogicTraderManager GetTraderManager() =>
+			m_traderManager;
 
-		public LogicProgressTrackEventManager GetProgressTrackEventManager()
-		{
-			return m_progressTrackEventManager;
-		}
+		public LogicProgressTrackEventManager GetProgressTrackEventManager() =>
+			m_progressTrackEventManager;
 
-		public LogicStreakEventManager GetStreakEventManager()
-		{
-			return m_streakEventManager;
-		}
+		public LogicStreakEventManager GetStreakEventManager() =>
+			m_streakEventManager;
 
-		public LogicBattlePassManager GetBattlePassManager()
-		{
-			return m_battlePassManager;
-		}
+		public LogicBattlePassManager GetBattlePassManager() =>
+			m_battlePassManager;
 
-		public LogicSeasonalDefenseManager GetSeasonalDefenseManager()
-		{
-			return m_seasonalDefenseManager;
-		}
+		public LogicSeasonalDefenseManager GetSeasonalDefenseManager() =>
+			m_seasonalDefenseManager;
 
-		public LogicMiniLevelManager GetMiniLevelManager()
-		{
-			return m_miniLevelManager;
-		}
+		public LogicMiniLevelManager GetMiniLevelManager() =>
+			m_miniLevelManager;
 
-		public int GetWidth()
-		{
-			return i_levelWidth;
-		}
+		public int GetWidth() =>
+			i_levelWidth;
 
-		public int GetHeight()
-		{
-			return i_levelHeight;
-		}
+		public int GetHeight() =>
+			i_levelHeight;
 
 		public int GetWidthInTiles(int villageType)
 		{
@@ -1312,25 +1249,19 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>Whether the home was saved before the Builder Base had stages.</summary>
-		public bool IsBeforeBuilderBaseStages()
-		{
-			return !b_npcVillage && i_levelExpansionVersion < LogicLevel.LEVEL_EXPANSION_VERSION;
-		}
+		public bool IsBeforeBuilderBaseStages() =>
+			!b_npcVillage && i_levelExpansionVersion < LogicLevel.LEVEL_EXPANSION_VERSION;
 
-		public int GetLevelExpansionVersion()
-		{
-			return i_levelExpansionVersion;
-		}
+		public int GetLevelExpansionVersion() =>
+			i_levelExpansionVersion;
 
 		public void SetLevelExpansionVersion(int version)
 		{
 			i_levelExpansionVersion = version;
 		}
 
-		public bool GetBattleEndPending()
-		{
-			return b_battleEndPending;
-		}
+		public bool GetBattleEndPending() =>
+			b_battleEndPending;
 
 		/// <param name="byPlayer">no further stage follows, even after a complete destruction</param>
 		public void EndBattle(bool byPlayer)
@@ -1349,10 +1280,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The battle is won with the help of deploy steps and the player still has to say how to go on.</summary>
-		public bool GetValue471()
-		{
-			return b_value471;
-		}
+		public bool GetValue471() =>
+			b_value471;
 
 		public void EndNpcTutorial()
 		{
@@ -1364,15 +1293,11 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public bool GetValue666()
-		{
-			return b_value666;
-		}
+		public bool GetValue666() =>
+			b_value666;
 
-		public int GetVillageType()
-		{
-			return i_currentVillageType;
-		}
+		public int GetVillageType() =>
+			i_currentVillageType;
 
 		public void SetCurrentVillageType(int villageType)
 		{
@@ -1395,15 +1320,11 @@ namespace Supercell.Magic.Logic.Level
 			m_gameObjectManagers[villageType].SetVillageVisible(true);
 		}
 
-		public string GetArmyName(int armyId)
-		{
-			return m_armyNames[armyId];
-		}
+		public string GetArmyName(int armyId) =>
+			m_armyNames[armyId];
 
-		public LogicArrayList<LogicDataSlot> GetArmyPreset(int id)
-		{
-			return m_armyPresets[id];
-		}
+		public LogicArrayList<LogicDataSlot> GetArmyPreset(int id) =>
+			m_armyPresets[id];
 
 		public void SetArmyPreset(int id, LogicArrayList<LogicDataSlot> slots)
 		{
@@ -1451,20 +1372,14 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public LogicArmyLoadout GetActiveArmyLoadout()
-		{
-			return m_activeArmyLoadout;
-		}
+		public LogicArmyLoadout GetActiveArmyLoadout() =>
+			m_activeArmyLoadout;
 
-		public LogicArmyLoadout GetFriendlyArmyLoadout()
-		{
-			return m_friendlyArmyLoadout;
-		}
+		public LogicArmyLoadout GetFriendlyArmyLoadout() =>
+			m_friendlyArmyLoadout;
 
-		public LogicArrayList<LogicArmyLoadout> GetSavedArmyLoadouts()
-		{
-			return m_savedArmyLoadouts;
-		}
+		public LogicArrayList<LogicArmyLoadout> GetSavedArmyLoadouts() =>
+			m_savedArmyLoadouts;
 
 		/// <summary>Takes over the units and heroes of the loadout. The clan castle can keep what it had.</summary>
 		public void SetActiveArmyLoadout(LogicArmyLoadout loadout, bool keepClanCastle)
@@ -2437,86 +2352,54 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public LogicUpgradeTaskManager GetUpgradeTaskManager()
-		{
-			return m_upgradeTaskManager;
-		}
+		public LogicUpgradeTaskManager GetUpgradeTaskManager() =>
+			m_upgradeTaskManager;
 
-		public LogicForge GetForge()
-		{
-			return m_forge;
-		}
+		public LogicForge GetForge() =>
+			m_forge;
 
-		public LogicVillagerApprenticeManager GetVillagerApprenticeManager()
-		{
-			return m_villagerApprenticeManager;
-		}
+		public LogicVillagerApprenticeManager GetVillagerApprenticeManager() =>
+			m_villagerApprenticeManager;
 
-		public LogicLastSeenManager GetLastSeenManager()
-		{
-			return m_lastSeenManager;
-		}
+		public LogicLastSeenManager GetLastSeenManager() =>
+			m_lastSeenManager;
 
-		public LogicEventRewardTrackManager GetEventRewardTrackManager()
-		{
-			return m_eventRewardTrackManager;
-		}
+		public LogicEventRewardTrackManager GetEventRewardTrackManager() =>
+			m_eventRewardTrackManager;
 
-		public LogicLastEventIdStore GetLastEventIdStore()
-		{
-			return m_lastEventIdStore;
-		}
+		public LogicLastEventIdStore GetLastEventIdStore() =>
+			m_lastEventIdStore;
 
-		public int GetLastPlayed()
-		{
-			return m_lastPlayed;
-		}
+		public int GetLastPlayed() =>
+			m_lastPlayed;
 
-		public LogicReengagementManager GetReengagementManager()
-		{
-			return m_reengagementManager;
-		}
+		public LogicReengagementManager GetReengagementManager() =>
+			m_reengagementManager;
 
-		public LogicDailyLoginManager GetDailyLoginManager()
-		{
-			return m_dailyLoginManager;
-		}
+		public LogicDailyLoginManager GetDailyLoginManager() =>
+			m_dailyLoginManager;
 
-		public LogicRewardBoxManager GetRewardBoxManager()
-		{
-			return m_rewardBoxManager;
-		}
+		public LogicRewardBoxManager GetRewardBoxManager() =>
+			m_rewardBoxManager;
 
-		public LogicIntermediateStorageManager GetIntermediateStorageManager()
-		{
-			return m_intermediateStorageManager;
-		}
+		public LogicIntermediateStorageManager GetIntermediateStorageManager() =>
+			m_intermediateStorageManager;
 
-		public LogicConsumableManager GetConsumableManager()
-		{
-			return m_consumableManager;
-		}
+		public LogicConsumableManager GetConsumableManager() =>
+			m_consumableManager;
 
-		public LogicSuperLicencesManager GetSuperLicencesManager()
-		{
-			return m_superLicencesManager;
-		}
+		public LogicSuperLicencesManager GetSuperLicencesManager() =>
+			m_superLicencesManager;
 
-		public bool GetArrangedWar()
-		{
-			return i_warType == 1;
-		}
+		public bool GetArrangedWar() =>
+			i_warType == 1;
 
-		public int GetWarType()
-		{
-			return i_warType;
-		}
+		public int GetWarType() =>
+			i_warType;
 
 		/// <summary>The home has a layout for friendly wars.</summary>
-		public bool GetArrangedWarBase()
-		{
-			return b_arrangedWarBase;
-		}
+		public bool GetArrangedWarBase() =>
+			b_arrangedWarBase;
 
 		public void SetArrangedWarBase(bool value)
 		{
@@ -2583,20 +2466,14 @@ namespace Supercell.Magic.Logic.Level
 			gameObjectManager.RemoveGameObject(gameObject);
 		}
 
-		public LogicJSONArray GetWarBuildings()
-		{
-			return m_warBuildings;
-		}
+		public LogicJSONArray GetWarBuildings() =>
+			m_warBuildings;
 
-		public LogicJSONArray GetWarTraps()
-		{
-			return m_warTraps;
-		}
+		public LogicJSONArray GetWarTraps() =>
+			m_warTraps;
 
-		public LogicArrayList<LogicUnitSlot> GetWarCastleUnits()
-		{
-			return m_warCastleUnits;
-		}
+		public LogicArrayList<LogicUnitSlot> GetWarCastleUnits() =>
+			m_warCastleUnits;
 
 		public void SetWarBuildings(LogicJSONArray buildingArray)
 		{
@@ -2713,10 +2590,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>v17.360.13 LogicLevel::isNpcUnlockSeen (0x100BB2C90)</summary>
-		public bool IsNpcUnlockSeen(LogicNpcData data)
-		{
-			return data.GetNpcType() != LogicNpcData.TYPE_TUTORIAL || m_npcMapsSeen.Get(data.GetInstanceID());
-		}
+		public bool IsNpcUnlockSeen(LogicNpcData data) =>
+			data.GetNpcType() != LogicNpcData.TYPE_TUTORIAL || m_npcMapsSeen.Get(data.GetInstanceID());
 
 		/// <summary>v17.360.13 LogicLevel::setSupportedCreator (0x100BB4B24)</summary>
 		public void SetSupportedCreator(string tag, int expiration)
@@ -2726,10 +2601,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>v17.360.13 LogicLevel::hasCurrentSupportedCreator (0x100BB4AD4)</summary>
-		public bool HasCurrentSupportedCreator()
-		{
-			return m_gameMode.GetCurrentTime() < i_creatorExpiration && m_creatorTag.Length != 0;
-		}
+		public bool HasCurrentSupportedCreator() =>
+			m_gameMode.GetCurrentTime() < i_creatorExpiration && m_creatorTag.Length != 0;
 
 		/// <summary>Remembers an upgrade that finished while the owner was not in the village. v17.360.13 LogicLevel::upgradeCompleted (0x100BBBE78).</summary>
 		public void UpgradeCompleted(LogicData data, int upgradeLevel, bool force)
@@ -2767,10 +2640,8 @@ namespace Supercell.Magic.Logic.Level
 			m_skins.Clear();
 		}
 
-		public bool GetValue1216()
-		{
-			return b_value1216;
-		}
+		public bool GetValue1216() =>
+			b_value1216;
 
 		public void SetValue1216(bool value)
 		{
@@ -2778,65 +2649,45 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The seconds that the data of a goblin village gives for the attack, 0 for any other village.</summary>
-		public int GetNpcLevelAttackTime()
-		{
-			return m_homeOwnerAvatar.IsNpcAvatar() ? ((LogicNpcAvatar)m_homeOwnerAvatar).GetNpcData().GetAttackTimeSeconds() : 0;
-		}
+		public int GetNpcLevelAttackTime() =>
+			m_homeOwnerAvatar.IsNpcAvatar() ? ((LogicNpcAvatar)m_homeOwnerAvatar).GetNpcData().GetAttackTimeSeconds() : 0;
 
 		public void SetArmyPresetName(int armyId, string name)
 		{
 			m_armyNames[armyId] = string.Concat(name.EnumerateRunes().Take(16));
 		}
 
-		public bool IsReadyForAttack()
-		{
-			return b_readyForAttack;
-		}
+		public bool IsReadyForAttack() =>
+			b_readyForAttack;
 
 		public void SetReadyForAttack(bool ready)
 		{
 			b_readyForAttack = ready;
 		}
 
-		public LogicBattleLog GetBattleLog()
-		{
-			return m_battleLog;
-		}
+		public LogicBattleLog GetBattleLog() =>
+			m_battleLog;
 
-		public LogicTime GetLogicTime()
-		{
-			return m_time;
-		}
+		public LogicTime GetLogicTime() =>
+			m_time;
 
-		public LogicRect GetPlayArea()
-		{
-			return m_playArea;
-		}
+		public LogicRect GetPlayArea() =>
+			m_playArea;
 
-		public LogicAchievementManager GetAchievementManager()
-		{
-			return m_achievementManager;
-		}
+		public LogicAchievementManager GetAchievementManager() =>
+			m_achievementManager;
 
-		public LogicActionsTracker GetActionsTracker()
-		{
-			return m_actionsTracker;
-		}
+		public LogicActionsTracker GetActionsTracker() =>
+			m_actionsTracker;
 
-		public LogicTaskManager GetTaskManager()
-		{
-			return m_taskManager;
-		}
+		public LogicTaskManager GetTaskManager() =>
+			m_taskManager;
 
-		public LogicMissionManager GetMissionManager()
-		{
-			return m_missionManager;
-		}
+		public LogicMissionManager GetMissionManager() =>
+			m_missionManager;
 
-		public LogicWorkerManager GetWorkerManagerById(int index)
-		{
-			return m_workerManagers[index];
-		}
+		public LogicWorkerManager GetWorkerManagerById(int index) =>
+			m_workerManagers[index];
 
 		/// <summary>The master builder of the Builder Base does the gear ups of the village. v17.360.13 LogicLevel::allocateGearUpWorker (0x100BA2578).</summary>
 		public void AllocateGearUpWorker(LogicGameObject gameObject)
@@ -2850,46 +2701,30 @@ namespace Supercell.Magic.Logic.Level
 			m_workerManagers[1].DeallocateWorker(gameObject);
 		}
 
-		public LogicGameObjectManager GetGameObjectManager()
-		{
-			return m_gameObjectManagers[i_currentVillageType];
-		}
+		public LogicGameObjectManager GetGameObjectManager() =>
+			m_gameObjectManagers[i_currentVillageType];
 
-		public LogicGameObjectManager GetGameObjectManagerAt(int index)
-		{
-			return m_gameObjectManagers[index];
-		}
+		public LogicGameObjectManager GetGameObjectManagerAt(int index) =>
+			m_gameObjectManagers[index];
 
-		public LogicComponentManager GetComponentManager()
-		{
-			return m_gameObjectManagers[i_currentVillageType].GetComponentManager();
-		}
+		public LogicComponentManager GetComponentManager() =>
+			m_gameObjectManagers[i_currentVillageType].GetComponentManager();
 
-		public LogicComponentManager GetComponentManagerById(int villageType)
-		{
-			return m_gameObjectManagers[villageType].GetComponentManager();
-		}
+		public LogicComponentManager GetComponentManagerById(int villageType) =>
+			m_gameObjectManagers[villageType].GetComponentManager();
 
-		public LogicCooldownManager GetCooldownManager()
-		{
-			return m_cooldownManager;
-		}
+		public LogicCooldownManager GetCooldownManager() =>
+			m_cooldownManager;
 
 		/// <summary>The map battles and commands play on. Only the first Builder Base stage is simulated.</summary>
-		public bool GetAllowDirectHeroControls()
-		{
-			return m_homeOwnerAvatar != null && m_homeOwnerAvatar.GetAllowDirectHeroControlWhenAttacked();
-		}
+		public bool GetAllowDirectHeroControls() =>
+			m_homeOwnerAvatar != null && m_homeOwnerAvatar.GetAllowDirectHeroControlWhenAttacked();
 
-		public LogicTileMap GetTileMap()
-		{
-			return m_tileMaps[0];
-		}
+		public LogicTileMap GetTileMap() =>
+			m_tileMaps[0];
 
-		public LogicTileMap GetTileMap(int stage)
-		{
-			return m_tileMaps[stage];
-		}
+		public LogicTileMap GetTileMap(int stage) =>
+			m_tileMaps[stage];
 
 		public LogicClientAvatar GetPlayerAvatar()
 		{
@@ -2901,20 +2736,14 @@ namespace Supercell.Magic.Logic.Level
 			return (LogicClientAvatar)m_homeOwnerAvatar;
 		}
 
-		public int GetHomeOwnerStoreGroup()
-		{
-			return m_homeOwnerAvatar is LogicClientAvatar homeOwnerAvatar ? homeOwnerAvatar.GetStoreGroup() : 100;
-		}
+		public int GetHomeOwnerStoreGroup() =>
+			m_homeOwnerAvatar is LogicClientAvatar homeOwnerAvatar ? homeOwnerAvatar.GetStoreGroup() : 100;
 
-		public LogicAvatar GetHomeOwnerAvatar()
-		{
-			return m_homeOwnerAvatar;
-		}
+		public LogicAvatar GetHomeOwnerAvatar() =>
+			m_homeOwnerAvatar;
 
-		public LogicAvatarChangeListener GetHomeOwnerAvatarChangeListener()
-		{
-			return m_homeOwnerAvatar.GetChangeListener();
-		}
+		public LogicAvatarChangeListener GetHomeOwnerAvatarChangeListener() =>
+			m_homeOwnerAvatar.GetChangeListener();
 
 		/// <summary>In a battle, the league that the owner had at its start.</summary>
 		public int GetHomeOwnerLeagueType()
@@ -2927,15 +2756,11 @@ namespace Supercell.Magic.Logic.Level
 			return i_homeOwnerLeagueType;
 		}
 
-		public LogicAvatar GetVisitorAvatar()
-		{
-			return m_visitorAvatar;
-		}
+		public LogicAvatar GetVisitorAvatar() =>
+			m_visitorAvatar;
 
-		public LogicClientHome GetHome()
-		{
-			return m_home;
-		}
+		public LogicClientHome GetHome() =>
+			m_home;
 
 		public void SetHome(LogicClientHome home, bool replay, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar)
 		{
@@ -3954,10 +3779,8 @@ namespace Supercell.Magic.Logic.Level
 			return usedBackgrounds;
 		}
 
-		private static LogicJSONNumber CreateBackgroundNumber(LogicVillageBackgroundData data, int homeType)
-		{
-			return new LogicJSONNumber(data != null && (data.IsEnableByCalendar() || data.GetHomeType() == homeType) ? data.GetGlobalID() : 0);
-		}
+		private static LogicJSONNumber CreateBackgroundNumber(LogicVillageBackgroundData data, int homeType) =>
+			new LogicJSONNumber(data != null && (data.IsEnableByCalendar() || data.GetHomeType() == homeType) ? data.GetGlobalID() : 0);
 
 		private static void SaveOwnedData(LogicJSONObject jsonObject, string key, LogicArrayList<LogicData> datas)
 		{
@@ -4191,40 +4014,32 @@ namespace Supercell.Magic.Logic.Level
 			i_lastAllianceLevel = value;
 		}
 
-		public int GetLastNewsStorySeen()
-		{
-			return i_lastNewsStorySeen;
-		}
+		public int GetLastNewsStorySeen() =>
+			i_lastNewsStorySeen;
 
 		public void SetLastNewsStorySeen(int value)
 		{
 			i_lastNewsStorySeen = value;
 		}
 
-		public int GetLastSeasonSeen()
-		{
-			return m_lastSeasonSeen;
-		}
+		public int GetLastSeasonSeen() =>
+			m_lastSeasonSeen;
 
 		public void SetLastSeenSeason(int value)
 		{
 			m_lastSeasonSeen = value;
 		}
 
-		public int GetLastLeagueRank()
-		{
-			return i_lastLeagueRank;
-		}
+		public int GetLastLeagueRank() =>
+			i_lastLeagueRank;
 
 		public void SetLastSeenLeague(int value)
 		{
 			i_lastLeagueRank = value;
 		}
 
-		public bool IsLastLeagueShuffle()
-		{
-			return b_lastLeagueShuffle;
-		}
+		public bool IsLastLeagueShuffle() =>
+			b_lastLeagueShuffle;
 
 		public void SetLeagueShuffleInfoPending(bool state)
 		{
@@ -4801,31 +4616,23 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>A real attack on the home of another player: a matched one, a revenge, or one in the Legend League.</summary>
-		public bool IsHomePvpBattle()
-		{
-			return i_matchType == 1 || i_matchType == 4 || i_matchType == 10;
-		}
+		public bool IsHomePvpBattle() =>
+			i_matchType == 1 || i_matchType == 4 || i_matchType == 10;
 
 		/// <summary>A versus battle in the Builder Base that is no friendly one.</summary>
-		public bool IsBuilderPvpBattle()
-		{
-			return i_matchType == 8 && !m_gameMode.GetValue116();
-		}
+		public bool IsBuilderPvpBattle() =>
+			i_matchType == 8 && !m_gameMode.GetValue116();
 
-		public bool IsWarBase()
-		{
-			return b_warBase;
-		}
+		public bool IsWarBase() =>
+			b_warBase;
 
 		public void SetWarBase(bool enabled)
 		{
 			b_warBase = enabled;
 		}
 
-		public bool IsNpcVillage()
-		{
-			return b_npcVillage;
-		}
+		public bool IsNpcVillage() =>
+			b_npcVillage;
 
 		public void SetNpcVillage(bool enabled)
 		{
@@ -4967,17 +4774,12 @@ namespace Supercell.Magic.Logic.Level
 			return false;
 		}
 
-		public int GetPurchasedBuildingCountPerData(LogicData data, int villageType)
-		{
-			return m_gameObjectManagers[villageType].GetGameObjectCountByData(data) + GetUnplacedBuildingCountPerData(data) +
-				   GetMergedBuildingsCountPerData(data, villageType);
-		}
+		public int GetPurchasedBuildingCountPerData(LogicData data, int villageType) =>
+			m_gameObjectManagers[villageType].GetGameObjectCountByData(data) + GetUnplacedBuildingCountPerData(data) + GetMergedBuildingsCountPerData(data, villageType);
 
 		/// <summary>v17.360.13 LogicLevel::getPurchasedDecoCountPerData (0x100B9FB98)</summary>
-		public int GetPurchasedDecoCountPerData(LogicDecoData data, int villageType)
-		{
-			return GetPurchasedBuildingCountPerData(data, villageType);
-		}
+		public int GetPurchasedDecoCountPerData(LogicDecoData data, int villageType) =>
+			GetPurchasedBuildingCountPerData(data, villageType);
 
 		public int GetMergedBuildingsCountPerData(LogicData data, int villageType)
 		{
@@ -5023,10 +4825,8 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public bool HasSkin(LogicSkinData data)
-		{
-			return data != null && (data.IsDefaultSkin() || m_skins.IndexOf(data) != -1);
-		}
+		public bool HasSkin(LogicSkinData data) =>
+			data != null && (data.IsDefaultSkin() || m_skins.IndexOf(data) != -1);
 
 		/// <summary>Takes a skin away. Who wears it gets the default skin back.</summary>
 		public bool RemoveSkin(LogicSkinData data)
@@ -5061,10 +4861,8 @@ namespace Supercell.Magic.Logic.Level
 			m_selectedRandomSkinModes[data.GetGlobalID()] = enabled ? 1 : 0;
 		}
 
-		public bool GetSelectRandomSkinsMode(LogicCharacterData data)
-		{
-			return m_selectedRandomSkinModes.TryGetValue(data.GetGlobalID(), out int mode) && mode != 0;
-		}
+		public bool GetSelectRandomSkinsMode(LogicCharacterData data) =>
+			m_selectedRandomSkinModes.TryGetValue(data.GetGlobalID(), out int mode) && mode != 0;
 
 		public void AddSelectedSkin(LogicSkinData data)
 		{
@@ -5270,11 +5068,8 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public bool GetSelectedBackgroundRandomMode(int homeType)
-		{
-			return homeType >= LogicVillageBackgroundData.HOME_TYPE_HOME && homeType <= LogicVillageBackgroundData.HOME_TYPE_CAPITAL &&
-				   (i_sceneryRandomMode & 1 << homeType) != 0;
-		}
+		public bool GetSelectedBackgroundRandomMode(int homeType) =>
+			homeType >= LogicVillageBackgroundData.HOME_TYPE_HOME && homeType <= LogicVillageBackgroundData.HOME_TYPE_CAPITAL && (i_sceneryRandomMode & 1 << homeType) != 0;
 
 		public void AddSelectedRandomBackground(LogicVillageBackgroundData data)
 		{
@@ -5481,28 +5276,20 @@ namespace Supercell.Magic.Logic.Level
 			m_battleLog.SetTacticalViewTime(tacticalViewTime);
 		}
 
-		public bool IsStageUnlocked(int villageType, int stage)
-		{
-			return stage >= 0 && stage <= GetMaxUnlockedStage(villageType);
-		}
+		public bool IsStageUnlocked(int villageType, int stage) =>
+			stage >= 0 && stage <= GetMaxUnlockedStage(villageType);
 
 		/// <summary>The last open stage. Only the Builder Base has more than one.</summary>
-		public int GetMaxUnlockedStage(int villageType)
-		{
-			return villageType == 1 ? i_maxUnlockedStage : 0;
-		}
+		public int GetMaxUnlockedStage(int villageType) =>
+			villageType == 1 ? i_maxUnlockedStage : 0;
 
 		/// <summary>The Builder Base stage of the battle.</summary>
-		public int GetStage()
-		{
-			return i_stage;
-		}
+		public int GetStage() =>
+			i_stage;
 
 		/// <summary>The Builder Base stage that the player looks at.</summary>
-		public int GetCurrentStage()
-		{
-			return i_currentStage;
-		}
+		public int GetCurrentStage() =>
+			i_currentStage;
 
 		public void SetCurrentStage(int stage)
 		{
@@ -5511,10 +5298,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The stage that the player returns to when they enter the Builder Base again.</summary>
-		public int GetValue944()
-		{
-			return i_value944;
-		}
+		public int GetValue944() =>
+			i_value944;
 
 		public void SetValue944(int stage)
 		{
@@ -5715,10 +5500,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>v17.360.13 LogicLevel::isAnyAttackerHeroPlaced (0x100BA26A4)</summary>
-		public bool IsAnyAttackerHeroPlaced()
-		{
-			return m_placedHeroData != null && m_placedHeroData.Size() > 0;
-		}
+		public bool IsAnyAttackerHeroPlaced() =>
+			m_placedHeroData != null && m_placedHeroData.Size() > 0;
 
 		/// <summary>v17.360.13 LogicLevel::hasAliveAttackers (0x100BA258C)</summary>
 		public bool HasAliveAttackers()
@@ -6457,15 +6240,11 @@ namespace Supercell.Magic.Logic.Level
 			m_levelJSON = null;
 		}
 
-		private static string GetTextWithoutNullCharacter(LogicJSONString text)
-		{
-			return text.GetStringValue().Contains('\0') ? string.Empty : text.GetStringValue();
-		}
+		private static string GetTextWithoutNullCharacter(LogicJSONString text) =>
+			text.GetStringValue().Contains('\0') ? string.Empty : text.GetStringValue();
 
-		public LogicArrayList<int> GetClaimedAnniversaryRewards()
-		{
-			return m_anniversaryRewards;
-		}
+		public LogicArrayList<int> GetClaimedAnniversaryRewards() =>
+			m_anniversaryRewards;
 
 		public void TrackClaimedAnniversaryReward(int rewardIndex)
 		{
@@ -6678,7 +6457,6 @@ namespace Supercell.Magic.Logic.Level
 
 			return heroBases.Size() != 0;
 		}
-
 
 		private void LoadingFinishedForArmyLoadouts()
 		{
@@ -7102,10 +6880,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The same for every hero. v17.360.13 LogicLevel::canHeroBeUsedWhileUpgrading (0x100BBCC8C).</summary>
-		public bool CanHeroBeUsedWhileUpgrading(LogicHeroData data)
-		{
-			return b_enableHeroesWhileUpgrading;
-		}
+		public bool CanHeroBeUsedWhileUpgrading(LogicHeroData data) =>
+			b_enableHeroesWhileUpgrading;
 
 		/// <summary>v17.360.13 LogicLevel::refreshHeroStates (0x100BBCC94).</summary>
 		public void RefreshHeroStates()
@@ -7344,10 +7120,8 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		public bool GetValue456()
-		{
-			return b_value456;
-		}
+		public bool GetValue456() =>
+			b_value456;
 
 		/// <summary>
 		///     Counts the destruction and ends the battle when nothing is left to fight with. v17.360.13 LogicLevel::updateBattleStatus (0x100BA26C4).
@@ -7707,30 +7481,24 @@ namespace Supercell.Magic.Logic.Level
 			m_revengeId = null;
 		}
 
-		public bool GetShopPersonalisation()
-		{
-			return b_shopPersonalisation;
-		}
+		public bool GetShopPersonalisation() =>
+			b_shopPersonalisation;
 
 		public void SetShopPersonalisation(bool value)
 		{
 			b_shopPersonalisation = value;
 		}
 
-		public bool GetParentalConsent()
-		{
-			return b_parentalConsent;
-		}
+		public bool GetParentalConsent() =>
+			b_parentalConsent;
 
 		public void SetParentalConsent(bool value)
 		{
 			b_parentalConsent = value;
 		}
 
-		public int GetLastAdvisedPrivacy()
-		{
-			return i_lastAdvisedPrivacy;
-		}
+		public int GetLastAdvisedPrivacy() =>
+			i_lastAdvisedPrivacy;
 
 		public void SetLastAdvisedPrivacy(int value)
 		{
@@ -7738,15 +7506,11 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The district of the Clan Capital that this level shows, or null.</summary>
-		public LogicCapitalDistrictData GetValue1296()
-		{
-			return m_value1296;
-		}
+		public LogicCapitalDistrictData GetValue1296() =>
+			m_value1296;
 
-		public AllianceCapitalInfo GetCapitalInfo()
-		{
-			return m_capitalInfo;
-		}
+		public AllianceCapitalInfo GetCapitalInfo() =>
+			m_capitalInfo;
 
 		/// <summary>Takes over the Clan Capital that the context brings. v17.360.13 LogicLevel::applyContext (0x100BBC068).</summary>
 		public void ApplyContext(CapitalLoadingContext context)
@@ -7870,10 +7634,8 @@ namespace Supercell.Magic.Logic.Level
 		}
 
 		/// <summary>The parts of the house of a member, null without a house. v17.360.13 LogicLevel::getBuildingCustomization (0x100BBCAF4).</summary>
-		public LogicArrayList<LogicBuildingPartData> GetBuildingCustomization(LogicLong avatarId)
-		{
-			return GetCapitalHouseByAvatar(avatarId)?.GetBuildingCustomizeComponent()?.GetParts();
-		}
+		public LogicArrayList<LogicBuildingPartData> GetBuildingCustomization(LogicLong avatarId) =>
+			GetCapitalHouseByAvatar(avatarId)?.GetBuildingCustomizeComponent()?.GetParts();
 
 		/// <summary>
 		///     Counts the levels of the finished buildings and traps, the walls as one building, and what the buildings are worth in a raid.
@@ -8041,20 +7803,16 @@ namespace Supercell.Magic.Logic.Level
 			return true;
 		}
 
-		public int GetNextTownHallBoostLevel()
-		{
-			return i_nextTownHallBoostLevel;
-		}
+		public int GetNextTownHallBoostLevel() =>
+			i_nextTownHallBoostLevel;
 
 		public void SetNextTownHallBoostLevel(int value)
 		{
 			i_nextTownHallBoostLevel = value;
 		}
 
-		public int GetLastNameChange()
-		{
-			return i_lastNameChange;
-		}
+		public int GetLastNameChange() =>
+			i_lastNameChange;
 
 		public void SetLastNameChange(int value)
 		{
@@ -8066,15 +7824,11 @@ namespace Supercell.Magic.Logic.Level
 			m_time.IncreaseTick();
 		}
 
-		public int GetPlayAreaMinX(int villageType)
-		{
-			return b_npcVillage || m_value1296 != null ? m_playArea.GetStartX() : 3;
-		}
+		public int GetPlayAreaMinX(int villageType) =>
+			b_npcVillage || m_value1296 != null ? m_playArea.GetStartX() : 3;
 
-		public int GetPlayAreaMinY(int villageType)
-		{
-			return b_npcVillage || m_value1296 != null ? m_playArea.GetStartY() : 3;
-		}
+		public int GetPlayAreaMinY(int villageType) =>
+			b_npcVillage || m_value1296 != null ? m_playArea.GetStartY() : 3;
 
 		public int GetPlayAreaWidth(int villageType)
 		{

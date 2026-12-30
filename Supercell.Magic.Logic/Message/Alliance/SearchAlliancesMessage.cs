@@ -11,23 +11,29 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 13316;
 
-		private string s_searchString;
-		private int i_desiredWarFrequencyType;
+		private bool
+			b_findOnlyJoinableClans,
+			b_findOnlyFamilyFriendlyClans;
+
+		private int
+			i_desiredWarFrequencyType,
+			i_minMembers,
+			i_maxMembers,
+			i_minTrophies,
+			i_minTrophiesV2,
+			i_value192,
+			i_value196,
+			i_value200,
+			i_minTownHallLevel,
+			i_minLevel;
+
+		private string
+			s_searchString,
+			s_value208;
+
 		private LogicData m_desiredRegion;
-		private int i_minMembers;
-		private int i_maxMembers;
-		private int i_minTrophies;
-		private int i_minTrophiesV2;
-		private bool b_findOnlyJoinableClans;
-		private int i_value192;
-		private int i_value196;
-		private int i_value200;
-		private int i_minTownHallLevel;
-		private int i_minLevel;
-		private string s_value208;
 		private LogicArrayList<LogicLong> m_value224;
 		private LogicArrayList<LogicData> m_tagList;
-		private bool b_findOnlyFamilyFriendlyClans;
 
 		public SearchAlliancesMessage() : this(0)
 		{
@@ -135,15 +141,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteBoolean(b_findOnlyFamilyFriendlyClans);
 		}
 
-		public override short GetMessageType()
-		{
-			return SearchAlliancesMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			SearchAlliancesMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -168,120 +170,96 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			b_findOnlyFamilyFriendlyClans = false;
 		}
 
-		public string GetSearchString()
-		{
-			return s_searchString;
-		}
+		public string GetSearchString() =>
+			s_searchString;
 
 		public void SetSearchString(string value)
 		{
 			s_searchString = value;
 		}
 
-		public int GetDesiredWarFrequencyType()
-		{
-			return i_desiredWarFrequencyType;
-		}
+		public int GetDesiredWarFrequencyType() =>
+			i_desiredWarFrequencyType;
 
 		public void SetDesiredWarFrequencyType(int value)
 		{
 			i_desiredWarFrequencyType = value;
 		}
 
-		public LogicData GetDesiredRegion()
-		{
-			return m_desiredRegion;
-		}
+		public LogicData GetDesiredRegion() =>
+			m_desiredRegion;
 
 		public void SetDesiredRegion(LogicData value)
 		{
 			m_desiredRegion = value;
 		}
 
-		public int GetMinMembers()
-		{
-			return i_minMembers;
-		}
+		public int GetMinMembers() =>
+			i_minMembers;
 
 		public void SetMinMembers(int value)
 		{
 			i_minMembers = value;
 		}
 
-		public int GetMaxMembers()
-		{
-			return i_maxMembers;
-		}
+		public int GetMaxMembers() =>
+			i_maxMembers;
 
 		public void SetMaxMembers(int value)
 		{
 			i_maxMembers = value;
 		}
 
-		public int GetMinTrophies()
-		{
-			return i_minTrophies;
-		}
+		public int GetMinTrophies() =>
+			i_minTrophies;
 
 		public void SetMinTrophies(int value)
 		{
 			i_minTrophies = value;
 		}
 
-		public int GetMinTrophiesV2()
-		{
-			return i_minTrophiesV2;
-		}
+		public int GetMinTrophiesV2() =>
+			i_minTrophiesV2;
 
 		public void SetMinTrophiesV2(int value)
 		{
 			i_minTrophiesV2 = value;
 		}
 
-		public bool GetFindOnlyJoinableClans()
-		{
-			return b_findOnlyJoinableClans;
-		}
+		public bool GetFindOnlyJoinableClans() =>
+			b_findOnlyJoinableClans;
 
 		public void SetFindOnlyJoinableClans(bool value)
 		{
 			b_findOnlyJoinableClans = value;
 		}
 
-		public int GetMinTownHallLevel()
-		{
-			return i_minTownHallLevel;
-		}
+		public int GetMinTownHallLevel() =>
+			i_minTownHallLevel;
 
 		public void SetMinTownHallLevel(int value)
 		{
 			i_minTownHallLevel = value;
 		}
 
-		public int GetMinLevel()
-		{
-			return i_minLevel;
-		}
+		public int GetMinLevel() =>
+			i_minLevel;
 
 		public void SetMinLevel(int value)
 		{
 			i_minLevel = value;
 		}
 
-		public LogicArrayList<LogicData> GetTagList()
-		{
-			return m_tagList;
-		}
+		public LogicArrayList<LogicData> GetTagList() =>
+			m_tagList;
 
 		public void SetTagList(LogicArrayList<LogicData> value)
 		{
 			m_tagList = value;
 		}
 
-		public bool GetFindOnlyFamilyFriendlyClans()
-		{
-			return b_findOnlyFamilyFriendlyClans;
-		}
+		public bool GetFindOnlyFamilyFriendlyClans() =>
+			b_findOnlyFamilyFriendlyClans;
 
 		public void SetFindOnlyFamilyFriendlyClans(bool value)
 		{

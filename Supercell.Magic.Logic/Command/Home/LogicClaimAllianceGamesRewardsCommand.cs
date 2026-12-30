@@ -55,9 +55,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return level.GetAllianceGamesManager().ClaimRewards(m_chosenIndices, m_chosenGemAlternatives) ? 0 : -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_ALLIANCE_GAMES_REWARDS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_ALLIANCE_GAMES_REWARDS;
 	}
 }

@@ -37,15 +37,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteInt((int)m_newRole);
 		}
 
-		public override short GetMessageType()
-		{
-			return ChangeAllianceMemberRoleMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ChangeAllianceMemberRoleMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -67,10 +63,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_memberAvatarId = value;
 		}
 
-		public LogicAvatarAllianceRole GetNewRole()
-		{
-			return m_newRole;
-		}
+		public LogicAvatarAllianceRole GetNewRole() =>
+			m_newRole;
 
 		public void SetNewRole(LogicAvatarAllianceRole value)
 		{

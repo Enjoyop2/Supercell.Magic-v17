@@ -10,9 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.STREAK_EVENT_TRANSITION_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.STREAK_EVENT_TRANSITION_SEEN;
 	}
 }

@@ -10,18 +10,20 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicVillagerApprentice: an apprentice with its level and its current job.</summary>
 	public class LogicVillagerApprentice
 	{
-		public const int STATE_LOCKED = 0;
-		public const int STATE_READY = 1;
-		public const int STATE_WORKING = 2;
-		public const int STATE_COOLDOWN = 3;
+		public const int
+			STATE_LOCKED = 0,
+			STATE_READY = 1,
+			STATE_WORKING = 2,
+			STATE_COOLDOWN = 3;
+
+		private bool
+			b_recurrentUsage,
+			b_seen;
 
 		protected LogicVillagerApprenticeData m_data;
 		protected LogicTimer m_jobTimer;
 		protected int m_state;
 		protected int m_level;
-
-		private bool b_recurrentUsage;
-		private bool b_seen;
 
 		public LogicVillagerApprentice(LogicVillagerApprenticeData data)
 		{
@@ -29,45 +31,35 @@ namespace Supercell.Magic.Logic.Manager
 			m_level = -1;
 		}
 
-		public LogicVillagerApprenticeData GetData()
-		{
-			return m_data;
-		}
+		public LogicVillagerApprenticeData GetData() =>
+			m_data;
 
-		public int GetState()
-		{
-			return m_state;
-		}
+		public int GetState() =>
+			m_state;
 
 		public void SetState(int state)
 		{
 			m_state = state;
 		}
 
-		public int GetLevel()
-		{
-			return m_level;
-		}
+		public int GetLevel() =>
+			m_level;
 
 		public void SetLevel(int level)
 		{
 			m_level = level;
 		}
 
-		public bool IsSeen()
-		{
-			return b_seen;
-		}
+		public bool IsSeen() =>
+			b_seen;
 
 		public void SetSeen(bool seen)
 		{
 			b_seen = seen;
 		}
 
-		public int GetJobTimeRemaining(LogicLevel level)
-		{
-			return m_jobTimer != null ? m_jobTimer.GetRemainingSeconds(level.GetLogicTime()) : 0;
-		}
+		public int GetJobTimeRemaining(LogicLevel level) =>
+			m_jobTimer != null ? m_jobTimer.GetRemainingSeconds(level.GetLogicTime()) : 0;
 
 		public virtual void Load(LogicJSONObject jsonObject, LogicLevel level)
 		{
@@ -100,10 +92,8 @@ namespace Supercell.Magic.Logic.Manager
 			jsonObject.Put("seen", new LogicJSONBoolean(b_seen));
 		}
 
-		public bool IsRecurrentUsage()
-		{
-			return b_recurrentUsage;
-		}
+		public bool IsRecurrentUsage() =>
+			b_recurrentUsage;
 
 		public void SetRecurrentUsage(bool recurrentUsage)
 		{

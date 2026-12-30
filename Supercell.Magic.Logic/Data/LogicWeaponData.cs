@@ -6,15 +6,19 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicWeaponData (weapons).</summary>
 	public class LogicWeaponData : LogicGameObjectData
 	{
-		private int i_upgradeLevelCount;
 		private bool b_copyOwnerUpgradeLevel;
 
-		private int i_value148;
-		private int i_value152;
-		private int i_value156;
-		private string s_value160;
+		private int
+			i_upgradeLevelCount,
+			i_value148,
+			i_value152,
+			i_value156;
+
+		private string
+			s_value160,
+			s_value192;
+
 		private LogicWeaponComponentData[] m_componentData;
-		private string s_value192;
 		private LogicData[] m_value208;
 
 		public LogicWeaponData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -63,30 +67,20 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetUpgradeLevelCount()
-		{
-			return i_upgradeLevelCount;
-		}
+		public int GetUpgradeLevelCount() =>
+			i_upgradeLevelCount;
 
 		/// <summary>A weapon that takes the level of its building has no upgrade of its own.</summary>
-		public bool CopyOwnerUpgradeLevel()
-		{
-			return b_copyOwnerUpgradeLevel;
-		}
+		public bool CopyOwnerUpgradeLevel() =>
+			b_copyOwnerUpgradeLevel;
 
-		public LogicWeaponComponentData GetComponentData(int upgLevel)
-		{
-			return m_componentData[upgLevel];
-		}
+		public LogicWeaponComponentData GetComponentData(int upgLevel) =>
+			m_componentData[upgLevel];
 
-		public LogicBoosterData GetStartUpgradeBooster()
-		{
-			return LogicGamePlayUtil.GetUpgradeBoosterData(this);
-		}
+		public LogicBoosterData GetStartUpgradeBooster() =>
+			LogicGamePlayUtil.GetUpgradeBoosterData(this);
 
-		public int GetStartUpgradeBoosterCost()
-		{
-			return 1;
-		}
+		public int GetStartUpgradeBoosterCost() =>
+			1;
 	}
 }

@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicChangeLeagueCommand : LogicServerCommand
 	{
-		private LogicLong m_leagueInstanceId;
 		private int i_leagueType;
+
+		private LogicLong m_leagueInstanceId;
 
 		public override void Destruct()
 		{
@@ -72,10 +73,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_LEAGUE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_LEAGUE;
 
 		public void SetDatas(LogicLong id, int leagueType)
 		{

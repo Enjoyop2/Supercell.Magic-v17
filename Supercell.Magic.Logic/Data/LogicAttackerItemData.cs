@@ -10,11 +10,6 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicAttackerItemData
 	{
-		private LogicData m_data;
-		private CSVRow m_row;
-
-		private int i_index;
-
 		private bool
 			b_airTargets,
 			b_groundTargets,
@@ -32,9 +27,20 @@ namespace Supercell.Magic.Logic.Data
 			b_spawnOnAttack,
 			b_multiTargets,
 			b_multiHitsTarget,
-			b_splashAirAndGround;
+			b_splashAirAndGround,
+			b_canAttackWhileMoving,
+			b_immuneToHealing,
+			b_preferHeroes,
+			b_preferMasterTarget,
+			b_randomizeTarget,
+			b_summonsInheritMaster,
+			b_customTargetHitBuildingInRange,
+			b_meteoriteGolemSmall,
+			b_reflectsDamage,
+			b_retargetAfterHit;
 
 		private int
+			i_index,
 			i_pushback,
 			i_damage,
 			i_attackSpeed,
@@ -91,31 +97,23 @@ namespace Supercell.Magic.Logic.Data
 			i_defaultProjectileVariant,
 			i_summonTime,
 			i_summonDelay,
-			i_chainAttackDepth;
+			i_chainAttackDepth,
+			i_chainAttackFactor,
+			i_chainAttackDamageReductionPercent,
+			i_chainAttackDelay,
+			i_chainShootingDistance,
+			i_activateCombatOnDamageTaken,
+			i_activateAfterSeconds,
+			i_combatActivationDelay,
+			i_damageMultiplierPercent,
+			i_frostOnHitTime,
+			i_frostOnHitPercent,
+			i_damageReductionToStorages,
+			i_heroDamageMultiplier,
+			i_damagePermilHp;
 
-		private int i_chainAttackFactor;
-		private int i_chainAttackDamageReductionPercent;
-		private int i_chainAttackDelay;
-		private int i_chainShootingDistance;
-		private int i_activateCombatOnDamageTaken;
-		private int i_activateAfterSeconds;
-		private int i_combatActivationDelay;
-		private bool b_canAttackWhileMoving;
-		private int i_damageMultiplierPercent;
-		private int i_frostOnHitTime;
-		private int i_frostOnHitPercent;
-		private int i_damageReductionToStorages;
-		private int i_heroDamageMultiplier;
-		private bool b_immuneToHealing;
-		private bool b_preferHeroes;
-		private bool b_preferMasterTarget;
-		private bool b_randomizeTarget;
-		private bool b_summonsInheritMaster;
-		private int i_damagePermilHp;
-		private bool b_customTargetHitBuildingInRange;
-		private bool b_meteoriteGolemSmall;
-		private bool b_reflectsDamage;
-		private bool b_retargetAfterHit;
+		private LogicData m_data;
+		private CSVRow m_row;
 
 		private LogicEffectData
 			m_hitEffectData,
@@ -433,135 +431,83 @@ namespace Supercell.Magic.Logic.Data
 			return i_altDamage;
 		}
 
-		public int GetDPS(int level)
-		{
-			return LogicGamePlayUtil.SingleHitToDPS(GetDamage(level), i_attackSpeed + i_cooldownOverride);
-		}
+		public int GetDPS(int level) =>
+			LogicGamePlayUtil.SingleHitToDPS(GetDamage(level), i_attackSpeed + i_cooldownOverride);
 
-		public int GetAltDPS(int level)
-		{
-			return LogicGamePlayUtil.SingleHitToDPS(GetAltDamage(level), i_altAttackSpeed + i_cooldownOverride);
-		}
+		public int GetAltDPS(int level) =>
+			LogicGamePlayUtil.SingleHitToDPS(GetAltDamage(level), i_altAttackSpeed + i_cooldownOverride);
 
-		public int GetDamage2()
-		{
-			return i_damage2;
-		}
+		public int GetDamage2() =>
+			i_damage2;
 
-		public int GetDamage2Delay()
-		{
-			return i_damage2Delay;
-		}
+		public int GetDamage2Delay() =>
+			i_damage2Delay;
 
-		public int GetAttackCooldownOverride()
-		{
-			return i_cooldownOverride;
-		}
+		public int GetAttackCooldownOverride() =>
+			i_cooldownOverride;
 
-		public int GetShockwavePushStrength()
-		{
-			return i_shockwavePushStrength;
-		}
+		public int GetShockwavePushStrength() =>
+			i_shockwavePushStrength;
 
-		public LogicSpellData GetHitSpell()
-		{
-			return m_hitSpellData;
-		}
+		public LogicSpellData GetHitSpell() =>
+			m_hitSpellData;
 
-		public bool HasAlternativeAttackMode()
-		{
-			return b_altAttackMode;
-		}
+		public bool HasAlternativeAttackMode() =>
+			b_altAttackMode;
 
-		public int GetAmmoCount()
-		{
-			return i_ammoCount;
-		}
+		public int GetAmmoCount() =>
+			i_ammoCount;
 
-		public int GetTargetingConeAngle()
-		{
-			return i_targetingConeAngle;
-		}
+		public int GetTargetingConeAngle() =>
+			i_targetingConeAngle;
 
-		public LogicData GetPreferredTargetData()
-		{
-			return m_preferredTargetData;
-		}
+		public LogicData GetPreferredTargetData() =>
+			m_preferredTargetData;
 
-		public LogicEffectData GetHitEffect()
-		{
-			return m_hitEffectData;
-		}
+		public LogicEffectData GetHitEffect() =>
+			m_hitEffectData;
 
-		public LogicEffectData GetHitEffect2()
-		{
-			return m_hitEffect2Data;
-		}
+		public LogicEffectData GetHitEffect2() =>
+			m_hitEffect2Data;
 
-		public LogicEffectData GetHitEffectActive()
-		{
-			return m_hitEffectActiveData;
-		}
+		public LogicEffectData GetHitEffectActive() =>
+			m_hitEffectActiveData;
 
-		public LogicEffectData GetAttackEffect()
-		{
-			return m_attackEffectData;
-		}
+		public LogicEffectData GetAttackEffect() =>
+			m_attackEffectData;
 
-		public LogicEffectData GetAttackEffect2()
-		{
-			return m_attackEffect2Data;
-		}
+		public LogicEffectData GetAttackEffect2() =>
+			m_attackEffect2Data;
 
-		public LogicEffectData GetAltAttackEffect()
-		{
-			return m_altAttackEffectData;
-		}
+		public LogicEffectData GetAltAttackEffect() =>
+			m_altAttackEffectData;
 
-		public LogicEffectData GetAttackEffectLv2()
-		{
-			return m_attackEffectLv2Data;
-		}
+		public LogicEffectData GetAttackEffectLv2() =>
+			m_attackEffectLv2Data;
 
-		public LogicEffectData GetAttackEffectLv3()
-		{
-			return m_attackEffectLv3Data;
-		}
+		public LogicEffectData GetAttackEffectLv3() =>
+			m_attackEffectLv3Data;
 
-		public LogicEffectData GetTransitionEffectLv2()
-		{
-			return m_transitionEffectLv2Data;
-		}
+		public LogicEffectData GetTransitionEffectLv2() =>
+			m_transitionEffectLv2Data;
 
-		public LogicEffectData GetTransitionEffectLv3()
-		{
-			return m_transitionEffectLv3Data;
-		}
+		public LogicEffectData GetTransitionEffectLv3() =>
+			m_transitionEffectLv3Data;
 
-		public LogicEffectData GetPreAttackEffect()
-		{
-			return m_preAttackEffectData;
-		}
+		public LogicEffectData GetPreAttackEffect() =>
+			m_preAttackEffectData;
 
-		public LogicEffectData GetBecomesTargetableEffect()
-		{
-			return m_becomesTargetableEffectData;
-		}
+		public LogicEffectData GetBecomesTargetableEffect() =>
+			m_becomesTargetableEffectData;
 
-		public LogicEffectData GetHideEffect()
-		{
-			return m_hideEffectData;
-		}
+		public LogicEffectData GetHideEffect() =>
+			m_hideEffectData;
 
-		public LogicEffectData GetSummonEffect()
-		{
-			return m_summonEffectData;
-		}
+		public LogicEffectData GetSummonEffect() =>
+			m_summonEffectData;
 
-		public LogicEffectData GetAttackEffectShared()
-		{
-			return m_attackEffectSharedData;
-		}
+		public LogicEffectData GetAttackEffectShared() =>
+			m_attackEffectSharedData;
 
 		public LogicProjectileData GetProjectile(bool alt, int variant)
 		{
@@ -575,20 +521,14 @@ namespace Supercell.Magic.Logic.Data
 			return null;
 		}
 
-		public int GetNumProjectileVariants(bool alt)
-		{
-			return alt ? m_altProjectileData.Size() : m_projectileData.Size();
-		}
+		public int GetNumProjectileVariants(bool alt) =>
+			alt ? m_altProjectileData.Size() : m_projectileData.Size();
 
-		public LogicArrayList<int> GetProjectileVariantByTargetMaxHP()
-		{
-			return m_projectileVariantByTargetMaxHP;
-		}
+		public LogicArrayList<int> GetProjectileVariantByTargetMaxHP() =>
+			m_projectileVariantByTargetMaxHP;
 
-		public LogicData GetDamageMultiplierTarget()
-		{
-			return m_damageMultiplierTargetData;
-		}
+		public LogicData GetDamageMultiplierTarget() =>
+			m_damageMultiplierTargetData;
 
 		public int GetDPSFromBurstAttack(bool alt, int extraDamage)
 		{
@@ -615,40 +555,26 @@ namespace Supercell.Magic.Logic.Data
 			return LogicGamePlayUtil.SingleHitToDPS((damage + extraDamage) * burstCount, attackSpeed + burstDelay * (burstCount - 1) + (b_targetGroups ? 0 : burstDelay));
 		}
 
-		public bool HasBurstAttack(bool alt)
-		{
-			return (alt ? i_altBurstCount : i_burstCount) > 1;
-		}
+		public bool HasBurstAttack(bool alt) =>
+			(alt ? i_altBurstCount : i_burstCount) > 1;
 
-		public LogicCharacterData GetSummonTroop()
-		{
-			return m_summonTroopData;
-		}
+		public LogicCharacterData GetSummonTroop() =>
+			m_summonTroopData;
 
-		public LogicProjectileData GetRageProjectile()
-		{
-			return m_rageProjectileData;
-		}
+		public LogicProjectileData GetRageProjectile() =>
+			m_rageProjectileData;
 
-		public int GetPushback()
-		{
-			return i_pushback;
-		}
+		public int GetPushback() =>
+			i_pushback;
 
-		public int GetAttackSpeed()
-		{
-			return i_attackSpeed;
-		}
+		public int GetAttackSpeed() =>
+			i_attackSpeed;
 
-		public int GetAltAttackSpeed()
-		{
-			return i_altAttackSpeed;
-		}
+		public int GetAltAttackSpeed() =>
+			i_altAttackSpeed;
 
-		public int GetPrepareSpeed()
-		{
-			return i_prepareSpeed;
-		}
+		public int GetPrepareSpeed() =>
+			i_prepareSpeed;
 
 		public int GetAttackRange(bool alt)
 		{
@@ -660,170 +586,104 @@ namespace Supercell.Magic.Logic.Data
 			return i_attackRange;
 		}
 
-		public int GetDamageRadius()
-		{
-			return i_damageRadius;
-		}
+		public int GetDamageRadius() =>
+			i_damageRadius;
 
-		public int GetDamage2Radius()
-		{
-			return i_damage2Radius;
-		}
+		public int GetDamage2Radius() =>
+			i_damage2Radius;
 
-		public int GetSwitchTimeLv2()
-		{
-			return i_switchTimeLv2;
-		}
+		public int GetSwitchTimeLv2() =>
+			i_switchTimeLv2;
 
-		public int GetSwitchTimeLv3()
-		{
-			return i_switchTimeLv3;
-		}
+		public int GetSwitchTimeLv3() =>
+			i_switchTimeLv3;
 
-		public int GetStatusEffectTime()
-		{
-			return i_statusEffectTime;
-		}
+		public int GetStatusEffectTime() =>
+			i_statusEffectTime;
 
-		public int GetSpeedMod()
-		{
-			return i_speedMod;
-		}
+		public int GetSpeedMod() =>
+			i_speedMod;
 
-		public int GetHitSpellLevel()
-		{
-			return i_hitSpellLevel;
-		}
+		public int GetHitSpellLevel() =>
+			i_hitSpellLevel;
 
-		public int GetDamage2Min()
-		{
-			return i_damage2Min;
-		}
+		public int GetDamage2Min() =>
+			i_damage2Min;
 
-		public int GetDamage2FalloffStart()
-		{
-			return i_damage2FalloffStart;
-		}
+		public int GetDamage2FalloffStart() =>
+			i_damage2FalloffStart;
 
-		public int GetDamage2FalloffEnd()
-		{
-			return i_damage2FalloffEnd;
-		}
+		public int GetDamage2FalloffEnd() =>
+			i_damage2FalloffEnd;
 
-		public int GetAlternatePickNewTargetDelay()
-		{
-			return i_alternatePickNewTargetDelay;
-		}
+		public int GetAlternatePickNewTargetDelay() =>
+			i_alternatePickNewTargetDelay;
 
-		public int GetShockwaveArcLength()
-		{
-			return i_shockwaveArcLength;
-		}
+		public int GetShockwaveArcLength() =>
+			i_shockwaveArcLength;
 
-		public int GetShockwaveExpandRadius()
-		{
-			return i_shockwaveExpandRadius;
-		}
+		public int GetShockwaveExpandRadius() =>
+			i_shockwaveExpandRadius;
 
-		public int GetPenetratingRadius()
-		{
-			return i_penetratingRadius;
-		}
+		public int GetPenetratingRadius() =>
+			i_penetratingRadius;
 
-		public int GetPenetratingExtraRange()
-		{
-			return i_penetratingExtraRange;
-		}
+		public int GetPenetratingExtraRange() =>
+			i_penetratingExtraRange;
 
-		public int GetTargetGroupsRadius()
-		{
-			return i_targetGroupsRadius;
-		}
+		public int GetTargetGroupsRadius() =>
+			i_targetGroupsRadius;
 
-		public int GetTargetGroupsRange()
-		{
-			return i_targetGroupsRange;
-		}
+		public int GetTargetGroupsRange() =>
+			i_targetGroupsRange;
 
-		public int GetTargetGroupsMinWeight()
-		{
-			return i_targetGroupsMinWeight;
-		}
+		public int GetTargetGroupsMinWeight() =>
+			i_targetGroupsMinWeight;
 
-		public int GetWakeUpSpace()
-		{
-			return i_wakeUpSpace;
-		}
+		public int GetWakeUpSpace() =>
+			i_wakeUpSpace;
 
-		public int GetWakeUpSpeed()
-		{
-			return i_wakeUpSpeed;
-		}
+		public int GetWakeUpSpeed() =>
+			i_wakeUpSpeed;
 
-		public int GetPreferredTargetDamageMod()
-		{
-			return i_preferredTargetDamageMod;
-		}
+		public int GetPreferredTargetDamageMod() =>
+			i_preferredTargetDamageMod;
 
-		public int GetMinAttackRange()
-		{
-			return i_minAttackRange;
-		}
+		public int GetMinAttackRange() =>
+			i_minAttackRange;
 
-		public int GetSummonTroopCount()
-		{
-			return i_summonTroopCount;
-		}
+		public int GetSummonTroopCount() =>
+			i_summonTroopCount;
 
-		public int GetSummonCooldown()
-		{
-			return i_summonCooldown;
-		}
+		public int GetSummonCooldown() =>
+			i_summonCooldown;
 
-		public int GetSummonLimit()
-		{
-			return i_summonLimit;
-		}
+		public int GetSummonLimit() =>
+			i_summonLimit;
 
-		public int GetProjectileBounces()
-		{
-			return i_projectileBounces;
-		}
+		public int GetProjectileBounces() =>
+			i_projectileBounces;
 
-		public int GetBurstCount()
-		{
-			return i_burstCount;
-		}
+		public int GetBurstCount() =>
+			i_burstCount;
 
-		public int GetBurstDelay()
-		{
-			return i_burstDelay;
-		}
+		public int GetBurstDelay() =>
+			i_burstDelay;
 
-		public int GetAltBurstCount()
-		{
-			return i_altBurstCount;
-		}
+		public int GetAltBurstCount() =>
+			i_altBurstCount;
 
-		public int GetAltBurstDelay()
-		{
-			return i_altBurstDelay;
-		}
+		public int GetAltBurstDelay() =>
+			i_altBurstDelay;
 
-		public int GetDummyProjectileCount()
-		{
-			return i_dummyProjectileCount;
-		}
+		public int GetDummyProjectileCount() =>
+			i_dummyProjectileCount;
 
-		public int GetChainAttackDistance()
-		{
-			return i_chainAttackDistance;
-		}
+		public int GetChainAttackDistance() =>
+			i_chainAttackDistance;
 
-		public int GetNewTargetAttackDelay()
-		{
-			return i_newTargetAttackDelay;
-		}
+		public int GetNewTargetAttackDelay() =>
+			i_newTargetAttackDelay;
 
 		public bool GetTrackAirTargets(bool alt)
 		{
@@ -845,50 +705,32 @@ namespace Supercell.Magic.Logic.Data
 			return b_groundTargets;
 		}
 
-		public bool IsSelfAsAoeCenter()
-		{
-			return b_selfAsAoeCenter;
-		}
+		public bool IsSelfAsAoeCenter() =>
+			b_selfAsAoeCenter;
 
-		public bool IsIncreasingDamage()
-		{
-			return b_increasingDamage;
-		}
+		public bool IsIncreasingDamage() =>
+			b_increasingDamage;
 
-		public bool GetPreventsHealing()
-		{
-			return b_preventsHealing;
-		}
+		public bool GetPreventsHealing() =>
+			b_preventsHealing;
 
-		public bool IsPenetratingProjectile()
-		{
-			return b_penetratingProjectile;
-		}
+		public bool IsPenetratingProjectile() =>
+			b_penetratingProjectile;
 
-		public bool GetTargetGroups()
-		{
-			return b_targetGroups;
-		}
+		public bool GetTargetGroups() =>
+			b_targetGroups;
 
-		public bool GetFightWithGroups()
-		{
-			return b_fightWithGroups;
-		}
+		public bool GetFightWithGroups() =>
+			b_fightWithGroups;
 
-		public bool GetPreferredTargetNoTargeting()
-		{
-			return b_preferredTargetNoTargeting;
-		}
+		public bool GetPreferredTargetNoTargeting() =>
+			b_preferredTargetNoTargeting;
 
-		public bool GetSpawnOnAttack()
-		{
-			return b_spawnOnAttack;
-		}
+		public bool GetSpawnOnAttack() =>
+			b_spawnOnAttack;
 
-		public bool GetMultiTargets(bool alt)
-		{
-			return alt ? b_altMultiTargets : b_multiTargets;
-		}
+		public bool GetMultiTargets(bool alt) =>
+			alt ? b_altMultiTargets : b_multiTargets;
 
 		public LogicAttackerItemData Clone()
 		{
@@ -930,20 +772,14 @@ namespace Supercell.Magic.Logic.Data
 			b_customTargetHitBuildingInRange = weaponData.GetCustomTargetHitBuildingInRange();
 		}
 
-		public int GetPushbackTime()
-		{
-			return i_pushbackTime;
-		}
+		public int GetPushbackTime() =>
+			i_pushbackTime;
 
-		public int GetPushbackHousingLimit()
-		{
-			return i_pushbackHousingLimit;
-		}
+		public int GetPushbackHousingLimit() =>
+			i_pushbackHousingLimit;
 
-		public bool GetMultiHitsTarget()
-		{
-			return b_multiHitsTarget;
-		}
+		public bool GetMultiHitsTarget() =>
+			b_multiHitsTarget;
 
 		public int GetNumMultiTargets(bool alt)
 		{
@@ -955,159 +791,97 @@ namespace Supercell.Magic.Logic.Data
 			return 1;
 		}
 
-		public int GetDefaultProjectileVariant()
-		{
-			return i_defaultProjectileVariant;
-		}
+		public int GetDefaultProjectileVariant() =>
+			i_defaultProjectileVariant;
 
-		public bool GetSplashAirAndGround()
-		{
-			return b_splashAirAndGround;
-		}
+		public bool GetSplashAirAndGround() =>
+			b_splashAirAndGround;
 
-		public int GetSummonTime()
-		{
-			return i_summonTime;
-		}
+		public int GetSummonTime() =>
+			i_summonTime;
 
-		public int GetSummonDelay()
-		{
-			return i_summonDelay;
-		}
+		public int GetSummonDelay() =>
+			i_summonDelay;
 
-		public int GetChainAttackDepth()
-		{
-			return i_chainAttackDepth;
-		}
+		public int GetChainAttackDepth() =>
+			i_chainAttackDepth;
 
-		public int GetChainAttackFactor()
-		{
-			return i_chainAttackFactor;
-		}
+		public int GetChainAttackFactor() =>
+			i_chainAttackFactor;
 
-		public int GetChainAttackDamageReductionPercent()
-		{
-			return i_chainAttackDamageReductionPercent;
-		}
+		public int GetChainAttackDamageReductionPercent() =>
+			i_chainAttackDamageReductionPercent;
 
-		public int GetChainAttackDelay()
-		{
-			return i_chainAttackDelay;
-		}
+		public int GetChainAttackDelay() =>
+			i_chainAttackDelay;
 
-		public int GetChainShootingDistance()
-		{
-			return i_chainShootingDistance;
-		}
+		public int GetChainShootingDistance() =>
+			i_chainShootingDistance;
 
-		public int GetActivateCombatOnDamageTaken()
-		{
-			return i_activateCombatOnDamageTaken;
-		}
+		public int GetActivateCombatOnDamageTaken() =>
+			i_activateCombatOnDamageTaken;
 
-		public int GetActivateAfterSeconds()
-		{
-			return i_activateAfterSeconds;
-		}
+		public int GetActivateAfterSeconds() =>
+			i_activateAfterSeconds;
 
-		public int GetCombatActivationDelay()
-		{
-			return i_combatActivationDelay;
-		}
+		public int GetCombatActivationDelay() =>
+			i_combatActivationDelay;
 
-		public bool CanAttackWhileMoving()
-		{
-			return b_canAttackWhileMoving;
-		}
+		public bool CanAttackWhileMoving() =>
+			b_canAttackWhileMoving;
 
-		public int GetDamageMultiplierPercent()
-		{
-			return i_damageMultiplierPercent;
-		}
+		public int GetDamageMultiplierPercent() =>
+			i_damageMultiplierPercent;
 
-		public int GetFrostOnHitTime()
-		{
-			return i_frostOnHitTime;
-		}
+		public int GetFrostOnHitTime() =>
+			i_frostOnHitTime;
 
-		public int GetFrostOnHitPercent()
-		{
-			return i_frostOnHitPercent;
-		}
+		public int GetFrostOnHitPercent() =>
+			i_frostOnHitPercent;
 
-		public int GetDamageReductionToStorages()
-		{
-			return i_damageReductionToStorages;
-		}
+		public int GetDamageReductionToStorages() =>
+			i_damageReductionToStorages;
 
-		public int GetHeroDamageMultiplier()
-		{
-			return i_heroDamageMultiplier;
-		}
+		public int GetHeroDamageMultiplier() =>
+			i_heroDamageMultiplier;
 
-		public bool GetImmuneToHealing()
-		{
-			return b_immuneToHealing;
-		}
+		public bool GetImmuneToHealing() =>
+			b_immuneToHealing;
 
-		public bool GetPreferHeroes()
-		{
-			return b_preferHeroes;
-		}
+		public bool GetPreferHeroes() =>
+			b_preferHeroes;
 
-		public bool GetPreferMasterTarget()
-		{
-			return b_preferMasterTarget;
-		}
+		public bool GetPreferMasterTarget() =>
+			b_preferMasterTarget;
 
-		public bool GetRandomizeTarget()
-		{
-			return b_randomizeTarget;
-		}
+		public bool GetRandomizeTarget() =>
+			b_randomizeTarget;
 
-		public bool GetSummonsInheritMaster()
-		{
-			return b_summonsInheritMaster;
-		}
+		public bool GetSummonsInheritMaster() =>
+			b_summonsInheritMaster;
 
-		public int GetDamagePermilHp()
-		{
-			return i_damagePermilHp;
-		}
+		public int GetDamagePermilHp() =>
+			i_damagePermilHp;
 
-		public bool GetCustomTargetHitBuildingInRange()
-		{
-			return b_customTargetHitBuildingInRange;
-		}
+		public bool GetCustomTargetHitBuildingInRange() =>
+			b_customTargetHitBuildingInRange;
 
-		public bool IsMeteoriteGolemSmall()
-		{
-			return b_meteoriteGolemSmall;
-		}
+		public bool IsMeteoriteGolemSmall() =>
+			b_meteoriteGolemSmall;
 
-		public bool GetReflectsDamage()
-		{
-			return b_reflectsDamage;
-		}
+		public bool GetReflectsDamage() =>
+			b_reflectsDamage;
 
-		public bool GetRetargetAfterHit()
-		{
-			return b_retargetAfterHit;
-		}
+		public bool GetRetargetAfterHit() =>
+			b_retargetAfterHit;
 
-		public LogicEffectData GetChainAttackEffect()
-		{
-			return m_chainAttackEffectData;
-		}
+		public LogicEffectData GetChainAttackEffect() =>
+			m_chainAttackEffectData;
 
-		public LogicEffectData GetNoAmmoEffect()
-		{
-			return m_noAmmoEffectData;
-		}
+		public LogicEffectData GetNoAmmoEffect() =>
+			m_noAmmoEffectData;
 
-		public LogicEffectData GetCombatActivationEffect()
-		{
-			return m_combatActivationEffectData;
-		}
+		public LogicEffectData GetCombatActivationEffect() =>
+			m_combatActivationEffectData;
 	}
 }

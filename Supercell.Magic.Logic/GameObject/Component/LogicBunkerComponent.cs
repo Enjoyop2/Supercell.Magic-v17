@@ -16,6 +16,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	{
 		public const int PATROL_PATHS = 16;
 
+		private bool
+			b_value184,
+			b_value185,
+			b_value186,
+			b_value187;
+
+		private int
+			i_team,
+			i_mode,
+			i_updateAvatarCooldown,
+			i_bunkerSearchTime,
+			i_troopSpawnOffset,
+			i_unloadSpeed,
+			i_value92,
+			i_value120;
+
 		private readonly LogicGameObjectFilter m_filter;
 		private LogicTimer m_requestCooldownTimer;
 		private LogicTimer m_clanMailCooldownTimer;
@@ -24,20 +40,6 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicTimer m_challengeCooldownTimer;
 		private LogicTimer m_arrangeWarCooldownTimer;
 		private LogicArrayList<LogicVector2> m_patrolPath;
-
-		private int i_team;
-		private int i_mode;
-		private int i_updateAvatarCooldown;
-		private int i_bunkerSearchTime;
-		private int i_troopSpawnOffset;
-		private int i_unloadSpeed;
-		private int i_value92;
-		private int i_value120;
-
-		private bool b_value184;
-		private bool b_value185;
-		private bool b_value186;
-		private bool b_value187;
 
 		public LogicBunkerComponent(LogicGameObject gameObject, int capacity) : base(gameObject, capacity)
 		{
@@ -103,20 +105,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_value187 = value;
 		}
 
-		public int GetTeam()
-		{
-			return i_team;
-		}
+		public int GetTeam() =>
+			i_team;
 
 		public void SetTeam(int value)
 		{
 			i_team = value;
 		}
 
-		public int GetMode()
-		{
-			return i_mode;
-		}
+		public int GetMode() =>
+			i_mode;
 
 		/// <summary>0 lets the troops come out, 1 keeps them asleep inside.</summary>
 		public void SetMode(int value)
@@ -125,10 +123,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_parent.GetListener()?.RefreshState();
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.BUNKER;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.BUNKER;
 
 		public void StartRequestCooldownTime()
 		{
@@ -223,10 +219,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_elderKickCooldownTimer.StartTimer(LogicDataTables.GetGlobals().GetElderKickCooldown(), m_parent.GetLevel().GetLogicTime(), false, -1);
 		}
 
-		public int GetElderCooldownTime()
-		{
-			return GetElderKickCooldownTime();
-		}
+		public int GetElderCooldownTime() =>
+			GetElderKickCooldownTime();
 
 		public int GetElderKickCooldownTime()
 		{
@@ -771,10 +765,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public LogicArrayList<LogicVector2> GetPatrolPath()
-		{
-			return m_patrolPath;
-		}
+		public LogicArrayList<LogicVector2> GetPatrolPath() =>
+			m_patrolPath;
 
 		public LogicArrayList<LogicVector2> CreatePatrolPath()
 		{

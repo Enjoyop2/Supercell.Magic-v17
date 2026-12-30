@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicRemoveAllEditModeCommand : LogicCommand
 	{
-		private int i_stage;
-		private int i_layoutId;
+		private int
+			i_stage,
+			i_layoutId;
 
 		public LogicRemoveAllEditModeCommand()
 		{
@@ -31,15 +32,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_ALL_EDIT_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_ALL_EDIT_MODE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

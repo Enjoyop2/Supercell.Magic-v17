@@ -7,28 +7,33 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicMissionData : LogicData
 	{
-		private int i_missionType;
-		private int i_missionCategory;
-		private int i_buildBuildingCount;
-		private int i_buildBuildingLevel;
-		private int i_trainTroopCount;
-		private int i_rewardResourceCount;
-		private int i_customData;
-		private int i_rewardXp;
-		private int i_rewardCharacterCount;
-		private int i_villageType;
-		private int i_linkedReengagementStep;
-
-
+		private int
+			i_missionType,
+			i_missionCategory,
+			i_buildBuildingCount,
+			i_buildBuildingLevel,
+			i_trainTroopCount,
+			i_rewardResourceCount,
+			i_customData,
+			i_rewardXp,
+			i_rewardCharacterCount,
+			i_villageType,
+			i_linkedReengagementStep;
 
 		private LogicData m_linkedMissionData;
+
 		private LogicNpcData m_defendNpcData;
 		private LogicNpcData m_attackNpcData;
+
 		private LogicCharacterData m_characterData;
-		private LogicBuildingData m_buildBuildingData;
-		private LogicVillageObjectData m_fixVillageObjectData;
 		private LogicCharacterData m_rewardCharacterData;
+
+		private LogicBuildingData m_buildBuildingData;
+
+		private LogicVillageObjectData m_fixVillageObjectData;
+
 		private LogicResourceData m_rewardResourceData;
+
 		private readonly LogicArrayList<LogicMissionData> m_missionDependencies;
 
 		public LogicMissionData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -320,110 +325,68 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>Start, ship, reengagement and challenge campaign missions; the others wait until the player is home.</summary>
-		public bool IsAllowedInBattle()
-		{
-			return i_missionCategory == 0 || i_missionCategory == 2 || i_missionCategory == 5 || i_missionCategory == 10;
-		}
+		public bool IsAllowedInBattle() =>
+			i_missionCategory == 0 || i_missionCategory == 2 || i_missionCategory == 5 || i_missionCategory == 10;
 
-		public bool DependsOn(LogicMissionData data)
-		{
-			return m_missionDependencies.IndexOf(data) != -1;
-		}
+		public bool DependsOn(LogicMissionData data) =>
+			m_missionDependencies.IndexOf(data) != -1;
 
 		/// <summary>The capital mission that is done together with this one.</summary>
-		public LogicData GetLinkedMissionData()
-		{
-			return m_linkedMissionData;
-		}
+		public LogicData GetLinkedMissionData() =>
+			m_linkedMissionData;
 
-		public int GetLinkedReengagementStep()
-		{
-			return i_linkedReengagementStep;
-		}
+		public int GetLinkedReengagementStep() =>
+			i_linkedReengagementStep;
 
-		public int GetMissionType()
-		{
-			return i_missionType;
-		}
+		public int GetMissionType() =>
+			i_missionType;
 
-		public int GetCustomData()
-		{
-			return i_customData;
-		}
+		public int GetCustomData() =>
+			i_customData;
 
-		public LogicCharacterData GetCharacterData()
-		{
-			return m_characterData;
-		}
+		public LogicCharacterData GetCharacterData() =>
+			m_characterData;
 
-		public LogicCharacterData GetRewardCharacterData()
-		{
-			return m_rewardCharacterData;
-		}
+		public LogicCharacterData GetRewardCharacterData() =>
+			m_rewardCharacterData;
 
-		public LogicVillageObjectData GetFixVillageObjectData()
-		{
-			return m_fixVillageObjectData;
-		}
+		public LogicVillageObjectData GetFixVillageObjectData() =>
+			m_fixVillageObjectData;
 
-		public LogicBuildingData GetBuildBuildingData()
-		{
-			return m_buildBuildingData;
-		}
+		public LogicBuildingData GetBuildBuildingData() =>
+			m_buildBuildingData;
 
-		public LogicResourceData GetRewardResourceData()
-		{
-			return m_rewardResourceData;
-		}
+		public LogicResourceData GetRewardResourceData() =>
+			m_rewardResourceData;
 
-		public LogicNpcData GetAttackNpcData()
-		{
-			return m_attackNpcData;
-		}
+		public LogicNpcData GetAttackNpcData() =>
+			m_attackNpcData;
 
-		public LogicNpcData GetDefendNpcData()
-		{
-			return m_defendNpcData;
-		}
+		public LogicNpcData GetDefendNpcData() =>
+			m_defendNpcData;
 
-		public int GetRewardResourceCount()
-		{
-			return i_rewardResourceCount;
-		}
+		public int GetRewardResourceCount() =>
+			i_rewardResourceCount;
 
-		public int GetRewardCharacterCount()
-		{
-			return i_rewardCharacterCount;
-		}
+		public int GetRewardCharacterCount() =>
+			i_rewardCharacterCount;
 
-		public int GetRewardXp()
-		{
-			return i_rewardXp;
-		}
+		public int GetRewardXp() =>
+			i_rewardXp;
 
-		public int GetBuildBuildingLevel()
-		{
-			return i_buildBuildingLevel;
-		}
+		public int GetBuildBuildingLevel() =>
+			i_buildBuildingLevel;
 
-		public int GetBuildBuildingCount()
-		{
-			return i_buildBuildingCount;
-		}
+		public int GetBuildBuildingCount() =>
+			i_buildBuildingCount;
 
-		public int GetTrainTroopCount()
-		{
-			return i_trainTroopCount;
-		}
+		public int GetTrainTroopCount() =>
+			i_trainTroopCount;
 
-		public int GetMissionCategory()
-		{
-			return i_missionCategory;
-		}
+		public int GetMissionCategory() =>
+			i_missionCategory;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 	}
 }

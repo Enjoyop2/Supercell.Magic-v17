@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteInt(i_score);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_SCORE_CHANGED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_SCORE_CHANGED;
 
 		public override int Execute(LogicLevel level)
 		{

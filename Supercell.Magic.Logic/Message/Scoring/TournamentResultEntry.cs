@@ -5,10 +5,13 @@ namespace Supercell.Magic.Logic.Message.Scoring
 {
 	public class TournamentResultEntry
 	{
-		private LogicLong m_id;
+		private int
+			i_rank,
+			i_score;
+
 		private string s_name;
-		private int i_rank;
-		private int i_score;
+
+		private LogicLong m_id;
 
 		public virtual void Decode(ByteStream stream)
 		{
@@ -34,40 +37,32 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			i_score = 0;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public int GetRank()
-		{
-			return i_rank;
-		}
+		public int GetRank() =>
+			i_rank;
 
 		public void SetRank(int value)
 		{
 			i_rank = value;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
 		public void SetScore(int value)
 		{

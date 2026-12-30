@@ -35,9 +35,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_SEEN_ALLIANCE_GAMES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_SEEN_ALLIANCE_GAMES;
 	}
 }

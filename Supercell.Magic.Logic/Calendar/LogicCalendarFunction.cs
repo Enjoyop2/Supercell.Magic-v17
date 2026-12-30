@@ -10,12 +10,12 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarFunction
 	{
+		private int i_idx;
+
 		private LogicCalendarEventFunctionData m_functionData;
 		private LogicCalendarEvent m_calendarEvent;
 		private LogicCalendarErrorHandler m_errorHandler;
 		private LogicArrayList<string> m_parameters;
-
-		private int i_idx;
 
 		public LogicCalendarFunction(LogicCalendarEvent calendarEvent, int idx, LogicJSONObject jsonObject, LogicCalendarErrorHandler errorHandler)
 		{
@@ -421,14 +421,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return false;
 		}
 
-		public string GetName()
-		{
-			return m_functionData != null ? m_functionData.GetName() : "<null>";
-		}
+		public string GetName() =>
+			m_functionData != null ? m_functionData.GetName() : "<null>";
 
-		public LogicArrayList<string> GetParameters()
-		{
-			return m_parameters;
-		}
+		public LogicArrayList<string> GetParameters() =>
+			m_parameters;
 	}
 }

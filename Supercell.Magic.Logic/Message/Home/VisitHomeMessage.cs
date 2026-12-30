@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 14322;
 
-		private LogicLong m_homeId;
 		private int i_visitType;
+
+		private LogicLong m_homeId;
 
 		public VisitHomeMessage() : this(0)
 		{
@@ -36,15 +37,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteInt(i_visitType);
 		}
 
-		public override short GetMessageType()
-		{
-			return VisitHomeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			VisitHomeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -66,10 +63,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_homeId = value;
 		}
 
-		public int GetVisitType()
-		{
-			return i_visitType;
-		}
+		public int GetVisitType() =>
+			i_visitType;
 
 		public void SetVisitType(int value)
 		{

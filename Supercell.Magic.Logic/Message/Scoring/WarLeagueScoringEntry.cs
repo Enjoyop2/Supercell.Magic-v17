@@ -7,15 +7,17 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	/// <summary>Game.i64 encode at 0x100de439c.</summary>
 	public sealed class WarLeagueScoringEntry : RankingEntry
 	{
-		private int i_value36;
-		private int m_allianceBadgeData = -1;
-		private int i_winStars;
-		private int i_attackStars;
-		private int i_destructionPct;
+		private int
+			i_value36,
+			m_allianceBadgeData = -1,
+			i_winStars,
+			i_attackStars,
+			i_destructionPct,
+			i_expLevel,
+			i_value68,
+			i_bracketPos;
+
 		private LogicData m_value56;
-		private int i_expLevel;
-		private int i_value68;
-		private int i_bracketPos;
 
 		public override void Decode(ByteStream stream)
 		{

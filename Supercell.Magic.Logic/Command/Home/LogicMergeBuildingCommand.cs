@@ -10,12 +10,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Two buildings become one.</summary>
 	public sealed class LogicMergeBuildingCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_gameObjectId1;
-		private int i_gameObjectId2;
+		private int
+			i_x,
+			i_gameObjectId1,
+			i_gameObjectId2,
+			i_y,
+			i_stage;
+
 		private LogicBuildingData m_buildingData;
-		private int i_y;
-		private int i_stage;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -41,10 +43,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_stage);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MERGE_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MERGE_BUILDING;
 
 		public override int Execute(LogicLevel level)
 		{
@@ -181,9 +181,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return -38;
 		}
 
-		public LogicBuildingData GetBuildingData()
-		{
-			return m_buildingData;
-		}
+		public LogicBuildingData GetBuildingData() =>
+			m_buildingData;
 	}
 }

@@ -87,9 +87,7 @@ namespace Supercell.Magic.Logic.Data
 			return reward;
 		}
 
-		public LogicBattlePassSeason GetSeason()
-		{
-			return m_season;
-		}
+		public LogicBattlePassSeason GetSeason() =>
+			m_season;
 	}
 }

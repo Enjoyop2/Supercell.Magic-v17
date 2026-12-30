@@ -139,10 +139,8 @@ namespace Supercell.Magic.Logic.Manager
 			return null;
 		}
 
-		public bool IsOnCooldown()
-		{
-			return m_cooldownTimer != null && m_cooldownTimer.GetRemainingSeconds(m_level.GetLogicTime()) > 0;
-		}
+		public bool IsOnCooldown() =>
+			m_cooldownTimer != null && m_cooldownTimer.GetRemainingSeconds(m_level.GetLogicTime()) > 0;
 
 		/// <summary>Lets the apprentices rest. A rest that already runs is not made longer.</summary>
 		public void StartCooldown(int secs)
@@ -158,10 +156,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetCooldownRemaining()
-		{
-			return m_cooldownTimer != null ? m_cooldownTimer.GetRemainingSeconds(m_level.GetLogicTime()) : 0;
-		}
+		public int GetCooldownRemaining() =>
+			m_cooldownTimer != null ? m_cooldownTimer.GetRemainingSeconds(m_level.GetLogicTime()) : 0;
 
 		/// <summary>Everybody has seen an apprentice that the home already has.</summary>
 		public bool GetHasSeenVillagerApprentice(int type)

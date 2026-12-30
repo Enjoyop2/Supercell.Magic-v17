@@ -18,10 +18,8 @@ namespace Supercell.Magic.Logic.Unit
 
 		public abstract LogicArmySlot Clone();
 
-		public LogicCombatItemData GetCombatItemData()
-		{
-			return m_combatItemData;
-		}
+		public LogicCombatItemData GetCombatItemData() =>
+			m_combatItemData;
 
 		protected void SetCombatItemData(LogicCombatItemData data)
 		{
@@ -39,15 +37,11 @@ namespace Supercell.Magic.Logic.Unit
 			return true;
 		}
 
-		public virtual bool TrySetLevel(int level)
-		{
-			return true;
-		}
+		public virtual bool TrySetLevel(int level) =>
+			true;
 
-		public override int GetHashCode()
-		{
-			return m_combatItemData != null ? GetCount() + 97 * GetSlotType() + 13 * m_combatItemData.GetGlobalID() : 0;
-		}
+		public override int GetHashCode() =>
+			m_combatItemData != null ? GetCount() + 97 * GetSlotType() + 13 * m_combatItemData.GetGlobalID() : 0;
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{

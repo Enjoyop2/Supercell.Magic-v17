@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicMiniLevelUpgradeEntry: what the player paid for a running mini level upgrade.</summary>
 	public class LogicMiniLevelUpgradeEntry
 	{
-		private int i_gameObjectId;
-		private int i_cost;
+		private int
+			i_gameObjectId,
+			i_cost;
+
 		private LogicResourceData m_resourceData;
 
 		public LogicMiniLevelUpgradeEntry()
@@ -23,20 +25,14 @@ namespace Supercell.Magic.Logic.Manager
 			i_cost = cost;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 
-		public int GetCost()
-		{
-			return i_cost;
-		}
+		public int GetCost() =>
+			i_cost;
 
-		public LogicResourceData GetResourceData()
-		{
-			return m_resourceData;
-		}
+		public LogicResourceData GetResourceData() =>
+			m_resourceData;
 
 		public LogicJSONObject Save()
 		{

@@ -30,10 +30,8 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetSlotCount()
-		{
-			return m_partSlots.Size();
-		}
+		public int GetSlotCount() =>
+			m_partSlots.Size();
 
 		public int GetIndexForSlot(string slot)
 		{
@@ -49,9 +47,7 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The part of a slot for which the player chose none.</summary>
-		public LogicBuildingPartData GetDefaultPart(int slotIndex)
-		{
-			return m_defaultParts[slotIndex];
-		}
+		public LogicBuildingPartData GetDefaultPart(int slotIndex) =>
+			m_defaultParts[slotIndex];
 	}
 }

@@ -10,9 +10,7 @@ namespace Supercell.Magic.Logic.Data
 			// LogicUpgradeTaskDataTable.
 		}
 
-		public LogicTaskData GetTaskData(int index)
-		{
-			return (LogicTaskData)m_items[index];
-		}
+		public LogicTaskData GetTaskData(int index) =>
+			(LogicTaskData)m_items[index];
 	}
 }

@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Calendar
 	public class LogicReengagementRewardTier
 	{
 		private int i_points;
+
 		private readonly LogicArrayList<LogicReengagementRewardType> m_rewards = new LogicArrayList<LogicReengagementRewardType>();
 
 		public void Load(LogicJSONObject jsonObject)
@@ -64,19 +65,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return rewardForTownHall;
 		}
 
-		public int GetPoints()
-		{
-			return i_points;
-		}
+		public int GetPoints() =>
+			i_points;
 
-		public int GetRewardCount()
-		{
-			return m_rewards.Size();
-		}
+		public int GetRewardCount() =>
+			m_rewards.Size();
 
-		public LogicReengagementRewardType GetReward(int index)
-		{
-			return m_rewards[index];
-		}
+		public LogicReengagementRewardType GetReward(int index) =>
+			m_rewards[index];
 	}
 }

@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteInt(i_count);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_REJECTED_INVITE_COUNT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_REJECTED_INVITE_COUNT;
 
 		public override int Execute(LogicLevel level)
 		{

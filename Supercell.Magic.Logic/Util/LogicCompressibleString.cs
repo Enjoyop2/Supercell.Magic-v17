@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicCompressibleString
 	{
-		private string s_stringValue;
-		private byte[] m_compressedData;
 		private int i_compressedLength;
+
+		private string s_stringValue;
+
+		private byte[] m_compressedData;
 
 		public void Destruct()
 		{
@@ -45,10 +47,8 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		public string Get()
-		{
-			return s_stringValue;
-		}
+		public string Get() =>
+			s_stringValue;
 
 		public void Set(string value)
 		{
@@ -73,20 +73,14 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		public int GetCompressedLength()
-		{
-			return i_compressedLength;
-		}
+		public int GetCompressedLength() =>
+			i_compressedLength;
 
-		public bool IsCompressed()
-		{
-			return s_stringValue == null && i_compressedLength > 0;
-		}
+		public bool IsCompressed() =>
+			s_stringValue == null && i_compressedLength > 0;
 
-		public byte[] GetCompressed()
-		{
-			return m_compressedData;
-		}
+		public byte[] GetCompressed() =>
+			m_compressedData;
 
 		public byte[] RemoveCompressed()
 		{

@@ -6,9 +6,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class SaveAllianceNoticeMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 15715;
-		private string s_customDescription;
+
 		private bool b_useCustomDescription;
+
 		private int i_background;
+
+		private string s_customDescription;
 
 		public SaveAllianceNoticeMessage() : this(0) { }
 		public SaveAllianceNoticeMessage(short messageVersion) : base(messageVersion) { }

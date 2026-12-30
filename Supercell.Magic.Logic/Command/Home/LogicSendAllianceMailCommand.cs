@@ -32,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEND_ALLIANCE_MAIL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEND_ALLIANCE_MAIL;
 
 		public override void Destruct()
 		{

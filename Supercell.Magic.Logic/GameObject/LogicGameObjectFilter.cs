@@ -6,11 +6,15 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public class LogicGameObjectFilter
 	{
-		private int i_team;
-		private int i_villageType;
-		private bool b_enemyOnly;
-		private bool b_aliveOnly;
-		private bool b_value26;
+		private bool
+			b_enemyOnly,
+			b_aliveOnly,
+			b_value26;
+
+		private int
+			i_team,
+			i_villageType;
+
 		private bool[] ab_gameObjectTypes;
 
 		private LogicArrayList<int> m_objectData;
@@ -49,7 +53,6 @@ namespace Supercell.Magic.Logic.GameObject
 			ab_gameObjectTypes[(int)type] = true;
 		}
 
-
 		public virtual bool TestGameObject(LogicGameObject gameObject)
 		{
 			if (i_villageType >= 0 && gameObject.GetVillageType() != i_villageType)
@@ -87,10 +90,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return true;
 		}
 
-		public virtual bool IsComponentFilter()
-		{
-			return false;
-		}
+		public virtual bool IsComponentFilter() =>
+			false;
 
 		public void PassEnemyOnly(LogicGameObject gameObject)
 		{

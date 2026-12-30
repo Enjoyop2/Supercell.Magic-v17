@@ -4,12 +4,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class BuilderBaseChallengeStreamEntry : StreamEntry
 	{
-		private string s_message;
-		private string s_value104;
-		private int i_value120;
-		private int i_value128;
 		private bool b_closed;
-		private int i_validityInSeconds;
+
+		private int
+			i_value120,
+			i_value128,
+			i_validityInSeconds;
+
+		private string
+			s_message,
+			s_value104;
 
 		public BuilderBaseChallengeStreamEntry()
 		{
@@ -52,39 +56,31 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_validityInSeconds = 0;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public bool GetClosed()
-		{
-			return b_closed;
-		}
+		public bool GetClosed() =>
+			b_closed;
 
 		public void SetClosed(bool value)
 		{
 			b_closed = value;
 		}
 
-		public int GetValidityInSeconds()
-		{
-			return i_validityInSeconds;
-		}
+		public int GetValidityInSeconds() =>
+			i_validityInSeconds;
 
 		public void SetValidityInSeconds(int value)
 		{
 			i_validityInSeconds = value;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.BUILDER_BASE_CHALLENGE;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.BUILDER_BASE_CHALLENGE;
 	}
 }

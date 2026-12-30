@@ -12,10 +12,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 29784;
 
-		private int m_value164 = -1;
+		private int
+			m_value164 = -1,
+			i_visitType;
+
 		private LogicLong m_visitedAvatarId;
 		private LogicClientHome m_visitedClientHome;
-		private int i_visitType;
 		private LogicClientAvatar m_visitorAvatar;
 		private LogicData m_value176;
 

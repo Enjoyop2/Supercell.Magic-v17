@@ -12,8 +12,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicV2HomeDataCommand : LogicServerCommand
 	{
-		private byte[] m_compressedHomeJSON;
 		private int i_stage;
+
+		private byte[] m_compressedHomeJSON;
 
 		public override void Destruct()
 		{
@@ -109,10 +110,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.V2_HOME_DATA;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.V2_HOME_DATA;
 
 		public void SetData(byte[] compressedHomeJSON)
 		{

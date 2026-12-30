@@ -7,16 +7,21 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AdminMessageAvatarStreamEntry : AvatarStreamEntry
 	{
-		private bool b_value89;
-		private string s_titleTID;
-		private string s_descriptionTID;
-		private string s_helpshiftLink;
-		private string s_urlLink;
-		private string s_buttonTID;
-		private bool b_supportMessage;
-		private int i_diamondCount;
-		private bool b_claimed;
-		private int i_value96;
+		private bool
+			b_value89,
+			b_supportMessage,
+			b_claimed;
+
+		private int
+			i_diamondCount,
+			i_value96;
+
+		private string
+			s_titleTID,
+			s_descriptionTID,
+			s_helpshiftLink,
+			s_urlLink,
+			s_buttonTID;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -66,90 +71,72 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			i_value96 = 0;
 		}
 
-		public string GetTitleTID()
-		{
-			return s_titleTID;
-		}
+		public string GetTitleTID() =>
+			s_titleTID;
 
 		public void SetTitleTID(string value)
 		{
 			s_titleTID = value;
 		}
 
-		public string GetDescriptionTID()
-		{
-			return s_descriptionTID;
-		}
+		public string GetDescriptionTID() =>
+			s_descriptionTID;
 
 		public void SetDescriptionTID(string value)
 		{
 			s_descriptionTID = value;
 		}
 
-		public string GetHelpshiftLink()
-		{
-			return s_helpshiftLink;
-		}
+		public string GetHelpshiftLink() =>
+			s_helpshiftLink;
 
 		public void SetHelpshiftLink(string value)
 		{
 			s_helpshiftLink = value;
 		}
 
-		public string GetUrlLink()
-		{
-			return s_urlLink;
-		}
+		public string GetUrlLink() =>
+			s_urlLink;
 
 		public void SetUrlLink(string value)
 		{
 			s_urlLink = value;
 		}
 
-		public string GetButtonTID()
-		{
-			return s_buttonTID;
-		}
+		public string GetButtonTID() =>
+			s_buttonTID;
 
 		public void SetButtonTID(string value)
 		{
 			s_buttonTID = value;
 		}
 
-		public bool IsSupportMessage()
-		{
-			return b_supportMessage;
-		}
+		public bool IsSupportMessage() =>
+			b_supportMessage;
 
 		public void SetSupportMessage(bool value)
 		{
 			b_supportMessage = value;
 		}
 
-		public int GetDiamondCount()
-		{
-			return i_diamondCount;
-		}
+		public int GetDiamondCount() =>
+			i_diamondCount;
 
 		public void SetDiamondCount(int value)
 		{
 			i_diamondCount = value;
 		}
 
-		public bool IsClaimed()
-		{
-			return b_claimed;
-		}
+		public bool IsClaimed() =>
+			b_claimed;
 
 		public void SetClaimed(bool value)
 		{
 			b_claimed = value;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.ADMIN_MESSAGE;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.ADMIN_MESSAGE;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

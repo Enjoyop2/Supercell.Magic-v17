@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt(i_accountPreset);
 		}
 
-		public override short GetMessageType()
-		{
-			return ResetAccountMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ResetAccountMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public int GetAccountPreset()
-		{
-			return i_accountPreset;
-		}
+		public int GetAccountPreset() =>
+			i_accountPreset;
 
 		public void SetAccountPreset(int value)
 		{

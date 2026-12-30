@@ -7,10 +7,13 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 18392;
 
-		private LogicLong m_switchedToAccountId;
-		private bool b_deleteOldAccount;
-		private bool b_moveOpenIdIfPossible;
+		private bool
+			b_deleteOldAccount,
+			b_moveOpenIdIfPossible;
+
 		private string s_value160;
+
+		private LogicLong m_switchedToAccountId;
 
 		public AccountSwitchedMessage() : this(0)
 		{
@@ -42,15 +45,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteString(s_value160);
 		}
 
-		public override short GetMessageType()
-		{
-			return AccountSwitchedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AccountSwitchedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -74,20 +73,16 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_switchedToAccountId = value;
 		}
 
-		public bool GetDeleteOldAccount()
-		{
-			return b_deleteOldAccount;
-		}
+		public bool GetDeleteOldAccount() =>
+			b_deleteOldAccount;
 
 		public void SetDeleteOldAccount(bool value)
 		{
 			b_deleteOldAccount = value;
 		}
 
-		public bool GetMoveOpenIdIfPossible()
-		{
-			return b_moveOpenIdIfPossible;
-		}
+		public bool GetMoveOpenIdIfPossible() =>
+			b_moveOpenIdIfPossible;
 
 		public void SetMoveOpenIdIfPossible(bool value)
 		{

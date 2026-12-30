@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 		public const int MESSAGE_TYPE = 29808;
 
 		private int i_listType;
+
 		private LogicArrayList<FriendEntry> m_friendEntryList;
 
 		public FriendListMessage() : this(0)
@@ -62,15 +63,11 @@ namespace Supercell.Magic.Logic.Message.Friend
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return FriendListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			FriendListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 3;
-		}
+		public override int GetServiceNodeType() =>
+			3;
 
 		public override void Destruct()
 		{
@@ -90,10 +87,8 @@ namespace Supercell.Magic.Logic.Message.Friend
 			m_friendEntryList = list;
 		}
 
-		public int GetListType()
-		{
-			return i_listType;
-		}
+		public int GetListType() =>
+			i_listType;
 
 		public void SetListType(int value)
 		{

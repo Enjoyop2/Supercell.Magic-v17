@@ -16,10 +16,8 @@ namespace Supercell.Magic.Logic.GameObject
 			bunkerComponent.SetMode(0);
 		}
 
-		public LogicAlliancePortalData GetAlliancePortalData()
-		{
-			return (LogicAlliancePortalData)m_data;
-		}
+		public LogicAlliancePortalData GetAlliancePortalData() =>
+			(LogicAlliancePortalData)m_data;
 
 		public override int GetWidthInTiles() => 1;
 		public override int GetHeightInTiles() => 1;
@@ -54,19 +52,13 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 		}
 
-		public override bool ShouldDestruct()
-		{
-			return !m_level.IsInCombatState();
-		}
+		public override bool ShouldDestruct() =>
+			!m_level.IsInCombatState();
 
-		public override bool IsPassable()
-		{
-			return true;
-		}
+		public override bool IsPassable() =>
+			true;
 
-		public override LogicGameObjectType GetGameObjectType()
-		{
-			return LogicGameObjectType.ALLIANCE_PORTAL;
-		}
+		public override LogicGameObjectType GetGameObjectType() =>
+			LogicGameObjectType.ALLIANCE_PORTAL;
 	}
 }

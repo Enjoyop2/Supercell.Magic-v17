@@ -32,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.GEAR_UP_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.GEAR_UP_BUILDING;
 
 		public override void Destruct()
 		{

@@ -11,10 +11,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Starts the boosts that the player gets for a new level of the town hall.</summary>
 	public sealed class LogicActivateTownHallUpgradeBoostsCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ACTIVATE_TOWN_HALL_UPGRADE_BOOSTS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ACTIVATE_TOWN_HALL_UPGRADE_BOOSTS;
 
 		public override int Execute(LogicLevel level)
 		{

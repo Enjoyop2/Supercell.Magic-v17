@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicStartForgeCommand : LogicCommand
 	{
-		private LogicForgeData m_forgeData;
 		private int i_slot;
+
+		private LogicForgeData m_forgeData;
 
 		public LogicStartForgeCommand()
 		{
@@ -36,10 +37,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_slot);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_FORGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_FORGE;
 
 		public override void Destruct()
 		{
@@ -104,9 +103,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public LogicForgeData GetForgeData()
-		{
-			return m_forgeData;
-		}
+		public LogicForgeData GetForgeData() =>
+			m_forgeData;
 	}
 }

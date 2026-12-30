@@ -6,24 +6,28 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 {
 	public class Village2AttackEntry
 	{
-		public const int ATTACK_ENTRY_TYPE_BASE = 0;
-		public const int ATTACK_ENTRY_TYPE_BATTLE_PROGRESS = 1;
+		public const int
+			ATTACK_ENTRY_TYPE_BASE = 0,
+			ATTACK_ENTRY_TYPE_BATTLE_PROGRESS = 1;
 
-		private bool b_new;
-		private bool b_removed;
+		private bool
+			b_new,
+			b_removed;
+
+		private int
+			i_allianceBadgeId,
+			i_allianceExpLevel,
+			i_remainingSeconds;
+
+		private string
+			s_name,
+			s_allianceName;
 
 		private LogicLong m_id;
 		private LogicLong m_accountId;
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
 		private LogicLong m_allianceId;
-
-		private string s_name;
-		private string s_allianceName;
-
-		private int i_allianceBadgeId;
-		private int i_allianceExpLevel;
-		private int i_remainingSeconds;
 
 		public Village2AttackEntry()
 		{
@@ -114,125 +118,99 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 			}
 		}
 
-		public virtual int GetAttackEntryType()
-		{
-			return Village2AttackEntry.ATTACK_ENTRY_TYPE_BASE;
-		}
+		public virtual int GetAttackEntryType() =>
+			Village2AttackEntry.ATTACK_ENTRY_TYPE_BASE;
 
-		public bool IsNew()
-		{
-			return b_new;
-		}
+		public bool IsNew() =>
+			b_new;
 
 		public void SetNew(bool value)
 		{
 			b_new = value;
 		}
 
-		public bool IsRemoved()
-		{
-			return b_removed;
-		}
+		public bool IsRemoved() =>
+			b_removed;
 
 		public void SetRemoved(bool value)
 		{
 			b_removed = value;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public LogicLong GetAccountId()
-		{
-			return m_accountId;
-		}
+		public LogicLong GetAccountId() =>
+			m_accountId;
 
 		public void SetAccountId(LogicLong value)
 		{
 			m_accountId = value;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{
 			m_avatarId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeId()
-		{
-			return i_allianceBadgeId;
-		}
+		public int GetAllianceBadgeId() =>
+			i_allianceBadgeId;
 
 		public void SetAllianceBadgeId(int value)
 		{
 			i_allianceBadgeId = value;
 		}
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
 		public void SetAllianceExpLevel(int value)
 		{
 			i_allianceExpLevel = value;
 		}
 
-		public int GetRemainingSeconds()
-		{
-			return i_remainingSeconds;
-		}
+		public int GetRemainingSeconds() =>
+			i_remainingSeconds;
 
 		public void SetRemainingSeconds(int value)
 		{

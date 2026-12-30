@@ -28,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_itemData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_CHARACTER_ITEM;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_CHARACTER_ITEM;
 
 		public override int Execute(LogicLevel level)
 		{

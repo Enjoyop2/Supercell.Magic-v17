@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_backgroundData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_SEEN_VILLAGE_BACKGROUND;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_SEEN_VILLAGE_BACKGROUND;
 
 		public override int Execute(LogicLevel level)
 		{

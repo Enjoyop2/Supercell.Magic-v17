@@ -13,38 +13,43 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicAllianceGamesManager: the clan games score of the player and the rewards to choose from.</summary>
 	public class LogicAllianceGamesManager
 	{
-		public const int STATUS_PARTICIPATING = 0;
-		public const int STATUS_CAN_PARTICIPATE = 1;
-		public const int STATUS_TOWN_HALL_TOO_LOW = 2;
-		public const int STATUS_NO_ALLIANCE = 3;
-		public const int STATUS_OTHER_ALLIANCE = 4;
-		public const int STATUS_NO_GAMES = 5;
+		public const int
+			STATUS_PARTICIPATING = 0,
+			STATUS_CAN_PARTICIPATE = 1,
+			STATUS_TOWN_HALL_TOO_LOW = 2,
+			STATUS_NO_ALLIANCE = 3,
+			STATUS_OTHER_ALLIANCE = 4,
+			STATUS_NO_GAMES = 5;
 
 		private const int OFFERED_REWARD_COUNT = 3;
+
 		private const int FREE_DIAMOND_REASON = 9;
+
+		private bool
+			b_personalRewardAlternate,
+			b_rewardsClaimed,
+			b_personalRewardClaimed;
+
+		private int
+			i_lastSeen,
+			i_lastEnd,
+			i_personalScore,
+			i_personalMaxScore,
+			i_personalReward,
+			m_allianceScore = -1,
+			i_cooldown,
+			i_nextCooldown,
+			m_lastSeenId = -1,
+			m_personalRewardThreshold = -1,
+			m_personalRewardIndex = -1;
+
+		private string s_allianceName;
 
 		private readonly LogicLevel m_level;
 
-		private int i_lastSeen;
 		internal int m_lastId = -1;
-		private int i_lastEnd;
-		private int i_personalScore;
-		private int i_personalMaxScore;
-		private int i_personalReward;
-		private int m_allianceScore = -1;
-		private int i_cooldown;
-		private int i_nextCooldown;
-		private int m_lastSeenId = -1;
-		private int m_personalRewardThreshold = -1;
-		private int m_personalRewardIndex = -1;
-		private bool b_personalRewardAlternate;
-
-		// The names are those of the save, but both are true until the player takes the reward.
-		private bool b_rewardsClaimed;
-		private bool b_personalRewardClaimed;
 
 		private LogicLong m_allianceId;
-		private string s_allianceName;
 
 		private readonly LogicArrayList<int> m_thresholds = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_thresholdAllianceXP = new LogicArrayList<int>();
@@ -57,60 +62,42 @@ namespace Supercell.Magic.Logic.Manager
 			m_level = level;
 		}
 
-		private int GetCurrentTime()
-		{
-			return m_level.GetGameMode().GetCurrentTime();
-		}
+		private int GetCurrentTime() =>
+			m_level.GetGameMode().GetCurrentTime();
 
-		public LogicCalendarEventAllianceGames GetCurrentAllianceGames()
-		{
-			return LogicCalendarEventAllianceGames.GetFirstActiveAllianceGamesEvent(m_level.GetCalendar());
-		}
+		public LogicCalendarEventAllianceGames GetCurrentAllianceGames() =>
+			LogicCalendarEventAllianceGames.GetFirstActiveAllianceGamesEvent(m_level.GetCalendar());
 
-		public int GetLastSeenGamesId()
-		{
-			return i_lastSeen;
-		}
+		public int GetLastSeenGamesId() =>
+			i_lastSeen;
 
 		public void SetLastSeenGamesId(int value)
 		{
 			i_lastSeen = value;
 		}
 
-		public LogicArrayList<int> GetRewardThresholdScoreTargets()
-		{
-			return m_thresholds;
-		}
+		public LogicArrayList<int> GetRewardThresholdScoreTargets() =>
+			m_thresholds;
 
-		public int GetLastParticipatedGamesId()
-		{
-			return m_lastId;
-		}
+		public int GetLastParticipatedGamesId() =>
+			m_lastId;
 
-		public int GetLastParticipatedGamesEndTime()
-		{
-			return i_lastEnd;
-		}
+		public int GetLastParticipatedGamesEndTime() =>
+			i_lastEnd;
 
 		public void SetLastSeenFinishedTaskId(int value)
 		{
 			m_lastSeenId = value;
 		}
 
-		public int GetPersonalScore()
-		{
-			return i_personalScore;
-		}
+		public int GetPersonalScore() =>
+			i_personalScore;
 
-		public int GetPersonalMaxScore()
-		{
-			return i_personalMaxScore;
-		}
+		public int GetPersonalMaxScore() =>
+			i_personalMaxScore;
 
-		public LogicLong GetJoinedAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetJoinedAllianceId() =>
+			m_allianceId;
 
 		public void SetJoinedAllianceId(LogicLong allianceId)
 		{
@@ -241,10 +228,8 @@ namespace Supercell.Magic.Logic.Manager
 			return rewards;
 		}
 
-		private static bool IsStoredResource(LogicData data)
-		{
-			return data.GetDataType() == LogicDataType.RESOURCE && data != LogicDataTables.GetDiamondsData() && data != LogicDataTables.GetMedalsData();
-		}
+		private static bool IsStoredResource(LogicData data) =>
+			data.GetDataType() == LogicDataType.RESOURCE && data != LogicDataTables.GetDiamondsData() && data != LogicDataTables.GetMedalsData();
 
 		public int GetParticipationStatus()
 		{
@@ -321,11 +306,8 @@ namespace Supercell.Magic.Logic.Manager
 			i_cooldown = GetCurrentTime();
 		}
 
-		public int GetGemCostToSkipPersonalCooldown()
-		{
-			return LogicDataTables.GetGlobals().GetClanGamesTrashCooldownSkipCostPercentage() *
-				   LogicGamePlayUtil.GetSpeedUpCost(i_cooldown - GetCurrentTime(), 0, 0) / 100;
-		}
+		public int GetGemCostToSkipPersonalCooldown() =>
+			LogicDataTables.GetGlobals().GetClanGamesTrashCooldownSkipCostPercentage() * LogicGamePlayUtil.GetSpeedUpCost(i_cooldown - GetCurrentTime(), 0, 0) / 100;
 
 		private int GetNumRewardsClaimable()
 		{
@@ -446,10 +428,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public bool HasEarnedPersonalReward()
-		{
-			return b_personalRewardClaimed;
-		}
+		public bool HasEarnedPersonalReward() =>
+			b_personalRewardClaimed;
 
 		/// <summary>A second reward of a threshold, after the rewards of the clan and not the one that was chosen there.</summary>
 		public bool CheckCanClaimPersonalReward(int threshold, int index, bool alternate)
@@ -487,11 +467,8 @@ namespace Supercell.Magic.Logic.Manager
 			return true;
 		}
 
-		public bool CanFinaliseAllianceScore()
-		{
-			return m_lastId >= 1 && m_allianceScore < 0 && m_allianceId != null &&
-				   GetCurrentTime() > i_lastEnd + LogicDataTables.GetGlobals().GetClanGamesDelayAfterEndForScore();
-		}
+		public bool CanFinaliseAllianceScore() =>
+			m_lastId >= 1 && m_allianceScore < 0 && m_allianceId != null && GetCurrentTime() > i_lastEnd + LogicDataTables.GetGlobals().GetClanGamesDelayAfterEndForScore();
 
 		public void Load(LogicJSONObject jsonObject)
 		{

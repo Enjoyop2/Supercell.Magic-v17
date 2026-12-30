@@ -7,17 +7,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	// updatePublishTimer reads +48 as absolute expiry. +40/+64/+72 have no proven names.
 	public class AllianceNotice
 	{
-		private int i_expireTime;
-		private string s_allianceDescription;
-		private int i_value64;
-		private int i_background;
-		private AllianceHeaderEntry m_allianceHeaderEntry;
-		private int i_publishTime;
 		private bool b_useCustomDescription;
-		private string s_noticeId;
-		private string s_customDescription;
+
+		private int
+			i_expireTime,
+			i_value64,
+			i_background,
+			i_publishTime,
+			i_value40;
+
+		private string
+			s_allianceDescription,
+			s_noticeId,
+			s_customDescription;
+
+		private AllianceHeaderEntry m_allianceHeaderEntry;
 		private long m_value72;
-		private int i_value40;
 
 		public void Decode(ByteStream stream)
 		{
@@ -81,10 +86,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			i_value40 = 0;
 		}
 
-		public string GetDescription()
-		{
-			return b_useCustomDescription ? s_customDescription : s_allianceDescription;
-		}
+		public string GetDescription() =>
+			b_useCustomDescription ? s_customDescription : s_allianceDescription;
 
 		public int GetExpireTime() => i_expireTime;
 		public void SetExpireTime(int value) => i_expireTime = value;

@@ -49,15 +49,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return StartFriendlyChallengeSpectateMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			StartFriendlyChallengeSpectateMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 23;
-		}
+		public override int GetServiceNodeType() =>
+			23;
 
 		public override void Destruct()
 		{
@@ -67,20 +63,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_homeId = null;
 		}
 
-		public LogicLong GetChallengeId()
-		{
-			return m_challengeId;
-		}
+		public LogicLong GetChallengeId() =>
+			m_challengeId;
 
 		public void SetChallengeId(LogicLong value)
 		{
 			m_challengeId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{

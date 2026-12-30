@@ -11,9 +11,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 21000;
 
+		private int i_value160;
+
 		private LogicLong m_value144;
 		private long m_value152;
-		private int i_value160;
 
 		public AllianceWarAttackEventNotificationMessage() : base(0)
 		{

@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicElderKickCommand : LogicCommand
 	{
-		private LogicLong m_playerId;
 		private string s_message;
+
+		private LogicLong m_playerId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -41,10 +42,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ELDER_KICK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ELDER_KICK;
 
 		public override void Destruct()
 		{

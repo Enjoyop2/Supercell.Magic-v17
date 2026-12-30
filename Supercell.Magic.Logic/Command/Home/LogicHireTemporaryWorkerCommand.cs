@@ -36,10 +36,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.HIRE_TEMPORARY_WORKER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.HIRE_TEMPORARY_WORKER;
 
 		public override int Execute(LogicLevel level)
 		{

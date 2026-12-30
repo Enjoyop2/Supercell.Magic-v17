@@ -13,10 +13,8 @@ namespace Supercell.Magic.Logic.Manager
 		private readonly LogicArrayList<int> m_lastSeen = new LogicArrayList<int>();
 		private readonly LogicArrayList<LogicData> m_leagueShopSeen = new LogicArrayList<LogicData>();
 
-		public int GetLastSeen(int seenType)
-		{
-			return seenType < LogicLastSeenManager.SEEN_TYPE_COUNT && seenType < m_lastSeen.Size() ? m_lastSeen[seenType] : 0;
-		}
+		public int GetLastSeen(int seenType) =>
+			seenType < LogicLastSeenManager.SEEN_TYPE_COUNT && seenType < m_lastSeen.Size() ? m_lastSeen[seenType] : 0;
 
 		public bool SetLastSeen(int seenType, int value)
 		{
@@ -35,10 +33,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>Only hero equipment is shown as new.</summary>
-		public bool IsLeagueMedalShopItemSeen(LogicData data)
-		{
-			return data.GetDataType() != LogicDataType.CHARACTER_ITEM || m_leagueShopSeen.IndexOf(data) != -1;
-		}
+		public bool IsLeagueMedalShopItemSeen(LogicData data) =>
+			data.GetDataType() != LogicDataType.CHARACTER_ITEM || m_leagueShopSeen.IndexOf(data) != -1;
 
 		public void SetLeagueMedalShopItemSeen(LogicData data, bool seen)
 		{

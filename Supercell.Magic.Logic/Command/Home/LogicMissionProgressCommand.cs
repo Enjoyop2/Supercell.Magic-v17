@@ -33,10 +33,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_missionData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MISSION_PROGRESS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MISSION_PROGRESS;
 
 		public override void Destruct()
 		{

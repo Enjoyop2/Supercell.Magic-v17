@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 12865;
 
-		private LogicLong m_allianceId;
 		private bool b_localRankings;
+
 		private int i_villageType;
+
+		private LogicLong m_allianceId;
 
 		public AskForAllianceRankingListMessage() : this(0)
 		{
@@ -52,15 +54,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_stream.WriteInt(i_villageType);
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForAllianceRankingListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForAllianceRankingListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 28;
-		}
+		public override int GetServiceNodeType() =>
+			28;
 
 		public override void Destruct()
 		{
@@ -83,20 +81,16 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_allianceId = value;
 		}
 
-		public bool GetLocalRankings()
-		{
-			return b_localRankings;
-		}
+		public bool GetLocalRankings() =>
+			b_localRankings;
 
 		public void SetLocalRankings(bool value)
 		{
 			b_localRankings = value;
 		}
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
 		public void SetVillageType(int value)
 		{

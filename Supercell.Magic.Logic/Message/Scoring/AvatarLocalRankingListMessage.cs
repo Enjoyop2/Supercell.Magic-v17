@@ -57,15 +57,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarLocalRankingListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarLocalRankingListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{

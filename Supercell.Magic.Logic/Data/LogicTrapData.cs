@@ -8,56 +8,72 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicTrapData : LogicGameObjectData
 	{
-		private string s_swf;
-		private string s_bigPictureSWF;
-		private string s_exportNameLocked;
-		private int i_hintPriority;
+		private bool
+			b_enableByCalendar,
+			b_hasAltMode,
+			b_visible,
+			b_ejectVictims,
+			b_airTrigger,
+			b_groundTrigger,
+			b_disabled,
+			b_penetratingProjectile;
+
+		private int
+			i_hintPriority,
+			i_upgradeLevelCount,
+			i_preferredTargetDamageMod,
+			i_minTriggerHousingLimit,
+			i_timeBetweenSpawnsMS,
+			i_spawnInitialDelayMS,
+			i_throwDistance,
+			i_triggerRadius,
+			i_directionCount,
+			i_actionFrame,
+			i_pushback,
+			i_speedMod,
+			i_damageMod,
+			i_hitDelayMS,
+			i_hitCount,
+			i_width,
+			i_height,
+			i_pushbackTime,
+			i_pushbackHousingLimit,
+			i_penetratingRadius,
+			i_penetratingExtraRange,
+			i_maxTargetRange,
+			i_fadeTimeMS;
+
+		private string
+			s_swf,
+			s_bigPictureSWF,
+			s_exportNameLocked;
+
+		private int[]
+			ai_constructionTimes,
+			ai_townHallLevel,
+			ai_buildCost,
+			ai_strenghtWeight,
+			ai_damage,
+			ai_damageRadius,
+			ai_ejectHousingLimit,
+			ai_numSpawns,
+			ai_durationMS,
+			ai_maxProjectileCount,
+			ai_spawnLvl;
+
+		private string[]
+			as_exportName,
+			as_bigPicture,
+			as_exportNameTriggered,
+			as_exportNameBuildAnim,
+			as_exportNameBroken,
+			as_exportNameTriggeredAir,
+			as_exportNameAir,
+			as_exportNameBuildAnimAir,
+			as_exportNameBrokenAir;
+
 		private LogicData m_previewScenario;
 		private LogicData m_altPreviewScenario;
-		private string[] as_exportName;
-		private string[] as_bigPicture;
-		private string[] as_exportNameTriggered;
-		private string[] as_exportNameBuildAnim;
-		private string[] as_exportNameBroken;
-		private string[] as_exportNameTriggeredAir;
-		private string[] as_exportNameAir;
-		private string[] as_exportNameBuildAnimAir;
-		private string[] as_exportNameBrokenAir;
-
-		private bool b_enableByCalendar;
-		private bool b_hasAltMode;
-		private bool b_visible;
-		private bool b_ejectVictims;
-		private bool b_airTrigger;
-		private bool b_groundTrigger;
-
-		private int i_upgradeLevelCount;
-		private int i_preferredTargetDamageMod;
-		private int i_minTriggerHousingLimit;
-		private int i_timeBetweenSpawnsMS;
-		private int i_spawnInitialDelayMS;
-		private int i_throwDistance;
-		private int i_triggerRadius;
-		private int i_directionCount;
-		private int i_actionFrame;
-		private int i_pushback;
-		private int i_speedMod;
-		private int i_damageMod;
-		private int i_hitDelayMS;
-		private int i_hitCount;
-
-		private int[] ai_constructionTimes;
-		private int[] ai_townHallLevel;
-		private int[] ai_buildCost;
-		private int[] ai_strenghtWeight;
-		private int[] ai_damage;
-		private int[] ai_damageRadius;
-		private int[] ai_ejectHousingLimit;
-		private int[] ai_numSpawns;
-		private int[] ai_durationMS;
-
-		private int i_width;
-		private int i_height;
 
 		private LogicProjectileData[] m_projectileData;
 
@@ -74,17 +90,6 @@ namespace Supercell.Magic.Logic.Data
 		private LogicCharacterData m_spawnedCharGroundData;
 		private LogicCharacterData m_spawnedCharAirData;
 		private LogicResourceData m_buildResourceData;
-
-		private int[] ai_maxProjectileCount;
-		private int[] ai_spawnLvl;
-		private int i_pushbackTime;
-		private int i_pushbackHousingLimit;
-		private bool b_disabled;
-		private bool b_penetratingProjectile;
-		private int i_penetratingRadius;
-		private int i_penetratingExtraRange;
-		private int i_maxTargetRange;
-		private int i_fadeTimeMS;
 
 		public LogicTrapData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -237,10 +242,8 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public string GetIconExportName(int upgLevel)
-		{
-			return i_directionCount > 0 ? as_exportName[upgLevel] + "_0" : as_exportName[upgLevel];
-		}
+		public string GetIconExportName(int upgLevel) =>
+			i_directionCount > 0 ? as_exportName[upgLevel] + "_0" : as_exportName[upgLevel];
 
 		public string GetExportName(int upgLevel, bool air, int direction)
 		{
@@ -254,10 +257,8 @@ namespace Supercell.Magic.Logic.Data
 			return i_directionCount > 0 ? name + "_" + direction : name;
 		}
 
-		public string GetExportNameUpgrade(int upgLevel, bool air)
-		{
-			return air ? as_exportNameBuildAnimAir[upgLevel] : as_exportNameBuildAnim[upgLevel];
-		}
+		public string GetExportNameUpgrade(int upgLevel, bool air) =>
+			air ? as_exportNameBuildAnimAir[upgLevel] : as_exportNameBuildAnim[upgLevel];
 
 		public string GetExportNameBroken(int upgLevel, bool air, int direction)
 		{
@@ -265,45 +266,29 @@ namespace Supercell.Magic.Logic.Data
 			return i_directionCount > 0 ? name + "_" + direction : name;
 		}
 
-		public string GetExportNameLocked()
-		{
-			return s_exportNameLocked;
-		}
+		public string GetExportNameLocked() =>
+			s_exportNameLocked;
 
-		public int GetWidth()
-		{
-			return i_width;
-		}
+		public int GetWidth() =>
+			i_width;
 
-		public int GetHeight()
-		{
-			return i_height;
-		}
+		public int GetHeight() =>
+			i_height;
 
-		public int GetUpgradeLevelCount()
-		{
-			return i_upgradeLevelCount;
-		}
+		public int GetUpgradeLevelCount() =>
+			i_upgradeLevelCount;
 
-		public int GetSpawnInitialDelayMS()
-		{
-			return i_spawnInitialDelayMS;
-		}
+		public int GetSpawnInitialDelayMS() =>
+			i_spawnInitialDelayMS;
 
-		public int GetNumSpawns(int upgLevel)
-		{
-			return ai_numSpawns[upgLevel];
-		}
+		public int GetNumSpawns(int upgLevel) =>
+			ai_numSpawns[upgLevel];
 
-		public int GetConstructionTime(int upgLevel, LogicLevel level)
-		{
-			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(ai_constructionTimes[upgLevel], level, this, upgLevel);
-		}
+		public int GetConstructionTime(int upgLevel, LogicLevel level) =>
+			LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(ai_constructionTimes[upgLevel], level, this, upgLevel);
 
-		public LogicResourceData GetBuildResource()
-		{
-			return m_buildResourceData;
-		}
+		public LogicResourceData GetBuildResource() =>
+			m_buildResourceData;
 
 		public int GetBuildCost(int upgLevel, LogicLevel level)
 		{
@@ -321,77 +306,49 @@ namespace Supercell.Magic.Logic.Data
 			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(ai_buildCost[upgLevel], level, this, upgLevel);
 		}
 
-		public int GetRequiredTownHallLevel(int upgLevel)
-		{
-			return ai_townHallLevel[upgLevel];
-		}
+		public int GetRequiredTownHallLevel(int upgLevel) =>
+			ai_townHallLevel[upgLevel];
 
 		/// <summary>The number of attacks on a district in which the trap goes off, 0 for a trap that goes off once.</summary>
-		public virtual int GetCapitalTriggerCount()
-		{
-			return 0;
-		}
+		public virtual int GetCapitalTriggerCount() =>
+			0;
 
-		public LogicCharacterData GetSpawnedCharAir()
-		{
-			return m_spawnedCharAirData;
-		}
+		public LogicCharacterData GetSpawnedCharAir() =>
+			m_spawnedCharAirData;
 
-		public LogicCharacterData GetSpawnedCharGround()
-		{
-			return m_spawnedCharGroundData;
-		}
+		public LogicCharacterData GetSpawnedCharGround() =>
+			m_spawnedCharGroundData;
 
-		public bool HasAlternativeMode()
-		{
-			return b_hasAltMode;
-		}
+		public bool HasAlternativeMode() =>
+			b_hasAltMode;
 
 		/// <summary>The attacker sees it from the start.</summary>
-		public bool IsVisible()
-		{
-			return b_visible;
-		}
+		public bool IsVisible() =>
+			b_visible;
 
-		public int GetThrowDistance()
-		{
-			return i_throwDistance;
-		}
+		public int GetThrowDistance() =>
+			i_throwDistance;
 
-		public int GetDirectionCount()
-		{
-			return i_directionCount;
-		}
+		public int GetDirectionCount() =>
+			i_directionCount;
 
-		public int GetDamage(int idx)
-		{
-			return ai_damage[idx];
-		}
+		public int GetDamage(int idx) =>
+			ai_damage[idx];
 
-		public int GetDamageRadius(int idx)
-		{
-			return ai_damageRadius[idx];
-		}
+		public int GetDamageRadius(int idx) =>
+			ai_damageRadius[idx];
 
-		public override bool IsEnableByCalendar()
-		{
-			return b_enableByCalendar;
-		}
+		public override bool IsEnableByCalendar() =>
+			b_enableByCalendar;
 
-		public int GetStrengthWeight(int idx)
-		{
-			return ai_strenghtWeight[idx];
-		}
+		public int GetStrengthWeight(int idx) =>
+			ai_strenghtWeight[idx];
 
-		public int GetEjectHousingLimit(int idx)
-		{
-			return ai_ejectHousingLimit[idx];
-		}
+		public int GetEjectHousingLimit(int idx) =>
+			ai_ejectHousingLimit[idx];
 
-		public int GetPushback()
-		{
-			return i_pushback;
-		}
+		public int GetPushback() =>
+			i_pushback;
 
 		public int GetMaxUpgradeLevelForTownHallLevel(int townHallLevel)
 		{
@@ -408,175 +365,107 @@ namespace Supercell.Magic.Logic.Data
 			return -1;
 		}
 
-		public bool GetEjectVictims()
-		{
-			return b_ejectVictims;
-		}
+		public bool GetEjectVictims() =>
+			b_ejectVictims;
 
-		public bool GetAirTrigger()
-		{
-			return b_airTrigger;
-		}
+		public bool GetAirTrigger() =>
+			b_airTrigger;
 
-		public bool GetGroundTrigger()
-		{
-			return b_groundTrigger;
-		}
+		public bool GetGroundTrigger() =>
+			b_groundTrigger;
 
-		public int GetMinTriggerHousingLimit()
-		{
-			return i_minTriggerHousingLimit;
-		}
+		public int GetMinTriggerHousingLimit() =>
+			i_minTriggerHousingLimit;
 
-		public int GetTimeBetweenSpawnsMS()
-		{
-			return i_timeBetweenSpawnsMS;
-		}
+		public int GetTimeBetweenSpawnsMS() =>
+			i_timeBetweenSpawnsMS;
 
-		public int GetTriggerRadius()
-		{
-			return i_triggerRadius;
-		}
+		public int GetTriggerRadius() =>
+			i_triggerRadius;
 
-		public int GetActionFrame()
-		{
-			return i_actionFrame;
-		}
+		public int GetActionFrame() =>
+			i_actionFrame;
 
-		public int GetSpeedMod()
-		{
-			return i_speedMod;
-		}
+		public int GetSpeedMod() =>
+			i_speedMod;
 
-		public int GetDamageMod()
-		{
-			return i_damageMod;
-		}
+		public int GetDamageMod() =>
+			i_damageMod;
 
-		public int GetDurationMS(int upgLevel)
-		{
-			return ai_durationMS[upgLevel];
-		}
+		public int GetDurationMS(int upgLevel) =>
+			ai_durationMS[upgLevel];
 
-		public int GetHitDelayMS()
-		{
-			return i_hitDelayMS;
-		}
+		public int GetHitDelayMS() =>
+			i_hitDelayMS;
 
-		public int GetHitCount()
-		{
-			return i_hitCount;
-		}
+		public int GetHitCount() =>
+			i_hitCount;
 
-		public LogicSpellData GetSpell()
-		{
-			return m_spell;
-		}
+		public LogicSpellData GetSpell() =>
+			m_spell;
 
-		public LogicProjectileData GetProjectile(int idx)
-		{
-			return m_projectileData[idx];
-		}
+		public LogicProjectileData GetProjectile(int idx) =>
+			m_projectileData[idx];
 
-		public LogicEffectData GetEffect()
-		{
-			return m_effectData;
-		}
+		public LogicEffectData GetEffect() =>
+			m_effectData;
 
-		public LogicEffectData GetEffect2()
-		{
-			return m_effect2Data;
-		}
+		public LogicEffectData GetEffect2() =>
+			m_effect2Data;
 
-		public LogicEffectData GetEffectBroken()
-		{
-			return m_effectBrokenData;
-		}
+		public LogicEffectData GetEffectBroken() =>
+			m_effectBrokenData;
 
-		public LogicEffectData GetDamageEffect()
-		{
-			return m_damageEffectData;
-		}
+		public LogicEffectData GetDamageEffect() =>
+			m_damageEffectData;
 
-		public LogicEffectData GetPickUpEffect()
-		{
-			return m_pickUpEffectData;
-		}
+		public LogicEffectData GetPickUpEffect() =>
+			m_pickUpEffectData;
 
-		public LogicEffectData GetPlacingEffect()
-		{
-			return m_placingEffectData;
-		}
+		public LogicEffectData GetPlacingEffect() =>
+			m_placingEffectData;
 
-		public LogicEffectData GetAppearEffect()
-		{
-			return m_appearEffectData;
-		}
+		public LogicEffectData GetAppearEffect() =>
+			m_appearEffectData;
 
-		public LogicEffectData GetToggleAttackModeEffect()
-		{
-			return m_toggleAttackModeEffectData;
-		}
+		public LogicEffectData GetToggleAttackModeEffect() =>
+			m_toggleAttackModeEffectData;
 
-		public LogicCharacterData GetPreferredTarget()
-		{
-			return m_preferredTargetData;
-		}
+		public LogicCharacterData GetPreferredTarget() =>
+			m_preferredTargetData;
 
-		public int GetPreferredTargetDamageMod()
-		{
-			return i_preferredTargetDamageMod;
-		}
+		public int GetPreferredTargetDamageMod() =>
+			i_preferredTargetDamageMod;
 
-		public int GetMaxProjectileCount(int upgLevel)
-		{
-			return ai_maxProjectileCount[upgLevel];
-		}
+		public int GetMaxProjectileCount(int upgLevel) =>
+			ai_maxProjectileCount[upgLevel];
 
-		public int GetSpawnLvl(int upgLevel)
-		{
-			return ai_spawnLvl[upgLevel];
-		}
+		public int GetSpawnLvl(int upgLevel) =>
+			ai_spawnLvl[upgLevel];
 
-		public int GetPushbackTime()
-		{
-			return i_pushbackTime;
-		}
+		public int GetPushbackTime() =>
+			i_pushbackTime;
 
-		public int GetPushbackHousingLimit()
-		{
-			return i_pushbackHousingLimit;
-		}
+		public int GetPushbackHousingLimit() =>
+			i_pushbackHousingLimit;
 
-		public bool GetDisabled()
-		{
-			return b_disabled;
-		}
+		public bool GetDisabled() =>
+			b_disabled;
 
-		public bool GetPenetratingProjectile()
-		{
-			return b_penetratingProjectile;
-		}
+		public bool GetPenetratingProjectile() =>
+			b_penetratingProjectile;
 
-		public int GetPenetratingRadius()
-		{
-			return i_penetratingRadius;
-		}
+		public int GetPenetratingRadius() =>
+			i_penetratingRadius;
 
-		public int GetPenetratingExtraRange()
-		{
-			return i_penetratingExtraRange;
-		}
+		public int GetPenetratingExtraRange() =>
+			i_penetratingExtraRange;
 
-		public int GetMaxTargetRange()
-		{
-			return i_maxTargetRange;
-		}
+		public int GetMaxTargetRange() =>
+			i_maxTargetRange;
 
-		public int GetFadeTimeMS()
-		{
-			return i_fadeTimeMS;
-		}
+		public int GetFadeTimeMS() =>
+			i_fadeTimeMS;
 
 		/// <summary>The trap hits one troop only, so the troop has to be large enough for it.</summary>
 		public bool IsSingleTarget()
@@ -590,9 +479,7 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The trap shoots along a line, so it is triggered by troops in front of it.</summary>
-		public bool HasRectangularTriggerArea(int upgLevel)
-		{
-			return i_directionCount >= 1 && m_projectileData[upgLevel] != null && m_projectileData[upgLevel].GetPenetratingHitBoxWidth() > 0;
-		}
+		public bool HasRectangularTriggerArea(int upgLevel) =>
+			i_directionCount >= 1 && m_projectileData[upgLevel] != null && m_projectileData[upgLevel].GetPenetratingHitBoxWidth() > 0;
 	}
 }

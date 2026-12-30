@@ -9,19 +9,25 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 11206;
 
-		private string s_allianceDescription;
-		private string s_value152;
-		private int i_allianceBadgeData;
-		private int i_allianceType;
-		private int i_requiredScore;
-		private int i_requiredDuelScore;
-		private int i_requiredTownHallLevel;
-		private int i_warFrequency;
+		private bool
+			b_publishWarLog,
+			b_allowArrangedWarRequests,
+			b_familyFriendly;
+
+		private int
+			i_allianceBadgeData,
+			i_allianceType,
+			i_requiredScore,
+			i_requiredDuelScore,
+			i_requiredTownHallLevel,
+			i_warFrequency;
+
+		private string
+			s_allianceDescription,
+			s_value152;
+
 		private LogicData m_region;
 		private LogicData m_chatLocale;
-		private bool b_publishWarLog;
-		private bool b_allowArrangedWarRequests;
-		private bool b_familyFriendly;
 		private LogicArrayList<LogicData> m_tagList;
 
 		public ChangeAllianceSettingsMessage() : this(0)
@@ -91,15 +97,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return ChangeAllianceSettingsMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ChangeAllianceSettingsMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -121,130 +123,104 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
-		public string GetAllianceDescription()
-		{
-			return s_allianceDescription;
-		}
+		public string GetAllianceDescription() =>
+			s_allianceDescription;
 
 		public void SetAllianceDescription(string value)
 		{
 			s_allianceDescription = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public int GetAllianceType()
-		{
-			return i_allianceType;
-		}
+		public int GetAllianceType() =>
+			i_allianceType;
 
 		public void SetAllianceType(int value)
 		{
 			i_allianceType = value;
 		}
 
-		public int GetRequiredScore()
-		{
-			return i_requiredScore;
-		}
+		public int GetRequiredScore() =>
+			i_requiredScore;
 
 		public void SetRequiredScore(int value)
 		{
 			i_requiredScore = value;
 		}
 
-		public int GetRequiredDuelScore()
-		{
-			return i_requiredDuelScore;
-		}
+		public int GetRequiredDuelScore() =>
+			i_requiredDuelScore;
 
 		public void SetRequiredDuelScore(int value)
 		{
 			i_requiredDuelScore = value;
 		}
 
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTownHallLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTownHallLevel;
 
 		public void SetRequiredTownHallLevel(int value)
 		{
 			i_requiredTownHallLevel = value;
 		}
 
-		public int GetWarFrequency()
-		{
-			return i_warFrequency;
-		}
+		public int GetWarFrequency() =>
+			i_warFrequency;
 
 		public void SetWarFrequency(int value)
 		{
 			i_warFrequency = value;
 		}
 
-		public LogicData GetRegion()
-		{
-			return m_region;
-		}
+		public LogicData GetRegion() =>
+			m_region;
 
 		public void SetRegion(LogicData value)
 		{
 			m_region = value;
 		}
 
-		public LogicData GetChatLocale()
-		{
-			return m_chatLocale;
-		}
+		public LogicData GetChatLocale() =>
+			m_chatLocale;
 
 		public void SetChatLocale(LogicData value)
 		{
 			m_chatLocale = value;
 		}
 
-		public bool GetPublishWarLog()
-		{
-			return b_publishWarLog;
-		}
+		public bool GetPublishWarLog() =>
+			b_publishWarLog;
 
 		public void SetPublishWarLog(bool value)
 		{
 			b_publishWarLog = value;
 		}
 
-		public bool GetAllowArrangedWarRequests()
-		{
-			return b_allowArrangedWarRequests;
-		}
+		public bool GetAllowArrangedWarRequests() =>
+			b_allowArrangedWarRequests;
 
 		public void SetAllowArrangedWarRequests(bool value)
 		{
 			b_allowArrangedWarRequests = value;
 		}
 
-		public bool GetFamilyFriendly()
-		{
-			return b_familyFriendly;
-		}
+		public bool GetFamilyFriendly() =>
+			b_familyFriendly;
 
 		public void SetFamilyFriendly(bool value)
 		{
 			b_familyFriendly = value;
 		}
 
-		public LogicArrayList<LogicData> GetTagList()
-		{
-			return m_tagList;
-		}
+		public LogicArrayList<LogicData> GetTagList() =>
+			m_tagList;
 
 		public void SetTagList(LogicArrayList<LogicData> value)
 		{

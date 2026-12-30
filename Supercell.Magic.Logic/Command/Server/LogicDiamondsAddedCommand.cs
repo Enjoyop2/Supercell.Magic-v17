@@ -7,26 +7,28 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDiamondsAddedCommand : LogicServerCommand
 	{
-		private bool b_freeDiamonds;
-		private bool b_bundlePackage;
-		// Game.i64 only hands the "unused" fields, named by their offset, to an avatar listener that ignores them.
-		private bool b_unused96;
+		private bool
+			b_freeDiamonds,
+			b_bundlePackage,
+			b_unused96;
 
-		private int i_source;
-		private int i_diamondsCount;
-		private int i_billingPackageId;
-		private int i_unused48;
-		private int i_unused52;
-		private int i_unused56;
-		private int i_unused80;
-		private int i_totalSpend;
-		private int i_unused88;
-		private int i_totalSpendScid;
+		private int
+			i_source,
+			i_diamondsCount,
+			i_billingPackageId,
+			i_unused48,
+			i_unused52,
+			i_unused56,
+			i_unused80,
+			i_totalSpend,
+			i_unused88,
+			i_totalSpendScid;
+
+		private string
+			s_transactionId,
+			s_unused64;
 
 		private long m_unused104;
-
-		private string s_transactionId;
-		private string s_unused64;
 
 		public void SetData(bool free, int diamondCount, int billingPackage, bool bundlePackage, int source, string transactionId)
 		{
@@ -153,9 +155,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DIAMONDS_ADDED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DIAMONDS_ADDED;
 	}
 }

@@ -16,13 +16,14 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicPlaceAttackerCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private LogicData m_data;
-
-		// The siege machine comes from the clan (b_value32), as number i_value36 of those the clan sent.
 		private bool b_value32;
-		private int i_value36;
+
+		private int
+			m_x,
+			m_y,
+			i_value36;
+
+		private LogicData m_data;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -46,10 +47,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteInt(i_value36);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PLACE_ATTACKER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PLACE_ATTACKER;
 
 		public override void Destruct()
 		{

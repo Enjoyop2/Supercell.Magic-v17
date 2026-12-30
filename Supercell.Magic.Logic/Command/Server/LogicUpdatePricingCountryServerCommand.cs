@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteString(s_pricingCountry);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_PRICING_COUNTRY_SERVER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_PRICING_COUNTRY_SERVER;
 
 		public override int Execute(LogicLevel level)
 		{

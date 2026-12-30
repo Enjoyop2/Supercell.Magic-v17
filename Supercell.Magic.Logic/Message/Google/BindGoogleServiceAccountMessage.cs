@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Message.Google
 		public const int MESSAGE_TYPE = 12524;
 
 		private bool b_force;
-		private string s_googleServiceId;
-		private string s_accessToken;
+
+		private string
+			s_googleServiceId,
+			s_accessToken;
 
 		public BindGoogleServiceAccountMessage() : this(0)
 		{
@@ -38,15 +40,11 @@ namespace Supercell.Magic.Logic.Message.Google
 			m_stream.WriteString(s_accessToken);
 		}
 
-		public override short GetMessageType()
-		{
-			return BindGoogleServiceAccountMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			BindGoogleServiceAccountMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -57,10 +55,8 @@ namespace Supercell.Magic.Logic.Message.Google
 			s_accessToken = null;
 		}
 
-		public bool GetForce()
-		{
-			return b_force;
-		}
+		public bool GetForce() =>
+			b_force;
 
 		public void SetForce(bool value)
 		{

@@ -10,23 +10,28 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicCharacterItemData (character_items): a piece of hero equipment.</summary>
 	public class LogicCharacterItemData : LogicData
 	{
+		private bool b_claimable;
+
+		private int
+			i_rarity,
+			i_diamondValue,
+			i_upgradeLevelCount;
+
+		private int[]
+			ai_requiredBlacksmithLevel,
+			ai_requiredCharacterLevel,
+			ai_speed,
+			ai_hitPoints,
+			ai_attackRange,
+			ai_attackSpeedPercentage,
+			ai_dps,
+			ai_healOnActivation,
+			ai_strengthWeight;
+
 		private readonly LogicArrayList<LogicCharacterData> m_allowedCharacters;
 
-		private int i_rarity; // 0 common, 1 epic, 2 legendary
-		private bool b_claimable;
-		private int i_diamondValue;
-		private int i_upgradeLevelCount;
-		private int[] ai_requiredBlacksmithLevel;
-		private int[] ai_requiredCharacterLevel;
 		private LogicArrayList<LogicArrayList<LogicResourceData>> m_upgradeResources;
 		private LogicArrayList<LogicArrayList<int>> m_upgradeCosts;
-		private int[] ai_speed;
-		private int[] ai_hitPoints;
-		private int[] ai_attackRange;
-		private int[] ai_attackSpeedPercentage;
-		private int[] ai_dps;
-		private int[] ai_healOnActivation;
-		private int[] ai_strengthWeight;
 		private LogicData[] m_value408;
 
 		private LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> m_mainAbilities;
@@ -189,56 +194,36 @@ namespace Supercell.Magic.Logic.Data
 			return values;
 		}
 
-		private static int GetLastFoundValueForIndex(int index, int[] values)
-		{
-			return values.Length != 0 ? values[LogicMath.Min(index, values.Length - 1)] : 0;
-		}
+		private static int GetLastFoundValueForIndex(int index, int[] values) =>
+			values.Length != 0 ? values[LogicMath.Min(index, values.Length - 1)] : 0;
 
-		private static LogicArrayList<LogicSpecialAbilityData> GetLastFoundAbilityArrayForIndex(int index, LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> values)
-		{
-			return values.Size() != 0 ? values[LogicMath.Min(index, values.Size() - 1)] : null;
-		}
+		private static LogicArrayList<LogicSpecialAbilityData> GetLastFoundAbilityArrayForIndex(int index, LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> values) =>
+			values.Size() != 0 ? values[LogicMath.Min(index, values.Size() - 1)] : null;
 
-		private static LogicArrayList<int> GetLastFoundValueArrayForIndex(int index, LogicArrayList<LogicArrayList<int>> values)
-		{
-			return values.Size() != 0 ? values[LogicMath.Min(index, values.Size() - 1)] : null;
-		}
+		private static LogicArrayList<int> GetLastFoundValueArrayForIndex(int index, LogicArrayList<LogicArrayList<int>> values) =>
+			values.Size() != 0 ? values[LogicMath.Min(index, values.Size() - 1)] : null;
 
-		public bool IsAllowedForCharacter(LogicCharacterData data)
-		{
-			return m_allowedCharacters.IndexOf(data) != -1;
-		}
+		public bool IsAllowedForCharacter(LogicCharacterData data) =>
+			m_allowedCharacters.IndexOf(data) != -1;
 
-		public LogicArrayList<LogicCharacterData> GetAllowedCharacters()
-		{
-			return m_allowedCharacters;
-		}
+		public LogicArrayList<LogicCharacterData> GetAllowedCharacters() =>
+			m_allowedCharacters;
 
 		/// <summary>The player has to win the item first. Other items come with a level of the blacksmith.</summary>
-		public bool IsClaimable()
-		{
-			return b_claimable;
-		}
+		public bool IsClaimable() =>
+			b_claimable;
 
-		public int GetRarity()
-		{
-			return i_rarity;
-		}
+		public int GetRarity() =>
+			i_rarity;
 
-		public int GetDiamondValue()
-		{
-			return i_diamondValue;
-		}
+		public int GetDiamondValue() =>
+			i_diamondValue;
 
-		public int GetUpgradeLevelCount()
-		{
-			return i_upgradeLevelCount;
-		}
+		public int GetUpgradeLevelCount() =>
+			i_upgradeLevelCount;
 
-		public int GetRequiredBlacksmithLevel(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredBlacksmithLevel);
-		}
+		public int GetRequiredBlacksmithLevel(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredBlacksmithLevel);
 
 		/// <summary>-1 when the blacksmith cannot even make the first level.</summary>
 		public int GetMaxUpgradeLevelForBlacksmithLevel(int blacksmithLevel)
@@ -254,76 +239,48 @@ namespace Supercell.Magic.Logic.Data
 			return i_upgradeLevelCount - 1;
 		}
 
-		public int GetRequiredCharacterLevel(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredCharacterLevel);
-		}
+		public int GetRequiredCharacterLevel(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredCharacterLevel);
 
 		/// <summary>null when the item cannot be upgraded from this level.</summary>
-		public LogicArrayList<LogicResourceData> GetUpgradeResources(int upgradeLevel)
-		{
-			return m_upgradeResources.Size() != 0 ? m_upgradeResources[LogicMath.Min(upgradeLevel, m_upgradeResources.Size() - 1)] : null;
-		}
+		public LogicArrayList<LogicResourceData> GetUpgradeResources(int upgradeLevel) =>
+			m_upgradeResources.Size() != 0 ? m_upgradeResources[LogicMath.Min(upgradeLevel, m_upgradeResources.Size() - 1)] : null;
 
 		/// <summary>One price for each of <see cref="GetUpgradeResources" />.</summary>
-		public LogicArrayList<int> GetUpgradeCosts(int upgradeLevel)
-		{
-			return m_upgradeCosts.Size() != 0 ? m_upgradeCosts[LogicMath.Min(upgradeLevel, m_upgradeCosts.Size() - 1)] : null;
-		}
+		public LogicArrayList<int> GetUpgradeCosts(int upgradeLevel) =>
+			m_upgradeCosts.Size() != 0 ? m_upgradeCosts[LogicMath.Min(upgradeLevel, m_upgradeCosts.Size() - 1)] : null;
 
-		public int GetSpeed(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_speed);
-		}
+		public int GetSpeed(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_speed);
 
-		public int GetHitPoints(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_hitPoints);
-		}
+		public int GetHitPoints(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_hitPoints);
 
-		public int GetAttackRange(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackRange);
-		}
+		public int GetAttackRange(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackRange);
 
-		public int GetAttackSpeedPercentage(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackSpeedPercentage);
-		}
+		public int GetAttackSpeedPercentage(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackSpeedPercentage);
 
-		public int GetDPS(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_dps);
-		}
+		public int GetDPS(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_dps);
 
-		public int GetHealOnActivation(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_healOnActivation);
-		}
+		public int GetHealOnActivation(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_healOnActivation);
 
-		public int GetStrengthWeight(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_strengthWeight);
-		}
+		public int GetStrengthWeight(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_strengthWeight);
 
-		public LogicArrayList<LogicSpecialAbilityData> GetMainAbilities(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundAbilityArrayForIndex(upgradeLevel, m_mainAbilities);
-		}
+		public LogicArrayList<LogicSpecialAbilityData> GetMainAbilities(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundAbilityArrayForIndex(upgradeLevel, m_mainAbilities);
 
-		public LogicArrayList<int> GetMainAbilityLevels(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueArrayForIndex(upgradeLevel, m_mainAbilityLevels);
-		}
+		public LogicArrayList<int> GetMainAbilityLevels(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueArrayForIndex(upgradeLevel, m_mainAbilityLevels);
 
-		public LogicArrayList<LogicSpecialAbilityData> GetExtraAbilities(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundAbilityArrayForIndex(upgradeLevel, m_extraAbilities);
-		}
+		public LogicArrayList<LogicSpecialAbilityData> GetExtraAbilities(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundAbilityArrayForIndex(upgradeLevel, m_extraAbilities);
 
-		public LogicArrayList<int> GetExtraAbilityLevels(int upgradeLevel)
-		{
-			return LogicCharacterItemData.GetLastFoundValueArrayForIndex(upgradeLevel, m_extraAbilityLevels);
-		}
+		public LogicArrayList<int> GetExtraAbilityLevels(int upgradeLevel) =>
+			LogicCharacterItemData.GetLastFoundValueArrayForIndex(upgradeLevel, m_extraAbilityLevels);
 	}
 }

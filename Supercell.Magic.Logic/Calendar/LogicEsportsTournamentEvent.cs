@@ -9,10 +9,12 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 24;
 
-		private int i_warSize;
-		private int i_preparationLengthMinutes;
-		private int i_warLengthMinutes;
-		private int i_numAttacks;
+		private int
+			i_warSize,
+			i_preparationLengthMinutes,
+			i_warLengthMinutes,
+			i_numAttacks;
+
 		private LogicData m_minParticipatingLeague;
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -43,19 +45,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicEsportsTournamentEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicEsportsTournamentEvent.EVENT_TYPE;
 
-		public override bool SupportsVisibleTime()
-		{
-			return GetSCFile() != null && GetImageFile() != null;
-		}
+		public override bool SupportsVisibleTime() =>
+			GetSCFile() != null && GetImageFile() != null;
 
-		public int GetWarSize()
-		{
-			return i_warSize;
-		}
+		public int GetWarSize() =>
+			i_warSize;
 	}
 }

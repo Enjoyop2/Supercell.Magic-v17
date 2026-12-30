@@ -38,9 +38,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_PROGRESS_TRACK_EVENT_SCORE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_PROGRESS_TRACK_EVENT_SCORE;
 	}
 }

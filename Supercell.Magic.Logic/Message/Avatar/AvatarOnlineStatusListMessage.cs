@@ -8,9 +8,10 @@ namespace Supercell.Magic.Logic.Message.Avatar
 	{
 		public const int MESSAGE_TYPE = 22287;
 
+		private int i_listType;
+
 		private LogicArrayList<int> m_statusList;
 		private LogicArrayList<LogicLong> m_avatarIdList;
-		private int i_listType;
 
 		public AvatarOnlineStatusListMessage() : this(0)
 		{
@@ -54,15 +55,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_stream.WriteVInt(i_listType);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarOnlineStatusListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarOnlineStatusListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -73,30 +70,24 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			i_listType = 0;
 		}
 
-		public LogicArrayList<int> GetStatusList()
-		{
-			return m_statusList;
-		}
+		public LogicArrayList<int> GetStatusList() =>
+			m_statusList;
 
 		public void SetStatusList(LogicArrayList<int> value)
 		{
 			m_statusList = value;
 		}
 
-		public LogicArrayList<LogicLong> GetAvatarIdList()
-		{
-			return m_avatarIdList;
-		}
+		public LogicArrayList<LogicLong> GetAvatarIdList() =>
+			m_avatarIdList;
 
 		public void SetAvatarIdList(LogicArrayList<LogicLong> value)
 		{
 			m_avatarIdList = value;
 		}
 
-		public int GetListType()
-		{
-			return i_listType;
-		}
+		public int GetListType() =>
+			i_listType;
 
 		public void SetListType(int value)
 		{

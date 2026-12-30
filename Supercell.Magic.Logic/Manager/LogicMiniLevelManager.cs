@@ -14,11 +14,13 @@ namespace Supercell.Magic.Logic.Manager
 	/// </summary>
 	public class LogicMiniLevelManager
 	{
-		private LogicLevel m_level;
-
-		private int i_miniLevelCount;
-		private int i_loadedMiniLevelCount;
 		private bool b_hasEverSeenInfoScreens;
+
+		private int
+			i_miniLevelCount,
+			i_loadedMiniLevelCount;
+
+		private LogicLevel m_level;
 
 		private LogicArrayList<LogicData> m_removedBuildingData;
 		private LogicArrayList<LogicData> m_refundResourceData;
@@ -43,10 +45,8 @@ namespace Supercell.Magic.Logic.Manager
 			m_level = null;
 		}
 
-		public int GetMiniLevelCount()
-		{
-			return i_miniLevelCount;
-		}
+		public int GetMiniLevelCount() =>
+			i_miniLevelCount;
 
 		public void MiniLevelAdded()
 		{
@@ -73,20 +73,14 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetRemovedBuildingCount()
-		{
-			return m_removedBuildingData.Size();
-		}
+		public int GetRemovedBuildingCount() =>
+			m_removedBuildingData.Size();
 
-		public LogicArrayList<LogicData> GetRefundResourceData()
-		{
-			return m_refundResourceData;
-		}
+		public LogicArrayList<LogicData> GetRefundResourceData() =>
+			m_refundResourceData;
 
-		public LogicArrayList<int> GetRefundAmount()
-		{
-			return m_refundAmount;
-		}
+		public LogicArrayList<int> GetRefundAmount() =>
+			m_refundAmount;
 
 		/// <summary>The player has seen which mini levels went away, and has the refund.</summary>
 		public void RemovedLevelsAcknowledged()
@@ -96,10 +90,8 @@ namespace Supercell.Magic.Logic.Manager
 			m_refundAmount.Clear();
 		}
 
-		public bool HasEverSeenInfoScreens()
-		{
-			return b_hasEverSeenInfoScreens;
-		}
+		public bool HasEverSeenInfoScreens() =>
+			b_hasEverSeenInfoScreens;
 
 		public void SetHasEverSeenInfoScreens(bool value)
 		{

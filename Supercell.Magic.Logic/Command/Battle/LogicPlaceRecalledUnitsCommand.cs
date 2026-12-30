@@ -12,10 +12,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player places the units again that a recall spell took back.</summary>
 	public sealed class LogicPlaceRecalledUnitsCommand : LogicCommand
 	{
-		private int i_y;
 		private bool b_value12;
-		private int i_index;
-		private int i_x;
+
+		private int
+			i_y,
+			i_index,
+			i_x;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -37,10 +39,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_x);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PLACE_RECALLED_UNITS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PLACE_RECALLED_UNITS;
 
 		public override int Execute(LogicLevel level)
 		{

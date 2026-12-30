@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 22;
 
-		private LogicVillageBackgroundData m_background;
 		private int i_price;
+
+		private LogicVillageBackgroundData m_background;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -35,19 +36,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicEnableVillageBackgroundPurchaseEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicEnableVillageBackgroundPurchaseEvent.EVENT_TYPE;
 
-		public LogicVillageBackgroundData GetBackground()
-		{
-			return m_background;
-		}
+		public LogicVillageBackgroundData GetBackground() =>
+			m_background;
 
-		public int GetPrice()
-		{
-			return i_price;
-		}
+		public int GetPrice() =>
+			i_price;
 	}
 }

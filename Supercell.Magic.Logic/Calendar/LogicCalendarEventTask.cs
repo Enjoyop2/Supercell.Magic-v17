@@ -10,12 +10,14 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicCalendarEventTask: a task with a reward that everyone can finish while the event runs.</summary>
 	public class LogicCalendarEventTask : LogicCalendarEvent
 	{
+		private int
+			i_rewardXP,
+			i_rewardGems,
+			i_rewardBoosterAmount;
+
 		private LogicTaskData m_taskData;
 		private LogicTask m_task;
 		private LogicData m_rewardBooster;
-		private int i_rewardXP;
-		private int i_rewardGems;
-		private int i_rewardBoosterAmount;
 
 		public override void Destruct()
 		{
@@ -140,39 +142,25 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEvent.EVENT_TYPE_TASK;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEvent.EVENT_TYPE_TASK;
 
-		public LogicTaskData GetTaskData()
-		{
-			return m_taskData;
-		}
+		public LogicTaskData GetTaskData() =>
+			m_taskData;
 
-		public LogicTask GetTask()
-		{
-			return m_task;
-		}
+		public LogicTask GetTask() =>
+			m_task;
 
-		public int GetRewardXP()
-		{
-			return i_rewardXP;
-		}
+		public int GetRewardXP() =>
+			i_rewardXP;
 
-		public int GetRewardGems()
-		{
-			return i_rewardGems;
-		}
+		public int GetRewardGems() =>
+			i_rewardGems;
 
-		public int GetRewardBoosterAmount()
-		{
-			return i_rewardBoosterAmount;
-		}
+		public int GetRewardBoosterAmount() =>
+			i_rewardBoosterAmount;
 
-		public LogicData GetRewardBooster()
-		{
-			return m_rewardBooster;
-		}
+		public LogicData GetRewardBooster() =>
+			m_rewardBooster;
 	}
 }

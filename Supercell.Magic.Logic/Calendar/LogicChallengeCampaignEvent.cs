@@ -12,8 +12,10 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 38;
 
-		private bool b_availableInVillage;
-		private bool b_availableInBuilderBase;
+		private bool
+			b_availableInVillage,
+			b_availableInBuilderBase;
+
 		private int i_minTownHallLevel;
 
 		private LogicCalendarInlineFile m_tutorialCsv;
@@ -104,15 +106,11 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicChallengeCampaignEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicChallengeCampaignEvent.EVENT_TYPE;
 
-		public override bool HasEventEntry()
-		{
-			return false;
-		}
+		public override bool HasEventEntry() =>
+			false;
 
 		/// <summary>A campaign that the player did not see before starts with its maps empty.</summary>
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
@@ -130,35 +128,23 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public LogicArrayList<LogicCampaignChallengeData> GetLevels()
-		{
-			return m_levels;
-		}
+		public LogicArrayList<LogicCampaignChallengeData> GetLevels() =>
+			m_levels;
 
-		public LogicArrayList<LogicData> GetRewardTypes()
-		{
-			return m_rewardTypes;
-		}
+		public LogicArrayList<LogicData> GetRewardTypes() =>
+			m_rewardTypes;
 
-		public LogicArrayList<int> GetRewardQuantities()
-		{
-			return m_rewardQuantities;
-		}
+		public LogicArrayList<int> GetRewardQuantities() =>
+			m_rewardQuantities;
 
-		public bool IsShownForPlayer(int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel;
-		}
+		public bool IsShownForPlayer(int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel;
 
-		public bool HasPlayableLevel(int timestamp)
-		{
-			return m_levels.Size() > 0 && IsLevelTimeRequirementMet(m_levels[0], timestamp);
-		}
+		public bool HasPlayableLevel(int timestamp) =>
+			m_levels.Size() > 0 && IsLevelTimeRequirementMet(m_levels[0], timestamp);
 
-		public bool IsLevelTimeRequirementMet(LogicCampaignChallengeData level, int timestamp)
-		{
-			return m_levelUnlockTimes[level.GetIndex()] <= timestamp;
-		}
+		public bool IsLevelTimeRequirementMet(LogicCampaignChallengeData level, int timestamp) =>
+			m_levelUnlockTimes[level.GetIndex()] <= timestamp;
 
 		/// <summary>Each map needs a star on the one before.</summary>
 		public bool IsLevelPriorRequirementMet(LogicCampaignChallengeData level, LogicAvatar avatar)
@@ -167,10 +153,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return index == 0 || avatar.GetNpcStars(m_levels[index - 1].GetEventSlot()) > 0;
 		}
 
-		public int GetLevelUnlockTime(LogicCampaignChallengeData level)
-		{
-			return m_levelUnlockTimes[level.GetIndex()];
-		}
+		public int GetLevelUnlockTime(LogicCampaignChallengeData level) =>
+			m_levelUnlockTimes[level.GetIndex()];
 
 		/// <returns>-1 when no map is open.</returns>
 		public int GetLastUnlockedLevelIndex(LogicAvatar avatar, int timestamp)
@@ -198,14 +182,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return stars;
 		}
 
-		public bool CanClaimReward(int rewardIndex, LogicClientAvatar avatar)
-		{
-			return GetTotalStars(avatar) >= m_rewardStars[rewardIndex];
-		}
+		public bool CanClaimReward(int rewardIndex, LogicClientAvatar avatar) =>
+			GetTotalStars(avatar) >= m_rewardStars[rewardIndex];
 
-		public bool HasClaimedReward(int rewardIndex, LogicLevel level)
-		{
-			return level.GetClaimedAnniversaryRewards().IndexOf(rewardIndex) != -1;
-		}
+		public bool HasClaimedReward(int rewardIndex, LogicLevel level) =>
+			level.GetClaimedAnniversaryRewards().IndexOf(rewardIndex) != -1;
 	}
 }

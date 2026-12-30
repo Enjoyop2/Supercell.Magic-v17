@@ -4,8 +4,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class LevelChangedStreamEntry : StreamEntry
 	{
-		private int i_value96;
-		private int i_value100;
+		private int
+			i_value96,
+			i_value100;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,9 +32,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_value100 = 0;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.LEVEL_CHANGED;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.LEVEL_CHANGED;
 	}
 }

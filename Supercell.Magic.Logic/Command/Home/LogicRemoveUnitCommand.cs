@@ -62,10 +62,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_UNIT;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -10,6 +10,37 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		private const int VILLAGE_TYPE_BOTH = -1;
 
+		private bool
+			b_availableTreasurePage,
+			b_availableFrontPage,
+			b_availableCosmeticsPage,
+			b_gemShopOffer,
+			b_scidEnabled,
+			b_scidExclusive,
+			b_useGoldShopButton,
+			b_showSpecialShopNotification,
+			b_useRibbon,
+			b_personallyTargeted;
+
+		private int
+			i_amountCanBePurchased,
+			i_priority,
+			i_villageType,
+			i_value,
+			i_linkedPackageId,
+			i_diamondCountOverride,
+			m_shopItemBGTheme = -1,
+			m_shopItemBGColor = -1,
+			m_shopItemValueSticker = -1;
+
+		private string
+			m_tid = string.Empty,
+			m_infoTid = string.Empty,
+			m_addInfoTid = string.Empty,
+			m_animatedTid = string.Empty,
+			m_shopItemExportName = string.Empty,
+			m_shopInfoItemExportName = string.Empty;
+
 		private LogicDeliverableBundle m_deliverableBundle;
 
 		private LogicPricePointData m_pricePoint;
@@ -17,49 +48,17 @@ namespace Supercell.Magic.Logic.Calendar
 		private LogicBillingPackageData m_billingPackage;
 		private LogicBillingPackageData m_replaceBillingPackage;
 
-		private int i_amountCanBePurchased;
-		private int i_priority;
-		private int i_villageType;
-		private int i_value;
-		private int i_linkedPackageId;
-		private int i_diamondCountOverride;
-		private int m_shopItemBGTheme = -1;
-		private int m_shopItemBGColor = -1;
-		private int m_shopItemValueSticker = -1;
-
-		private bool b_availableTreasurePage;
-		private bool b_availableFrontPage;
-		private bool b_availableCosmeticsPage;
-		private bool b_gemShopOffer;
-		private bool b_scidEnabled;
-		private bool b_scidExclusive;
-		private bool b_useGoldShopButton;
-		private bool b_showSpecialShopNotification;
-		private bool b_useRibbon;
-		private bool b_personallyTargeted;
-
-		private string m_tid = string.Empty;
-		private string m_infoTid = string.Empty;
-		private string m_addInfoTid = string.Empty;
-		private string m_animatedTid = string.Empty;
-		private string m_shopItemExportName = string.Empty;
-		private string m_shopInfoItemExportName = string.Empty;
-
 		public override void Destruct()
 		{
 			m_deliverableBundle = null;
 			base.Destruct();
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEvent.EVENT_TYPE_OFFER;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEvent.EVENT_TYPE_OFFER;
 
-		public override bool SupportsVisibleTime()
-		{
-			return GetSCFile() != null && GetImageFile() != null;
-		}
+		public override bool SupportsVisibleTime() =>
+			GetSCFile() != null && GetImageFile() != null;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -312,49 +311,33 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public LogicDeliverableBundle GetDeliverableBundle()
-		{
-			return m_deliverableBundle;
-		}
+		public LogicDeliverableBundle GetDeliverableBundle() =>
+			m_deliverableBundle;
 
-		public LogicBillingPackageData GetBillingPackage(int storeGroup)
-		{
-			return m_pricePoint != null ? m_pricePoint.GetBillingPackage(storeGroup) : m_billingPackage;
-		}
+		public LogicBillingPackageData GetBillingPackage(int storeGroup) =>
+			m_pricePoint != null ? m_pricePoint.GetBillingPackage(storeGroup) : m_billingPackage;
 
-		public int GetAmountCanBePurchased()
-		{
-			return i_amountCanBePurchased;
-		}
+		public int GetAmountCanBePurchased() =>
+			i_amountCanBePurchased;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
-		public int GetLinkedPackageId()
-		{
-			return i_linkedPackageId;
-		}
+		public int GetLinkedPackageId() =>
+			i_linkedPackageId;
 
 		public bool IsAvailableFrontPage() => b_availableFrontPage;
 		public bool IsAvailableTreasurePage() => b_availableTreasurePage;
 		public bool IsAvailableCosmeticsPage() => b_availableCosmeticsPage;
 		public bool IsPersonallyTargeted() => b_personallyTargeted;
 
-		public LogicBillingPackageData GetReplaceBillingPackage(int storeGroup)
-		{
-			return m_replacePricePoint != null ? m_replacePricePoint.GetBillingPackage(storeGroup) : m_replaceBillingPackage;
-		}
+		public LogicBillingPackageData GetReplaceBillingPackage(int storeGroup) =>
+			m_replacePricePoint != null ? m_replacePricePoint.GetBillingPackage(storeGroup) : m_replaceBillingPackage;
 
-		public bool IsGemShopOffer()
-		{
-			return b_gemShopOffer;
-		}
+		public bool IsGemShopOffer() =>
+			b_gemShopOffer;
 
-		public bool IsScidExclusive()
-		{
-			return b_scidExclusive;
-		}
+		public bool IsScidExclusive() =>
+			b_scidExclusive;
 	}
 }

@@ -32,10 +32,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventCapitalRaid.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventCapitalRaid.EVENT_TYPE;
 
 		public override bool HasEventEntry()
 		{

@@ -16,8 +16,9 @@ namespace Supercell.Magic.Logic.Command
 {
 	public class LogicCommandManager
 	{
-		// Not in Game.i64: commands carry follow-up commands, and thousands inside each other overflow the stack of the server.
 		private const int MAX_NESTED_COMMANDS = 8;
+
+		private readonly bool m_rateLimiterEnabled;
 
 		[ThreadStatic]
 		private static int m_decodeDepth;
@@ -27,7 +28,6 @@ namespace Supercell.Magic.Logic.Command
 		private LogicArrayList<LogicCommand> m_commandList;
 
 		private readonly LogicCommandRateLimiter m_rateLimiter;
-		private readonly bool m_rateLimiterEnabled;
 
 		public LogicCommandManager(LogicLevel level)
 		{
@@ -60,10 +60,8 @@ namespace Supercell.Magic.Logic.Command
 			m_listener = listener;
 		}
 
-		public LogicArrayList<LogicCommand> GetCommandList()
-		{
-			return m_commandList;
-		}
+		public LogicArrayList<LogicCommand> GetCommandList() =>
+			m_commandList;
 
 		public void AddCommand(LogicCommand command)
 		{
@@ -431,7 +429,6 @@ namespace Supercell.Magic.Logic.Command
 						command = new LogicSpeedUpClearingCommand();
 						break;
 
-
 					case LogicCommandType.UPGRADE_UNIT:
 						command = new LogicUpgradeUnitCommand();
 						break;
@@ -672,7 +669,6 @@ namespace Supercell.Magic.Logic.Command
 					case LogicCommandType.SET_NEWS_STORY_SEEN:
 						command = new LogicSetNewsStorySeenCommand();
 						break;
-
 
 					case LogicCommandType.SPEED_UP_TROOP_REQUEST:
 						command = new LogicSpeedUpTroopRequestCommand();

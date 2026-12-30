@@ -9,15 +9,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_componentType = type;
 		}
 
-		public LogicComponentType GetComponentType()
-		{
-			return m_componentType;
-		}
+		public LogicComponentType GetComponentType() =>
+			m_componentType;
 
-		public override bool IsComponentFilter()
-		{
-			return true;
-		}
+		public override bool IsComponentFilter() =>
+			true;
 
 		public override bool TestGameObject(LogicGameObject gameObject)
 		{
@@ -29,9 +25,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return false;
 		}
 
-		public bool TestComponent(LogicComponent component)
-		{
-			return TestGameObject(component.GetParent());
-		}
+		public bool TestComponent(LogicComponent component) =>
+			TestGameObject(component.GetParent());
 	}
 }

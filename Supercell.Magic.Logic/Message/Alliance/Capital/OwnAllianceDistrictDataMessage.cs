@@ -10,12 +10,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 23371;
 
+		private bool b_value176;
+
 		private int i_value192;
+
 		private LogicClientAvatar m_ownerAvatar;
 		private LogicLong m_lockedForEditingByAvatarId;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicClientHome m_logicClientHome;
-		private bool b_value176;
 		private LogicClientAvatar m_playerAvatar;
 
 		public OwnAllianceDistrictDataMessage() : base(0) { }

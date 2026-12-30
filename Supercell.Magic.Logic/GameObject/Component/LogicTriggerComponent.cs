@@ -7,14 +7,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicTriggerComponent : LogicComponent
 	{
-		private readonly int m_triggerRadius;
-		private readonly int m_minTriggerHousingLimit;
-		private int i_value28;
+		private bool
+			b_triggered,
+			b_airTrigger,
+			b_groundTrigger;
+		private readonly bool m_value35;
 
-		private bool b_triggered;
-		private bool b_airTrigger;
-		private bool b_groundTrigger;
-		private readonly bool m_value35; // invisible troops trigger it as well
+		private int i_value28;
+		private readonly int
+			m_triggerRadius,
+			m_minTriggerHousingLimit;
 
 		public LogicTriggerComponent(LogicGameObject gameObject, int triggerRadius, bool airTrigger, bool groundTrigger, bool value35, int minTriggerHousingLimit) :
 			base(gameObject)
@@ -26,10 +28,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_minTriggerHousingLimit = minTriggerHousingLimit;
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.TRIGGER;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.TRIGGER;
 
 		public override void Tick()
 		{
@@ -188,10 +188,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_groundTrigger = value;
 		}
 
-		public bool IsTriggered()
-		{
-			return b_triggered;
-		}
+		public bool IsTriggered() =>
+			b_triggered;
 
 		public void SetTriggerToTrue()
 		{

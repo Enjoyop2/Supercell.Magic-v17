@@ -8,10 +8,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class JoinRequestAllianceStreamEntry : StreamEntry
 	{
-		private string s_message;
-		private string s_responderName;
-		private int i_state;
-		private int i_value128;
+		private int
+			i_state,
+			i_value128;
+
+		private string
+			s_message,
+			s_responderName;
+
 		private LogicLong m_value136;
 
 		public JoinRequestAllianceStreamEntry()
@@ -67,45 +71,35 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value136 = null;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public string GetResponderName()
-		{
-			return s_responderName;
-		}
+		public string GetResponderName() =>
+			s_responderName;
 
 		public void SetResponderName(string value)
 		{
 			s_responderName = value;
 		}
 
-		public int GetState()
-		{
-			return i_state;
-		}
+		public int GetState() =>
+			i_state;
 
 		public void SetState(int value)
 		{
 			i_state = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.JOIN_REQUEST;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.JOIN_REQUEST;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

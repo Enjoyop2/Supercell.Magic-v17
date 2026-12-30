@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Changes the look of a decoration that has several.</summary>
 	public sealed class LogicSetDecoSelectedAnimIndexCommand : LogicCommand
 	{
-		private int i_animIndex;
-		private int i_gameObjectId;
+		private int
+			i_animIndex,
+			i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_DECO_SELECTED_ANIM_INDEX;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_DECO_SELECTED_ANIM_INDEX;
 
 		public override int Execute(LogicLevel level)
 		{

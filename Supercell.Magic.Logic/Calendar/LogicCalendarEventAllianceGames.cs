@@ -13,6 +13,17 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int GUARANTEED_WEIGHT = -1;
 
+		private bool b_adjustBoostedTaskProbabilitiesAutomatically;
+
+		private int
+			i_pointsPerPlayer,
+			i_maxVisibleTasks,
+			i_personalRewardPoints,
+			i_boostedTaskExtraScorePercentage,
+			i_boostedTaskExtraProbabilityPercentage;
+
+		private string s_bannerTitleTid;
+
 		private readonly LogicArrayList<int> m_thresholdScores = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_thresholdAllianceXP = new LogicArrayList<int>();
 		private readonly LogicArrayList<LogicArrayList<LogicWeightedDataSlot>> m_thresholdOptions = new LogicArrayList<LogicArrayList<LogicWeightedDataSlot>>();
@@ -21,14 +32,6 @@ namespace Supercell.Magic.Logic.Calendar
 		private readonly LogicArrayList<LogicData> m_boostedTasks = new LogicArrayList<LogicData>();
 
 		private LogicCalendarFile m_bannerImage;
-		private string s_bannerTitleTid;
-
-		private int i_pointsPerPlayer;
-		private int i_maxVisibleTasks;
-		private int i_personalRewardPoints;
-		private int i_boostedTaskExtraScorePercentage;
-		private int i_boostedTaskExtraProbabilityPercentage;
-		private bool b_adjustBoostedTaskProbabilitiesAutomatically;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -262,50 +265,32 @@ namespace Supercell.Magic.Logic.Calendar
 			return taskArray;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventAllianceGames.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventAllianceGames.EVENT_TYPE;
 
-		public static LogicCalendarEventAllianceGames GetFirstActiveAllianceGamesEvent(LogicCalendar calendar)
-		{
-			return (LogicCalendarEventAllianceGames)calendar.GetFirstActiveCalendarEventOfType(LogicCalendarEventAllianceGames.EVENT_TYPE);
-		}
+		public static LogicCalendarEventAllianceGames GetFirstActiveAllianceGamesEvent(LogicCalendar calendar) =>
+			(LogicCalendarEventAllianceGames)calendar.GetFirstActiveCalendarEventOfType(LogicCalendarEventAllianceGames.EVENT_TYPE);
 
-		public int GetPointsPerPlayer()
-		{
-			return i_pointsPerPlayer;
-		}
+		public int GetPointsPerPlayer() =>
+			i_pointsPerPlayer;
 
-		public int GetPersonalRewardPoints()
-		{
-			return i_personalRewardPoints;
-		}
+		public int GetPersonalRewardPoints() =>
+			i_personalRewardPoints;
 
-		public int GetNumRewardThresholds()
-		{
-			return m_thresholdScores.Size();
-		}
+		public int GetNumRewardThresholds() =>
+			m_thresholdScores.Size();
 
-		public int GetRewardThresholdScore(int index)
-		{
-			return m_thresholdScores[index];
-		}
+		public int GetRewardThresholdScore(int index) =>
+			m_thresholdScores[index];
 
-		public int GetRewardThresholdAllianceXP(int index)
-		{
-			return m_thresholdAllianceXP[index];
-		}
+		public int GetRewardThresholdAllianceXP(int index) =>
+			m_thresholdAllianceXP[index];
 
-		public LogicArrayList<LogicWeightedDataSlot> GetRewardThresholdOptions(int index)
-		{
-			return m_thresholdOptions[index];
-		}
+		public LogicArrayList<LogicWeightedDataSlot> GetRewardThresholdOptions(int index) =>
+			m_thresholdOptions[index];
 
 		/// <summary>The last minute is too short for a new task.</summary>
-		public bool IsTaskReservationAllowed(int timestamp)
-		{
-			return GetEndTime() - LogicDataTables.GetGlobals().GetClanGamesTimeBeforeEndLastTask() > timestamp;
-		}
+		public bool IsTaskReservationAllowed(int timestamp) =>
+			GetEndTime() - LogicDataTables.GetGlobals().GetClanGamesTimeBeforeEndLastTask() > timestamp;
 	}
 }

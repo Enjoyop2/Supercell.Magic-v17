@@ -9,10 +9,12 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpHeroUpgradeCommand : LogicCommand
 	{
-		private int i_villageType;
-		private int i_costType;
+		private int
+			i_villageType,
+			i_costType,
+			i_gameObjectId;
+
 		private LogicHeroData m_heroData;
-		private int i_gameObjectId;
 
 		public LogicSpeedUpHeroUpgradeCommand()
 		{
@@ -37,10 +39,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_HERO_UPGRADE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_HERO_UPGRADE;
 
 		public override void Destruct()
 		{

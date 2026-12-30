@@ -14,10 +14,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Puts a hero into a place of an army.</summary>
 	public sealed class LogicSelectHeroInArmyLoadoutCommand : LogicCommand
 	{
-		private int i_loadoutIndex;
+		private int
+			i_loadoutIndex,
+			i_heroSlotIndex,
+			i_loadoutType;
+
 		private LogicHeroData m_heroData;
-		private int i_heroSlotIndex;
-		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -39,10 +41,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_HERO_IN_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_HERO_IN_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

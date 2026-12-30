@@ -20,10 +20,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_index);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_REWARD_FROM_INTERMEDIATE_STORAGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_REWARD_FROM_INTERMEDIATE_STORAGE;
 
 		public override int Execute(LogicLevel level)
 		{

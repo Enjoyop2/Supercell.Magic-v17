@@ -9,8 +9,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int MAX_LENGTH = 20;
 
-		private int i_messageType;
-		private int i_length;
+		private int
+			i_messageType,
+			i_length;
+
 		private byte[] m_bytes;
 
 		public override void Decode(ByteStream stream)
@@ -30,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBytes(m_bytes, LogicMath.Min(i_length, LogicMessageWrapperCommand.MAX_LENGTH));
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MESSAGE_WRAPPER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MESSAGE_WRAPPER;
 
 		public override int Execute(LogicLevel level)
 		{

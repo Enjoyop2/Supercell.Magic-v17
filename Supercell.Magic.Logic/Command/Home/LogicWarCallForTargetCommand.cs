@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Somebody of the clan wants to attack a target of the war.</summary>
 	public sealed class LogicWarCallForTargetCommand : LogicCommand
 	{
-		private LogicLong m_id;
 		private bool b_value40;
+
+		private LogicLong m_id;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.WAR_CALL_FOR_TARGET;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.WAR_CALL_FOR_TARGET;
 
 		public override int Execute(LogicLevel level)
 		{

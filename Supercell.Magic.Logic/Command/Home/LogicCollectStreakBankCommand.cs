@@ -14,9 +14,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return level.GetStreakEventManager().CollectStreakBank() ? 0 : -2;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COLLECT_STREAK_BANK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COLLECT_STREAK_BANK;
 	}
 }

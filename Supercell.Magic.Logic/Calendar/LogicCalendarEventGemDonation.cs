@@ -14,16 +14,19 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 9;
 
 		private const string TYPE_ID_FIXED = "1";
+
 		private const string TYPE_ID_RELATIVE = "2";
 
-		private const int COST_TYPE_FIXED = 1;
-		private const int COST_TYPE_RELATIVE = 2;
+		private const int
+			COST_TYPE_FIXED = 1,
+			COST_TYPE_RELATIVE = 2;
 
 		private const int PASS_PERK_GEM_DONATION_COST = 40;
 
-		private int i_donateCostType;
-		private int i_fixedCostForDonate;
-		private int i_pctCostForDonate;
+		private int
+			i_donateCostType,
+			i_fixedCostForDonate,
+			i_pctCostForDonate;
 
 		public LogicCalendarEventGemDonation()
 		{
@@ -81,10 +84,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventGemDonation.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventGemDonation.EVENT_TYPE;
 
 		/// <summary>The cheapest event, compared by the cost of a unit for 100 gems with a relative event and by the cost itself with a fixed one.</summary>
 		public static LogicCalendarEventGemDonation GetActiveEvent(LogicCalendar calendar)

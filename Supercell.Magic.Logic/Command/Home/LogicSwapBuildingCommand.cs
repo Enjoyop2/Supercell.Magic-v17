@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapBuildingCommand : LogicCommand
 	{
-		private int i_gameObject2;
-		private int i_gameObject1;
+		private int
+			i_gameObject2,
+			i_gameObject1;
 
 		public LogicSwapBuildingCommand()
 		{
@@ -30,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObject1);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWAP_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWAP_BUILDING;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -14,21 +14,15 @@ namespace Supercell.Magic.Logic.Command
 			i_executeSubTick = -1;
 		}
 
-		public virtual bool IsServerCommand()
-		{
-			return false;
-		}
+		public virtual bool IsServerCommand() =>
+			false;
 
-		public virtual LogicCommandType GetCommandType()
-		{
-			return 0;
-		}
+		public virtual LogicCommandType GetCommandType() =>
+			0;
 
 		/// <summary>Whether the command may run in the editor of a district, in which all other commands are refused. v17.360.13 slot +72.</summary>
-		public virtual bool IsCapitalDistrictEditModeCommand()
-		{
-			return false;
-		}
+		public virtual bool IsCapitalDistrictEditModeCommand() =>
+			false;
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
@@ -40,10 +34,8 @@ namespace Supercell.Magic.Logic.Command
 			i_executeSubTick = stream.ReadVInt();
 		}
 
-		public virtual int Execute(LogicLevel level)
-		{
-			return 0;
-		}
+		public virtual int Execute(LogicLevel level) =>
+			0;
 
 		public virtual LogicJSONObject GetJSONForReplay()
 		{
@@ -76,10 +68,8 @@ namespace Supercell.Magic.Logic.Command
 			i_executeSubTick = tick;
 		}
 
-		public int GetExecuteSubTick()
-		{
-			return i_executeSubTick;
-		}
+		public int GetExecuteSubTick() =>
+			i_executeSubTick;
 	}
 
 	public enum LogicCommandType

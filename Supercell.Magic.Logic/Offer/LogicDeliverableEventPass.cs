@@ -41,10 +41,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_eventPass = LogicJSONHelper.GetLogicData(jsonObject, "eventPass") as LogicBillingPackageData;
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 14;
-		}
+		public override int GetDeliverableType() =>
+			14;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -57,10 +55,8 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
 		public override bool IsAvailable(LogicLevel level, int count)
 		{

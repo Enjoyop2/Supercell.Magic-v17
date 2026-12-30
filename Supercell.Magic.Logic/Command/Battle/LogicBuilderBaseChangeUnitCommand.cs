@@ -29,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			ByteStreamHelper.WriteDataReference(encoder, m_slotData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_CHANGE_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_CHANGE_UNIT;
 
 		public override void Destruct()
 		{

@@ -15,10 +15,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.HELP_OPENED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.HELP_OPENED;
 
 		public override void Destruct()
 		{

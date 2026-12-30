@@ -14,13 +14,16 @@ namespace Supercell.Magic.Logic.Util
 {
 	public static class LogicGamePlayUtil
 	{
-		// Rows of variables.csv.
 		private const int PASS_PERK_TROOP_TRAINING_BOOST = 34;
+
 		private const int PASS_PERK_BUILDING_BOOST = 37;
+
 		private const int PASS_PERK_RESEARCH_BOOST = 74;
-		private const int PROGRESS_TRACK_EVENT_TROOP_TRAINING_BOOST = 127;
-		private const int PROGRESS_TRACK_EVENT_BUILDING_BOOST = 128;
-		private const int PROGRESS_TRACK_EVENT_RESEARCH_BOOST = 129;
+
+		private const int
+			PROGRESS_TRACK_EVENT_TROOP_TRAINING_BOOST = 127,
+			PROGRESS_TRACK_EVENT_BUILDING_BOOST = 128,
+			PROGRESS_TRACK_EVENT_RESEARCH_BOOST = 129;
 
 		/// <summary>The highest level that the town hall of the avatar allows. False for units that no booster raises.</summary>
 		public static bool GetBoostedLevel(LogicAvatar avatar, LogicCombatItemData data, out int upgLevel)
@@ -389,10 +392,8 @@ namespace Supercell.Magic.Logic.Util
 			return builderHall != null ? LogicGamePlayUtil.GetMaxAllowedStageByBuilderHall(builderHall.GetUpgradeLevel()) : 0;
 		}
 
-		public static int GetMaxAllowedStageByBuilderHall(int builderHallLevel)
-		{
-			return LogicDataTables.GetTownHallLevel(builderHallLevel).GetUnlockStage();
-		}
+		public static int GetMaxAllowedStageByBuilderHall(int builderHallLevel) =>
+			LogicDataTables.GetTownHallLevel(builderHallLevel).GetUnlockStage();
 
 		/// <summary>
 		///     Whether this many more objects fit on the Builder Base stage. Counts the draft or a saved layout instead of the village itself
@@ -452,16 +453,11 @@ namespace Supercell.Magic.Logic.Util
 		}
 
 		/// <summary>Only visible buildings count as a layout change for the challenge cooldown, and not the one of the Clashoween event.</summary>
-		public static bool TriggersCooldown(LogicGameObject gameObject)
-		{
-			return LogicGamePlayUtil.TriggersCooldown(gameObject.GetData());
-		}
+		public static bool TriggersCooldown(LogicGameObject gameObject) =>
+			LogicGamePlayUtil.TriggersCooldown(gameObject.GetData());
 
-		public static bool TriggersCooldown(LogicData data)
-		{
-			return LogicGameObjectFactory.GetGameObjectType(data.GetDataType()) == LogicGameObjectType.BUILDING && data != LogicDataTables.GetClashoweenBuildingData() &&
-				   !((LogicBuildingData)data).IsHidden();
-		}
+		public static bool TriggersCooldown(LogicData data) =>
+			LogicGameObjectFactory.GetGameObjectType(data.GetDataType()) == LogicGameObjectType.BUILDING && data != LogicDataTables.GetClashoweenBuildingData() && !((LogicBuildingData)data).IsHidden();
 
 		/// <summary>
 		///     Every building, trap and hero flag has its own place inside the play area of an open stage that has room for it, and
@@ -695,10 +691,8 @@ namespace Supercell.Magic.Logic.Util
 		}
 
 		/// <summary>The hammer that upgrades this kind of data at once.</summary>
-		public static LogicBoosterData GetUpgradeBoosterData(LogicData data)
-		{
-			return LogicGamePlayUtil.GetBoosterFor(data, LogicDataTables.GetUpgradeBoosters());
-		}
+		public static LogicBoosterData GetUpgradeBoosterData(LogicData data) =>
+			LogicGamePlayUtil.GetBoosterFor(data, LogicDataTables.GetUpgradeBoosters());
 
 		/// <summary>The book that finishes a running upgrade of this kind of data.</summary>
 		public static LogicBoosterData GetUpgradeBoosterIfHasEnough(LogicData data, LogicClientAvatar avatar, int count)
@@ -707,10 +701,8 @@ namespace Supercell.Magic.Logic.Util
 			return boosterData != null && avatar.HasEnoughBoosters(boosterData, count, false, null) ? boosterData : null;
 		}
 
-		public static LogicBoosterData GetSpeedupBoosterData(LogicData data)
-		{
-			return LogicGamePlayUtil.GetBoosterFor(data, LogicDataTables.GetSpeedUpBoosters());
-		}
+		public static LogicBoosterData GetSpeedupBoosterData(LogicData data) =>
+			LogicGamePlayUtil.GetBoosterFor(data, LogicDataTables.GetSpeedUpBoosters());
 
 		/// <summary>The matching book, else the book that works for everything, else null.</summary>
 		public static LogicBoosterData GetSpeedupBoosterIfHasEnough(LogicData data, LogicClientAvatar avatar, int count)
@@ -796,10 +788,8 @@ namespace Supercell.Magic.Logic.Util
 			return LogicMath.Max(diamonds / globals.GetBoosterDiamondDivider(), 1);
 		}
 
-		public static int TimeToExp(int time)
-		{
-			return LogicMath.Sqrt(time);
-		}
+		public static int TimeToExp(int time) =>
+			LogicMath.Sqrt(time);
 
 		/// <summary>The training time with the discounts of the calendar and the perks of the player.</summary>
 		public static int CalcTroopTrainingTimeWithDiscounts(int time, LogicLevel level, LogicGameObjectData data, int upgLevel)
@@ -849,15 +839,11 @@ namespace Supercell.Magic.Logic.Util
 				level, discount, LogicGamePlayUtil.PASS_PERK_BUILDING_BOOST, LogicGamePlayUtil.PROGRESS_TRACK_EVENT_BUILDING_BOOST) * cost / 100;
 		}
 
-		private static int GetGameObjectTimeDiscount(LogicLevel level, LogicGameObjectData data, int upgLevel)
-		{
-			return data != null ? LogicMath.Max(level?.GetCalendar().GetGameObjectDiscountConf(data, upgLevel)?.GetDiscountPercentageTime() ?? 0, 0) : 0;
-		}
+		private static int GetGameObjectTimeDiscount(LogicLevel level, LogicGameObjectData data, int upgLevel) =>
+			data != null ? LogicMath.Max(level?.GetCalendar().GetGameObjectDiscountConf(data, upgLevel)?.GetDiscountPercentageTime() ?? 0, 0) : 0;
 
-		private static int GetGameObjectCostDiscount(LogicLevel level, LogicGameObjectData data, int upgLevel)
-		{
-			return data != null ? LogicMath.Max(level?.GetCalendar().GetGameObjectDiscountConf(data, upgLevel)?.GetDiscountPercentageCost() ?? 0, 0) : 0;
-		}
+		private static int GetGameObjectCostDiscount(LogicLevel level, LogicGameObjectData data, int upgLevel) =>
+			data != null ? LogicMath.Max(level?.GetCalendar().GetGameObjectDiscountConf(data, upgLevel)?.GetDiscountPercentageCost() ?? 0, 0) : 0;
 
 		/// <summary>The discount of the calendar applies to what the perks leave.</summary>
 		private static int GetDiscountPercentage(LogicLevel level, int discount, int passPerkVariable, int progressTrackEventVariable)
@@ -929,22 +915,16 @@ namespace Supercell.Magic.Logic.Util
 			return LogicDataTables.GetGlobals().GetSpeedUpCost(time, multiplier, villageType);
 		}
 
-		public static int GetResourceDiamondCost(int count, LogicResourceData data)
-		{
-			return LogicDataTables.GetGlobals().GetResourceDiamondCost(count, data);
-		}
+		public static int GetResourceDiamondCost(int count, LogicResourceData data) =>
+			LogicDataTables.GetGlobals().GetResourceDiamondCost(count, data);
 
 		// LogicGamePlayUtil::getBuilderBaseTrophyGain (0x100E5A870).
-		public static int GetBuilderBaseTrophyGain(int builderHallLevel, int stars, int destructionPercentage)
-		{
-			return LogicDataTables.GetBuilderBaseTrophiesByBHLevel(builderHallLevel).GetTrophyDelta(stars, destructionPercentage);
-		}
+		public static int GetBuilderBaseTrophyGain(int builderHallLevel, int stars, int destructionPercentage) =>
+			LogicDataTables.GetBuilderBaseTrophiesByBHLevel(builderHallLevel).GetTrophyDelta(stars, destructionPercentage);
 
 		// LogicGamePlayUtil::getBuilderBaseAttackRewardGold (0x100E5A89C).
-		public static int GetBuilderBaseAttackRewardGold(int trophies, int stars)
-		{
-			return LogicGamePlayUtil.GetLeagueVillage2(trophies).GetAttackGoldReward(stars);
-		}
+		public static int GetBuilderBaseAttackRewardGold(int trophies, int stars) =>
+			LogicGamePlayUtil.GetLeagueVillage2(trophies).GetAttackGoldReward(stars);
 
 		public static LogicLeagueVillage2Data GetLeagueVillage2(int score)
 		{
@@ -1107,10 +1087,8 @@ namespace Supercell.Magic.Logic.Util
 			return gainCount < 0 && score < 1000 ? gainCount * score / 1000 : gainCount;
 		}
 
-		private static int LimitScoreGain(int gainCount, int score, int maxScore)
-		{
-			return gainCount >= 1 ? LogicMath.Max(LogicMath.Min(gainCount, maxScore - score), 1) : gainCount;
-		}
+		private static int LimitScoreGain(int gainCount, int score, int maxScore) =>
+			gainCount >= 1 ? LogicMath.Max(LogicMath.Min(gainCount, maxScore - score), 1) : gainCount;
 
 		/// <summary>The streak event raises the bonus. Part of the raise goes to its bank too.</summary>
 		private static void GiveLeagueBonus(LogicClientAvatar avatar, LogicLeagueData leagueData, int percentage)
@@ -1225,10 +1203,8 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		public static int DPSToSingleHit(int dps, int ms)
-		{
-			return dps * ms / 10;
-		}
+		public static int DPSToSingleHit(int dps, int ms) =>
+			dps * ms / 10;
 
 		public static int SingleHitToDPS(int damage, int ms)
 		{
@@ -1570,10 +1546,8 @@ namespace Supercell.Magic.Logic.Util
 		}
 
 		/// <summary>The upgrade level of the capital has no part in the limits of its resources in this version.</summary>
-		public static int GetCapitalEstateLevel(LogicAvatar avatar)
-		{
-			return 0;
-		}
+		public static int GetCapitalEstateLevel(LogicAvatar avatar) =>
+			0;
 
 		/// <summary>A running clock tower makes the timers of the Builder Base faster.</summary>
 		public static void ApplyClockTowerBoostToTimer(LogicTimer timer, LogicLevel level, int villageType)
@@ -1821,12 +1795,8 @@ namespace Supercell.Magic.Logic.Util
 		}
 
 		/// <summary>The upgrades that builders can still start in a village.</summary>
-		public static int GetRemainingBuilderUpgrades(LogicLevel level, int villageType, UsedHallLevel usedHallLevel)
-		{
-			return LogicGamePlayUtil.GetRemainingBuildingUpgrades(level, villageType, usedHallLevel) +
-				   LogicGamePlayUtil.GetRemainingHeroUpgrades(level, villageType, usedHallLevel) +
-				   LogicGamePlayUtil.GetRemainingTrapUpgrades(level, villageType, usedHallLevel);
-		}
+		public static int GetRemainingBuilderUpgrades(LogicLevel level, int villageType, UsedHallLevel usedHallLevel) =>
+			LogicGamePlayUtil.GetRemainingBuildingUpgrades(level, villageType, usedHallLevel) + LogicGamePlayUtil.GetRemainingHeroUpgrades(level, villageType, usedHallLevel) + LogicGamePlayUtil.GetRemainingTrapUpgrades(level, villageType, usedHallLevel);
 
 		public static int GetRemainingBuildingUpgrades(LogicLevel level, int villageType, UsedHallLevel usedHallLevel)
 		{

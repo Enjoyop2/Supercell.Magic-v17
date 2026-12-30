@@ -21,10 +21,13 @@ namespace Supercell.Magic.Logic.Command.Debug
 {
 	public sealed partial class LogicDebugCommand : LogicCommand
 	{
-		private LogicDebugActionType m_debugAction;
-		private int i_globalId;
-		private int i_debugInt;
+		private int
+			i_globalId,
+			i_debugInt;
+
 		private string s_debugString;
+
+		private LogicDebugActionType m_debugAction;
 
 		private LogicArrayList<int> m_globalIds;
 		private LogicArrayList<int> m_intArrayArg2;
@@ -2158,10 +2161,8 @@ namespace Supercell.Magic.Logic.Command.Debug
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DEBUG;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DEBUG;
 
 		public override void Destruct()
 		{

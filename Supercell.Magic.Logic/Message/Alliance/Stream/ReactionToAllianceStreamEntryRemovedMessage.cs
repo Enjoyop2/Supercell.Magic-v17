@@ -50,15 +50,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return ReactionToAllianceStreamEntryRemovedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ReactionToAllianceStreamEntryRemovedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -68,20 +64,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_avatarId = null;
 		}
 
-		public LogicLong GetStreamEntryId()
-		{
-			return m_streamEntryId;
-		}
+		public LogicLong GetStreamEntryId() =>
+			m_streamEntryId;
 
 		public void SetStreamEntryId(LogicLong value)
 		{
 			m_streamEntryId = value;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{

@@ -6,11 +6,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidHeaderData (0x100d2e2cc / 0x100d2e3b4).</summary>
 	public sealed class CapitalRaidHeaderData
 	{
-		private int i_value40;
+		private int
+			i_value40,
+			i_value24;
+
 		private long m_value16;
 		private LogicLong m_value32;
 		private LogicLong m_value0;
-		private int i_value24;
 		private LogicLong m_raidId;
 
 		public int GetValue40() => i_value40;

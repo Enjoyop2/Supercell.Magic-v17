@@ -13,11 +13,12 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 43;
 
-		private int i_realTreasurePerAttack;
-		private int i_fakeTreasurePerAttack;
-		private int i_treasurePerRefresh;
-		private int i_treasureRefreshTimeMinutes;
-		private int i_minTownHallLevel;
+		private int
+			i_realTreasurePerAttack,
+			i_fakeTreasurePerAttack,
+			i_treasurePerRefresh,
+			i_treasureRefreshTimeMinutes,
+			i_minTownHallLevel;
 
 		private readonly LogicArrayList<LogicData> m_lootableBuildingClasses = new LogicArrayList<LogicData>();
 		private readonly LogicArrayList<LogicData> m_lootableBuildingTypes = new LogicArrayList<LogicData>();
@@ -77,15 +78,11 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventHiddenTreasure.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventHiddenTreasure.EVENT_TYPE;
 
 		/// <summary>A new event starts with no treasure found.</summary>
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
@@ -102,29 +99,19 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
-		}
+		public bool IsActiveForPlayer(int timestamp, int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 
-		public int GetRealTreasurePerAttack()
-		{
-			return i_realTreasurePerAttack;
-		}
+		public int GetRealTreasurePerAttack() =>
+			i_realTreasurePerAttack;
 
-		public int GetFakeTreasurePerAttack()
-		{
-			return i_fakeTreasurePerAttack;
-		}
+		public int GetFakeTreasurePerAttack() =>
+			i_fakeTreasurePerAttack;
 
-		public int GetTreasurePerRefresh()
-		{
-			return i_treasurePerRefresh;
-		}
+		public int GetTreasurePerRefresh() =>
+			i_treasurePerRefresh;
 
-		public int GetTreasureRefreshTimeMinutes()
-		{
-			return i_treasureRefreshTimeMinutes;
-		}
+		public int GetTreasureRefreshTimeMinutes() =>
+			i_treasureRefreshTimeMinutes;
 	}
 }

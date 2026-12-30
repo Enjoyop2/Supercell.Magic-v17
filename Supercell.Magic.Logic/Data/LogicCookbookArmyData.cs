@@ -7,14 +7,18 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicCookbookArmyData (cookbook_armies): an army that the game suggests to players.</summary>
 	public class LogicCookbookArmyData : LogicData
 	{
-		public const int ARMY_TYPE_SUGGESTED = 0;
-		public const int ARMY_TYPE_CREATOR = 1;
-		public const int ARMY_TYPE_EVENT = 2;
+		public const int
+			ARMY_TYPE_SUGGESTED = 0,
+			ARMY_TYPE_CREATOR = 1,
+			ARMY_TYPE_EVENT = 2;
 
-		private string s_armyName;
-		private string s_armyCode;
-		private int i_armyType;
 		private bool b_enabledByCalendar;
+
+		private int i_armyType;
+
+		private string
+			s_armyName,
+			s_armyCode;
 
 		public LogicCookbookArmyData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -40,25 +44,17 @@ namespace Supercell.Magic.Logic.Data
 			b_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 		}
 
-		public string GetArmyName()
-		{
-			return s_armyName;
-		}
+		public string GetArmyName() =>
+			s_armyName;
 
-		public string GetArmyCode()
-		{
-			return s_armyCode;
-		}
+		public string GetArmyCode() =>
+			s_armyCode;
 
-		public int GetArmyType()
-		{
-			return i_armyType;
-		}
+		public int GetArmyType() =>
+			i_armyType;
 
-		public override bool IsEnableByCalendar()
-		{
-			return b_enabledByCalendar;
-		}
+		public override bool IsEnableByCalendar() =>
+			b_enabledByCalendar;
 
 		public static int StringToArmyType(string value, bool ignoreCase)
 		{

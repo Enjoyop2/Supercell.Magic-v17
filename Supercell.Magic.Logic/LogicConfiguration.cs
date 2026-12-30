@@ -10,6 +10,42 @@ namespace Supercell.Magic.Logic
 {
 	public class LogicConfiguration
 	{
+		private bool
+			b_battleWaitForDieDamage,
+			b_battleWaitForProjectileDestruction,
+			b_enableHardModeForChallenge,
+			b_enableHardModeForWar,
+			b_enableArmyLoadouts,
+			b_enableWarSignupChatEntry,
+			b_skipRetargetingIfOldTargetIsValid,
+			b_destroyProjectilesOnStageComplete,
+			b_removeInvalidBlockingObstacles;
+
+		private int
+			i_hvAttackStartOfDayOffset,
+			i_currentSeasonEndTimestamp,
+			i_autoRespawnHeroesSeconds,
+			i_minRangeForAvoidingWallsInAttackPositionSelection,
+			i_maxTownHallLevel,
+			i_airWardenRetargetingDelay,
+			i_wardenGroupRefreshInterval,
+			i_siegeUnloadMaxTime,
+			i_abortAttackAtRangeMultiplier,
+			i_duelLootLimitCooldownInMinutes,
+			i_duelBonusLimitWinsPerDay,
+			i_duelBonusPercentWin,
+			i_duelBonusPercentLose,
+			i_duelBonusPercentDraw,
+			i_duelBonusMaxDiamondCostPercent,
+			i_allianceNoticeExpireTimeInMinutes,
+			i_allianceReservationTimeInSeconds,
+			i_maxAllianceNoticeResults,
+			i_allianceNoticeRequestCooldownInSeconds,
+			i_allianceNoticePublishingCostInGold,
+			i_allianceNoticeUnpublishCooldownInSeconds;
+
+		private string s_giftPackExtension;
+
 		private LogicJSONObject m_json;
 		private LogicObstacleData m_specialObstacle;
 		// The destruction that a number of stars needs, and the most that it can have.
@@ -20,46 +56,10 @@ namespace Supercell.Magic.Logic
 		private LogicArrayList<int> m_legendLeagueTrophyChangeDPPerTrophy;
 		private LogicArrayList<int> m_legendLeagueDailyAttacksTrophies;
 		private LogicArrayList<int> m_legendLeagueDailyAttacksCount;
-		private int i_hvAttackStartOfDayOffset;
-		private int i_currentSeasonEndTimestamp;
 		private LogicArrayList<int> m_milestoneScoreChangeForLosing;
 		private LogicArrayList<int> m_percentageScoreChangeForLosing;
 		private LogicArrayList<int> m_milestoneStrengthRangeForScore;
 		private LogicArrayList<int> m_percentageStrengthRangeForScore;
-
-		private bool b_battleWaitForDieDamage;
-		private bool b_battleWaitForProjectileDestruction;
-		private bool b_enableHardModeForChallenge;
-		private bool b_enableHardModeForWar;
-		private bool b_enableArmyLoadouts;
-		private bool b_enableWarSignupChatEntry;
-		private bool b_skipRetargetingIfOldTargetIsValid;
-		private bool b_destroyProjectilesOnStageComplete;
-		private bool b_removeInvalidBlockingObstacles;
-
-		private int i_autoRespawnHeroesSeconds;
-		private int i_minRangeForAvoidingWallsInAttackPositionSelection;
-
-		private int i_maxTownHallLevel;
-		private int i_airWardenRetargetingDelay;
-		private int i_wardenGroupRefreshInterval;
-		private int i_siegeUnloadMaxTime;
-		private int i_abortAttackAtRangeMultiplier;
-		private int i_duelLootLimitCooldownInMinutes;
-		private int i_duelBonusLimitWinsPerDay;
-		private int i_duelBonusPercentWin;
-		private int i_duelBonusPercentLose;
-		private int i_duelBonusPercentDraw;
-		private int i_duelBonusMaxDiamondCostPercent;
-		// LogicLiveGlobalManager::load, 0x100800128..0x10080019C
-		private int i_allianceNoticeExpireTimeInMinutes;
-		private int i_allianceReservationTimeInSeconds;
-		private int i_maxAllianceNoticeResults;
-		private int i_allianceNoticeRequestCooldownInSeconds;
-		private int i_allianceNoticePublishingCostInGold;
-		private int i_allianceNoticeUnpublishCooldownInSeconds;
-
-		private string s_giftPackExtension;
 
 		private readonly Dictionary<string, bool> m_dynamicFeatureFlags = new Dictionary<string, bool>();
 
@@ -68,40 +68,26 @@ namespace Supercell.Magic.Logic
 			i_maxTownHallLevel = 8;
 		}
 
-		public LogicJSONObject GetJson()
-		{
-			return m_json;
-		}
+		public LogicJSONObject GetJson() =>
+			m_json;
 
-		public bool GetBattleWaitForProjectileDestruction()
-		{
-			return b_battleWaitForProjectileDestruction;
-		}
+		public bool GetBattleWaitForProjectileDestruction() =>
+			b_battleWaitForProjectileDestruction;
 
-		public bool GetBattleWaitForDieDamage()
-		{
-			return b_battleWaitForDieDamage;
-		}
+		public bool GetBattleWaitForDieDamage() =>
+			b_battleWaitForDieDamage;
 
-		public bool IsHardModeForChallengeEnabled()
-		{
-			return b_enableHardModeForChallenge;
-		}
+		public bool IsHardModeForChallengeEnabled() =>
+			b_enableHardModeForChallenge;
 
-		public bool IsHardModeForWarEnabled()
-		{
-			return b_enableHardModeForWar;
-		}
+		public bool IsHardModeForWarEnabled() =>
+			b_enableHardModeForWar;
 
-		public bool IsArmyLoadoutsEnabled()
-		{
-			return b_enableArmyLoadouts;
-		}
+		public bool IsArmyLoadoutsEnabled() =>
+			b_enableArmyLoadouts;
 
-		public bool IsWarSignupChatEntryEnabled()
-		{
-			return b_enableWarSignupChatEntry;
-		}
+		public bool IsWarSignupChatEntryEnabled() =>
+			b_enableWarSignupChatEntry;
 
 		public int GetAllianceNoticeExpireTimeInMinutes() => i_allianceNoticeExpireTimeInMinutes;
 		public int GetAllianceReservationTimeInSeconds() => i_allianceReservationTimeInSeconds;
@@ -110,86 +96,54 @@ namespace Supercell.Magic.Logic
 		public int GetAllianceNoticePublishingCostInGold() => i_allianceNoticePublishingCostInGold;
 		public int GetAllianceNoticeUnpublishCooldownInSeconds() => i_allianceNoticeUnpublishCooldownInSeconds;
 
-		public int GetAirWardenRetargetingDelay()
-		{
-			return i_airWardenRetargetingDelay;
-		}
+		public int GetAirWardenRetargetingDelay() =>
+			i_airWardenRetargetingDelay;
 
-		public int GetWardenGroupRefreshInterval()
-		{
-			return i_wardenGroupRefreshInterval;
-		}
+		public int GetWardenGroupRefreshInterval() =>
+			i_wardenGroupRefreshInterval;
 
-		public int GetSiegeUnloadMaxTime()
-		{
-			return i_siegeUnloadMaxTime;
-		}
+		public int GetSiegeUnloadMaxTime() =>
+			i_siegeUnloadMaxTime;
 
-		public int GetAbortAttackAtRangeMultiplier()
-		{
-			return i_abortAttackAtRangeMultiplier;
-		}
+		public int GetAbortAttackAtRangeMultiplier() =>
+			i_abortAttackAtRangeMultiplier;
 
-		public bool SkipRetargetingIfOldTargetIsValid()
-		{
-			return b_skipRetargetingIfOldTargetIsValid;
-		}
+		public bool SkipRetargetingIfOldTargetIsValid() =>
+			b_skipRetargetingIfOldTargetIsValid;
 
-		public bool GetDestroyProjectilesOnStageComplete()
-		{
-			return b_destroyProjectilesOnStageComplete;
-		}
+		public bool GetDestroyProjectilesOnStageComplete() =>
+			b_destroyProjectilesOnStageComplete;
 
-		public int GetAutoRespawnHeroesSeconds()
-		{
-			return i_autoRespawnHeroesSeconds;
-		}
+		public int GetAutoRespawnHeroesSeconds() =>
+			i_autoRespawnHeroesSeconds;
 
-		public bool RemoveInvalidBlockingObstacles()
-		{
-			return b_removeInvalidBlockingObstacles;
-		}
+		public bool RemoveInvalidBlockingObstacles() =>
+			b_removeInvalidBlockingObstacles;
 
-		public int GetMinRangeForAvoidingWallsInAttackPositionSelection()
-		{
-			return i_minRangeForAvoidingWallsInAttackPositionSelection;
-		}
+		public int GetMinRangeForAvoidingWallsInAttackPositionSelection() =>
+			i_minRangeForAvoidingWallsInAttackPositionSelection;
 
 		/// <summary>Switches that the servers can add by name. Without an entry they are off.</summary>
-		public bool IsDynamicFeatureFlagOn(string name)
-		{
-			return m_dynamicFeatureFlags.TryGetValue(name, out bool on) && on;
-		}
+		public bool IsDynamicFeatureFlagOn(string name) =>
+			m_dynamicFeatureFlags.TryGetValue(name, out bool on) && on;
 
-		public bool IsDynamicFeatureFlagOn(string name, bool defaultValue)
-		{
-			return m_dynamicFeatureFlags.TryGetValue(name, out bool on) ? on : defaultValue;
-		}
+		public bool IsDynamicFeatureFlagOn(string name, bool defaultValue) =>
+			m_dynamicFeatureFlags.TryGetValue(name, out bool on) ? on : defaultValue;
 
-		public int GetMaxTownHallLevel()
-		{
-			return i_maxTownHallLevel;
-		}
+		public int GetMaxTownHallLevel() =>
+			i_maxTownHallLevel;
 
-		public int GetDuelBonusLimitWinsPerDay()
-		{
-			return i_duelBonusLimitWinsPerDay;
-		}
+		public int GetDuelBonusLimitWinsPerDay() =>
+			i_duelBonusLimitWinsPerDay;
 
-		public int GetDuelLootLimitCooldownInMinutes()
-		{
-			return i_duelLootLimitCooldownInMinutes;
-		}
+		public int GetDuelLootLimitCooldownInMinutes() =>
+			i_duelLootLimitCooldownInMinutes;
 
-		public int GetDuelBonusMaxDiamondCostPercent()
-		{
-			return i_duelBonusMaxDiamondCostPercent;
-		}
+		public int GetDuelBonusMaxDiamondCostPercent() =>
+			i_duelBonusMaxDiamondCostPercent;
 
-		public LogicObstacleData GetSpecialObstacleData()
-		{
-			return m_specialObstacle;
-		}
+		public LogicObstacleData GetSpecialObstacleData() =>
+			m_specialObstacle;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -373,10 +327,8 @@ namespace Supercell.Magic.Logic
 			}
 		}
 
-		public int GetDuelBonusPercentWin()
-		{
-			return i_duelBonusPercentWin;
-		}
+		public int GetDuelBonusPercentWin() =>
+			i_duelBonusPercentWin;
 
 		/// <returns>-1 for a destruction that does not go with the stars.</returns>
 		public int GetLegendLeagueTrophyChange(int stars, int destructionPercentage)
@@ -395,20 +347,16 @@ namespace Supercell.Magic.Logic
 			i_duelBonusPercentWin = value;
 		}
 
-		public int GetDuelBonusPercentLose()
-		{
-			return i_duelBonusPercentLose;
-		}
+		public int GetDuelBonusPercentLose() =>
+			i_duelBonusPercentLose;
 
 		public void SetDuelBonusPercentLose(int value)
 		{
 			i_duelBonusPercentLose = value;
 		}
 
-		public int GetDuelBonusPercentDraw()
-		{
-			return i_duelBonusPercentDraw;
-		}
+		public int GetDuelBonusPercentDraw() =>
+			i_duelBonusPercentDraw;
 
 		public void SetDuelBonusPercentDraw(int value)
 		{

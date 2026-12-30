@@ -10,9 +10,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyTrapCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
-		private int i_stage;
+		private int
+			i_x,
+			i_y,
+			i_stage;
+
 		private LogicTrapData m_trapData;
 
 		public LogicBuyTrapCommand()
@@ -47,10 +49,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_y);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_TRAP;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_TRAP;
 
 		public override void Destruct()
 		{

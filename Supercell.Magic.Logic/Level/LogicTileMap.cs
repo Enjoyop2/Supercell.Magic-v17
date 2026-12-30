@@ -12,16 +12,18 @@ namespace Supercell.Magic.Logic.Level
 {
 	public sealed class LogicTileMap
 	{
-		private LogicDeployArea m_deployArea;
 		private bool b_roomIndicesDirty;
 
-		private readonly int m_sizeX;
-		private readonly int m_sizeY;
+		private readonly int
+			m_sizeX,
+			m_sizeY;
+
+		private int[] ai_openNodes;
+
+		private LogicDeployArea m_deployArea;
 
 		private LogicTile[] m_tiles;
 		private LogicPathFinder m_pathFinder;
-
-		private int[] ai_openNodes;
 
 		public LogicTileMap(int x, int y)
 		{
@@ -54,15 +56,11 @@ namespace Supercell.Magic.Logic.Level
 			ai_openNodes = null;
 		}
 
-		public int GetSizeX()
-		{
-			return m_sizeX;
-		}
+		public int GetSizeX() =>
+			m_sizeX;
 
-		public int GetSizeY()
-		{
-			return m_sizeY;
-		}
+		public int GetSizeY() =>
+			m_sizeY;
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public LogicTile GetTile(int x, int y)
@@ -404,10 +402,8 @@ namespace Supercell.Magic.Logic.Level
 			return true;
 		}
 
-		public bool GetNearestPassablePosition(int x, int y, LogicVector2 output, int radius)
-		{
-			return GetNearestPassablePosition(x, y, output, radius, null);
-		}
+		public bool GetNearestPassablePosition(int x, int y, LogicVector2 output, int radius) =>
+			GetNearestPassablePosition(x, y, output, radius, null);
 
 		public bool GetNearestPassablePosition(int x, int y, LogicVector2 output, int radius, LogicVector2 ignoredPosition)
 		{
@@ -708,10 +704,8 @@ namespace Supercell.Magic.Logic.Level
 			return null;
 		}
 
-		public LogicDeployArea GetDeployArea()
-		{
-			return m_deployArea;
-		}
+		public LogicDeployArea GetDeployArea() =>
+			m_deployArea;
 
 		public void SetDeployArea(LogicDeployArea deployArea)
 		{

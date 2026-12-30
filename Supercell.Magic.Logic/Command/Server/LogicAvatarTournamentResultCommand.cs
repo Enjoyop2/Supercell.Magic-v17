@@ -6,13 +6,14 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAvatarTournamentResultCommand : LogicServerCommand
 	{
-		private int i_seasonId;
-		private int i_seasonMonth;
-		private int i_seasonYear;
-		private int i_rank;
-		private int i_score;
-		private int i_scoreChange;
-		private int i_villageType;
+		private int
+			i_seasonId,
+			i_seasonMonth,
+			i_seasonYear,
+			i_rank,
+			i_score,
+			i_scoreChange,
+			i_villageType;
 
 		// On the wire at offset 56, never read by Game.i64.
 		private long m_unused56;
@@ -106,9 +107,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.AVATAR_TOURNAMENT_RESULT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.AVATAR_TOURNAMENT_RESULT;
 	}
 }

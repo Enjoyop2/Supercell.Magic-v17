@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.NPC_UNLOCK_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.NPC_UNLOCK_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -8,8 +8,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicStoreDecoCommand : LogicCommand
 	{
 		private bool b_draft;
-		private int i_gameObjectId;
-		private int i_layoutId;
+
+		private int
+			i_gameObjectId,
+			i_layoutId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_layoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.STORE_DECO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.STORE_DECO;
 
 		public override int Execute(LogicLevel level)
 		{

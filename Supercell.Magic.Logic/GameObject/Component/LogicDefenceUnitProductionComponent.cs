@@ -10,17 +10,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicDefenceUnitProductionComponent : LogicComponent
 	{
+		private bool b_value104;
+
+		private int
+			i_defenceTroopUpgradeLevel,
+			i_defenceTroopCooldownSecs,
+			i_defenceTroopCount,
+			i_maxDefenceTroopCount;
+
 		private LogicTimer m_spawnCooldownTimer;
 		private LogicArrayList<LogicCharacter> m_defenceTroops;
 		private LogicCharacterData[] m_defenceTroopData;
 		private LogicArrayList<int> m_value88; // id, x, y and hitpoints of each unit that an earlier attack on the district left
 
-		private bool b_value104;
 		internal int m_value108; // LogicDebugCommand::execute, 0x100969390
-		private int i_defenceTroopUpgradeLevel;
-		private int i_defenceTroopCooldownSecs;
-		private int i_defenceTroopCount;
-		private int i_maxDefenceTroopCount;
 
 		public LogicDefenceUnitProductionComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -70,10 +73,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.DEFENCE_UNIT_PRODUCTION;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.DEFENCE_UNIT_PRODUCTION;
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
@@ -198,10 +199,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_value104 = m_value88.Size() != 0;
 		}
 
-		private LogicDataType GetUnitTable()
-		{
-			return m_parent.IsCapitalObject() ? LogicDataType.CAPITAL_CHARACTER : LogicDataType.CHARACTER;
-		}
+		private LogicDataType GetUnitTable() =>
+			m_parent.IsCapitalObject() ? LogicDataType.CAPITAL_CHARACTER : LogicDataType.CHARACTER;
 
 		public override void Tick()
 		{

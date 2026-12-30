@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BREAK_LEGEND_SHIELD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BREAK_LEGEND_SHIELD;
 
 		public override int Execute(LogicLevel level)
 		{

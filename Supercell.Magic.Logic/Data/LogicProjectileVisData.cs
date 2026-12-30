@@ -4,35 +4,41 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicProjectileVisData : LogicData
 	{
-		private string s_swf;
-		private string s_exportName;
-		private string s_shadowSWF;
-		private string s_shadowExportName;
+		private bool
+			b_rotateEffect,
+			b_rotateEmitter,
+			b_useParentAnimation3D,
+			b_ballistic,
+			b_playOnce,
+			b_useRotate,
+			b_useTopLayer,
+			b_scaleTimeline,
+			b_directionFrame,
+			b_startOffsetFromGunBone;
+
+		private int
+			i_startHeight,
+			i_scale,
+			i_ballisticHeight,
+			i_trajectoryStyle,
+			i_directionCount,
+			i_depthBiasFront,
+			i_depthBiasBack;
+
+		private string
+			s_swf,
+			s_exportName,
+			s_shadowSWF,
+			s_shadowExportName,
+			s_ropeShoot,
+			s_ropePull;
+
 		private LogicEffectData m_effectData;
-		private bool b_rotateEffect;
 		private LogicEffectData m_destroyedEffectData;
 		private LogicEffectData m_bounceEffectData;
 		private LogicEffectData m_spawnEffect;
 		private LogicParticleEmitterData m_particleEmitterData;
-		private bool b_rotateEmitter;
 		private LogicData m_value256;
-		private bool b_useParentAnimation3D;
-		private int i_startHeight;
-		private int i_scale;
-		private int i_ballisticHeight;
-		private int i_trajectoryStyle;
-		private int i_directionCount;
-		private int i_depthBiasFront;
-		private int i_depthBiasBack;
-		private bool b_ballistic;
-		private bool b_playOnce;
-		private bool b_useRotate;
-		private bool b_useTopLayer;
-		private bool b_scaleTimeline;
-		private bool b_directionFrame;
-		private bool b_startOffsetFromGunBone;
-		private string s_ropeShoot;
-		private string s_ropePull;
 		private readonly LogicData m_value336;
 
 		public LogicProjectileVisData(CSVRow row, LogicDataTable table, LogicData value336 = null) : base(row, table)
@@ -80,119 +86,73 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		// 0x100a62ce8, 0x100a62d00 and 0x100a62d18 use the owning projectile when embedded.
-		protected virtual LogicEffectData GetEffect(string name)
-		{
-			return LogicDataTables.GetEffectByName(name, m_value336 ?? this);
-		}
+		protected virtual LogicEffectData GetEffect(string name) =>
+			LogicDataTables.GetEffectByName(name, m_value336 ?? this);
 
-		protected virtual LogicParticleEmitterData GetParticleEmitter(string name)
-		{
-			return LogicDataTables.GetParticleEmitterByName(name, m_value336 ?? this);
-		}
+		protected virtual LogicParticleEmitterData GetParticleEmitter(string name) =>
+			LogicDataTables.GetParticleEmitterByName(name, m_value336 ?? this);
 
-		protected virtual LogicData Get3D(string name)
-		{
-			return LogicDataTables.GetTable(LogicDataType.DATA_3D).GetDataByName(name, m_value336 ?? this);
-		}
+		protected virtual LogicData Get3D(string name) =>
+			LogicDataTables.GetTable(LogicDataType.DATA_3D).GetDataByName(name, m_value336 ?? this);
 
-		internal string GetRopeShoot()
-		{
-			return s_ropeShoot;
-		}
+		internal string GetRopeShoot() =>
+			s_ropeShoot;
 
-		internal string GetRopePull()
-		{
-			return s_ropePull;
-		}
+		internal string GetRopePull() =>
+			s_ropePull;
 
-		internal LogicEffectData GetEffect()
-		{
-			return m_effectData;
-		}
+		internal LogicEffectData GetEffect() =>
+			m_effectData;
 
-		internal LogicEffectData GetDestroyedEffect()
-		{
-			return m_destroyedEffectData;
-		}
+		internal LogicEffectData GetDestroyedEffect() =>
+			m_destroyedEffectData;
 
-		internal LogicEffectData GetBounceEffect()
-		{
-			return m_bounceEffectData;
-		}
+		internal LogicEffectData GetBounceEffect() =>
+			m_bounceEffectData;
 
-		internal LogicParticleEmitterData GetParticleEmiter()
-		{
-			return m_particleEmitterData;
-		}
+		internal LogicParticleEmitterData GetParticleEmiter() =>
+			m_particleEmitterData;
 
-		internal string GetSwf()
-		{
-			return s_swf;
-		}
+		internal string GetSwf() =>
+			s_swf;
 
-		internal string GetExportName()
-		{
-			return s_exportName;
-		}
+		internal string GetExportName() =>
+			s_exportName;
 
-		internal string GetShadowSWF()
-		{
-			return s_shadowSWF;
-		}
+		internal string GetShadowSWF() =>
+			s_shadowSWF;
 
-		internal string GetShadowExportName()
-		{
-			return s_shadowExportName;
-		}
+		internal string GetShadowExportName() =>
+			s_shadowExportName;
 
-		internal int GetStartHeight()
-		{
-			return i_startHeight;
-		}
+		internal int GetStartHeight() =>
+			i_startHeight;
 
-		internal int GetScale()
-		{
-			return i_scale;
-		}
+		internal int GetScale() =>
+			i_scale;
 
-		internal int GetBallisticHeight()
-		{
-			return i_ballisticHeight;
-		}
+		internal int GetBallisticHeight() =>
+			i_ballisticHeight;
 
-		internal int GetTrajectoryStyle()
-		{
-			return i_trajectoryStyle;
-		}
+		internal int GetTrajectoryStyle() =>
+			i_trajectoryStyle;
 
-		internal bool IsBallistic()
-		{
-			return b_ballistic;
-		}
+		internal bool IsBallistic() =>
+			b_ballistic;
 
-		internal bool GetPlayOnce()
-		{
-			return b_playOnce;
-		}
+		internal bool GetPlayOnce() =>
+			b_playOnce;
 
-		internal bool GetUseRotate()
-		{
-			return b_useRotate;
-		}
+		internal bool GetUseRotate() =>
+			b_useRotate;
 
-		internal bool GetUseTopLayer()
-		{
-			return b_useTopLayer;
-		}
+		internal bool GetUseTopLayer() =>
+			b_useTopLayer;
 
-		internal bool GetScaleTimeline()
-		{
-			return b_scaleTimeline;
-		}
+		internal bool GetScaleTimeline() =>
+			b_scaleTimeline;
 
-		internal bool GetDirectionFrame()
-		{
-			return b_directionFrame;
-		}
+		internal bool GetDirectionFrame() =>
+			b_directionFrame;
 	}
 }

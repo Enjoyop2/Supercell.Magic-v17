@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public class LogicUnitStorageComponent : LogicComponent
 	{
-		private int i_storageType;
-		private int i_maxCapacity;
+		private int
+			i_storageType,
+			i_maxCapacity;
 
 		private LogicArrayList<LogicUnitSlot> m_slots;
 
@@ -37,15 +38,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public LogicArrayList<LogicUnitSlot> GetSlots()
-		{
-			return m_slots;
-		}
+		public LogicArrayList<LogicUnitSlot> GetSlots() =>
+			m_slots;
 
-		public int GetStorageType()
-		{
-			return i_storageType;
-		}
+		public int GetStorageType() =>
+			i_storageType;
 
 		public void SetStorageType(LogicGameObject gameObject)
 		{
@@ -58,20 +55,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetMaxCapacity()
-		{
-			return i_maxCapacity;
-		}
+		public int GetMaxCapacity() =>
+			i_maxCapacity;
 
 		public void SetMaxCapacity(int capacity)
 		{
 			i_maxCapacity = capacity;
 		}
 
-		public int GetUnusedCapacity()
-		{
-			return LogicMath.Max(i_maxCapacity - GetUsedCapacity(), 0);
-		}
+		public int GetUnusedCapacity() =>
+			LogicMath.Max(i_maxCapacity - GetUsedCapacity(), 0);
 
 		public int GetUsedCapacity()
 		{
@@ -197,25 +190,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicUnitSlot.SortArray(m_slots);
 		}
 
-		public int GetUnitTypeCount()
-		{
-			return m_slots.Size();
-		}
+		public int GetUnitTypeCount() =>
+			m_slots.Size();
 
-		public LogicCombatItemData GetUnitType(int idx)
-		{
-			return (LogicCombatItemData)m_slots[idx].GetData();
-		}
+		public LogicCombatItemData GetUnitType(int idx) =>
+			(LogicCombatItemData)m_slots[idx].GetData();
 
-		public int GetUnitCount(int idx)
-		{
-			return m_slots[idx].GetCount();
-		}
+		public int GetUnitCount(int idx) =>
+			m_slots[idx].GetCount();
 
-		public int GetUnitLevel(int idx)
-		{
-			return m_slots[idx].GetLevel();
-		}
+		public int GetUnitLevel(int idx) =>
+			m_slots[idx].GetLevel();
 
 		public int GetUnitTypeIndex(LogicCombatItemData data)
 		{
@@ -326,9 +311,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return true;
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.UNIT_STORAGE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.UNIT_STORAGE;
 	}
 }

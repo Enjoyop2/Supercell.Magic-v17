@@ -58,9 +58,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_ALLIANCE_ROLE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_ALLIANCE_ROLE;
 	}
 }

@@ -7,12 +7,14 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicRewardBox: a chest that the player got and did not open yet.</summary>
 	public class LogicRewardBox
 	{
-		private int i_initialRarity;
+		private int
+			i_initialRarity,
+			i_calendarEventId,
+			i_calendarEventVariantId,
+			i_coi,
+			i_source;
+
 		private LogicRandomRewardBoxData m_box;
-		private int i_calendarEventId;
-		private int i_calendarEventVariantId;
-		private int i_coi;
-		private int i_source;
 
 		public LogicRewardBox()
 		{
@@ -28,15 +30,11 @@ namespace Supercell.Magic.Logic.Manager
 			i_source = source;
 		}
 
-		public LogicRandomRewardBoxData GetBox()
-		{
-			return m_box;
-		}
+		public LogicRandomRewardBoxData GetBox() =>
+			m_box;
 
-		public int GetInitialRarity()
-		{
-			return i_initialRarity;
-		}
+		public int GetInitialRarity() =>
+			i_initialRarity;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

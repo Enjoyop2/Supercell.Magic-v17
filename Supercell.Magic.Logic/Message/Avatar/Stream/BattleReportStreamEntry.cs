@@ -8,17 +8,23 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class BattleReportStreamEntry : AvatarStreamEntry
 	{
-		private string s_battleLogJSON;
-		private string s_replayJSON;
-		private bool b_revengeUsed;
-		private int i_value76;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
-		private string s_allianceName;
-		private int i_replayShardId;
+		private bool
+			b_revengeUsed,
+			b_value124;
+
+		private int
+			i_value76,
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion,
+			i_replayShardId;
+
+		private string
+			s_battleLogJSON,
+			s_replayJSON,
+			s_allianceName;
+
 		private LogicLong m_replayId;
-		private bool b_value124;
 		private readonly AvatarStreamEntryType m_streamEntryType;
 
 		public BattleReportStreamEntry(AvatarStreamEntryType streamEntryType)
@@ -92,95 +98,75 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			b_value124 = false;
 		}
 
-		public string GetBattleLogJSON()
-		{
-			return s_battleLogJSON;
-		}
+		public string GetBattleLogJSON() =>
+			s_battleLogJSON;
 
 		public void SetBattleLogJSON(string value)
 		{
 			s_battleLogJSON = value;
 		}
 
-		public string GetReplayJSON()
-		{
-			return s_replayJSON;
-		}
+		public string GetReplayJSON() =>
+			s_replayJSON;
 
-		public bool IsRevengeUsed()
-		{
-			return b_revengeUsed;
-		}
+		public bool IsRevengeUsed() =>
+			b_revengeUsed;
 
 		public void SetRevengeUsed(bool value)
 		{
 			b_revengeUsed = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
 			m_replayId = value;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return m_streamEntryType;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			m_streamEntryType;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

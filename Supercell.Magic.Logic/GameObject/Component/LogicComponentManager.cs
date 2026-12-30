@@ -330,10 +330,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return 0;
 		}
 
-		public LogicArrayList<LogicComponent> GetComponents(LogicComponentType componentType)
-		{
-			return m_components[(int)componentType];
-		}
+		public LogicArrayList<LogicComponent> GetComponents(LogicComponentType componentType) =>
+			m_components[(int)componentType];
 
 		public void RemoveComponent(LogicComponent component)
 		{

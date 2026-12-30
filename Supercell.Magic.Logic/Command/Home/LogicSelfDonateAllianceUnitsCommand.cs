@@ -61,10 +61,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELF_DONATE_ALLIANCE_UNITS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELF_DONATE_ALLIANCE_UNITS;
 
 		public override int Execute(LogicLevel level)
 		{

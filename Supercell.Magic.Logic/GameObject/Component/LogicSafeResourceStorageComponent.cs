@@ -11,8 +11,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// </summary>
 	public class LogicSafeResourceStorageComponent : LogicComponent
 	{
-		private readonly int[] m_max;
-		private readonly int[] m_count;
+		private readonly int[]
+			m_max,
+			m_count;
 
 		// Identifies the filling that the player can collect.
 		private long m_collectId;
@@ -23,25 +24,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_count = new int[m_max.Length];
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.SAFE_RESOURCE_STORAGE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.SAFE_RESOURCE_STORAGE;
 
-		public int GetResourceTypeCount()
-		{
-			return m_count.Length;
-		}
+		public int GetResourceTypeCount() =>
+			m_count.Length;
 
-		public int GetCount(int idx)
-		{
-			return m_count[idx];
-		}
+		public int GetCount(int idx) =>
+			m_count[idx];
 
-		public int GetCount(LogicResourceData data)
-		{
-			return data != null ? m_count[data.GetInstanceID()] : 0;
-		}
+		public int GetCount(LogicResourceData data) =>
+			data != null ? m_count[data.GetInstanceID()] : 0;
 
 		/// <summary>Takes more than the limit too. Only the loot of a defended attack stays below it.</summary>
 		public void SetCount(int idx, int count)
@@ -57,15 +50,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetMax(int idx)
-		{
-			return m_max[idx];
-		}
+		public int GetMax(int idx) =>
+			m_max[idx];
 
-		public int GetMax(LogicResourceData data)
-		{
-			return data != null ? m_max[data.GetInstanceID()] : 0;
-		}
+		public int GetMax(LogicResourceData data) =>
+			data != null ? m_max[data.GetInstanceID()] : 0;
 
 		public void SetMaxArray(LogicArrayList<int> max)
 		{

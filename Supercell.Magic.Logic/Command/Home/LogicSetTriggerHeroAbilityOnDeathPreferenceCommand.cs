@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_TRIGGER_HERO_ABILITY_ON_DEATH_PREFERENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_TRIGGER_HERO_ABILITY_ON_DEATH_PREFERENCE;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return KeepAliveServerMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			KeepAliveServerMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

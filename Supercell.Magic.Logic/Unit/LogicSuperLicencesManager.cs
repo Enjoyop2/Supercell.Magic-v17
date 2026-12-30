@@ -84,15 +84,11 @@ namespace Supercell.Magic.Logic.Unit
 			}
 		}
 
-		public bool HasActiveLicence(LogicSuperLicenceData licence)
-		{
-			return m_licences.IndexOf(licence) != -1;
-		}
+		public bool HasActiveLicence(LogicSuperLicenceData licence) =>
+			m_licences.IndexOf(licence) != -1;
 
-		public int GetRemainingLicenceDuration(LogicSuperLicenceData licence)
-		{
-			return LogicMath.Max(0, m_licenceEnds[licence.GetGlobalID()] - m_level.GetGameMode().GetCurrentTime());
-		}
+		public int GetRemainingLicenceDuration(LogicSuperLicenceData licence) =>
+			LogicMath.Max(0, m_licenceEnds[licence.GetGlobalID()] - m_level.GetGameMode().GetCurrentTime());
 
 		public void AddLicence(LogicSuperLicenceData licence)
 		{
@@ -132,15 +128,11 @@ namespace Supercell.Magic.Logic.Unit
 			m_level.GetGameListener()?.AvailableTroopsChanged();
 		}
 
-		public int GetActiveLicenceCount()
-		{
-			return m_licences.Size();
-		}
+		public int GetActiveLicenceCount() =>
+			m_licences.Size();
 
-		public int GetMaxActiveLicences()
-		{
-			return LogicSuperLicencesManager.GetMaxActiveLicences(m_level.GetTownHallLevel(0));
-		}
+		public int GetMaxActiveLicences() =>
+			LogicSuperLicencesManager.GetMaxActiveLicences(m_level.GetTownHallLevel(0));
 
 		public static int GetMaxActiveLicences(int townHallLevel)
 		{

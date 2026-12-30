@@ -29,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_shieldData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_SHIELD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_SHIELD;
 
 		public override void Destruct()
 		{

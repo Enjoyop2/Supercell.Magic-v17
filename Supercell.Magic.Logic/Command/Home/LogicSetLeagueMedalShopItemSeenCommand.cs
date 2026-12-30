@@ -32,9 +32,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_LEAGUE_MEDAL_SHOP_ITEM_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_LEAGUE_MEDAL_SHOP_ITEM_SEEN;
 	}
 }

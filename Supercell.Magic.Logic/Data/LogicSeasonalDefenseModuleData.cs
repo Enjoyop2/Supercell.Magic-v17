@@ -7,11 +7,12 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private int i_levelCount;
 
+		private int[]
+			ai_buildTime,
+			ai_buildCost;
+
 		private LogicResourceData m_buildResource;
 		private LogicSpecialAbilityData m_specialAbility;
-
-		private int[] ai_buildTime;
-		private int[] ai_buildCost;
 
 		public LogicSeasonalDefenseModuleData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -38,29 +39,19 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetLevelCount()
-		{
-			return i_levelCount;
-		}
+		public int GetLevelCount() =>
+			i_levelCount;
 
-		public LogicResourceData GetBuildResource()
-		{
-			return m_buildResource;
-		}
+		public LogicResourceData GetBuildResource() =>
+			m_buildResource;
 
-		public LogicSpecialAbilityData GetSpecialAbility()
-		{
-			return m_specialAbility;
-		}
+		public LogicSpecialAbilityData GetSpecialAbility() =>
+			m_specialAbility;
 
-		public int GetBuildTime(int level)
-		{
-			return ai_buildTime[level];
-		}
+		public int GetBuildTime(int level) =>
+			ai_buildTime[level];
 
-		public int GetBuildCost(int level)
-		{
-			return ai_buildCost[level];
-		}
+		public int GetBuildCost(int level) =>
+			ai_buildCost[level];
 	}
 }

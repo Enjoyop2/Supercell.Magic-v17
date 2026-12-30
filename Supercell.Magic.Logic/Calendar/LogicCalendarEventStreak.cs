@@ -13,16 +13,17 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int GEM_DONATION_VARIABLE = 40;
 
+		private int
+			i_minTownHallLevel,
+			i_streakType,
+			i_streakCycleDurationMinutes,
+			i_rushGemCostPercent,
+			i_continueStreakGemCostPerCycle;
+
 		private readonly LogicArrayList<LogicDataSlot> m_freeRewards = new LogicArrayList<LogicDataSlot>();
 		private readonly LogicArrayList<int> m_tierScores = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_streakTierParameters = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_streakTierLeagueBonusMultiplier = new LogicArrayList<int>();
-
-		private int i_minTownHallLevel;
-		private int i_streakType;
-		private int i_streakCycleDurationMinutes;
-		private int i_rushGemCostPercent;
-		private int i_continueStreakGemCostPerCycle;
 
 		public override void Destruct()
 		{
@@ -136,44 +137,28 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventStreak.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventStreak.EVENT_TYPE;
 
-		public LogicArrayList<LogicDataSlot> GetFreeRewards()
-		{
-			return m_freeRewards;
-		}
+		public LogicArrayList<LogicDataSlot> GetFreeRewards() =>
+			m_freeRewards;
 
-		public LogicArrayList<int> GetStreakTierParameters()
-		{
-			return m_streakTierParameters;
-		}
+		public LogicArrayList<int> GetStreakTierParameters() =>
+			m_streakTierParameters;
 
-		public int GetStreakTierLeagueBonusMultiplier(int tier)
-		{
-			return m_streakTierLeagueBonusMultiplier[tier];
-		}
+		public int GetStreakTierLeagueBonusMultiplier(int tier) =>
+			m_streakTierLeagueBonusMultiplier[tier];
 
-		public int GetMinTownHallLevel()
-		{
-			return i_minTownHallLevel;
-		}
+		public int GetMinTownHallLevel() =>
+			i_minTownHallLevel;
 
-		public int GetStreakCycleDurationMinutes()
-		{
-			return i_streakCycleDurationMinutes;
-		}
+		public int GetStreakCycleDurationMinutes() =>
+			i_streakCycleDurationMinutes;
 
-		public int GetRushGemCostPercent()
-		{
-			return i_rushGemCostPercent;
-		}
+		public int GetRushGemCostPercent() =>
+			i_rushGemCostPercent;
 
-		public int GetContinueStreakGemCostPerCycle()
-		{
-			return i_continueStreakGemCostPerCycle;
-		}
+		public int GetContinueStreakGemCostPerCycle() =>
+			i_continueStreakGemCostPerCycle;
 	}
 }

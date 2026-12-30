@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_moduleData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_SEASONAL_DEFENSE_UPGRADE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_SEASONAL_DEFENSE_UPGRADE;
 
 		public override int Execute(LogicLevel level)
 		{

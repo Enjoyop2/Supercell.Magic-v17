@@ -6,8 +6,9 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicSeasonalDefenseConf: the season that an event brings, and who gets it.</summary>
 	public class LogicSeasonalDefenseConf
 	{
-		private string s_seasonName;
 		private int i_minTH;
+
+		private string s_seasonName;
 
 		public LogicJSONObject Save()
 		{
@@ -26,15 +27,11 @@ namespace Supercell.Magic.Logic.Calendar
 		}
 
 		/// <summary>The name of a row of seasonal_defense.csv.</summary>
-		public string GetSeasonName()
-		{
-			return s_seasonName;
-		}
+		public string GetSeasonName() =>
+			s_seasonName;
 
 		/// <summary>The first town hall level that has the season, counted from 0.</summary>
-		public int GetMinTH()
-		{
-			return i_minTH;
-		}
+		public int GetMinTH() =>
+			i_minTH;
 	}
 }

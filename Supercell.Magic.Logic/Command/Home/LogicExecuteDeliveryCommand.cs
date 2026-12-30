@@ -36,10 +36,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			m_deliveryEntry?.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.EXECUTE_DELIVERY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.EXECUTE_DELIVERY;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_resourceData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_ALCHEMIST_JOB;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_ALCHEMIST_JOB;
 
 		public override void Destruct()
 		{

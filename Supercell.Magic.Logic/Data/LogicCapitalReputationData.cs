@@ -5,9 +5,10 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicCapitalReputationData : LogicData
 	{
-		private int i_reputation;
-		private int i_maxEstateLevel;
-		private int i_rewardCurrency;
+		private int
+			i_reputation,
+			i_maxEstateLevel,
+			i_rewardCurrency;
 
 		public LogicCapitalReputationData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -30,24 +31,16 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public static int GetMaxReputationLevel()
-		{
-			return LogicDataTables.GetTable(LogicDataType.CAPITAL_REPUTATION).GetItemCount();
-		}
+		public static int GetMaxReputationLevel() =>
+			LogicDataTables.GetTable(LogicDataType.CAPITAL_REPUTATION).GetItemCount();
 
-		public int GetReputation()
-		{
-			return i_reputation;
-		}
+		public int GetReputation() =>
+			i_reputation;
 
-		public int GetMaxEstateLevel()
-		{
-			return i_maxEstateLevel;
-		}
+		public int GetMaxEstateLevel() =>
+			i_maxEstateLevel;
 
-		public int GetRewardCurrency()
-		{
-			return i_rewardCurrency;
-		}
+		public int GetRewardCurrency() =>
+			i_rewardCurrency;
 	}
 }

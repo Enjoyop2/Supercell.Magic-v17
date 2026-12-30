@@ -15,10 +15,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_ALLIANCE_WAR;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_ALLIANCE_WAR;
 
 		public override void Destruct()
 		{

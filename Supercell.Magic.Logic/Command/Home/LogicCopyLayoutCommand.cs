@@ -12,8 +12,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCopyLayoutCommand : LogicCommand
 	{
-		private int i_outputLayoutId;
-		private int i_inputLayoutId;
+		private int
+			i_outputLayoutId,
+			i_inputLayoutId;
 
 		public LogicCopyLayoutCommand()
 		{
@@ -35,15 +36,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_inputLayoutId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.COPY_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.COPY_LAYOUT;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Command.Server
 			m_context?.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_CAPITAL_INFO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_CAPITAL_INFO;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

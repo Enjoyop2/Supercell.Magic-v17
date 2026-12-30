@@ -18,11 +18,12 @@ namespace Supercell.Magic.Logic.Manager
 	{
 		private const int FORGE_SLOT_FACTOR = 10000;
 
-		private int i_targetId;
-		private int i_recurrentTargetId;
-		private int i_forgeSlot;
-		private int i_recurrentForgeSlot;
-		private int i_totalSavedTime;
+		private int
+			i_targetId,
+			i_recurrentTargetId,
+			i_forgeSlot,
+			i_recurrentForgeSlot,
+			i_totalSavedTime;
 
 		// For each target: when a job began, when it would have ended without the help, and so on.
 		private readonly Dictionary<int, LogicArrayList<int>> m_jobTimestamps = new Dictionary<int, LogicArrayList<int>>();
@@ -224,16 +225,12 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public int GetBoostMultiplier()
-		{
-			return m_level >= 0 ? m_data.GetBoostMultiplier(m_level) : 0;
-		}
+		public int GetBoostMultiplier() =>
+			m_level >= 0 ? m_data.GetBoostMultiplier(m_level) : 0;
 
 		/// <summary>Says whether the running job helps with this work. Without a slot of the forge any slot will do.</summary>
-		public bool IsAllocatedJob(int targetId, int forgeSlot)
-		{
-			return i_targetId == targetId && (forgeSlot == -1 || i_forgeSlot == forgeSlot);
-		}
+		public bool IsAllocatedJob(int targetId, int forgeSlot) =>
+			i_targetId == targetId && (forgeSlot == -1 || i_forgeSlot == forgeSlot);
 
 		/// <summary>A builder in the forge or in the hall of the heroes stands at an object that says nothing about the work, so ask for it.</summary>
 		public bool IsAllocatedJob(LogicGameObject gameObject, LogicLevel level)
@@ -333,15 +330,11 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private int GetJobKey(int targetId)
-		{
-			return i_forgeSlot >= 0 ? targetId + LogicBuilderApprentice.FORGE_SLOT_FACTOR * i_forgeSlot : targetId;
-		}
+		private int GetJobKey(int targetId) =>
+			i_forgeSlot >= 0 ? targetId + LogicBuilderApprentice.FORGE_SLOT_FACTOR * i_forgeSlot : targetId;
 
-		private int GetLastTimestamp()
-		{
-			return m_jobTimestamps.TryGetValue(GetJobKey(i_targetId), out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
-		}
+		private int GetLastTimestamp() =>
+			m_jobTimestamps.TryGetValue(GetJobKey(i_targetId), out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
 
 		private void UpdateJobTimestamp(int timestamp)
 		{

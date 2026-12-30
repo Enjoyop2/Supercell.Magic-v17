@@ -9,9 +9,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 17037;
 
+		private bool b_quickDonate;
+
 		private LogicCombatItemData m_allianceUnitCharacterData;
 		private LogicLong m_streamId;
-		private bool b_quickDonate;
 
 		public DonateAllianceUnitMessage() : this(0)
 		{
@@ -46,15 +47,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteBoolean(b_quickDonate);
 		}
 
-		public override short GetMessageType()
-		{
-			return DonateAllianceUnitMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			DonateAllianceUnitMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -65,30 +62,24 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			b_quickDonate = false;
 		}
 
-		public LogicCombatItemData GetAllianceUnitCharacterData()
-		{
-			return m_allianceUnitCharacterData;
-		}
+		public LogicCombatItemData GetAllianceUnitCharacterData() =>
+			m_allianceUnitCharacterData;
 
 		public void SetAllianceUnitCharacterData(LogicCombatItemData value)
 		{
 			m_allianceUnitCharacterData = value;
 		}
 
-		public LogicLong GetStreamId()
-		{
-			return m_streamId;
-		}
+		public LogicLong GetStreamId() =>
+			m_streamId;
 
 		public void SetStreamId(LogicLong value)
 		{
 			m_streamId = value;
 		}
 
-		public bool GetQuickDonate()
-		{
-			return b_quickDonate;
-		}
+		public bool GetQuickDonate() =>
+			b_quickDonate;
 
 		public void SetQuickDonate(bool value)
 		{

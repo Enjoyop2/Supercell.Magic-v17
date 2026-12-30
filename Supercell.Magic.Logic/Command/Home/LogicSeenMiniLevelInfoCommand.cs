@@ -5,10 +5,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSeenMiniLevelInfoCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_MINI_LEVEL_INFO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_MINI_LEVEL_INFO;
 
 		public override int Execute(LogicLevel level)
 		{

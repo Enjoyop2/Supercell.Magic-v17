@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicReengagementRewardType: a reward and the first town hall level that gets it.</summary>
 	public class LogicReengagementRewardType
 	{
+		private int
+			i_rewardAmount,
+			i_minTH;
+
 		private LogicData m_reward;
-		private int i_rewardAmount;
-		private int i_minTH;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
@@ -29,19 +31,13 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public LogicData GetReward()
-		{
-			return m_reward;
-		}
+		public LogicData GetReward() =>
+			m_reward;
 
-		public int GetRewardAmount()
-		{
-			return i_rewardAmount;
-		}
+		public int GetRewardAmount() =>
+			i_rewardAmount;
 
-		public int GetMinTownHall()
-		{
-			return i_minTH;
-		}
+		public int GetMinTownHall() =>
+			i_minTH;
 	}
 }

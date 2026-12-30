@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The player may not use a part of the game for some time.</summary>
 	public sealed class LogicAddAvatarBanInfoCommand : LogicServerCommand
 	{
-		private int i_id;
-		private int i_banType;
+		private int
+			i_id,
+			i_banType;
+
 		private long m_expirationTime;
 
 		public override void Decode(ByteStream stream)
@@ -29,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteLongLong(m_expirationTime);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ADD_AVATAR_BAN_INFO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ADD_AVATAR_BAN_INFO;
 
 		public override int Execute(LogicLevel level)
 		{

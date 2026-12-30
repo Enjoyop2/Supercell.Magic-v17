@@ -6,8 +6,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 23233;
 
-		private Reason m_reason;
 		private int i_protectionEndSeconds;
+
+		private Reason m_reason;
 
 		public AttackHomeFailedMessage() : this(0)
 		{
@@ -35,35 +36,27 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteInt(i_protectionEndSeconds);
 		}
 
-		public override short GetMessageType()
-		{
-			return AttackHomeFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AttackHomeFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public Reason GetReason()
-		{
-			return m_reason;
-		}
+		public Reason GetReason() =>
+			m_reason;
 
 		public void SetReason(Reason value)
 		{
 			m_reason = value;
 		}
 
-		public int GetProtectionEndSeconds()
-		{
-			return i_protectionEndSeconds;
-		}
+		public int GetProtectionEndSeconds() =>
+			i_protectionEndSeconds;
 
 		public void SetProtectionEndSeconds(int value)
 		{

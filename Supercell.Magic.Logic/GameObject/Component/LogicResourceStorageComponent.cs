@@ -63,10 +63,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_maxPercentageResourceCount = null;
 		}
 
-		public int GetStealableResourceCount(int idx)
-		{
-			return LogicMath.Min(m_resourceCount[idx], m_stealableResourceCount[idx]);
-		}
+		public int GetStealableResourceCount(int idx) =>
+			LogicMath.Min(m_resourceCount[idx], m_stealableResourceCount[idx]);
 
 		public virtual void ResourcesStolen(int damage, int hp, int lootIncreasePercentage)
 		{
@@ -156,10 +154,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return 10000000;
 		}
 
-		public int GetCount(int idx)
-		{
-			return m_resourceCount[idx];
-		}
+		public int GetCount(int idx) =>
+			m_resourceCount[idx];
 
 		/// <summary>v17.360.13 LogicResourceStorageComponent::getRecommendedMaxWithPercentage (0x100B6F908)</summary>
 		public int GetRecommendedMaxWithPercentage(int idx, int count)
@@ -352,9 +348,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.RESOURCE_STORAGE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.RESOURCE_STORAGE;
 	}
 }

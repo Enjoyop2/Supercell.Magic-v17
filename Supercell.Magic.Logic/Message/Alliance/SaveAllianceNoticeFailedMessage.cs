@@ -6,6 +6,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class SaveAllianceNoticeFailedMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 28499;
+
 		private int i_errorCode;
 
 		public SaveAllianceNoticeFailedMessage() : this(0) { }

@@ -7,15 +7,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ReplayStreamEntry : StreamEntry
 	{
-		private int i_replayShardId;
-		private LogicLong m_replayId;
 		private bool b_attack;
-		private string s_message;
-		private string s_opponentName;
-		private string s_battleJSON;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
+
+		private int
+			i_replayShardId,
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion;
+
+		private string
+			s_message,
+			s_opponentName,
+			s_battleJSON;
+
+		private LogicLong m_replayId;
 
 		public ReplayStreamEntry()
 		{
@@ -68,105 +73,83 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_contentVersion = 0;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
 			m_replayId = value;
 		}
 
-		public bool IsAttack()
-		{
-			return b_attack;
-		}
+		public bool IsAttack() =>
+			b_attack;
 
 		public void SetAttack(bool value)
 		{
 			b_attack = value;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public string GetOpponentName()
-		{
-			return s_opponentName;
-		}
+		public string GetOpponentName() =>
+			s_opponentName;
 
 		public void SetOpponentName(string value)
 		{
 			s_opponentName = value;
 		}
 
-		public string GetBattleJSON()
-		{
-			return s_battleJSON;
-		}
+		public string GetBattleJSON() =>
+			s_battleJSON;
 
 		public void SetBattleJSON(string value)
 		{
 			s_battleJSON = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.REPLAY;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.REPLAY;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

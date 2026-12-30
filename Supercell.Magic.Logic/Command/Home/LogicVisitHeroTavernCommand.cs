@@ -7,10 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player opened the Hero Hall, which unlocks the heroes and attack slots of its level.</summary>
 	public sealed class LogicVisitHeroTavernCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.VISIT_HERO_TAVERN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.VISIT_HERO_TAVERN;
 
 		public override int Execute(LogicLevel level)
 		{

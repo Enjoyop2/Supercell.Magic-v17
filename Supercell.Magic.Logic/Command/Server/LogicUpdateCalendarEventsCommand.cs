@@ -61,9 +61,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_CALENDAR_EVENTS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_CALENDAR_EVENTS;
 	}
 }

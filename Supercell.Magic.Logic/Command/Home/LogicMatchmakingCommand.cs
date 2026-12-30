@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicMatchmakingCommand : LogicCommand
 	{
-		private LogicResourceData m_buyResourceData;
 		private int i_buyResourceCount;
+
+		private LogicResourceData m_buyResourceData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -28,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MATCHMAKING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MATCHMAKING;
 
 		public override void Destruct()
 		{

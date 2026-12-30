@@ -7,6 +7,7 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicCapitalTrapData : LogicTrapData
 	{
 		private int i_capitalTriggerCount;
+
 		private int[] ai_capitalHallLevel;
 
 		public LogicCapitalTrapData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -29,14 +30,10 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>v17.360.13 LogicCapitalTrapData::getRequiredCapitalHallLevel (0x1009EF2D8).</summary>
-		public int GetRequiredCapitalHallLevel(int upgLevel)
-		{
-			return ai_capitalHallLevel[upgLevel];
-		}
+		public int GetRequiredCapitalHallLevel(int upgLevel) =>
+			ai_capitalHallLevel[upgLevel];
 
-		public override int GetCapitalTriggerCount()
-		{
-			return i_capitalTriggerCount;
-		}
+		public override int GetCapitalTriggerCount() =>
+			i_capitalTriggerCount;
 	}
 }

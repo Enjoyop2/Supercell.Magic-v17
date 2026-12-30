@@ -29,9 +29,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.RUSH_STREAK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.RUSH_STREAK;
 	}
 }

@@ -26,10 +26,8 @@ namespace Supercell.Magic.Logic.Data
 		public string GetIconLayer0() =>
 			s_iconLayer0;
 
-
 		public string GetIconLayer1() =>
 			s_iconLayer1;
-
 
 		public string GetIconLayer2() =>
 			s_iconLayer2;

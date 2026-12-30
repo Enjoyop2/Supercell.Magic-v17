@@ -45,10 +45,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REORDER_PRESET_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REORDER_PRESET_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

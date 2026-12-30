@@ -8,9 +8,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicStartBuilderApprenticeJobCommand : LogicCommand
 	{
-		private int i_targetId;
-		private int i_forgeSlot;
 		private bool b_recurrentUsage;
+
+		private int
+			i_targetId,
+			i_forgeSlot;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -28,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_targetId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_BUILDER_APPRENTICE_JOB;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_BUILDER_APPRENTICE_JOB;
 
 		public override void Destruct()
 		{

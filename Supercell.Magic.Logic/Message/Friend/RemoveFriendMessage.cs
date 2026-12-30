@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Message.Friend
 			base.Encode();
 		}
 
-		public override short GetMessageType()
-		{
-			return RemoveFriendMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			RemoveFriendMessage.MESSAGE_TYPE;
 
 		public override void Destruct()
 		{

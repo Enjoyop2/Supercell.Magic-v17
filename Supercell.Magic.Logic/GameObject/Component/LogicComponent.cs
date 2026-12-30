@@ -25,30 +25,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_parent = null;
 		}
 
-		public LogicGameObject GetParent()
-		{
-			return m_parent;
-		}
+		public LogicGameObject GetParent() =>
+			m_parent;
 
-		public LogicGameObjectListener GetParentListener()
-		{
-			return m_parent.GetListener();
-		}
+		public LogicGameObjectListener GetParentListener() =>
+			m_parent.GetListener();
 
-		public bool IsEnabled()
-		{
-			return m_enabled;
-		}
+		public bool IsEnabled() =>
+			m_enabled;
 
 		public void SetEnabled(bool value)
 		{
 			m_enabled = value;
 		}
 
-		public virtual LogicComponentType GetComponentType()
-		{
-			return 0;
-		}
+		public virtual LogicComponentType GetComponentType() =>
+			0;
 
 		public virtual void RemoveGameObjectReferences(LogicGameObject gameObject)
 		{

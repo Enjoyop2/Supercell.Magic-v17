@@ -259,10 +259,8 @@ namespace Supercell.Magic.Logic.Util
 			return true;
 		}
 
-		private static LogicCombatItemData GetEnabledItem(LogicDataType dataType, int id)
-		{
-			return ArmyShareUtil.GetItem(dataType, id) is LogicCombatItemData data && data.IsProductionEnabled() ? data : null;
-		}
+		private static LogicCombatItemData GetEnabledItem(LogicDataType dataType, int id) =>
+			ArmyShareUtil.GetItem(dataType, id) is LogicCombatItemData data && data.IsProductionEnabled() ? data : null;
 
 		private static LogicData GetItem(LogicDataType dataType, int id)
 		{

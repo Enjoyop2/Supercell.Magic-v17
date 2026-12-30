@@ -13,10 +13,12 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendar
 	{
+		private int
+			i_activeTimestamp,
+			i_eventSeenTime;
+
 		private LogicLevel m_level;
 
-		private int i_activeTimestamp;
-		private int i_eventSeenTime;
 		internal bool m_value89;
 
 		private readonly LogicCalendarEventFastForwardHelper m_fastForwardHelper;
@@ -33,10 +35,8 @@ namespace Supercell.Magic.Logic.Calendar
 			m_fastForwardHelper = new LogicCalendarEventFastForwardHelper(this);
 		}
 
-		public LogicLevel GetLevel()
-		{
-			return m_level;
-		}
+		public LogicLevel GetLevel() =>
+			m_level;
 
 		public void SetLevel(LogicLevel level)
 		{
@@ -206,10 +206,8 @@ namespace Supercell.Magic.Logic.Calendar
 			jsonObject.Put("es", new LogicJSONNumber(i_eventSeenTime));
 		}
 
-		public int GetLastSeenTime()
-		{
-			return i_eventSeenTime;
-		}
+		public int GetLastSeenTime() =>
+			i_eventSeenTime;
 
 		public void SetLastSeenTime(int timestamp)
 		{
@@ -264,20 +262,14 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public LogicCalendarEventFastForwardHelper GetFastForwardHelper()
-		{
-			return m_fastForwardHelper;
-		}
+		public LogicCalendarEventFastForwardHelper GetFastForwardHelper() =>
+			m_fastForwardHelper;
 
-		public LogicArrayList<LogicCalendarEvent> GetCalendarEvents()
-		{
-			return m_calendarEvents;
-		}
+		public LogicArrayList<LogicCalendarEvent> GetCalendarEvents() =>
+			m_calendarEvents;
 
-		public LogicArrayList<LogicCalendarEvent> GetActiveCalendarEvents()
-		{
-			return m_activeCalendarEvents;
-		}
+		public LogicArrayList<LogicCalendarEvent> GetActiveCalendarEvents() =>
+			m_activeCalendarEvents;
 
 		public LogicArrayList<LogicCalendarEvent> GetActiveCalendarEvents(int minTimestamp, int maxTimestamp)
 		{

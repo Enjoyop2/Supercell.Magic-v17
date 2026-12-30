@@ -105,10 +105,8 @@ namespace Supercell.Magic.Logic.Offer
 			}
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 5;
-		}
+		public override int GetDeliverableType() =>
+			5;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -197,10 +195,8 @@ namespace Supercell.Magic.Logic.Offer
 			return null;
 		}
 
-		public bool HasDeliverableWithType(int type)
-		{
-			return GetFirstDeliverableWithType(type) != null;
-		}
+		public bool HasDeliverableWithType(int type) =>
+			GetFirstDeliverableWithType(type) != null;
 
 		public override LogicDeliverableBundle Compensate(LogicLevel level)
 		{
@@ -248,14 +244,10 @@ namespace Supercell.Magic.Logic.Offer
 			m_deliverables.Add(deliverable);
 		}
 
-		public int GetDeliverableCount()
-		{
-			return m_deliverables.Size();
-		}
+		public int GetDeliverableCount() =>
+			m_deliverables.Size();
 
-		public LogicDeliverable GetDeliverable(int index)
-		{
-			return m_deliverables[index];
-		}
+		public LogicDeliverable GetDeliverable(int index) =>
+			m_deliverables[index];
 	}
 }

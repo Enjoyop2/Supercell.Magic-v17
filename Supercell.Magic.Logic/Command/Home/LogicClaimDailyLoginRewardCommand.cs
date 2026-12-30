@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicClaimDailyLoginRewardCommand : LogicCommand
 	{
-		private int m_rewardIndex = -1;
-		private int m_calendarEventId = -1;
+		private int
+			m_rewardIndex = -1,
+			m_calendarEventId = -1;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -22,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(m_calendarEventId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_DAILY_LOGIN_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_DAILY_LOGIN_REWARD;
 
 		public override int Execute(LogicLevel level)
 		{

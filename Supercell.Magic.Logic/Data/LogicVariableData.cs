@@ -6,12 +6,12 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicVariableData : LogicData
 	{
+		private int i_defaultValue;
+
 		private static LogicArrayList<LogicVariableData> m_allPassPerkData;
 		private static LogicArrayList<LogicVariableData> m_allSeasonalPassTaskData;
 		private static LogicArrayList<LogicVariableData> m_allProgressTrackEventPerkData;
 		private static LogicArrayList<LogicVariableData> m_allStreakEventPerkData;
-
-		private int i_defaultValue;
 
 		public LogicVariableData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -58,31 +58,21 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>The perks of a season pass, for example the size of the season bank.</summary>
-		public static LogicArrayList<LogicVariableData> GetAllPassPerkData()
-		{
-			return LogicVariableData.m_allPassPerkData;
-		}
+		public static LogicArrayList<LogicVariableData> GetAllPassPerkData() =>
+			LogicVariableData.m_allPassPerkData;
 
 		/// <summary>The progress of the season tasks, in the order in which a season uses them.</summary>
-		public static LogicArrayList<LogicVariableData> GetAllSeasonalPassTaskData()
-		{
-			return LogicVariableData.m_allSeasonalPassTaskData;
-		}
+		public static LogicArrayList<LogicVariableData> GetAllSeasonalPassTaskData() =>
+			LogicVariableData.m_allSeasonalPassTaskData;
 
-		public static LogicArrayList<LogicVariableData> GetAllProgressTrackEventPerkData()
-		{
-			return LogicVariableData.m_allProgressTrackEventPerkData;
-		}
+		public static LogicArrayList<LogicVariableData> GetAllProgressTrackEventPerkData() =>
+			LogicVariableData.m_allProgressTrackEventPerkData;
 
-		public static LogicArrayList<LogicVariableData> GetAllStreakEventPerkData()
-		{
-			return LogicVariableData.m_allStreakEventPerkData;
-		}
+		public static LogicArrayList<LogicVariableData> GetAllStreakEventPerkData() =>
+			LogicVariableData.m_allStreakEventPerkData;
 
-		public int GetId()
-		{
-			return GetInstanceID();
-		}
+		public int GetId() =>
+			GetInstanceID();
 
 		/// <summary>The most that a reward can give of a perk.</summary>
 		public int GetMaxValue()
@@ -115,9 +105,7 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetDefaultValue()
-		{
-			return i_defaultValue;
-		}
+		public int GetDefaultValue() =>
+			i_defaultValue;
 	}
 }

@@ -7,15 +7,16 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicWarLootAwardedCommand : LogicServerCommand
 	{
-		private LogicLong m_warInstanceId;
+		private int
+			i_goldCount,
+			i_elixirCount,
+			i_darkElixirCount,
+			i_commonOreCount,
+			i_rareOreCount,
+			i_epicOreCount,
+			i_arrangedWar;
 
-		private int i_goldCount;
-		private int i_elixirCount;
-		private int i_darkElixirCount;
-		private int i_commonOreCount;
-		private int i_rareOreCount;
-		private int i_epicOreCount;
-		private int i_arrangedWar;
+		private LogicLong m_warInstanceId;
 
 		public void SetWarInstanceId(LogicLong value) => m_warInstanceId = value;
 
@@ -85,9 +86,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.WAR_LOOT_AWARDED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.WAR_LOOT_AWARDED;
 	}
 }

@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicBBStageData (bb_stages): how many buildings fit on one stage of the Builder Base.</summary>
 	public class LogicBBStageData : LogicData
 	{
+		private int[]
+			ai_maxTrapCount,
+			ai_maxDefenseCount;
+
 		private LogicVillageBackgroundData m_defaultScenery;
-		private int[] ai_maxTrapCount;
-		private int[] ai_maxDefenseCount;
 		private LogicArrayList<LogicBuildingData> m_buildings;
 		private LogicArrayList<int[]> m_maxBuildingCounts;
 
@@ -65,25 +67,17 @@ namespace Supercell.Magic.Logic.Data
 			return counts;
 		}
 
-		public LogicVillageBackgroundData GetDefaultScenery()
-		{
-			return m_defaultScenery;
-		}
+		public LogicVillageBackgroundData GetDefaultScenery() =>
+			m_defaultScenery;
 
-		public LogicArrayList<LogicBuildingData> GetBuildings()
-		{
-			return m_buildings;
-		}
+		public LogicArrayList<LogicBuildingData> GetBuildings() =>
+			m_buildings;
 
-		public int GetMaxTrapCount(int builderHallLevel)
-		{
-			return ai_maxTrapCount[builderHallLevel];
-		}
+		public int GetMaxTrapCount(int builderHallLevel) =>
+			ai_maxTrapCount[builderHallLevel];
 
-		public int GetMaxDefenseCount(int builderHallLevel)
-		{
-			return ai_maxDefenseCount[builderHallLevel];
-		}
+		public int GetMaxDefenseCount(int builderHallLevel) =>
+			ai_maxDefenseCount[builderHallLevel];
 
 		/// <summary>All traps share one limit, and so do all defenses.</summary>
 		public int GetMaxBuildingCount(LogicData data, int builderHallLevel)

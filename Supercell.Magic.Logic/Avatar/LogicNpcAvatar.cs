@@ -11,9 +11,10 @@ namespace Supercell.Magic.Logic.Avatar
 {
 	public class LogicNpcAvatar : LogicAvatar
 	{
+		private int i_lootMultiplier;
+
 		private LogicNpcData m_npcData;
 		private LogicNpcData.LogicCalendarEventNpcData m_value560;
-		private int i_lootMultiplier; // in percent
 
 		// The army that a trainer gives to the player, null without one.
 		private LogicArrayList<LogicUnitSlot> m_fixedArmyUnits;
@@ -35,30 +36,20 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 
 		/// <summary>The avatar when it is an NPC that gives the player a fixed army, else null.</summary>
-		public static LogicNpcAvatar GetTrainerAvatar(LogicAvatar avatar)
-		{
-			return avatar != null && avatar.IsNpcAvatar() && ((LogicNpcAvatar)avatar).m_fixedArmyUnits != null ? (LogicNpcAvatar)avatar : null;
-		}
+		public static LogicNpcAvatar GetTrainerAvatar(LogicAvatar avatar) =>
+			avatar != null && avatar.IsNpcAvatar() && ((LogicNpcAvatar)avatar).m_fixedArmyUnits != null ? (LogicNpcAvatar)avatar : null;
 
-		public LogicArrayList<LogicUnitSlot> GetFixedArmyUnits()
-		{
-			return m_fixedArmyUnits;
-		}
+		public LogicArrayList<LogicUnitSlot> GetFixedArmyUnits() =>
+			m_fixedArmyUnits;
 
-		public LogicArrayList<LogicUnitSlot> GetFixedArmyAllianceUnits()
-		{
-			return m_fixedArmyAllianceUnits;
-		}
+		public LogicArrayList<LogicUnitSlot> GetFixedArmyAllianceUnits() =>
+			m_fixedArmyAllianceUnits;
 
-		public LogicNpcData GetNpcData()
-		{
-			return m_npcData;
-		}
+		public LogicNpcData GetNpcData() =>
+			m_npcData;
 
-		public override int GetExpLevel()
-		{
-			return m_npcData.GetExpLevel();
-		}
+		public override int GetExpLevel() =>
+			m_npcData.GetExpLevel();
 
 		public bool GetFixedArmyHasAllianceTroops()
 		{
@@ -158,20 +149,14 @@ namespace Supercell.Magic.Logic.Avatar
 			return slot != null ? slot.GetLevel() : GetDefaultUnitLevel(data);
 		}
 
-		public override string GetName()
-		{
-			return m_npcData.GetPlayerName();
-		}
+		public override string GetName() =>
+			m_npcData.GetPlayerName();
 
-		public override string GetAllianceName()
-		{
-			return m_npcData.GetAllianceName();
-		}
+		public override string GetAllianceName() =>
+			m_npcData.GetAllianceName();
 
-		public override int GetAllianceBadgeInfo()
-		{
-			return m_npcData.GetAllianceBadge();
-		}
+		public override int GetAllianceBadgeInfo() =>
+			m_npcData.GetAllianceBadge();
 
 		public void Encode(ChecksumEncoder encoder)
 		{
@@ -218,15 +203,11 @@ namespace Supercell.Magic.Logic.Avatar
 			return npcAvatar;
 		}
 
-		public override bool IsNpcAvatar()
-		{
-			return true;
-		}
+		public override bool IsNpcAvatar() =>
+			true;
 
-		public override LogicLeagueData GetLeagueTypeData()
-		{
-			return null;
-		}
+		public override LogicLeagueData GetLeagueTypeData() =>
+			null;
 
 		public override void SaveToReplay(LogicJSONObject jsonObject)
 		{

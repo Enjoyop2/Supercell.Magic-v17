@@ -8,13 +8,16 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicRotateBuildingCommand : LogicCommand
 	{
-		private bool b_updateListener;
-		private int i_angle;
-		private int i_layout;
-		private int i_baseLayout;
-		private bool b_draftLayout;
-		private int i_gameObjectId;
-		private bool b_baseDraftLayout;
+		private bool
+			b_updateListener,
+			b_draftLayout,
+			b_baseDraftLayout;
+
+		private int
+			i_angle,
+			i_layout,
+			i_baseLayout,
+			i_gameObjectId;
 
 		public LogicRotateBuildingCommand()
 		{
@@ -45,15 +48,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_baseDraftLayout);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ROTATE_BUILDING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ROTATE_BUILDING;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override void Destruct()
 		{

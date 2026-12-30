@@ -34,15 +34,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_avatarId = id;
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForLastAvatarDuelTournamentResultsMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForLastAvatarDuelTournamentResultsMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{

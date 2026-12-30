@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		public const int MESSAGE_TYPE = 23825;
 
 		private int i_ownAgeInClanInSeconds;
+
 		private LogicArrayList<StreamEntry> m_streamEntries;
 
 		public AllianceStreamMessage() : this(0)
@@ -63,15 +64,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceStreamMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceStreamMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -81,10 +78,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_streamEntries = null;
 		}
 
-		public int GetOwnAgeInClanInSeconds()
-		{
-			return i_ownAgeInClanInSeconds;
-		}
+		public int GetOwnAgeInClanInSeconds() =>
+			i_ownAgeInClanInSeconds;
 
 		public void SetOwnAgeInClanInSeconds(int value)
 		{

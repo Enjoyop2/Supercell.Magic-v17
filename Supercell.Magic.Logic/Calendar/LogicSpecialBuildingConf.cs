@@ -7,43 +7,37 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicSpecialBuildingConf: which building of a type is special, and how it looks. -1 stands for every index, level or count.</summary>
 	public class LogicSpecialBuildingConf
 	{
-		private int i_index;
-		private int i_buildingLevel;
-		private int i_requiredBuildingCount;
-
-		private string s_infoTid;
-		private string s_exportName;
-		private string s_swf;
-		private string s_exportNameDamaged;
-		private string s_exportNameDamagedSWF;
-		private string s_exportNameBase;
-		private string s_swfBase;
-		private string s_pickupEffect;
-		private string s_destroyEffect;
-
 		private bool b_forceBottomLayer;
+
+		private int
+			i_index,
+			i_buildingLevel,
+			i_requiredBuildingCount;
+
+		private string
+			s_infoTid,
+			s_exportName,
+			s_swf,
+			s_exportNameDamaged,
+			s_exportNameDamagedSWF,
+			s_exportNameBase,
+			s_swfBase,
+			s_pickupEffect,
+			s_destroyEffect;
 
 		private LogicSpawnUnitFromBuildingConf m_buildingSpawnTroops;
 
-		public LogicSpawnUnitFromBuildingConf GetBuildingSpawnTroops()
-		{
-			return m_buildingSpawnTroops;
-		}
+		public LogicSpawnUnitFromBuildingConf GetBuildingSpawnTroops() =>
+			m_buildingSpawnTroops;
 
-		public int GetIndex()
-		{
-			return i_index;
-		}
+		public int GetIndex() =>
+			i_index;
 
-		public int GetBuildingLevel()
-		{
-			return i_buildingLevel;
-		}
+		public int GetBuildingLevel() =>
+			i_buildingLevel;
 
-		public int GetRequiredBuildingCount()
-		{
-			return i_requiredBuildingCount;
-		}
+		public int GetRequiredBuildingCount() =>
+			i_requiredBuildingCount;
 
 		public LogicJSONObject Save()
 		{

@@ -6,62 +6,75 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicHeroData : LogicCharacterData
 	{
-		private bool b_noDefence;
-		private bool b_abilityOnce;
-		private bool b_abilityStealth;
-		private bool b_abilityAffectsHero;
-		private bool b_hasAltMode;
-		private bool b_altModeFlying;
+		private bool
+			b_noDefence,
+			b_abilityOnce,
+			b_abilityStealth,
+			b_abilityAffectsHero,
+			b_hasAltMode,
+			b_altModeFlying,
+			b_abilityAffectsSummonedUnits,
+			b_useAutoHeroAbility;
 
-		private int i_maxSearchRadiusForDefender;
-		private int i_abilityCooldown;
-		private int i_activationTime;
-		private int i_activeDuration;
-		private int i_alertRadius;
-		private int i_abilityRadius;
-		private int i_sleepOffsetX;
-		private int i_sleepOffsetY;
-		private int i_patrolRadius;
-		private int i_abilityDelay;
+		private int
+			i_maxSearchRadiusForDefender,
+			i_abilityCooldown,
+			i_activationTime,
+			i_activeDuration,
+			i_alertRadius,
+			i_abilityRadius,
+			i_sleepOffsetX,
+			i_sleepOffsetY,
+			i_patrolRadius,
+			i_abilityDelay,
+			i_value1620,
+			i_abilityProjectileBounces,
+			i_abilityProjectileRange,
+			i_abilityProjectileCount;
 
-		private int[] ai_abilityLevelFromHeroLevel; // 1456
-		private int i_value1620;
-		private int[] ai_abilityTime;
-		private int[] ai_requiredHeroTavernLevel;
-		private int[] ai_levelGrantedByTavernLevel;
-		private int[] ai_abilitySpeedBoost;
-		private int[] ai_abilitySpeedBoost2;
-		private int[] ai_abilityDamageBoostPercent;
-		private int[] ai_abilitySummonTroopCount;
-		private int[] ai_abilityHealthIncrease;
-		private int[] ai_abilityShieldProjectileSpeed;
-		private int[] ai_abilityShieldProjectileDamageMod;
-		private int[] ai_abilitySpellLevel;
-		private int[] ai_abilityDamageBoostOffset;
-		private int[] ai_abilityDamageBoost;
-		private int[] ai_regenerationTimeSecs;
-		private int[] ai_requiredTownHallLevel;
-		private int[] ai_strengthWeight2;
-		private int[] ai_migrationGearLevel;
+		private string
+			s_value1208,
+			s_value1256,
+			s_value1272,
+			s_value1288,
+			s_value1304,
+			s_value1320,
+			s_value1336,
+			s_value1352,
+			s_value1368,
+			s_value1696,
+			s_smallPictureSWF,
+			s_smallPicture,
+			s_abilityTID,
+			s_abilityDescTID,
+			s_abilityIcon,
+			s_abilityBigPictureExportName;
 
-		private string s_value1208;
-		private string s_value1256;
-		private string s_value1272;
-		private string s_value1288;
-		private string s_value1304;
-		private string s_value1320;
-		private string s_value1336;
-		private string s_value1352;
-		private string s_value1368;
-		private string[] as_value1672;
-		private string[] as_value1688;
-		private string s_value1696;
-		private string s_smallPictureSWF;
-		private string s_smallPicture;
-		private string s_abilityTID;
-		private string s_abilityDescTID;
-		private string s_abilityIcon;
-		private string s_abilityBigPictureExportName;
+		private int[]
+			ai_abilityLevelFromHeroLevel,
+			ai_abilityTime,
+			ai_requiredHeroTavernLevel,
+			ai_levelGrantedByTavernLevel,
+			ai_abilitySpeedBoost,
+			ai_abilitySpeedBoost2,
+			ai_abilityDamageBoostPercent,
+			ai_abilitySummonTroopCount,
+			ai_abilityHealthIncrease,
+			ai_abilityShieldProjectileSpeed,
+			ai_abilityShieldProjectileDamageMod,
+			ai_abilitySpellLevel,
+			ai_abilityDamageBoostOffset,
+			ai_abilityDamageBoost,
+			ai_regenerationTimeSecs,
+			ai_requiredTownHallLevel,
+			ai_strengthWeight2,
+			ai_migrationGearLevel,
+			ai_abilityDamage,
+			ai_abilityExtraPowerMaxLevel;
+
+		private string[]
+			as_value1672,
+			as_value1688;
 
 		private LogicCharacterData m_abilityAffectsCharacterData;
 		private LogicCharacterData m_abilitySummonTroopData;
@@ -72,13 +85,6 @@ namespace Supercell.Magic.Logic.Data
 		private LogicSpellData[] m_abilitySpellData;
 
 		private LogicProjectileData[] m_abilityProjectileData;
-		private int[] ai_abilityDamage;
-		private int[] ai_abilityExtraPowerMaxLevel;
-		private bool b_abilityAffectsSummonedUnits;
-		private bool b_useAutoHeroAbility;
-		private int i_abilityProjectileBounces;
-		private int i_abilityProjectileRange;
-		private int i_abilityProjectileCount;
 		private LogicEffectData m_controlledMoveEffectData;
 
 		public LogicHeroData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -211,10 +217,8 @@ namespace Supercell.Magic.Logic.Data
 			m_controlledMoveEffectData = LogicDataTables.GetEffectByName(GetValue("ControlledMoveEffect", 0), this);
 		}
 
-		public int GetAbilityLevelFromHeroLevel(int upgLevel)
-		{
-			return upgLevel < 0 || upgLevel >= GetUpgradeLevelCount() ? 0 : ai_abilityLevelFromHeroLevel[upgLevel];
-		}
+		public int GetAbilityLevelFromHeroLevel(int upgLevel) =>
+			upgLevel < 0 || upgLevel >= GetUpgradeLevelCount() ? 0 : ai_abilityLevelFromHeroLevel[upgLevel];
 
 		public int GetNextHeroLevelWithAbilityUpgrade(int upgLevel)
 		{
@@ -268,145 +272,89 @@ namespace Supercell.Magic.Logic.Data
 			return 0;
 		}
 
-		public int GetMigrationGearLevel(int upgLevel)
-		{
-			return ai_migrationGearLevel[upgLevel];
-		}
+		public int GetMigrationGearLevel(int upgLevel) =>
+			ai_migrationGearLevel[upgLevel];
 
-		public bool GetAbilityStealth()
-		{
-			return b_abilityStealth;
-		}
+		public bool GetAbilityStealth() =>
+			b_abilityStealth;
 
-		public bool GetAbilityAffectsHero()
-		{
-			return b_abilityAffectsHero;
-		}
+		public bool GetAbilityAffectsHero() =>
+			b_abilityAffectsHero;
 
-		public int GetAbilityHealthIncrease(int upgLevel)
-		{
-			return ai_abilityHealthIncrease[upgLevel];
-		}
+		public int GetAbilityHealthIncrease(int upgLevel) =>
+			ai_abilityHealthIncrease[upgLevel];
 
-		public bool HasHasAltMode()
-		{
-			return b_hasAltMode;
-		}
+		public bool HasHasAltMode() =>
+			b_hasAltMode;
 
-		public bool GetAltModeFlying()
-		{
-			return b_altModeFlying;
-		}
+		public bool GetAltModeFlying() =>
+			b_altModeFlying;
 
-		public int GetMaxSearchRadiusForDefender()
-		{
-			return i_maxSearchRadiusForDefender;
-		}
+		public int GetMaxSearchRadiusForDefender() =>
+			i_maxSearchRadiusForDefender;
 
-		public int GetActivationTime()
-		{
-			return i_activationTime;
-		}
+		public int GetActivationTime() =>
+			i_activationTime;
 
-		public int GetActiveDuration()
-		{
-			return i_activeDuration;
-		}
+		public int GetActiveDuration() =>
+			i_activeDuration;
 
-		public int GetAlertRadius()
-		{
-			return i_alertRadius;
-		}
+		public int GetAlertRadius() =>
+			i_alertRadius;
 
-		public int GetAbilityRadius()
-		{
-			return i_abilityRadius;
-		}
+		public int GetAbilityRadius() =>
+			i_abilityRadius;
 
-		public int GetSleepOffsetX()
-		{
-			return i_sleepOffsetX;
-		}
+		public int GetSleepOffsetX() =>
+			i_sleepOffsetX;
 
-		public int GetSleepOffsetY()
-		{
-			return i_sleepOffsetY;
-		}
+		public int GetSleepOffsetY() =>
+			i_sleepOffsetY;
 
-		public int GetPatrolRadius()
-		{
-			return i_patrolRadius;
-		}
+		public int GetPatrolRadius() =>
+			i_patrolRadius;
 
-		public int GetAbilityDelay()
-		{
-			return i_abilityDelay;
-		}
+		public int GetAbilityDelay() =>
+			i_abilityDelay;
 
-		public string GetSmallPictureSWF()
-		{
-			return s_smallPictureSWF;
-		}
+		public string GetSmallPictureSWF() =>
+			s_smallPictureSWF;
 
-		public string GetSmallPicture()
-		{
-			return s_smallPicture;
-		}
+		public string GetSmallPicture() =>
+			s_smallPicture;
 
-		public string GetAbilityTID()
-		{
-			return s_abilityTID;
-		}
+		public string GetAbilityTID() =>
+			s_abilityTID;
 
-		public string GetAbilityDescTID()
-		{
-			return s_abilityDescTID;
-		}
+		public string GetAbilityDescTID() =>
+			s_abilityDescTID;
 
-		public string GetAbilityIcon()
-		{
-			return s_abilityIcon;
-		}
+		public string GetAbilityIcon() =>
+			s_abilityIcon;
 
-		public string GetAbilityBigPictureExportName()
-		{
-			return s_abilityBigPictureExportName;
-		}
+		public string GetAbilityBigPictureExportName() =>
+			s_abilityBigPictureExportName;
 
-		public LogicCharacterData GetAbilityAffectsCharacter()
-		{
-			return m_abilityAffectsCharacterData;
-		}
+		public LogicCharacterData GetAbilityAffectsCharacter() =>
+			m_abilityAffectsCharacterData;
 
-		public LogicCharacterData GetAbilitySummonTroop()
-		{
-			return m_abilitySummonTroopData;
-		}
+		public LogicCharacterData GetAbilitySummonTroop() =>
+			m_abilitySummonTroopData;
 
-		public LogicEffectData GetAbilityTriggerEffect()
-		{
-			return m_abilityTriggerEffectData;
-		}
+		public LogicEffectData GetAbilityTriggerEffect() =>
+			m_abilityTriggerEffectData;
 
-		public LogicEffectData GetSpecialAbilityEffect()
-		{
-			return m_specialAbilityEffectData;
-		}
+		public LogicEffectData GetSpecialAbilityEffect() =>
+			m_specialAbilityEffectData;
 
-		public LogicEffectData GetCelebreateEffect()
-		{
-			return m_celebreateEffectData;
-		}
+		public LogicEffectData GetCelebreateEffect() =>
+			m_celebreateEffectData;
 
-		public LogicSpellData GetAbilitySpell(int upgLevel)
-		{
-			return m_abilitySpellData[upgLevel];
-		}
+		public LogicSpellData GetAbilitySpell(int upgLevel) =>
+			m_abilitySpellData[upgLevel];
 
-		public int GetAbilitySpellLevel(int upgLevel)
-		{
-			return ai_abilitySpellLevel[upgLevel];
-		}
+		public int GetAbilitySpellLevel(int upgLevel) =>
+			ai_abilitySpellLevel[upgLevel];
 
 		/// <summary>Heroes of the Hero Hall depend on the hall this town hall allows, the others on the town hall itself.</summary>
 		public override int GetMaxUpgradeLevelForTownHallLevel(int townHallLevel)
@@ -428,10 +376,8 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>v17.360.13 LogicHeroData::getRecommendedLevel (0x100A428AC): half of what the town hall allows, down to a multiple of five.</summary>
-		public int GetRecommendedLevel(int townHallLevel)
-		{
-			return 5 * ((GetMaxUpgradeLevelForTownHallLevel(townHallLevel) / 2 + 1) / 5) - 1;
-		}
+		public int GetRecommendedLevel(int townHallLevel) =>
+			5 * ((GetMaxUpgradeLevelForTownHallLevel(townHallLevel) / 2 + 1) / 5) - 1;
 
 		public int GetMaxUpgradeLevelForHeroTavernLevel(int heroTavernLevel)
 		{
@@ -446,75 +392,47 @@ namespace Supercell.Magic.Logic.Data
 			return -1;
 		}
 
-		public int GetLevelGrantedByTavernLevel(int index)
-		{
-			return ai_levelGrantedByTavernLevel[index];
-		}
+		public int GetLevelGrantedByTavernLevel(int index) =>
+			ai_levelGrantedByTavernLevel[index];
 
-		public int GetRequiredHeroTavernLevel(int index)
-		{
-			return ai_requiredHeroTavernLevel[index];
-		}
+		public int GetRequiredHeroTavernLevel(int index) =>
+			ai_requiredHeroTavernLevel[index];
 
-		public int GetRequiredTownHallLevel(int index)
-		{
-			return ai_requiredTownHallLevel[index];
-		}
+		public int GetRequiredTownHallLevel(int index) =>
+			ai_requiredTownHallLevel[index];
 
-		public int GetAbilityShieldProjectileSpeed(int upgLevel)
-		{
-			return ai_abilityShieldProjectileSpeed[upgLevel];
-		}
+		public int GetAbilityShieldProjectileSpeed(int upgLevel) =>
+			ai_abilityShieldProjectileSpeed[upgLevel];
 
-		public int GetAbilityShieldProjectileDamageMod(int upgLevel)
-		{
-			return ai_abilityShieldProjectileDamageMod[upgLevel];
-		}
+		public int GetAbilityShieldProjectileDamageMod(int upgLevel) =>
+			ai_abilityShieldProjectileDamageMod[upgLevel];
 
-		public int GetAbilityTime(int index)
-		{
-			return ai_abilityTime[index];
-		}
+		public int GetAbilityTime(int index) =>
+			ai_abilityTime[index];
 
-		public int GetAbilityCooldown()
-		{
-			return i_abilityCooldown;
-		}
+		public int GetAbilityCooldown() =>
+			i_abilityCooldown;
 
-		public int GetAbilitySpeedBoost(int index)
-		{
-			return ai_abilitySpeedBoost[index];
-		}
+		public int GetAbilitySpeedBoost(int index) =>
+			ai_abilitySpeedBoost[index];
 
-		public int GetAbilitySpeedBoost2(int index)
-		{
-			return ai_abilitySpeedBoost2[index];
-		}
+		public int GetAbilitySpeedBoost2(int index) =>
+			ai_abilitySpeedBoost2[index];
 
-		public int GetAbilityDamageBoostPercent(int index)
-		{
-			return ai_abilityDamageBoostPercent[index];
-		}
+		public int GetAbilityDamageBoostPercent(int index) =>
+			ai_abilityDamageBoostPercent[index];
 
-		public int GetAbilityDamageBoost(int index)
-		{
-			return ai_abilityDamageBoost[index];
-		}
+		public int GetAbilityDamageBoost(int index) =>
+			ai_abilityDamageBoost[index];
 
-		public int GetAbilitySummonTroopCount(int index)
-		{
-			return ai_abilitySummonTroopCount[index];
-		}
+		public int GetAbilitySummonTroopCount(int index) =>
+			ai_abilitySummonTroopCount[index];
 
-		public bool HasNoDefence()
-		{
-			return b_noDefence;
-		}
+		public bool HasNoDefence() =>
+			b_noDefence;
 
-		public bool HasOnceAbility()
-		{
-			return b_abilityOnce;
-		}
+		public bool HasOnceAbility() =>
+			b_abilityOnce;
 
 		public int GetHeroHitpoints(int hp, int upgLevel)
 		{
@@ -529,10 +447,8 @@ namespace Supercell.Magic.Logic.Data
 			return hitpoints * (LogicMath.Max(regenTime - LogicMath.Max(0, hp), 0) / 60) / (regenTime / 60);
 		}
 
-		public bool HasEnoughHealthForDefence(int hp, int upgLevel)
-		{
-			return m_hitpoints[upgLevel] == hp;
-		}
+		public bool HasEnoughHealthForDefence(int hp, int upgLevel) =>
+			m_hitpoints[upgLevel] == hp;
 
 		public bool HasAbility(int upgLevel)
 		{
@@ -544,10 +460,8 @@ namespace Supercell.Magic.Logic.Data
 			return true;
 		}
 
-		public int GetFullRegenerationTimeSec(int upgLevel)
-		{
-			return ai_regenerationTimeSecs[upgLevel];
-		}
+		public int GetFullRegenerationTimeSec(int upgLevel) =>
+			ai_regenerationTimeSecs[upgLevel];
 
 		public int GetSecondsToFullHealth(int hp, int upgLevel, bool noRegeneration)
 		{
@@ -568,10 +482,8 @@ namespace Supercell.Magic.Logic.Data
 			return 60 * (missingHp * (regenTime / 60) / maxHp);
 		}
 
-		public int GetStrengthWeight2(int upgLevel)
-		{
-			return ai_strengthWeight2[upgLevel];
-		}
+		public int GetStrengthWeight2(int upgLevel) =>
+			ai_strengthWeight2[upgLevel];
 
 		public bool IsFlying(int mode)
 		{
@@ -586,59 +498,37 @@ namespace Supercell.Magic.Logic.Data
 			return IsFlying();
 		}
 
-		public override int GetCombatItemType()
-		{
-			return LogicCombatItemData.COMBAT_ITEM_TYPE_HERO;
-		}
+		public override int GetCombatItemType() =>
+			LogicCombatItemData.COMBAT_ITEM_TYPE_HERO;
 
-		public LogicProjectileData GetAbilityProjectile(int upgLevel)
-		{
-			return m_abilityProjectileData[upgLevel];
-		}
+		public LogicProjectileData GetAbilityProjectile(int upgLevel) =>
+			m_abilityProjectileData[upgLevel];
 
-		public int GetAbilityDamage(int upgLevel)
-		{
-			return ai_abilityDamage[upgLevel];
-		}
+		public int GetAbilityDamage(int upgLevel) =>
+			ai_abilityDamage[upgLevel];
 
-		public int GetAbilityExtraPowerMaxLevel(int upgLevel)
-		{
-			return ai_abilityExtraPowerMaxLevel[upgLevel];
-		}
+		public int GetAbilityExtraPowerMaxLevel(int upgLevel) =>
+			ai_abilityExtraPowerMaxLevel[upgLevel];
 
-		public bool GetAbilityAffectsSummonedUnits()
-		{
-			return b_abilityAffectsSummonedUnits;
-		}
+		public bool GetAbilityAffectsSummonedUnits() =>
+			b_abilityAffectsSummonedUnits;
 
-		public bool GetUseAutoHeroAbility()
-		{
-			return b_useAutoHeroAbility;
-		}
+		public bool GetUseAutoHeroAbility() =>
+			b_useAutoHeroAbility;
 
-		public int GetAbilityProjectileBounces()
-		{
-			return i_abilityProjectileBounces;
-		}
+		public int GetAbilityProjectileBounces() =>
+			i_abilityProjectileBounces;
 
-		public int GetAbilityProjectileRange()
-		{
-			return i_abilityProjectileRange;
-		}
+		public int GetAbilityProjectileRange() =>
+			i_abilityProjectileRange;
 
-		public int GetAbilityProjectileCount()
-		{
-			return i_abilityProjectileCount;
-		}
+		public int GetAbilityProjectileCount() =>
+			i_abilityProjectileCount;
 
-		public LogicEffectData GetControlledMoveEffect()
-		{
-			return m_controlledMoveEffectData;
-		}
+		public LogicEffectData GetControlledMoveEffect() =>
+			m_controlledMoveEffectData;
 
-		public bool GetRefreshTargetAfterAbilityProjectile()
-		{
-			return i_abilityProjectileRange > 0;
-		}
+		public bool GetRefreshTargetAfterAbilityProjectile() =>
+			i_abilityProjectileRange > 0;
 	}
 }

@@ -35,10 +35,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_source = LogicJSONHelper.GetInt(jsonObject, "source", -1);
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 11;
-		}
+		public override int GetDeliverableType() =>
+			11;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -59,20 +57,14 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return GetResourceData().IsPremiumCurrency() && m_source >= 0;
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			GetResourceData().IsPremiumCurrency() && m_source >= 0;
 
-		public override LogicDeliverableBundle Compensate(LogicLevel level)
-		{
-			return null;
-		}
+		public override LogicDeliverableBundle Compensate(LogicLevel level) =>
+			null;
 
-		public int GetSource()
-		{
-			return m_source;
-		}
+		public int GetSource() =>
+			m_source;
 
 		public void SetSource(int value)
 		{

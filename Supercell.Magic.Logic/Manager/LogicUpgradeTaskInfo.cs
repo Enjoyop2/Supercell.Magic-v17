@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicGameObject GetGameObject()
-		{
-			return m_gameObject;
-		}
+		public LogicGameObject GetGameObject() =>
+			m_gameObject;
 
-		public LogicArrayList<LogicTaskInfo> GetTasks()
-		{
-			return m_tasks;
-		}
+		public LogicArrayList<LogicTaskInfo> GetTasks() =>
+			m_tasks;
 
 		/// <summary>A finished task does not count while one before it is open.</summary>
 		public int GetConsecutiveCompletedTaskCount()

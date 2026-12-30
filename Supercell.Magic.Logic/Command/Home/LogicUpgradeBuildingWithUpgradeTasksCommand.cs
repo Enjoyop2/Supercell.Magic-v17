@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_BUILDING_WITH_UPGRADE_TASKS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_BUILDING_WITH_UPGRADE_TASKS;
 
 		public override void Destruct()
 		{
@@ -103,9 +101,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return maxUpgradeLevel;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 	}
 }

@@ -5,13 +5,16 @@ namespace Supercell.Magic.Logic.Util
 	/// <summary>v17.360.13 LogicBBStageLimitsHelper: counts down what still fits on one Builder Base stage.</summary>
 	public class LogicBBStageLimitsHelper
 	{
-		private readonly LogicBBStageData m_stageData;
-		private readonly int m_builderHallLevel;
-		private readonly int m_stage;
+		private int
+			i_remainingTraps,
+			i_remainingDefenses;
+		private readonly int
+			m_builderHallLevel,
+			m_stage;
+
 		private readonly int[] m_remainingBuildings;
 
-		private int i_remainingTraps;
-		private int i_remainingDefenses;
+		private readonly LogicBBStageData m_stageData;
 
 		public LogicBBStageLimitsHelper(LogicBBStageData stageData, int builderHallLevel)
 		{
@@ -92,9 +95,7 @@ namespace Supercell.Magic.Logic.Util
 			}
 		}
 
-		private int GetRemainingBuildingCount(LogicBuildingData data)
-		{
-			return data.IsDefenseForBuildingLimits() ? i_remainingDefenses : m_remainingBuildings[data.GetInstanceID()];
-		}
+		private int GetRemainingBuildingCount(LogicBuildingData data) =>
+			data.IsDefenseForBuildingLimits() ? i_remainingDefenses : m_remainingBuildings[data.GetInstanceID()];
 	}
 }

@@ -8,10 +8,11 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceUnitReceivedCommand : LogicServerCommand
 	{
-		private LogicCombatItemData m_unitData;
-
 		private int i_upgLevel;
+
 		private string s_senderName;
+
+		private LogicCombatItemData m_unitData;
 
 		public void SetData(string senderName, LogicCombatItemData data, int upgLevel)
 		{
@@ -73,9 +74,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_UNIT_RECEIVED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_UNIT_RECEIVED;
 	}
 }

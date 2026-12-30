@@ -14,12 +14,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCancelUnitProductionCommand : LogicCommand
 	{
-		private LogicCombatItemData m_unitData;
+		private int
+			i_unitType,
+			i_unitCount,
+			i_gameObjectId,
+			i_slotId;
 
-		private int i_unitType;
-		private int i_unitCount;
-		private int i_gameObjectId;
-		private int i_slotId;
+		private LogicCombatItemData m_unitData;
 
 		public LogicCancelUnitProductionCommand()
 		{
@@ -48,10 +49,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_UNIT_PRODUCTION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_UNIT_PRODUCTION;
 
 		public override void Destruct()
 		{

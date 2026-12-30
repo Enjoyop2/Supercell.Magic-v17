@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_allianceLevel);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_LEVEL_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_LEVEL_SEEN;
 
 		public override void Destruct()
 		{

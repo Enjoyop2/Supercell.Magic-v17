@@ -48,9 +48,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CONFIRM_STREAK_BREAK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CONFIRM_STREAK_BREAK;
 	}
 }

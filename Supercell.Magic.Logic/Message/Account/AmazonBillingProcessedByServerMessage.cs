@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 20879;
 
-		private string m_tid = string.Empty;
-		private string m_prodId = string.Empty;
 		private int m_value176 = -1;
+
+		private string
+			m_tid = string.Empty,
+			m_prodId = string.Empty;
 
 		public AmazonBillingProcessedByServerMessage() : base(0) { }
 

@@ -9,18 +9,20 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 20103;
 
-		private LogicArrayList<string> m_contentUrlList;
-
 		private bool b_bannedShowHelpshiftContact;
 
-		private ErrorCode m_errorCode;
 		private int i_endMaintenanceTime;
 
-		private string s_resourceFingerprintContent;
-		private string s_redirectDomain;
-		private string s_reason;
-		private string s_updateUrl;
-		private string s_contentUrl;
+		private string
+			s_resourceFingerprintContent,
+			s_redirectDomain,
+			s_reason,
+			s_updateUrl,
+			s_contentUrl;
+
+		private LogicArrayList<string> m_contentUrlList;
+
+		private ErrorCode m_errorCode;
 
 		private byte[] m_compressedFingerprintData;
 
@@ -141,15 +143,11 @@ namespace Supercell.Magic.Logic.Message.Account
 				m_stream.WriteString(this.OptionalHelpshiftAuthToken);
 		}
 
-		public override short GetMessageType()
-		{
-			return LoginFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LoginFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -164,100 +162,80 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_contentUrlList = null;
 		}
 
-		public LogicArrayList<string> GetContentUrlList()
-		{
-			return m_contentUrlList;
-		}
+		public LogicArrayList<string> GetContentUrlList() =>
+			m_contentUrlList;
 
 		public void SetContentUrlList(LogicArrayList<string> value)
 		{
 			m_contentUrlList = value;
 		}
 
-		public bool IsBannedShowHelpshiftContact()
-		{
-			return b_bannedShowHelpshiftContact;
-		}
+		public bool IsBannedShowHelpshiftContact() =>
+			b_bannedShowHelpshiftContact;
 
 		public void SetBannedShowHelpshiftContact(bool value)
 		{
 			b_bannedShowHelpshiftContact = value;
 		}
 
-		public ErrorCode GetErrorCode()
-		{
-			return m_errorCode;
-		}
+		public ErrorCode GetErrorCode() =>
+			m_errorCode;
 
 		public void SetErrorCode(ErrorCode value)
 		{
 			m_errorCode = value;
 		}
 
-		public int GetEndMaintenanceTime()
-		{
-			return i_endMaintenanceTime;
-		}
+		public int GetEndMaintenanceTime() =>
+			i_endMaintenanceTime;
 
 		public void SetEndMaintenanceTime(int value)
 		{
 			i_endMaintenanceTime = value;
 		}
 
-		public string GetResourceFingerprintContent()
-		{
-			return s_resourceFingerprintContent;
-		}
+		public string GetResourceFingerprintContent() =>
+			s_resourceFingerprintContent;
 
 		public void SetResourceFingerprintContent(string value)
 		{
 			s_resourceFingerprintContent = value;
 		}
 
-		public string GetRedirectDomain()
-		{
-			return s_redirectDomain;
-		}
+		public string GetRedirectDomain() =>
+			s_redirectDomain;
 
 		public void SetRedirectDomain(string value)
 		{
 			s_redirectDomain = value;
 		}
 
-		public string GetReason()
-		{
-			return s_reason;
-		}
+		public string GetReason() =>
+			s_reason;
 
 		public void SetReason(string value)
 		{
 			s_reason = value;
 		}
 
-		public string GetUpdateUrl()
-		{
-			return s_updateUrl;
-		}
+		public string GetUpdateUrl() =>
+			s_updateUrl;
 
 		public void SetUpdateUrl(string value)
 		{
 			s_updateUrl = value;
 		}
 
-		public string GetContentUrl()
-		{
-			return s_contentUrl;
-		}
+		public string GetContentUrl() =>
+			s_contentUrl;
 
 		public void SetContentUrl(string value)
 		{
 			s_contentUrl = value;
 		}
 
-		public byte[] GetCompressedFingerprint()
-		{
-			return m_compressedFingerprintData;
-		}
+		public byte[] GetCompressedFingerprint() =>
+			m_compressedFingerprintData;
 
 		public void SetCompressedFingerprint(byte[] value)
 		{

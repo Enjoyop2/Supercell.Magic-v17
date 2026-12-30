@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A season of the seasonal defense began while the player plays.</summary>
 	public sealed class LogicStartSeasonalDefenseSeasonCommand : LogicCommand
 	{
-		private int i_eventId;
 		private bool b_eligible;
+
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_eventId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_SEASONAL_DEFENSE_SEASON;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_SEASONAL_DEFENSE_SEASON;
 
 		public override int Execute(LogicLevel level)
 		{

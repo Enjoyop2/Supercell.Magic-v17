@@ -14,8 +14,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicPlaceAlliancePortalCommand : LogicCommand
 	{
-		private int i_x;
-		private int i_y;
+		private int
+			i_x,
+			i_y;
+
 		private LogicAlliancePortalData m_data;
 
 		public override void Decode(ByteStream stream)
@@ -36,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PLACE_ALLIANCE_PORTAL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PLACE_ALLIANCE_PORTAL;
 
 		public override void Destruct()
 		{

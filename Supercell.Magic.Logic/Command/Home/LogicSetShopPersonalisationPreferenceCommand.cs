@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_SHOP_PERSONALISATION_PREFERENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_SHOP_PERSONALISATION_PREFERENCE;
 
 		public override int Execute(LogicLevel level)
 		{

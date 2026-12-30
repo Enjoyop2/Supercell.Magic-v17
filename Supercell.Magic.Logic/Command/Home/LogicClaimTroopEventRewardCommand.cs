@@ -11,8 +11,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The counter of a unit holds the units that an attack needs above the attacks that are done. A claimed event has one attack more than its goal.</summary>
 	public class LogicClaimTroopEventRewardCommand : LogicCommand
 	{
-		private LogicData m_data;
 		private bool b_alternative;
+
+		private LogicData m_data;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -72,9 +73,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_TROOP_EVENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_TROOP_EVENT_REWARD;
 	}
 }

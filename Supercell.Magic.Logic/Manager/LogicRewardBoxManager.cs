@@ -31,25 +31,17 @@ namespace Supercell.Magic.Logic.Manager
 			m_level = level;
 		}
 
-		public int GetUnopenedBoxCount()
-		{
-			return m_unopenedBoxes.Size();
-		}
+		public int GetUnopenedBoxCount() =>
+			m_unopenedBoxes.Size();
 
-		public LogicRewardBox GetUnopenedBox(int index)
-		{
-			return m_unopenedBoxes[index];
-		}
+		public LogicRewardBox GetUnopenedBox(int index) =>
+			m_unopenedBoxes[index];
 
-		public int GetOpenBoxCount()
-		{
-			return m_openBoxes.Size();
-		}
+		public int GetOpenBoxCount() =>
+			m_openBoxes.Size();
 
-		public LogicRewardBoxInfo GetOpenBox(int index)
-		{
-			return m_openBoxes[index];
-		}
+		public LogicRewardBoxInfo GetOpenBox(int index) =>
+			m_openBoxes[index];
 
 		/// <summary>Gives the boxes that the player found in battles.</summary>
 		public void LoadingFinished()
@@ -270,10 +262,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private static LogicData GetRewardData(LogicRandomRewardData rewardData)
-		{
-			return LogicDataTables.GetTable((LogicDataType)rewardData.GetRewardType()).GetDataByName(rewardData.GetRewardId(), null);
-		}
+		private static LogicData GetRewardData(LogicRandomRewardData rewardData) =>
+			LogicDataTables.GetTable((LogicDataType)rewardData.GetRewardType()).GetDataByName(rewardData.GetRewardId(), null);
 
 		private LogicRewardBoxInfo GetRewardRecursive(LogicRandomRewardBoxData boxData, LogicBoxContents contents, LogicClientAvatar avatar)
 		{

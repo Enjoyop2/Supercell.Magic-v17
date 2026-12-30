@@ -59,25 +59,17 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override bool HasEventEntry()
-		{
-			return false;
-		}
+		public override bool HasEventEntry() =>
+			false;
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventSpecialBuilding.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventSpecialBuilding.EVENT_TYPE;
 
-		public override LogicSpawnUnitFromBuildingConf GetSpawnUnitFromBuildingConf(LogicBuilding building)
-		{
-			return GetSpecialBuildingConf(building)?.GetBuildingSpawnTroops();
-		}
+		public override LogicSpawnUnitFromBuildingConf GetSpawnUnitFromBuildingConf(LogicBuilding building) =>
+			GetSpecialBuildingConf(building)?.GetBuildingSpawnTroops();
 
 		public LogicSpecialBuildingConf GetSpecialBuildingConf(LogicBuilding building)
 		{

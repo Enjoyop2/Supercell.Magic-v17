@@ -11,14 +11,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ChallengeStreamEntry : StreamEntry
 	{
-		private string s_message;
-		private string s_value104;
-		private int i_value120;
-		private int i_liveViewers;
-		private bool b_closed;
-		private int i_validityInSeconds;
+		private bool
+			b_closed,
+			b_warLayout;
+
+		private int
+			i_value120,
+			i_liveViewers,
+			i_validityInSeconds;
+
+		private string
+			s_message,
+			s_value104;
+
 		private LogicData m_battleModifierData;
-		private bool b_warLayout;
 		private byte[] m_snapshotHomeJSON;
 		private LogicLong m_liveReplayId;
 
@@ -73,90 +79,72 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_liveReplayId = null;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
 			s_message = value;
 		}
 
-		public int GetLiveViewers()
-		{
-			return i_liveViewers;
-		}
+		public int GetLiveViewers() =>
+			i_liveViewers;
 
 		public void SetLiveViewers(int value)
 		{
 			i_liveViewers = value;
 		}
 
-		public bool GetClosed()
-		{
-			return b_closed;
-		}
+		public bool GetClosed() =>
+			b_closed;
 
 		public void SetClosed(bool value)
 		{
 			b_closed = value;
 		}
 
-		public int GetValidityInSeconds()
-		{
-			return i_validityInSeconds;
-		}
+		public int GetValidityInSeconds() =>
+			i_validityInSeconds;
 
 		public void SetValidityInSeconds(int value)
 		{
 			i_validityInSeconds = value;
 		}
 
-		public LogicData GetBattleModifierData()
-		{
-			return m_battleModifierData;
-		}
+		public LogicData GetBattleModifierData() =>
+			m_battleModifierData;
 
 		public void SetBattleModifierData(LogicData value)
 		{
 			m_battleModifierData = value;
 		}
 
-		public bool IsWarLayout()
-		{
-			return b_warLayout;
-		}
+		public bool IsWarLayout() =>
+			b_warLayout;
 
 		public void SetWarLayout(bool value)
 		{
 			b_warLayout = value;
 		}
 
-		public byte[] GetSnapshotHomeJSON()
-		{
-			return m_snapshotHomeJSON;
-		}
+		public byte[] GetSnapshotHomeJSON() =>
+			m_snapshotHomeJSON;
 
 		public void SetSnapshotHomeJSON(byte[] value)
 		{
 			m_snapshotHomeJSON = value;
 		}
 
-		public LogicLong GetLiveReplayId()
-		{
-			return m_liveReplayId;
-		}
+		public LogicLong GetLiveReplayId() =>
+			m_liveReplayId;
 
 		public void SetLiveReplayId(LogicLong value)
 		{
 			m_liveReplayId = value;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.CHALLENGE;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.CHALLENGE;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

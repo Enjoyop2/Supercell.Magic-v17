@@ -16,9 +16,14 @@ namespace Supercell.Magic.Logic.Level
 	public class LogicLayoutMigrator
 	{
 		private const int OUTPOST = 1000078;
+
 		private const int REINFORCEMENT_CAMP = 1000049;
+
 		private const int ARCHER_TOWER = 1000048;
+
 		private const int WALL = 1000033;
+
+		private int i_maxStage;
 
 		/// <summary>The obstacles that the second stage opens with, and how many of each.</summary>
 		private static readonly int[] SECOND_STAGE_OBSTACLES =
@@ -39,7 +44,6 @@ namespace Supercell.Magic.Logic.Level
 		private readonly LogicArrayList<LogicGameObject> m_obstacles;
 
 		private LogicBuilding m_builderHall;
-		private int i_maxStage;
 		private LogicSimpleTileMap[] m_tileMaps;
 
 		public LogicLayoutMigrator(LogicLevel level)
@@ -312,10 +316,8 @@ namespace Supercell.Magic.Logic.Level
 			}
 		}
 
-		private bool AddToTileMap(LogicGameObject gameObject, int moveX, int moveY)
-		{
-			return m_tileMaps[gameObject.GetStage()].AddGameObject(gameObject, gameObject.GetTileX() + moveX, gameObject.GetTileY() + moveY);
-		}
+		private bool AddToTileMap(LogicGameObject gameObject, int moveX, int moveY) =>
+			m_tileMaps[gameObject.GetStage()].AddGameObject(gameObject, gameObject.GetTileX() + moveX, gameObject.GetTileY() + moveY);
 
 		private void ClearTileMaps()
 		{
@@ -452,10 +454,8 @@ namespace Supercell.Magic.Logic.Level
 			return false;
 		}
 
-		private static bool IsLockedBuilding(LogicGameObject gameObject)
-		{
-			return gameObject is LogicBuilding building && building.GetBuildingData().IsLocked() && building.IsLocked();
-		}
+		private static bool IsLockedBuilding(LogicGameObject gameObject) =>
+			gameObject is LogicBuilding building && building.GetBuildingData().IsLocked() && building.IsLocked();
 
 		/// <summary>Whether the object is in the inventory instead of on the map.</summary>
 		private static bool IsStored(LogicGameObject gameObject)

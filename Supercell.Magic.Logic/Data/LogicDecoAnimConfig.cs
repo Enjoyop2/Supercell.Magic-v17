@@ -20,9 +20,7 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicArrayList<string> GetIdleAnimStart()
-		{
-			return m_idleAnimStart;
-		}
+		public LogicArrayList<string> GetIdleAnimStart() =>
+			m_idleAnimStart;
 	}
 }

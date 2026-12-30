@@ -4,8 +4,9 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 10292;
 
-		private string m_value232 = string.Empty;
-		private string m_value248 = string.Empty;
+		private string
+			m_value232 = string.Empty,
+			m_value248 = string.Empty;
 
 		public TencentBillingRequestMessage() : base(0) { }
 

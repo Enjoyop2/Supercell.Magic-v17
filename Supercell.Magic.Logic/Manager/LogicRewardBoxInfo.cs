@@ -7,18 +7,23 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicRewardBoxInfo: what an opened chest gives.</summary>
 	public class LogicRewardBoxInfo
 	{
-		public const int DELIVER_STATUS_DELIVERED = 0;
-		public const int DELIVER_STATUS_CONSUMABLE = 1;
-		public const int DELIVER_STATUS_INTERMEDIATE_STORAGE = 2;
-		public const int DELIVER_STATUS_PARTIAL = 3;
-		public const int DELIVER_STATUS_STORAGE_FULL = 4;
+		public const int
+			DELIVER_STATUS_DELIVERED = 0,
+			DELIVER_STATUS_CONSUMABLE = 1,
+			DELIVER_STATUS_INTERMEDIATE_STORAGE = 2,
+			DELIVER_STATUS_PARTIAL = 3,
+			DELIVER_STATUS_STORAGE_FULL = 4;
+
+		private int
+			i_rarity,
+			i_initialRarity,
+			i_deliverStatus;
+
+		private string
+			s_customRewardIconSwf,
+			s_customRewardIconExportName;
 
 		private LogicDataSlot m_reward;
-		private int i_rarity;
-		private int i_initialRarity;
-		private string s_customRewardIconSwf;
-		private string s_customRewardIconExportName;
-		private int i_deliverStatus;
 
 		public LogicRewardBoxInfo()
 		{
@@ -31,35 +36,27 @@ namespace Supercell.Magic.Logic.Manager
 			s_customRewardIconExportName = customRewardIconExportName;
 		}
 
-		public LogicDataSlot GetReward()
-		{
-			return m_reward;
-		}
+		public LogicDataSlot GetReward() =>
+			m_reward;
 
-		public int GetRarity()
-		{
-			return i_rarity;
-		}
+		public int GetRarity() =>
+			i_rarity;
 
 		public void SetRarity(int rarity)
 		{
 			i_rarity = rarity;
 		}
 
-		public int GetInitialRarity()
-		{
-			return i_initialRarity;
-		}
+		public int GetInitialRarity() =>
+			i_initialRarity;
 
 		public void SetInitialRarity(int initialRarity)
 		{
 			i_initialRarity = initialRarity;
 		}
 
-		public int GetDeliverStatus()
-		{
-			return i_deliverStatus;
-		}
+		public int GetDeliverStatus() =>
+			i_deliverStatus;
 
 		public void SetDeliverStatus(int deliverStatus)
 		{

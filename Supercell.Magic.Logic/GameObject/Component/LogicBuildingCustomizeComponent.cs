@@ -19,15 +19,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_layout = ((LogicBuilding)gameObject).GetBuildingData().GetPartsLayout();
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.BUILDING_CUSTOMIZE;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.BUILDING_CUSTOMIZE;
 
-		public LogicArrayList<LogicBuildingPartData> GetParts()
-		{
-			return m_parts;
-		}
+		public LogicArrayList<LogicBuildingPartData> GetParts() =>
+			m_parts;
 
 		public void ClearParts()
 		{

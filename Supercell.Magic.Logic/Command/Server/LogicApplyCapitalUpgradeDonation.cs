@@ -8,8 +8,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	public sealed class LogicApplyCapitalUpgradeDonation : LogicServerCommand
 	{
 		private int i_value48;
-		private AllianceCapitalUpgradeEntry m_upgradeEntry;
+
 		private string s_value32;
+
+		private AllianceCapitalUpgradeEntry m_upgradeEntry;
 
 		public void SetValue48(int value) => i_value48 = value;
 		public void SetValue32(string value) => s_value32 = value;
@@ -44,15 +46,11 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteStringReference(s_value32);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.APPLY_CAPITAL_UPGRADE_DONATION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.APPLY_CAPITAL_UPGRADE_DONATION;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

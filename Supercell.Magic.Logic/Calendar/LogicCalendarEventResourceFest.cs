@@ -64,15 +64,11 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventResourceFest.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventResourceFest.EVENT_TYPE;
 
 		public override void EventStarted(LogicAvatar homeOwnerAvatar, LogicLevel level)
 		{
@@ -87,15 +83,11 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel + 1 && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
-		}
+		public bool IsActiveForPlayer(int timestamp, int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel + 1 && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 
-		public LogicArrayList<LogicResourceFestBuildingEntry> GetResourceGeneratorBuildingTypes()
-		{
-			return m_resourceGeneratorBuildingTypes;
-		}
+		public LogicArrayList<LogicResourceFestBuildingEntry> GetResourceGeneratorBuildingTypes() =>
+			m_resourceGeneratorBuildingTypes;
 
 		public int GetBonusModifierForBuilding(LogicBuildingData data)
 		{

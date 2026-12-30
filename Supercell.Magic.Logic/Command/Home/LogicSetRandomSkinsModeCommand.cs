@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Lets a hero wear its chosen skins at random, or always the same one.</summary>
 	public sealed class LogicSetRandomSkinsModeCommand : LogicCommand
 	{
-		private LogicHeroData m_heroData;
 		private bool b_enabled;
+
+		private LogicHeroData m_heroData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -27,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_RANDOM_SKINS_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_RANDOM_SKINS_MODE;
 
 		public override int Execute(LogicLevel level)
 		{

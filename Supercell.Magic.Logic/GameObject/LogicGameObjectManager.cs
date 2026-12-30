@@ -18,7 +18,21 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicGameObjectManager
 	{
+		private bool
+			b_refundFlags,
+			b_value840;
+
+		private int
+			i_secondsFromLastRespawn,
+			i_secondsFromLastTallGrassRespawn,
+			i_specialObstacleDropSecs,
+			i_specialObstaclePeriodSecs,
+			i_obstacleClearCounter,
+			i_gemBoxDropSecs,
+			i_gemBoxPeriodSecs,
+			i_unitProductionCount;
 		private readonly int m_villageType;
+
 		private readonly int[] m_gameObjectIds;
 
 		private LogicLevel m_level;
@@ -30,8 +44,6 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicRandom m_tallGrassRespawnRandom;
 		private readonly LogicComponentManager m_componentManager;
 		private readonly LogicArrayList<LogicGameObject>[] m_gameObjects;
-		private bool b_refundFlags;
-		private bool b_value840; // The units of m_value824 have not been created yet.
 
 		private readonly LogicArrayList<LogicBuilding> m_barracks;
 		private readonly LogicArrayList<LogicBuilding> m_darkBarracks;
@@ -66,15 +78,6 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicObstacleData m_specialObstacleData;
 
 		private LogicRect m_playArea;
-
-		private int i_secondsFromLastRespawn;
-		private int i_secondsFromLastTallGrassRespawn;
-		private int i_specialObstacleDropSecs;
-		private int i_specialObstaclePeriodSecs;
-		private int i_obstacleClearCounter;
-		private int i_gemBoxDropSecs;
-		private int i_gemBoxPeriodSecs;
-		private int i_unitProductionCount;
 
 		public LogicGameObjectManager(LogicLevel level, int villageType)
 		{
@@ -757,10 +760,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return GlobalID.CreateGlobalID((int)type + 500, m_gameObjectIds[(int)type]++);
 		}
 
-		public LogicArrayList<LogicGameObject> GetGameObjects(LogicGameObjectType index)
-		{
-			return m_gameObjects[(int)index];
-		}
+		public LogicArrayList<LogicGameObject> GetGameObjects(LogicGameObjectType index) =>
+			m_gameObjects[(int)index];
 
 		public LogicGameObject GetGameObjectByID(int globalId)
 		{
@@ -960,10 +961,8 @@ namespace Supercell.Magic.Logic.GameObject
 			return count;
 		}
 
-		public int GetHighestBuildingLevel(LogicBuildingData data)
-		{
-			return GetHighestBuildingLevel(data, true);
-		}
+		public int GetHighestBuildingLevel(LogicBuildingData data) =>
+			GetHighestBuildingLevel(data, true);
 
 		public int GetBarrackCount()
 		{
@@ -985,15 +984,11 @@ namespace Supercell.Magic.Logic.GameObject
 			return 0;
 		}
 
-		public LogicGameObject GetBarrack(int idx)
-		{
-			return m_barracks[idx];
-		}
+		public LogicGameObject GetBarrack(int idx) =>
+			m_barracks[idx];
 
-		public LogicGameObject GetDarkBarrack(int idx)
-		{
-			return m_darkBarracks[idx];
-		}
+		public LogicGameObject GetDarkBarrack(int idx) =>
+			m_darkBarracks[idx];
 
 		public int GetHighestBuildingLevel(LogicBuildingData data, bool completeProduction)
 		{
@@ -1072,16 +1067,12 @@ namespace Supercell.Magic.Logic.GameObject
 			return highestBuilding;
 		}
 
-		public LogicComponentManager GetComponentManager()
-		{
-			return m_componentManager;
-		}
+		public LogicComponentManager GetComponentManager() =>
+			m_componentManager;
 
 		/// <summary>The town hall, the Builder Hall or, on a later Builder Base stage, the outpost.</summary>
-		public LogicBuilding GetTownHall(int stage = 0)
-		{
-			return stage < m_townHalls.Size() ? m_townHalls[stage] : null;
-		}
+		public LogicBuilding GetTownHall(int stage = 0) =>
+			stage < m_townHalls.Size() ? m_townHalls[stage] : null;
 
 		private void SetTownHall(int stage, LogicBuilding building)
 		{
@@ -1183,25 +1174,17 @@ namespace Supercell.Magic.Logic.GameObject
 			filter.Destruct();
 		}
 
-		public LogicUnitProduction GetSpellProduction()
-		{
-			return m_spellProduction;
-		}
+		public LogicUnitProduction GetSpellProduction() =>
+			m_spellProduction;
 
-		public LogicUnitProduction GetUnitProduction()
-		{
-			return m_unitProduction;
-		}
+		public LogicUnitProduction GetUnitProduction() =>
+			m_unitProduction;
 
-		public LogicVillageObject GetLootCart()
-		{
-			return m_lootCart;
-		}
+		public LogicVillageObject GetLootCart() =>
+			m_lootCart;
 
-		public LogicVillageObject GetForge()
-		{
-			return m_forge;
-		}
+		public LogicVillageObject GetForge() =>
+			m_forge;
 
 		public void GetChecksum(ChecksumHelper checksum, bool includeGameObjects)
 		{
@@ -1239,10 +1222,8 @@ namespace Supercell.Magic.Logic.GameObject
 			checksum.EndObject();
 		}
 
-		public LogicGameObjectManagerListener GetListener()
-		{
-			return m_listener;
-		}
+		public LogicGameObjectManagerListener GetListener() =>
+			m_listener;
 
 		public void SetListener(LogicGameObjectManagerListener listener)
 		{
@@ -2384,10 +2365,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_value824.Clear();
 		}
 
-		private LogicDataType GetPersistedUnitTable()
-		{
-			return m_level.GetValue1296() != null ? LogicDataType.CAPITAL_CHARACTER : LogicDataType.CHARACTER;
-		}
+		private LogicDataType GetPersistedUnitTable() =>
+			m_level.GetValue1296() != null ? LogicDataType.CAPITAL_CHARACTER : LogicDataType.CHARACTER;
 
 		/// <summary>v17.360.13 LogicGameObjectManager::addPersistedUnit (0x100B02EA0).</summary>
 		public void AddPersistedUnit(LogicCharacter character)
@@ -3389,35 +3368,23 @@ namespace Supercell.Magic.Logic.GameObject
 			return jsonArray;
 		}
 
-		public LogicBuilding GetClockTower()
-		{
-			return m_clockTower;
-		}
+		public LogicBuilding GetClockTower() =>
+			m_clockTower;
 
-		public LogicBuilding GetAllianceCastle()
-		{
-			return m_allianceCastle;
-		}
+		public LogicBuilding GetAllianceCastle() =>
+			m_allianceCastle;
 
-		public LogicAlliancePortal GetAlliancePortal()
-		{
-			return m_alliancePortal;
-		}
+		public LogicAlliancePortal GetAlliancePortal() =>
+			m_alliancePortal;
 
-		public LogicVillageObject GetShipyard()
-		{
-			return m_shipyard;
-		}
+		public LogicVillageObject GetShipyard() =>
+			m_shipyard;
 
-		public LogicBuilding GetLaboratory()
-		{
-			return m_laboratory;
-		}
+		public LogicBuilding GetLaboratory() =>
+			m_laboratory;
 
-		public LogicBuilding GetSeasonalDefenseBuilding()
-		{
-			return m_seasonalDefenseBuilding;
-		}
+		public LogicBuilding GetSeasonalDefenseBuilding() =>
+			m_seasonalDefenseBuilding;
 
 		/// <summary>The Hero Hall, once it has been built.</summary>
 		public LogicBuilding GetHeroTavern()
@@ -3431,31 +3398,23 @@ namespace Supercell.Magic.Logic.GameObject
 		}
 
 		/// <summary>The hero that the player controls directly.</summary>
-		public LogicCharacter GetValue848()
-		{
-			return m_value848;
-		}
+		public LogicCharacter GetValue848() =>
+			m_value848;
 
 		public void SetValue848(LogicCharacter character)
 		{
 			m_value848 = character;
 		}
 
-		public LogicBuilding GetPetShop()
-		{
-			return m_petShop;
-		}
+		public LogicBuilding GetPetShop() =>
+			m_petShop;
 
-		public LogicBuilding GetBlacksmith()
-		{
-			return m_blacksmith;
-		}
+		public LogicBuilding GetBlacksmith() =>
+			m_blacksmith;
 
 		/// <summary>The stage gate of every stage, null where there is none.</summary>
-		public LogicArrayList<LogicVillageObject> GetValue576()
-		{
-			return m_value576;
-		}
+		public LogicArrayList<LogicVillageObject> GetValue576() =>
+			m_value576;
 
 		public void ClearRecalledUnits()
 		{
@@ -3463,10 +3422,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_value624.Clear();
 		}
 
-		public LogicArrayList<LogicArrayList<LogicCharacter>> GetRecalledUnitLists(bool value624)
-		{
-			return value624 ? m_value624 : m_value608;
-		}
+		public LogicArrayList<LogicArrayList<LogicCharacter>> GetRecalledUnitLists(bool value624) =>
+			value624 ? m_value624 : m_value608;
 
 		public void AddRecalledUnits(LogicArrayList<LogicCharacter> units, bool value624)
 		{

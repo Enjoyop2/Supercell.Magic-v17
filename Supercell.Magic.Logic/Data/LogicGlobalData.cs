@@ -4,12 +4,15 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicGlobalData : LogicData
 	{
-		private int i_numberValue;
 		private bool b_booleanValue;
+
+		private int i_numberValue;
+
 		private string s_textValue;
 
-		private int[] ai_numberArray;
-		private int[] ai_altNumberArray;
+		private int[]
+			ai_numberArray,
+			ai_altNumberArray;
 
 		private string[] as_stringArray;
 
@@ -40,34 +43,22 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public int GetNumberValue()
-		{
-			return i_numberValue;
-		}
+		public int GetNumberValue() =>
+			i_numberValue;
 
-		public bool GetBooleanValue()
-		{
-			return b_booleanValue;
-		}
+		public bool GetBooleanValue() =>
+			b_booleanValue;
 
-		public string GetTextValue()
-		{
-			return s_textValue;
-		}
+		public string GetTextValue() =>
+			s_textValue;
 
-		public int GetNumberArraySize()
-		{
-			return ai_numberArray.Length;
-		}
+		public int GetNumberArraySize() =>
+			ai_numberArray.Length;
 
-		public int GetNumberArray(int index)
-		{
-			return ai_numberArray[index];
-		}
+		public int GetNumberArray(int index) =>
+			ai_numberArray[index];
 
-		public int GetAltNumberArray(int index)
-		{
-			return ai_altNumberArray[index];
-		}
+		public int GetAltNumberArray(int index) =>
+			ai_altNumberArray[index];
 	}
 }

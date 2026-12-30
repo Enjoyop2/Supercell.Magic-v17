@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 10400;
 
-		private int i_value144;
-		private int i_value148;
 		private bool b_value152;
+
+		private int
+			i_value144,
+			i_value148;
 
 		public AttackNpcChallengeEventMessage() : this(0)
 		{

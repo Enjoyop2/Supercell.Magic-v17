@@ -8,6 +8,7 @@ namespace Supercell.Magic.Logic.Manager
 	public class LogicIntermediateStorageItem
 	{
 		private int i_expirationTimestamp;
+
 		private LogicDataSlot m_reward;
 
 		public LogicIntermediateStorageItem()
@@ -20,15 +21,11 @@ namespace Supercell.Magic.Logic.Manager
 			m_reward = reward;
 		}
 
-		public int GetExpirationTimestamp()
-		{
-			return i_expirationTimestamp;
-		}
+		public int GetExpirationTimestamp() =>
+			i_expirationTimestamp;
 
-		public LogicDataSlot GetReward()
-		{
-			return m_reward;
-		}
+		public LogicDataSlot GetReward() =>
+			m_reward;
 
 		public void Load(LogicJSONObject jsonObject)
 		{

@@ -150,35 +150,23 @@ namespace Supercell.Magic.Logic.Manager
 			return false;
 		}
 
-		public int GetRemainingBoostUpgradeSeconds()
-		{
-			return GetUpgradeBoost()?.GetTimeRemaining(m_level) ?? 0;
-		}
+		public int GetRemainingBoostUpgradeSeconds() =>
+			GetUpgradeBoost()?.GetTimeRemaining(m_level) ?? 0;
 
-		public int GetRemainingBoostUpgradeMS()
-		{
-			return GetUpgradeBoost()?.GetTimeRemainingMS(m_level) ?? 0;
-		}
+		public int GetRemainingBoostUpgradeMS() =>
+			GetUpgradeBoost()?.GetTimeRemainingMS(m_level) ?? 0;
 
-		public int GetBoostUpgradeMultiplier()
-		{
-			return GetUpgradeBoost()?.GetData().GetBoostMultiplier() ?? 1;
-		}
+		public int GetBoostUpgradeMultiplier() =>
+			GetUpgradeBoost()?.GetData().GetBoostMultiplier() ?? 1;
 
-		public int GetRemainingBoostResearchSeconds()
-		{
-			return GetResearchBoost()?.GetTimeRemaining(m_level) ?? 0;
-		}
+		public int GetRemainingBoostResearchSeconds() =>
+			GetResearchBoost()?.GetTimeRemaining(m_level) ?? 0;
 
-		public int GetRemainingBoostResearchMS()
-		{
-			return GetResearchBoost()?.GetTimeRemainingMS(m_level) ?? 0;
-		}
+		public int GetRemainingBoostResearchMS() =>
+			GetResearchBoost()?.GetTimeRemainingMS(m_level) ?? 0;
 
-		public int GetBoostResearchMultiplier()
-		{
-			return GetResearchBoost()?.GetData().GetBoostMultiplier() ?? 1;
-		}
+		public int GetBoostResearchMultiplier() =>
+			GetResearchBoost()?.GetData().GetBoostMultiplier() ?? 1;
 
 		private LogicConsumable GetUpgradeBoost()
 		{

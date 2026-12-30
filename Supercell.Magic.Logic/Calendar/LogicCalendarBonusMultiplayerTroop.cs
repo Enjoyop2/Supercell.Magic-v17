@@ -4,10 +4,12 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarBonusMultiplayerTroop
 	{
+		private readonly int
+			m_count,
+			m_minTownHallLevel,
+			m_maxTownHallLevel;
+
 		private readonly LogicCharacterData m_data;
-		private readonly int m_count;
-		private readonly int m_minTownHallLevel;
-		private readonly int m_maxTownHallLevel;
 
 		public LogicCalendarBonusMultiplayerTroop(LogicCharacterData data, int count, int minTownHallLevel, int maxTownHallLevel)
 		{
@@ -17,24 +19,16 @@ namespace Supercell.Magic.Logic.Calendar
 			m_maxTownHallLevel = maxTownHallLevel;
 		}
 
-		public LogicCharacterData GetData()
-		{
-			return m_data;
-		}
+		public LogicCharacterData GetData() =>
+			m_data;
 
-		public int GetCount()
-		{
-			return m_count;
-		}
+		public int GetCount() =>
+			m_count;
 
-		public int GetMinTownHallLevel()
-		{
-			return m_minTownHallLevel;
-		}
+		public int GetMinTownHallLevel() =>
+			m_minTownHallLevel;
 
-		public int GetMaxTownHallLevel()
-		{
-			return m_maxTownHallLevel;
-		}
+		public int GetMaxTownHallLevel() =>
+			m_maxTownHallLevel;
 	}
 }

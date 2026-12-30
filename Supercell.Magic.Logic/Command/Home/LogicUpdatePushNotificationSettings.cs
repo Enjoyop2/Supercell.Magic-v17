@@ -34,10 +34,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_PUSH_NOTIFICATION_SETTINGS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_PUSH_NOTIFICATION_SETTINGS;
 
 		public override int Execute(LogicLevel level)
 		{

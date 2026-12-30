@@ -52,15 +52,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return JoinAllianceUsingInvitationMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			JoinAllianceUsingInvitationMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -71,30 +67,24 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_currentAllianceId = null;
 		}
 
-		public LogicLong GetAvatarStreamEntryId()
-		{
-			return m_avatarStreamEntryId;
-		}
+		public LogicLong GetAvatarStreamEntryId() =>
+			m_avatarStreamEntryId;
 
 		public void SetAvatarStreamEntryId(LogicLong value)
 		{
 			m_avatarStreamEntryId = value;
 		}
 
-		public LogicLong GetInviterAvatarId()
-		{
-			return m_inviterAvatarId;
-		}
+		public LogicLong GetInviterAvatarId() =>
+			m_inviterAvatarId;
 
 		public void SetInviterAvatarId(LogicLong value)
 		{
 			m_inviterAvatarId = value;
 		}
 
-		public LogicLong GetCurrentAllianceId()
-		{
-			return m_currentAllianceId;
-		}
+		public LogicLong GetCurrentAllianceId() =>
+			m_currentAllianceId;
 
 		public void SetCurrentAllianceId(LogicLong value)
 		{

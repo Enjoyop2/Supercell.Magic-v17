@@ -12,11 +12,13 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Puts units into an army. The units of the active army are ready at once.</summary>
 	public sealed class LogicAddUnitToArmyLoadoutCommand : LogicCommand
 	{
+		private int
+			i_count,
+			i_loadoutIndex,
+			i_slotType,
+			i_loadoutType;
+
 		private LogicCombatItemData m_data;
-		private int i_count;
-		private int i_loadoutIndex;
-		private int i_slotType;
-		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -40,10 +42,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ADD_UNIT_TO_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ADD_UNIT_TO_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

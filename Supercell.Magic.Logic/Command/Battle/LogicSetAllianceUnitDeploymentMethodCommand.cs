@@ -12,8 +12,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player chooses what brings the troops of the clan castle: a siege machine of the castle (0), nothing (1) or an own siege machine.</summary>
 	public sealed class LogicSetAllianceUnitDeploymentMethodCommand : LogicCommand
 	{
-		private int i_method;
-		private int i_siegeMachineIndex;
+		private int
+			i_method,
+			i_siegeMachineIndex;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteInt(i_siegeMachineIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_ALLIANCE_UNIT_DEPLOYMENT_METHOD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_ALLIANCE_UNIT_DEPLOYMENT_METHOD;
 
 		public override int Execute(LogicLevel level)
 		{

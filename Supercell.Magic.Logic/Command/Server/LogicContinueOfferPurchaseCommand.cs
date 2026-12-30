@@ -50,9 +50,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CONTINUE_OFFER_PURCHASE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CONTINUE_OFFER_PURCHASE;
 	}
 }

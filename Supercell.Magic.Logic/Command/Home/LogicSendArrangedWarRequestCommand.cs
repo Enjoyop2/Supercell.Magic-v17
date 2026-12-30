@@ -12,16 +12,17 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSendArrangedWarRequestCommand : LogicCommand
 	{
+		private int
+			i_timeId1,
+			i_timeId2,
+			i_value56;
+
+		private string s_message;
+
 		private LogicArrayList<LogicLong> m_excludedPlayerIds;
 		private LogicArrayList<LogicLong> m_includedPlayerIds;
 		private LogicLong m_enemyClanId;
 		private LogicData m_battleModifier;
-
-		private string s_message;
-
-		private int i_timeId1;
-		private int i_timeId2;
-		private int i_value56;
 
 		public LogicSendArrangedWarRequestCommand()
 		{
@@ -57,10 +58,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_battleModifier);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEND_ARRANGED_WAR_REQUEST;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEND_ARRANGED_WAR_REQUEST;
 
 		public override void Destruct()
 		{

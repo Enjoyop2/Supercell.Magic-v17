@@ -12,14 +12,16 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 21940;
 
-		private int i_secondsSinceLastSave;
-		private int i_secondsToLatestMaintenance;
-		private int i_currentTimeInSecondsSinceEpoch;
+		private int
+			i_secondsSinceLastSave,
+			i_secondsToLatestMaintenance,
+			i_currentTimeInSecondsSinceEpoch,
+			i_attackSource,
+			i_layoutType;
+
 		private LogicClientHome m_logicClientHome;
 		private LogicClientAvatar m_ownerLogicClientAvatar;
 		private LogicClientAvatar m_attackerLogicClientAvatar;
-		private int i_attackSource;
-		private int i_layoutType;
 		private LogicLong m_avatarStreamEntryId;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicData m_battleModifierData;
@@ -109,15 +111,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			ByteStreamHelper.WriteDataReference(m_stream, m_battleModifierData);
 		}
 
-		public override short GetMessageType()
-		{
-			return EnemyHomeDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			EnemyHomeDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -136,30 +134,24 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_battleModifierData = null;
 		}
 
-		public int GetSecondsSinceLastSave()
-		{
-			return i_secondsSinceLastSave;
-		}
+		public int GetSecondsSinceLastSave() =>
+			i_secondsSinceLastSave;
 
 		public void SetSecondsSinceLastSave(int value)
 		{
 			i_secondsSinceLastSave = value;
 		}
 
-		public int GetSecondsToLatestMaintenance()
-		{
-			return i_secondsToLatestMaintenance;
-		}
+		public int GetSecondsToLatestMaintenance() =>
+			i_secondsToLatestMaintenance;
 
 		public void SetSecondsToLatestMaintenance(int value)
 		{
 			i_secondsToLatestMaintenance = value;
 		}
 
-		public int GetCurrentTimeInSecondsSinceEpoch()
-		{
-			return i_currentTimeInSecondsSinceEpoch;
-		}
+		public int GetCurrentTimeInSecondsSinceEpoch() =>
+			i_currentTimeInSecondsSinceEpoch;
 
 		public void SetCurrentTimeInSecondsSinceEpoch(int value)
 		{
@@ -202,20 +194,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_attackerLogicClientAvatar = value;
 		}
 
-		public int GetAttackSource()
-		{
-			return i_attackSource;
-		}
+		public int GetAttackSource() =>
+			i_attackSource;
 
 		public void SetAttackSource(int value)
 		{
 			i_attackSource = value;
 		}
 
-		public int GetLayoutType()
-		{
-			return i_layoutType;
-		}
+		public int GetLayoutType() =>
+			i_layoutType;
 
 		public void SetLayoutType(int value)
 		{
@@ -246,10 +234,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_capitalContext = value;
 		}
 
-		public LogicData GetBattleModifierData()
-		{
-			return m_battleModifierData;
-		}
+		public LogicData GetBattleModifierData() =>
+			m_battleModifierData;
 
 		public void SetBattleModifierData(LogicData value)
 		{

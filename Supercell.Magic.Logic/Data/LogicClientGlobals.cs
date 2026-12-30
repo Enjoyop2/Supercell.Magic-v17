@@ -17,10 +17,8 @@ namespace Supercell.Magic.Logic.Data
 			b_powerSaveModeLessEndTurnMessages = GetBoolValue("POWER_SAVE_MODE_LESS_ENDTURN_MESSAGES");
 		}
 
-		private LogicGlobalData GetGlobalData(string name)
-		{
-			return LogicDataTables.GetClientGlobalByName(name, null);
-		}
+		private LogicGlobalData GetGlobalData(string name) =>
+			LogicDataTables.GetClientGlobalByName(name, null);
 
 		private bool GetBoolValue(string name)
 		{
@@ -34,9 +32,7 @@ namespace Supercell.Magic.Logic.Data
 			return data != null ? data.GetNumberValue() : 0;
 		}
 
-		public bool PowerSaveModeLessEndTurnMessages()
-		{
-			return b_powerSaveModeLessEndTurnMessages;
-		}
+		public bool PowerSaveModeLessEndTurnMessages() =>
+			b_powerSaveModeLessEndTurnMessages;
 	}
 }

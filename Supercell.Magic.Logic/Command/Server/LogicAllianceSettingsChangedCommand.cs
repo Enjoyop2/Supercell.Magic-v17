@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceSettingsChangedCommand : LogicServerCommand
 	{
-		private LogicLong m_allianceId;
 		private int i_allianceBadgeId;
+
+		private LogicLong m_allianceId;
 
 		public override void Destruct()
 		{
@@ -50,10 +51,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_SETTINGS_CHANGED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_SETTINGS_CHANGED;
 
 		public void SetAllianceData(LogicLong allianceId, int allianceBadgeId)
 		{

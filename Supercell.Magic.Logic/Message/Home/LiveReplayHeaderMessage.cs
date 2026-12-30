@@ -11,11 +11,14 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 23709;
 
+		private int
+			i_initialStreamEndSubtick,
+			i_value180;
+
 		private string s_replayHeaderJSONUncompressed;
+
 		private byte[] m_compressedReplayHeaderJSON;
-		private int i_initialStreamEndSubtick;
 		private LogicArrayList<LogicCommand> m_initialCommands;
-		private int i_value180;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicLong m_raidId;
 
@@ -120,15 +123,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return LiveReplayHeaderMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LiveReplayHeaderMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -167,10 +166,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_compressedReplayHeaderJSON = value;
 		}
 
-		public int GetInitialStreamEndSubtick()
-		{
-			return i_initialStreamEndSubtick;
-		}
+		public int GetInitialStreamEndSubtick() =>
+			i_initialStreamEndSubtick;
 
 		public void SetInitialStreamEndSubtick(int value)
 		{
@@ -189,10 +186,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_initialCommands = value;
 		}
 
-		public int GetValue180()
-		{
-			return i_value180;
-		}
+		public int GetValue180() =>
+			i_value180;
 
 		public void SetValue180(int value)
 		{
@@ -223,9 +218,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_raidId = value;
 		}
 
-		public int GetCompressedReplayHeaderJSONLen()
-		{
-			return m_compressedReplayHeaderJSON != null ? m_compressedReplayHeaderJSON.Length : 0;
-		}
+		public int GetCompressedReplayHeaderJSONLen() =>
+			m_compressedReplayHeaderJSON != null ? m_compressedReplayHeaderJSON.Length : 0;
 	}
 }

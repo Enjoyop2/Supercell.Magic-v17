@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimBattlePassRewardCommand : LogicCommand
 	{
+		private bool
+			b_premium,
+			b_alternative;
+
 		private int i_tier;
-		private bool b_premium;
-		private bool b_alternative;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -59,9 +61,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_BATTLE_PASS_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_BATTLE_PASS_REWARD;
 	}
 }

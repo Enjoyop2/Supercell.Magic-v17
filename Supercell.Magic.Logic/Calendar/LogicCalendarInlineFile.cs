@@ -20,9 +20,7 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public string GetContent()
-		{
-			return m_content;
-		}
+		public string GetContent() =>
+			m_content;
 	}
 }

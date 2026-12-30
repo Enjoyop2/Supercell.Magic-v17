@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_attackerAvatarId = id;
 		}
 
-		public override short GetMessageType()
-		{
-			return StartLegendDefenceLiveSpectateMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			StartLegendDefenceLiveSpectateMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

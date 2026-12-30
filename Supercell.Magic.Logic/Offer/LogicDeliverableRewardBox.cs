@@ -9,14 +9,16 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>v17.360.13 LogicDeliverableRewardBox: treasure boxes of one kind.</summary>
 	public class LogicDeliverableRewardBox : LogicDeliverable
 	{
-		private LogicRandomRewardBoxData m_boxData;
+		private int
+			i_amount,
+			i_source,
+			i_calendarEventId,
+			i_calendarEventVariantId,
+			i_coi;
+
 		private string m_boxId = "";
 
-		private int i_amount;
-		private int i_source;
-		private int i_calendarEventId;
-		private int i_calendarEventVariantId;
-		private int i_coi;
+		private LogicRandomRewardBoxData m_boxData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -68,10 +70,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 21;
-		}
+		public override int GetDeliverableType() =>
+			21;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -79,19 +79,13 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override LogicData GetData()
-		{
-			return m_boxData;
-		}
+		public override LogicData GetData() =>
+			m_boxData;
 
-		public string GetBoxId()
-		{
-			return m_boxId;
-		}
+		public string GetBoxId() =>
+			m_boxId;
 
-		public int GetAmount()
-		{
-			return i_amount;
-		}
+		public int GetAmount() =>
+			i_amount;
 	}
 }

@@ -12,9 +12,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>Puts the loot of a defense into the loot cart of the Builder Base.</summary>
 	public sealed class LogicBuilderBaseDefenseLootAwardedCommand : LogicServerCommand
 	{
-		private const int BANK_MULTIPLIER = 125; // row of variables.csv
+		private const int BANK_MULTIPLIER = 125;
 
 		private int i_elixirCount;
+
 		private LogicLong m_rewardId;
 
 		public LogicBuilderBaseDefenseLootAwardedCommand()
@@ -43,10 +44,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteLong(m_rewardId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUILDER_BASE_DEFENSE_LOOT_AWARDED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUILDER_BASE_DEFENSE_LOOT_AWARDED;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -9,18 +9,20 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicJoinAllianceCommand : LogicServerCommand
 	{
-		private LogicLong m_allianceId;
-		private LogicTask m_allianceGamesTask;
+		private bool
+			b_allianceCreate,
+			b_allianceLeader;
+
+		private int
+			i_allianceBadgeId,
+			i_allianceExpLevel,
+			i_allianceGamesTaskProgress,
+			i_allianceGamesTaskExpirationTime;
 
 		private string s_allianceName;
 
-		private int i_allianceBadgeId;
-		private int i_allianceExpLevel;
-		private int i_allianceGamesTaskProgress;
-		private int i_allianceGamesTaskExpirationTime;
-
-		private bool b_allianceCreate;
-		private bool b_allianceLeader;
+		private LogicLong m_allianceId;
+		private LogicTask m_allianceGamesTask;
 
 		public override void Destruct()
 		{
@@ -129,10 +131,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.JOIN_ALLIANCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.JOIN_ALLIANCE;
 
 		public void SetAllianceData(LogicLong allianceId, string allianceName, int allianceBadgeId, int allianceExpLevel, bool isNewAlliance)
 		{
@@ -149,9 +149,7 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetAllianceGamesTaskExpirationTime(int time) => i_allianceGamesTaskExpirationTime = time;
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 	}
 }

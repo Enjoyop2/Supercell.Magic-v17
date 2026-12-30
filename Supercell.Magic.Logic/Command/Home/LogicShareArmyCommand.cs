@@ -25,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			m_loadout.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SHARE_ARMY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SHARE_ARMY;
 
 		public override int Execute(LogicLevel level)
 		{

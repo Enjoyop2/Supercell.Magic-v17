@@ -26,10 +26,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_licenceData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_SUPER_LICENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_SUPER_LICENCE;
 
 		public override int Execute(LogicLevel level)
 		{

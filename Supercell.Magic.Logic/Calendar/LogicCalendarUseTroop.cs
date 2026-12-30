@@ -16,15 +16,11 @@ namespace Supercell.Magic.Logic.Calendar
 			m_parameters = new LogicArrayList<int>();
 		}
 
-		public LogicCombatItemData GetData()
-		{
-			return m_data;
-		}
+		public LogicCombatItemData GetData() =>
+			m_data;
 
-		public LogicBoosterData GetBooster()
-		{
-			return m_boosterData;
-		}
+		public LogicBoosterData GetBooster() =>
+			m_boosterData;
 
 		public void SetBooster(LogicBoosterData data)
 		{
@@ -36,9 +32,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_parameters.Add(parameter);
 		}
 
-		public int GetParameter(int idx)
-		{
-			return m_parameters[idx];
-		}
+		public int GetParameter(int idx) =>
+			m_parameters[idx];
 	}
 }

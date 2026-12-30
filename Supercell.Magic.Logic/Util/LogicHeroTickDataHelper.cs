@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Util
 	{
 		private const int HEAL_TIME_PERCENT_INTERVAL_MS = 1936;
 
-		private int i_healthTime;
-		private int i_healTimePercent;
-		private int i_healTimePercentAge;
+		private int
+			i_healthTime,
+			i_healTimePercent,
+			i_healTimePercentAge;
 
 		public int ClockTowerFastForward
 		{

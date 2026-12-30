@@ -15,6 +15,79 @@ namespace Supercell.Magic.Logic.Avatar
 {
 	public sealed class LogicClientAvatar : LogicAvatar
 	{
+		private bool
+			b_nameSetByUser,
+			b_allianceChatFilterEnabled,
+			b_restricted,
+			b_availableForRecruitment,
+			b_leased,
+			b_isEventBonusUnitsAdded,
+			b_showOnlyRelevantTroopRequests,
+			b_randomSkinsModeEnabled,
+			b_showLastRaidSeasonResultsScreen;
+
+		private int
+			i_allianceUnitTroopVisitCapacity,
+			i_allianceUnitSpellVisitCapacity,
+			i_allianceUnitSiegeMachineVisitCapacity,
+			i_allianceBadgeInfo,
+			i_leagueType,
+			i_redPackageState,
+			i_allianceExpLevel,
+			i_prestigeScore,
+			i_duelPrestigeScore,
+			i_expLevel,
+			i_expPoints,
+			i_diamonds,
+			i_freeDiamonds,
+			i_cumulativePurchasedDiamonds,
+			i_score,
+			i_duelScore,
+			i_personalWarPreference,
+			i_attackRating,
+			i_attackKFactor,
+			i_attackWinCount,
+			i_attackLoseCount,
+			i_defenseWinCount,
+			i_defenseLoseCount,
+			i_bestHvAttackStars,
+			i_bestHvAttackDestructionPercentage,
+			i_nameChangeState,
+			i_currentAttackCountSinceShield,
+			i_currentDefenseCountSinceShield,
+			i_duelWinCount,
+			i_duelLoseCount,
+			i_duelDrawCount,
+			i_challengeState,
+			i_matchmakingType,
+			i_builderBaseAttackCount,
+			i_builderBaseDefenseCount,
+			i_newWarLootGold,
+			i_newWarLootElixir,
+			i_newWarLootDarkElixir,
+			i_newWarLootCommonOre,
+			i_newWarLootRareOre,
+			i_newWarLootEpicOre,
+			i_newArrangedWarType,
+			i_estimatedBirthDate,
+			i_availableInRecruitRecommenderEndTime,
+			i_openIdType,
+			i_totalSpend,
+			i_totalSpendScid,
+			i_appStore,
+			i_capitalReputation,
+			i_capitalReputationLevel,
+			i_capitalResources,
+			i_lockedEventId;
+
+		private string
+			s_facebookId,
+			s_allianceName,
+			s_name,
+			s_createCountry,
+			s_pricingCountry,
+			s_openId;
+
 		/// <summary>The keys of the upgrade levels in a replay, by combat item type.</summary>
 		private static readonly string[] UPGRADE_KEYS = { "unit_upgrades", "spell_upgrades", "hero_upgrade", "sieges_upgrades", "pet_upgrades" };
 
@@ -25,78 +98,8 @@ namespace Supercell.Magic.Logic.Avatar
 		private LogicLong m_challengeId;
 		private LogicLong m_newWarLootDate;
 
-		private int i_allianceUnitTroopVisitCapacity;
-		private int i_allianceUnitSpellVisitCapacity;
-		private int i_allianceUnitSiegeMachineVisitCapacity;
-		private int i_allianceBadgeInfo;
-		private int i_leagueType;
-		private int i_redPackageState;
-
-		private bool b_nameSetByUser;
-		private bool b_allianceChatFilterEnabled;
-
 		private LogicAvatarAllianceRole m_allianceRole;
-		private int i_allianceExpLevel;
-		private int i_prestigeScore;
-		private int i_duelPrestigeScore;
-		private int i_expLevel;
-		private int i_expPoints;
-		private int i_diamonds;
-		private int i_freeDiamonds;
-		private int i_cumulativePurchasedDiamonds;
-		private int i_score;
-		private int i_duelScore;
-		private int i_personalWarPreference;
-		private int i_attackRating;
-		private int i_attackKFactor;
-		private int i_attackWinCount;
-		private int i_attackLoseCount;
-		private int i_defenseWinCount;
-		private int i_defenseLoseCount;
-		private int i_bestHvAttackStars;
-		private int i_bestHvAttackDestructionPercentage;
-		private int i_nameChangeState;
-		private int i_currentAttackCountSinceShield;
-		private int i_currentDefenseCountSinceShield;
-		private int i_duelWinCount;
-		private int i_duelLoseCount;
-		private int i_duelDrawCount;
-		private int i_challengeState;
-		private int i_matchmakingType;
 
-		private string s_facebookId;
-		private string s_allianceName;
-		private string s_name;
-
-		private int i_builderBaseAttackCount;
-		private int i_builderBaseDefenseCount;
-		private int i_newWarLootGold;
-		private int i_newWarLootElixir;
-		private int i_newWarLootDarkElixir;
-		private int i_newWarLootCommonOre;
-		private int i_newWarLootRareOre;
-		private int i_newWarLootEpicOre;
-		private int i_newArrangedWarType;
-		private int i_estimatedBirthDate;
-		private int i_availableInRecruitRecommenderEndTime;
-		private int i_openIdType;
-		private int i_totalSpend;
-		private int i_totalSpendScid;
-		private int i_appStore;
-		private int i_capitalReputation;
-		private int i_capitalReputationLevel;
-		private int i_capitalResources;
-		private int i_lockedEventId;
-		private bool b_restricted;
-		private bool b_availableForRecruitment;
-		private bool b_leased;
-		private bool b_isEventBonusUnitsAdded;
-		private bool b_showOnlyRelevantTroopRequests;
-		private bool b_randomSkinsModeEnabled;
-		private bool b_showLastRaidSeasonResultsScreen;
-		private string s_createCountry;
-		private string s_pricingCountry;
-		private string s_openId;
 		private LogicLong m_accountId;
 		private LogicLong m_lockedAllianceId;
 		private long m_bestHvAttackTimestamp;
@@ -202,170 +205,134 @@ namespace Supercell.Magic.Logic.Avatar
 			return defaultAvatar;
 		}
 
-		public override bool IsClientAvatar()
-		{
-			return true;
-		}
+		public override bool IsClientAvatar() =>
+			true;
 
-		public override LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public override LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public override string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public override string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public override LogicAvatarAllianceRole GetAllianceRole()
-		{
-			return m_allianceRole;
-		}
+		public override LogicAvatarAllianceRole GetAllianceRole() =>
+			m_allianceRole;
 
 		public void SetAllianceRole(LogicAvatarAllianceRole value)
 		{
 			m_allianceRole = value;
 		}
 
-		public override int GetAllianceBadgeInfo()
-		{
-			return i_allianceBadgeInfo;
-		}
+		public override int GetAllianceBadgeInfo() =>
+			i_allianceBadgeInfo;
 
 		public void SetAllianceBadgeInfo(int value)
 		{
 			i_allianceBadgeInfo = value;
 		}
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
 		public void SetAllianceExpLevel(int value)
 		{
 			i_allianceExpLevel = value;
 		}
 
-		public int GetPersonalWarPreference()
-		{
-			return i_personalWarPreference;
-		}
+		public int GetPersonalWarPreference() =>
+			i_personalWarPreference;
 
 		public void SetPersonalWarPreference(int preference)
 		{
 			i_personalWarPreference = preference;
 		}
 
-		public override bool IsInAlliance()
-		{
-			return m_allianceId != null;
-		}
+		public override bool IsInAlliance() =>
+			m_allianceId != null;
 
-		public override int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public override int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int expLevel)
 		{
 			i_expLevel = expLevel;
 		}
 
-		public int GetExpPoints()
-		{
-			return i_expPoints;
-		}
+		public int GetExpPoints() =>
+			i_expPoints;
 
 		public void SetExpPoints(int expPoints)
 		{
 			i_expPoints = expPoints;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetId() =>
+			m_avatarId;
 
 		public void SetId(LogicLong id)
 		{
 			m_avatarId = id;
 		}
 
-		public LogicLong GetCurrentHomeId()
-		{
-			return m_currentHomeId;
-		}
+		public LogicLong GetCurrentHomeId() =>
+			m_currentHomeId;
 
 		public void SetCurrentHomeId(LogicLong id)
 		{
 			m_currentHomeId = id;
 		}
 
-		public bool GetNameSetByUser()
-		{
-			return b_nameSetByUser;
-		}
+		public bool GetNameSetByUser() =>
+			b_nameSetByUser;
 
 		public void SetNameSetByUser(bool set)
 		{
 			b_nameSetByUser = set;
 		}
 
-		public int GetNameChangeState()
-		{
-			return i_nameChangeState;
-		}
+		public int GetNameChangeState() =>
+			i_nameChangeState;
 
 		public void SetNameChangeState(int state)
 		{
 			i_nameChangeState = state;
 		}
 
-		public override string GetName()
-		{
-			return s_name;
-		}
+		public override string GetName() =>
+			s_name;
 
 		public void SetName(string name)
 		{
 			s_name = name;
 		}
 
-		public bool IsRandomSkinsModeEnabled()
-		{
-			return b_randomSkinsModeEnabled;
-		}
+		public bool IsRandomSkinsModeEnabled() =>
+			b_randomSkinsModeEnabled;
 
 		public void SetRandomSkinsModeEnabled(bool enabled)
 		{
 			b_randomSkinsModeEnabled = enabled;
 		}
 
-		public string GetFacebookId()
-		{
-			return s_facebookId;
-		}
+		public string GetFacebookId() =>
+			s_facebookId;
 
 		public void SetFacebookId(string facebookId)
 		{
 			s_facebookId = facebookId;
 		}
 
-		public bool GetAllianceChatFilterEnabled()
-		{
-			return b_allianceChatFilterEnabled;
-		}
+		public bool GetAllianceChatFilterEnabled() =>
+			b_allianceChatFilterEnabled;
 
 		public void SetAllianceChatFilterEnabled(bool enabled)
 		{
@@ -445,10 +412,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return missingResources.Size() == 0;
 		}
 
-		public int GetDiamonds()
-		{
-			return i_diamonds;
-		}
+		public int GetDiamonds() =>
+			i_diamonds;
 
 		public void SetDiamonds(int count)
 		{
@@ -465,10 +430,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetFreeDiamonds()
-		{
-			return i_freeDiamonds;
-		}
+		public int GetFreeDiamonds() =>
+			i_freeDiamonds;
 
 		public void SetFreeDiamonds(int count)
 		{
@@ -480,130 +443,102 @@ namespace Supercell.Magic.Logic.Avatar
 			i_cumulativePurchasedDiamonds += count;
 		}
 
-		public int GetCumulativePurchasedDiamonds()
-		{
-			return i_cumulativePurchasedDiamonds;
-		}
+		public int GetCumulativePurchasedDiamonds() =>
+			i_cumulativePurchasedDiamonds;
 
-		public int GetLeagueType()
-		{
-			return LogicMath.Clamp(i_leagueType, 0, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
-		}
+		public int GetLeagueType() =>
+			LogicMath.Clamp(i_leagueType, 0, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
 
 		public void SetLeagueType(int value)
 		{
 			i_leagueType = value;
 		}
 
-		public int GetAttackWinCount()
-		{
-			return i_attackWinCount;
-		}
+		public int GetAttackWinCount() =>
+			i_attackWinCount;
 
 		public void SetAttackWinCount(int value)
 		{
 			i_attackWinCount = value;
 		}
 
-		public int GetAttackLoseCount()
-		{
-			return i_attackLoseCount;
-		}
+		public int GetAttackLoseCount() =>
+			i_attackLoseCount;
 
 		public void SetAttackLoseCount(int value)
 		{
 			i_attackLoseCount = value;
 		}
 
-		public int GetDefenseWinCount()
-		{
-			return i_defenseWinCount;
-		}
+		public int GetDefenseWinCount() =>
+			i_defenseWinCount;
 
 		public void SetDefenseWinCount(int value)
 		{
 			i_defenseWinCount = value;
 		}
 
-		public int GetDefenseLoseCount()
-		{
-			return i_defenseLoseCount;
-		}
+		public int GetDefenseLoseCount() =>
+			i_defenseLoseCount;
 
 		public void SetDefenseLoseCount(int value)
 		{
 			i_defenseLoseCount = value;
 		}
 
-		public int GetDuelWinCount()
-		{
-			return i_duelWinCount;
-		}
+		public int GetDuelWinCount() =>
+			i_duelWinCount;
 
 		public void SetDuelWinCount(int value)
 		{
 			i_duelWinCount = value;
 		}
 
-		public int GetDuelLoseCount()
-		{
-			return i_duelLoseCount;
-		}
+		public int GetDuelLoseCount() =>
+			i_duelLoseCount;
 
 		public void SetDuelLoseCount(int value)
 		{
 			i_duelLoseCount = value;
 		}
 
-		public int GetDuelDrawCount()
-		{
-			return i_duelDrawCount;
-		}
+		public int GetDuelDrawCount() =>
+			i_duelDrawCount;
 
 		public void SetDuelDrawCount(int value)
 		{
 			i_duelDrawCount = value;
 		}
 
-		public LogicLong GetLeagueInstanceId()
-		{
-			return m_leagueInstanceId;
-		}
+		public LogicLong GetLeagueInstanceId() =>
+			m_leagueInstanceId;
 
 		public void SetLeagueInstanceId(LogicLong id)
 		{
 			m_leagueInstanceId = id;
 		}
 
-		public int GetCurrentAttackCountSinceShield()
-		{
-			return i_currentAttackCountSinceShield;
-		}
+		public int GetCurrentAttackCountSinceShield() =>
+			i_currentAttackCountSinceShield;
 
 		public void SetCurrentAttackCountSinceShield(int value)
 		{
 			i_currentAttackCountSinceShield = value;
 		}
 
-		public int GetCurrentDefenseCountSinceShield()
-		{
-			return i_currentDefenseCountSinceShield;
-		}
+		public int GetCurrentDefenseCountSinceShield() =>
+			i_currentDefenseCountSinceShield;
 
 		public void SetCurrentDefenseCountSinceShield(int value)
 		{
 			i_currentDefenseCountSinceShield = value;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
-		public int GetBuilderBaseTrophies()
-		{
-			return i_duelScore;
-		}
+		public int GetBuilderBaseTrophies() =>
+			i_duelScore;
 
 		public void SetBuilderBaseTrophies(int score)
 		{
@@ -615,40 +550,32 @@ namespace Supercell.Magic.Logic.Avatar
 			i_score = value;
 		}
 
-		public int GetPrestigeScore()
-		{
-			return i_prestigeScore;
-		}
+		public int GetPrestigeScore() =>
+			i_prestigeScore;
 
 		public void SetPrestigeScore(int value)
 		{
 			i_prestigeScore = value;
 		}
 
-		public int GetDuelPrestigeScore()
-		{
-			return i_duelPrestigeScore;
-		}
+		public int GetDuelPrestigeScore() =>
+			i_duelPrestigeScore;
 
 		public void SetDuelPrestigeScore(int value)
 		{
 			i_duelPrestigeScore = value;
 		}
 
-		public int GetChallengeState()
-		{
-			return i_challengeState;
-		}
+		public int GetChallengeState() =>
+			i_challengeState;
 
 		public void SetChallengeState(int value)
 		{
 			i_challengeState = value;
 		}
 
-		public LogicLong GetChallengeId()
-		{
-			return m_challengeId;
-		}
+		public LogicLong GetChallengeId() =>
+			m_challengeId;
 
 		public void SetChallengeId(LogicLong value)
 		{
@@ -1095,30 +1022,22 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetStarBonusStarCount()
-		{
-			return GetVariableByName("StarBonusCounter");
-		}
+		public int GetStarBonusStarCount() =>
+			GetVariableByName("StarBonusCounter");
 
-		public int GetBuilderBaseStarBonusProgress()
-		{
-			return GetVariableByName("LootLimitWinCount");
-		}
+		public int GetBuilderBaseStarBonusProgress() =>
+			GetVariableByName("LootLimitWinCount");
 
 		public void SetStarBonusStarCount(int count)
 		{
 			SetVariableByName("StarBonusCounter", count);
 		}
 
-		public bool IsStarBonusCooldownActive()
-		{
-			return GetVariableByName("StarBonusCooldown") == 1;
-		}
+		public bool IsStarBonusCooldownActive() =>
+			GetVariableByName("StarBonusCooldown") == 1;
 
-		public bool IsBuilderBaseStarBonusCooldownActive()
-		{
-			return GetVariableByName("LootLimitCooldown") == 1;
-		}
+		public bool IsBuilderBaseStarBonusCooldownActive() =>
+			GetVariableByName("LootLimitCooldown") == 1;
 
 		/// <summary>The seconds between two requests, shortened by the season pass.</summary>
 		public int GetAllianceTroopRequestCooldown()
@@ -1203,20 +1122,14 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetAllianceUnitTroopVisitCapacity()
-		{
-			return i_allianceUnitTroopVisitCapacity;
-		}
+		public int GetAllianceUnitTroopVisitCapacity() =>
+			i_allianceUnitTroopVisitCapacity;
 
-		public int GetAllianceUnitSpellVisitCapacity()
-		{
-			return i_allianceUnitSpellVisitCapacity;
-		}
+		public int GetAllianceUnitSpellVisitCapacity() =>
+			i_allianceUnitSpellVisitCapacity;
 
-		public int GetAllianceUnitDeploymentMethod()
-		{
-			return GetVariableByName("AllianceUnitDeploymentMethod");
-		}
+		public int GetAllianceUnitDeploymentMethod() =>
+			GetVariableByName("AllianceUnitDeploymentMethod");
 
 		public void SetAllianceUnitDeploymentMethod(int method, int siegeIndex)
 		{
@@ -1224,45 +1137,33 @@ namespace Supercell.Magic.Logic.Avatar
 			SetVariableByName("SelectedSiegeMachineIndex", siegeIndex);
 		}
 
-		public int GetSelectedCCSiegeIndex()
-		{
-			return GetVariableByName("SelectedSiegeMachineIndex");
-		}
+		public int GetSelectedCCSiegeIndex() =>
+			GetVariableByName("SelectedSiegeMachineIndex");
 
-		public int GetHardModeSelectedFC()
-		{
-			return GetVariableByName("HardModeSelectedFC");
-		}
+		public int GetHardModeSelectedFC() =>
+			GetVariableByName("HardModeSelectedFC");
 
 		public void SetHardModeSelectedFC(int value)
 		{
 			SetVariableByName("HardModeSelectedFC", value);
 		}
 
-		public int GetRejectedClanInviteCount()
-		{
-			return GetVariableByName("RejectClanInviteCounter");
-		}
+		public int GetRejectedClanInviteCount() =>
+			GetVariableByName("RejectClanInviteCounter");
 
 		public void SetRejectedClanInviteCount(int count)
 		{
 			SetVariableByName("RejectClanInviteCounter", count);
 		}
 
-		public int GetTroopTrainingBoostPct()
-		{
-			return GetVariableByName("PassPerkTroopTrainingBoost") + GetVariableByName("ProgressTrackEventTroopTrainingBoost");
-		}
+		public int GetTroopTrainingBoostPct() =>
+			GetVariableByName("PassPerkTroopTrainingBoost") + GetVariableByName("ProgressTrackEventTroopTrainingBoost");
 
-		public LogicLong GetCapitalRaidAllianceId()
-		{
-			return new LogicLong(GetVariableByName("CapitalRaidAllianceIdHigh"), GetVariableByName("CapitalRaidAllianceIdLow"));
-		}
+		public LogicLong GetCapitalRaidAllianceId() =>
+			new LogicLong(GetVariableByName("CapitalRaidAllianceIdHigh"), GetVariableByName("CapitalRaidAllianceIdLow"));
 
-		public int GetCapitalRaidCalendarEventId()
-		{
-			return GetVariableByName("CapitalRaidCalendarEventId");
-		}
+		public int GetCapitalRaidCalendarEventId() =>
+			GetVariableByName("CapitalRaidCalendarEventId");
 
 		public void MarkCapitalRaidAsSeen(LogicLong raidId)
 		{
@@ -1356,20 +1257,14 @@ namespace Supercell.Magic.Logic.Avatar
 			b_isEventBonusUnitsAdded = false;
 		}
 
-		public bool HasBoughtRedPackageThisYear()
-		{
-			return (i_redPackageState & 0x10) != 0;
-		}
+		public bool HasBoughtRedPackageThisYear() =>
+			(i_redPackageState & 0x10) != 0;
 
-		public bool IsAllianceLeader()
-		{
-			return IsInAlliance() && m_allianceRole == LogicAvatarAllianceRole.LEADER;
-		}
+		public bool IsAllianceLeader() =>
+			IsInAlliance() && m_allianceRole == LogicAvatarAllianceRole.LEADER;
 
-		public bool CanEditCapitalLayouts()
-		{
-			return m_allianceRole == LogicAvatarAllianceRole.LEADER || m_allianceRole == LogicAvatarAllianceRole.CO_LEADER;
-		}
+		public bool CanEditCapitalLayouts() =>
+			m_allianceRole == LogicAvatarAllianceRole.LEADER || m_allianceRole == LogicAvatarAllianceRole.CO_LEADER;
 
 		public bool CanPlayCapital()
 		{
@@ -1379,40 +1274,24 @@ namespace Supercell.Magic.Logic.Avatar
 				   m_townHallLevel >= globals.GetMinTownHallLevelForCapital();
 		}
 
-		public bool HasNewbieProtection()
-		{
-			return m_townHallLevel <= LogicDataTables.GetGlobals().GetNewbieProtectionLevel();
-		}
+		public bool HasNewbieProtection() =>
+			m_townHallLevel <= LogicDataTables.GetGlobals().GetNewbieProtectionLevel();
 
-		public bool HasFinishedAgeCheck()
-		{
-			return LogicMissionData.IsAnyCompleted(this, 25);
-		}
+		public bool HasFinishedAgeCheck() =>
+			LogicMissionData.IsAnyCompleted(this, 25);
 
-		public int GetMaxTroopDonationCount()
-		{
-			return IsInAlliance() && i_allianceExpLevel >= 1
-				? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetTroopDonationLimit()
-				: LogicDataTables.GetGlobals().GetMaxTroopDonationCount();
-		}
+		public int GetMaxTroopDonationCount() =>
+			IsInAlliance() && i_allianceExpLevel >= 1 ? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetTroopDonationLimit() : LogicDataTables.GetGlobals().GetMaxTroopDonationCount();
 
-		public int GetMaxSpellDonationCount()
-		{
-			return IsInAlliance() && i_allianceExpLevel >= 1
-				? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetSpellDonationLimit()
-				: LogicDataTables.GetGlobals().GetMaxSpellDonationCount();
-		}
+		public int GetMaxSpellDonationCount() =>
+			IsInAlliance() && i_allianceExpLevel >= 1 ? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetSpellDonationLimit() : LogicDataTables.GetGlobals().GetMaxSpellDonationCount();
 
 		/// <summary>The stars that fill the builder base star bonus in the player's league.</summary>
-		public int GetBuilderBaseStarBonusLimit()
-		{
-			return LogicGamePlayUtil.GetLeagueVillage2(i_duelScore).GetStarBonusNumStars();
-		}
+		public int GetBuilderBaseStarBonusLimit() =>
+			LogicGamePlayUtil.GetLeagueVillage2(i_duelScore).GetStarBonusNumStars();
 
-		public override bool GetHasUnlockedStarBonus()
-		{
-			return LogicDataTables.GetGlobals().UseStarBonus() && GetLeagueTypeData().IsUseStarBonus() && m_allianceCastleLevel >= 0;
-		}
+		public override bool GetHasUnlockedStarBonus() =>
+			LogicDataTables.GetGlobals().UseStarBonus() && GetLeagueTypeData().IsUseStarBonus() && m_allianceCastleLevel >= 0;
 
 		/// <summary>The price group of the player's country; 100 for an unknown one.</summary>
 		public int GetStoreGroup()
@@ -1432,10 +1311,8 @@ namespace Supercell.Magic.Logic.Avatar
 			return 100;
 		}
 
-		public bool GetDeployStepEnable(LogicNpcData data)
-		{
-			return GetDeployStepDisable(data) == 0;
-		}
+		public bool GetDeployStepEnable(LogicNpcData data) =>
+			GetDeployStepDisable(data) == 0;
 
 		public void SetDeployStepEnable(LogicNpcData data, bool enabled)
 		{
@@ -1497,20 +1374,14 @@ namespace Supercell.Magic.Logic.Avatar
 			m_maxArmyTimer.Start(secs, 0);
 		}
 
-		public int GetMaxArmyRemainingSeconds()
-		{
-			return m_maxArmyTimer.GetSecondsRemaining();
-		}
+		public int GetMaxArmyRemainingSeconds() =>
+			m_maxArmyTimer.GetSecondsRemaining();
 
-		public int GetMaxArmyRemainingPausedSeconds()
-		{
-			return m_maxArmyTimer.GetPausedSecondsRemaining();
-		}
+		public int GetMaxArmyRemainingPausedSeconds() =>
+			m_maxArmyTimer.GetPausedSecondsRemaining();
 
-		public bool IsMaxArmyBoostPaused()
-		{
-			return m_maxArmyTimer.IsPaused();
-		}
+		public bool IsMaxArmyBoostPaused() =>
+			m_maxArmyTimer.IsPaused();
 
 		public void PauseMaxArmyTimer()
 		{
@@ -1549,20 +1420,14 @@ namespace Supercell.Magic.Logic.Avatar
 			m_heroPotionTimer.Start(secs, 0);
 		}
 
-		public int GetHeroPotionRemainingSeconds()
-		{
-			return m_heroPotionTimer.GetSecondsRemaining();
-		}
+		public int GetHeroPotionRemainingSeconds() =>
+			m_heroPotionTimer.GetSecondsRemaining();
 
-		public int GetHeroPotionRemainingPausedSeconds()
-		{
-			return m_heroPotionTimer.GetPausedSecondsRemaining();
-		}
+		public int GetHeroPotionRemainingPausedSeconds() =>
+			m_heroPotionTimer.GetPausedSecondsRemaining();
 
-		public bool IsHeroPotionBoostPaused()
-		{
-			return m_heroPotionTimer.IsPaused();
-		}
+		public bool IsHeroPotionBoostPaused() =>
+			m_heroPotionTimer.IsPaused();
 
 		public void PauseHeroPotionTimer()
 		{
@@ -1601,10 +1466,8 @@ namespace Supercell.Magic.Logic.Avatar
 			m_starBonusMultiplierTimer.Start(secs, 0);
 		}
 
-		public int GetStarBonusMultiplierSeconds()
-		{
-			return m_starBonusMultiplierTimer.GetSecondsRemaining();
-		}
+		public int GetStarBonusMultiplierSeconds() =>
+			m_starBonusMultiplierTimer.GetSecondsRemaining();
 
 		public void FastForwardStarBonusMultiplierTimerSeconds(int secs, int timestamp)
 		{
@@ -1632,36 +1495,24 @@ namespace Supercell.Magic.Logic.Avatar
 			m_banInformation.RevokeBan(id);
 		}
 
-		public bool IsChatMuted()
-		{
-			return m_banInformation.IsChatMuted(m_level.GetGameMode().GetCurrentTime());
-		}
+		public bool IsChatMuted() =>
+			m_banInformation.IsChatMuted(m_level.GetGameMode().GetCurrentTime());
 
-		public bool IsAllianceModificationDisabled()
-		{
-			return m_banInformation.IsAllianceModificationDisabled(m_level.GetGameMode().GetCurrentTime());
-		}
+		public bool IsAllianceModificationDisabled() =>
+			m_banInformation.IsAllianceModificationDisabled(m_level.GetGameMode().GetCurrentTime());
 
-		public bool IsNameChangeDisabled()
-		{
-			return m_banInformation.IsAllianceModificationDisabled(m_level.GetGameMode().GetCurrentTime());
-		}
+		public bool IsNameChangeDisabled() =>
+			m_banInformation.IsAllianceModificationDisabled(m_level.GetGameMode().GetCurrentTime());
 
 		/// <param name="timestamp">0 for the current time.</param>
-		public int GetAntiSpamCooldownLeft(int variableId, int timestamp)
-		{
-			return GetVariableById(variableId) - (timestamp != 0 ? timestamp : m_level.GetGameMode().GetCurrentTime());
-		}
+		public int GetAntiSpamCooldownLeft(int variableId, int timestamp) =>
+			GetVariableById(variableId) - (timestamp != 0 ? timestamp : m_level.GetGameMode().GetCurrentTime());
 
-		public bool IsPVPOnAntiSpamCooldown()
-		{
-			return GetVariableByName("BattleCooldownPVPTimestampSeconds") > m_level.GetGameMode().GetCurrentTime();
-		}
+		public bool IsPVPOnAntiSpamCooldown() =>
+			GetVariableByName("BattleCooldownPVPTimestampSeconds") > m_level.GetGameMode().GetCurrentTime();
 
-		public bool IsBuilderBaseOnAntiSpamCooldown()
-		{
-			return GetVariableByName("BattleCooldownBBTimestampSeconds") > m_level.GetGameMode().GetCurrentTime();
-		}
+		public bool IsBuilderBaseOnAntiSpamCooldown() =>
+			GetVariableByName("BattleCooldownBBTimestampSeconds") > m_level.GetGameMode().GetCurrentTime();
 
 		/// <summary>2 season result, 1 promoted, -1 demoted, 100 first league, -100 league shuffle, 0 nothing to show.</summary>
 		public int GetPendingLeagueNotification(LogicLevel level)
@@ -1800,10 +1651,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public bool IsBuilderBaseStarBonusEnabled()
-		{
-			return !IsBuilderBaseStarBonusCooldownActive() && !m_level.GetMissionManager().IsTutorialV2Active();
-		}
+		public bool IsBuilderBaseStarBonusEnabled() =>
+			!IsBuilderBaseStarBonusCooldownActive() && !m_level.GetMissionManager().IsTutorialV2Active();
 
 		public bool BuilderBaseStarBonusDisableCooldown()
 		{
@@ -1860,385 +1709,307 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 
 		/// <summary>The seconds since the friend list was last open.</summary>
-		public int GetFriendsListLastOpenedTime()
-		{
-			return m_level.GetGameMode().GetStartTime() + m_level.GetLogicTime().GetTotalMS() / 1000 - GetVariableByName("FriendListLastOpened");
-		}
+		public int GetFriendsListLastOpenedTime() =>
+			m_level.GetGameMode().GetStartTime() + m_level.GetLogicTime().GetTotalMS() / 1000 - GetVariableByName("FriendListLastOpened");
 
 		public void SetFriendListOpenedTime()
 		{
 			SetVariableByName("FriendListLastOpened", m_level.GetGameMode().GetStartTime() + m_level.GetLogicTime().GetTotalMS() / 1000);
 		}
 
-		public int GetMatchmakingType()
-		{
-			return i_matchmakingType;
-		}
+		public int GetMatchmakingType() =>
+			i_matchmakingType;
 
 		public void SetMatchmakingType(int value)
 		{
 			i_matchmakingType = value;
 		}
 
-		public int GetBuilderBaseAttackCount()
-		{
-			return i_builderBaseAttackCount;
-		}
+		public int GetBuilderBaseAttackCount() =>
+			i_builderBaseAttackCount;
 
 		public void SetBuilderBaseAttackCount(int value)
 		{
 			i_builderBaseAttackCount = value;
 		}
 
-		public int GetBuilderBaseDefenseCount()
-		{
-			return i_builderBaseDefenseCount;
-		}
+		public int GetBuilderBaseDefenseCount() =>
+			i_builderBaseDefenseCount;
 
 		public void SetBuilderBaseDefenseCount(int value)
 		{
 			i_builderBaseDefenseCount = value;
 		}
 
-		public int GetNewWarLootGold()
-		{
-			return i_newWarLootGold;
-		}
+		public int GetNewWarLootGold() =>
+			i_newWarLootGold;
 
 		public void SetNewWarLootGold(int value)
 		{
 			i_newWarLootGold = value;
 		}
 
-		public int GetNewWarLootElixir()
-		{
-			return i_newWarLootElixir;
-		}
+		public int GetNewWarLootElixir() =>
+			i_newWarLootElixir;
 
 		public void SetNewWarLootElixir(int value)
 		{
 			i_newWarLootElixir = value;
 		}
 
-		public int GetNewWarLootDarkElixir()
-		{
-			return i_newWarLootDarkElixir;
-		}
+		public int GetNewWarLootDarkElixir() =>
+			i_newWarLootDarkElixir;
 
 		public void SetNewWarLootDarkElixir(int value)
 		{
 			i_newWarLootDarkElixir = value;
 		}
 
-		public int GetNewWarLootCommonOre()
-		{
-			return i_newWarLootCommonOre;
-		}
+		public int GetNewWarLootCommonOre() =>
+			i_newWarLootCommonOre;
 
 		public void SetNewWarLootCommonOre(int value)
 		{
 			i_newWarLootCommonOre = value;
 		}
 
-		public int GetNewWarLootRareOre()
-		{
-			return i_newWarLootRareOre;
-		}
+		public int GetNewWarLootRareOre() =>
+			i_newWarLootRareOre;
 
 		public void SetNewWarLootRareOre(int value)
 		{
 			i_newWarLootRareOre = value;
 		}
 
-		public int GetNewWarLootEpicOre()
-		{
-			return i_newWarLootEpicOre;
-		}
+		public int GetNewWarLootEpicOre() =>
+			i_newWarLootEpicOre;
 
 		public void SetNewWarLootEpicOre(int value)
 		{
 			i_newWarLootEpicOre = value;
 		}
 
-		public int GetNewArrangedWarType()
-		{
-			return i_newArrangedWarType;
-		}
+		public int GetNewArrangedWarType() =>
+			i_newArrangedWarType;
 
 		public void SetNewArrangedWarType(int value)
 		{
 			i_newArrangedWarType = value;
 		}
 
-		public int GetEstimatedBirthDate()
-		{
-			return i_estimatedBirthDate;
-		}
+		public int GetEstimatedBirthDate() =>
+			i_estimatedBirthDate;
 
 		public void SetEstimatedBirthDate(int value)
 		{
 			i_estimatedBirthDate = value;
 		}
 
-		public int GetAvailableInRecruitRecommenderEndTime()
-		{
-			return i_availableInRecruitRecommenderEndTime;
-		}
+		public int GetAvailableInRecruitRecommenderEndTime() =>
+			i_availableInRecruitRecommenderEndTime;
 
 		public void SetAvailableInRecruitRecommenderEndTime(int value)
 		{
 			i_availableInRecruitRecommenderEndTime = value;
 		}
 
-		public int GetOpenIdType()
-		{
-			return i_openIdType;
-		}
+		public int GetOpenIdType() =>
+			i_openIdType;
 
 		public void SetOpenIdType(int value)
 		{
 			i_openIdType = value;
 		}
 
-		public int GetTotalSpend()
-		{
-			return i_totalSpend;
-		}
+		public int GetTotalSpend() =>
+			i_totalSpend;
 
 		public void SetTotalSpend(int value)
 		{
 			i_totalSpend = value;
 		}
 
-		public int GetTotalSpendScid()
-		{
-			return i_totalSpendScid;
-		}
+		public int GetTotalSpendScid() =>
+			i_totalSpendScid;
 
 		public void SetTotalSpendScid(int value)
 		{
 			i_totalSpendScid = value;
 		}
 
-		public int GetAppStore()
-		{
-			return i_appStore;
-		}
+		public int GetAppStore() =>
+			i_appStore;
 
 		public void SetAppStore(int value)
 		{
 			i_appStore = value;
 		}
 
-		public int GetCapitalReputation()
-		{
-			return i_capitalReputation;
-		}
+		public int GetCapitalReputation() =>
+			i_capitalReputation;
 
 		public void SetCapitalReputation(int value)
 		{
 			i_capitalReputation = value;
 		}
 
-		public override int GetCapitalReputationLevel()
-		{
-			return i_capitalReputationLevel;
-		}
+		public override int GetCapitalReputationLevel() =>
+			i_capitalReputationLevel;
 
 		public void SetCapitalReputationLevel(int value)
 		{
 			i_capitalReputationLevel = value;
 		}
 
-		public int GetCapitalResources()
-		{
-			return i_capitalResources;
-		}
+		public int GetCapitalResources() =>
+			i_capitalResources;
 
 		public void SetCapitalResources(int value)
 		{
 			i_capitalResources = value;
 		}
 
-		public int GetLockedEventId()
-		{
-			return i_lockedEventId;
-		}
+		public int GetLockedEventId() =>
+			i_lockedEventId;
 
 		public void SetLockedEventId(int value)
 		{
 			i_lockedEventId = value;
 		}
 
-		public bool GetRestricted()
-		{
-			return b_restricted;
-		}
+		public bool GetRestricted() =>
+			b_restricted;
 
 		public void SetRestricted(bool value)
 		{
 			b_restricted = value;
 		}
 
-		public bool GetAvailableForRecruitment()
-		{
-			return b_availableForRecruitment;
-		}
+		public bool GetAvailableForRecruitment() =>
+			b_availableForRecruitment;
 
 		public void SetAvailableForRecruitment(bool value)
 		{
 			b_availableForRecruitment = value;
 		}
 
-		public bool GetLeased()
-		{
-			return b_leased;
-		}
+		public bool GetLeased() =>
+			b_leased;
 
 		public void SetLeased(bool value)
 		{
 			b_leased = value;
 		}
 
-		public bool GetIsEventBonusUnitsAdded()
-		{
-			return b_isEventBonusUnitsAdded;
-		}
+		public bool GetIsEventBonusUnitsAdded() =>
+			b_isEventBonusUnitsAdded;
 
 		public void SetIsEventBonusUnitsAdded(bool value)
 		{
 			b_isEventBonusUnitsAdded = value;
 		}
 
-		public string GetCreateCountry()
-		{
-			return s_createCountry;
-		}
+		public string GetCreateCountry() =>
+			s_createCountry;
 
 		public void SetCreateCountry(string value)
 		{
 			s_createCountry = value;
 		}
 
-		public string GetPricingCountry()
-		{
-			return s_pricingCountry;
-		}
+		public string GetPricingCountry() =>
+			s_pricingCountry;
 
 		public void SetPricingCountry(string value)
 		{
 			s_pricingCountry = value;
 		}
 
-		public string GetOpenId()
-		{
-			return s_openId;
-		}
+		public string GetOpenId() =>
+			s_openId;
 
 		public void SetOpenId(string value)
 		{
 			s_openId = value;
 		}
 
-		public LogicLong GetAccountId()
-		{
-			return m_accountId;
-		}
+		public LogicLong GetAccountId() =>
+			m_accountId;
 
 		public void SetAccountId(LogicLong value)
 		{
 			m_accountId = value;
 		}
 
-		public LogicLong GetLockedAllianceId()
-		{
-			return m_lockedAllianceId;
-		}
+		public LogicLong GetLockedAllianceId() =>
+			m_lockedAllianceId;
 
 		public void SetLockedAllianceId(LogicLong value)
 		{
 			m_lockedAllianceId = value;
 		}
 
-		public int GetBestHvAttackDestructionPercentage()
-		{
-			return i_bestHvAttackDestructionPercentage;
-		}
+		public int GetBestHvAttackDestructionPercentage() =>
+			i_bestHvAttackDestructionPercentage;
 
 		public void SetBestHvAttackDestructionPercentage(int value)
 		{
 			i_bestHvAttackDestructionPercentage = value;
 		}
 
-		public long GetBestHvAttackTimestamp()
-		{
-			return m_bestHvAttackTimestamp;
-		}
+		public long GetBestHvAttackTimestamp() =>
+			m_bestHvAttackTimestamp;
 
 		public void SetBestHvAttackTimestamp(long value)
 		{
 			m_bestHvAttackTimestamp = value;
 		}
 
-		public LogicArrayList<LogicData> GetPlayerTags()
-		{
-			return m_playerTags;
-		}
+		public LogicArrayList<LogicData> GetPlayerTags() =>
+			m_playerTags;
 
-		public LogicAvatarTournamentStats GetAvatarTournamentStats()
-		{
-			return m_avatarTournamentStats;
-		}
+		public LogicAvatarTournamentStats GetAvatarTournamentStats() =>
+			m_avatarTournamentStats;
 
 		public void SetAvatarTournamentStats(LogicAvatarTournamentStats value)
 		{
 			m_avatarTournamentStats = value;
 		}
 
-		public LogicAvatarTournamentStats GetAvatarDuelTournamentStats()
-		{
-			return m_avatarDuelTournamentStats;
-		}
+		public LogicAvatarTournamentStats GetAvatarDuelTournamentStats() =>
+			m_avatarDuelTournamentStats;
 
 		public void SetAvatarDuelTournamentStats(LogicAvatarTournamentStats value)
 		{
 			m_avatarDuelTournamentStats = value;
 		}
 
-		public LogicAvatarPrivacyPreferences GetPrivacyPreferences()
-		{
-			return m_privacyPreferences;
-		}
+		public LogicAvatarPrivacyPreferences GetPrivacyPreferences() =>
+			m_privacyPreferences;
 
 		public void SetPrivacyPreferences(LogicAvatarPrivacyPreferences value)
 		{
 			m_privacyPreferences = value;
 		}
 
-		public LogicAvatarPushNotificationSettings GetPushNotificationSettings()
-		{
-			return m_pushNotificationSettings;
-		}
+		public LogicAvatarPushNotificationSettings GetPushNotificationSettings() =>
+			m_pushNotificationSettings;
 
 		public void SetPushNotificationSettings(LogicAvatarPushNotificationSettings value)
 		{
 			m_pushNotificationSettings = value;
 		}
 
-		public LogicBanInfoContainer GetBanInformation()
-		{
-			return m_banInformation;
-		}
+		public LogicBanInfoContainer GetBanInformation() =>
+			m_banInformation;
 
 		public void SetBanInformation(LogicBanInfoContainer value)
 		{
 			m_banInformation = value;
 		}
 
-		public LogicBattlePassSeason GetReengagementChallengesSeason()
-		{
-			return m_reengagementChallengesSeason;
-		}
+		public LogicBattlePassSeason GetReengagementChallengesSeason() =>
+			m_reengagementChallengesSeason;
 
 		public void SetReengagementChallengesSeason(LogicBattlePassSeason value)
 		{
@@ -2246,12 +2017,8 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 
 		/// <summary>The stars of the map of a challenge are its progress. The other tasks of the calendar share one variable.</summary>
-		public int GetTaskEventProgress(LogicCalendarEvent calendarEvent)
-		{
-			return calendarEvent.GetCalendarEventType() == LogicCalendarEvent.EVENT_TYPE_TASK_NPC_CHALLENGE
-				? GetNpcStars(((LogicCalendarEventTaskNpcChallenge)calendarEvent).GetEventSlot())
-				: GetVariableById(28);
-		}
+		public int GetTaskEventProgress(LogicCalendarEvent calendarEvent) =>
+			calendarEvent.GetCalendarEventType() == LogicCalendarEvent.EVENT_TYPE_TASK_NPC_CHALLENGE ? GetNpcStars(((LogicCalendarEventTaskNpcChallenge)calendarEvent).GetEventSlot()) : GetVariableById(28);
 
 		public void SetTaskEventProgress(LogicCalendarEvent calendarEvent, int count)
 		{
@@ -2261,25 +2028,19 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public LogicTask GetAllianceGamesTask()
-		{
-			return m_allianceGamesTask;
-		}
+		public LogicTask GetAllianceGamesTask() =>
+			m_allianceGamesTask;
 
-		public LogicTaskProgress GetAllianceGamesTaskProgress()
-		{
-			return m_allianceGamesTaskProgress;
-		}
+		public LogicTaskProgress GetAllianceGamesTaskProgress() =>
+			m_allianceGamesTaskProgress;
 
 		public void SetAllianceGamesTaskProgress(LogicTaskProgress value)
 		{
 			m_allianceGamesTaskProgress = value;
 		}
 
-		public int GetAllianceUnitSiegeMachineVisitCapacity()
-		{
-			return i_allianceUnitSiegeMachineVisitCapacity;
-		}
+		public int GetAllianceUnitSiegeMachineVisitCapacity() =>
+			i_allianceUnitSiegeMachineVisitCapacity;
 
 		public void SetAllianceUnitSiegeMachineVisitCapacity(int value)
 		{
@@ -2306,10 +2067,8 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 		}
 
-		public int GetRedPackageState()
-		{
-			return i_redPackageState;
-		}
+		public int GetRedPackageState() =>
+			i_redPackageState;
 
 		public int GetNumberOfRedPackageBadges()
 		{

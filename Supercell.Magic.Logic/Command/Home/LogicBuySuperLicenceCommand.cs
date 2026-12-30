@@ -11,9 +11,11 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicBuySuperLicenceCommand : LogicCommand
 	{
 		private const int PAY_WITH_RESOURCE = 0;
+
 		private const int PAY_WITH_BOOSTER = 2;
 
 		private int i_payType;
+
 		private LogicSuperLicenceData m_licenceData;
 
 		public override void Decode(ByteStream stream)
@@ -32,10 +34,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_licenceData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_SUPER_LICENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_SUPER_LICENCE;
 
 		public override int Execute(LogicLevel level)
 		{

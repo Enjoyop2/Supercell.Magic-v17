@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_AVATAR_NAME_BY_USER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_AVATAR_NAME_BY_USER;
 
 		public override int Execute(LogicLevel level)
 		{

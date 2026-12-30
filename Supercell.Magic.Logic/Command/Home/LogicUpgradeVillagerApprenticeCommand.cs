@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_villagerApprenticeData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_VILLAGER_APPRENTICE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_VILLAGER_APPRENTICE;
 
 		public override void Destruct()
 		{

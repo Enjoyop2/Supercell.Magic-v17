@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicResourcePackData : LogicData
 	{
+		private int
+			i_capacityPercentage,
+			i_villageType;
+
 		private LogicResourceData m_resourceData;
-		private int i_capacityPercentage;
-		private int i_villageType;
 
 		public LogicResourcePackData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -29,20 +31,14 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicResourceData GetResourceData()
-		{
-			return m_resourceData;
-		}
+		public LogicResourceData GetResourceData() =>
+			m_resourceData;
 
-		public int GetCapacityPercentage()
-		{
-			return i_capacityPercentage;
-		}
+		public int GetCapacityPercentage() =>
+			i_capacityPercentage;
 
-		public bool GetAvailableFor(int villageType)
-		{
-			return i_villageType == villageType;
-		}
+		public bool GetAvailableFor(int villageType) =>
+			i_villageType == villageType;
 
 		public int GetResourceCount(LogicClientAvatar avatar)
 		{

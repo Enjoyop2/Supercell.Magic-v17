@@ -5,15 +5,16 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicSuperLicenceData : LogicData
 	{
+		private bool b_enabledByCalendar;
+
+		private int
+			i_minOriginalLevel,
+			i_duration,
+			i_resourceCost;
+
 		private LogicCombatItemData m_original;
 		private LogicCombatItemData m_replacement;
 		private LogicResourceData m_resource;
-
-		private int i_minOriginalLevel;
-		private int i_duration;
-		private int i_resourceCost;
-
-		private bool b_enabledByCalendar;
 
 		public LogicSuperLicenceData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -33,41 +34,27 @@ namespace Supercell.Magic.Logic.Data
 			b_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 		}
 
-		public LogicCombatItemData GetOriginal()
-		{
-			return m_original;
-		}
+		public LogicCombatItemData GetOriginal() =>
+			m_original;
 
-		public LogicCombatItemData GetReplacement()
-		{
-			return m_replacement;
-		}
+		public LogicCombatItemData GetReplacement() =>
+			m_replacement;
 
-		public int GetMinOriginalLevel()
-		{
-			return i_minOriginalLevel;
-		}
+		public int GetMinOriginalLevel() =>
+			i_minOriginalLevel;
 
 		/// <summary>How long the licence lasts, in seconds.</summary>
-		public int GetDuration()
-		{
-			return i_duration;
-		}
+		public int GetDuration() =>
+			i_duration;
 
-		public LogicResourceData GetResource()
-		{
-			return m_resource;
-		}
+		public LogicResourceData GetResource() =>
+			m_resource;
 
-		public int GetResourceCost()
-		{
-			return i_resourceCost;
-		}
+		public int GetResourceCost() =>
+			i_resourceCost;
 
-		public override bool IsEnableByCalendar()
-		{
-			return b_enabledByCalendar;
-		}
+		public override bool IsEnableByCalendar() =>
+			b_enabledByCalendar;
 
 		public bool IsEnabled(LogicCalendar calendar)
 		{

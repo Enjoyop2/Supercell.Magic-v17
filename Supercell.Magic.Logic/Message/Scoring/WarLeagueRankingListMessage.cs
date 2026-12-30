@@ -8,10 +8,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 24482;
 
+		private int
+			i_value152,
+			i_tournamentYear,
+			i_tournamentMonth;
+
 		private LogicArrayList<WarLeagueScoringEntry> m_warLeagueRankingList;
-		private int i_value152;
-		private int i_tournamentYear;
-		private int i_tournamentMonth;
 
 		public WarLeagueRankingListMessage() : base(0)
 		{

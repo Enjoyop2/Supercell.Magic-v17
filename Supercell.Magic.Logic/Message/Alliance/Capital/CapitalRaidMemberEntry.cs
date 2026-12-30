@@ -8,13 +8,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidMemberEntry (0x100d30898 / 0x100d30a24).</summary>
 	public sealed class CapitalRaidMemberEntry
 	{
-		private int i_value44;
+		private int
+			i_value44,
+			i_value32,
+			i_value36,
+			i_value40;
+
 		private string m_value16 = string.Empty;
+
 		private LogicLong m_value0;
 		private LogicArrayList<CapitalRaidAttackReplayEntry> m_value48;
-		private int i_value32;
-		private int i_value36;
-		private int i_value40;
 		private LogicLong m_value8;
 
 		public int GetValue44() => i_value44;

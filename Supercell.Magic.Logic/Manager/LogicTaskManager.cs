@@ -460,10 +460,8 @@ namespace Supercell.Magic.Logic.Manager
 			return task.GetTaskData().GetProgressType() == 2 ? count >= task.Quantity2 ? 1 : 0 : count;
 		}
 
-		private static bool IsUsed(LogicTask task, LogicArrayList<LogicDataSlot> units, LogicCombatItemData data)
-		{
-			return LogicDataSlot.GetCount(units, data) >= task.Quantity2;
-		}
+		private static bool IsUsed(LogicTask task, LogicArrayList<LogicDataSlot> units, LogicCombatItemData data) =>
+			LogicDataSlot.GetCount(units, data) >= task.Quantity2;
 
 		private static int GetHousingSpace(LogicArrayList<LogicDataSlot> units, int productionQueueType)
 		{
@@ -605,10 +603,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>A task without a building or unit accepts all of them, an upgrade task only those of its village.</summary>
-		private static bool IsAllowed(LogicTaskInfo taskInfo, LogicData data, LogicData param)
-		{
-			return (taskInfo.GetVillageType() == -1 || taskInfo.GetVillageType() == ((LogicGameObjectData)data).GetVillageType()) && (param == null || param == data);
-		}
+		private static bool IsAllowed(LogicTaskInfo taskInfo, LogicData data, LogicData param) =>
+			(taskInfo.GetVillageType() == -1 || taskInfo.GetVillageType() == ((LogicGameObjectData)data).GetVillageType()) && (param == null || param == data);
 
 		public override void FinishedGearUp(LogicData data)
 		{
@@ -726,10 +722,8 @@ namespace Supercell.Magic.Logic.Manager
 			return count;
 		}
 
-		private static bool IsUnitUpgraded(LogicClientAvatar avatar, LogicCombatItemData data, int upgLevel)
-		{
-			return data != null && data.GetVisualUpgradeLevel(avatar.GetUnitUpgradeLevel(data)) >= upgLevel;
-		}
+		private static bool IsUnitUpgraded(LogicClientAvatar avatar, LogicCombatItemData data, int upgLevel) =>
+			data != null && data.GetVisualUpgradeLevel(avatar.GetUnitUpgradeLevel(data)) >= upgLevel;
 
 		private static int GetTotalHeroLevels(LogicClientAvatar avatar, int villageType)
 		{

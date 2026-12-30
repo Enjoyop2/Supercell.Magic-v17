@@ -29,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			m_castleUnits = null;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.WAR_INSERT_ATTACK_DATA;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.WAR_INSERT_ATTACK_DATA;
 
 		/// <summary>An attack takes the data that the level has kept since it was loaded, only a replay needs those of the command.</summary>
 		public override int Execute(LogicLevel level)

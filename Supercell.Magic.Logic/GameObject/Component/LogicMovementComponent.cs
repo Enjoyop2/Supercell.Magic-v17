@@ -10,34 +10,37 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicMovementComponent : LogicComponent
 	{
+		private bool
+			b_underground,
+			b_flying,
+			b_value410,
+			b_moving,
+			b_notPassablePos,
+			b_patrolEnabled,
+			b_alerted,
+			b_hasAlerted,
+			b_value416,
+			b_value417,
+			b_avoidNoise,
+			b_value419,
+			b_value420;
+
+		private int
+			m_targetStartX = -1,
+			m_targetStartY = -1,
+			i_pathLifetime,
+			i_wallCount,
+			i_patrolPathTime,
+			i_attackPositionRandom,
+			i_jumpTime,
+			i_patrolPoint,
+			i_alertPositionX,
+			i_alertPositionY;
+
 		private readonly LogicMovementSystem m_movementSystem = new LogicMovementSystem();
 		private readonly LogicVector2 m_attackPosition = new LogicVector2();
 
-		private int m_targetStartX = -1;
-		private int m_targetStartY = -1;
 		private long m_closerDistance;
-		private int i_pathLifetime;
-		private int i_wallCount;
-		private int i_patrolPathTime;
-		private int i_attackPositionRandom;
-		private int i_jumpTime;
-		private int i_patrolPoint;
-		private int i_alertPositionX;
-		private int i_alertPositionY;
-
-		private bool b_underground;
-		private bool b_flying;
-		private bool b_value410;
-		private bool b_moving;
-		private bool b_notPassablePos;
-		private bool b_patrolEnabled;
-		private bool b_alerted;
-		private bool b_hasAlerted;
-		private bool b_value416;
-		private bool b_value417;
-		private bool b_avoidNoise;
-		private bool b_value419;
-		private bool b_value420;
 
 		private LogicRandom m_random;
 		private LogicGameObject m_baseBuilding;
@@ -63,30 +66,24 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_avoidNoise = avoidNoise;
 		}
 
-		public LogicData GetPreferredMovementTarget()
-		{
-			return m_preferredMovementTarget;
-		}
+		public LogicData GetPreferredMovementTarget() =>
+			m_preferredMovementTarget;
 
 		public void SetPreferredMovementTarget(LogicData data)
 		{
 			m_preferredMovementTarget = data;
 		}
 
-		public bool GetValue410()
-		{
-			return b_value410;
-		}
+		public bool GetValue410() =>
+			b_value410;
 
 		public void SetValue410(bool value)
 		{
 			b_value410 = value;
 		}
 
-		public bool GetValue417()
-		{
-			return b_value417;
-		}
+		public bool GetValue417() =>
+			b_value417;
 
 		public void SetSpeed(int speed)
 		{
@@ -125,10 +122,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_movementSystem.RemoveGameObjectReferences(gameObject);
 		}
 
-		public LogicGameObject GetBaseBuilding()
-		{
-			return m_baseBuilding;
-		}
+		public LogicGameObject GetBaseBuilding() =>
+			m_baseBuilding;
 
 		public void SetBaseBuilding(LogicGameObject gameObject)
 		{
@@ -244,50 +239,34 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool IsFlying()
-		{
-			return b_flying;
-		}
+		public bool IsFlying() =>
+			b_flying;
 
 		public void SetFlying(bool value)
 		{
 			b_flying = value;
 		}
 
-		public bool IsInNotPassablePosition()
-		{
-			return b_notPassablePos;
-		}
+		public bool IsInNotPassablePosition() =>
+			b_notPassablePos;
 
-		public bool GetPatrolEnabled()
-		{
-			return b_patrolEnabled;
-		}
+		public bool GetPatrolEnabled() =>
+			b_patrolEnabled;
 
-		public bool IsUnderground()
-		{
-			return b_underground;
-		}
+		public bool IsUnderground() =>
+			b_underground;
 
-		public int GetJump()
-		{
-			return i_jumpTime;
-		}
+		public int GetJump() =>
+			i_jumpTime;
 
-		public bool HasPermanentJumping()
-		{
-			return i_jumpTime > (LogicDataTables.GetGlobals().UseWallWeightsForJumpSpell() ? 10000 : 0);
-		}
+		public bool HasPermanentJumping() =>
+			i_jumpTime > (LogicDataTables.GetGlobals().UseWallWeightsForJumpSpell() ? 10000 : 0);
 
-		public bool CanJump()
-		{
-			return !m_parent.IsSiegeMachine();
-		}
+		public bool CanJump() =>
+			!m_parent.IsSiegeMachine();
 
-		public bool IsMoving()
-		{
-			return !m_movementSystem.NotMoving();
-		}
+		public bool IsMoving() =>
+			!m_movementSystem.NotMoving();
 
 		public void Stop()
 		{
@@ -296,10 +275,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_moving = false;
 		}
 
-		public LogicMovementSystem GetMovementSystem()
-		{
-			return m_movementSystem;
-		}
+		public LogicMovementSystem GetMovementSystem() =>
+			m_movementSystem;
 
 		public void GetAlertTarget(LogicVector2 position)
 		{
@@ -1416,9 +1393,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.MOVEMENT;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.MOVEMENT;
 	}
 }

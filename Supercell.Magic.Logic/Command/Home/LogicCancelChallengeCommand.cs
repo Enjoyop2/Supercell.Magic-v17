@@ -16,10 +16,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_CHALLENGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_CHALLENGE;
 
 		public override void Destruct()
 		{

@@ -8,10 +8,8 @@ namespace Supercell.Magic.Logic.Util
 	public static class WarLeagueResultUtil
 	{
 		/// <summary>WarLeagueResultUtil::isWinner (0x100CDD270).</summary>
-		public static bool IsWinner(int stars, int destruction, int opponentStars, int opponentDestruction)
-		{
-			return stars > opponentStars || stars == opponentStars && destruction > opponentDestruction;
-		}
+		public static bool IsWinner(int stars, int destruction, int opponentStars, int opponentDestruction) =>
+			stars > opponentStars || stars == opponentStars && destruction > opponentDestruction;
 
 		/// <summary>WarLeagueResultUtil::getWarLeagueDataByType (0x100CDD33C).</summary>
 		public static LogicWarLeagueData GetWarLeagueDataByType(int leagueType)

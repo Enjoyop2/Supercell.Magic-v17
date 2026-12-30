@@ -6,8 +6,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimStreakEventRewardCommand : LogicCommand
 	{
-		private bool b_premium;
-		private bool b_alternative;
+		private bool
+			b_premium,
+			b_alternative;
+
 		private int i_tier;
 
 		public override void Decode(ByteStream stream)
@@ -66,9 +68,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return streakEventManager.ClaimLeagueBoostForTier(i_tier) ? 0 : -7;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_STREAK_EVENT_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_STREAK_EVENT_REWARD;
 	}
 }

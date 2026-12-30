@@ -9,8 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCancelHeroUpgradeCommand : LogicCommand
 	{
-		private LogicHeroData m_heroData;
 		private int i_gameObjectId;
+
+		private LogicHeroData m_heroData;
 
 		public LogicCancelHeroUpgradeCommand()
 		{
@@ -31,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CANCEL_HERO_UPGRADE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CANCEL_HERO_UPGRADE;
 
 		public override void Destruct()
 		{

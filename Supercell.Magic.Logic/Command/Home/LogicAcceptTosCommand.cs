@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player accepts a version of the terms of service.</summary>
 	public sealed class LogicAcceptTosCommand : LogicCommand
 	{
-		private const int ACCEPTED_TOS_ID = 154; // row of variables.csv
+		private const int ACCEPTED_TOS_ID = 154;
 
 		private int i_version;
 
@@ -25,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_version);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ACCEPT_TOS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ACCEPT_TOS;
 
 		public override int Execute(LogicLevel level)
 		{

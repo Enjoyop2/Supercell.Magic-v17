@@ -31,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_villageType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_CURRENT_VILLAGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_CURRENT_VILLAGE;
 
 		public override void Destruct()
 		{

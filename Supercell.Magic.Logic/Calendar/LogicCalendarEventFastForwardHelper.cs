@@ -9,9 +9,10 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>Events that ended while the player was away still count for the part of the time they were active.</summary>
 	public class LogicCalendarEventFastForwardHelper
 	{
+		private int i_fastForwardSeconds;
+
 		private readonly LogicCalendar m_calendar;
 		private readonly LogicArrayList<LogicCalendarEvent> m_events;
-		private int i_fastForwardSeconds;
 
 		public LogicCalendarEventFastForwardHelper(LogicCalendar calendar)
 		{

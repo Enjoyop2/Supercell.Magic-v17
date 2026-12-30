@@ -11,10 +11,13 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUnpauseBoostCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_productionType;
-		private bool b_maxArmy;
-		private bool b_heroPotion;
+		private bool
+			b_maxArmy,
+			b_heroPotion;
+
+		private int
+			i_gameObjectId,
+			i_productionType;
 
 		public LogicUnpauseBoostCommand()
 		{
@@ -39,10 +42,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UNPAUSE_BOOST;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UNPAUSE_BOOST;
 
 		public override void Destruct()
 		{

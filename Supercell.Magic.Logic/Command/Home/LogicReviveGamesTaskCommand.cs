@@ -68,9 +68,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REVIVE_GAMES_TASK;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REVIVE_GAMES_TASK;
 	}
 }

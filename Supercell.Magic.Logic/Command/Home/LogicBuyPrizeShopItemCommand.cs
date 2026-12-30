@@ -28,10 +28,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_itemIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.BUY_PRIZE_SHOP_ITEM;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.BUY_PRIZE_SHOP_ITEM;
 
 		public override int Execute(LogicLevel level)
 		{

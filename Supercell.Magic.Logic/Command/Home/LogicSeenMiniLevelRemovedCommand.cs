@@ -7,10 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen which mini levels went away and gets the price of their running upgrades back.</summary>
 	public sealed class LogicSeenMiniLevelRemovedCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_MINI_LEVEL_REMOVED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_MINI_LEVEL_REMOVED;
 
 		public override int Execute(LogicLevel level)
 		{

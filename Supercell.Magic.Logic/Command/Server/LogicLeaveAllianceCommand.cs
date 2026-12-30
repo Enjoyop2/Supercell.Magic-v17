@@ -62,9 +62,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.LEAVE_ALLIANCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.LEAVE_ALLIANCE;
 	}
 }

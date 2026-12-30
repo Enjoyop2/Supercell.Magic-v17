@@ -7,6 +7,7 @@ namespace Supercell.Magic.Logic.Helper
 	public class ChecksumHelper
 	{
 		private int i_checksum;
+
 		private LogicArrayList<LogicJSONNode> m_nodes;
 
 		public ChecksumHelper(LogicJSONObject root)
@@ -103,10 +104,8 @@ namespace Supercell.Magic.Logic.Helper
 			}
 		}
 
-		public int GetChecksum()
-		{
-			return i_checksum;
-		}
+		public int GetChecksum() =>
+			i_checksum;
 
 		public void Destruct()
 		{

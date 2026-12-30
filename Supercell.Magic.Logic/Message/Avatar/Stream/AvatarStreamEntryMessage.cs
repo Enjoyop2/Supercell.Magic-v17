@@ -34,15 +34,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			m_streamEntry.Encode(m_stream);
 		}
 
-		public override short GetMessageType()
-		{
-			return AvatarStreamEntryMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AvatarStreamEntryMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{

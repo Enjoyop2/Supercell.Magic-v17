@@ -24,22 +24,14 @@ namespace Supercell.Magic.Logic.Util
 			return calendarEvent != null && calendarEvent.IsActiveForPlayer(timestamp, playerAvatar.GetTownHallLevel()) ? calendarEvent : null;
 		}
 
-		public static int GetTreasureAvailable(LogicCalendarEventHiddenTreasure calendarEvent, int timestamp, LogicAvatar avatar)
-		{
-			return calendarEvent != null
-				? LogicHiddenTreasureEventUtil.GetTreasureAccumulated(calendarEvent, timestamp) - LogicHiddenTreasureEventUtil.GetTreasureCollected(avatar)
-				: 0;
-		}
+		public static int GetTreasureAvailable(LogicCalendarEventHiddenTreasure calendarEvent, int timestamp, LogicAvatar avatar) =>
+			calendarEvent != null ? LogicHiddenTreasureEventUtil.GetTreasureAccumulated(calendarEvent, timestamp) - LogicHiddenTreasureEventUtil.GetTreasureCollected(avatar) : 0;
 
-		public static int GetTreasureCollected(LogicAvatar avatar)
-		{
-			return avatar != null ? avatar.GetVariableByName("HiddenTreasureRemaining") : 0;
-		}
+		public static int GetTreasureCollected(LogicAvatar avatar) =>
+			avatar != null ? avatar.GetVariableByName("HiddenTreasureRemaining") : 0;
 
-		public static int GetTreasureTotalCount(LogicCalendarEventHiddenTreasure calendarEvent)
-		{
-			return calendarEvent != null ? LogicHiddenTreasureEventUtil.GetTreasureAccumulated(calendarEvent, calendarEvent.GetEndTime()) : 0;
-		}
+		public static int GetTreasureTotalCount(LogicCalendarEventHiddenTreasure calendarEvent) =>
+			calendarEvent != null ? LogicHiddenTreasureEventUtil.GetTreasureAccumulated(calendarEvent, calendarEvent.GetEndTime()) : 0;
 
 		public static int GetTreasureAccumulated(LogicCalendarEventHiddenTreasure calendarEvent, int timestamp)
 		{
@@ -65,9 +57,7 @@ namespace Supercell.Magic.Logic.Util
 			return refreshTime + calendarEvent.GetStartTime() - timestamp + (timestamp - calendarEvent.GetStartTime()) / refreshTime * refreshTime;
 		}
 
-		private static int GetRefreshTime(LogicCalendarEventHiddenTreasure calendarEvent)
-		{
-			return LogicMath.Max(60 * calendarEvent.GetTreasureRefreshTimeMinutes(), 1);
-		}
+		private static int GetRefreshTime(LogicCalendarEventHiddenTreasure calendarEvent) =>
+			LogicMath.Max(60 * calendarEvent.GetTreasureRefreshTimeMinutes(), 1);
 	}
 }

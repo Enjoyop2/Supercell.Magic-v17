@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ChatTagMeta
 	{
-		private int i_value0;
 		private bool b_value16;
+
+		private int i_value0;
+
 		private LogicLong m_avatarId;
 
 		public void Decode(ByteStream stream)
@@ -50,30 +52,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_avatarId = null;
 		}
 
-		public int GetValue0()
-		{
-			return i_value0;
-		}
+		public int GetValue0() =>
+			i_value0;
 
 		public void SetValue0(int value)
 		{
 			i_value0 = value;
 		}
 
-		public bool GetValue16()
-		{
-			return b_value16;
-		}
+		public bool GetValue16() =>
+			b_value16;
 
 		public void SetValue16(bool value)
 		{
 			b_value16 = value;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{

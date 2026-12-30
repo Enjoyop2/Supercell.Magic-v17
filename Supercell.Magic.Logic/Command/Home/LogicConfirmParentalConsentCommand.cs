@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteStringReference(s_value16);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CONFIRM_PARENTAL_CONSENT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CONFIRM_PARENTAL_CONSENT;
 
 		public override int Execute(LogicLevel level)
 		{

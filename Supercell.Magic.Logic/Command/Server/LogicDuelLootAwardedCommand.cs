@@ -11,15 +11,15 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDuelLootAwardedCommand : LogicServerCommand
 	{
-		private int i_goldCount;
-		private int i_elixirCount;
-		private int i_bonusGoldCount;
-		private int i_bonusElixirCount;
-		// On the wire at offsets 56 and 24, never read by Game.i64.
-		private int i_unused56;
-		private int i_unused24;
-
 		private bool b_addToLootCart;
+
+		private int
+			i_goldCount,
+			i_elixirCount,
+			i_bonusGoldCount,
+			i_bonusElixirCount,
+			i_unused56,
+			i_unused24;
 
 		private LogicLong m_matchId;
 
@@ -76,10 +76,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return level.GetPlayerAvatar() != null ? 0 : -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DUEL_LOOT_AWARDED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DUEL_LOOT_AWARDED;
 
 		public void SetDatas(int goldCount, int elixirCount, int bonusGoldCount, int bonusElixirCount, LogicLong matchId)
 		{

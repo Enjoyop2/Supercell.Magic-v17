@@ -13,11 +13,12 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicChallengeCommand : LogicCommand
 	{
-		private int i_layoutId;
+		private bool
+			b_warLayout,
+			b_clanChallenge,
+			b_village2;
 
-		private bool b_warLayout;
-		private bool b_clanChallenge;
-		private bool b_village2;
+		private int i_layoutId;
 
 		private string s_message;
 
@@ -61,10 +62,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHALLENGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHALLENGE;
 
 		public override void Destruct()
 		{

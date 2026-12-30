@@ -11,19 +11,23 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class DonateStreamEntry : StreamEntry
 	{
-		private int i_castleLevel;
-		private int i_castleTotalCapacity;
-		private int i_castleTotalSpellCapacity;
-		private int i_castleUsedCapacity;
-		private int i_castleUsedSpellCapacity;
-		private int i_castleTotalSiegeMachineCapacity;
-		private int i_castleUsedSiegeMachineCapacity;
-		private LogicArrayList<DonationContainer> m_donationContainerList;
-		private string s_message;
-		private LogicArrayList<LogicUnitSlot> m_allianceUnits;
 		private bool b_requiredUnitsMaxLevel;
+
+		private int
+			i_castleLevel,
+			i_castleTotalCapacity,
+			i_castleTotalSpellCapacity,
+			i_castleUsedCapacity,
+			i_castleUsedSpellCapacity,
+			i_castleTotalSiegeMachineCapacity,
+			i_castleUsedSiegeMachineCapacity,
+			i_donationPendingRequestCount;
+
+		private string s_message;
+
+		private LogicArrayList<DonationContainer> m_donationContainerList;
+		private LogicArrayList<LogicUnitSlot> m_allianceUnits;
 		private LogicArrayList<LogicDataSlot> m_requiredAllianceUnits;
-		private int i_donationPendingRequestCount;
 
 		public DonateStreamEntry()
 		{
@@ -166,15 +170,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			i_donationPendingRequestCount = 0;
 		}
 
-		public int GetCastleLevel()
-		{
-			return i_castleLevel;
-		}
+		public int GetCastleLevel() =>
+			i_castleLevel;
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{
@@ -186,31 +186,22 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_allianceUnits = value;
 		}
 
-		public bool GetRequiredUnitsMaxLevel()
-		{
-			return b_requiredUnitsMaxLevel;
-		}
+		public bool GetRequiredUnitsMaxLevel() =>
+			b_requiredUnitsMaxLevel;
 
-		public int GetDonationPendingRequestCount()
-		{
-			return i_donationPendingRequestCount;
-		}
+		public int GetDonationPendingRequestCount() =>
+			i_donationPendingRequestCount;
 
 		public void SetDonationPendingRequestCount(int value)
 		{
 			i_donationPendingRequestCount = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.DONATE;
-		}
-
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.DONATE;
 
 		public void SetCastleLevel(int castleLevel, int castleUsedCapacity, int castleTotalCapacity, int castleUsedSpellCapacity, int castleTotalSpellCapacity,
 								   int castleUsedSiegeMachineCapacity, int castleTotalSiegeMachineCapacity)
@@ -263,42 +254,26 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			return usedCapacity + LogicDonationHelper.GetTotalDonationCapacity(m_donationContainerList, combatItemType);
 		}
 
-		public bool IsCastleFull()
-		{
-			return GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= i_castleTotalCapacity &&
-				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) >= i_castleTotalSpellCapacity &&
-				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) >= i_castleTotalSiegeMachineCapacity;
-		}
+		public bool IsCastleFull() =>
+			GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= i_castleTotalCapacity && GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) >= i_castleTotalSpellCapacity && GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) >= i_castleTotalSiegeMachineCapacity;
 
-		public int GetTotalDonateCount(LogicLong avatarId, int combatItemType)
-		{
-			return LogicDonationHelper.GetTotalDonateCount(m_donationContainerList, avatarId, combatItemType);
-		}
+		public int GetTotalDonateCount(LogicLong avatarId, int combatItemType) =>
+			LogicDonationHelper.GetTotalDonateCount(m_donationContainerList, avatarId, combatItemType);
 
-		public int GetDonateCount(LogicLong avatarId, LogicCombatItemData data)
-		{
-			return LogicDonationHelper.GetDonateCount(m_donationContainerList, avatarId, data);
-		}
+		public int GetDonateCount(LogicLong avatarId, LogicCombatItemData data) =>
+			LogicDonationHelper.GetDonateCount(m_donationContainerList, avatarId, data);
 
-		public int GetDonateCountAll(LogicCombatItemData data, int upgLevel)
-		{
-			return LogicDonationHelper.GetDonateCountAll(m_donationContainerList, data, upgLevel);
-		}
+		public int GetDonateCountAll(LogicCombatItemData data, int upgLevel) =>
+			LogicDonationHelper.GetDonateCountAll(m_donationContainerList, data, upgLevel);
 
-		public int GetDonateCountAllMinLevel(LogicCombatItemData data, int upgLevel)
-		{
-			return LogicDonationHelper.GetDonateCountAllMinLevel(m_donationContainerList, data, upgLevel);
-		}
+		public int GetDonateCountAllMinLevel(LogicCombatItemData data, int upgLevel) =>
+			LogicDonationHelper.GetDonateCountAllMinLevel(m_donationContainerList, data, upgLevel);
 
-		public int GetDonateCountAllAnyLevel(LogicCombatItemData data)
-		{
-			return LogicDonationHelper.GetDonateCountAllAnyLevel(m_donationContainerList, data);
-		}
+		public int GetDonateCountAllAnyLevel(LogicCombatItemData data) =>
+			LogicDonationHelper.GetDonateCountAllAnyLevel(m_donationContainerList, data);
 
-		public bool CanAddDonation(LogicLong avatarId, LogicCombatItemData data, int allianceLevel, int upgLevel)
-		{
-			return GetDonationStatus(avatarId, data, allianceLevel, upgLevel) == 0;
-		}
+		public bool CanAddDonation(LogicLong avatarId, LogicCombatItemData data, int allianceLevel, int upgLevel) =>
+			GetDonationStatus(avatarId, data, allianceLevel, upgLevel) == 0;
 
 		public int GetDonationStatus(LogicLong avatarId, LogicCombatItemData data, int allianceLevel, int upgLevel)
 		{
@@ -447,30 +422,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			LogicDonationHelper.AddDonation(m_donationContainerList, avatarId, data, upgLevel);
 		}
 
-		public int RemoveDonation(LogicLong avatarId, LogicCombatItemData data)
-		{
-			return LogicDonationHelper.RemoveDonation(m_donationContainerList, avatarId, data);
-		}
+		public int RemoveDonation(LogicLong avatarId, LogicCombatItemData data) =>
+			LogicDonationHelper.RemoveDonation(m_donationContainerList, avatarId, data);
 
-		public int GetAllianceUnitCount()
-		{
-			return m_allianceUnits != null ? m_allianceUnits.Size() : 0;
-		}
+		public int GetAllianceUnitCount() =>
+			m_allianceUnits != null ? m_allianceUnits.Size() : 0;
 
-		public LogicUnitSlot GetAllianceUnit(int idx)
-		{
-			return m_allianceUnits[idx];
-		}
+		public LogicUnitSlot GetAllianceUnit(int idx) =>
+			m_allianceUnits[idx];
 
-		public int GetRequiredAllianceUnitCount()
-		{
-			return m_requiredAllianceUnits != null ? m_requiredAllianceUnits.Size() : 0;
-		}
+		public int GetRequiredAllianceUnitCount() =>
+			m_requiredAllianceUnits != null ? m_requiredAllianceUnits.Size() : 0;
 
-		public LogicDataSlot GetRequiredAllianceUnit(int idx)
-		{
-			return m_requiredAllianceUnits[idx];
-		}
+		public LogicDataSlot GetRequiredAllianceUnit(int idx) =>
+			m_requiredAllianceUnits[idx];
 
 		public bool IsUnfulfilledRequiredUnit(LogicCombatItemData data, int upgLevel)
 		{

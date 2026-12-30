@@ -259,10 +259,8 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventBattlePassSeason.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventBattlePassSeason.EVENT_TYPE;
 
 		public override void TimesChanged()
 		{
@@ -270,14 +268,10 @@ namespace Supercell.Magic.Logic.Calendar
 			m_season.EndTime = GetEndTime();
 		}
 
-		public override bool HasEventEntry()
-		{
-			return GetSCFile() != null;
-		}
+		public override bool HasEventEntry() =>
+			GetSCFile() != null;
 
-		public LogicBattlePassSeason GetSeason()
-		{
-			return m_season;
-		}
+		public LogicBattlePassSeason GetSeason() =>
+			m_season;
 	}
 }

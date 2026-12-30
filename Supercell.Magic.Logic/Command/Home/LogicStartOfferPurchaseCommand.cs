@@ -21,20 +21,16 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_offerUid);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_OFFER_PURCHASE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_OFFER_PURCHASE;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public override int Execute(LogicLevel level)
-		{
-			return LogicStartOfferPurchaseCommand.StartPurchase(level, i_offerUid, false);
-		}
+		public override int Execute(LogicLevel level) =>
+			LogicStartOfferPurchaseCommand.StartPurchase(level, i_offerUid, false);
 
 		/// <param name="scid">The player pays in the web store.</param>
 		public static int StartPurchase(LogicLevel level, int offerUid, bool scid)

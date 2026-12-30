@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Message.Facebook
 		public const int MESSAGE_TYPE = 17135;
 
 		private bool b_force;
-		private string s_facebookId;
-		private string s_authentificationToken;
+
+		private string
+			s_facebookId,
+			s_authentificationToken;
 
 		public BindFacebookAccountMessage() : this(0)
 		{
@@ -38,15 +40,11 @@ namespace Supercell.Magic.Logic.Message.Facebook
 			m_stream.WriteString(s_authentificationToken);
 		}
 
-		public override short GetMessageType()
-		{
-			return BindFacebookAccountMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			BindFacebookAccountMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -57,10 +55,8 @@ namespace Supercell.Magic.Logic.Message.Facebook
 			s_authentificationToken = null;
 		}
 
-		public bool GetForce()
-		{
-			return b_force;
-		}
+		public bool GetForce() =>
+			b_force;
 
 		public void SetForce(bool value)
 		{

@@ -41,10 +41,8 @@ namespace Supercell.Magic.Logic.Offer
 			m_decoData = (LogicDecoData)LogicJSONHelper.GetLogicData(jsonObject, "decoration");
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 3;
-		}
+		public override int GetDeliverableType() =>
+			3;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -62,25 +60,17 @@ namespace Supercell.Magic.Logic.Offer
 			return false;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return IsAvailable(level, 0);
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			IsAvailable(level, 0);
 
-		public override bool IsRevokable()
-		{
-			return true;
-		}
+		public override bool IsRevokable() =>
+			true;
 
-		public override LogicData GetData()
-		{
-			return m_decoData;
-		}
+		public override LogicData GetData() =>
+			m_decoData;
 
-		public override bool IsAvailable(LogicLevel level, int count)
-		{
-			return level.GetPurchasedDecoCountPerData(m_decoData, m_decoData.GetVillageType()) < m_decoData.GetMaxCount();
-		}
+		public override bool IsAvailable(LogicLevel level, int count) =>
+			level.GetPurchasedDecoCountPerData(m_decoData, m_decoData.GetVillageType()) < m_decoData.GetMaxCount();
 
 		public override LogicDeliverableBundle Compensate(LogicLevel level)
 		{
@@ -89,10 +79,8 @@ namespace Supercell.Magic.Logic.Offer
 			return logicDeliverableBundle;
 		}
 
-		public LogicDecoData GetDecorationData()
-		{
-			return m_decoData;
-		}
+		public LogicDecoData GetDecorationData() =>
+			m_decoData;
 
 		public void SetDecorationData(LogicDecoData data)
 		{

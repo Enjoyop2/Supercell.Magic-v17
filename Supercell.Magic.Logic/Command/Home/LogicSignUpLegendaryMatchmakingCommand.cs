@@ -7,10 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player takes part in the next season of the Legend League.</summary>
 	public sealed class LogicSignUpLegendaryMatchmakingCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SIGN_UP_LEGENDARY_MATCHMAKING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SIGN_UP_LEGENDARY_MATCHMAKING;
 
 		public override int Execute(LogicLevel level)
 		{

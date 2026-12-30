@@ -5,21 +5,25 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class BuilderBaseBattleReportStreamEntry : AvatarStreamEntry
 	{
-		private int i_replayShardId;
-		private string s_value136;
-		private int i_value52;
+		private int
+			i_replayShardId,
+			i_value52,
+			i_value120,
+			i_value92,
+			i_value80,
+			i_value116,
+			i_value88,
+			i_value112,
+			i_value84;
+
+		private string
+			s_value136,
+			s_value72,
+			s_value128;
+
 		private LogicLong m_value64;
-		private int i_value120;
-		private string s_value72;
-		private int i_value92;
 		private LogicLong m_value56;
-		private string s_value128;
-		private int i_value80;
-		private int i_value116;
-		private int i_value88;
-		private int i_value112;
 		private LogicLong m_replayId;
-		private int i_value84;
 		private readonly AvatarStreamEntryType m_streamEntryType;
 
 		public BuilderBaseBattleReportStreamEntry(AvatarStreamEntryType streamEntryType)
@@ -148,10 +152,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			m_replayId = value;
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return m_streamEntryType;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			m_streamEntryType;
 
 		public override void UpdateStateFrom(AvatarStreamEntry entry)
 		{

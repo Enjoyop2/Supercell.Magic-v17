@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSetLastSeenCommand : LogicCommand
 	{
-		private int i_value;
-		private int i_seenType;
+		private int
+			i_value,
+			i_seenType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -22,14 +23,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_seenType);
 		}
 
-		public override int Execute(LogicLevel level)
-		{
-			return level.GetLastSeenManager().SetLastSeen(i_seenType, i_value) ? 0 : -1;
-		}
+		public override int Execute(LogicLevel level) =>
+			level.GetLastSeenManager().SetLastSeen(i_seenType, i_value) ? 0 : -1;
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_LAST_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_LAST_SEEN;
 	}
 }

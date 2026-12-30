@@ -10,10 +10,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a layout another one of the defenses of the season.</summary>
 	public sealed class LogicSelectSeasonalDefenseCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_layout;
-		private bool b_draftMode;
-		private bool b_value21;
+		private bool
+			b_draftMode,
+			b_value21;
+
+		private int
+			i_gameObjectId,
+			i_layout;
+
 		private LogicSpecialAbilityData m_archetype;
 
 		public override void Decode(ByteStream stream)
@@ -37,15 +41,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_value21);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELECT_SEASONAL_DEFENSE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELECT_SEASONAL_DEFENSE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

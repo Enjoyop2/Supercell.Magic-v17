@@ -26,15 +26,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public LogicArrayList<LogicSpecialAbility> GetSpecialAbilities()
-		{
-			return m_specialAbilities;
-		}
+		public LogicArrayList<LogicSpecialAbility> GetSpecialAbilities() =>
+			m_specialAbilities;
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.SPECIAL_ABILITY;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.SPECIAL_ABILITY;
 
 		public override void Destruct()
 		{
@@ -425,10 +421,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return cooldownSpeed;
 		}
 
-		public int GetFiringSpeed()
-		{
-			return (HasOverrideActive(3) ? GetAttackSpeed(0) : 0) - (HasOverrideActive(2) ? GetCooldownSpeed() : 0);
-		}
+		public int GetFiringSpeed() =>
+			(HasOverrideActive(3) ? GetAttackSpeed(0) : 0) - (HasOverrideActive(2) ? GetCooldownSpeed() : 0);
 
 		public bool HasOverrideActive(int property)
 		{

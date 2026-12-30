@@ -6,14 +6,19 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public abstract class AvatarStreamEntry
 	{
+		private bool
+			b_removed,
+			b_isNew;
+
+		private int
+			i_senderLevel,
+			i_senderLeagueType,
+			i_ageSeconds;
+
+		private string s_senderName;
+
 		private LogicLong m_id;
 		private LogicLong m_senderAvatarId;
-		private string s_senderName;
-		private int i_senderLevel;
-		private int i_senderLeagueType;
-		private int i_ageSeconds;
-		private bool b_removed;
-		private bool b_isNew;
 
 		protected AvatarStreamEntry()
 		{
@@ -71,60 +76,48 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			b_isNew = true;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public LogicLong GetSenderAvatarId()
-		{
-			return m_senderAvatarId;
-		}
+		public LogicLong GetSenderAvatarId() =>
+			m_senderAvatarId;
 
 		public void SetSenderAvatarId(LogicLong value)
 		{
 			m_senderAvatarId = value;
 		}
 
-		public string GetSenderName()
-		{
-			return s_senderName;
-		}
+		public string GetSenderName() =>
+			s_senderName;
 
 		public void SetSenderName(string value)
 		{
 			s_senderName = value;
 		}
 
-		public int GetSenderLevel()
-		{
-			return i_senderLevel;
-		}
+		public int GetSenderLevel() =>
+			i_senderLevel;
 
 		public void SetSenderLevel(int value)
 		{
 			i_senderLevel = value;
 		}
 
-		public int GetSenderLeagueType()
-		{
-			return i_senderLeagueType;
-		}
+		public int GetSenderLeagueType() =>
+			i_senderLeagueType;
 
 		public void SetSenderLeagueType(int value)
 		{
 			i_senderLeagueType = value;
 		}
 
-		public int GetAgeSeconds()
-		{
-			return i_ageSeconds;
-		}
+		public int GetAgeSeconds() =>
+			i_ageSeconds;
 
 		public void SetAgeSeconds(int value)
 		{
@@ -136,29 +129,23 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			b_removed = true;
 		}
 
-		public bool IsRemoved()
-		{
-			return b_removed;
-		}
+		public bool IsRemoved() =>
+			b_removed;
 
 		public virtual void SetIsNew(bool value)
 		{
 			b_isNew = value;
 		}
 
-		public bool IsNew()
-		{
-			return b_isNew;
-		}
+		public bool IsNew() =>
+			b_isNew;
 
 		public virtual void Dismiss()
 		{
 		}
 
-		public virtual bool IsDismissed()
-		{
-			return true;
-		}
+		public virtual bool IsDismissed() =>
+			true;
 
 		public virtual void UpdateStateFrom(AvatarStreamEntry entry)
 		{

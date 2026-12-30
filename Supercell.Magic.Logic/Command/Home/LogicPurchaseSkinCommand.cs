@@ -25,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_skinData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.PURCHASE_SKIN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.PURCHASE_SKIN;
 
 		public override int Execute(LogicLevel level)
 		{

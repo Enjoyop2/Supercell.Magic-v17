@@ -5,70 +5,75 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicCalendarEventFunctionData : LogicData
 	{
-		public const int FUNCTION_TYPE_TROOP_TRAINING_BOOST = 1;
-		public const int FUNCTION_TYPE_SPELL_BREWING_BOOST = 2;
-		public const int FUNCTION_TYPE_BUILDING_BOOST = 3;
-		public const int FUNCTION_TYPE_TROOP_DISCOUNT = 4;
-		public const int FUNCTION_TYPE_SPELL_DISCOUNT = 5;
-		public const int FUNCTION_TYPE_CLAN_XP_MULTIPLIER = 6;
-		public const int FUNCTION_TYPE_OFFER_BUNDLE = 7;
-		public const int FUNCTION_TYPE_STAR_BONUS_MULTIPLIER = 8;
-		public const int FUNCTION_TYPE_ENABLE_TROOP = 9;
-		public const int FUNCTION_TYPE_ENABLE_SPELL = 10;
-		public const int FUNCTION_TYPE_ENABLE_TRAP = 11;
-		public const int FUNCTION_TYPE_USE_TROOP = 12;
-		public const int FUNCTION_TYPE_TARGETING_TOWN_HALL_LEVEL = 13;
-		public const int FUNCTION_TYPE_TARGETING_PURCHASED_DIAMONDS = 14;
-		public const int FUNCTION_TYPE_ENABLE_BILLING_PACKAGE = 15;
-		public const int FUNCTION_TYPE_CHANGE_WORKER_LOOK = 16;
-		public const int FUNCTION_TYPE_GIVE_FREE_TROOPS = 17;
-		public const int FUNCTION_TYPE_GIVE_FREE_SPELLS = 18;
-		public const int FUNCTION_TYPE_GIVE_FREE_HERO_HEALTH = 19;
-		public const int FUNCTION_TYPE_BUILDING_SIGN = 20;
-		public const int FUNCTION_TYPE_BUILDING_DESTROYED_SPAWN_UNIT = 21;
-		public const int FUNCTION_TYPE_USE_SPELL = 22;
-		public const int FUNCTION_TYPE_CLAN_WAR_LOOT_MULTIPLIER = 23;
-		public const int FUNCTION_TYPE_USE_TROOP_GIVE_BOOSTER = 24;
-		public const int FUNCTION_TYPE_USE_SPELL_GIVE_BOOSTER = 25;
-		public const int FUNCTION_TYPE_TROOP_TRAINING_TIME = 26;
-		public const int FUNCTION_TYPE_SPELL_BREWING_TIME = 27;
-		public const int FUNCTION_TYPE_TROOP_TRAINING_TIME_ALL = 28;
-		public const int FUNCTION_TYPE_SPELL_BREWING_TIME_ALL = 29;
-		public const int FUNCTION_TYPE_HERO_HEAL_TIME = 30;
-		public const int FUNCTION_TYPE_BUILDER_BASE_STAR_BONUS_MULTIPLIER = 31;
-		public const int FUNCTION_TYPE_BUILDING_COST = 32;
-		public const int FUNCTION_TYPE_CLAN_WAR_LOOT_MULTIPLIER_ORE = 33;
-		public const int FUNCTION_TYPE_GIVE_FREE_SUPER_LICENCE = 34;
-		public const int FUNCTION_TYPE_BUILDING_UPGRADE_TIME_DISCOUNT = 35;
-		public const int FUNCTION_TYPE_LAB_RESEARCH_TIME_DISCOUNT = 36;
-		public const int FUNCTION_TYPE_BONUS_MULTIPLAYER_TROOPS = 37;
+		public const int
+			FUNCTION_TYPE_TROOP_TRAINING_BOOST = 1,
+			FUNCTION_TYPE_SPELL_BREWING_BOOST = 2,
+			FUNCTION_TYPE_BUILDING_BOOST = 3,
+			FUNCTION_TYPE_TROOP_DISCOUNT = 4,
+			FUNCTION_TYPE_SPELL_DISCOUNT = 5,
+			FUNCTION_TYPE_CLAN_XP_MULTIPLIER = 6,
+			FUNCTION_TYPE_OFFER_BUNDLE = 7,
+			FUNCTION_TYPE_STAR_BONUS_MULTIPLIER = 8,
+			FUNCTION_TYPE_ENABLE_TROOP = 9,
+			FUNCTION_TYPE_ENABLE_SPELL = 10,
+			FUNCTION_TYPE_ENABLE_TRAP = 11,
+			FUNCTION_TYPE_USE_TROOP = 12,
+			FUNCTION_TYPE_TARGETING_TOWN_HALL_LEVEL = 13,
+			FUNCTION_TYPE_TARGETING_PURCHASED_DIAMONDS = 14,
+			FUNCTION_TYPE_ENABLE_BILLING_PACKAGE = 15,
+			FUNCTION_TYPE_CHANGE_WORKER_LOOK = 16,
+			FUNCTION_TYPE_GIVE_FREE_TROOPS = 17,
+			FUNCTION_TYPE_GIVE_FREE_SPELLS = 18,
+			FUNCTION_TYPE_GIVE_FREE_HERO_HEALTH = 19,
+			FUNCTION_TYPE_BUILDING_SIGN = 20,
+			FUNCTION_TYPE_BUILDING_DESTROYED_SPAWN_UNIT = 21,
+			FUNCTION_TYPE_USE_SPELL = 22,
+			FUNCTION_TYPE_CLAN_WAR_LOOT_MULTIPLIER = 23,
+			FUNCTION_TYPE_USE_TROOP_GIVE_BOOSTER = 24,
+			FUNCTION_TYPE_USE_SPELL_GIVE_BOOSTER = 25,
+			FUNCTION_TYPE_TROOP_TRAINING_TIME = 26,
+			FUNCTION_TYPE_SPELL_BREWING_TIME = 27,
+			FUNCTION_TYPE_TROOP_TRAINING_TIME_ALL = 28,
+			FUNCTION_TYPE_SPELL_BREWING_TIME_ALL = 29,
+			FUNCTION_TYPE_HERO_HEAL_TIME = 30,
+			FUNCTION_TYPE_BUILDER_BASE_STAR_BONUS_MULTIPLIER = 31,
+			FUNCTION_TYPE_BUILDING_COST = 32,
+			FUNCTION_TYPE_CLAN_WAR_LOOT_MULTIPLIER_ORE = 33,
+			FUNCTION_TYPE_GIVE_FREE_SUPER_LICENCE = 34,
+			FUNCTION_TYPE_BUILDING_UPGRADE_TIME_DISCOUNT = 35,
+			FUNCTION_TYPE_LAB_RESEARCH_TIME_DISCOUNT = 36,
+			FUNCTION_TYPE_BONUS_MULTIPLAYER_TROOPS = 37;
 
-		public const int PARAMETER_TYPE_BOOLEAN = 0;
-		public const int PARAMETER_TYPE_INT = 1;
-		public const int PARAMETER_TYPE_STRING = 2;
-		public const int PARAMETER_TYPE_TROOP = 3;
-		public const int PARAMETER_TYPE_SPELL = 4;
-		public const int PARAMETER_TYPE_BUILDING = 5;
-		public const int PARAMETER_TYPE_TRAP = 6;
-		public const int PARAMETER_TYPE_BUNDLE = 7;
-		public const int PARAMETER_TYPE_BILLING_PACKAGE = 8;
-		public const int PARAMETER_TYPE_ANIMATION = 9;
-		public const int PARAMETER_TYPE_HERO = 10;
-		public const int PARAMETER_TYPE_BOOSTER = 11;
-		public const int PARAMETER_TYPE_RESOURCE = 12;
-		public const int PARAMETER_TYPE_SUPER_LICENCE = 13;
+		public const int
+			PARAMETER_TYPE_BOOLEAN = 0,
+			PARAMETER_TYPE_INT = 1,
+			PARAMETER_TYPE_STRING = 2,
+			PARAMETER_TYPE_TROOP = 3,
+			PARAMETER_TYPE_SPELL = 4,
+			PARAMETER_TYPE_BUILDING = 5,
+			PARAMETER_TYPE_TRAP = 6,
+			PARAMETER_TYPE_BUNDLE = 7,
+			PARAMETER_TYPE_BILLING_PACKAGE = 8,
+			PARAMETER_TYPE_ANIMATION = 9,
+			PARAMETER_TYPE_HERO = 10,
+			PARAMETER_TYPE_BOOSTER = 11,
+			PARAMETER_TYPE_RESOURCE = 12,
+			PARAMETER_TYPE_SUPER_LICENCE = 13;
 
 		private bool b_targetingSupported;
 
-		private int[] ai_parameterType;
-		private string[] as_parameterName;
-		private string[] as_description;
+		private int
+			i_category,
+			i_functionType;
 
-		private int[] ai_minValue;
-		private int[] ai_maxValue;
+		private int[]
+			ai_parameterType,
+			ai_minValue,
+			ai_maxValue;
 
-		private int i_category;
-		private int i_functionType;
+		private string[]
+			as_parameterName,
+			as_description;
 
 		public LogicCalendarEventFunctionData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -256,34 +261,22 @@ namespace Supercell.Magic.Logic.Data
 			return ai_parameterType[index];
 		}
 
-		public string GetParameterName(int index)
-		{
-			return index < as_parameterName.Length ? as_parameterName[index] : string.Empty;
-		}
+		public string GetParameterName(int index) =>
+			index < as_parameterName.Length ? as_parameterName[index] : string.Empty;
 
-		public string GetDescription(int index)
-		{
-			return as_description[index];
-		}
+		public string GetDescription(int index) =>
+			as_description[index];
 
-		public int GetMinValue(int index)
-		{
-			return ai_minValue[index];
-		}
+		public int GetMinValue(int index) =>
+			ai_minValue[index];
 
-		public int GetMaxValue(int index)
-		{
-			return ai_maxValue[index];
-		}
+		public int GetMaxValue(int index) =>
+			ai_maxValue[index];
 
-		public int GetFunctionType()
-		{
-			return i_functionType;
-		}
+		public int GetFunctionType() =>
+			i_functionType;
 
-		public int GetParameterCount()
-		{
-			return ai_parameterType.Length;
-		}
+		public int GetParameterCount() =>
+			ai_parameterType.Length;
 	}
 }

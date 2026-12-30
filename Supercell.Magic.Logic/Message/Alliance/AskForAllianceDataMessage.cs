@@ -31,15 +31,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteLong(m_allianceId);
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForAllianceDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForAllianceDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public LogicLong RemoveAllianceId()
 		{

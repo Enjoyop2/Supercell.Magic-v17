@@ -9,8 +9,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpUpgradeUnitCommand : LogicCommand
 	{
-		private int i_gameObjectId;
-		private int i_costType;
+		private int
+			i_gameObjectId,
+			i_costType;
+
 		private LogicCombatItemData m_unitData;
 		private LogicCommand m_command;
 
@@ -48,10 +50,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SPEED_UP_UPGRADE_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SPEED_UP_UPGRADE_UNIT;
 
 		public override void Destruct()
 		{

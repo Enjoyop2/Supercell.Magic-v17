@@ -12,12 +12,14 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 32;
 
-		private readonly LogicArrayList<LogicDataSlot> m_dailyRewards = new LogicArrayList<LogicDataSlot>();
-
-		private int m_minHoursToCollect = -1;
-		private int m_maxHoursToCollect = -1;
-		private int m_priority = -1;
 		private bool b_reengagement;
+
+		private int
+			m_minHoursToCollect = -1,
+			m_maxHoursToCollect = -1,
+			m_priority = -1;
+
+		private readonly LogicArrayList<LogicDataSlot> m_dailyRewards = new LogicArrayList<LogicDataSlot>();
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -88,35 +90,23 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventDailyLogin.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventDailyLogin.EVENT_TYPE;
 
-		public LogicArrayList<LogicDataSlot> GetDailyRewards()
-		{
-			return m_dailyRewards;
-		}
+		public LogicArrayList<LogicDataSlot> GetDailyRewards() =>
+			m_dailyRewards;
 
-		public int GetMinHoursToCollect()
-		{
-			return m_minHoursToCollect;
-		}
+		public int GetMinHoursToCollect() =>
+			m_minHoursToCollect;
 
-		public int GetMaxHoursToCollect()
-		{
-			return m_maxHoursToCollect;
-		}
+		public int GetMaxHoursToCollect() =>
+			m_maxHoursToCollect;
 
-		public int GetPriority()
-		{
-			return m_priority;
-		}
+		public int GetPriority() =>
+			m_priority;
 
 		/// <summary>Only for players who come back after a long time.</summary>
-		public bool IsReengagement()
-		{
-			return b_reengagement;
-		}
+		public bool IsReengagement() =>
+			b_reengagement;
 	}
 }

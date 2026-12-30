@@ -19,9 +19,7 @@ namespace Supercell.Magic.Logic.Data
 			i_capitalAttackCount = GetIntegerValue("CapitalAttackCount", 0);
 		}
 
-		public override int GetCapitalAttackCount()
-		{
-			return i_capitalAttackCount;
-		}
+		public override int GetCapitalAttackCount() =>
+			i_capitalAttackCount;
 	}
 }

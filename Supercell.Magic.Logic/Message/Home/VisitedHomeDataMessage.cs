@@ -8,11 +8,13 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 25863;
 
-		private int i_secondsSinceLastSave;
-		private int i_currentTimestamp;
+		private int
+			i_secondsSinceLastSave,
+			i_currentTimestamp,
+			i_visitType;
+
 		private LogicClientHome m_logicClientHome;
 		private LogicClientAvatar m_ownerLogicClientAvatar;
-		private int i_visitType;
 		private LogicClientAvatar m_visitorLogicClientAvatar;
 
 		public VisitedHomeDataMessage() : this(0)
@@ -68,15 +70,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return VisitedHomeDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			VisitedHomeDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -90,20 +88,16 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_visitorLogicClientAvatar = null;
 		}
 
-		public int GetSecondsSinceLastSave()
-		{
-			return i_secondsSinceLastSave;
-		}
+		public int GetSecondsSinceLastSave() =>
+			i_secondsSinceLastSave;
 
 		public void SetSecondsSinceLastSave(int value)
 		{
 			i_secondsSinceLastSave = value;
 		}
 
-		public int GetCurrentTimestamp()
-		{
-			return i_currentTimestamp;
-		}
+		public int GetCurrentTimestamp() =>
+			i_currentTimestamp;
 
 		public void SetCurrentTimestamp(int value)
 		{
@@ -134,10 +128,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_ownerLogicClientAvatar = value;
 		}
 
-		public int GetVisitType()
-		{
-			return i_visitType;
-		}
+		public int GetVisitType() =>
+			i_visitType;
 
 		public void SetVisitType(int value)
 		{

@@ -22,10 +22,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_targetId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.START_RESEARCHER_APPRENTICE_JOB;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.START_RESEARCHER_APPRENTICE_JOB;
 
 		public override void Destruct()
 		{

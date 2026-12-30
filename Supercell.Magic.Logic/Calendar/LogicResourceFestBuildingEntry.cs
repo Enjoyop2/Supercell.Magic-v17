@@ -5,8 +5,9 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicResourceFestBuildingEntry: how much more a building makes in a Resource Fest, in percent.</summary>
 	public class LogicResourceFestBuildingEntry
 	{
-		private readonly LogicData m_building;
 		private readonly int m_modifier;
+
+		private readonly LogicData m_building;
 
 		public LogicResourceFestBuildingEntry(LogicData building, int modifier)
 		{
@@ -14,14 +15,10 @@ namespace Supercell.Magic.Logic.Calendar
 			m_modifier = modifier;
 		}
 
-		public LogicData GetBuilding()
-		{
-			return m_building;
-		}
+		public LogicData GetBuilding() =>
+			m_building;
 
-		public int GetModifier()
-		{
-			return m_modifier;
-		}
+		public int GetModifier() =>
+			m_modifier;
 	}
 }

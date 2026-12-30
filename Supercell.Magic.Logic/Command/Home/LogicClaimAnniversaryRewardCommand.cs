@@ -7,9 +7,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimAnniversaryRewardCommand : LogicCommand
 	{
-		private int i_rewardIndex;
 		private bool b_value20;
-		private int i_eventId;
+
+		private int
+			i_rewardIndex,
+			i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -61,9 +63,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLAIM_ANNIVERSARY_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLAIM_ANNIVERSARY_REWARD;
 	}
 }

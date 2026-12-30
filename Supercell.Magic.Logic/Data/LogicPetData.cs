@@ -7,18 +7,26 @@ namespace Supercell.Magic.Logic.Data
 {
 	public sealed class LogicPetData : LogicCharacterData
 	{
-		public const int HERO_DEATH_ABILITY_TYPE_BOOST_SELF = 0;
-		public const int HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO = 1;
-		public const int HERO_DEATH_ABILITY_TYPE_SWITCH_HERO = 2;
+		public const int
+			HERO_DEATH_ABILITY_TYPE_BOOST_SELF = 0,
+			HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO = 1,
+			HERO_DEATH_ABILITY_TYPE_SWITCH_HERO = 2;
 
-		private int i_leashLength;
-		private int i_heroDeathAbilityType;
+		private bool
+			b_carriesMaster,
+			b_recallWithMaster;
+
+		private int
+			i_leashLength,
+			i_heroDeathAbilityType;
+
+		private string
+			s_value1184,
+			s_value1200;
+
 		private int[] ai_heroDeathAbilityLevel;
+
 		private LogicSpellData m_heroDeathAbilitySpellData;
-		private bool b_carriesMaster;
-		private bool b_recallWithMaster;
-		private string s_value1184;
-		private string s_value1200;
 
 		public LogicPetData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -92,39 +100,25 @@ namespace Supercell.Magic.Logic.Data
 			return -1;
 		}
 
-		public int GetLeashLength()
-		{
-			return i_leashLength;
-		}
+		public int GetLeashLength() =>
+			i_leashLength;
 
-		public int GetHeroDeathAbilityType()
-		{
-			return i_heroDeathAbilityType;
-		}
+		public int GetHeroDeathAbilityType() =>
+			i_heroDeathAbilityType;
 
-		public int GetHeroDeathAbilityLevel(int upgLevel)
-		{
-			return ai_heroDeathAbilityLevel[upgLevel];
-		}
+		public int GetHeroDeathAbilityLevel(int upgLevel) =>
+			ai_heroDeathAbilityLevel[upgLevel];
 
-		public LogicSpellData GetHeroDeathAbilitySpell()
-		{
-			return m_heroDeathAbilitySpellData;
-		}
+		public LogicSpellData GetHeroDeathAbilitySpell() =>
+			m_heroDeathAbilitySpellData;
 
-		public bool GetCarriesMaster()
-		{
-			return b_carriesMaster;
-		}
+		public bool GetCarriesMaster() =>
+			b_carriesMaster;
 
-		public bool GetRecallWithMaster()
-		{
-			return b_recallWithMaster;
-		}
+		public bool GetRecallWithMaster() =>
+			b_recallWithMaster;
 
-		public override int GetCombatItemType()
-		{
-			return LogicCombatItemData.COMBAT_ITEM_TYPE_PET;
-		}
+		public override int GetCombatItemType() =>
+			LogicCombatItemData.COMBAT_ITEM_TYPE_PET;
 	}
 }

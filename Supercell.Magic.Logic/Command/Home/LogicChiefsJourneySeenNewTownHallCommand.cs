@@ -8,8 +8,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicChiefsJourneySeenNewTownHallCommand : LogicCommand
 	{
 		private bool b_value20;
-		private int i_level;
-		private int i_villageType;
+
+		private int
+			i_level,
+			i_villageType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_villageType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHIEFS_JOURNEY_SEEN_NEW_TOWN_HALL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHIEFS_JOURNEY_SEEN_NEW_TOWN_HALL;
 
 		public override int Execute(LogicLevel level)
 		{

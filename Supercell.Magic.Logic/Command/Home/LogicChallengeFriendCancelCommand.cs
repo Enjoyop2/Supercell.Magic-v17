@@ -6,10 +6,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player withdraws the friendly challenge.</summary>
 	public sealed class LogicChallengeFriendCancelCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHALLENGE_FRIEND_CANCEL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHALLENGE_FRIEND_CANCEL;
 
 		public override int Execute(LogicLevel level)
 		{

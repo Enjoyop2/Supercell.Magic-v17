@@ -9,9 +9,11 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 28320;
 
-		private int i_streamEndSubtick;
-		private int i_attackerSpectatorCount;
-		private int i_defenderSpectatorCount;
+		private int
+			i_streamEndSubtick,
+			i_attackerSpectatorCount,
+			i_defenderSpectatorCount;
+
 		private LogicArrayList<LogicCommand> m_commands;
 
 		public LiveReplayDataMessage() : this(0)
@@ -80,15 +82,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return LiveReplayDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LiveReplayDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
@@ -100,30 +98,24 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_commands = null;
 		}
 
-		public int GetStreamEndSubtick()
-		{
-			return i_streamEndSubtick;
-		}
+		public int GetStreamEndSubtick() =>
+			i_streamEndSubtick;
 
 		public void SetStreamEndSubtick(int value)
 		{
 			i_streamEndSubtick = value;
 		}
 
-		public int GetAttackerSpectatorCount()
-		{
-			return i_attackerSpectatorCount;
-		}
+		public int GetAttackerSpectatorCount() =>
+			i_attackerSpectatorCount;
 
 		public void SetAttackerSpectatorCount(int value)
 		{
 			i_attackerSpectatorCount = value;
 		}
 
-		public int GetDefenderSpectatorCount()
-		{
-			return i_defenderSpectatorCount;
-		}
+		public int GetDefenderSpectatorCount() =>
+			i_defenderSpectatorCount;
 
 		public void SetDefenderSpectatorCount(int value)
 		{

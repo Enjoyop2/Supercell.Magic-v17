@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 16022;
 
-		private LogicLong m_allianceId;
 		private string s_message;
+
+		private LogicLong m_allianceId;
 
 		public RequestJoinAllianceMessage() : this(0)
 		{
@@ -36,15 +37,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_stream.WriteString(s_message);
 		}
 
-		public override short GetMessageType()
-		{
-			return RequestJoinAllianceMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			RequestJoinAllianceMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public LogicLong RemoveAllianceId()
 		{
@@ -58,10 +55,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceId = id;
 		}
 
-		public string GetMessage()
-		{
-			return s_message;
-		}
+		public string GetMessage() =>
+			s_message;
 
 		public void SetMessage(string value)
 		{

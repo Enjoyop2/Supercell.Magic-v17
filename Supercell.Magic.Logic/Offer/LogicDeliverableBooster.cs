@@ -10,9 +10,11 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>v17.360.13 LogicDeliverableBooster: magic items.</summary>
 	public class LogicDeliverableBooster : LogicDeliverable
 	{
+		private int
+			i_boosterAmount,
+			i_source;
+
 		private LogicBoosterData m_boosterData;
-		private int i_boosterAmount;
-		private int i_source;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -50,10 +52,8 @@ namespace Supercell.Magic.Logic.Offer
 			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
-		public override int GetDeliverableType()
-		{
-			return 8;
-		}
+		public override int GetDeliverableType() =>
+			8;
 
 		public override bool Deliver(LogicLevel level)
 		{
@@ -72,45 +72,33 @@ namespace Supercell.Magic.Logic.Offer
 			return true;
 		}
 
-		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
-		{
-			return !checkLimits || level.GetPlayerAvatar().GetBoosterCount(m_boosterData) + i_boosterAmount <= m_boosterData.GetMaxItems();
-		}
+		public override bool CanBeDeliver(LogicLevel level, bool checkLimits) =>
+			!checkLimits || level.GetPlayerAvatar().GetBoosterCount(m_boosterData) + i_boosterAmount <= m_boosterData.GetMaxItems();
 
-		public override bool IsRevokable()
-		{
-			return true;
-		}
+		public override bool IsRevokable() =>
+			true;
 
-		public override LogicData GetData()
-		{
-			return m_boosterData;
-		}
+		public override LogicData GetData() =>
+			m_boosterData;
 
-		public LogicBoosterData GetBoosterData()
-		{
-			return m_boosterData;
-		}
+		public LogicBoosterData GetBoosterData() =>
+			m_boosterData;
 
 		public void SetBoosterData(LogicBoosterData data)
 		{
 			m_boosterData = data;
 		}
 
-		public int GetBoosterAmount()
-		{
-			return i_boosterAmount;
-		}
+		public int GetBoosterAmount() =>
+			i_boosterAmount;
 
 		public void SetBoosterAmount(int value)
 		{
 			i_boosterAmount = value;
 		}
 
-		public int GetSource()
-		{
-			return i_source;
-		}
+		public int GetSource() =>
+			i_source;
 
 		public void SetSource(int value)
 		{

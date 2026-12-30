@@ -8,9 +8,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 23274;
 
+		private int
+			i_avatarDuelTournamentMonth,
+			i_avatarDuelTournamentYear;
+
 		private LogicArrayList<AvatarDuelTournamentResultEntry> m_avatarDuelTournamentResults;
-		private int i_avatarDuelTournamentMonth;
-		private int i_avatarDuelTournamentYear;
 
 		public LastAvatarDuelTournamentResultsMessage() : base(0)
 		{
@@ -51,25 +53,17 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			return results;
 		}
 
-		public int GetAvatarDuelTournamentYear()
-		{
-			return i_avatarDuelTournamentYear;
-		}
+		public int GetAvatarDuelTournamentYear() =>
+			i_avatarDuelTournamentYear;
 
-		public int GetAvatarDuelTournamentMonth()
-		{
-			return i_avatarDuelTournamentMonth;
-		}
+		public int GetAvatarDuelTournamentMonth() =>
+			i_avatarDuelTournamentMonth;
 
-		public override short GetMessageType()
-		{
-			return LastAvatarDuelTournamentResultsMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LastAvatarDuelTournamentResultsMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{

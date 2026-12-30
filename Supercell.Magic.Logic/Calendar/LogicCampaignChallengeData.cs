@@ -11,14 +11,17 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicCampaignChallengeData: one map of a challenge campaign. The map itself comes with the calendar.</summary>
 	public class LogicCampaignChallengeData
 	{
+		private readonly int
+			m_index,
+			m_eventId;
+
+		private readonly string m_leaderboardUrl;
+
 		private readonly LogicCalendarInlineFile m_challengeData;
 		private readonly LogicCalendarInlineFile m_levelJSON;
 		private readonly LogicCalendarInlineFile m_deploySteps;
-		private readonly string m_leaderboardUrl;
 
 		private LogicCalendarEventNpcData m_npcData;
-		private readonly int m_index;
-		private readonly int m_eventId;
 
 		public LogicCampaignChallengeData(LogicJSONObject jsonObject, int index, int eventId)
 		{
@@ -63,25 +66,17 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public LogicCalendarInlineFile GetChallengeData()
-		{
-			return m_challengeData;
-		}
+		public LogicCalendarInlineFile GetChallengeData() =>
+			m_challengeData;
 
-		public LogicCalendarInlineFile GetLevelJSON()
-		{
-			return m_levelJSON;
-		}
+		public LogicCalendarInlineFile GetLevelJSON() =>
+			m_levelJSON;
 
-		public int GetIndex()
-		{
-			return m_index;
-		}
+		public int GetIndex() =>
+			m_index;
 
-		public int GetEventId()
-		{
-			return m_eventId;
-		}
+		public int GetEventId() =>
+			m_eventId;
 
 		public LogicCalendarEventNpcData GetNpcData()
 		{
@@ -139,9 +134,7 @@ namespace Supercell.Magic.Logic.Calendar
 		}
 
 		/// <summary>The map in npcs.csv that keeps the stars of this one.</summary>
-		public LogicNpcData GetEventSlot()
-		{
-			return LogicDataTables.GetNpcByName("CC_EventSlot_" + m_index, null);
-		}
+		public LogicNpcData GetEventSlot() =>
+			LogicDataTables.GetNpcByName("CC_EventSlot_" + m_index, null);
 	}
 }

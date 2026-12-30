@@ -5,10 +5,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen the upgrades that finished while away.</summary>
 	public sealed class LogicSeenCompletedUpgradesCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SEEN_COMPLETED_UPGRADES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SEEN_COMPLETED_UPGRADES;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -5,11 +5,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public class LogicWarStats
 	{
+		private int
+			i_attacks,
+			i_attackStars,
+			i_defenseStars,
+			i_destructionPct;
+
 		private LogicLong m_avatarId;
-		private int i_attacks;
-		private int i_attackStars;
-		private int i_defenseStars;
-		private int i_destructionPct;
 
 		public virtual void Destruct()
 		{
@@ -41,30 +43,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			i_destructionPct = stream.ReadInt();
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
-		public int GetAttacks()
-		{
-			return i_attacks;
-		}
+		public int GetAttacks() =>
+			i_attacks;
 
-		public int GetAttackStars()
-		{
-			return i_attackStars;
-		}
+		public int GetAttackStars() =>
+			i_attackStars;
 
-		public int GetDefenseStars()
-		{
-			return i_defenseStars;
-		}
+		public int GetDefenseStars() =>
+			i_defenseStars;
 
-		public int GetDestructionPct()
-		{
-			return i_destructionPct;
-		}
+		public int GetDestructionPct() =>
+			i_destructionPct;
 
 		public void SetAvatarId(LogicLong value) => m_avatarId = value;
 

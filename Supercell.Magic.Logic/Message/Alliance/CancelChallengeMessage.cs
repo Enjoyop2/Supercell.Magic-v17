@@ -44,15 +44,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return CancelChallengeMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			CancelChallengeMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -61,10 +57,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_challengeId = null;
 		}
 
-		public LogicLong GetChallengeId()
-		{
-			return m_challengeId;
-		}
+		public LogicLong GetChallengeId() =>
+			m_challengeId;
 
 		public void SetChallengeId(LogicLong value)
 		{

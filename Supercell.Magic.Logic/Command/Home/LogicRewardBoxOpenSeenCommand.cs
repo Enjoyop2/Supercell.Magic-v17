@@ -19,10 +19,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_index);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REWARD_BOX_OPEN_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REWARD_BOX_OPEN_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

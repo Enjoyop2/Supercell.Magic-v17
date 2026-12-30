@@ -7,16 +7,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ArrangedWarRequestSentEntry : StreamEntry
 	{
+		private int
+			i_value104,
+			i_value108,
+			i_state,
+			i_cwSize,
+			i_warDuration,
+			i_prepDuration,
+			i_numberOfAttacks;
+
+		private string
+			s_allianceName,
+			s_responderName;
+
 		private LogicLong m_allianceId;
-		private int i_value104;
-		private int i_value108;
-		private int i_state;
-		private int i_cwSize;
-		private int i_warDuration;
-		private int i_prepDuration;
-		private int i_numberOfAttacks;
-		private string s_allianceName;
-		private string s_responderName;
 		private LogicData m_value168;
 
 		public ArrangedWarRequestSentEntry()
@@ -81,10 +85,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value168 = null;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value) => m_allianceId = value;
 
@@ -92,66 +94,50 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void SetValue108(int value) => i_value108 = value;
 
-		public int GetState()
-		{
-			return i_state;
-		}
+		public int GetState() =>
+			i_state;
 
 		public void SetState(int value)
 		{
 			i_state = value;
 		}
 
-		public int GetCwSize()
-		{
-			return i_cwSize;
-		}
+		public int GetCwSize() =>
+			i_cwSize;
 
 		public void SetCwSize(int value) => i_cwSize = value;
 
-		public int GetWarDuration()
-		{
-			return i_warDuration;
-		}
+		public int GetWarDuration() =>
+			i_warDuration;
 
 		public void SetWarDuration(int value) => i_warDuration = value;
 
-		public int GetPrepDuration()
-		{
-			return i_prepDuration;
-		}
+		public int GetPrepDuration() =>
+			i_prepDuration;
 
 		public void SetPrepDuration(int value) => i_prepDuration = value;
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value) => s_allianceName = value;
 
-		public string GetResponderName()
-		{
-			return s_responderName;
-		}
+		public string GetResponderName() =>
+			s_responderName;
 
 		public void SetResponderName(string value)
 		{
 			s_responderName = value;
 		}
 
-		public int GetNumberOfAttacks()
-		{
-			return i_numberOfAttacks != 0 ? i_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
-		}
+		public int GetNumberOfAttacks() =>
+			i_numberOfAttacks != 0 ? i_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
 
 		public void SetNumberOfAttacks(int value) => i_numberOfAttacks = value;
 
 		public void SetValue168(LogicData value) => m_value168 = value;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.ARRANGED_WAR_REQUEST_SENT;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.ARRANGED_WAR_REQUEST_SENT;
 	}
 }

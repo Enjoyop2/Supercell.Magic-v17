@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Saves the active army under a name.</summary>
 	public sealed class LogicSaveActiveArmyToLoadoutCommand : LogicCommand
 	{
-		private string m_name = string.Empty;
 		private int i_loadoutIndex;
+
+		private string m_name = string.Empty;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_loadoutIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SAVE_ACTIVE_ARMY_TO_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SAVE_ACTIVE_ARMY_TO_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

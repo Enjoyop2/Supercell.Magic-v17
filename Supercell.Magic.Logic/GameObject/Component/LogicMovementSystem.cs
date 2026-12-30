@@ -11,7 +11,37 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	public class LogicMovementSystem
 	{
 		private const int BOOST_SLOTS = 6;
+
 		private const int SLOW_SLOTS_START = 3;
+
+		private bool
+			b_ignorePush,
+			b_value77,
+			b_value80,
+			b_value280,
+			b_removeInvalidBlockingObstacles,
+			b_useAccurateRoundingForMovement;
+
+		private int
+			i_speed,
+			i_abilitySpeedBoost,
+			i_direction,
+			i_pathLength,
+			i_value156,
+			i_value160,
+			i_value252,
+			i_value272,
+			i_value276,
+			i_waitIdleTime,
+			i_pushTime,
+			m_pushInitTime = 500,
+			i_patrolAreaCounter;
+
+		private readonly int[]
+			m_boostTime = new int[LogicMovementSystem.BOOST_SLOTS],
+			m_boostSpeed = new int[LogicMovementSystem.BOOST_SLOTS],
+			m_preventsPushId = new int[3],
+			m_preventsPushTime = new int[3];
 
 		private LogicMovementComponent m_parent;
 		private LogicPathFinder m_pathFinder;
@@ -30,42 +60,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicArrayList<LogicVector2> m_wayPoints;
 		private LogicGameObject m_patrolPost;
 
-		private bool b_ignorePush;
-		private bool b_value77;
-		private bool b_value80;
-		private bool b_value280; // the path leads over a wall that is jumped over
-		private bool b_removeInvalidBlockingObstacles;
-		private bool b_useAccurateRoundingForMovement;
-
-		private int i_speed;
-		private int i_abilitySpeedBoost;
-		private int i_direction;
-		private int i_pathLength;
-		private int i_value156; // the length of the current part of the path
-		private int i_value160; // what is walked of the current part of the path
-		private int i_value252; // the length of the path when it was made
-		private int i_value272; // the time in ms that the force lasts
-		private int i_value276; // the percentage of the force
-		private int i_waitIdleTime;
-		private int i_pushTime;
-		private int m_pushInitTime = 500;
-		private int i_patrolAreaCounter;
-
-		private readonly int[] m_boostTime = new int[LogicMovementSystem.BOOST_SLOTS];
-		private readonly int[] m_boostSpeed = new int[LogicMovementSystem.BOOST_SLOTS];
-		private readonly int[] m_preventsPushId = new int[3];
-		private readonly int[] m_preventsPushTime = new int[3];
-
 		public void SetValue77(bool value)
 		{
 			b_value77 = value;
 		}
 
 		/// <summary>The speed without boosts, slowdowns and frost.</summary>
-		public int GetValue136()
-		{
-			return i_speed;
-		}
+		public int GetValue136() =>
+			i_speed;
 
 		public void Init(int speed, LogicMovementComponent parent, LogicPathFinder pathFinder)
 		{
@@ -149,60 +151,42 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_abilitySpeedBoost = 16 * speed / 1000;
 		}
 
-		public int GetDirection()
-		{
-			return i_direction;
-		}
+		public int GetDirection() =>
+			i_direction;
 
 		public void SetDirection(int angle)
 		{
 			i_direction = angle;
 		}
 
-		public bool IgnorePush()
-		{
-			return b_ignorePush;
-		}
+		public bool IgnorePush() =>
+			b_ignorePush;
 
-		public LogicVector2 GetPosition()
-		{
-			return m_position;
-		}
+		public LogicVector2 GetPosition() =>
+			m_position;
 
-		public LogicVector2 GetPathEndPosition()
-		{
-			return m_pathEndPosition;
-		}
+		public LogicVector2 GetPathEndPosition() =>
+			m_pathEndPosition;
 
-		public LogicArrayList<LogicVector2> GetPath()
-		{
-			return m_path;
-		}
+		public LogicArrayList<LogicVector2> GetPath() =>
+			m_path;
 
-		public int GetPathLength()
-		{
-			return i_pathLength;
-		}
+		public int GetPathLength() =>
+			i_pathLength;
 
-		public int GetValue160()
-		{
-			return i_value160;
-		}
+		public int GetValue160() =>
+			i_value160;
 
-		public bool GetValue80()
-		{
-			return b_value80;
-		}
+		public bool GetValue80() =>
+			b_value80;
 
 		public void SetValue80(bool value)
 		{
 			b_value80 = value;
 		}
 
-		public bool GetValue280()
-		{
-			return b_value280;
-		}
+		public bool GetValue280() =>
+			b_value280;
 
 		public void ClearPath()
 		{
@@ -217,10 +201,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			b_value280 = false;
 		}
 
-		public bool NotMoving()
-		{
-			return m_path.Size() == 0;
-		}
+		public bool NotMoving() =>
+			m_path.Size() == 0;
 
 		public void Reset(int x, int y, int z)
 		{
@@ -313,15 +295,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			SubTickHelper(m_parent.GetParent().GetLevel());
 		}
 
-		public LogicGameObject GetBlockingObstacle()
-		{
-			return m_blockingObstacles.Size() > 0 ? m_blockingObstacles[m_blockingObstacles.Size() - 1] : null;
-		}
+		public LogicGameObject GetBlockingObstacle() =>
+			m_blockingObstacles.Size() > 0 ? m_blockingObstacles[m_blockingObstacles.Size() - 1] : null;
 
-		public int GetWallCountInPath()
-		{
-			return m_blockingObstacles.Size();
-		}
+		public int GetWallCountInPath() =>
+			m_blockingObstacles.Size();
 
 		public void SubTickHelper(LogicLevel level)
 		{
@@ -616,10 +594,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool IsPushed()
-		{
-			return i_pushTime > 0;
-		}
+		public bool IsPushed() =>
+			i_pushTime > 0;
 
 		public void MoveComplete(LogicLevel level)
 		{
@@ -1107,10 +1083,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public bool IsBoostedPositively()
-		{
-			return i_abilitySpeedBoost > 0 || m_boostTime[0] > 0 || m_boostTime[1] > 0 || m_boostTime[2] > 0;
-		}
+		public bool IsBoostedPositively() =>
+			i_abilitySpeedBoost > 0 || m_boostTime[0] > 0 || m_boostTime[1] > 0 || m_boostTime[2] > 0;
 
 		public void PushCharacterOutFromCollision()
 		{
@@ -1134,20 +1108,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			i_value276 = LogicMath.Clamp(i_value276 + percentage, 0, 100);
 		}
 
-		public LogicGameObject GetPatrolPost()
-		{
-			return m_patrolPost;
-		}
+		public LogicGameObject GetPatrolPost() =>
+			m_patrolPost;
 
 		public void SetPatrolPost(LogicGameObject value)
 		{
 			m_patrolPost = value;
 		}
 
-		public int GetWaitIdleTime()
-		{
-			return i_waitIdleTime;
-		}
+		public int GetWaitIdleTime() =>
+			i_waitIdleTime;
 
 		public void SetFreezeTime(int value)
 		{

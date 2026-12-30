@@ -7,19 +7,21 @@ namespace Supercell.Magic.Logic.Level
 	/// <summary>v17.360.13 LogicSimpleTileMap: which tiles of one Builder Base stage are taken, and by how many buildings.</summary>
 	public class LogicSimpleTileMap
 	{
-		private readonly int m_stage;
-		private readonly int m_builderHallLevel;
-		private readonly int m_width;
-		private readonly int m_height;
-		private readonly int m_borderSize;
+		private int
+			i_defenseCount,
+			i_wallCount,
+			i_trapCount;
+		private readonly int
+			m_stage,
+			m_builderHallLevel,
+			m_width,
+			m_height,
+			m_borderSize;
+
+		private readonly int[] m_buildingCounts;
 
 		private readonly LogicBBStageData m_stageData;
 		private readonly LogicGameObject[] m_gameObjects;
-		private readonly int[] m_buildingCounts;
-
-		private int i_defenseCount;
-		private int i_wallCount;
-		private int i_trapCount;
 
 		public LogicSimpleTileMap(int stage, int builderHallLevel, int width, int height, int borderSize)
 		{

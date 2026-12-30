@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_enabled);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_SHOW_LAST_RAID_SEASON_RESULTS_SCREEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_SHOW_LAST_RAID_SEASON_RESULTS_SCREEN;
 
 		public override int Execute(LogicLevel level)
 		{

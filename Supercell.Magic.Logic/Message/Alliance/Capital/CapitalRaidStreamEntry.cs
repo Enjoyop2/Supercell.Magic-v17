@@ -8,23 +8,26 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	/// <summary>v17.360.13 CapitalRaidStreamEntry (0x100d46bb4 / 0x100d46dac).</summary>
 	public sealed class CapitalRaidStreamEntry
 	{
-		private LogicLong m_value24;
+		private int
+			i_value72,
+			i_value76,
+			i_value80,
+			i_value84,
+			i_value112,
+			i_value100,
+			i_value96,
+			i_value92,
+			i_value88;
+
 		private string m_value40 = string.Empty;
-		private int i_value72;
-		private int i_value76;
-		private int i_value80;
-		private int i_value84;
+
+		private LogicLong m_value24;
 		private LogicLong m_value104;
-		private int i_value112;
-		private int i_value100;
 		private LogicLong m_value32;
 		private LogicLong m_value16;
-		private int i_value96;
 		private LogicLong m_value8;
 		private LogicCapitalDistrictData m_value64;
-		private int i_value92;
 		private LogicLong m_value56;
-		private int i_value88;
 
 		public LogicLong GetValue24() => m_value24;
 

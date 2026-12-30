@@ -4,18 +4,20 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicDecoData : LogicGameObjectData
 	{
-		private int i_width;
-		private int i_height;
-		private int i_passableSubtilesAtEdge;
-		private int i_buildCost;
-		private int i_maxCount;
-		private int i_requiredExpLevel;
-		private int i_requiredTownHallLevel;
+		private bool
+			b_inShop,
+			b_passable,
+			b_isFadedAndPassableInCombat,
+			b_nationalFlag;
 
-		private bool b_inShop;
-		private bool b_passable;
-		private bool b_isFadedAndPassableInCombat;
-		private bool b_nationalFlag;
+		private int
+			i_width,
+			i_height,
+			i_passableSubtilesAtEdge,
+			i_buildCost,
+			i_maxCount,
+			i_requiredExpLevel,
+			i_requiredTownHallLevel;
 
 		private LogicResourceData m_buildResourceData;
 		private LogicDecoAnimConfig m_animConfig;
@@ -45,70 +47,44 @@ namespace Supercell.Magic.Logic.Data
 			m_animConfig = new LogicDecoAnimConfig(this);
 		}
 
-		public bool IsInShop()
-		{
-			return b_inShop;
-		}
+		public bool IsInShop() =>
+			b_inShop;
 
-		public int GetMaxCount()
-		{
-			return i_maxCount;
-		}
+		public int GetMaxCount() =>
+			i_maxCount;
 
-		public int GetRequiredExpLevel()
-		{
-			return i_requiredExpLevel;
-		}
+		public int GetRequiredExpLevel() =>
+			i_requiredExpLevel;
 
 		/// <summary>The upgrade level of the town hall in the village of the decoration, -1 without a requirement.</summary>
-		public int GetRequiredTownHallLevel()
-		{
-			return i_requiredTownHallLevel;
-		}
+		public int GetRequiredTownHallLevel() =>
+			i_requiredTownHallLevel;
 
-		public int GetBuildCost()
-		{
-			return i_buildCost;
-		}
+		public int GetBuildCost() =>
+			i_buildCost;
 
-		public int GetWidth()
-		{
-			return i_width;
-		}
+		public int GetWidth() =>
+			i_width;
 
-		public int GetHeight()
-		{
-			return i_height;
-		}
+		public int GetHeight() =>
+			i_height;
 
-		public LogicResourceData GetBuildResource()
-		{
-			return m_buildResourceData;
-		}
+		public LogicResourceData GetBuildResource() =>
+			m_buildResourceData;
 
-		public int GetPassableSubtilesAtEdge()
-		{
-			return i_passableSubtilesAtEdge;
-		}
+		public int GetPassableSubtilesAtEdge() =>
+			i_passableSubtilesAtEdge;
 
-		public bool IsFadedAndPassableInCombat()
-		{
-			return b_isFadedAndPassableInCombat;
-		}
+		public bool IsFadedAndPassableInCombat() =>
+			b_isFadedAndPassableInCombat;
 
-		public bool IsPassable()
-		{
-			return b_passable;
-		}
+		public bool IsPassable() =>
+			b_passable;
 
-		public bool IsNationalFlag()
-		{
-			return b_nationalFlag;
-		}
+		public bool IsNationalFlag() =>
+			b_nationalFlag;
 
-		public LogicDecoAnimConfig GetAnimConfig()
-		{
-			return m_animConfig;
-		}
+		public LogicDecoAnimConfig GetAnimConfig() =>
+			m_animConfig;
 	}
 }

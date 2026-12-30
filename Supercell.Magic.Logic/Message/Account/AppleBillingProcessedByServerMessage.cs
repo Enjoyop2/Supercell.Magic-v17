@@ -6,9 +6,11 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 21111;
 
-		private string s_tid;
-		private string s_prodId;
 		private int i_value176;
+
+		private string
+			s_tid,
+			s_prodId;
 
 		public AppleBillingProcessedByServerMessage() : this(0)
 		{
@@ -40,15 +42,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt(i_value176);
 		}
 
-		public override short GetMessageType()
-		{
-			return AppleBillingProcessedByServerMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AppleBillingProcessedByServerMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
@@ -62,20 +60,16 @@ namespace Supercell.Magic.Logic.Message.Account
 		public int GetValue176() => i_value176;
 		public void SetValue176(int value) => i_value176 = value;
 
-		public string GetTID()
-		{
-			return s_tid;
-		}
+		public string GetTID() =>
+			s_tid;
 
 		public void SetTID(string value)
 		{
 			s_tid = value;
 		}
 
-		public string GetProdId()
-		{
-			return s_prodId;
-		}
+		public string GetProdId() =>
+			s_prodId;
 
 		public void SetProdId(string value)
 		{

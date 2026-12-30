@@ -6,8 +6,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicChangeAvatarNameCommand : LogicServerCommand
 	{
-		private string s_avatarName;
-		private string s_supercellIdValue;
+		private string
+			s_avatarName,
+			s_supercellIdValue;
 
 		public override void Destruct()
 		{
@@ -46,10 +47,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CHANGE_AVATAR_NAME;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CHANGE_AVATAR_NAME;
 
 		public void SetAvatarName(string avatarName)
 		{

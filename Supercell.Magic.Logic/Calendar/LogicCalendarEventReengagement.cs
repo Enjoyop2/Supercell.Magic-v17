@@ -10,19 +10,20 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 29;
 
-		private int i_minAbsenceDays;
-		private int i_maxAbsenceDays;
-		private int i_minUpgradeScaling;
-		private int i_maxUpgradeScaling;
-		private int i_trainingBoostHours;
-		private int i_starBonusBoostHours;
-		private int i_trainingBoostMultiplier;
-		private int i_cooldownDays;
-		private int i_seasonEndDays;
-		private int i_bpMinBonusDaysLeft;
-		private int i_bpMaxBonusDaysLeft;
-		private int i_bpMinBonusPercentage;
-		private int i_bpMaxBonusPercentage;
+		private int
+			i_minAbsenceDays,
+			i_maxAbsenceDays,
+			i_minUpgradeScaling,
+			i_maxUpgradeScaling,
+			i_trainingBoostHours,
+			i_starBonusBoostHours,
+			i_trainingBoostMultiplier,
+			i_cooldownDays,
+			i_seasonEndDays,
+			i_bpMinBonusDaysLeft,
+			i_bpMaxBonusDaysLeft,
+			i_bpMinBonusPercentage,
+			i_bpMaxBonusPercentage;
 
 		private readonly LogicArrayList<LogicArrayList<LogicData>> m_days = new LogicArrayList<LogicArrayList<LogicData>>();
 		private readonly LogicArrayList<LogicReengagementRewardTier> m_rewards = new LogicArrayList<LogicReengagementRewardTier>();
@@ -201,89 +202,55 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventReengagement.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventReengagement.EVENT_TYPE;
 
-		public int GetMinAbsenceDays()
-		{
-			return i_minAbsenceDays;
-		}
+		public int GetMinAbsenceDays() =>
+			i_minAbsenceDays;
 
-		public int GetMaxAbsenceDays()
-		{
-			return i_maxAbsenceDays;
-		}
+		public int GetMaxAbsenceDays() =>
+			i_maxAbsenceDays;
 
-		public int GetMinUpgradeScaling()
-		{
-			return i_minUpgradeScaling;
-		}
+		public int GetMinUpgradeScaling() =>
+			i_minUpgradeScaling;
 
-		public int GetMaxUpgradeScaling()
-		{
-			return i_maxUpgradeScaling;
-		}
+		public int GetMaxUpgradeScaling() =>
+			i_maxUpgradeScaling;
 
-		public int GetTrainingBoostHours()
-		{
-			return i_trainingBoostHours;
-		}
+		public int GetTrainingBoostHours() =>
+			i_trainingBoostHours;
 
-		public int GetStarBonusBoostHours()
-		{
-			return i_starBonusBoostHours;
-		}
+		public int GetStarBonusBoostHours() =>
+			i_starBonusBoostHours;
 
-		public int GetTrainingBoostMultiplier()
-		{
-			return i_trainingBoostMultiplier;
-		}
+		public int GetTrainingBoostMultiplier() =>
+			i_trainingBoostMultiplier;
 
-		public int GetCooldownDays()
-		{
-			return i_cooldownDays;
-		}
+		public int GetCooldownDays() =>
+			i_cooldownDays;
 
-		public int GetSeasonEndDays()
-		{
-			return i_seasonEndDays;
-		}
+		public int GetSeasonEndDays() =>
+			i_seasonEndDays;
 
-		public int GetBpMinBonusDaysLeft()
-		{
-			return i_bpMinBonusDaysLeft;
-		}
+		public int GetBpMinBonusDaysLeft() =>
+			i_bpMinBonusDaysLeft;
 
-		public int GetBpMaxBonusDaysLeft()
-		{
-			return i_bpMaxBonusDaysLeft;
-		}
+		public int GetBpMaxBonusDaysLeft() =>
+			i_bpMaxBonusDaysLeft;
 
-		public int GetBpMinBonusPercentage()
-		{
-			return i_bpMinBonusPercentage;
-		}
+		public int GetBpMinBonusPercentage() =>
+			i_bpMinBonusPercentage;
 
-		public int GetBpMaxBonusPercentage()
-		{
-			return i_bpMaxBonusPercentage;
-		}
+		public int GetBpMaxBonusPercentage() =>
+			i_bpMaxBonusPercentage;
 
-		public LogicArrayList<LogicArrayList<LogicData>> GetDays()
-		{
-			return m_days;
-		}
+		public LogicArrayList<LogicArrayList<LogicData>> GetDays() =>
+			m_days;
 
-		public LogicArrayList<LogicReengagementRewardTier> GetRewards()
-		{
-			return m_rewards;
-		}
+		public LogicArrayList<LogicReengagementRewardTier> GetRewards() =>
+			m_rewards;
 
-		public LogicArrayList<LogicReengagementReducedDifficulty> GetThReducedDifficultyAmount()
-		{
-			return m_thReducedDifficultyAmount;
-		}
+		public LogicArrayList<LogicReengagementReducedDifficulty> GetThReducedDifficultyAmount() =>
+			m_thReducedDifficultyAmount;
 	}
 }

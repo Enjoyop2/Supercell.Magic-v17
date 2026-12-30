@@ -9,37 +9,40 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 10101;
 
+		private bool
+			b_androidClient,
+			b_advertisingEnabled;
+
+		private int
+			i_featureFlags,
+			i_clientMajorVersion,
+			i_clientMinorVersion,
+			i_clientFlags,
+			i_clientBuildVersion,
+			i_appStore;
+
+		private string
+			s_androidId,
+			s_adid,
+			s_device,
+			s_imei,
+			s_macAddress,
+			s_openUDID,
+			s_osVersion,
+			s_advertisingId,
+			s_appVersion,
+			s_passToken,
+			s_preferredDeviceLanguage,
+			s_resourceSha,
+			s_udid,
+			s_kunlunSSO,
+			s_kunlunUserId,
+			s_appStoreCountry;
+
 		private LogicLong m_accountId;
 		private LogicData m_preferredLanguage;
 
-		private bool b_androidClient;
-		private bool b_advertisingEnabled;
-
-		private int i_featureFlags;
-		private int i_clientMajorVersion;
-		private int i_clientMinorVersion;
-		private int i_clientFlags;
-		private int i_clientBuildVersion;
-		private int i_appStore;
-
 		private byte[] m_supercellIdToken;
-
-		private string s_androidId;
-		private string s_adid;
-		private string s_device;
-		private string s_imei;
-		private string s_macAddress;
-		private string s_openUDID;
-		private string s_osVersion;
-		private string s_advertisingId;
-		private string s_appVersion;
-		private string s_passToken;
-		private string s_preferredDeviceLanguage;
-		private string s_resourceSha;
-		private string s_udid;
-		private string s_kunlunSSO;
-		private string s_kunlunUserId;
-		private string s_appStoreCountry;
 
 		public string ClientMetadata336 { get; set; } = string.Empty;
 		public string ClientMetadata384 { get; set; } = string.Empty;
@@ -235,15 +238,11 @@ namespace Supercell.Magic.Logic.Message.Account
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return LoginMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LoginMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{

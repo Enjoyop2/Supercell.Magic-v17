@@ -10,9 +10,11 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Asks for a link to a layout.</summary>
 	public sealed class LogicShareLayoutCommand : LogicCommand
 	{
-		private int i_layoutId;
 		private bool b_draft;
-		private int i_villageType;
+
+		private int
+			i_layoutId,
+			i_villageType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -32,15 +34,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_villageType);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SHARE_LAYOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SHARE_LAYOUT;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{

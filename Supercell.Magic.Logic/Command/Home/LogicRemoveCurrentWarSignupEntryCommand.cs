@@ -6,10 +6,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A leader ends the question who takes part in the next war.</summary>
 	public sealed class LogicRemoveCurrentWarSignupEntryCommand : LogicCommand
 	{
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_CURRENT_WAR_SIGNUP_ENTRY;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_CURRENT_WAR_SIGNUP_ENTRY;
 
 		public override int Execute(LogicLevel level)
 		{

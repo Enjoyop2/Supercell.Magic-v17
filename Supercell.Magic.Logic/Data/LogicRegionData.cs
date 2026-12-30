@@ -4,8 +4,9 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicRegionData : LogicData
 	{
-		private string s_chinaCountryCode;
 		private int i_storeGroup;
+
+		private string s_chinaCountryCode;
 
 		public LogicRegionData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,14 +21,10 @@ namespace Supercell.Magic.Logic.Data
 			i_storeGroup = GetIntegerValue("StoreGroup", 0);
 		}
 
-		public string GetCountryCode(bool china)
-		{
-			return china && s_chinaCountryCode.Length > 0 ? s_chinaCountryCode : GetName();
-		}
+		public string GetCountryCode(bool china) =>
+			china && s_chinaCountryCode.Length > 0 ? s_chinaCountryCode : GetName();
 
-		public int GetStoreGroup()
-		{
-			return i_storeGroup;
-		}
+		public int GetStoreGroup() =>
+			i_storeGroup;
 	}
 }

@@ -9,16 +9,18 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 51;
 
-		private string s_armyName;
-		private string s_armyNameTID;
-		private string s_creatorName;
-		private string s_armyCode;
-		private string s_languageCode;
-		private string s_guideUrl;
+		private int
+			i_armyType,
+			i_minRequiredTH,
+			i_maxRequiredTH;
 
-		private int i_armyType;
-		private int i_minRequiredTH;
-		private int i_maxRequiredTH;
+		private string
+			s_armyName,
+			s_armyNameTID,
+			s_creatorName,
+			s_armyCode,
+			s_languageCode,
+			s_guideUrl;
 
 		private LogicCookbookArmyData m_cookbookData;
 
@@ -57,15 +59,11 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventArmyCookbookRecipe.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventArmyCookbookRecipe.EVENT_TYPE;
 
-		public LogicCookbookArmyData GetCookbookData()
-		{
-			return m_cookbookData;
-		}
+		public LogicCookbookArmyData GetCookbookData() =>
+			m_cookbookData;
 
 		/// <summary>The town hall levels of the event start at 1. The last one is not included.</summary>
 		public bool IsAvailableForTownHallLevel(int townHallLevel)

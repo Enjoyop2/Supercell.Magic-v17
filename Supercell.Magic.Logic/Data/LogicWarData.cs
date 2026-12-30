@@ -4,12 +4,14 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicWarData : LogicData
 	{
-		private int i_teamSize;
-		private int i_preparationMinutes;
-		private int i_warMinutes;
+		private bool
+			b_disableProduction,
+			b_allowArrangedWar;
 
-		private bool b_disableProduction;
-		private bool b_allowArrangedWar;
+		private int
+			i_teamSize,
+			i_preparationMinutes,
+			i_warMinutes;
 
 		public LogicWarData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -27,30 +29,20 @@ namespace Supercell.Magic.Logic.Data
 			b_allowArrangedWar = GetBooleanValue("AllowArrangedWar", 0);
 		}
 
-		public int GetTeamSize()
-		{
-			return i_teamSize;
-		}
+		public int GetTeamSize() =>
+			i_teamSize;
 
-		public int GetPreparationMinutes()
-		{
-			return i_preparationMinutes;
-		}
+		public int GetPreparationMinutes() =>
+			i_preparationMinutes;
 
-		public int GetWarMinutes()
-		{
-			return i_warMinutes;
-		}
+		public int GetWarMinutes() =>
+			i_warMinutes;
 
-		public bool IsDisableProduction()
-		{
-			return b_disableProduction;
-		}
+		public bool IsDisableProduction() =>
+			b_disableProduction;
 
-		public bool IsAllowArrangedWar()
-		{
-			return b_allowArrangedWar;
-		}
+		public bool IsAllowArrangedWar() =>
+			b_allowArrangedWar;
 
 		public static bool IsValidWarSize(int size, bool allSizes, bool arrangedWar)
 		{

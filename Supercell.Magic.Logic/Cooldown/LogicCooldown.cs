@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Cooldown
 {
 	public class LogicCooldown
 	{
-		private int i_targetGlobalId;
-		private int i_cooldownTime;
+		private int
+			i_targetGlobalId,
+			i_cooldownTime;
 
 		public LogicCooldown()
 		{
@@ -61,15 +62,11 @@ namespace Supercell.Magic.Logic.Cooldown
 			jsonObject.Put("target", new LogicJSONNumber(i_targetGlobalId));
 		}
 
-		public int GetCooldownSeconds()
-		{
-			return LogicTime.GetCooldownTicksInSeconds(i_cooldownTime);
-		}
+		public int GetCooldownSeconds() =>
+			LogicTime.GetCooldownTicksInSeconds(i_cooldownTime);
 
-		public int GetTargetGlobalId()
-		{
-			return i_targetGlobalId;
-		}
+		public int GetTargetGlobalId() =>
+			i_targetGlobalId;
 
 		public void ExtendTime(int secs)
 		{

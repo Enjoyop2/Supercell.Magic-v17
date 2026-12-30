@@ -11,8 +11,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeHeroCommand : LogicCommand
 	{
-		private int i_costType;
-		private int i_gameObjectId;
+		private int
+			i_costType,
+			i_gameObjectId;
+
 		private LogicHeroData m_heroData;
 
 		public LogicUpgradeHeroCommand()
@@ -36,10 +38,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPGRADE_HERO;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPGRADE_HERO;
 
 		public override void Destruct()
 		{
@@ -169,19 +169,13 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 
-		public int GetCostType()
-		{
-			return i_costType;
-		}
+		public int GetCostType() =>
+			i_costType;
 
-		public LogicHeroData GetHeroData()
-		{
-			return m_heroData;
-		}
+		public LogicHeroData GetHeroData() =>
+			m_heroData;
 	}
 }

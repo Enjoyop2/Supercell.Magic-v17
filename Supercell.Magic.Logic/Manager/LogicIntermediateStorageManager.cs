@@ -58,15 +58,11 @@ namespace Supercell.Magic.Logic.Manager
 			return jsonObject;
 		}
 
-		public int GetItemCount()
-		{
-			return m_intermediateStorage.Size();
-		}
+		public int GetItemCount() =>
+			m_intermediateStorage.Size();
 
-		public LogicIntermediateStorageItem GetItem(int index)
-		{
-			return m_intermediateStorage[index];
-		}
+		public LogicIntermediateStorageItem GetItem(int index) =>
+			m_intermediateStorage[index];
 
 		/// <summary>Stores every piece on its own. The rewards that expire first come first.</summary>
 		public void AddToIntermediateStorage(LogicData data, int count, int expirationTimestamp, int source)

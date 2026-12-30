@@ -9,8 +9,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	public sealed class LogicAllianceEventProgressClaimRewardCommand : LogicServerCommand
 	{
 		private bool b_success;
-		private int i_eventId;
-		private int i_tierIndex;
+
+		private int
+			i_eventId,
+			i_tierIndex;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -30,10 +32,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteVInt(i_tierIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ALLIANCE_EVENT_PROGRESS_CLAIM_REWARD;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ALLIANCE_EVENT_PROGRESS_CLAIM_REWARD;
 
 		public override int Execute(LogicLevel level)
 		{

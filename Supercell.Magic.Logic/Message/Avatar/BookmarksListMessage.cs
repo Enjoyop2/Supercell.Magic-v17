@@ -64,15 +64,11 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return BookmarksListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			BookmarksListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{

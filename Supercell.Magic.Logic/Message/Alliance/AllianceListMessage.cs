@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public const int MESSAGE_TYPE = 29511;
 
 		private string s_searchString;
+
 		private LogicArrayList<AllianceHeaderEntry> m_alliances;
 		private LogicArrayList<LogicLong> m_friendsAllianceIds;
 
@@ -90,15 +91,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -133,10 +130,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_alliances = value;
 		}
 
-		public LogicArrayList<LogicLong> GetFriendsAllianceIds()
-		{
-			return m_friendsAllianceIds;
-		}
+		public LogicArrayList<LogicLong> GetFriendsAllianceIds() =>
+			m_friendsAllianceIds;
 
 		public void SetFriendsAllianceIds(LogicArrayList<LogicLong> value)
 		{

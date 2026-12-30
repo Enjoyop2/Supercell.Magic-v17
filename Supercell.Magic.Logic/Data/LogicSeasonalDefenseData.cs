@@ -23,9 +23,7 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public LogicArrayList<LogicSeasonalDefenseArchetypeData> GetArchetypes()
-		{
-			return m_archetypes;
-		}
+		public LogicArrayList<LogicSeasonalDefenseArchetypeData> GetArchetypes() =>
+			m_archetypes;
 	}
 }

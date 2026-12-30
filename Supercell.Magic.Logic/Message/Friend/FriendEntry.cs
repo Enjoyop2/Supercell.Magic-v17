@@ -5,27 +5,31 @@ namespace Supercell.Magic.Logic.Message.Friend
 {
 	public class FriendEntry
 	{
+		private int
+			i_protectionDurationSeconds,
+			i_expLevel,
+			i_leagueType,
+			i_score,
+			i_duelScore,
+			i_friendState,
+			i_value84,
+			i_allianceBadgeId,
+			i_allianceRole,
+			i_allianceLevel,
+			i_value128;
+
+		private string
+			s_name,
+			s_facebookId,
+			s_gamecenterId,
+			s_value40,
+			s_supercellId,
+			s_allianceName;
+
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
-		private string s_name;
-		private string s_facebookId;
-		private string s_gamecenterId;
-		private string s_value40;
-		private string s_supercellId;
-		private int i_protectionDurationSeconds;
-		private int i_expLevel;
-		private int i_leagueType;
-		private int i_score;
-		private int i_duelScore;
-		private int i_friendState;
-		private int i_value84;
 		private LogicLong m_allianceId;
-		private int i_allianceBadgeId;
-		private string s_allianceName;
-		private int i_allianceRole;
-		private int i_allianceLevel;
 		private LogicLong m_liveReplayId;
-		private int i_value128;
 
 		public FriendEntry()
 		{
@@ -149,175 +153,139 @@ namespace Supercell.Magic.Logic.Message.Friend
 			i_value128 = 0;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{
 			m_avatarId = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public string GetFacebookId()
-		{
-			return s_facebookId;
-		}
+		public string GetFacebookId() =>
+			s_facebookId;
 
-		public string GetGamecenterId()
-		{
-			return s_gamecenterId;
-		}
+		public string GetGamecenterId() =>
+			s_gamecenterId;
 
 		public void SetGamecenterId(string value)
 		{
 			s_gamecenterId = value;
 		}
 
-		public string GetSupercellId()
-		{
-			return s_supercellId;
-		}
+		public string GetSupercellId() =>
+			s_supercellId;
 
 		public void SetSupercellId(string value)
 		{
 			s_supercellId = value;
 		}
 
-		public int GetProtectionDurationSeconds()
-		{
-			return i_protectionDurationSeconds;
-		}
+		public int GetProtectionDurationSeconds() =>
+			i_protectionDurationSeconds;
 
 		public void SetProtectionDurationSeconds(int value)
 		{
 			i_protectionDurationSeconds = value;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public int GetLeagueType()
-		{
-			return i_leagueType;
-		}
+		public int GetLeagueType() =>
+			i_leagueType;
 
 		public void SetLeagueType(int value)
 		{
 			i_leagueType = value;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
 		public void SetScore(int value)
 		{
 			i_score = value;
 		}
 
-		public int GetDuelScore()
-		{
-			return i_duelScore;
-		}
+		public int GetDuelScore() =>
+			i_duelScore;
 
 		public void SetDuelScore(int value)
 		{
 			i_duelScore = value;
 		}
 
-		public int GetFriendState()
-		{
-			return i_friendState;
-		}
+		public int GetFriendState() =>
+			i_friendState;
 
 		public void SetFriendState(int value)
 		{
 			i_friendState = value;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public int GetAllianceBadgeId()
-		{
-			return i_allianceBadgeId;
-		}
+		public int GetAllianceBadgeId() =>
+			i_allianceBadgeId;
 
 		public void SetAllianceBadgeId(int value)
 		{
 			i_allianceBadgeId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceRole()
-		{
-			return i_allianceRole;
-		}
+		public int GetAllianceRole() =>
+			i_allianceRole;
 
 		public void SetAllianceRole(int value)
 		{
 			i_allianceRole = value;
 		}
 
-		public int GetAllianceLevel()
-		{
-			return i_allianceLevel;
-		}
+		public int GetAllianceLevel() =>
+			i_allianceLevel;
 
 		public void SetAllianceLevel(int value)
 		{
 			i_allianceLevel = value;
 		}
 
-		public LogicLong GetLiveReplayId()
-		{
-			return m_liveReplayId;
-		}
+		public LogicLong GetLiveReplayId() =>
+			m_liveReplayId;
 
 		public void SetLiveReplayId(LogicLong value)
 		{

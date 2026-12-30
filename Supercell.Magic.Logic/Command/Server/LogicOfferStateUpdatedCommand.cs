@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicOfferStateUpdatedCommand : LogicServerCommand
 	{
-		private int i_offerState;
-		private int i_offerId;
+		private int
+			i_offerState,
+			i_offerId;
 
 		public void SetOfferId(int value) => i_offerId = value;
 		public void SetOfferState(int value) => i_offerState = value;
@@ -47,9 +48,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -2;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.OFFER_STATE_UPDATED;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.OFFER_STATE_UPDATED;
 	}
 }

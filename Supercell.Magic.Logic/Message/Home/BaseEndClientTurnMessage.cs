@@ -7,8 +7,10 @@ namespace Supercell.Magic.Logic.Message.Home
 {
 	public abstract class BaseEndClientTurnMessage : PiranhaMessage
 	{
-		private int i_subTick;
-		private int i_checksum;
+		private int
+			i_subTick,
+			i_checksum;
+
 		private LogicArrayList<LogicCommand> m_commands;
 
 		protected BaseEndClientTurnMessage() : this(0)
@@ -82,30 +84,24 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_commands = null;
 		}
 
-		public int GetSubTick()
-		{
-			return i_subTick;
-		}
+		public int GetSubTick() =>
+			i_subTick;
 
 		public void SetSubTick(int value)
 		{
 			i_subTick = value;
 		}
 
-		public int GetChecksum()
-		{
-			return i_checksum;
-		}
+		public int GetChecksum() =>
+			i_checksum;
 
 		public void SetChecksum(int value)
 		{
 			i_checksum = value;
 		}
 
-		public LogicArrayList<LogicCommand> GetCommands()
-		{
-			return m_commands;
-		}
+		public LogicArrayList<LogicCommand> GetCommands() =>
+			m_commands;
 
 		public void SetCommands(LogicArrayList<LogicCommand> value)
 		{

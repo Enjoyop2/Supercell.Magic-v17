@@ -5,11 +5,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public class AllianceWarHeaderEntry
 	{
-		private LogicLong m_allianceId;
+		private int
+			i_allianceBadgeInfo,
+			i_allianceExpLevel,
+			i_value32;
+
 		private string s_allianceName;
-		private int i_allianceBadgeInfo;
-		private int i_allianceExpLevel;
-		private int i_value32;
+
+		private LogicLong m_allianceId;
 		private long m_value40;
 
 		public AllianceWarHeaderEntry()
@@ -47,40 +50,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_value40 = 0;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeInfo()
-		{
-			return i_allianceBadgeInfo;
-		}
+		public int GetAllianceBadgeInfo() =>
+			i_allianceBadgeInfo;
 
 		public void SetAllianceBadgeInfo(int value)
 		{
 			i_allianceBadgeInfo = value;
 		}
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
 		public void SetAllianceExpLevel(int value)
 		{

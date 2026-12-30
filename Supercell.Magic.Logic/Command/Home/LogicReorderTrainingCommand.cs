@@ -7,9 +7,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicReorderTrainingCommand : LogicCommand
 	{
-		private int i_productionType;
-		private int i_slotIdx;
-		private int i_dragIdx;
+		private int
+			i_productionType,
+			i_slotIdx,
+			i_dragIdx;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REORDER_TRAINING;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REORDER_TRAINING;
 
 		public override int Execute(LogicLevel level)
 		{

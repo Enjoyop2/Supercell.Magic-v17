@@ -10,11 +10,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// <summary>A Builder Base camp. Its unit is always at full strength: v17 has no training time or cost here.</summary>
 	public sealed class LogicVillage2UnitComponent : LogicComponent
 	{
-		private LogicData m_slotData;
-		private LogicCombatItemData m_unitData;
+		private bool b_refreshPending;
 
 		private int i_unitCount;
-		private bool b_refreshPending;
+
+		private LogicData m_slotData;
+		private LogicCombatItemData m_unitData;
 
 		public LogicVillage2UnitComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -89,41 +90,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return false;
 		}
 
-		public bool IsReinforcementCamp()
-		{
-			return m_parent.GetGameObjectType() == LogicGameObjectType.BUILDING &&
-				   ((LogicBuilding)m_parent).GetBuildingData().GetArmySlotType() == LogicArmySlotType.REINFORCEMENT;
-		}
+		public bool IsReinforcementCamp() =>
+			m_parent.GetGameObjectType() == LogicGameObjectType.BUILDING && ((LogicBuilding)m_parent).GetBuildingData().GetArmySlotType() == LogicArmySlotType.REINFORCEMENT;
 
-		public int GetStage()
-		{
-			return IsReinforcementCamp() ? m_parent.GetStage() : 0;
-		}
+		public int GetStage() =>
+			IsReinforcementCamp() ? m_parent.GetStage() : 0;
 
-		public bool IsEmpty()
-		{
-			return m_unitData == null || i_unitCount == 0;
-		}
+		public bool IsEmpty() =>
+			m_unitData == null || i_unitCount == 0;
 
-		public LogicData GetSlotData()
-		{
-			return m_slotData;
-		}
+		public LogicData GetSlotData() =>
+			m_slotData;
 
-		public LogicCombatItemData GetUnitData()
-		{
-			return m_unitData;
-		}
+		public LogicCombatItemData GetUnitData() =>
+			m_unitData;
 
-		public int GetUnitCount()
-		{
-			return i_unitCount;
-		}
+		public int GetUnitCount() =>
+			i_unitCount;
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.VILLAGE2_UNIT;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.VILLAGE2_UNIT;
 
 		public override void Tick()
 		{

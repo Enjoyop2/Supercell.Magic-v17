@@ -20,10 +20,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.WAR_TROOP_REQUEST_MESSAGE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.WAR_TROOP_REQUEST_MESSAGE;
 
 		public override void Destruct()
 		{

@@ -57,10 +57,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_value0 = new LogicArrayList<AllianceDistrictCapitalHouseData>();
 		}
 
-		public LogicArrayList<AllianceDistrictCapitalHouseData> GetValue0()
-		{
-			return m_value0;
-		}
+		public LogicArrayList<AllianceDistrictCapitalHouseData> GetValue0() =>
+			m_value0;
 
 		public bool UpdateCapitalHouseInfo(AllianceDistrictCapitalHouseData houseData)
 		{

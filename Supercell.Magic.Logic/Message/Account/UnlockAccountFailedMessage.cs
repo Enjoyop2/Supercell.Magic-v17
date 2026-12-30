@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt((int)m_errorCode);
 		}
 
-		public override short GetMessageType()
-		{
-			return UnlockAccountFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			UnlockAccountFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public ErrorCode GetErrorCode()
-		{
-			return m_errorCode;
-		}
+		public ErrorCode GetErrorCode() =>
+			m_errorCode;
 
 		public void SetErrorCode(ErrorCode errorCode)
 		{

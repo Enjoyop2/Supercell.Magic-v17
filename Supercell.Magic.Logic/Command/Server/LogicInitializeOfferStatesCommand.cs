@@ -59,10 +59,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.INITIALIZE_OFFER_STATES;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.INITIALIZE_OFFER_STATES;
 
 		public void SetOfferState(int offerUid, int state)
 		{

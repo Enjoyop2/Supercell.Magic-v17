@@ -8,10 +8,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicLayoutComponent : LogicComponent
 	{
+		private readonly int[]
+			m_layoutStage,
+			m_editModeLayoutStage;
+
 		private readonly LogicVector2[] m_layoutPosition;
 		private readonly LogicVector2[] m_editModeLayoutPosition;
-		private readonly int[] m_layoutStage;
-		private readonly int[] m_editModeLayoutStage;
 
 		public LogicLayoutComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -50,10 +52,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.LAYOUT;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.LAYOUT;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -230,30 +230,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public static bool IsWarLayout(int layoutId)
-		{
-			return layoutId == 1 || layoutId == 4 || layoutId == 5 || layoutId >= 8 && layoutId <= 11;
-		}
+		public static bool IsWarLayout(int layoutId) =>
+			layoutId == 1 || layoutId == 4 || layoutId == 5 || layoutId >= 8 && layoutId <= 11;
 
-		public LogicVector2 GetPositionLayout(int idx)
-		{
-			return m_layoutPosition[idx];
-		}
+		public LogicVector2 GetPositionLayout(int idx) =>
+			m_layoutPosition[idx];
 
-		public LogicVector2 GetEditModePositionLayout(int idx)
-		{
-			return m_editModeLayoutPosition[idx];
-		}
+		public LogicVector2 GetEditModePositionLayout(int idx) =>
+			m_editModeLayoutPosition[idx];
 
-		public int GetStageLayout(int idx)
-		{
-			return m_layoutStage[idx];
-		}
+		public int GetStageLayout(int idx) =>
+			m_layoutStage[idx];
 
-		public int GetEditModeStageLayout(int idx)
-		{
-			return m_editModeLayoutStage[idx];
-		}
+		public int GetEditModeStageLayout(int idx) =>
+			m_editModeLayoutStage[idx];
 
 		public string GetLayoutVariableNameX(int idx, bool draft)
 		{

@@ -12,12 +12,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicResourceProductionComponent : LogicComponent
 	{
+		private int
+			i_availableLoot,
+			i_maxResources,
+			i_productionPer100Hour;
+
 		private readonly LogicResourceData m_resourceData;
 		private readonly LogicTimer m_resourceTimer;
-
-		private int i_availableLoot;
-		private int i_maxResources;
-		private int i_productionPer100Hour;
 
 		public LogicResourceProductionComponent(LogicGameObject gameObject, LogicResourceData data) : base(gameObject)
 		{
@@ -25,15 +26,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_resourceData = data;
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.RESOURCE_PRODUCTION;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.RESOURCE_PRODUCTION;
 
-		public LogicResourceData GetResourceData()
-		{
-			return m_resourceData;
-		}
+		public LogicResourceData GetResourceData() =>
+			m_resourceData;
 
 		public void RestartTimer()
 		{
@@ -76,10 +73,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetStealableResourceCount()
-		{
-			return LogicMath.Min(GetResourceCount(), i_availableLoot);
-		}
+		public int GetStealableResourceCount() =>
+			LogicMath.Min(GetResourceCount(), i_availableLoot);
 
 		public int GetResourceCount()
 		{

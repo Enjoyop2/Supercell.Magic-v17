@@ -10,7 +10,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 27675;
 
 		private bool b_value176;
+
 		private int i_value180;
+
 		private AllianceWarMemberEntry m_attackerEntry;
 		private AllianceWarMemberEntry m_defenderEntry;
 		private AllianceWarHeaderEntry m_attackerTeam;

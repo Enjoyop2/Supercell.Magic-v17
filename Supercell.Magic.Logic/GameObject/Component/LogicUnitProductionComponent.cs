@@ -13,12 +13,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public class LogicUnitProductionComponent : LogicComponent
 	{
+		private bool b_mode;
+
+		private int
+			i_nextProduction,
+			i_productionType;
+
 		private LogicTimer m_timer;
 		private readonly LogicArrayList<LogicDataSlot> m_slots;
-
-		private bool b_mode;
-		private int i_nextProduction;
-		private int i_productionType;
 
 		public LogicUnitProductionComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -36,10 +38,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetProductionType()
-		{
-			return i_productionType;
-		}
+		public int GetProductionType() =>
+			i_productionType;
 
 		public int GetRemainingSeconds()
 		{
@@ -85,10 +85,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		}
 
 		/// <summary>v17.360.13 LogicUnitProductionComponent::isWaitingForSpace (0x100B7F9CC)</summary>
-		public bool IsWaitingForSpace()
-		{
-			return m_slots.Size() > 0 && GetRemainingSeconds() == 0 && i_nextProduction > 0;
-		}
+		public bool IsWaitingForSpace() =>
+			m_slots.Size() > 0 && GetRemainingSeconds() == 0 && i_nextProduction > 0;
 
 		/// <summary>v17.360.13 LogicUnitProductionComponent::migrateToNewTraining (0x100B7ECD4). The village trains the units from now on.</summary>
 		private void MigrateToNewTraining()
@@ -124,12 +122,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			return finished;
 		}
 
-		private int GetBoostMultiplier()
-		{
-			return i_productionType == 0
-				? LogicDataTables.GetGlobals().GetBarracksBoostNewMultiplier()
-				: LogicDataTables.GetGlobals().GetSpellFactoryBoostNewMultiplier();
-		}
+		private int GetBoostMultiplier() =>
+			i_productionType == 0 ? LogicDataTables.GetGlobals().GetBarracksBoostNewMultiplier() : LogicDataTables.GetGlobals().GetSpellFactoryBoostNewMultiplier();
 
 		/// <summary>v17.360.13 LogicUnitProductionComponent::startProducingNextUnit (0x100B7FA40)</summary>
 		public void StartProducingNextUnit()
@@ -341,9 +335,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			root.Put("unit_prod", jsonObject);
 		}
 
-		public override LogicComponentType GetComponentType()
-		{
-			return LogicComponentType.UNIT_PRODUCTION;
-		}
+		public override LogicComponentType GetComponentType() =>
+			LogicComponentType.UNIT_PRODUCTION;
 	}
 }

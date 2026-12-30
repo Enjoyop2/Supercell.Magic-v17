@@ -5,18 +5,19 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicEventEntryData : LogicData
 	{
-		private string s_itemSWF;
-		private string s_itemExportName;
-		private string s_upcomingItemExportName;
-		private string s_titleTID;
-		private string s_upcomingTitleTID;
-		private string s_buttonTID;
-		private string s_button2TID;
+		private bool b_loadSWF;
+
+		private string
+			s_itemSWF,
+			s_itemExportName,
+			s_upcomingItemExportName,
+			s_titleTID,
+			s_upcomingTitleTID,
+			s_buttonTID,
+			s_button2TID;
 
 		private LogicDeeplinkData m_buttonAction;
 		private LogicDeeplinkData m_button2Action;
-
-		private bool b_loadSWF;
 
 		public LogicEventEntryData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -51,45 +52,29 @@ namespace Supercell.Magic.Logic.Data
 			s_button2TID = GetValue("Button2TID", 0);
 		}
 
-		public string GetItemSWF()
-		{
-			return s_itemSWF;
-		}
+		public string GetItemSWF() =>
+			s_itemSWF;
 
-		public string GetItemExportName()
-		{
-			return s_itemExportName;
-		}
+		public string GetItemExportName() =>
+			s_itemExportName;
 
-		public string GetUpcomingItemExportName()
-		{
-			return s_upcomingItemExportName;
-		}
+		public string GetUpcomingItemExportName() =>
+			s_upcomingItemExportName;
 
-		public bool IsLoadSWF()
-		{
-			return b_loadSWF;
-		}
+		public bool IsLoadSWF() =>
+			b_loadSWF;
 
-		public string GetTitleTID()
-		{
-			return s_titleTID;
-		}
+		public string GetTitleTID() =>
+			s_titleTID;
 
-		public string GetUpcomingTitleTID()
-		{
-			return s_upcomingTitleTID;
-		}
+		public string GetUpcomingTitleTID() =>
+			s_upcomingTitleTID;
 
-		public string GetButtonTID()
-		{
-			return s_buttonTID;
-		}
+		public string GetButtonTID() =>
+			s_buttonTID;
 
-		public LogicDeeplinkData GetButtonAction()
-		{
-			return m_buttonAction;
-		}
+		public LogicDeeplinkData GetButtonAction() =>
+			m_buttonAction;
 
 		public string GetButtonActionParameter(string language)
 		{
@@ -106,15 +91,11 @@ namespace Supercell.Magic.Logic.Data
 			return GetValue("ButtonActionData", 0);
 		}
 
-		public string GetButton2TID()
-		{
-			return s_button2TID;
-		}
+		public string GetButton2TID() =>
+			s_button2TID;
 
-		public LogicDeeplinkData GetButton2Action()
-		{
-			return m_button2Action;
-		}
+		public LogicDeeplinkData GetButton2Action() =>
+			m_button2Action;
 
 		public string GetButton2ActionParameter(string language)
 		{

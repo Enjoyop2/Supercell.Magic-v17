@@ -11,13 +11,14 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 25195;
 
-		private int i_secondsSinceLastMaintenance;
-		private int i_currentTimestamp;
-		private int i_secondsSinceLastSave;
-		private int i_reengagementSeconds;
+		private int
+			i_secondsSinceLastMaintenance,
+			i_currentTimestamp,
+			i_secondsSinceLastSave,
+			i_reengagementSeconds,
+			i_mapId,
+			i_layoutId;
 
-		private int i_mapId;
-		private int i_layoutId;
 		public LegendsMatchmakingInfo LegendsMatchmakingInfo;
 		public long HomeValue192
 		{
@@ -120,15 +121,11 @@ namespace Supercell.Magic.Logic.Message.Home
 				m_stream.WriteInt(this.ExtraInts[i]);
 		}
 
-		public override short GetMessageType()
-		{
-			return OwnHomeDataMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			OwnHomeDataMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -138,60 +135,48 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_logicClientAvatar = null;
 		}
 
-		public int GetCurrentTimestamp()
-		{
-			return i_currentTimestamp;
-		}
+		public int GetCurrentTimestamp() =>
+			i_currentTimestamp;
 
 		public void SetCurrentTimestamp(int value)
 		{
 			i_currentTimestamp = value;
 		}
 
-		public int GetSecondsSinceLastSave()
-		{
-			return i_secondsSinceLastSave;
-		}
+		public int GetSecondsSinceLastSave() =>
+			i_secondsSinceLastSave;
 
 		public void SetSecondsSinceLastSave(int value)
 		{
 			i_secondsSinceLastSave = value;
 		}
 
-		public int GetSecondsSinceLastMaintenance()
-		{
-			return i_secondsSinceLastMaintenance;
-		}
+		public int GetSecondsSinceLastMaintenance() =>
+			i_secondsSinceLastMaintenance;
 
 		public void SetSecondsSinceLastMaintenance(int value)
 		{
 			i_secondsSinceLastMaintenance = value;
 		}
 
-		public int GetReengagementSeconds()
-		{
-			return i_reengagementSeconds;
-		}
+		public int GetReengagementSeconds() =>
+			i_reengagementSeconds;
 
 		public void SetReengagementSeconds(int value)
 		{
 			i_reengagementSeconds = value;
 		}
 
-		public int GetMapId()
-		{
-			return i_mapId;
-		}
+		public int GetMapId() =>
+			i_mapId;
 
 		public void SetMapId(int value)
 		{
 			i_mapId = value;
 		}
 
-		public int GetLayoutId()
-		{
-			return i_layoutId;
-		}
+		public int GetLayoutId() =>
+			i_layoutId;
 
 		public void SetLayoutId(int value)
 		{

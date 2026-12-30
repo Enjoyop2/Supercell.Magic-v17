@@ -6,6 +6,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceEventAvatarContribution
 	{
 		private string s_value24;
+
 		private LogicLong m_value8;
 		private long m_value16;
 

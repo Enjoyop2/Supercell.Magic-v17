@@ -47,10 +47,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.UPDATE_REINFORCEMENT_UNITS;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.UPDATE_REINFORCEMENT_UNITS;
 
 		public override int Execute(LogicLevel level)
 		{

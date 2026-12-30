@@ -16,36 +16,31 @@ namespace Supercell.Magic.Logic.Manager
 	/// </summary>
 	public class LogicSeasonalDefenseManager
 	{
+		private int
+			i_endTime,
+			i_eventId,
+			i_ineligibleEventId,
+			i_upgradeCount;
+
 		private readonly LogicLevel m_level;
 
 		private LogicAvatar m_avatar;
 		private LogicCalendarEventSeasonalDefense m_event;
 		private LogicSeasonalDefenseData m_seasonalDefenseData;
 
-		private int i_endTime;
-		private int i_eventId;
-		private int i_ineligibleEventId;
-		private int i_upgradeCount;
-
 		public LogicSeasonalDefenseManager(LogicLevel level)
 		{
 			m_level = level;
 		}
 
-		public int GetEventId()
-		{
-			return i_eventId;
-		}
+		public int GetEventId() =>
+			i_eventId;
 
-		public LogicSeasonalDefenseData GetSeasonalDefenseData()
-		{
-			return m_seasonalDefenseData;
-		}
+		public LogicSeasonalDefenseData GetSeasonalDefenseData() =>
+			m_seasonalDefenseData;
 
-		public int GetUpgradeCount()
-		{
-			return i_upgradeCount;
-		}
+		public int GetUpgradeCount() =>
+			i_upgradeCount;
 
 		public void UpgradeComplete()
 		{
@@ -90,10 +85,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private int GetCurrentTime()
-		{
-			return m_level.GetGameMode().GetCurrentTime();
-		}
+		private int GetCurrentTime() =>
+			m_level.GetGameMode().GetCurrentTime();
 
 		private void EndSeason()
 		{
@@ -135,15 +128,11 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicCalendarEventSeasonalDefense FindSeasonById(int id)
-		{
-			return m_level.GetCalendar().GetCalendarEventById(id) as LogicCalendarEventSeasonalDefense;
-		}
+		public LogicCalendarEventSeasonalDefense FindSeasonById(int id) =>
+			m_level.GetCalendar().GetCalendarEventById(id) as LogicCalendarEventSeasonalDefense;
 
-		public bool CanStartSeason(LogicCalendarEventSeasonalDefense calendarEvent, bool ignoreState)
-		{
-			return (m_level.GetState() == 1 || ignoreState) && calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_avatar.GetTownHallLevel());
-		}
+		public bool CanStartSeason(LogicCalendarEventSeasonalDefense calendarEvent, bool ignoreState) =>
+			(m_level.GetState() == 1 || ignoreState) && calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_avatar.GetTownHallLevel());
 
 		public void StartSeason(LogicCalendarEventSeasonalDefense calendarEvent)
 		{
@@ -178,10 +167,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public bool CanHandleIneligibleSeasonStarted(LogicCalendarEventSeasonalDefense calendarEvent, bool ignoreState)
-		{
-			return (m_level.GetState() == 1 || ignoreState) && !calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_avatar.GetTownHallLevel());
-		}
+		public bool CanHandleIneligibleSeasonStarted(LogicCalendarEventSeasonalDefense calendarEvent, bool ignoreState) =>
+			(m_level.GetState() == 1 || ignoreState) && !calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_avatar.GetTownHallLevel());
 
 		/// <summary>A season began that the town hall of the player is too low for.</summary>
 		public void IneligibleSeasonStarted(LogicCalendarEventSeasonalDefense calendarEvent)

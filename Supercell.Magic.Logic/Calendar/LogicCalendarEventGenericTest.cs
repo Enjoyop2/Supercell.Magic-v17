@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 37;
 
 		private string s_key;
+
 		private readonly Dictionary<string, string> m_configStringList = new();
 		private readonly Dictionary<string, int> m_configIntList = new();
 		private readonly Dictionary<string, bool> m_configBooleanList = new();

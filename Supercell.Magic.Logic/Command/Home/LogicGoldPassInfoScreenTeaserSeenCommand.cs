@@ -23,10 +23,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_timestamp);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.GOLD_PASS_INFO_SCREEN_TEASER_SEEN;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.GOLD_PASS_INFO_SCREEN_TEASER_SEEN;
 
 		public override int Execute(LogicLevel level)
 		{

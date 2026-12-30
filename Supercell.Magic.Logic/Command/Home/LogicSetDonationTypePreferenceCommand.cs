@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Remembers whether the player donates with gems.</summary>
 	public sealed class LogicSetDonationTypePreferenceCommand : LogicCommand
 	{
-		private const int DONATE_WITH_GEMS = 158; // row of variables.csv
+		private const int DONATE_WITH_GEMS = 158;
 
 		private bool b_donateWithGems;
 
@@ -24,10 +24,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteBoolean(b_donateWithGems);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_DONATION_TYPE_PREFERENCE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_DONATION_TYPE_PREFERENCE;
 
 		public override int Execute(LogicLevel level)
 		{

@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSetCharacterItemInteractionStateCommand : LogicCommand
 	{
 		private int i_state;
+
 		private LogicCharacterItemData m_itemData;
 
 		public override void Decode(ByteStream stream)
@@ -28,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_itemData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_CHARACTER_ITEM_INTERACTION_STATE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_CHARACTER_ITEM_INTERACTION_STATE;
 
 		public override int Execute(LogicLevel level)
 		{

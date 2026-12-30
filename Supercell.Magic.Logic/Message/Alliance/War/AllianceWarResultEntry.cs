@@ -5,36 +5,42 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public class AllianceWarResultEntry
 	{
+		private bool
+			b_value160,
+			b_detailsDeleted;
+
+		private int
+			i_allianceBadgeData,
+			i_allianceExpLevel,
+			i_allianceLeagueType,
+			i_warType,
+			i_seasonStart,
+			i_value152,
+			i_position,
+			i_opponentAllianceBadgeData,
+			i_opponentAllianceExpLevel,
+			i_starsAcquiredInTotal,
+			i_defenceStarsAcquiredInTotal,
+			i_destructionPointsAcquiredInTotal,
+			i_defenceDestructionPointsAcquiredInTotal,
+			i_value104,
+			i_value108,
+			i_value112,
+			i_allianceExpEarned,
+			i_teamSize,
+			i_result,
+			i_ageInSeconds,
+			i_value164,
+			i_value168;
+
+		private string
+			s_allianceName,
+			s_opponentAllianceName;
+
 		private LogicLong m_allianceId;
-		private string s_allianceName;
-		private int i_allianceBadgeData;
-		private int i_allianceExpLevel;
-		private int i_allianceLeagueType;
-		private int i_warType;
-		private int i_seasonStart;
-		private int i_value152;
-		private int i_position;
-		private bool b_value160;
 		private LogicLong m_allianceEnemyId;
-		private string s_opponentAllianceName;
-		private int i_opponentAllianceBadgeData;
-		private int i_opponentAllianceExpLevel;
-		private int i_starsAcquiredInTotal;
-		private int i_defenceStarsAcquiredInTotal;
-		private int i_destructionPointsAcquiredInTotal;
-		private int i_defenceDestructionPointsAcquiredInTotal;
-		private int i_value104;
-		private int i_value108;
-		private int i_value112;
-		private int i_allianceExpEarned;
 		private LogicLong m_warId;
-		private int i_teamSize;
-		private int i_result;
-		private bool b_detailsDeleted;
-		private int i_ageInSeconds;
 		private LogicLong m_value80;
-		private int i_value164;
-		private int i_value168;
 
 		public AllianceWarResultEntry()
 		{
@@ -163,70 +169,56 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			i_value168 = 0;
 		}
 
-		public LogicLong GetAllianceId()
-		{
-			return m_allianceId;
-		}
+		public LogicLong GetAllianceId() =>
+			m_allianceId;
 
 		public void SetAllianceId(LogicLong value)
 		{
 			m_allianceId = value;
 		}
 
-		public string GetAllianceName()
-		{
-			return s_allianceName;
-		}
+		public string GetAllianceName() =>
+			s_allianceName;
 
 		public void SetAllianceName(string value)
 		{
 			s_allianceName = value;
 		}
 
-		public int GetAllianceBadgeData()
-		{
-			return i_allianceBadgeData;
-		}
+		public int GetAllianceBadgeData() =>
+			i_allianceBadgeData;
 
 		public void SetAllianceBadgeData(int value)
 		{
 			i_allianceBadgeData = value;
 		}
 
-		public int GetAllianceExpLevel()
-		{
-			return i_allianceExpLevel;
-		}
+		public int GetAllianceExpLevel() =>
+			i_allianceExpLevel;
 
 		public void SetAllianceExpLevel(int value)
 		{
 			i_allianceExpLevel = value;
 		}
 
-		public int GetAllianceLeagueType()
-		{
-			return i_allianceLeagueType;
-		}
+		public int GetAllianceLeagueType() =>
+			i_allianceLeagueType;
 
 		public void SetAllianceLeagueType(int value)
 		{
 			i_allianceLeagueType = value;
 		}
 
-		public int GetWarType()
-		{
-			return i_warType;
-		}
+		public int GetWarType() =>
+			i_warType;
 
 		public void SetWarType(int value)
 		{
 			i_warType = value;
 		}
 
-		public int GetSeasonStart()
-		{
-			return i_seasonStart;
-		}
+		public int GetSeasonStart() =>
+			i_seasonStart;
 
 		public void SetSeasonStart(int value)
 		{
@@ -235,10 +227,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue152(int value) => i_value152 = value;
 
-		public int GetPosition()
-		{
-			return i_position;
-		}
+		public int GetPosition() =>
+			i_position;
 
 		public void SetPosition(int value)
 		{
@@ -247,80 +237,64 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue160(bool value) => b_value160 = value;
 
-		public LogicLong GetAllianceEnemyId()
-		{
-			return m_allianceEnemyId;
-		}
+		public LogicLong GetAllianceEnemyId() =>
+			m_allianceEnemyId;
 
 		public void SetAllianceEnemyId(LogicLong value)
 		{
 			m_allianceEnemyId = value;
 		}
 
-		public string GetOpponentAllianceName()
-		{
-			return s_opponentAllianceName;
-		}
+		public string GetOpponentAllianceName() =>
+			s_opponentAllianceName;
 
 		public void SetOpponentAllianceName(string value)
 		{
 			s_opponentAllianceName = value;
 		}
 
-		public int GetOpponentAllianceBadgeData()
-		{
-			return i_opponentAllianceBadgeData;
-		}
+		public int GetOpponentAllianceBadgeData() =>
+			i_opponentAllianceBadgeData;
 
 		public void SetOpponentAllianceBadgeData(int value)
 		{
 			i_opponentAllianceBadgeData = value;
 		}
 
-		public int GetOpponentAllianceExpLevel()
-		{
-			return i_opponentAllianceExpLevel;
-		}
+		public int GetOpponentAllianceExpLevel() =>
+			i_opponentAllianceExpLevel;
 
 		public void SetOpponentAllianceExpLevel(int value)
 		{
 			i_opponentAllianceExpLevel = value;
 		}
 
-		public int GetStarsAcquiredInTotal()
-		{
-			return i_starsAcquiredInTotal;
-		}
+		public int GetStarsAcquiredInTotal() =>
+			i_starsAcquiredInTotal;
 
 		public void SetStarsAcquiredInTotal(int value)
 		{
 			i_starsAcquiredInTotal = value;
 		}
 
-		public int GetDefenceStarsAcquiredInTotal()
-		{
-			return i_defenceStarsAcquiredInTotal;
-		}
+		public int GetDefenceStarsAcquiredInTotal() =>
+			i_defenceStarsAcquiredInTotal;
 
 		public void SetDefenceStarsAcquiredInTotal(int value)
 		{
 			i_defenceStarsAcquiredInTotal = value;
 		}
 
-		public int GetDestructionPointsAcquiredInTotal()
-		{
-			return i_destructionPointsAcquiredInTotal;
-		}
+		public int GetDestructionPointsAcquiredInTotal() =>
+			i_destructionPointsAcquiredInTotal;
 
 		public void SetDestructionPointsAcquiredInTotal(int value)
 		{
 			i_destructionPointsAcquiredInTotal = value;
 		}
 
-		public int GetDefenceDestructionPointsAcquiredInTotal()
-		{
-			return i_defenceDestructionPointsAcquiredInTotal;
-		}
+		public int GetDefenceDestructionPointsAcquiredInTotal() =>
+			i_defenceDestructionPointsAcquiredInTotal;
 
 		public void SetDefenceDestructionPointsAcquiredInTotal(int value)
 		{
@@ -333,60 +307,48 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue112(int value) => i_value112 = value;
 
-		public int GetAllianceExpEarned()
-		{
-			return i_allianceExpEarned;
-		}
+		public int GetAllianceExpEarned() =>
+			i_allianceExpEarned;
 
 		public void SetAllianceExpEarned(int value)
 		{
 			i_allianceExpEarned = value;
 		}
 
-		public LogicLong GetWarId()
-		{
-			return m_warId;
-		}
+		public LogicLong GetWarId() =>
+			m_warId;
 
 		public void SetWarId(LogicLong value)
 		{
 			m_warId = value;
 		}
 
-		public int GetTeamSize()
-		{
-			return i_teamSize;
-		}
+		public int GetTeamSize() =>
+			i_teamSize;
 
 		public void SetTeamSize(int value)
 		{
 			i_teamSize = value;
 		}
 
-		public int GetResult()
-		{
-			return i_result;
-		}
+		public int GetResult() =>
+			i_result;
 
 		public void SetResult(int value)
 		{
 			i_result = value;
 		}
 
-		public bool GetDetailsDeleted()
-		{
-			return b_detailsDeleted;
-		}
+		public bool GetDetailsDeleted() =>
+			b_detailsDeleted;
 
 		public void SetDetailsDeleted(bool value)
 		{
 			b_detailsDeleted = value;
 		}
 
-		public int GetAgeInSeconds()
-		{
-			return i_ageInSeconds;
-		}
+		public int GetAgeInSeconds() =>
+			i_ageInSeconds;
 
 		public void SetAgeInSeconds(int value)
 		{

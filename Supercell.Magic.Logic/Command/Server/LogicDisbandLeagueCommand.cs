@@ -47,9 +47,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return -1;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DISBAND_LEAGUE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DISBAND_LEAGUE;
 	}
 }

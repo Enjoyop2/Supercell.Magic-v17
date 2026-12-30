@@ -16,14 +16,18 @@ namespace Supercell.Magic.Logic.Manager
 	public class LogicTraderManager
 	{
 		private const int SOURCE_CAPITAL_REWARD = 7;
-		private const int SOURCE_DIAMONDS = 20;
-		private const int SOURCE_FREE_DIAMONDS = 21;
+
+		private const int
+			SOURCE_DIAMONDS = 20,
+			SOURCE_FREE_DIAMONDS = 21;
+
+		private bool b_seen;
+
+		private int i_eventId;
 
 		private readonly LogicLevel m_level;
 		private LogicCalendarEventTraderOffer m_event;
 
-		private int i_eventId;
-		private bool b_seen;
 		private long m_hash;
 
 		private readonly Dictionary<int, int> m_purchased = new Dictionary<int, int>();
@@ -144,10 +148,8 @@ namespace Supercell.Magic.Logic.Manager
 			return globals.IsTraderEnabled() && m_level.GetState() == 1 && m_level.GetTownHallLevel(0) >= globals.GetMinTownHallLevelForTraderGemOffers();
 		}
 
-		public int GetSecondsToCycleChange()
-		{
-			return m_event == null ? 0 : LogicMath.Max(0, m_event.GetEndTime() - m_level.GetGameMode().GetCurrentTime());
-		}
+		public int GetSecondsToCycleChange() =>
+			m_event == null ? 0 : LogicMath.Max(0, m_event.GetEndTime() - m_level.GetGameMode().GetCurrentTime());
 
 		public int GetTimeLeftForItem(int index)
 		{
@@ -159,20 +161,16 @@ namespace Supercell.Magic.Logic.Manager
 			return end < now ? -1 : end - now;
 		}
 
-		public bool HasSeenCurrentCycle()
-		{
-			return b_seen || m_event == null;
-		}
+		public bool HasSeenCurrentCycle() =>
+			b_seen || m_event == null;
 
 		public void SetSeenCurrentCycle()
 		{
 			b_seen = true;
 		}
 
-		public ILogicTraderCycle GetCurrentCycle()
-		{
-			return m_event;
-		}
+		public ILogicTraderCycle GetCurrentCycle() =>
+			m_event;
 
 		public int GetBoughtItemCount(int index)
 		{
@@ -192,20 +190,16 @@ namespace Supercell.Magic.Logic.Manager
 			return (i_eventId != 0 ? m_purchasedEvent : m_purchased).GetValueOrDefault(index);
 		}
 
-		public int GetBoughtSpecialItemCount(int index)
-		{
-			return m_purchasedSpecialEvent.GetValueOrDefault(index);
-		}
+		public int GetBoughtSpecialItemCount(int index) =>
+			m_purchasedSpecialEvent.GetValueOrDefault(index);
 
 		public void BoughtSpecialItem(int index)
 		{
 			m_purchasedSpecialEvent[index] = GetBoughtSpecialItemCount(index) + 1;
 		}
 
-		public bool CanBuyItem(int index)
-		{
-			return GetItemPurchaseStatus(index) == 0;
-		}
+		public bool CanBuyItem(int index) =>
+			GetItemPurchaseStatus(index) == 0;
 
 		/// <returns>0 when the player can buy it, 1 when it is sold out, 2 when it is not for sale, 3 when it is too expensive and 4 when there is no room for it</returns>
 		public int GetItemPurchaseStatus(int index)

@@ -14,12 +14,12 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDonateAllianceWarUnitCommand : LogicServerCommand
 	{
+		private bool b_quickDonate;
+
 		// At offset 24, Game.i64 only hands it to an avatar listener that ignores it.
 		private LogicLong m_unused24;
 		private LogicLong m_streamId;
 		private LogicCombatItemData m_unitData;
-
-		private bool b_quickDonate;
 
 		public LogicLong GetUnused24() => m_unused24;
 
@@ -178,9 +178,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			return 0;
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.DONATE_ALLIANCE_WAR_UNIT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.DONATE_ALLIANCE_WAR_UNIT;
 	}
 }

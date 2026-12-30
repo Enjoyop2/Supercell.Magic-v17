@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 14359;
 
-		private LogicLong m_avatarId;
 		private int i_villageType;
+
+		private LogicLong m_avatarId;
 
 		public AskForAvatarRankingListMessage() : this(0)
 		{
@@ -49,15 +50,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_stream.WriteInt(i_villageType);
 		}
 
-		public override short GetMessageType()
-		{
-			return AskForAvatarRankingListMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AskForAvatarRankingListMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 13;
-		}
+		public override int GetServiceNodeType() =>
+			13;
 
 		public override void Destruct()
 		{
@@ -79,10 +76,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			m_avatarId = value;
 		}
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 
 		public void SetVillageType(int value)
 		{

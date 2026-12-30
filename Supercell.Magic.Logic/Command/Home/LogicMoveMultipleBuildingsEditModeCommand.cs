@@ -11,12 +11,12 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicMoveMultipleBuildingsEditModeCommand : LogicCommand
 	{
+		private int i_layoutId;
+
 		private readonly LogicArrayList<int> m_gameObjectIds;
 		private readonly LogicArrayList<int> m_xPositions;
 		private readonly LogicArrayList<int> m_yPositions;
 		private readonly LogicArrayList<int> m_stages;
-
-		private int i_layoutId;
 
 		public LogicMoveMultipleBuildingsEditModeCommand()
 		{
@@ -64,15 +64,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.MOVE_MULTIPLE_BUILDINGS_EDIT_MODE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.MOVE_MULTIPLE_BUILDINGS_EDIT_MODE;
 
-		public override bool IsCapitalDistrictEditModeCommand()
-		{
-			return true;
-		}
+		public override bool IsCapitalDistrictEditModeCommand() =>
+			true;
 
 		public override int Execute(LogicLevel level)
 		{
@@ -177,10 +173,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		private bool IsTakenOff(int idx)
-		{
-			return m_xPositions[idx] == -1 && m_yPositions[idx] == -1;
-		}
+		private bool IsTakenOff(int idx) =>
+			m_xPositions[idx] == -1 && m_yPositions[idx] == -1;
 
 		private bool OverlapsAnother(LogicGameObject[] gameObjects, int idx)
 		{

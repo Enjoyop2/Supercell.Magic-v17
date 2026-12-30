@@ -5,30 +5,32 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLocaleData : LogicData
 	{
-		private string s_fileName;
-		private string s_localizedName;
-		private string s_usedSystemFont;
-		private string s_helpshiftSDKLanguage;
-		private string s_helpshiftSDKLanguageAndroid;
-		private string s_forcedFontName;
-		private string s_selfHelpUrl;
-		private string s_boomboxLocaleNews;
-		private string s_boomboxLocaleNewsStage;
-		private string s_boomboxLocaleCommunity;
-		private string s_boomboxLocaleCommunityStage;
-		private string s_boomboxLocaleEsports;
-		private string s_boomboxLocaleEsportsStage;
-		private string s_tournamentHubUrl;
-		private string s_tournamentHubStagingUrl;
-		private string s_chestDropChancesUrl;
-		private string s_helpshiftLanguageTagOverride;
+		private bool
+			b_hasEvenSpaceCharacters,
+			b_isRTL,
+			b_testLanguage,
+			b_boomboxEnabled;
 
 		private int i_sortOrder;
 
-		private bool b_hasEvenSpaceCharacters;
-		private bool b_isRTL;
-		private bool b_testLanguage;
-		private bool b_boomboxEnabled;
+		private string
+			s_fileName,
+			s_localizedName,
+			s_usedSystemFont,
+			s_helpshiftSDKLanguage,
+			s_helpshiftSDKLanguageAndroid,
+			s_forcedFontName,
+			s_selfHelpUrl,
+			s_boomboxLocaleNews,
+			s_boomboxLocaleNewsStage,
+			s_boomboxLocaleCommunity,
+			s_boomboxLocaleCommunityStage,
+			s_boomboxLocaleEsports,
+			s_boomboxLocaleEsportsStage,
+			s_tournamentHubUrl,
+			s_tournamentHubStagingUrl,
+			s_chestDropChancesUrl,
+			s_helpshiftLanguageTagOverride;
 
 		private LogicArrayList<LogicLocaleData> m_testExcludes;
 
@@ -82,119 +84,73 @@ namespace Supercell.Magic.Logic.Data
 			}
 		}
 
-		public string GetFileName()
-		{
-			return s_fileName;
-		}
+		public string GetFileName() =>
+			s_fileName;
 
-		public string GetLocalizedName()
-		{
-			return s_localizedName;
-		}
+		public string GetLocalizedName() =>
+			s_localizedName;
 
-		public bool IsHasEvenSpaceCharacters()
-		{
-			return b_hasEvenSpaceCharacters;
-		}
+		public bool IsHasEvenSpaceCharacters() =>
+			b_hasEvenSpaceCharacters;
 
-		public bool IsRTL()
-		{
-			return b_isRTL;
-		}
+		public bool IsRTL() =>
+			b_isRTL;
 
-		public string GetUsedSystemFont()
-		{
-			return s_usedSystemFont;
-		}
+		public string GetUsedSystemFont() =>
+			s_usedSystemFont;
 
-		public string GetHelpshiftSDKLanguage()
-		{
-			return s_helpshiftSDKLanguage;
-		}
+		public string GetHelpshiftSDKLanguage() =>
+			s_helpshiftSDKLanguage;
 
-		public string GetHelpshiftSDKLanguageAndroid()
-		{
-			return s_helpshiftSDKLanguageAndroid;
-		}
+		public string GetHelpshiftSDKLanguageAndroid() =>
+			s_helpshiftSDKLanguageAndroid;
 
-		public int GetSortOrder()
-		{
-			return i_sortOrder;
-		}
+		public int GetSortOrder() =>
+			i_sortOrder;
 
-		public bool IsTestLanguage()
-		{
-			return b_testLanguage;
-		}
+		public bool IsTestLanguage() =>
+			b_testLanguage;
 
-		public bool IsBoomboxEnabled()
-		{
-			return b_boomboxEnabled;
-		}
+		public bool IsBoomboxEnabled() =>
+			b_boomboxEnabled;
 
-		public string GetForcedFontName()
-		{
-			return s_forcedFontName;
-		}
+		public string GetForcedFontName() =>
+			s_forcedFontName;
 
-		public string GetSelfHelpUrl()
-		{
-			return s_selfHelpUrl;
-		}
+		public string GetSelfHelpUrl() =>
+			s_selfHelpUrl;
 
-		public string GetBoomboxLocaleNews()
-		{
-			return s_boomboxLocaleNews;
-		}
+		public string GetBoomboxLocaleNews() =>
+			s_boomboxLocaleNews;
 
-		public string GetBoomboxLocaleNewsStage()
-		{
-			return s_boomboxLocaleNewsStage;
-		}
+		public string GetBoomboxLocaleNewsStage() =>
+			s_boomboxLocaleNewsStage;
 
-		public string GetBoomboxLocaleCommunity()
-		{
-			return s_boomboxLocaleCommunity;
-		}
+		public string GetBoomboxLocaleCommunity() =>
+			s_boomboxLocaleCommunity;
 
-		public string GetBoomboxLocaleCommunityStage()
-		{
-			return s_boomboxLocaleCommunityStage;
-		}
+		public string GetBoomboxLocaleCommunityStage() =>
+			s_boomboxLocaleCommunityStage;
 
-		public string GetBoomboxLocaleEsports()
-		{
-			return s_boomboxLocaleEsports;
-		}
+		public string GetBoomboxLocaleEsports() =>
+			s_boomboxLocaleEsports;
 
-		public string GetBoomboxLocaleEsportsStage()
-		{
-			return s_boomboxLocaleEsportsStage;
-		}
+		public string GetBoomboxLocaleEsportsStage() =>
+			s_boomboxLocaleEsportsStage;
 
-		public string GetTournamentHubUrl()
-		{
-			return s_tournamentHubUrl;
-		}
+		public string GetTournamentHubUrl() =>
+			s_tournamentHubUrl;
 
-		public string GetTournamentHubStagingUrl()
-		{
-			return s_tournamentHubStagingUrl;
-		}
+		public string GetTournamentHubStagingUrl() =>
+			s_tournamentHubStagingUrl;
 
-		public string GetChestDropChancesUrl()
-		{
-			return s_chestDropChancesUrl;
-		}
+		public string GetChestDropChancesUrl() =>
+			s_chestDropChancesUrl;
 
-		public string GetHelpshiftLanguageTagOverride()
-		{
-			return s_helpshiftLanguageTagOverride;
-		}
+		public string GetHelpshiftLanguageTagOverride() =>
+			s_helpshiftLanguageTagOverride;
 
-		public LogicArrayList<LogicLocaleData> GetTestExcludes()
-		{
-			return m_testExcludes;
-		}
+		public LogicArrayList<LogicLocaleData> GetTestExcludes() =>
+			m_testExcludes;
 	}
 }

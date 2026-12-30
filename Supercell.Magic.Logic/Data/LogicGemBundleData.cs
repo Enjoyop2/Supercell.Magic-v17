@@ -7,39 +7,42 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicGemBundleData : LogicData
 	{
-		private bool b_enabled;
-		private bool b_existsApple;
-		private bool b_existsAndroid;
-		private bool b_existsKunlun;
-		private bool b_existsBazaar;
-		private bool b_existsTencent;
-		private bool b_existsAmazon;
-		private bool b_existsSCID;
-		private bool b_redPackage;
-		private bool b_premiumPass;
-		private bool b_eventPass;
-		private bool b_offeredByCalendar;
-		private bool b_resourceAmountFromTownHallCSV;
-		private bool b_hideTimer;
-		private bool b_frontPageItem;
-		private bool b_treasureItem;
+		private bool
+			b_enabled,
+			b_existsApple,
+			b_existsAndroid,
+			b_existsKunlun,
+			b_existsBazaar,
+			b_existsTencent,
+			b_existsAmazon,
+			b_existsSCID,
+			b_redPackage,
+			b_premiumPass,
+			b_eventPass,
+			b_offeredByCalendar,
+			b_resourceAmountFromTownHallCSV,
+			b_hideTimer,
+			b_frontPageItem,
+			b_treasureItem;
 
-		private string s_shopItemExportName;
-		private string s_shopItemInfoExportName;
-		private string s_shopItemBG;
+		private int
+			i_townHallLimitMin,
+			i_townHallLimitMax,
+			i_priority,
+			i_valueForUI,
+			i_valueStarsForUI,
+			i_timesCanBePurchased,
+			i_availableSeconds,
+			i_linkedPackageId,
+			i_giftGems,
+			i_giftUsers,
+			i_townHallResourceMultiplier,
+			i_villageType;
 
-		private int i_townHallLimitMin;
-		private int i_townHallLimitMax;
-		private int i_priority;
-		private int i_valueForUI;
-		private int i_valueStarsForUI;
-		private int i_timesCanBePurchased;
-		private int i_availableSeconds;
-		private int i_linkedPackageId;
-		private int i_giftGems;
-		private int i_giftUsers;
-		private int i_townHallResourceMultiplier;
-		private int i_villageType;
+		private string
+			s_shopItemExportName,
+			s_shopItemInfoExportName,
+			s_shopItemBG;
 
 		private LogicDeliverableBundle m_deliverableBundle;
 		private LogicBillingPackageData m_billingPackageData;
@@ -350,59 +353,39 @@ namespace Supercell.Magic.Logic.Data
 			return bundle;
 		}
 
-		public LogicBillingPackageData GetBillingPackage()
-		{
-			return m_billingPackageData;
-		}
+		public LogicBillingPackageData GetBillingPackage() =>
+			m_billingPackageData;
 
-		public int GetLinkedPackageId()
-		{
-			return i_linkedPackageId;
-		}
+		public int GetLinkedPackageId() =>
+			i_linkedPackageId;
 
-		public LogicDeliverableBundle GetDeliverableBundle()
-		{
-			return m_deliverableBundle;
-		}
+		public LogicDeliverableBundle GetDeliverableBundle() =>
+			m_deliverableBundle;
 
-		public bool IsEnabled()
-		{
-			return b_enabled && (b_existsApple || b_existsSCID);
-		}
+		public bool IsEnabled() =>
+			b_enabled && (b_existsApple || b_existsSCID);
 
-		public bool ExistsSCID()
-		{
-			return b_existsSCID;
-		}
+		public bool ExistsSCID() =>
+			b_existsSCID;
 
 		/// <summary>How long the package stays after the player first could buy it; 0 for one without an end.</summary>
 		public bool IsFrontPageItem() => b_frontPageItem;
 		public bool IsTreasureItem() => b_treasureItem;
 		public LogicBillingPackageData GetReplaceBillingPackage() => m_replaceBillingPackageData;
 
-		public int GetAvailableSeconds()
-		{
-			return i_availableSeconds;
-		}
+		public int GetAvailableSeconds() =>
+			i_availableSeconds;
 
-		public int GetTownHallLimitMin()
-		{
-			return i_townHallLimitMin;
-		}
+		public int GetTownHallLimitMin() =>
+			i_townHallLimitMin;
 
-		public int GetTownHallLimitMax()
-		{
-			return i_townHallLimitMax;
-		}
+		public int GetTownHallLimitMax() =>
+			i_townHallLimitMax;
 
-		public int GetTimesCanBePurchased()
-		{
-			return i_timesCanBePurchased;
-		}
+		public int GetTimesCanBePurchased() =>
+			i_timesCanBePurchased;
 
-		public int GetVillageType()
-		{
-			return i_villageType;
-		}
+		public int GetVillageType() =>
+			i_villageType;
 	}
 }

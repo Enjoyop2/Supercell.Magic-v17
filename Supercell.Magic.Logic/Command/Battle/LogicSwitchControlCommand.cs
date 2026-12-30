@@ -27,10 +27,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			encoder.WriteVInt(i_globalID);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SWITCH_CONTROL;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SWITCH_CONTROL;
 
 		public override int Execute(LogicLevel level)
 		{

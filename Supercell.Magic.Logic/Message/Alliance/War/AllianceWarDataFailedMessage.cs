@@ -5,8 +5,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	public class AllianceWarDataFailedMessage : PiranhaMessage
 	{
 		public const int WAR_DATA_ERROR_INTERNAL = 2;
+
 		public const int WAR_DATA_ERROR_INVALID_WAR = 1;
+
 		public const int WAR_DATA_ERROR_ERROR_NO_LONGER_AVAILABLE = 0;
+
 		public const int MESSAGE_TYPE = 29600;
 
 		private int i_reason;
@@ -33,15 +36,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_stream.WriteInt(i_reason);
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceWarDataFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceWarDataFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -50,10 +49,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			i_reason = 0;
 		}
 
-		public int GetReason()
-		{
-			return i_reason;
-		}
+		public int GetReason() =>
+			i_reason;
 
 		public void SetReason(int value)
 		{

@@ -6,8 +6,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicFreeWorkerCommand : LogicCommand
 	{
-		private int i_villageType;
 		private bool b_value28;
+
+		private int i_villageType;
+
 		private LogicCommand m_command;
 
 		public override void Decode(ByteStream stream)
@@ -37,10 +39,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.FREE_WORKER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.FREE_WORKER;
 
 		public override void Destruct()
 		{

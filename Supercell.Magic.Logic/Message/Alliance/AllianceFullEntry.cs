@@ -7,17 +7,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceFullEntry
 	{
-		private AllianceHeaderEntry m_allianceHeaderEntry;
+		private bool
+			b_value88,
+			b_familyFriendlyChangeAllowed;
+
+		private int
+			i_openArrangedWarRequests,
+			i_totalWarCount,
+			i_value92;
+
 		private string s_allianceDescription;
+
+		private AllianceHeaderEntry m_allianceHeaderEntry;
 		private LogicArrayList<AllianceMemberEntry> m_allianceMembers;
 		private LogicArrayList<LeftAllianceMemberEntry> m_leftAllianceMembers;
 		private AllianceWarHeaderList m_allianceWarHeaderList;
-		private bool b_value88;
-		private int i_openArrangedWarRequests;
-		private int i_totalWarCount;
-		private int i_value92;
 		private AllianceCapitalInfo m_allianceCapitalInfo;
-		private bool b_familyFriendlyChangeAllowed;
 		private AllianceNotice m_allianceNotice;
 
 		public AllianceFullEntry()
@@ -166,95 +171,75 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceNotice = null;
 		}
 
-		public AllianceHeaderEntry GetAllianceHeaderEntry()
-		{
-			return m_allianceHeaderEntry;
-		}
+		public AllianceHeaderEntry GetAllianceHeaderEntry() =>
+			m_allianceHeaderEntry;
 
 		public void SetAllianceHeaderEntry(AllianceHeaderEntry value)
 		{
 			m_allianceHeaderEntry = value;
 		}
 
-		public string GetAllianceDescription()
-		{
-			return s_allianceDescription;
-		}
+		public string GetAllianceDescription() =>
+			s_allianceDescription;
 
 		public void SetAllianceDescription(string value)
 		{
 			s_allianceDescription = value;
 		}
 
-		public LogicArrayList<AllianceMemberEntry> GetAllianceMembers()
-		{
-			return m_allianceMembers;
-		}
+		public LogicArrayList<AllianceMemberEntry> GetAllianceMembers() =>
+			m_allianceMembers;
 
 		public void SetAllianceMembers(LogicArrayList<AllianceMemberEntry> value)
 		{
 			m_allianceMembers = value;
 		}
 
-		public LogicArrayList<LeftAllianceMemberEntry> GetLeftAllianceMembers()
-		{
-			return m_leftAllianceMembers;
-		}
+		public LogicArrayList<LeftAllianceMemberEntry> GetLeftAllianceMembers() =>
+			m_leftAllianceMembers;
 
 		public void SetLeftAllianceMembers(LogicArrayList<LeftAllianceMemberEntry> value)
 		{
 			m_leftAllianceMembers = value;
 		}
 
-		public AllianceWarHeaderList GetAllianceWarHeaderList()
-		{
-			return m_allianceWarHeaderList;
-		}
+		public AllianceWarHeaderList GetAllianceWarHeaderList() =>
+			m_allianceWarHeaderList;
 
-		public int GetOpenArrangedWarRequests()
-		{
-			return i_openArrangedWarRequests;
-		}
+		public int GetOpenArrangedWarRequests() =>
+			i_openArrangedWarRequests;
 
 		public void SetOpenArrangedWarRequests(int value)
 		{
 			i_openArrangedWarRequests = value;
 		}
 
-		public int GetTotalWarCount()
-		{
-			return i_totalWarCount;
-		}
+		public int GetTotalWarCount() =>
+			i_totalWarCount;
 
 		public void SetTotalWarCount(int value)
 		{
 			i_totalWarCount = value;
 		}
 
-		public AllianceCapitalInfo GetAllianceCapitalInfo()
-		{
-			return m_allianceCapitalInfo;
-		}
+		public AllianceCapitalInfo GetAllianceCapitalInfo() =>
+			m_allianceCapitalInfo;
 
 		public void SetAllianceCapitalInfo(AllianceCapitalInfo value)
 		{
 			m_allianceCapitalInfo = value;
 		}
 
-		public bool GetFamilyFriendlyChangeAllowed()
-		{
-			return b_familyFriendlyChangeAllowed;
-		}
+		public bool GetFamilyFriendlyChangeAllowed() =>
+			b_familyFriendlyChangeAllowed;
 
 		public void SetFamilyFriendlyChangeAllowed(bool value)
 		{
 			b_familyFriendlyChangeAllowed = value;
 		}
 
-		public AllianceNotice GetAllianceNotice()
-		{
-			return m_allianceNotice;
-		}
+		public AllianceNotice GetAllianceNotice() =>
+			m_allianceNotice;
 
 		public void SetAllianceNotice(AllianceNotice value)
 		{

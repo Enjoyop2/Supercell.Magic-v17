@@ -34,10 +34,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_gameObjectId);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.CLEAR_OBSTACLE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.CLEAR_OBSTACLE;
 
 		public override void Destruct()
 		{
@@ -105,9 +103,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		public int GetGameObjectId()
-		{
-			return i_gameObjectId;
-		}
+		public int GetGameObjectId() =>
+			i_gameObjectId;
 	}
 }

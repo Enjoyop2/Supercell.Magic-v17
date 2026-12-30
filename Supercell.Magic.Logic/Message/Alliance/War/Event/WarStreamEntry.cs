@@ -7,8 +7,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 	{
 		public const int WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT = 1;
 
-		private LogicLong m_id;
 		private int i_timeUntilWarEndSeconds;
+
+		private LogicLong m_id;
 
 		public virtual void Decode(ByteStream stream)
 		{
@@ -28,20 +29,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 			i_timeUntilWarEndSeconds = 0;
 		}
 
-		public LogicLong GetId()
-		{
-			return m_id;
-		}
+		public LogicLong GetId() =>
+			m_id;
 
 		public void SetId(LogicLong value)
 		{
 			m_id = value;
 		}
 
-		public int GetTimeUntilWarEndSeconds()
-		{
-			return i_timeUntilWarEndSeconds;
-		}
+		public int GetTimeUntilWarEndSeconds() =>
+			i_timeUntilWarEndSeconds;
 
 		public void SetTimeUntilWarEndSeconds(int value)
 		{

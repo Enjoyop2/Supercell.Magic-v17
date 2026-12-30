@@ -12,11 +12,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Takes units out of a slot of an army.</summary>
 	public sealed class LogicRemoveUnitFromArmyLoadoutCommand : LogicCommand
 	{
-		private int i_count;
-		private int i_slotType;
-		private int i_loadoutType;
-		private int i_loadoutIndex;
-		private int i_slotIndex;
+		private int
+			i_count,
+			i_slotType,
+			i_loadoutType,
+			i_loadoutIndex,
+			i_slotIndex;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -40,10 +41,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			encoder.WriteVInt(i_slotIndex);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.REMOVE_UNIT_FROM_ARMY_LOADOUT;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.REMOVE_UNIT_FROM_ARMY_LOADOUT;
 
 		public override int Execute(LogicLevel level)
 		{

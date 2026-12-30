@@ -50,24 +50,16 @@ namespace Supercell.Magic.Logic.Manager
 			return -1;
 		}
 
-		public int GetMinAmount(int index)
-		{
-			return m_minAmounts[index];
-		}
+		public int GetMinAmount(int index) =>
+			m_minAmounts[index];
 
-		public int GetMaxAmount(int index)
-		{
-			return m_maxAmounts[index];
-		}
+		public int GetMaxAmount(int index) =>
+			m_maxAmounts[index];
 
-		public LogicData GetData(int index)
-		{
-			return m_datas[index];
-		}
+		public LogicData GetData(int index) =>
+			m_datas[index];
 
-		public LogicBoxContents GetBox(int index)
-		{
-			return m_boxes[index];
-		}
+		public LogicBoxContents GetBox(int index) =>
+			m_boxes[index];
 	}
 }

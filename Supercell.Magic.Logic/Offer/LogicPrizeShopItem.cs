@@ -11,10 +11,12 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>v17.360.13 LogicPrizeShopItem: something that the player can buy for league medals.</summary>
 	public class LogicPrizeShopItem
 	{
+		private int
+			i_cost,
+			i_cooldownHours;
+
 		private LogicDeliverable m_deliverable;
 		private LogicData m_minLeague;
-		private int i_cost;
-		private int i_cooldownHours;
 
 		/// <returns>null while the shop is closed</returns>
 		public static LogicArrayList<LogicPrizeShopItem> GetAllItems(LogicLevel level)
@@ -29,20 +31,14 @@ namespace Supercell.Magic.Logic.Offer
 			m_deliverable = m_deliverable?.CloneFinal(avatar);
 		}
 
-		public LogicDeliverable GetDeliverable()
-		{
-			return m_deliverable;
-		}
+		public LogicDeliverable GetDeliverable() =>
+			m_deliverable;
 
-		public int GetCost()
-		{
-			return i_cost;
-		}
+		public int GetCost() =>
+			i_cost;
 
-		public int GetCooldownHours()
-		{
-			return i_cooldownHours;
-		}
+		public int GetCooldownHours() =>
+			i_cooldownHours;
 
 		public void ParseJson(LogicJSONObject jsonObject)
 		{

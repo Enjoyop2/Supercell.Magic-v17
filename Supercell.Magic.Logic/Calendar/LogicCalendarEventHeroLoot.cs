@@ -9,12 +9,13 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 50;
 
-		private LogicData m_lootableResource;
-
-		private int i_lootScale;
-		private int i_minTownHallLevel;
-
 		private bool b_lootOnKill;
+
+		private int
+			i_lootScale,
+			i_minTownHallLevel;
+
+		private LogicData m_lootableResource;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -42,14 +43,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventHeroLoot.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventHeroLoot.EVENT_TYPE;
 	}
 }

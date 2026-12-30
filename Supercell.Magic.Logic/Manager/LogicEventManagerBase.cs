@@ -38,56 +38,40 @@ namespace Supercell.Magic.Logic.Manager
 		protected abstract LogicArrayList<LogicDataSlot> GetPremiumRewards();
 		protected abstract void UpdateEvent();
 
-		public virtual bool HasUnlockedReward(int index, bool premium)
-		{
-			return false;
-		}
+		public virtual bool HasUnlockedReward(int index, bool premium) =>
+			false;
 
 		/// <summary>The reason for free gems, for the server.</summary>
-		protected virtual int GetDiamondSource()
-		{
-			return -1;
-		}
+		protected virtual int GetDiamondSource() =>
+			-1;
 
-		protected int GetCurrentTime()
-		{
-			return m_level.GetGameMode().GetCurrentTime();
-		}
+		protected int GetCurrentTime() =>
+			m_level.GetGameMode().GetCurrentTime();
 
 		public void DebugGivePass()
 		{
 			m_premiumPurchased = true;
 		}
 
-		public LogicCalendarEvent GetEvent()
-		{
-			return m_event;
-		}
+		public LogicCalendarEvent GetEvent() =>
+			m_event;
 
-		public bool HasSeenEventStart()
-		{
-			return m_hasSeenEventStart;
-		}
+		public bool HasSeenEventStart() =>
+			m_hasSeenEventStart;
 
 		public void SetSeenEventStart(bool value)
 		{
 			m_hasSeenEventStart = value;
 		}
 
-		public bool IsEventActive()
-		{
-			return m_event != null && m_event.IsActive(GetCurrentTime());
-		}
+		public bool IsEventActive() =>
+			m_event != null && m_event.IsActive(GetCurrentTime());
 
-		public bool IsParticipatingInEvent()
-		{
-			return m_event != null && m_avatar.GetVariableById(GetEventVariableId()) >= 0;
-		}
+		public bool IsParticipatingInEvent() =>
+			m_event != null && m_avatar.GetVariableById(GetEventVariableId()) >= 0;
 
-		protected virtual bool IsActiveForPlayer(LogicCalendarEvent calendarEvent)
-		{
-			return calendarEvent.IsActive(GetCurrentTime());
-		}
+		protected virtual bool IsActiveForPlayer(LogicCalendarEvent calendarEvent) =>
+			calendarEvent.IsActive(GetCurrentTime());
 
 		public virtual void LoadingFinished()
 		{
@@ -173,25 +157,17 @@ namespace Supercell.Magic.Logic.Manager
 			m_avatar.SetVariableById(GetEventVariableId(), -1);
 		}
 
-		private LogicArrayList<LogicDataSlot> GetRewards(bool premium)
-		{
-			return premium ? GetPremiumRewards() : GetFreeRewards();
-		}
+		private LogicArrayList<LogicDataSlot> GetRewards(bool premium) =>
+			premium ? GetPremiumRewards() : GetFreeRewards();
 
-		private LogicArrayList<int> GetClaimedRewards(bool premium)
-		{
-			return premium ? m_claimedPremiumRewards : m_claimedFreeRewards;
-		}
+		private LogicArrayList<int> GetClaimedRewards(bool premium) =>
+			premium ? m_claimedPremiumRewards : m_claimedFreeRewards;
 
-		public LogicDataSlot GetReward(int index, bool premium)
-		{
-			return GetRewards(premium)[index];
-		}
+		public LogicDataSlot GetReward(int index, bool premium) =>
+			GetRewards(premium)[index];
 
-		public virtual bool HasClaimedReward(int index, bool premium)
-		{
-			return GetClaimedRewards(premium).IndexOf(index) != -1;
-		}
+		public virtual bool HasClaimedReward(int index, bool premium) =>
+			GetClaimedRewards(premium).IndexOf(index) != -1;
 
 		/// <param name="alternative">Takes gems for the part that does not fit.</param>
 		public virtual bool CanClaimReward(int index, bool premium, bool alternative)
@@ -240,16 +216,12 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		private static bool HasGemAlternative(LogicData data)
-		{
-			return data.GetDataType() == LogicDataType.BOOSTER || data.GetDataType() == LogicDataType.RESOURCE;
-		}
+		private static bool HasGemAlternative(LogicData data) =>
+			data.GetDataType() == LogicDataType.BOOSTER || data.GetDataType() == LogicDataType.RESOURCE;
 
 		/// <summary>The Builder Base needs its second hall before it can store something.</summary>
-		private bool CanStoreResource(LogicResourceData data)
-		{
-			return data.GetVillageType() != 1 || m_avatar.GetVillage2TownHallLevel() >= 1;
-		}
+		private bool CanStoreResource(LogicResourceData data) =>
+			data.GetVillageType() != 1 || m_avatar.GetVillage2TownHallLevel() >= 1;
 
 		/// <summary>The part of a reward that the player has room for.</summary>
 		private int GetFittingCount(LogicDataSlot reward)

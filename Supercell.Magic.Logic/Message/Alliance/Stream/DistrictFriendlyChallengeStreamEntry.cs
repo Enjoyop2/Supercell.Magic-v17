@@ -7,12 +7,17 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class DistrictFriendlyChallengeStreamEntry : StreamEntry
 	{
-		private int i_value148;
-		private LogicLong m_value136;
-		private string s_value96;
 		private bool b_value144;
-		private int i_value152;
-		private string s_value112;
+
+		private int
+			i_value148,
+			i_value152;
+
+		private string
+			s_value96,
+			s_value112;
+
+		private LogicLong m_value136;
 		private LogicData m_value128;
 
 		public DistrictFriendlyChallengeStreamEntry()
@@ -75,9 +80,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value128 = null;
 		}
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.DISTRICT_FRIENDLY_CHALLENGE;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.DISTRICT_FRIENDLY_CHALLENGE;
 	}
 }

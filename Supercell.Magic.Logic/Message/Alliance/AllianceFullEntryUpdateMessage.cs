@@ -7,10 +7,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 22767;
 
+		private bool b_value208;
+
 		private string s_description;
+
 		private AllianceWarHeaderList m_allianceWarHeaderList;
 		private AllianceHeaderEntry m_allianceHeaderEntry;
-		private bool b_value208;
 		private AllianceCapitalInfo m_allianceCapitalInfo;
 		private AllianceNotice m_allianceNotice;
 		private LogicArrayList<AllianceEventProgress> m_allianceEventProgressList;
@@ -111,15 +113,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 		}
 
-		public override short GetMessageType()
-		{
-			return AllianceFullEntryUpdateMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			AllianceFullEntryUpdateMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 11;
-		}
+		public override int GetServiceNodeType() =>
+			11;
 
 		public override void Destruct()
 		{
@@ -134,25 +132,19 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceEventProgressList = null;
 		}
 
-		public string GetDescription()
-		{
-			return s_description;
-		}
+		public string GetDescription() =>
+			s_description;
 
 		public void SetDescription(string value)
 		{
 			s_description = value;
 		}
 
-		public AllianceWarHeaderList GetAllianceWarHeaderList()
-		{
-			return m_allianceWarHeaderList;
-		}
+		public AllianceWarHeaderList GetAllianceWarHeaderList() =>
+			m_allianceWarHeaderList;
 
-		public AllianceHeaderEntry GetAllianceHeaderEntry()
-		{
-			return m_allianceHeaderEntry;
-		}
+		public AllianceHeaderEntry GetAllianceHeaderEntry() =>
+			m_allianceHeaderEntry;
 
 		public AllianceHeaderEntry RemoveAllianceHeaderEntry()
 		{
@@ -166,30 +158,24 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceHeaderEntry = value;
 		}
 
-		public AllianceCapitalInfo GetAllianceCapitalInfo()
-		{
-			return m_allianceCapitalInfo;
-		}
+		public AllianceCapitalInfo GetAllianceCapitalInfo() =>
+			m_allianceCapitalInfo;
 
 		public void SetAllianceCapitalInfo(AllianceCapitalInfo value)
 		{
 			m_allianceCapitalInfo = value;
 		}
 
-		public AllianceNotice GetAllianceNotice()
-		{
-			return m_allianceNotice;
-		}
+		public AllianceNotice GetAllianceNotice() =>
+			m_allianceNotice;
 
 		public void SetAllianceNotice(AllianceNotice value)
 		{
 			m_allianceNotice = value;
 		}
 
-		public LogicArrayList<AllianceEventProgress> GetAllianceEventProgressList()
-		{
-			return m_allianceEventProgressList;
-		}
+		public LogicArrayList<AllianceEventProgress> GetAllianceEventProgressList() =>
+			m_allianceEventProgressList;
 
 		public void SetAllianceEventProgressList(LogicArrayList<AllianceEventProgress> value)
 		{

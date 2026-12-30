@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player changes the mode of a hero that is not in the battle yet.</summary>
 	public sealed class LogicSetHeroModeBattleCommand : LogicCommand
 	{
-		private LogicHeroData m_heroData;
 		private int i_mode;
+
+		private LogicHeroData m_heroData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -29,10 +30,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_HERO_MODE_BATTLE;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_HERO_MODE_BATTLE;
 
 		public override int Execute(LogicLevel level)
 		{

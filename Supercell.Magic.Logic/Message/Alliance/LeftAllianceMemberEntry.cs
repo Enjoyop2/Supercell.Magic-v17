@@ -6,6 +6,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class LeftAllianceMemberEntry
 	{
 		private string s_value8;
+
 		private LogicLong m_value0;
 
 		public LeftAllianceMemberEntry()

@@ -10,10 +10,13 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private const int DISTRICT_SIZE_IN_TILES = 50;
 
-		private int i_unlockLevel;
-		private int i_layer;
-		private int i_wallCostMultiplier;
 		private bool b_assignHouseOwners;
+
+		private int
+			i_unlockLevel,
+			i_layer,
+			i_wallCostMultiplier;
+
 		private string s_json;
 
 		private LogicVillageBackgroundData m_villageBackground;
@@ -74,60 +77,38 @@ namespace Supercell.Magic.Logic.Data
 		}
 
 		/// <summary>v17.360.13 LogicCapitalDistrictData::getDistrictByName.</summary>
-		public static LogicCapitalDistrictData GetDistrictByName(string name, LogicData data)
-		{
-			return (LogicCapitalDistrictData)LogicDataTables.GetDataByName(name, (int)LogicDataType.CAPITAL_DISTRICT, data);
-		}
+		public static LogicCapitalDistrictData GetDistrictByName(string name, LogicData data) =>
+			(LogicCapitalDistrictData)LogicDataTables.GetDataByName(name, (int)LogicDataType.CAPITAL_DISTRICT, data);
 
 		/// <summary>v17.360.13 LogicCapitalDistrictData::getRequiredCapitalHallLevel (0x1009E6018).</summary>
-		public int GetRequiredCapitalHallLevel(int districtHallLevel)
-		{
-			return m_requiredCapitalHallLevels[districtHallLevel];
-		}
+		public int GetRequiredCapitalHallLevel(int districtHallLevel) =>
+			m_requiredCapitalHallLevels[districtHallLevel];
 
-		public int GetUnlockLevel()
-		{
-			return i_unlockLevel;
-		}
+		public int GetUnlockLevel() =>
+			i_unlockLevel;
 
-		public int GetLayer()
-		{
-			return i_layer;
-		}
+		public int GetLayer() =>
+			i_layer;
 
-		public string GetJson()
-		{
-			return s_json;
-		}
+		public string GetJson() =>
+			s_json;
 
-		public int GetWallCostMultiplier()
-		{
-			return i_wallCostMultiplier;
-		}
+		public int GetWallCostMultiplier() =>
+			i_wallCostMultiplier;
 
-		public bool IsAssignHouseOwners()
-		{
-			return b_assignHouseOwners;
-		}
+		public bool IsAssignHouseOwners() =>
+			b_assignHouseOwners;
 
-		public LogicVillageBackgroundData GetVillageBackground()
-		{
-			return m_villageBackground;
-		}
+		public LogicVillageBackgroundData GetVillageBackground() =>
+			m_villageBackground;
 
-		public LogicVillageBackgroundData GetRaidVillageBackground()
-		{
-			return m_raidVillageBackground;
-		}
+		public LogicVillageBackgroundData GetRaidVillageBackground() =>
+			m_raidVillageBackground;
 
-		public LogicCompoundArea GetDeployArea()
-		{
-			return m_deployArea;
-		}
+		public LogicCompoundArea GetDeployArea() =>
+			m_deployArea;
 
-		public LogicArrayList<LogicVector2> GetRoadConnections()
-		{
-			return m_roadConnections;
-		}
+		public LogicArrayList<LogicVector2> GetRoadConnections() =>
+			m_roadConnections;
 	}
 }

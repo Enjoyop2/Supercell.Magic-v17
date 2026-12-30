@@ -10,6 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSetHeroModeHomeCommand : LogicCommand
 	{
 		private int i_mode;
+
 		private LogicHeroData m_heroData;
 
 		public override void Decode(ByteStream stream)
@@ -28,10 +29,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_HERO_MODE_HOME;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_HERO_MODE_HOME;
 
 		public override int Execute(LogicLevel level)
 		{

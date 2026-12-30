@@ -9,6 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 22018;
 
 		private int i_value144;
+
 		private byte[] m_compressedReplayDataJSON;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicLong m_entryId;

@@ -22,9 +22,7 @@ namespace Supercell.Magic.Logic.Offer
 			m_message = stream.ReadString(2048);
 		}
 
-		public override int GetDeliveryEntryType()
-		{
-			return 7;
-		}
+		public override int GetDeliveryEntryType() =>
+			7;
 	}
 }

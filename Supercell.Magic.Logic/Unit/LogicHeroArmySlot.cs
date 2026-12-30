@@ -13,8 +13,9 @@ namespace Supercell.Magic.Logic.Unit
 	{
 		private const int MAX_ITEMS = 8;
 
-		private LogicPetData m_petData;
 		private int i_heroMode;
+
+		private LogicPetData m_petData;
 
 		private readonly LogicArrayList<LogicData> m_itemDatas = new LogicArrayList<LogicData>();
 
@@ -31,50 +32,32 @@ namespace Supercell.Magic.Logic.Unit
 			}
 		}
 
-		public override int GetSlotType()
-		{
-			return LogicArmySlotType.HERO;
-		}
+		public override int GetSlotType() =>
+			LogicArmySlotType.HERO;
 
-		public override int GetCount()
-		{
-			return 1;
-		}
+		public override int GetCount() =>
+			1;
 
-		public override bool TrySetCount(int count)
-		{
-			return false;
-		}
+		public override bool TrySetCount(int count) =>
+			false;
 
-		public override bool TrySetCombatItemData(LogicCombatItemData data)
-		{
-			return false;
-		}
+		public override bool TrySetCombatItemData(LogicCombatItemData data) =>
+			false;
 
-		public override LogicArmySlot Clone()
-		{
-			return new LogicHeroArmySlot(GetHeroData(), m_petData, m_itemDatas, i_heroMode);
-		}
+		public override LogicArmySlot Clone() =>
+			new LogicHeroArmySlot(GetHeroData(), m_petData, m_itemDatas, i_heroMode);
 
-		public LogicHeroData GetHeroData()
-		{
-			return (LogicHeroData)GetCombatItemData();
-		}
+		public LogicHeroData GetHeroData() =>
+			(LogicHeroData)GetCombatItemData();
 
-		public LogicPetData GetPetData()
-		{
-			return m_petData;
-		}
+		public LogicPetData GetPetData() =>
+			m_petData;
 
-		public LogicArrayList<LogicData> GetItemDatas()
-		{
-			return m_itemDatas;
-		}
+		public LogicArrayList<LogicData> GetItemDatas() =>
+			m_itemDatas;
 
-		public int GetHeroMode()
-		{
-			return i_heroMode;
-		}
+		public int GetHeroMode() =>
+			i_heroMode;
 
 		public bool TrySetHeroData(LogicHeroData heroData, LogicPetData petData, LogicArrayList<LogicData> itemDatas, int heroMode)
 		{
@@ -148,22 +131,14 @@ namespace Supercell.Magic.Logic.Unit
 		}
 
 		/// <summary>No pet is fine for any hero.</summary>
-		public static bool IsPetDataAllowedForHero(LogicPetData petData, LogicHeroData heroData)
-		{
-			return heroData != null &&
-				   (petData == null || !petData.IsSecondaryTroop() && !petData.IsDeprecated() && !petData.IsEnableByCalendar() &&
-					petData.GetVillageType() == heroData.GetVillageType());
-		}
+		public static bool IsPetDataAllowedForHero(LogicPetData petData, LogicHeroData heroData) =>
+			heroData != null && (petData == null || !petData.IsSecondaryTroop() && !petData.IsDeprecated() && !petData.IsEnableByCalendar() && petData.GetVillageType() == heroData.GetVillageType());
 
-		public static bool IsItemDataAllowedForHero(LogicCharacterItemData itemData, LogicHeroData heroData)
-		{
-			return itemData != null && heroData != null && itemData.IsAllowedForCharacter(heroData);
-		}
+		public static bool IsItemDataAllowedForHero(LogicCharacterItemData itemData, LogicHeroData heroData) =>
+			itemData != null && heroData != null && itemData.IsAllowedForCharacter(heroData);
 
-		public static bool IsModeAllowedForHero(int heroMode, LogicHeroData heroData)
-		{
-			return heroData != null && (heroMode == 0 || heroMode == 1 && heroData.HasHasAltMode());
-		}
+		public static bool IsModeAllowedForHero(int heroMode, LogicHeroData heroData) =>
+			heroData != null && (heroMode == 0 || heroMode == 1 && heroData.HasHasAltMode());
 
 		public override void Encode(ChecksumEncoder encoder)
 		{

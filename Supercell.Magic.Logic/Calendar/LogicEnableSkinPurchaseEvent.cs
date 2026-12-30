@@ -10,8 +10,9 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 21;
 
-		private LogicSkinData m_skin;
 		private int i_price;
+
+		private LogicSkinData m_skin;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -32,20 +33,14 @@ namespace Supercell.Magic.Logic.Calendar
 			return jsonObject;
 		}
 
-		public override int GetCalendarEventType()
-		{
-			return LogicEnableSkinPurchaseEvent.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicEnableSkinPurchaseEvent.EVENT_TYPE;
 
-		public LogicSkinData GetSkin()
-		{
-			return m_skin;
-		}
+		public LogicSkinData GetSkin() =>
+			m_skin;
 
-		public int GetPrice()
-		{
-			return i_price;
-		}
+		public int GetPrice() =>
+			i_price;
 
 		public static LogicEnableSkinPurchaseEvent FindEventForSkin(LogicCalendar calendar, LogicSkinData data)
 		{

@@ -10,26 +10,23 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	/// <summary>One unit being researched in a laboratory or pet house, with its timer.</summary>
 	public sealed class LogicUnitUpgradeSlot
 	{
+		private int i_unitType;
+
 		private readonly LogicBuilding m_building;
 
 		private LogicTimer m_timer;
 		private LogicCombatItemData m_unit;
-		private int i_unitType;
 
 		public LogicUnitUpgradeSlot(LogicBuilding building)
 		{
 			m_building = building;
 		}
 
-		public LogicCombatItemData GetUnit()
-		{
-			return m_unit;
-		}
+		public LogicCombatItemData GetUnit() =>
+			m_unit;
 
-		public LogicTimer GetTimer()
-		{
-			return m_timer;
-		}
+		public LogicTimer GetTimer() =>
+			m_timer;
 
 		public void Tick()
 		{
@@ -246,19 +243,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 		}
 
-		public int GetRemainingMS()
-		{
-			return m_timer != null ? m_timer.GetRemainingMS(m_building.GetLevel().GetLogicTime()) : 0;
-		}
+		public int GetRemainingMS() =>
+			m_timer != null ? m_timer.GetRemainingMS(m_building.GetLevel().GetLogicTime()) : 0;
 
-		public int GetRemainingSeconds()
-		{
-			return m_timer != null ? m_timer.GetRemainingSeconds(m_building.GetLevel().GetLogicTime()) : 0;
-		}
+		public int GetRemainingSeconds() =>
+			m_timer != null ? m_timer.GetRemainingSeconds(m_building.GetLevel().GetLogicTime()) : 0;
 
-		public int GetUpgradeTime()
-		{
-			return m_unit != null ? m_unit.GetUpgradeTime(m_building.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_unit), m_building.GetLevel()) : 0;
-		}
+		public int GetUpgradeTime() =>
+			m_unit != null ? m_unit.GetUpgradeTime(m_building.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_unit), m_building.GetLevel()) : 0;
 	}
 }

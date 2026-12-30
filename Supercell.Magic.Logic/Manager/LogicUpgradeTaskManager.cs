@@ -11,10 +11,11 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicUpgradeTaskManager: the upgrade tasks of the buildings that have some.</summary>
 	public class LogicUpgradeTaskManager
 	{
+		private bool m_value40 = true;
+
 		private readonly LogicLevel m_level;
 		private readonly LogicArrayList<LogicUpgradeTaskInfo> m_infos = new LogicArrayList<LogicUpgradeTaskInfo>();
 		private readonly LogicArrayList<LogicUpgradeTaskInfo> m_value16 = new LogicArrayList<LogicUpgradeTaskInfo>();
-		private bool m_value40 = true;
 
 		public LogicUpgradeTaskManager(LogicLevel level)
 		{
@@ -61,10 +62,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 		}
 
-		public LogicArrayList<LogicUpgradeTaskInfo> GetTaskInfos()
-		{
-			return m_infos;
-		}
+		public LogicArrayList<LogicUpgradeTaskInfo> GetTaskInfos() =>
+			m_infos;
 
 		public LogicUpgradeTaskInfo GetTaskInfo(LogicGameObject gameObject)
 		{

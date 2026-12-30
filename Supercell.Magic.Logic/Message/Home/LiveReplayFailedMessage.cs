@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteInt((int)m_reason);
 		}
 
-		public override short GetMessageType()
-		{
-			return LiveReplayFailedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			LiveReplayFailedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 9;
-		}
+		public override int GetServiceNodeType() =>
+			9;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public Reason GetReason()
-		{
-			return m_reason;
-		}
+		public Reason GetReason() =>
+			m_reason;
 
 		public void SetReason(Reason value)
 		{

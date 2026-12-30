@@ -7,12 +7,13 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player accepts a version of the chat rules.</summary>
 	public sealed class LogicSetAcceptedChatRulesVersionCommand : LogicCommand
 	{
-		// Rows of variables.csv.
-		private const int CHAT_RULES_VERSION = 31;
-		private const int CHAT_RULES_VERSION_TIMESTAMP = 32;
+		private const int
+			CHAT_RULES_VERSION = 31,
+			CHAT_RULES_VERSION_TIMESTAMP = 32;
+
+		private bool b_accepted;
 
 		private int i_version;
-		private bool b_accepted;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -30,10 +31,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SET_ACCEPTED_CHAT_RULES_VERSION;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SET_ACCEPTED_CHAT_RULES_VERSION;
 
 		public override int Execute(LogicLevel level)
 		{

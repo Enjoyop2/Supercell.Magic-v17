@@ -14,14 +14,16 @@ namespace Supercell.Magic.Logic.Unit
 	/// <summary>v17.360.13 LogicArmyLoadout: a whole army, by slot type.</summary>
 	public class LogicArmyLoadout
 	{
-		public const int TYPE_ACTIVE = 1;
-		public const int TYPE_SAVED = 2;
-		public const int TYPE_FRIENDLY = 3;
-		public const int TYPE_CREATOR = 4;
-		public const int TYPE_EVENT = 5;
-		public const int TYPE_SUGGESTED = 6;
+		public const int
+			TYPE_ACTIVE = 1,
+			TYPE_SAVED = 2,
+			TYPE_FRIENDLY = 3,
+			TYPE_CREATOR = 4,
+			TYPE_EVENT = 5,
+			TYPE_SUGGESTED = 6;
 
 		private int i_type;
+
 		private string s_customName;
 
 		private readonly LogicArrayList<LogicArmySlot>[] m_slots;
@@ -70,30 +72,24 @@ namespace Supercell.Magic.Logic.Unit
 			return loadout;
 		}
 
-		public int GetLoadoutType()
-		{
-			return i_type;
-		}
+		public int GetLoadoutType() =>
+			i_type;
 
 		public void SetType(int type)
 		{
 			i_type = type;
 		}
 
-		public string GetCustomName()
-		{
-			return s_customName;
-		}
+		public string GetCustomName() =>
+			s_customName;
 
 		public void SetCustomName(string name)
 		{
 			s_customName = name;
 		}
 
-		public LogicArrayList<LogicArmySlot> GetSlots(int slotType)
-		{
-			return m_slots[slotType];
-		}
+		public LogicArrayList<LogicArmySlot> GetSlots(int slotType) =>
+			m_slots[slotType];
 
 		public void SetSlots(int slotType, LogicArrayList<LogicArmySlot> slots)
 		{
@@ -110,25 +106,17 @@ namespace Supercell.Magic.Logic.Unit
 			m_slots[slotType].Clear();
 		}
 
-		public int GetSlotsCount(int slotType)
-		{
-			return m_slots[slotType].Size();
-		}
+		public int GetSlotsCount(int slotType) =>
+			m_slots[slotType].Size();
 
-		public LogicArmySlot GetSlotAt(int slotType, int index)
-		{
-			return m_slots[slotType][index];
-		}
+		public LogicArmySlot GetSlotAt(int slotType, int index) =>
+			m_slots[slotType][index];
 
-		public LogicClanCastleArmySlot GetClanCastleSlotAt(int index)
-		{
-			return (LogicClanCastleArmySlot)m_slots[LogicArmySlotType.CLAN_CASTLE][index];
-		}
+		public LogicClanCastleArmySlot GetClanCastleSlotAt(int index) =>
+			(LogicClanCastleArmySlot)m_slots[LogicArmySlotType.CLAN_CASTLE][index];
 
-		public LogicHeroArmySlot GetHeroSlotAt(int index)
-		{
-			return (LogicHeroArmySlot)m_slots[LogicArmySlotType.HERO][index];
-		}
+		public LogicHeroArmySlot GetHeroSlotAt(int index) =>
+			(LogicHeroArmySlot)m_slots[LogicArmySlotType.HERO][index];
 
 		/// <summary>Changes when the units of this type, their number or their order change.</summary>
 		public int GetStateHash(int slotType)

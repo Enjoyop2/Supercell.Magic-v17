@@ -7,13 +7,14 @@ namespace Supercell.Magic.Logic
 {
 	public class LogicTargetList
 	{
-		private readonly int m_charVersusCharRandomDistance;
-		private readonly int m_targetListSize;
-
 		private int i_value20;
+		private readonly int
+			m_charVersusCharRandomDistance,
+			m_targetListSize;
+
+		private int[] ai_targetCosts;
 
 		private LogicGameObject[] m_targets;
-		private int[] ai_targetCosts;
 
 		public LogicTargetList()
 		{
@@ -35,10 +36,8 @@ namespace Supercell.Magic.Logic
 		}
 
 		/// <summary>The number of candidates in the list.</summary>
-		public int GetValue20()
-		{
-			return i_value20;
-		}
+		public int GetValue20() =>
+			i_value20;
 
 		public void Clear()
 		{

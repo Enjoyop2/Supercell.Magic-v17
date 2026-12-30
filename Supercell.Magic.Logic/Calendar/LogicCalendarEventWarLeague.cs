@@ -9,10 +9,12 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 8;
 
-		private int i_signupDuration;
-		private int i_bracketSize;
-		private int i_warDuration;
-		private int i_warAttacks;
+		private int
+			i_signupDuration,
+			i_bracketSize,
+			i_warDuration,
+			i_warAttacks;
+
 		private readonly LogicArrayList<int> m_warSizes = new LogicArrayList<int>();
 
 		public override int GetCalendarEventType() => EVENT_TYPE;
@@ -83,14 +85,10 @@ namespace Supercell.Magic.Logic.Calendar
 			return sizes;
 		}
 
-		public bool IsSignupPossible(int timestamp)
-		{
-			return GetStartTime() <= timestamp && timestamp <= GetStartTime() + i_signupDuration;
-		}
+		public bool IsSignupPossible(int timestamp) =>
+			GetStartTime() <= timestamp && timestamp <= GetStartTime() + i_signupDuration;
 
-		public static LogicCalendarEventWarLeague GetFirstActiveWarLeagueEvent(LogicCalendar calendar)
-		{
-			return (LogicCalendarEventWarLeague)calendar?.GetFirstActiveCalendarEventOfType(EVENT_TYPE);
-		}
+		public static LogicCalendarEventWarLeague GetFirstActiveWarLeagueEvent(LogicCalendar calendar) =>
+			(LogicCalendarEventWarLeague)calendar?.GetFirstActiveCalendarEventOfType(EVENT_TYPE);
 	}
 }

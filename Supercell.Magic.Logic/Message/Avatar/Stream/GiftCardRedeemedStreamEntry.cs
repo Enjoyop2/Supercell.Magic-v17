@@ -6,6 +6,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	public class GiftCardRedeemedStreamEntry : AvatarStreamEntry
 	{
 		private int i_value48;
+
 		private LogicDeliverableBundle m_value56;
 
 		public GiftCardRedeemedStreamEntry()
@@ -38,9 +39,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			m_value56 = new LogicDeliverableBundle();
 		}
 
-		public override AvatarStreamEntryType GetStreamEntryType()
-		{
-			return AvatarStreamEntryType.GIFT_CARD_REDEEMED;
-		}
+		public override AvatarStreamEntryType GetStreamEntryType() =>
+			AvatarStreamEntryType.GIFT_CARD_REDEEMED;
 	}
 }

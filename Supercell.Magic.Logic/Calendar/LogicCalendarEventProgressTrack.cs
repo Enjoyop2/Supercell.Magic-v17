@@ -15,23 +15,29 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 30;
 
 		private const int DAY = 86400;
-		private const int SEASON_BANK_VARIABLE = 39;
-		private const int GEM_DONATION_VARIABLE = 40;
+
+		private const int
+			SEASON_BANK_VARIABLE = 39,
+			GEM_DONATION_VARIABLE = 40;
+
 		private const int BUILDER_SEASON_BANK_VARIABLE = 122;
 
-		private int i_progressTrackEndTime;
-		private int i_minTownHallLevel;
-		private int i_costForTierUnlock;
-		private bool b_hasPremiumRewards;
-		private int i_extraTokenRewardAmount;
-		private int i_lootBonusTroopPercentage;
-		private int i_bonusLootPctInLegendLeague;
-		private int i_freeSuperTroopTrainingBoostPct;
-		private int i_passiveEventResourcePerDay;
-		private int i_passiveEventResourceMax;
-		private int i_extraSoftCurrencyOnEventPassPurchase;
-		private bool b_useMiniPass;
-		private bool b_resourceScalingEnabled;
+		private bool
+			b_hasPremiumRewards,
+			b_useMiniPass,
+			b_resourceScalingEnabled;
+
+		private int
+			i_progressTrackEndTime,
+			i_minTownHallLevel,
+			i_costForTierUnlock,
+			i_extraTokenRewardAmount,
+			i_lootBonusTroopPercentage,
+			i_bonusLootPctInLegendLeague,
+			i_freeSuperTroopTrainingBoostPct,
+			i_passiveEventResourcePerDay,
+			i_passiveEventResourceMax,
+			i_extraSoftCurrencyOnEventPassPurchase;
 
 		private LogicData m_lootBonusTroop;
 		private LogicData m_tombstoneClass;
@@ -464,80 +470,50 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public override bool IsNeededForReplay()
-		{
-			return true;
-		}
+		public override bool IsNeededForReplay() =>
+			true;
 
-		public override int GetCalendarEventType()
-		{
-			return LogicCalendarEventProgressTrack.EVENT_TYPE;
-		}
+		public override int GetCalendarEventType() =>
+			LogicCalendarEventProgressTrack.EVENT_TYPE;
 
-		public int GetProgressTrackEndTime()
-		{
-			return i_progressTrackEndTime;
-		}
+		public int GetProgressTrackEndTime() =>
+			i_progressTrackEndTime;
 
-		public int GetCostForTierUnlock()
-		{
-			return i_costForTierUnlock;
-		}
+		public int GetCostForTierUnlock() =>
+			i_costForTierUnlock;
 
-		public bool HasPremiumRewards()
-		{
-			return b_hasPremiumRewards;
-		}
+		public bool HasPremiumRewards() =>
+			b_hasPremiumRewards;
 
-		public int GetExtraTokenRewardAmount()
-		{
-			return i_extraTokenRewardAmount;
-		}
+		public int GetExtraTokenRewardAmount() =>
+			i_extraTokenRewardAmount;
 
-		public LogicArrayList<int> GetTierScores()
-		{
-			return m_tierScores;
-		}
+		public LogicArrayList<int> GetTierScores() =>
+			m_tierScores;
 
-		public LogicArrayList<int> GetExtraTokenResourceCosts()
-		{
-			return m_extraTokenResourceCosts;
-		}
+		public LogicArrayList<int> GetExtraTokenResourceCosts() =>
+			m_extraTokenResourceCosts;
 
-		public LogicArrayList<LogicDataSlot> GetFreeTierRewards()
-		{
-			return m_freeTierRewards;
-		}
+		public LogicArrayList<LogicDataSlot> GetFreeTierRewards() =>
+			m_freeTierRewards;
 
-		public LogicArrayList<LogicDataSlot> GetPremiumTierRewards()
-		{
-			return m_premiumTierRewards;
-		}
+		public LogicArrayList<LogicDataSlot> GetPremiumTierRewards() =>
+			m_premiumTierRewards;
 
-		public LogicArrayList<LogicSuperLicenceData> GetSuperLicenceRewards()
-		{
-			return m_superLicenceRewards;
-		}
+		public LogicArrayList<LogicSuperLicenceData> GetSuperLicenceRewards() =>
+			m_superLicenceRewards;
 
-		public LogicData GetTombstoneClass()
-		{
-			return m_tombstoneClass;
-		}
+		public LogicData GetTombstoneClass() =>
+			m_tombstoneClass;
 
-		public LogicData GetLootBonusTroop()
-		{
-			return m_lootBonusTroop;
-		}
+		public LogicData GetLootBonusTroop() =>
+			m_lootBonusTroop;
 
-		public int GetLootBonusTroopPercentage()
-		{
-			return i_lootBonusTroopPercentage;
-		}
+		public int GetLootBonusTroopPercentage() =>
+			i_lootBonusTroopPercentage;
 
-		public int GetBonusLootPctInLegendLeague()
-		{
-			return i_bonusLootPctInLegendLeague;
-		}
+		public int GetBonusLootPctInLegendLeague() =>
+			i_bonusLootPctInLegendLeague;
 
 		/// <summary>What an attack brings in the loot cycle of the day. The last cycle goes on until the event ends.</summary>
 		public int GetLootForStars(int stars, int timestamp)
@@ -566,40 +542,26 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 		}
 
-		public int GetFreeSuperTroopTrainingBoostPct()
-		{
-			return i_freeSuperTroopTrainingBoostPct;
-		}
+		public int GetFreeSuperTroopTrainingBoostPct() =>
+			i_freeSuperTroopTrainingBoostPct;
 
-		public int GetPassiveEventResourcePerDay()
-		{
-			return i_passiveEventResourcePerDay;
-		}
+		public int GetPassiveEventResourcePerDay() =>
+			i_passiveEventResourcePerDay;
 
-		public int GetPassiveEventResourceMax()
-		{
-			return i_passiveEventResourceMax;
-		}
+		public int GetPassiveEventResourceMax() =>
+			i_passiveEventResourceMax;
 
-		public int GetExtraSoftCurrencyOnEventPassPurchase()
-		{
-			return i_extraSoftCurrencyOnEventPassPurchase;
-		}
+		public int GetExtraSoftCurrencyOnEventPassPurchase() =>
+			i_extraSoftCurrencyOnEventPassPurchase;
 
-		public bool UseMiniPass()
-		{
-			return b_useMiniPass;
-		}
+		public bool UseMiniPass() =>
+			b_useMiniPass;
 
-		public bool IsResourceScalingEnabled()
-		{
-			return b_resourceScalingEnabled;
-		}
+		public bool IsResourceScalingEnabled() =>
+			b_resourceScalingEnabled;
 
-		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
-		{
-			return i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
-		}
+		public bool IsActiveForPlayer(int timestamp, int townHallLevel) =>
+			i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 
 		/// <summary>The units of the event stay locked until the player claims them on the track.</summary>
 		public override bool IsCombatItemLockedByCalendarEvent(LogicCombatItemData data, LogicLevel level)
@@ -629,10 +591,8 @@ namespace Supercell.Magic.Logic.Calendar
 			return locked;
 		}
 
-		public override bool IsEnabled(LogicData data, LogicClientAvatar avatar = null, LogicLevel level = null)
-		{
-			return (level == null || level.GetProgressTrackEventManager().IsEventTrackActive()) && base.IsEnabled(data, avatar, level);
-		}
+		public override bool IsEnabled(LogicData data, LogicClientAvatar avatar = null, LogicLevel level = null) =>
+			(level == null || level.GetProgressTrackEventManager().IsEventTrackActive()) && base.IsEnabled(data, avatar, level);
 
 		public override bool IsFreeSuperLicenceGrantedForCombatItem(LogicCombatItemData data, LogicLevel level)
 		{
@@ -649,29 +609,19 @@ namespace Supercell.Magic.Logic.Calendar
 			return false;
 		}
 
-		public override int GetFreeSuperLicenceGrantedForCombatItemEndTime(LogicCombatItemData data, LogicLevel level)
-		{
-			return IsFreeSuperLicenceGrantedForCombatItem(data, level) ? i_progressTrackEndTime : 0;
-		}
+		public override int GetFreeSuperLicenceGrantedForCombatItemEndTime(LogicCombatItemData data, LogicLevel level) =>
+			IsFreeSuperLicenceGrantedForCombatItem(data, level) ? i_progressTrackEndTime : 0;
 
-		public LogicArrayList<LogicData> GetShopItems()
-		{
-			return m_shopItems;
-		}
+		public LogicArrayList<LogicData> GetShopItems() =>
+			m_shopItems;
 
-		public LogicArrayList<int> GetShopItemAmounts()
-		{
-			return m_shopItemAmounts;
-		}
+		public LogicArrayList<int> GetShopItemAmounts() =>
+			m_shopItemAmounts;
 
-		public LogicArrayList<int> GetShopItemMaxBuys()
-		{
-			return m_shopItemMaxBuys;
-		}
+		public LogicArrayList<int> GetShopItemMaxBuys() =>
+			m_shopItemMaxBuys;
 
-		public LogicArrayList<int> GetShopItemCosts()
-		{
-			return m_shopItemCosts;
-		}
+		public LogicArrayList<int> GetShopItemCosts() =>
+			m_shopItemCosts;
 	}
 }

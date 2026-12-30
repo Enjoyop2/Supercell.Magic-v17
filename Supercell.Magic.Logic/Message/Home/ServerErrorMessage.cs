@@ -30,15 +30,11 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_stream.WriteString(s_errorMessage);
 		}
 
-		public override short GetMessageType()
-		{
-			return ServerErrorMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			ServerErrorMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 10;
-		}
+		public override int GetServiceNodeType() =>
+			10;
 
 		public override void Destruct()
 		{
@@ -46,10 +42,8 @@ namespace Supercell.Magic.Logic.Message.Home
 			s_errorMessage = null;
 		}
 
-		public string GetErrorMessage()
-		{
-			return s_errorMessage;
-		}
+		public string GetErrorMessage() =>
+			s_errorMessage;
 
 		public void SetErrorMessage(string value)
 		{

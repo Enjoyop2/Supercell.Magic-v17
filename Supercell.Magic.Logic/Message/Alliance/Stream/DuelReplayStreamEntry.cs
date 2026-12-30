@@ -8,31 +8,35 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class DuelReplayStreamEntry : StreamEntry
 	{
-		private int i_stars;
-		private int i_destructionPercentage;
-		private int i_starsEnemy;
-		private int i_destructionPercentageEnemy;
-		private int i_timeLeftSecs;
-		private int i_timeLeftSecsEnemy;
-		private int i_value136;
-		private string s_enemyName;
-		private string s_playerAllianceName;
-		private int i_playerAllianceBadge;
-		private int i_playerAllianceExpLevel;
-		private string s_enemyAllianceName;
-		private int i_enemyAllianceBadge;
-		private int i_value280;
+		private int
+			i_stars,
+			i_destructionPercentage,
+			i_starsEnemy,
+			i_destructionPercentageEnemy,
+			i_timeLeftSecs,
+			i_timeLeftSecsEnemy,
+			i_value136,
+			i_playerAllianceBadge,
+			i_playerAllianceExpLevel,
+			i_enemyAllianceBadge,
+			i_value280,
+			i_replayShardId,
+			i_majorVersion,
+			i_minorVersion,
+			i_contentVersion,
+			i_replayShardIdEnemy,
+			i_majorVersionEnemy,
+			i_minorVersionEnemy,
+			i_contentVersionEnemy;
+
+		private string
+			s_enemyName,
+			s_playerAllianceName,
+			s_enemyAllianceName;
+
 		private LogicLong m_value284;
 		private LogicLong m_replayId;
-		private int i_replayShardId;
-		private int i_majorVersion;
-		private int i_minorVersion;
-		private int i_contentVersion;
 		private LogicLong m_replayIdEnemy;
-		private int i_replayShardIdEnemy;
-		private int i_majorVersionEnemy;
-		private int i_minorVersionEnemy;
-		private int i_contentVersionEnemy;
 		private LogicLong m_homeIdEnemy;
 		private LogicLong m_avatarIdEnemy;
 
@@ -224,285 +228,227 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_avatarIdEnemy = null;
 		}
 
-		public int GetStars()
-		{
-			return i_stars;
-		}
+		public int GetStars() =>
+			i_stars;
 
 		public void SetStars(int value)
 		{
 			i_stars = value;
 		}
 
-		public int GetDestructionPercentage()
-		{
-			return i_destructionPercentage;
-		}
+		public int GetDestructionPercentage() =>
+			i_destructionPercentage;
 
 		public void SetDestructionPercentage(int value)
 		{
 			i_destructionPercentage = value;
 		}
 
-		public int GetStarsEnemy()
-		{
-			return i_starsEnemy;
-		}
+		public int GetStarsEnemy() =>
+			i_starsEnemy;
 
 		public void SetStarsEnemy(int value)
 		{
 			i_starsEnemy = value;
 		}
 
-		public int GetDestructionPercentageEnemy()
-		{
-			return i_destructionPercentageEnemy;
-		}
+		public int GetDestructionPercentageEnemy() =>
+			i_destructionPercentageEnemy;
 
 		public void SetDestructionPercentageEnemy(int value)
 		{
 			i_destructionPercentageEnemy = value;
 		}
 
-		public int GetTimeLeftSecs()
-		{
-			return i_timeLeftSecs;
-		}
+		public int GetTimeLeftSecs() =>
+			i_timeLeftSecs;
 
 		public void SetTimeLeftSecs(int value)
 		{
 			i_timeLeftSecs = value;
 		}
 
-		public int GetTimeLeftSecsEnemy()
-		{
-			return i_timeLeftSecsEnemy;
-		}
+		public int GetTimeLeftSecsEnemy() =>
+			i_timeLeftSecsEnemy;
 
 		public void SetTimeLeftSecsEnemy(int value)
 		{
 			i_timeLeftSecsEnemy = value;
 		}
 
-		public int GetValue136()
-		{
-			return i_value136;
-		}
+		public int GetValue136() =>
+			i_value136;
 
 		public void SetValue136(int value)
 		{
 			i_value136 = value;
 		}
 
-		public string GetEnemyName()
-		{
-			return s_enemyName;
-		}
+		public string GetEnemyName() =>
+			s_enemyName;
 
 		public void SetEnemyName(string value)
 		{
 			s_enemyName = value;
 		}
 
-		public string GetPlayerAllianceName()
-		{
-			return s_playerAllianceName;
-		}
+		public string GetPlayerAllianceName() =>
+			s_playerAllianceName;
 
 		public void SetPlayerAllianceName(string value)
 		{
 			s_playerAllianceName = value;
 		}
 
-		public int GetPlayerAllianceBadge()
-		{
-			return i_playerAllianceBadge;
-		}
+		public int GetPlayerAllianceBadge() =>
+			i_playerAllianceBadge;
 
 		public void SetPlayerAllianceBadge(int value)
 		{
 			i_playerAllianceBadge = value;
 		}
 
-		public int GetPlayerAllianceExpLevel()
-		{
-			return i_playerAllianceExpLevel;
-		}
+		public int GetPlayerAllianceExpLevel() =>
+			i_playerAllianceExpLevel;
 
 		public void SetPlayerAllianceExpLevel(int value)
 		{
 			i_playerAllianceExpLevel = value;
 		}
 
-		public string GetEnemyAllianceName()
-		{
-			return s_enemyAllianceName;
-		}
+		public string GetEnemyAllianceName() =>
+			s_enemyAllianceName;
 
 		public void SetEnemyAllianceName(string value)
 		{
 			s_enemyAllianceName = value;
 		}
 
-		public int GetEnemyAllianceBadge()
-		{
-			return i_enemyAllianceBadge;
-		}
+		public int GetEnemyAllianceBadge() =>
+			i_enemyAllianceBadge;
 
 		public void SetEnemyAllianceBadge(int value)
 		{
 			i_enemyAllianceBadge = value;
 		}
 
-		public int GetValue280()
-		{
-			return i_value280;
-		}
+		public int GetValue280() =>
+			i_value280;
 
 		public void SetValue280(int value)
 		{
 			i_value280 = value;
 		}
 
-		public LogicLong GetValue284()
-		{
-			return m_value284;
-		}
+		public LogicLong GetValue284() =>
+			m_value284;
 
 		public void SetValue284(LogicLong value)
 		{
 			m_value284 = value;
 		}
 
-		public LogicLong GetReplayId()
-		{
-			return m_replayId;
-		}
+		public LogicLong GetReplayId() =>
+			m_replayId;
 
 		public void SetReplayId(LogicLong value)
 		{
 			m_replayId = value;
 		}
 
-		public int GetReplayShardId()
-		{
-			return i_replayShardId;
-		}
+		public int GetReplayShardId() =>
+			i_replayShardId;
 
 		public void SetReplayShardId(int value)
 		{
 			i_replayShardId = value;
 		}
 
-		public int GetMajorVersion()
-		{
-			return i_majorVersion;
-		}
+		public int GetMajorVersion() =>
+			i_majorVersion;
 
 		public void SetMajorVersion(int value)
 		{
 			i_majorVersion = value;
 		}
 
-		public int GetMinorVersion()
-		{
-			return i_minorVersion;
-		}
+		public int GetMinorVersion() =>
+			i_minorVersion;
 
 		public void SetMinorVersion(int value)
 		{
 			i_minorVersion = value;
 		}
 
-		public int GetContentVersion()
-		{
-			return i_contentVersion;
-		}
+		public int GetContentVersion() =>
+			i_contentVersion;
 
 		public void SetContentVersion(int value)
 		{
 			i_contentVersion = value;
 		}
 
-		public LogicLong GetReplayIdEnemy()
-		{
-			return m_replayIdEnemy;
-		}
+		public LogicLong GetReplayIdEnemy() =>
+			m_replayIdEnemy;
 
 		public void SetReplayIdEnemy(LogicLong value)
 		{
 			m_replayIdEnemy = value;
 		}
 
-		public int GetReplayShardIdEnemy()
-		{
-			return i_replayShardIdEnemy;
-		}
+		public int GetReplayShardIdEnemy() =>
+			i_replayShardIdEnemy;
 
 		public void SetReplayShardIdEnemy(int value)
 		{
 			i_replayShardIdEnemy = value;
 		}
 
-		public int GetMajorVersionEnemy()
-		{
-			return i_majorVersionEnemy;
-		}
+		public int GetMajorVersionEnemy() =>
+			i_majorVersionEnemy;
 
 		public void SetMajorVersionEnemy(int value)
 		{
 			i_majorVersionEnemy = value;
 		}
 
-		public int GetMinorVersionEnemy()
-		{
-			return i_minorVersionEnemy;
-		}
+		public int GetMinorVersionEnemy() =>
+			i_minorVersionEnemy;
 
 		public void SetMinorVersionEnemy(int value)
 		{
 			i_minorVersionEnemy = value;
 		}
 
-		public int GetContentVersionEnemy()
-		{
-			return i_contentVersionEnemy;
-		}
+		public int GetContentVersionEnemy() =>
+			i_contentVersionEnemy;
 
 		public void SetContentVersionEnemy(int value)
 		{
 			i_contentVersionEnemy = value;
 		}
 
-		public LogicLong GetHomeIdEnemy()
-		{
-			return m_homeIdEnemy;
-		}
+		public LogicLong GetHomeIdEnemy() =>
+			m_homeIdEnemy;
 
 		public void SetHomeIdEnemy(LogicLong value)
 		{
 			m_homeIdEnemy = value;
 		}
 
-		public LogicLong GetAvatarIdEnemy()
-		{
-			return m_avatarIdEnemy;
-		}
+		public LogicLong GetAvatarIdEnemy() =>
+			m_avatarIdEnemy;
 
 		public void SetAvatarIdEnemy(LogicLong value)
 		{
 			m_avatarIdEnemy = value;
 		}
 
-		public override bool IsReactable()
-		{
-			return true;
-		}
+		public override bool IsReactable() =>
+			true;
 
-		public override StreamEntryType GetStreamEntryType()
-		{
-			return StreamEntryType.DUEL_REPLAY;
-		}
+		public override StreamEntryType GetStreamEntryType() =>
+			StreamEntryType.DUEL_REPLAY;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{

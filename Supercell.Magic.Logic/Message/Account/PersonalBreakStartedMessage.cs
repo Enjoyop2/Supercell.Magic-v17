@@ -30,25 +30,19 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_stream.WriteInt(i_secondsUntilBreak);
 		}
 
-		public override short GetMessageType()
-		{
-			return PersonalBreakStartedMessage.MESSAGE_TYPE;
-		}
+		public override short GetMessageType() =>
+			PersonalBreakStartedMessage.MESSAGE_TYPE;
 
-		public override int GetServiceNodeType()
-		{
-			return 1;
-		}
+		public override int GetServiceNodeType() =>
+			1;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 		}
 
-		public int GetSecondsUntilBreak()
-		{
-			return i_secondsUntilBreak;
-		}
+		public int GetSecondsUntilBreak() =>
+			i_secondsUntilBreak;
 
 		public void SetSecondsUntilBreak(int value)
 		{

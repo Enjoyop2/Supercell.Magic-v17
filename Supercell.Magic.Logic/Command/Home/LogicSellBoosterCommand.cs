@@ -8,8 +8,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSellBoosterCommand : LogicCommand
 	{
-		private LogicBoosterData m_boosterData;
 		private int i_count;
+
+		private LogicBoosterData m_boosterData;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -25,10 +26,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.SELL_BOOSTER;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.SELL_BOOSTER;
 
 		public override int Execute(LogicLevel level)
 		{

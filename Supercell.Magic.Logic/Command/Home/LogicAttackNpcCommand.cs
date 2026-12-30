@@ -25,10 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			ByteStreamHelper.WriteDataReference(encoder, m_npcData);
 		}
 
-		public override LogicCommandType GetCommandType()
-		{
-			return LogicCommandType.ATTACK_NPC;
-		}
+		public override LogicCommandType GetCommandType() =>
+			LogicCommandType.ATTACK_NPC;
 
 		public override int Execute(LogicLevel level)
 		{

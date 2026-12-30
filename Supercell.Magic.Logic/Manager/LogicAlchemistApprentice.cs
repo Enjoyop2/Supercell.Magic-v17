@@ -9,9 +9,10 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicAlchemistApprentice: the apprentice who turns one resource into others.</summary>
 	public class LogicAlchemistApprentice : LogicVillagerApprentice
 	{
+		private int m_amountSelected = 50;
+
 		private LogicResourceData m_source;
 		private LogicResourceData m_target;
-		private int m_amountSelected = 50;
 
 		public LogicAlchemistApprentice(LogicVillagerApprenticeData data) : base(data)
 		{
@@ -35,20 +36,16 @@ namespace Supercell.Magic.Logic.Manager
 			jsonObject.Put("amountSelected", new LogicJSONNumber(m_amountSelected));
 		}
 
-		public LogicResourceData GetSourceResource()
-		{
-			return m_source;
-		}
+		public LogicResourceData GetSourceResource() =>
+			m_source;
 
 		public void SetSourceResource(LogicResourceData data)
 		{
 			m_source = data;
 		}
 
-		public LogicResourceData GetTargetResource()
-		{
-			return m_target;
-		}
+		public LogicResourceData GetTargetResource() =>
+			m_target;
 
 		public void SetTargetResource(LogicResourceData data)
 		{
@@ -56,10 +53,8 @@ namespace Supercell.Magic.Logic.Manager
 		}
 
 		/// <summary>How many percent of the largest trade the player wants.</summary>
-		public int GetAmountSelected()
-		{
-			return m_amountSelected;
-		}
+		public int GetAmountSelected() =>
+			m_amountSelected;
 
 		public void SetAmountSelected(int amount)
 		{

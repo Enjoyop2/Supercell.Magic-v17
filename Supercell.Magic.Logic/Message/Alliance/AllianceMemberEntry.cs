@@ -10,30 +10,33 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceMemberEntry
 	{
-		private LogicLong m_avatarId;
+		private int
+			i_expLevel,
+			i_leagueType,
+			i_score,
+			i_duelScore,
+			i_donations,
+			i_donationsReceived,
+			i_order,
+			i_previousOrder,
+			i_duelOrder,
+			i_previousDuelOrder,
+			i_townHallLevel,
+			i_memberAgeInSeconds,
+			i_warCooldownSecondsLeft,
+			i_warLeagueCooldownSecondsLeft,
+			i_warPreference,
+			i_value140,
+			i_capitalReputation,
+			i_capitalReputationLevel,
+			i_value176,
+			i_friendlyWarCooldownSecondsLeft;
+
 		private string s_name;
+
+		private LogicLong m_avatarId;
 		private LogicAvatarAllianceRole m_role;
-		private int i_expLevel;
-		private int i_leagueType;
-		private int i_score;
-		private int i_duelScore;
-		private int i_donations;
-		private int i_donationsReceived;
-		private int i_order;
-		private int i_previousOrder;
-		private int i_duelOrder;
-		private int i_previousDuelOrder;
-		private int i_townHallLevel;
-		private int i_memberAgeInSeconds;
-		private int i_warCooldownSecondsLeft;
-		private int i_warLeagueCooldownSecondsLeft;
-		private int i_warPreference;
-		private int i_value140;
-		private int i_capitalReputation;
-		private int i_capitalReputationLevel;
-		private int i_value176;
 		private LogicLong m_homeId;
-		private int i_friendlyWarCooldownSecondsLeft;
 		private long m_lastSeen;
 
 		public AllianceMemberEntry()
@@ -141,230 +144,184 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_lastSeen = 0;
 		}
 
-		public LogicLong GetAvatarId()
-		{
-			return m_avatarId;
-		}
+		public LogicLong GetAvatarId() =>
+			m_avatarId;
 
 		public void SetAvatarId(LogicLong value)
 		{
 			m_avatarId = value;
 		}
 
-		public string GetName()
-		{
-			return s_name;
-		}
+		public string GetName() =>
+			s_name;
 
 		public void SetName(string value)
 		{
 			s_name = value;
 		}
 
-		public LogicAvatarAllianceRole GetRole()
-		{
-			return m_role;
-		}
+		public LogicAvatarAllianceRole GetRole() =>
+			m_role;
 
 		public void SetRole(LogicAvatarAllianceRole value)
 		{
 			m_role = value;
 		}
 
-		public int GetExpLevel()
-		{
-			return i_expLevel;
-		}
+		public int GetExpLevel() =>
+			i_expLevel;
 
 		public void SetExpLevel(int value)
 		{
 			i_expLevel = value;
 		}
 
-		public int GetLeagueType()
-		{
-			return i_leagueType;
-		}
+		public int GetLeagueType() =>
+			i_leagueType;
 
 		public void SetLeagueType(int value)
 		{
 			i_leagueType = value;
 		}
 
-		public int GetScore()
-		{
-			return i_score;
-		}
+		public int GetScore() =>
+			i_score;
 
 		public void SetScore(int value)
 		{
 			i_score = value;
 		}
 
-		public int GetDuelScore()
-		{
-			return i_duelScore;
-		}
+		public int GetDuelScore() =>
+			i_duelScore;
 
 		public void SetDuelScore(int value)
 		{
 			i_duelScore = value;
 		}
 
-		public int GetDonations()
-		{
-			return i_donations;
-		}
+		public int GetDonations() =>
+			i_donations;
 
 		public void SetDonations(int value)
 		{
 			i_donations = value;
 		}
 
-		public int GetDonationsReceived()
-		{
-			return i_donationsReceived;
-		}
+		public int GetDonationsReceived() =>
+			i_donationsReceived;
 
 		public void SetDonationsReceived(int value)
 		{
 			i_donationsReceived = value;
 		}
 
-		public int GetOrder()
-		{
-			return i_order;
-		}
+		public int GetOrder() =>
+			i_order;
 
 		public void SetOrder(int value)
 		{
 			i_order = value;
 		}
 
-		public int GetPreviousOrder()
-		{
-			return i_previousOrder;
-		}
+		public int GetPreviousOrder() =>
+			i_previousOrder;
 
 		public void SetPreviousOrder(int value)
 		{
 			i_previousOrder = value;
 		}
 
-		public int GetDuelOrder()
-		{
-			return i_duelOrder;
-		}
+		public int GetDuelOrder() =>
+			i_duelOrder;
 
 		public void SetDuelOrder(int value)
 		{
 			i_duelOrder = value;
 		}
 
-		public int GetPreviousDuelOrder()
-		{
-			return i_previousDuelOrder;
-		}
+		public int GetPreviousDuelOrder() =>
+			i_previousDuelOrder;
 
 		public void SetPreviousDuelOrder(int value)
 		{
 			i_previousDuelOrder = value;
 		}
 
-		public int GetTownHallLevel()
-		{
-			return i_townHallLevel;
-		}
+		public int GetTownHallLevel() =>
+			i_townHallLevel;
 
 		public void SetTownHallLevel(int value)
 		{
 			i_townHallLevel = value;
 		}
 
-		public int GetMemberAgeInSeconds()
-		{
-			return i_memberAgeInSeconds;
-		}
+		public int GetMemberAgeInSeconds() =>
+			i_memberAgeInSeconds;
 
 		public void SetMemberAgeInSeconds(int value)
 		{
 			i_memberAgeInSeconds = value;
 		}
 
-		public int GetWarCooldownSecondsLeft()
-		{
-			return i_warCooldownSecondsLeft;
-		}
+		public int GetWarCooldownSecondsLeft() =>
+			i_warCooldownSecondsLeft;
 
 		public void SetWarCooldownSecondsLeft(int value)
 		{
 			i_warCooldownSecondsLeft = value;
 		}
 
-		public int GetWarLeagueCooldownSecondsLeft()
-		{
-			return i_warLeagueCooldownSecondsLeft;
-		}
+		public int GetWarLeagueCooldownSecondsLeft() =>
+			i_warLeagueCooldownSecondsLeft;
 
 		public void SetWarLeagueCooldownSecondsLeft(int value)
 		{
 			i_warLeagueCooldownSecondsLeft = value;
 		}
 
-		public int GetWarPreference()
-		{
-			return i_warPreference;
-		}
+		public int GetWarPreference() =>
+			i_warPreference;
 
 		public void SetWarPreference(int value)
 		{
 			i_warPreference = value;
 		}
 
-		public int GetCapitalReputation()
-		{
-			return i_capitalReputation;
-		}
+		public int GetCapitalReputation() =>
+			i_capitalReputation;
 
 		public void SetCapitalReputation(int value)
 		{
 			i_capitalReputation = value;
 		}
 
-		public int GetCapitalReputationLevel()
-		{
-			return i_capitalReputationLevel;
-		}
+		public int GetCapitalReputationLevel() =>
+			i_capitalReputationLevel;
 
 		public void SetCapitalReputationLevel(int value)
 		{
 			i_capitalReputationLevel = value;
 		}
 
-		public LogicLong GetHomeId()
-		{
-			return m_homeId;
-		}
+		public LogicLong GetHomeId() =>
+			m_homeId;
 
 		public void SetHomeId(LogicLong value)
 		{
 			m_homeId = value;
 		}
 
-		public int GetFriendlyWarCooldownSecondsLeft()
-		{
-			return i_friendlyWarCooldownSecondsLeft;
-		}
+		public int GetFriendlyWarCooldownSecondsLeft() =>
+			i_friendlyWarCooldownSecondsLeft;
 
 		public void SetFriendlyWarCooldownSecondsLeft(int value)
 		{
 			i_friendlyWarCooldownSecondsLeft = value;
 		}
 
-		public long GetLastSeen()
-		{
-			return m_lastSeen;
-		}
+		public long GetLastSeen() =>
+			m_lastSeen;
 
 		public void SetLastSeen(long value)
 		{
@@ -383,30 +340,20 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			return (LogicLeagueData)table.GetItemAt(i_leagueType);
 		}
 
-		public bool IsNewMember()
-		{
-			return i_memberAgeInSeconds < 259200;
-		}
+		public bool IsNewMember() =>
+			i_memberAgeInSeconds < 259200;
 
-		public bool HasWarCooldown()
-		{
-			return i_warCooldownSecondsLeft > 0;
-		}
+		public bool HasWarCooldown() =>
+			i_warCooldownSecondsLeft > 0;
 
-		public bool HasFriendlyWarCooldown()
-		{
-			return i_friendlyWarCooldownSecondsLeft > 0;
-		}
+		public bool HasFriendlyWarCooldown() =>
+			i_friendlyWarCooldownSecondsLeft > 0;
 
-		public bool HasWarLeagueCooldown()
-		{
-			return i_warLeagueCooldownSecondsLeft > 0;
-		}
+		public bool HasWarLeagueCooldown() =>
+			i_warLeagueCooldownSecondsLeft > 0;
 
-		public bool HasLowerRoleThan(LogicAvatarAllianceRole role)
-		{
-			return AllianceMemberEntry.HasLowerRole(m_role, role);
-		}
+		public bool HasLowerRoleThan(LogicAvatarAllianceRole role) =>
+			AllianceMemberEntry.HasLowerRole(m_role, role);
 
 		public static bool HasLowerRole(LogicAvatarAllianceRole role1, LogicAvatarAllianceRole role2)
 		{

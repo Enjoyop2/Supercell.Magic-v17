@@ -7,11 +7,11 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicVillageObjectLocatorData
 	{
 		private LogicVillageObjectData m_villageObjectData;
-		private string m_locator;
+		private string s_locator;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_locator = LogicJSONHelper.GetString(jsonObject, "locator", string.Empty, false);
+			s_locator = LogicJSONHelper.GetString(jsonObject, "locator", string.Empty, false);
 			m_villageObjectData =
 				LogicJSONHelper.GetDataFromObject(jsonObject, "villageObject", LogicDataType.VILLAGE_OBJECT, null) as LogicVillageObjectData;
 		}
@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Data
 		public LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
-			jsonObject.Put("locator", new LogicJSONString(m_locator));
+			jsonObject.Put("locator", new LogicJSONString(s_locator));
 			LogicJSONHelper.SetLogicData(jsonObject, "villageObject", m_villageObjectData);
 			return jsonObject;
 		}
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetLocator()
 		{
-			return m_locator;
+			return s_locator;
 		}
 	}
 }

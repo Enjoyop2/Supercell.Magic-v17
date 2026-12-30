@@ -16,9 +16,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicTimer m_timer;
 		private readonly LogicArrayList<LogicDataSlot> m_slots;
 
-		private bool m_mode;
-		private int m_nextProduction;
-		private int m_productionType;
+		private bool b_mode;
+		private int i_nextProduction;
+		private int i_productionType;
 
 		public LogicUnitProductionComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -28,17 +28,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetProductionType(LogicGameObject gameObject)
 		{
-			m_productionType = 0;
+			i_productionType = 0;
 
 			if (gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING)
 			{
-				m_productionType = ((LogicBuilding)gameObject).GetBuildingData().GetUnitProductionType();
+				i_productionType = ((LogicBuilding)gameObject).GetBuildingData().GetUnitProductionType();
 			}
 		}
 
 		public int GetProductionType()
 		{
-			return m_productionType;
+			return i_productionType;
 		}
 
 		public int GetRemainingSeconds()
@@ -87,13 +87,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>v17.360.13 LogicUnitProductionComponent::isWaitingForSpace (0x100B7F9CC)</summary>
 		public bool IsWaitingForSpace()
 		{
-			return m_slots.Size() > 0 && GetRemainingSeconds() == 0 && m_nextProduction > 0;
+			return m_slots.Size() > 0 && GetRemainingSeconds() == 0 && i_nextProduction > 0;
 		}
 
 		/// <summary>v17.360.13 LogicUnitProductionComponent::migrateToNewTraining (0x100B7ECD4). The village trains the units from now on.</summary>
 		private void MigrateToNewTraining()
 		{
-			LogicUnitProduction unitProduction = m_parent.GetLevel().GetGameObjectManagerAt(0).GetUnitProduction(m_productionType);
+			LogicUnitProduction unitProduction = m_parent.GetLevel().GetGameObjectManagerAt(0).GetUnitProduction(i_productionType);
 
 			if (unitProduction != null)
 			{
@@ -113,20 +113,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				m_slots.Clear();
 				m_timer = null;
-				m_mode = true;
+				b_mode = true;
 			}
 		}
 
 		private bool UnitFinished()
 		{
 			bool finished = m_parent.GetGameObjectManager().UnitFinished(this);
-			m_nextProduction = finished ? 0 : 2000;
+			i_nextProduction = finished ? 0 : 2000;
 			return finished;
 		}
 
 		private int GetBoostMultiplier()
 		{
-			return m_productionType == 0
+			return i_productionType == 0
 				? LogicDataTables.GetGlobals().GetBarracksBoostNewMultiplier()
 				: LogicDataTables.GetGlobals().GetSpellFactoryBoostNewMultiplier();
 		}
@@ -199,11 +199,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>v17.360.13 LogicUnitProductionComponent::tick (0x100B7EB5C)</summary>
 		public override void Tick()
 		{
-			if (!m_mode && m_parent.GetLevel().GetState() == 1 && LogicDataTables.GetGlobals().DoMigrationFromOldTrainingToNew())
+			if (!b_mode && m_parent.GetLevel().GetState() == 1 && LogicDataTables.GetGlobals().DoMigrationFromOldTrainingToNew())
 			{
 				MigrateToNewTraining();
 
-				if (!m_mode)
+				if (!b_mode)
 				{
 					return;
 				}
@@ -216,13 +216,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (m_timer == null || GetRemainingSeconds() > 0)
 			{
-				m_nextProduction = 0;
+				i_nextProduction = 0;
 				return;
 			}
 
-			m_nextProduction = LogicMath.Max(m_nextProduction - 64, 0);
+			i_nextProduction = LogicMath.Max(i_nextProduction - 64, 0);
 
-			if (m_nextProduction == 0)
+			if (i_nextProduction == 0)
 			{
 				UnitFinished();
 			}
@@ -246,11 +246,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (jsonObject != null)
 			{
-				m_mode = jsonObject.GetJSONNumber("m") != null;
+				b_mode = jsonObject.GetJSONNumber("m") != null;
 
 				LogicJSONNumber unitTypeObject = jsonObject.GetJSONNumber("unit_type");
 
-				m_productionType = unitTypeObject != null ? unitTypeObject.GetIntValue() : 0;
+				i_productionType = unitTypeObject != null ? unitTypeObject.GetIntValue() : 0;
 
 				LogicJSONArray slotArray = jsonObject.GetJSONArray("slots");
 
@@ -267,7 +267,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 							if (idObject != null)
 							{
 								LogicData data = LogicDataTables.GetDataById(idObject.GetIntValue(),
-																			 m_productionType == 0 || m_productionType == 3 ? LogicDataType.CHARACTER : LogicDataType.SPELL);
+																			 i_productionType == 0 || i_productionType == 3 ? LogicDataType.CHARACTER : LogicDataType.SPELL);
 
 								if (data != null)
 								{
@@ -313,7 +313,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
 			jsonObject.Put("m", new LogicJSONNumber(1));
-			jsonObject.Put("unit_type", new LogicJSONNumber(m_productionType));
+			jsonObject.Put("unit_type", new LogicJSONNumber(i_productionType));
 
 			if (m_timer != null)
 			{

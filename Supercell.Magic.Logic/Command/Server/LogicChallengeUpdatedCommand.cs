@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		private LogicLong m_challengeId;
 		private LogicLong m_argsId;
 
-		private int m_challengeState;
+		private int i_challengeState;
 
 		public override void Destruct()
 		{
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			m_challengeId = stream.ReadLong();
-			m_challengeState = stream.ReadInt();
+			i_challengeState = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_challengeId);
-			encoder.WriteInt(m_challengeState);
+			encoder.WriteInt(i_challengeState);
 			encoder.WriteBoolean(m_argsId != null);
 
 			if (m_argsId != null)
@@ -54,9 +54,9 @@ namespace Supercell.Magic.Logic.Command.Server
 			if (playerAvatar != null)
 			{
 				playerAvatar.SetChallengeId(m_challengeId);
-				playerAvatar.SetChallengeState(m_challengeState);
+				playerAvatar.SetChallengeState(i_challengeState);
 
-				level.GetGameListener().ChallengeStateChanged(m_challengeId, m_argsId, m_challengeState);
+				level.GetGameListener().ChallengeStateChanged(m_challengeId, m_argsId, i_challengeState);
 
 				return 0;
 			}

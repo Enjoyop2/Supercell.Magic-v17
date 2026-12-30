@@ -11,23 +11,23 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 13316;
 
-		private string m_searchString;
-		private int m_desiredWarFrequencyType;
+		private string s_searchString;
+		private int i_desiredWarFrequencyType;
 		private LogicData m_desiredRegion;
-		private int m_minMembers;
-		private int m_maxMembers;
-		private int m_minTrophies;
-		private int m_minTrophiesV2;
-		private bool m_findOnlyJoinableClans;
-		private int m_value192;
-		private int m_value196;
-		private int m_value200;
-		private int m_minTownHallLevel;
-		private int m_minLevel;
-		private string m_value208;
+		private int i_minMembers;
+		private int i_maxMembers;
+		private int i_minTrophies;
+		private int i_minTrophiesV2;
+		private bool b_findOnlyJoinableClans;
+		private int i_value192;
+		private int i_value196;
+		private int i_value200;
+		private int i_minTownHallLevel;
+		private int i_minLevel;
+		private string s_value208;
 		private LogicArrayList<LogicLong> m_value224;
 		private LogicArrayList<LogicData> m_tagList;
-		private bool m_findOnlyFamilyFriendlyClans;
+		private bool b_findOnlyFamilyFriendlyClans;
 
 		public SearchAlliancesMessage() : this(0)
 		{
@@ -36,8 +36,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public SearchAlliancesMessage(short messageVersion) : base(messageVersion)
 		{
-			m_maxMembers = 50;
-			m_value208 = string.Empty;
+			i_maxMembers = 50;
+			s_value208 = string.Empty;
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
@@ -45,20 +45,20 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Decode();
 
-			m_searchString = m_stream.ReadString(900000);
-			m_desiredWarFrequencyType = m_stream.ReadInt();
+			s_searchString = m_stream.ReadString(900000);
+			i_desiredWarFrequencyType = m_stream.ReadInt();
 			m_desiredRegion = ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.REGION);
-			m_minMembers = m_stream.ReadInt();
-			m_maxMembers = m_stream.ReadInt();
-			m_minTrophies = m_stream.ReadInt();
-			m_minTrophiesV2 = m_stream.ReadInt();
-			m_findOnlyJoinableClans = m_stream.ReadBoolean();
-			m_value192 = m_stream.ReadInt();
-			m_value196 = m_stream.ReadInt();
-			m_value200 = m_stream.ReadInt();
-			m_minTownHallLevel = m_stream.ReadInt();
-			m_minLevel = m_stream.ReadInt();
-			m_value208 = m_stream.ReadStringReference(900000);
+			i_minMembers = m_stream.ReadInt();
+			i_maxMembers = m_stream.ReadInt();
+			i_minTrophies = m_stream.ReadInt();
+			i_minTrophiesV2 = m_stream.ReadInt();
+			b_findOnlyJoinableClans = m_stream.ReadBoolean();
+			i_value192 = m_stream.ReadInt();
+			i_value196 = m_stream.ReadInt();
+			i_value200 = m_stream.ReadInt();
+			i_minTownHallLevel = m_stream.ReadInt();
+			i_minLevel = m_stream.ReadInt();
+			s_value208 = m_stream.ReadStringReference(900000);
 
 			int count = m_stream.ReadInt();
 
@@ -89,27 +89,27 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				}
 			}
 
-			m_findOnlyFamilyFriendlyClans = m_stream.ReadBoolean();
+			b_findOnlyFamilyFriendlyClans = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_searchString);
-			m_stream.WriteInt(m_desiredWarFrequencyType);
+			m_stream.WriteString(s_searchString);
+			m_stream.WriteInt(i_desiredWarFrequencyType);
 			ByteStreamHelper.WriteDataReference(m_stream, m_desiredRegion);
-			m_stream.WriteInt(m_minMembers);
-			m_stream.WriteInt(m_maxMembers);
-			m_stream.WriteInt(m_minTrophies);
-			m_stream.WriteInt(m_minTrophiesV2);
-			m_stream.WriteBoolean(m_findOnlyJoinableClans);
-			m_stream.WriteInt(m_value192);
-			m_stream.WriteInt(m_value196);
-			m_stream.WriteInt(m_value200);
-			m_stream.WriteInt(m_minTownHallLevel);
-			m_stream.WriteInt(m_minLevel);
-			m_stream.WriteStringReference(m_value208);
+			m_stream.WriteInt(i_minMembers);
+			m_stream.WriteInt(i_maxMembers);
+			m_stream.WriteInt(i_minTrophies);
+			m_stream.WriteInt(i_minTrophiesV2);
+			m_stream.WriteBoolean(b_findOnlyJoinableClans);
+			m_stream.WriteInt(i_value192);
+			m_stream.WriteInt(i_value196);
+			m_stream.WriteInt(i_value200);
+			m_stream.WriteInt(i_minTownHallLevel);
+			m_stream.WriteInt(i_minLevel);
+			m_stream.WriteStringReference(s_value208);
 
 			if (m_value224 != null)
 			{
@@ -132,7 +132,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				ByteStreamHelper.WriteDataReference(m_stream, m_tagList[i]);
 			}
 
-			m_stream.WriteBoolean(m_findOnlyFamilyFriendlyClans);
+			m_stream.WriteBoolean(b_findOnlyFamilyFriendlyClans);
 		}
 
 		public override short GetMessageType()
@@ -149,43 +149,43 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Destruct();
 
-			m_searchString = null;
-			m_desiredWarFrequencyType = 0;
+			s_searchString = null;
+			i_desiredWarFrequencyType = 0;
 			m_desiredRegion = null;
-			m_minMembers = 0;
-			m_maxMembers = 50;
-			m_minTrophies = 0;
-			m_minTrophiesV2 = 0;
-			m_findOnlyJoinableClans = false;
-			m_value192 = 0;
-			m_value196 = 0;
-			m_value200 = 0;
-			m_minTownHallLevel = 0;
-			m_minLevel = 0;
-			m_value208 = string.Empty;
+			i_minMembers = 0;
+			i_maxMembers = 50;
+			i_minTrophies = 0;
+			i_minTrophiesV2 = 0;
+			b_findOnlyJoinableClans = false;
+			i_value192 = 0;
+			i_value196 = 0;
+			i_value200 = 0;
+			i_minTownHallLevel = 0;
+			i_minLevel = 0;
+			s_value208 = string.Empty;
 			m_value224 = null;
 			m_tagList = new LogicArrayList<LogicData>();
-			m_findOnlyFamilyFriendlyClans = false;
+			b_findOnlyFamilyFriendlyClans = false;
 		}
 
 		public string GetSearchString()
 		{
-			return m_searchString;
+			return s_searchString;
 		}
 
 		public void SetSearchString(string value)
 		{
-			m_searchString = value;
+			s_searchString = value;
 		}
 
 		public int GetDesiredWarFrequencyType()
 		{
-			return m_desiredWarFrequencyType;
+			return i_desiredWarFrequencyType;
 		}
 
 		public void SetDesiredWarFrequencyType(int value)
 		{
-			m_desiredWarFrequencyType = value;
+			i_desiredWarFrequencyType = value;
 		}
 
 		public LogicData GetDesiredRegion()
@@ -200,72 +200,72 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetMinMembers()
 		{
-			return m_minMembers;
+			return i_minMembers;
 		}
 
 		public void SetMinMembers(int value)
 		{
-			m_minMembers = value;
+			i_minMembers = value;
 		}
 
 		public int GetMaxMembers()
 		{
-			return m_maxMembers;
+			return i_maxMembers;
 		}
 
 		public void SetMaxMembers(int value)
 		{
-			m_maxMembers = value;
+			i_maxMembers = value;
 		}
 
 		public int GetMinTrophies()
 		{
-			return m_minTrophies;
+			return i_minTrophies;
 		}
 
 		public void SetMinTrophies(int value)
 		{
-			m_minTrophies = value;
+			i_minTrophies = value;
 		}
 
 		public int GetMinTrophiesV2()
 		{
-			return m_minTrophiesV2;
+			return i_minTrophiesV2;
 		}
 
 		public void SetMinTrophiesV2(int value)
 		{
-			m_minTrophiesV2 = value;
+			i_minTrophiesV2 = value;
 		}
 
 		public bool GetFindOnlyJoinableClans()
 		{
-			return m_findOnlyJoinableClans;
+			return b_findOnlyJoinableClans;
 		}
 
 		public void SetFindOnlyJoinableClans(bool value)
 		{
-			m_findOnlyJoinableClans = value;
+			b_findOnlyJoinableClans = value;
 		}
 
 		public int GetMinTownHallLevel()
 		{
-			return m_minTownHallLevel;
+			return i_minTownHallLevel;
 		}
 
 		public void SetMinTownHallLevel(int value)
 		{
-			m_minTownHallLevel = value;
+			i_minTownHallLevel = value;
 		}
 
 		public int GetMinLevel()
 		{
-			return m_minLevel;
+			return i_minLevel;
 		}
 
 		public void SetMinLevel(int value)
 		{
-			m_minLevel = value;
+			i_minLevel = value;
 		}
 
 		public LogicArrayList<LogicData> GetTagList()
@@ -280,12 +280,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public bool GetFindOnlyFamilyFriendlyClans()
 		{
-			return m_findOnlyFamilyFriendlyClans;
+			return b_findOnlyFamilyFriendlyClans;
 		}
 
 		public void SetFindOnlyFamilyFriendlyClans(bool value)
 		{
-			m_findOnlyFamilyFriendlyClans = value;
+			b_findOnlyFamilyFriendlyClans = value;
 		}
 	}
 }

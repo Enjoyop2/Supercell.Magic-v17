@@ -10,9 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyTrapCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private int m_stage;
+		private int i_x;
+		private int i_y;
+		private int i_stage;
 		private LogicTrapData m_trapData;
 
 		public LogicBuyTrapCommand()
@@ -22,9 +22,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicBuyTrapCommand(int x, int y, LogicTrapData trapData, int stage = 0)
 		{
-			m_x = x;
-			m_y = y;
-			m_stage = stage;
+			i_x = x;
+			i_y = y;
+			i_stage = stage;
 			m_trapData = trapData;
 		}
 
@@ -32,19 +32,19 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			// v17.360.13 LogicBuyTrapCommand::decode (0x100839384)
 			base.Decode(stream);
-			m_stage = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 			m_trapData = (LogicTrapData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.TRAP);
-			m_x = stream.ReadVInt();
-			m_y = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_stage);
 			ByteStreamHelper.WriteDataReference(encoder, m_trapData);
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_y);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -56,8 +56,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_x = 0;
-			m_y = 0;
+			i_x = 0;
+			i_y = 0;
 			m_trapData = null;
 		}
 
@@ -71,12 +71,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_trapData.GetVillageType() != villageType || !m_trapData.IsEnabledOnStage(m_stage))
+			if (m_trapData.GetVillageType() != villageType || !m_trapData.IsEnabledOnStage(i_stage))
 			{
 				return -32;
 			}
 
-			if (!level.IsStageUnlocked(villageType, m_stage))
+			if (!level.IsStageUnlocked(villageType, i_stage))
 			{
 				return -2;
 			}
@@ -88,14 +88,14 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicResourceData buildResourceData = m_trapData.GetBuildResource();
 			int buildCost = m_trapData.GetBuildCost(0, level);
 
-			if (!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, width, height, null) ||
+			if (!level.IsValidPlaceForBuilding(i_x, i_y, i_stage, width, height, null) ||
 				!playerAvatar.HasEnoughResources(buildResourceData, buildCost, true, this, false) || level.IsTrapCapReached(m_trapData, true) ||
 				!level.GetGameMode().GetCalendar().IsEnabled(m_trapData))
 			{
 				return -1;
 			}
 
-			if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(m_trapData, 1, level, m_stage, level.GetActiveLayout(1), false, null))
+			if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(m_trapData, 1, level, i_stage, level.GetActiveLayout(1), false, null))
 			{
 				return -33;
 			}
@@ -110,14 +110,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.CommodityCountChangeHelper(0, buildResourceData, -buildCost);
 			}
 
-			LogicTrap trap = (LogicTrap)LogicGameObjectFactory.CreateGameObject(m_trapData, level, villageType, m_stage);
+			LogicTrap trap = (LogicTrap)LogicGameObjectFactory.CreateGameObject(m_trapData, level, villageType, i_stage);
 
 			if (m_trapData.GetConstructionTime(0, level) == 0)
 			{
 				trap.FinishConstruction(false);
 			}
 
-			trap.SetInitialPosition(m_x << 9, m_y << 9);
+			trap.SetInitialPosition(i_x << 9, i_y << 9);
 			level.GetGameObjectManager().AddGameObject(trap, -1);
 
 			if (villageType == 1 || level.GetValue1296() != null)
@@ -134,7 +134,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				for (int j = 0; j < height; j++)
 				{
-					LogicObstacle tallGrass = level.GetTileMap(m_stage).GetTile(m_x + i, m_y + j)?.GetTallGrass();
+					LogicObstacle tallGrass = level.GetTileMap(i_stage).GetTile(i_x + i, i_y + j)?.GetTallGrass();
 
 					if (tallGrass != null)
 					{

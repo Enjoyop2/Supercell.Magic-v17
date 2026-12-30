@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Offer
 	/// <summary>The loot and the star bonus of a Builder Base attack. The trophies choose the league that pays.</summary>
 	public sealed class LogicBuilderBaseAttackLootDeliveryEntry : LogicDeliveryEntry
 	{
-		private int m_trophies;
-		private int m_stars;
+		private int i_trophies;
+		private int i_stars;
 
 		public LogicBuilderBaseAttackLootDeliveryEntry() : base(6)
 		{
@@ -20,15 +20,15 @@ namespace Supercell.Magic.Logic.Offer
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_stars);
-			encoder.WriteVInt(m_trophies);
+			encoder.WriteVInt(i_stars);
+			encoder.WriteVInt(i_trophies);
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_stars = stream.ReadVInt();
-			m_trophies = stream.ReadVInt();
+			i_stars = stream.ReadVInt();
+			i_trophies = stream.ReadVInt();
 		}
 
 		public override int GetDeliveryEntryType()
@@ -42,11 +42,11 @@ namespace Supercell.Magic.Logic.Offer
 
 			if (playerAvatar != null)
 			{
-				LogicLeagueVillage2Data leagueData = LogicGamePlayUtil.GetLeagueVillage2(m_trophies);
+				LogicLeagueVillage2Data leagueData = LogicGamePlayUtil.GetLeagueVillage2(i_trophies);
 				int starBonusMultiplier = level.GetCalendar().GetBuilderBaseStarBonusMultiplier();
 
-				playerAvatar.DeliverBuilderBaseAttackReward(leagueData.GetAttackGoldReward(m_stars), 0, leagueData.GetStarBonusGold() * starBonusMultiplier,
-															leagueData.GetStarBonusElixir() * starBonusMultiplier, m_stars, leagueData.GetStarBonusNumStars());
+				playerAvatar.DeliverBuilderBaseAttackReward(leagueData.GetAttackGoldReward(i_stars), 0, leagueData.GetStarBonusGold() * starBonusMultiplier,
+															leagueData.GetStarBonusElixir() * starBonusMultiplier, i_stars, leagueData.GetStarBonusNumStars());
 			}
 
 			return true;

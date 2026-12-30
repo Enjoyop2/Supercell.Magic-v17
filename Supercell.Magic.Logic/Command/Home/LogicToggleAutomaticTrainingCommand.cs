@@ -6,20 +6,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Turns the training of the units that a battle used up on or off.</summary>
 	public sealed class LogicToggleAutomaticTrainingCommand : LogicCommand
 	{
-		private bool m_enabled;
+		private bool b_enabled;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_enabled = stream.ReadBoolean();
+			b_enabled = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_enabled);
+			encoder.WriteBoolean(b_enabled);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicToggleAutomaticTrainingCommand::execute (0x100937120)
-			level.SetAutomaticTraining(m_enabled);
+			level.SetAutomaticTraining(b_enabled);
 			return 0;
 		}
 	}

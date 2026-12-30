@@ -11,29 +11,29 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Switches the mode of a hero in an army.</summary>
 	public sealed class LogicSelectHeroModeInArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutType;
-		private int m_heroMode;
-		private int m_loadoutIndex;
-		private int m_heroSlotIndex;
+		private int i_loadoutType;
+		private int i_heroMode;
+		private int i_loadoutIndex;
+		private int i_heroSlotIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutType = stream.ReadVInt();
-			m_heroMode = stream.ReadVInt();
-			m_loadoutIndex = stream.ReadVInt();
-			m_heroSlotIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
+			i_heroMode = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_heroSlotIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutType);
-			encoder.WriteVInt(m_heroMode);
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_heroSlotIndex);
+			encoder.WriteVInt(i_loadoutType);
+			encoder.WriteVInt(i_heroMode);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_heroSlotIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -49,36 +49,36 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_heroSlotIndex < 0)
+			if (i_heroSlotIndex < 0)
 			{
 				return -3;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 
-			if (m_heroSlotIndex >= loadout.GetSlotsCount(LogicArmySlotType.HERO))
+			if (i_heroSlotIndex >= loadout.GetSlotsCount(LogicArmySlotType.HERO))
 			{
 				return -5;
 			}
 
-			LogicHeroArmySlot slot = loadout.GetHeroSlotAt(m_heroSlotIndex);
+			LogicHeroArmySlot slot = loadout.GetHeroSlotAt(i_heroSlotIndex);
 
-			if (m_heroMode == slot.GetHeroMode())
+			if (i_heroMode == slot.GetHeroMode())
 			{
 				return 0;
 			}
 
-			if (!slot.TrySetHeroMode(m_heroMode))
+			if (!slot.TrySetHeroMode(i_heroMode))
 			{
 				return -6;
 			}
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-				playerAvatar.SetHeroMode(slot.GetHeroData(), m_heroMode);
-				playerAvatar.GetChangeListener().CommodityCountChanged(3, slot.GetHeroData(), m_heroMode);
+				playerAvatar.SetHeroMode(slot.GetHeroData(), i_heroMode);
+				playerAvatar.GetChangeListener().CommodityCountChanged(3, slot.GetHeroData(), i_heroMode);
 			}
 
 			return 0;

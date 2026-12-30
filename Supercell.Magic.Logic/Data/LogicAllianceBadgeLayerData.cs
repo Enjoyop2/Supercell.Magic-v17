@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicAllianceBadgeLayerData : LogicData
 	{
 		private LogicAllianceBadgeLayerType m_type;
-		private int m_requiredClanLevel;
+		private int i_requiredClanLevel;
 
 		public LogicAllianceBadgeLayerData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,7 +20,7 @@ namespace Supercell.Magic.Logic.Data
 			base.CreateReferences();
 
 			m_type = ParseType(GetValue("Type", 0));
-			m_requiredClanLevel = GetIntegerValue("RequiredClanLevel", 0);
+			i_requiredClanLevel = GetIntegerValue("RequiredClanLevel", 0);
 		}
 
 		private LogicAllianceBadgeLayerType ParseType(string type)
@@ -40,6 +40,6 @@ namespace Supercell.Magic.Logic.Data
 
 
 		public int GetRequiredClanLevel() =>
-			m_requiredClanLevel;
+			i_requiredClanLevel;
 	}
 }

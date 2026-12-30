@@ -10,25 +10,25 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int MAX_ATTACK_COUNT = 128;
 
-		private int m_attackCount;
+		private int i_attackCount;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			// v17.360.13 LogicCalendarEventCapitalRaid::parseJson (0x1007A8868)
 			base.Load(jsonObject);
 
-			m_attackCount = LogicJSONHelper.GetInt(jsonObject, "attackCount");
+			i_attackCount = LogicJSONHelper.GetInt(jsonObject, "attackCount");
 
 			DoFieldAssert(GetVisibleTime() != 0, "visibleTime", "Visible time must be set to get the raid countdown");
-			DoFieldAssert(m_attackCount > 0, "attackCount", "Attack count must be more than zero");
-			DoFieldAssert(m_attackCount < LogicCalendarEventCapitalRaid.MAX_ATTACK_COUNT, "attackCount",
+			DoFieldAssert(i_attackCount > 0, "attackCount", "Attack count must be more than zero");
+			DoFieldAssert(i_attackCount < LogicCalendarEventCapitalRaid.MAX_ATTACK_COUNT, "attackCount",
 							   string.Format("Attack count must be less than {0}", LogicCalendarEventCapitalRaid.MAX_ATTACK_COUNT));
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("attackCount", new LogicJSONNumber(m_attackCount));
+			jsonObject.Put("attackCount", new LogicJSONNumber(i_attackCount));
 			return jsonObject;
 		}
 

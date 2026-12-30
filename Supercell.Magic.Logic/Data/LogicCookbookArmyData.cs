@@ -11,10 +11,10 @@ namespace Supercell.Magic.Logic.Data
 		public const int ARMY_TYPE_CREATOR = 1;
 		public const int ARMY_TYPE_EVENT = 2;
 
-		private string m_armyName;
-		private string m_armyCode;
-		private int m_armyType;
-		private bool m_enabledByCalendar;
+		private string s_armyName;
+		private string s_armyCode;
+		private int i_armyType;
+		private bool b_enabledByCalendar;
 
 		public LogicCookbookArmyData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -24,40 +24,40 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The recipe of a calendar event is in no table.</summary>
 		public LogicCookbookArmyData(string armyName, string armyCode, int armyType) : base(null, null)
 		{
-			m_armyName = armyName;
-			m_armyCode = armyCode;
-			m_armyType = armyType;
-			m_enabledByCalendar = true;
+			s_armyName = armyName;
+			s_armyCode = armyCode;
+			i_armyType = armyType;
+			b_enabledByCalendar = true;
 		}
 
 		public override void CreateReferences()
 		{
 			base.CreateReferences();
 
-			m_armyName = GetValue("ArmyName", 0);
-			m_armyCode = GetValue("ArmyCode", 0);
-			m_armyType = LogicCookbookArmyData.StringToArmyType(GetValue("ArmyType", 0), true);
-			m_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
+			s_armyName = GetValue("ArmyName", 0);
+			s_armyCode = GetValue("ArmyCode", 0);
+			i_armyType = LogicCookbookArmyData.StringToArmyType(GetValue("ArmyType", 0), true);
+			b_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 		}
 
 		public string GetArmyName()
 		{
-			return m_armyName;
+			return s_armyName;
 		}
 
 		public string GetArmyCode()
 		{
-			return m_armyCode;
+			return s_armyCode;
 		}
 
 		public int GetArmyType()
 		{
-			return m_armyType;
+			return i_armyType;
 		}
 
 		public override bool IsEnableByCalendar()
 		{
-			return m_enabledByCalendar;
+			return b_enabledByCalendar;
 		}
 
 		public static int StringToArmyType(string value, bool ignoreCase)

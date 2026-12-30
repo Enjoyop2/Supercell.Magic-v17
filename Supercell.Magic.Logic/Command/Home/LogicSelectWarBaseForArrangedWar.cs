@@ -7,18 +7,18 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player chooses the layout that defends in friendly wars.</summary>
 	public sealed class LogicSelectWarBaseForArrangedWar : LogicCommand
 	{
-		private int m_layoutId;
+		private int i_layoutId;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_layoutId = stream.ReadInt();
+			i_layoutId = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_layoutId);
+			encoder.WriteInt(i_layoutId);
 
 			base.Encode(encoder);
 		}
@@ -31,12 +31,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSelectWarBaseForArrangedWar::execute (0x1008D9188)
-			if (m_layoutId < 0 || m_layoutId > 12)
+			if (i_layoutId < 0 || i_layoutId > 12)
 			{
 				return -5;
 			}
 
-			switch (m_layoutId)
+			switch (i_layoutId)
 			{
 				case 6:
 					return -1;
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (level.IsLayoutLocked(m_layoutId))
+			if (level.IsLayoutLocked(i_layoutId))
 			{
 				return -4;
 			}
@@ -63,12 +63,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -10;
 			}
 
-			if (level.GetLayoutCooldownEditTicks(m_layoutId) > 0 && (level.GetHomeOwnerAvatar() == null || level.GetHomeOwnerAvatar().GetHasBeenInArrangedWar()))
+			if (level.GetLayoutCooldownEditTicks(i_layoutId) > 0 && (level.GetHomeOwnerAvatar() == null || level.GetHomeOwnerAvatar().GetHasBeenInArrangedWar()))
 			{
 				return -7;
 			}
 
-			level.SaveLayout(m_layoutId, 7);
+			level.SaveLayout(i_layoutId, 7);
 			level.SetArrangedWarBase(true);
 			playerAvatar.GetChangeListener().Slot808();
 			level.GetGameListener().ArrangedWarBaseSelected();

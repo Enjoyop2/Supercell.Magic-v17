@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		public const int MESSAGE_TYPE = 14359;
 
 		private LogicLong m_avatarId;
-		private int m_villageType;
+		private int i_villageType;
 
 		public AskForAvatarRankingListMessage() : this(0)
 		{
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_avatarId = m_stream.ReadLong();
 			}
 
-			m_villageType = m_stream.ReadInt();
+			i_villageType = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteBoolean(false);
 			}
 
-			m_stream.WriteInt(m_villageType);
+			m_stream.WriteInt(i_villageType);
 		}
 
 		public override short GetMessageType()
@@ -64,7 +64,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			base.Destruct();
 
 			m_avatarId = null;
-			m_villageType = 0;
+			i_villageType = 0;
 		}
 
 		public LogicLong RemoveAvatarId()
@@ -81,12 +81,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		public void SetVillageType(int value)
 		{
-			m_villageType = value;
+			i_villageType = value;
 		}
 	}
 }

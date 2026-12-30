@@ -10,17 +10,17 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>v17.360.13 LogicUpgradeBuildingWithUpgradeTasksCommand (0x100951154): finished tasks pay for the next level of a building.</summary>
 	public sealed class LogicUpgradeBuildingWithUpgradeTasksCommand : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
+			encoder.WriteInt(i_gameObjectId);
 			base.Encode(encoder);
 		}
 
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{
@@ -105,7 +105,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 	}
 }

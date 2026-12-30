@@ -6,17 +6,17 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A battle modifier (hard mode): every row of it changes the damage and the hitpoints of one group of objects of one side.</summary>
 	public class LogicBattleModifierData : LogicData
 	{
-		private int m_modifierCount;
+		private int i_modifierCount;
 
-		private bool[] m_attacker;
-		private bool[] m_defender;
+		private bool[] ab_attacker;
+		private bool[] ab_defender;
 		private LogicBuildingClassData[] m_buildingClass;
-		private bool[] m_spells;
-		private bool[] m_heroes;
-		private int[] m_damageMultiplier;
-		private int[] m_hpMultiplier;
-		private int[] m_commonEquipmentLevelCap;
-		private int[] m_epicEquipmentLevelCap;
+		private bool[] ab_spells;
+		private bool[] ab_heroes;
+		private int[] ai_damageMultiplier;
+		private int[] ai_hpMultiplier;
+		private int[] ai_commonEquipmentLevelCap;
+		private int[] ai_epicEquipmentLevelCap;
 
 		public LogicBattleModifierData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -29,33 +29,33 @@ namespace Supercell.Magic.Logic.Data
 
 			int count = m_row.GetBiggestArraySize();
 
-			m_modifierCount = count;
-			m_attacker = new bool[count];
-			m_defender = new bool[count];
+			i_modifierCount = count;
+			ab_attacker = new bool[count];
+			ab_defender = new bool[count];
 			m_buildingClass = new LogicBuildingClassData[count];
-			m_spells = new bool[count];
-			m_heroes = new bool[count];
-			m_damageMultiplier = new int[count];
-			m_hpMultiplier = new int[count];
-			m_commonEquipmentLevelCap = new int[count];
-			m_epicEquipmentLevelCap = new int[count];
+			ab_spells = new bool[count];
+			ab_heroes = new bool[count];
+			ai_damageMultiplier = new int[count];
+			ai_hpMultiplier = new int[count];
+			ai_commonEquipmentLevelCap = new int[count];
+			ai_epicEquipmentLevelCap = new int[count];
 
 			for (int i = 0; i < count; i++)
 			{
-				m_attacker[i] = i < GetArraySize("Attacker") && GetBooleanValue("Attacker", i);
-				m_defender[i] = i < GetArraySize("Defender") && GetBooleanValue("Defender", i);
-				m_spells[i] = i < GetArraySize("Spells") && GetBooleanValue("Spells", i);
-				m_heroes[i] = i < GetArraySize("Heroes") && GetBooleanValue("Heroes", i);
+				ab_attacker[i] = i < GetArraySize("Attacker") && GetBooleanValue("Attacker", i);
+				ab_defender[i] = i < GetArraySize("Defender") && GetBooleanValue("Defender", i);
+				ab_spells[i] = i < GetArraySize("Spells") && GetBooleanValue("Spells", i);
+				ab_heroes[i] = i < GetArraySize("Heroes") && GetBooleanValue("Heroes", i);
 
 				if (i < GetArraySize("BuildingClass") && GetValue("BuildingClass", i).Length != 0)
 				{
 					m_buildingClass[i] = LogicDataTables.GetBuildingClassByName(GetValue("BuildingClass", i), this);
 				}
 
-				m_damageMultiplier[i] = i < GetArraySize("DamageMultiplier") ? GetIntegerValue("DamageMultiplier", i) : 0;
-				m_hpMultiplier[i] = i < GetArraySize("HPMultiplier") ? GetIntegerValue("HPMultiplier", i) : 0;
-				m_commonEquipmentLevelCap[i] = i < GetArraySize("CommonEquipmentLevelCap") ? GetIntegerValue("CommonEquipmentLevelCap", i) - 1 : -1;
-				m_epicEquipmentLevelCap[i] = i < GetArraySize("EpicEquipmentLevelCap") ? GetIntegerValue("EpicEquipmentLevelCap", i) - 1 : -1;
+				ai_damageMultiplier[i] = i < GetArraySize("DamageMultiplier") ? GetIntegerValue("DamageMultiplier", i) : 0;
+				ai_hpMultiplier[i] = i < GetArraySize("HPMultiplier") ? GetIntegerValue("HPMultiplier", i) : 0;
+				ai_commonEquipmentLevelCap[i] = i < GetArraySize("CommonEquipmentLevelCap") ? GetIntegerValue("CommonEquipmentLevelCap", i) - 1 : -1;
+				ai_epicEquipmentLevelCap[i] = i < GetArraySize("EpicEquipmentLevelCap") ? GetIntegerValue("EpicEquipmentLevelCap", i) - 1 : -1;
 			}
 		}
 
@@ -66,9 +66,9 @@ namespace Supercell.Magic.Logic.Data
 				return;
 			}
 
-			for (int i = 0; i < m_modifierCount; i++)
+			for (int i = 0; i < i_modifierCount; i++)
 			{
-				bool applies = team == 0 && m_attacker[i] || team == 1 && m_defender[i];
+				bool applies = team == 0 && ab_attacker[i] || team == 1 && ab_defender[i];
 
 				if (data.GetDataType() == LogicDataType.BUILDING && m_buildingClass[i] != null)
 				{
@@ -77,11 +77,11 @@ namespace Supercell.Magic.Logic.Data
 				}
 				else if (data.GetDataType() == LogicDataType.SPELL)
 				{
-					applies = applies && m_spells[i];
+					applies = applies && ab_spells[i];
 				}
 				else if (data.GetDataType() == LogicDataType.HERO)
 				{
-					applies = applies && m_heroes[i];
+					applies = applies && ab_heroes[i];
 				}
 				else
 				{
@@ -90,14 +90,14 @@ namespace Supercell.Magic.Logic.Data
 
 				if (applies)
 				{
-					if (m_damageMultiplier[i] != 0)
+					if (ai_damageMultiplier[i] != 0)
 					{
-						damage = (damage * m_damageMultiplier[i] + 50) / 100;
+						damage = (damage * ai_damageMultiplier[i] + 50) / 100;
 					}
 
-					if (m_hpMultiplier[i] != 0)
+					if (ai_hpMultiplier[i] != 0)
 					{
-						hitpoints = (hitpoints * m_hpMultiplier[i] + 50) / 100;
+						hitpoints = (hitpoints * ai_hpMultiplier[i] + 50) / 100;
 					}
 				}
 			}
@@ -135,7 +135,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int ApplyEquipmentLevelCap(LogicCharacterItemData data, int level)
 		{
-			int[] levelCaps = data.GetRarity() == 0 ? m_commonEquipmentLevelCap : data.GetRarity() == 1 ? m_epicEquipmentLevelCap : null;
+			int[] levelCaps = data.GetRarity() == 0 ? ai_commonEquipmentLevelCap : data.GetRarity() == 1 ? ai_epicEquipmentLevelCap : null;
 
 			for (int i = 0; levelCaps != null && i < levelCaps.Length; i++)
 			{

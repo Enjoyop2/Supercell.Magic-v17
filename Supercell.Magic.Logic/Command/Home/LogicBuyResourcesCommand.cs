@@ -13,8 +13,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		private LogicResourceData m_resourceData;
 		private LogicResourceData m_resource2Data;
 
-		private int m_resourceCount;
-		private int m_resource2Count;
+		private int i_resourceCount;
+		private int i_resource2Count;
 
 		public LogicBuyResourcesCommand()
 		{
@@ -25,8 +25,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 
-			m_resourceCount = stream.ReadVInt();
-			m_resource2Count = stream.ReadVInt();
+			i_resourceCount = stream.ReadVInt();
+			i_resource2Count = stream.ReadVInt();
 			m_resource2Data = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
 			m_resourceData = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
 
@@ -40,8 +40,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_resourceCount);
-			encoder.WriteVInt(m_resource2Count);
+			encoder.WriteVInt(i_resourceCount);
+			encoder.WriteVInt(i_resource2Count);
 			ByteStreamHelper.WriteDataReference(encoder, m_resource2Data);
 			ByteStreamHelper.WriteDataReference(encoder, m_resourceData);
 			encoder.WriteBoolean(m_command != null);
@@ -84,23 +84,23 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (m_resourceData == null || m_resourceCount <= 0)
+			if (m_resourceData == null || i_resourceCount <= 0)
 			{
 				return -1;
 			}
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			bool buySecondResource = m_resource2Data != null && m_resource2Count > 0;
+			bool buySecondResource = m_resource2Data != null && i_resource2Count > 0;
 
-			if (playerAvatar.GetUnusedResourceCap(m_resourceData) < m_resourceCount ||
-				buySecondResource && playerAvatar.GetUnusedResourceCap(m_resource2Data) < m_resource2Count)
+			if (playerAvatar.GetUnusedResourceCap(m_resourceData) < i_resourceCount ||
+				buySecondResource && playerAvatar.GetUnusedResourceCap(m_resource2Data) < i_resource2Count)
 			{
 				return -1;
 			}
 
-			int resourceCost = LogicGamePlayUtil.GetResourceDiamondCost(m_resourceCount, m_resourceData);
-			int resource2Cost = buySecondResource ? LogicGamePlayUtil.GetResourceDiamondCost(m_resource2Count, m_resource2Data) : 0;
+			int resourceCost = LogicGamePlayUtil.GetResourceDiamondCost(i_resourceCount, m_resourceData);
+			int resource2Cost = buySecondResource ? LogicGamePlayUtil.GetResourceDiamondCost(i_resource2Count, m_resource2Data) : 0;
 
 			if (!playerAvatar.HasEnoughDiamonds(resourceCost + resource2Cost, true, level))
 			{
@@ -108,18 +108,18 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			playerAvatar.UseDiamonds(resourceCost + resource2Cost);
-			playerAvatar.GetChangeListener().DiamondPurchaseMade(5, m_resourceData.GetGlobalID(), m_resourceCount, resourceCost, level.GetVillageType());
+			playerAvatar.GetChangeListener().DiamondPurchaseMade(5, m_resourceData.GetGlobalID(), i_resourceCount, resourceCost, level.GetVillageType());
 
 			if (buySecondResource)
 			{
-				playerAvatar.GetChangeListener().DiamondPurchaseMade(5, m_resource2Data.GetGlobalID(), m_resource2Count, resource2Cost, level.GetVillageType());
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(5, m_resource2Data.GetGlobalID(), i_resource2Count, resource2Cost, level.GetVillageType());
 			}
 
-			playerAvatar.CommodityCountChangeHelper(0, m_resourceData, m_resourceCount);
+			playerAvatar.CommodityCountChangeHelper(0, m_resourceData, i_resourceCount);
 
 			if (buySecondResource)
 			{
-				playerAvatar.CommodityCountChangeHelper(0, m_resource2Data, m_resource2Count);
+				playerAvatar.CommodityCountChangeHelper(0, m_resource2Data, i_resource2Count);
 			}
 
 			if (m_command != null)

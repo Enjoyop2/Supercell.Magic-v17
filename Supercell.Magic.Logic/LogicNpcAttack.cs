@@ -15,17 +15,17 @@ namespace Supercell.Magic.Logic
 		private LogicNpcAvatar m_npcAvatar;
 		private LogicBuildingClassData m_buildingClass;
 
-		private bool m_unitsDeployed;
-		private bool m_unitsDeployStarted;
+		private bool b_unitsDeployed;
+		private bool b_unitsDeployStarted;
 
-		private int m_placePositionX;
-		private int m_placePositionY;
-		private int m_nextUnit;
+		private int i_placePositionX;
+		private int i_placePositionY;
+		private int i_nextUnit;
 
 		public LogicNpcAttack(LogicLevel level)
 		{
-			m_placePositionX = -1;
-			m_placePositionY = -1;
+			i_placePositionX = -1;
+			i_placePositionY = -1;
 			m_level = level;
 			m_npcAvatar = (LogicNpcAvatar)level.GetVisitorAvatar();
 			m_buildingClass = LogicDataTables.GetBuildingClassByName("Defense", null);
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic
 
 		public bool PlaceOneUnit()
 		{
-			if (m_placePositionX == -1 && m_placePositionY == -1)
+			if (i_placePositionX == -1 && i_placePositionY == -1)
 			{
 				int startAreaY = m_level.GetPlayArea().GetStartY();
 				int widthInTiles = m_level.GetWidthInTiles(m_level.GetVillageType());
@@ -66,8 +66,8 @@ namespace Supercell.Magic.Logic
 
 							if (tile.GetPassableFlag() != 0)
 							{
-								m_placePositionX = i;
-								m_placePositionY = j;
+								i_placePositionX = i;
+								i_placePositionY = j;
 								minDistance = distance;
 							}
 						}
@@ -75,7 +75,7 @@ namespace Supercell.Magic.Logic
 				}
 			}
 
-			if (m_placePositionX == -1 && m_placePositionY == -1)
+			if (i_placePositionX == -1 && i_placePositionY == -1)
 			{
 				Debugger.Error("LogicNpcAttack::placeOneUnit - No attack position found!");
 			}
@@ -90,22 +90,22 @@ namespace Supercell.Magic.Logic
 					if (slot.GetData() != null && slot.GetCount() > 0)
 					{
 						LogicCharacter character = LogicPlaceAttackerCommand.PlaceAttacker(m_npcAvatar, (LogicCharacterData)slot.GetData(), m_level,
-																						   m_placePositionX << 9,
-																						   m_placePositionY << 9);
+																						   i_placePositionX << 9,
+																						   i_placePositionY << 9);
 
 						if (character == null)
 						{
 							return false;
 						}
 
-						if (!m_unitsDeployStarted)
+						if (!b_unitsDeployStarted)
 						{
 							character.GetListener().MapUnlocked();
 						}
 
 						character.GetCombatComponent().SetPreferredTarget(m_buildingClass, 100, false);
 
-						m_unitsDeployStarted = true;
+						b_unitsDeployStarted = true;
 
 						return true;
 					}
@@ -117,14 +117,14 @@ namespace Supercell.Magic.Logic
 
 		public void Tick()
 		{
-			if (!m_unitsDeployed)
+			if (!b_unitsDeployed)
 			{
-				m_nextUnit -= 64;
+				i_nextUnit -= 64;
 
-				if (m_nextUnit <= 0)
+				if (i_nextUnit <= 0)
 				{
-					m_unitsDeployed = !PlaceOneUnit();
-					m_nextUnit = 200;
+					b_unitsDeployed = !PlaceOneUnit();
+					i_nextUnit = 200;
 				}
 			}
 		}

@@ -5,13 +5,13 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A league of clans in the Clan Capital.</summary>
 	public class LogicCapitalLeagueData : LogicData
 	{
-		private int m_requiredTrophies;
-		private int m_clanXP;
+		private int i_requiredTrophies;
+		private int i_clanXP;
 
-		private string m_leagueBannerIcon;
-		private string m_leagueBannerIconNum;
-		private string m_leagueBannerIconHUD;
-		private string m_tidShort;
+		private string s_leagueBannerIcon;
+		private string s_leagueBannerIconNum;
+		private string s_leagueBannerIconHUD;
+		private string s_tidShort;
 
 		public LogicCapitalLeagueData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -23,42 +23,42 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_requiredTrophies = GetIntegerValue("RequiredTrophies", 0);
-			m_clanXP = GetIntegerValue("ClanXP", 0);
-			m_leagueBannerIcon = GetValue("LeagueBannerIcon", 0);
-			m_leagueBannerIconNum = GetValue("LeagueBannerIconNum", 0);
-			m_leagueBannerIconHUD = GetValue("LeagueBannerIconHUD", 0);
-			m_tidShort = GetValue("TIDShort", 0);
+			i_requiredTrophies = GetIntegerValue("RequiredTrophies", 0);
+			i_clanXP = GetIntegerValue("ClanXP", 0);
+			s_leagueBannerIcon = GetValue("LeagueBannerIcon", 0);
+			s_leagueBannerIconNum = GetValue("LeagueBannerIconNum", 0);
+			s_leagueBannerIconHUD = GetValue("LeagueBannerIconHUD", 0);
+			s_tidShort = GetValue("TIDShort", 0);
 		}
 
 		public int GetRequiredTrophies()
 		{
-			return m_requiredTrophies;
+			return i_requiredTrophies;
 		}
 
 		public int GetClanXP()
 		{
-			return m_clanXP;
+			return i_clanXP;
 		}
 
 		public string GetLeagueBannerIcon()
 		{
-			return m_leagueBannerIcon;
+			return s_leagueBannerIcon;
 		}
 
 		public string GetLeagueBannerIconNum()
 		{
-			return m_leagueBannerIconNum;
+			return s_leagueBannerIconNum;
 		}
 
 		public string GetLeagueBannerIconHUD()
 		{
-			return m_leagueBannerIconHUD;
+			return s_leagueBannerIconHUD;
 		}
 
 		public string GetTIDShort()
 		{
-			return m_tidShort;
+			return s_tidShort;
 		}
 	}
 }

@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Calendar
 		private readonly LogicArrayList<LogicGameObjectDiscountConf> m_exclude = new LogicArrayList<LogicGameObjectDiscountConf>();
 
 		private LogicForgeDiscountConf m_forgeDiscount;
-		private bool m_excludeSupercharges;
+		private bool b_excludeSupercharges;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Calendar
 				m_resourceTypeDiscounts.Add(discount);
 			}
 
-			m_excludeSupercharges = LogicJSONHelper.GetBool(jsonObject, "excludeSupercharges");
+			b_excludeSupercharges = LogicJSONHelper.GetBool(jsonObject, "excludeSupercharges");
 		}
 
 		public override LogicJSONObject Save()
@@ -67,7 +67,7 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 
 			LogicCalendarEventGameObjectDiscount.SaveConfigs(jsonObject, "exclude", m_exclude);
-			jsonObject.Put("excludeSupercharges", new LogicJSONBoolean(m_excludeSupercharges));
+			jsonObject.Put("excludeSupercharges", new LogicJSONBoolean(b_excludeSupercharges));
 
 			return jsonObject;
 		}
@@ -106,7 +106,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public LogicDiscountConf GetGameObjectDiscountConfig(LogicGameObjectData data, int upgLevel)
 		{
 			// v17.360.13 LogicCalendarEventGameObjectDiscount::getGameObjectDiscountConfig (0x1007B65E0)
-			int clampedLevel = LogicCalendarEventGameObjectDiscount.ClampUpgradeLevel(upgLevel, data, m_excludeSupercharges);
+			int clampedLevel = LogicCalendarEventGameObjectDiscount.ClampUpgradeLevel(upgLevel, data, b_excludeSupercharges);
 
 			if (clampedLevel < upgLevel)
 			{
@@ -141,7 +141,7 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 			else if (data is LogicBuildingData buildingData)
 			{
-				resourceData = !m_excludeSupercharges && upgLevel >= buildingData.GetUpgradeLevelCount() && buildingData.GetMiniLevelData() != null
+				resourceData = !b_excludeSupercharges && upgLevel >= buildingData.GetUpgradeLevelCount() && buildingData.GetMiniLevelData() != null
 					? buildingData.GetMiniLevelData().GetBuildResource()
 					: buildingData.GetBuildResource(clampedLevel);
 			}

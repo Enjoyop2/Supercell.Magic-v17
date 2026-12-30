@@ -9,22 +9,22 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeWeaponCommand : LogicCommand
 	{
-		private int m_costType;
-		private int m_gameObjectId;
+		private int i_costType;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicUpgradeWeaponCommand::decode
 			base.Decode(stream);
-			m_costType = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_costType = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_costType);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_costType);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicUpgradeWeaponCommand::execute (0x10095B074)
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject != null && gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING && gameObject.IsCapitalObject())
 			{
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicResourceData upgradeResource = null;
 			int cost;
 
-			if (m_costType == 2)
+			if (i_costType == 2)
 			{
 				boosterData = weaponData.GetStartUpgradeBooster();
 				cost = weaponData.GetStartUpgradeBoosterCost();
@@ -96,12 +96,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 
 		public int GetCostType()
 		{
-			return m_costType;
+			return i_costType;
 		}
 	}
 }

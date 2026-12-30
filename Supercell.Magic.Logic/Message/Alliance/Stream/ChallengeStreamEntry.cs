@@ -11,32 +11,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ChallengeStreamEntry : StreamEntry
 	{
-		private string m_message;
-		private string m_value104;
-		private int m_value120;
-		private int m_liveViewers;
-		private bool m_closed;
-		private int m_validityInSeconds;
+		private string s_message;
+		private string s_value104;
+		private int i_value120;
+		private int i_liveViewers;
+		private bool b_closed;
+		private int i_validityInSeconds;
 		private LogicData m_battleModifierData;
-		private bool m_warLayout;
+		private bool b_warLayout;
 		private byte[] m_snapshotHomeJSON;
 		private LogicLong m_liveReplayId;
 
 		public ChallengeStreamEntry()
 		{
-			m_value104 = string.Empty;
+			s_value104 = string.Empty;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_message = stream.ReadString(900000);
-			m_value104 = stream.ReadStringReference(900000);
-			m_value120 = stream.ReadVInt();
-			m_liveViewers = stream.ReadVInt();
-			m_closed = stream.ReadBoolean();
-			m_validityInSeconds = stream.ReadVInt();
+			s_message = stream.ReadString(900000);
+			s_value104 = stream.ReadStringReference(900000);
+			i_value120 = stream.ReadVInt();
+			i_liveViewers = stream.ReadVInt();
+			b_closed = stream.ReadBoolean();
+			i_validityInSeconds = stream.ReadVInt();
 
 			if (!stream.IsAtEnd())
 			{
@@ -48,12 +48,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteString(m_message);
-			encoder.WriteStringReference(m_value104);
-			encoder.WriteVInt(m_value120);
-			encoder.WriteVInt(m_liveViewers);
-			encoder.WriteBoolean(m_closed);
-			encoder.WriteVInt(m_validityInSeconds);
+			encoder.WriteString(s_message);
+			encoder.WriteStringReference(s_value104);
+			encoder.WriteVInt(i_value120);
+			encoder.WriteVInt(i_liveViewers);
+			encoder.WriteBoolean(b_closed);
+			encoder.WriteVInt(i_validityInSeconds);
 			ByteStreamHelper.WriteDataReference(encoder, m_battleModifierData);
 		}
 
@@ -61,56 +61,56 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_message = null;
-			m_value104 = string.Empty;
-			m_value120 = 0;
-			m_liveViewers = 0;
-			m_closed = false;
-			m_validityInSeconds = 0;
+			s_message = null;
+			s_value104 = string.Empty;
+			i_value120 = 0;
+			i_liveViewers = 0;
+			b_closed = false;
+			i_validityInSeconds = 0;
 			m_battleModifierData = null;
-			m_warLayout = false;
+			b_warLayout = false;
 			m_snapshotHomeJSON = null;
 			m_liveReplayId = null;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public int GetLiveViewers()
 		{
-			return m_liveViewers;
+			return i_liveViewers;
 		}
 
 		public void SetLiveViewers(int value)
 		{
-			m_liveViewers = value;
+			i_liveViewers = value;
 		}
 
 		public bool GetClosed()
 		{
-			return m_closed;
+			return b_closed;
 		}
 
 		public void SetClosed(bool value)
 		{
-			m_closed = value;
+			b_closed = value;
 		}
 
 		public int GetValidityInSeconds()
 		{
-			return m_validityInSeconds;
+			return i_validityInSeconds;
 		}
 
 		public void SetValidityInSeconds(int value)
 		{
-			m_validityInSeconds = value;
+			i_validityInSeconds = value;
 		}
 
 		public LogicData GetBattleModifierData()
@@ -125,12 +125,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public bool IsWarLayout()
 		{
-			return m_warLayout;
+			return b_warLayout;
 		}
 
 		public void SetWarLayout(bool value)
 		{
-			m_warLayout = value;
+			b_warLayout = value;
 		}
 
 		public byte[] GetSnapshotHomeJSON()
@@ -169,9 +169,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			base.Load(baseObject);
 
-			m_message = jsonObject.GetJSONString("message").GetStringValue();
+			s_message = jsonObject.GetJSONString("message").GetStringValue();
 			m_snapshotHomeJSON = Convert.FromBase64String(jsonObject.GetJSONString("snapshot_home").GetStringValue());
-			m_warLayout = jsonObject.GetJSONBoolean("war_layout").IsTrue();
+			b_warLayout = jsonObject.GetJSONBoolean("war_layout").IsTrue();
 			m_battleModifierData = LogicJSONHelper.GetLogicData(jsonObject, "battle_modifier", null);
 		}
 
@@ -182,9 +182,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("message", new LogicJSONString(m_message));
+			jsonObject.Put("message", new LogicJSONString(s_message));
 			jsonObject.Put("snapshot_home", new LogicJSONString(Convert.ToBase64String(m_snapshotHomeJSON)));
-			jsonObject.Put("war_layout", new LogicJSONBoolean(m_warLayout));
+			jsonObject.Put("war_layout", new LogicJSONBoolean(b_warLayout));
 
 			if (m_battleModifierData != null)
 			{

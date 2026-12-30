@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private readonly LogicArrayList<int> m_gameObjectIds;
 
-		private int m_costType;
+		private int i_costType;
 
 		public LogicUpgradeMultipleBuildingsCommand()
 		{
@@ -20,7 +20,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_costType = stream.ReadInt();
+			i_costType = stream.ReadInt();
 
 			int count = stream.ReadInt();
 
@@ -39,7 +39,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_costType);
+			encoder.WriteInt(i_costType);
 
 			int count = m_gameObjectIds.Size();
 
@@ -117,20 +117,20 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				LogicData buildingCostData;
 
-				if (m_costType == 2)
+				if (i_costType == 2)
 				{
 					buildingCostData = buildingData.GetStartUpgradeBooster();
 					cost += buildingData.GetStartUpgradeBoosterCost(nextUpgradeLevel);
 				}
 				else
 				{
-					buildingCostData = m_costType == 1 ? buildingData.GetAltBuildResource(nextUpgradeLevel) : buildingData.GetBuildResource(nextUpgradeLevel);
+					buildingCostData = i_costType == 1 ? buildingData.GetAltBuildResource(nextUpgradeLevel) : buildingData.GetBuildResource(nextUpgradeLevel);
 					cost += buildingData.GetBuildCost(nextUpgradeLevel, level);
 				}
 
 				if (costData != null && costData != buildingCostData)
 				{
-					return m_costType == 2 ? -4 : -3;
+					return i_costType == 2 ? -4 : -3;
 				}
 
 				costData = buildingCostData;
@@ -144,7 +144,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (costData == null || cost == 0)
 			{
-				return m_costType == 2 ? -7 : -6;
+				return i_costType == 2 ? -7 : -6;
 			}
 
 			if (cost > int.MaxValue)
@@ -153,7 +153,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
-			bool enough = m_costType == 2
+			bool enough = i_costType == 2
 				? playerAvatar.HasEnoughBoosters((LogicBoosterData)costData, (int)cost, false, level)
 				: playerAvatar.HasEnoughResources((LogicResourceData)costData, (int)cost, true, this, false);
 

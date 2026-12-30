@@ -30,8 +30,8 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicRandom m_tallGrassRespawnRandom;
 		private readonly LogicComponentManager m_componentManager;
 		private readonly LogicArrayList<LogicGameObject>[] m_gameObjects;
-		private bool m_refundFlags;
-		private bool m_value840; // The units of m_value824 have not been created yet.
+		private bool b_refundFlags;
+		private bool b_value840; // The units of m_value824 have not been created yet.
 
 		private readonly LogicArrayList<LogicBuilding> m_barracks;
 		private readonly LogicArrayList<LogicBuilding> m_darkBarracks;
@@ -67,14 +67,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 		private LogicRect m_playArea;
 
-		private int m_secondsFromLastRespawn;
-		private int m_secondsFromLastTallGrassRespawn;
-		private int m_specialObstacleDropSecs;
-		private int m_specialObstaclePeriodSecs;
-		private int m_obstacleClearCounter;
-		private int m_gemBoxDropSecs;
-		private int m_gemBoxPeriodSecs;
-		private int m_unitProductionCount;
+		private int i_secondsFromLastRespawn;
+		private int i_secondsFromLastTallGrassRespawn;
+		private int i_specialObstacleDropSecs;
+		private int i_specialObstaclePeriodSecs;
+		private int i_obstacleClearCounter;
+		private int i_gemBoxDropSecs;
+		private int i_gemBoxPeriodSecs;
+		private int i_unitProductionCount;
 
 		public LogicGameObjectManager(LogicLevel level, int villageType)
 		{
@@ -354,7 +354,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (buildingData.GetUnitProduction(0) >= 1)
 				{
-					m_unitProductionCount += 1;
+					i_unitProductionCount += 1;
 				}
 
 				if (buildingData.HasUpgradeTasks() && !building.IsMaxUpgradeLevel())
@@ -515,7 +515,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (buildingData.GetUnitProduction(0) > 0)
 				{
-					m_unitProductionCount -= 1;
+					i_unitProductionCount -= 1;
 
 					if (!buildingData.IsForgesSpells())
 					{
@@ -599,7 +599,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public void RefundFlags()
 		{
 			// v17.360.13 LogicGameObjectManager::refundFlags (0x100B0A6B8)
-			if (m_refundFlags && m_level.GetState() == 1)
+			if (b_refundFlags && m_level.GetState() == 1)
 			{
 				LogicArrayList<LogicGameObject> decos = m_gameObjects[(int)LogicGameObjectType.DECO];
 				LogicClientAvatar homeOwnerAvatar = (LogicClientAvatar)m_level.GetHomeOwnerAvatar();
@@ -639,7 +639,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_refundFlags = false;
+			b_refundFlags = false;
 		}
 
 		/// <summary>A home has one barracks of each kind. Of several, the best one stays.</summary>
@@ -1366,10 +1366,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void FastForwardTime(int secs)
 		{
-			m_secondsFromLastRespawn += secs;
-			m_secondsFromLastTallGrassRespawn += secs;
-			m_gemBoxDropSecs -= secs;
-			m_specialObstacleDropSecs -= secs;
+			i_secondsFromLastRespawn += secs;
+			i_secondsFromLastTallGrassRespawn += secs;
+			i_gemBoxDropSecs -= secs;
+			i_specialObstacleDropSecs -= secs;
 
 			if (secs > 0)
 			{
@@ -1541,12 +1541,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int IncreaseObstacleClearCounter(int lootMultiplier)
 		{
-			m_obstacleClearCounter = (m_obstacleClearCounter + 1) % m_obstacleDiamondsReward.Size();
-			int diamondsReward = m_obstacleDiamondsReward[m_obstacleClearCounter];
+			i_obstacleClearCounter = (i_obstacleClearCounter + 1) % m_obstacleDiamondsReward.Size();
+			int diamondsReward = m_obstacleDiamondsReward[i_obstacleClearCounter];
 
 			if (lootMultiplier >= 2)
 			{
-				diamondsReward = m_obstacleDiamondsRewardVillage2[m_obstacleClearCounter] + lootMultiplier * diamondsReward;
+				diamondsReward = m_obstacleDiamondsRewardVillage2[i_obstacleClearCounter] + lootMultiplier * diamondsReward;
 			}
 
 			return diamondsReward;
@@ -1555,7 +1555,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public void GenerateNextGemboxDropTime(bool clamp)
 		{
 			int random = m_obstacleRespawnRandom.Rand(m_bonusGemboxData.GetAppearancePeriodHours());
-			int timeToGemboxDrop = m_gemBoxPeriodSecs + 3600 * random;
+			int timeToGemboxDrop = i_gemBoxPeriodSecs + 3600 * random;
 
 			if (clamp)
 			{
@@ -1567,8 +1567,8 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_gemBoxDropSecs = timeToGemboxDrop;
-			m_gemBoxPeriodSecs = 3600 * (m_bonusGemboxData.GetAppearancePeriodHours() - random);
+			i_gemBoxDropSecs = timeToGemboxDrop;
+			i_gemBoxPeriodSecs = 3600 * (m_bonusGemboxData.GetAppearancePeriodHours() - random);
 		}
 
 		public void RespawnObstacles()
@@ -1584,20 +1584,20 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						Village1RespawnObstacle();
 
-						if (m_bonusGemboxData != null && m_gemBoxDropSecs <= 0 && m_bonusGemboxData.GetLootCount() > 0)
+						if (m_bonusGemboxData != null && i_gemBoxDropSecs <= 0 && m_bonusGemboxData.GetLootCount() > 0)
 						{
 							CreateSpecialObstacle(m_bonusGemboxData, true);
 							GenerateNextGemboxDropTime(true);
 						}
 
-						if (m_specialObstacleData != null && m_specialObstacleDropSecs <= 0 && m_specialObstacleData.GetLootCount() > 0)
+						if (m_specialObstacleData != null && i_specialObstacleDropSecs <= 0 && m_specialObstacleData.GetLootCount() > 0)
 						{
 							CreateSpecialObstacle(m_specialObstacleData, false);
 
 							int rnd = m_obstacleRespawnRandom.Rand(m_specialObstacleData.GetAppearancePeriodHours());
 
-							m_specialObstacleDropSecs = 3600 * rnd + m_specialObstaclePeriodSecs;
-							m_specialObstaclePeriodSecs = 3600 * (m_specialObstacleData.GetAppearancePeriodHours() - rnd);
+							i_specialObstacleDropSecs = 3600 * rnd + i_specialObstaclePeriodSecs;
+							i_specialObstaclePeriodSecs = 3600 * (m_specialObstacleData.GetAppearancePeriodHours() - rnd);
 						}
 					}
 				}
@@ -1618,7 +1618,7 @@ namespace Supercell.Magic.Logic.GameObject
 				int tombStoneCount = m_level.GetTombStoneCnt();
 				int tallGrassCount = m_level.GetTallgrassCnt();
 
-				if (m_secondsFromLastRespawn > obstacleRespawnTime)
+				if (i_secondsFromLastRespawn > obstacleRespawnTime)
 				{
 					int ignoreCount = tombStoneCount + tallGrassCount;
 
@@ -1628,13 +1628,13 @@ namespace Supercell.Magic.Logic.GameObject
 
 						if (count >= obstacleMaxCount)
 						{
-							m_secondsFromLastRespawn = 0;
+							i_secondsFromLastRespawn = 0;
 							break;
 						}
 
 						Village1CreateObstacle();
-						m_secondsFromLastRespawn -= obstacleRespawnTime;
-					} while (m_secondsFromLastRespawn > obstacleRespawnTime);
+						i_secondsFromLastRespawn -= obstacleRespawnTime;
+					} while (i_secondsFromLastRespawn > obstacleRespawnTime);
 				}
 			}
 		}
@@ -1645,10 +1645,10 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				int respawnObstacleSecs = LogicDataTables.GetGlobals().GetBuilderBaseObstacleRespawnSecs();
 
-				while (m_secondsFromLastRespawn > respawnObstacleSecs)
+				while (i_secondsFromLastRespawn > respawnObstacleSecs)
 				{
 					Village2CreateObstacle();
-					m_secondsFromLastRespawn -= respawnObstacleSecs;
+					i_secondsFromLastRespawn -= respawnObstacleSecs;
 				}
 
 				RespawnTallGrass();
@@ -1661,16 +1661,16 @@ namespace Supercell.Magic.Logic.GameObject
 			int maxTallGrassCount = oldBarbarianStatueCount > 0 ? 50 : 25;
 			int tallGrassRespawnSecs = LogicDataTables.GetGlobals().GetTallGrassRespawnSecs();
 
-			while (m_secondsFromLastTallGrassRespawn > tallGrassRespawnSecs)
+			while (i_secondsFromLastTallGrassRespawn > tallGrassRespawnSecs)
 			{
 				if (GetTallGrassCount() >= maxTallGrassCount)
 				{
-					m_secondsFromLastTallGrassRespawn = 0;
+					i_secondsFromLastTallGrassRespawn = 0;
 					break;
 				}
 
 				CreateTallGrass();
-				m_secondsFromLastTallGrassRespawn -= tallGrassRespawnSecs;
+				i_secondsFromLastTallGrassRespawn -= tallGrassRespawnSecs;
 			}
 		}
 
@@ -2353,7 +2353,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_value840 && !m_level.IsCapitalScout())
+			if (b_value840 && !m_level.IsCapitalScout())
 			{
 				CreatePersistedUnits();
 			}
@@ -2507,7 +2507,7 @@ namespace Supercell.Magic.Logic.GameObject
 				m_value824.Add(upgLevel);
 			}
 
-			m_value840 = m_value824.Size() != 0;
+			b_value840 = m_value824.Size() != 0;
 		}
 
 		/// <summary>v17.360.13 LogicGameObjectManager::loadCommon (0x100B06480).</summary>
@@ -2576,7 +2576,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (respawnSecondsObject != null)
 					{
-						m_secondsFromLastRespawn = respawnSecondsObject.GetIntValue();
+						i_secondsFromLastRespawn = respawnSecondsObject.GetIntValue();
 					}
 
 					LogicJSONNumber respawnSeedObject = jsonObject.GetJSONNumber("v2rseed");
@@ -2594,14 +2594,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (respawnClearCounterObject != null)
 					{
-						m_obstacleClearCounter = respawnClearCounterObject.GetIntValue();
+						i_obstacleClearCounter = respawnClearCounterObject.GetIntValue();
 					}
 
 					LogicJSONNumber respawnTallGrassSecondsObject = jsonObject.GetJSONNumber("tgsec");
 
 					if (respawnTallGrassSecondsObject != null)
 					{
-						m_secondsFromLastTallGrassRespawn = respawnTallGrassSecondsObject.GetIntValue();
+						i_secondsFromLastTallGrassRespawn = respawnTallGrassSecondsObject.GetIntValue();
 					}
 
 					LogicJSONNumber respawnTallGrassSeedObject = jsonObject.GetJSONNumber("tgseed");
@@ -2676,15 +2676,15 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (respawnVarsObject != null)
 					{
-						m_secondsFromLastRespawn = respawnVarsObject.GetJSONNumber("secondsFromLastRespawn").GetIntValue();
+						i_secondsFromLastRespawn = respawnVarsObject.GetJSONNumber("secondsFromLastRespawn").GetIntValue();
 						m_obstacleRespawnRandom.SetIteratedRandomSeed(respawnVarsObject.GetJSONNumber("respawnSeed").GetIntValue());
-						m_obstacleClearCounter = respawnVarsObject.GetJSONNumber("obstacleClearCounter").GetIntValue();
+						i_obstacleClearCounter = respawnVarsObject.GetJSONNumber("obstacleClearCounter").GetIntValue();
 
 						LogicJSONNumber timeToGemboxDropObject = respawnVarsObject.GetJSONNumber("time_to_gembox_drop");
 
 						if (timeToGemboxDropObject != null)
 						{
-							m_gemBoxDropSecs = timeToGemboxDropObject.GetIntValue();
+							i_gemBoxDropSecs = timeToGemboxDropObject.GetIntValue();
 						}
 						else
 						{
@@ -2692,8 +2692,8 @@ namespace Supercell.Magic.Logic.GameObject
 							{
 								int random = m_obstacleRespawnRandom.Rand(m_bonusGemboxData.GetAppearancePeriodHours());
 
-								m_gemBoxDropSecs = 3600 * random + m_gemBoxPeriodSecs;
-								m_gemBoxPeriodSecs = 3600 * (m_bonusGemboxData.GetAppearancePeriodHours() - random);
+								i_gemBoxDropSecs = 3600 * random + i_gemBoxPeriodSecs;
+								i_gemBoxPeriodSecs = 3600 * (m_bonusGemboxData.GetAppearancePeriodHours() - random);
 							}
 						}
 
@@ -2701,7 +2701,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 						if (timeToGemboxPeriodObject != null)
 						{
-							m_gemBoxPeriodSecs = timeToGemboxPeriodObject.GetIntValue();
+							i_gemBoxPeriodSecs = timeToGemboxPeriodObject.GetIntValue();
 						}
 
 						if (m_specialObstacleData != null)
@@ -2710,23 +2710,23 @@ namespace Supercell.Magic.Logic.GameObject
 
 							if (timeToSpecialDropObject != null)
 							{
-								m_specialObstacleDropSecs = timeToSpecialDropObject.GetIntValue();
+								i_specialObstacleDropSecs = timeToSpecialDropObject.GetIntValue();
 							}
 							else
 							{
-								m_specialObstaclePeriodSecs = 0;
+								i_specialObstaclePeriodSecs = 0;
 
 								int random = m_obstacleRespawnRandom.Rand(m_specialObstacleData.GetAppearancePeriodHours());
 
-								m_specialObstacleDropSecs = 3600 * random + m_specialObstaclePeriodSecs;
-								m_specialObstaclePeriodSecs = 3600 * (m_specialObstacleData.GetAppearancePeriodHours() - random);
+								i_specialObstacleDropSecs = 3600 * random + i_specialObstaclePeriodSecs;
+								i_specialObstaclePeriodSecs = 3600 * (m_specialObstacleData.GetAppearancePeriodHours() - random);
 							}
 
 							LogicJSONNumber timeToSpecialPeriodObject = respawnVarsObject.GetJSONNumber("time_to_special_period");
 
 							if (timeToSpecialPeriodObject != null)
 							{
-								m_specialObstaclePeriodSecs = timeToSpecialPeriodObject.GetIntValue();
+								i_specialObstaclePeriodSecs = timeToSpecialPeriodObject.GetIntValue();
 							}
 						}
 					}
@@ -2738,18 +2738,18 @@ namespace Supercell.Magic.Logic.GameObject
 						}
 
 						m_obstacleRespawnRandom.SetIteratedRandomSeed(112);
-						m_gemBoxDropSecs = 604800;
-						m_specialObstacleDropSecs = 604800;
-						m_specialObstaclePeriodSecs = 0;
+						i_gemBoxDropSecs = 604800;
+						i_specialObstacleDropSecs = 604800;
+						i_specialObstaclePeriodSecs = 0;
 
 						if (m_bonusGemboxData != null)
 						{
-							m_gemBoxDropSecs = 3600 * m_bonusGemboxData.GetAppearancePeriodHours();
+							i_gemBoxDropSecs = 3600 * m_bonusGemboxData.GetAppearancePeriodHours();
 						}
 
 						if (m_specialObstacleData != null)
 						{
-							m_specialObstacleDropSecs = 3600 * m_specialObstacleData.GetAppearancePeriodHours();
+							i_specialObstacleDropSecs = 3600 * m_specialObstacleData.GetAppearancePeriodHours();
 						}
 					}
 				}
@@ -2880,7 +2880,7 @@ namespace Supercell.Magic.Logic.GameObject
 								if (dataType == LogicDataType.DECO && ((LogicDecoData)data).IsNationalFlag())
 								{
 									gameObject.SetPositionXY(-1 << 9, -1 << 9, 0);
-									m_refundFlags = true;
+									b_refundFlags = true;
 								}
 
 								if (dataType == LogicDataType.CAPITAL_RUIN && gameObject.ShouldDestruct())
@@ -2949,10 +2949,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 					int passedSecs = LogicTime.GetTicksInSeconds(m_level.GetLogicTime().GetTick());
 
-					jsonObject.Put("v2rs", new LogicJSONNumber(passedSecs + m_secondsFromLastRespawn));
+					jsonObject.Put("v2rs", new LogicJSONNumber(passedSecs + i_secondsFromLastRespawn));
 					jsonObject.Put("v2rseed", new LogicJSONNumber(m_obstacleRespawnRandom.GetIteratedRandomSeed()));
-					jsonObject.Put("v2ccounter", new LogicJSONNumber(m_obstacleClearCounter));
-					jsonObject.Put("tgsec", new LogicJSONNumber(m_secondsFromLastTallGrassRespawn));
+					jsonObject.Put("v2ccounter", new LogicJSONNumber(i_obstacleClearCounter));
+					jsonObject.Put("tgsec", new LogicJSONNumber(i_secondsFromLastTallGrassRespawn));
 					jsonObject.Put("tgseed", new LogicJSONNumber(m_tallGrassRespawnRandom.GetIteratedRandomSeed()));
 				}
 			}
@@ -2985,25 +2985,25 @@ namespace Supercell.Magic.Logic.GameObject
 
 					int passedSecs = LogicTime.GetTicksInSeconds(m_level.GetLogicTime().GetTick());
 
-					respawnObject.Put("secondsFromLastRespawn", new LogicJSONNumber(passedSecs + m_secondsFromLastRespawn));
+					respawnObject.Put("secondsFromLastRespawn", new LogicJSONNumber(passedSecs + i_secondsFromLastRespawn));
 					respawnObject.Put("respawnSeed", new LogicJSONNumber(m_obstacleRespawnRandom.GetIteratedRandomSeed()));
-					respawnObject.Put("obstacleClearCounter", new LogicJSONNumber(m_obstacleClearCounter));
+					respawnObject.Put("obstacleClearCounter", new LogicJSONNumber(i_obstacleClearCounter));
 
 					int maxGemBoxRespawnSecs = m_bonusGemboxData != null ? 7200 * m_bonusGemboxData.GetAppearancePeriodHours() : 1209600;
 
-					if (m_gemBoxDropSecs > maxGemBoxRespawnSecs)
+					if (i_gemBoxDropSecs > maxGemBoxRespawnSecs)
 					{
-						m_gemBoxDropSecs = 0;
-						m_gemBoxPeriodSecs = 0;
+						i_gemBoxDropSecs = 0;
+						i_gemBoxPeriodSecs = 0;
 					}
 
-					respawnObject.Put("time_to_gembox_drop", new LogicJSONNumber(m_gemBoxDropSecs - passedSecs));
-					respawnObject.Put("time_in_gembox_period", new LogicJSONNumber(m_gemBoxPeriodSecs - passedSecs));
+					respawnObject.Put("time_to_gembox_drop", new LogicJSONNumber(i_gemBoxDropSecs - passedSecs));
+					respawnObject.Put("time_in_gembox_period", new LogicJSONNumber(i_gemBoxPeriodSecs - passedSecs));
 
 					if (m_specialObstacleData != null)
 					{
-						respawnObject.Put("time_to_special_drop", new LogicJSONNumber(m_specialObstacleDropSecs - passedSecs));
-						respawnObject.Put("time_to_special_period", new LogicJSONNumber(m_specialObstaclePeriodSecs - passedSecs));
+						respawnObject.Put("time_to_special_drop", new LogicJSONNumber(i_specialObstacleDropSecs - passedSecs));
+						respawnObject.Put("time_to_special_period", new LogicJSONNumber(i_specialObstaclePeriodSecs - passedSecs));
 					}
 
 					jsonObject.Put("respawnVars", respawnObject);
@@ -3042,10 +3042,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 					int passedSecs = LogicTime.GetTicksInSeconds(m_level.GetLogicTime().GetTick());
 
-					jsonObject.Put("v2rs", new LogicJSONNumber(passedSecs + m_secondsFromLastRespawn));
+					jsonObject.Put("v2rs", new LogicJSONNumber(passedSecs + i_secondsFromLastRespawn));
 					jsonObject.Put("v2rseed", new LogicJSONNumber(m_obstacleRespawnRandom.GetIteratedRandomSeed()));
-					jsonObject.Put("v2ccounter", new LogicJSONNumber(m_obstacleClearCounter));
-					jsonObject.Put("tgsec", new LogicJSONNumber(m_secondsFromLastTallGrassRespawn));
+					jsonObject.Put("v2ccounter", new LogicJSONNumber(i_obstacleClearCounter));
+					jsonObject.Put("tgsec", new LogicJSONNumber(i_secondsFromLastTallGrassRespawn));
 					jsonObject.Put("tgseed", new LogicJSONNumber(m_tallGrassRespawnRandom.GetIteratedRandomSeed()));
 				}
 			}
@@ -3073,25 +3073,25 @@ namespace Supercell.Magic.Logic.GameObject
 
 					int passedSecs = LogicTime.GetTicksInSeconds(m_level.GetLogicTime().GetTick());
 
-					respawnObject.Put("secondsFromLastRespawn", new LogicJSONNumber(passedSecs + m_secondsFromLastRespawn));
+					respawnObject.Put("secondsFromLastRespawn", new LogicJSONNumber(passedSecs + i_secondsFromLastRespawn));
 					respawnObject.Put("respawnSeed", new LogicJSONNumber(m_obstacleRespawnRandom.GetIteratedRandomSeed()));
-					respawnObject.Put("obstacleClearCounter", new LogicJSONNumber(m_obstacleClearCounter));
+					respawnObject.Put("obstacleClearCounter", new LogicJSONNumber(i_obstacleClearCounter));
 
 					int maxGemBoxRespawnSecs = m_bonusGemboxData != null ? 7200 * m_bonusGemboxData.GetAppearancePeriodHours() : 1209600;
 
-					if (m_gemBoxDropSecs > maxGemBoxRespawnSecs)
+					if (i_gemBoxDropSecs > maxGemBoxRespawnSecs)
 					{
-						m_gemBoxDropSecs = 0;
-						m_gemBoxPeriodSecs = 0;
+						i_gemBoxDropSecs = 0;
+						i_gemBoxPeriodSecs = 0;
 					}
 
-					respawnObject.Put("time_to_gembox_drop", new LogicJSONNumber(m_gemBoxDropSecs - passedSecs));
-					respawnObject.Put("time_in_gembox_period", new LogicJSONNumber(m_gemBoxPeriodSecs - passedSecs));
+					respawnObject.Put("time_to_gembox_drop", new LogicJSONNumber(i_gemBoxDropSecs - passedSecs));
+					respawnObject.Put("time_in_gembox_period", new LogicJSONNumber(i_gemBoxPeriodSecs - passedSecs));
 
 					if (m_specialObstacleData != null)
 					{
-						respawnObject.Put("time_to_special_drop", new LogicJSONNumber(m_specialObstacleDropSecs - passedSecs));
-						respawnObject.Put("time_to_special_period", new LogicJSONNumber(m_specialObstaclePeriodSecs - passedSecs));
+						respawnObject.Put("time_to_special_drop", new LogicJSONNumber(i_specialObstacleDropSecs - passedSecs));
+						respawnObject.Put("time_to_special_period", new LogicJSONNumber(i_specialObstaclePeriodSecs - passedSecs));
 					}
 
 					jsonObject.Put("respawnVars", respawnObject);

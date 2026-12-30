@@ -13,9 +13,9 @@ namespace Supercell.Magic.Logic.Calendar
 		private LogicTaskData m_taskData;
 		private LogicTask m_task;
 		private LogicData m_rewardBooster;
-		private int m_rewardXP;
-		private int m_rewardGems;
-		private int m_rewardBoosterAmount;
+		private int i_rewardXP;
+		private int i_rewardGems;
+		private int i_rewardBoosterAmount;
 
 		public override void Destruct()
 		{
@@ -29,20 +29,20 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_rewardXP = LogicJSONHelper.GetInt(jsonObject, "rewardXP", 0);
-			m_rewardGems = LogicJSONHelper.GetInt(jsonObject, "rewardGems", 0);
-			m_rewardBoosterAmount = LogicJSONHelper.GetInt(jsonObject, "rewardBoosterAmount", 0);
+			i_rewardXP = LogicJSONHelper.GetInt(jsonObject, "rewardXP", 0);
+			i_rewardGems = LogicJSONHelper.GetInt(jsonObject, "rewardGems", 0);
+			i_rewardBoosterAmount = LogicJSONHelper.GetInt(jsonObject, "rewardBoosterAmount", 0);
 			m_rewardBooster = LogicDataTables.GetDataById(LogicJSONHelper.GetInt(jsonObject, "rewardBooster", 0));
 			m_taskData = ParseTaskData(jsonObject);
 			m_task = LogicTaskGenerator.CreateTaskFromData(m_taskData);
 			m_task.InstanceId = GetId();
 
-			DoFieldAssert(m_rewardXP >= 0, "rewardXP", "Reward XP cannot be less than 0");
-			DoFieldAssert(m_rewardGems >= 0, "rewardGems", "Reward Gems cannot be less than 0");
-			DoFieldAssert(m_rewardBoosterAmount >= 0, "rewardBoosterAmount", "Reward Booster Amount cannot be less than 0");
-			DoFieldAssert(m_rewardBooster != null || m_rewardBoosterAmount == 0, "rewardBoosterAmount",
+			DoFieldAssert(i_rewardXP >= 0, "rewardXP", "Reward XP cannot be less than 0");
+			DoFieldAssert(i_rewardGems >= 0, "rewardGems", "Reward Gems cannot be less than 0");
+			DoFieldAssert(i_rewardBoosterAmount >= 0, "rewardBoosterAmount", "Reward Booster Amount cannot be less than 0");
+			DoFieldAssert(m_rewardBooster != null || i_rewardBoosterAmount == 0, "rewardBoosterAmount",
 							   "Reward Booster Amount cannot be more than 0 when there isn't a booster reward");
-			DoFieldAssert(m_rewardBooster == null || m_rewardBoosterAmount > 0, "rewardBoosterAmount",
+			DoFieldAssert(m_rewardBooster == null || i_rewardBoosterAmount > 0, "rewardBoosterAmount",
 							   "Reward Booster Amount must be more than 0 when there is a booster reward");
 		}
 
@@ -50,19 +50,19 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			if (m_rewardXP >= 1)
+			if (i_rewardXP >= 1)
 			{
-				jsonObject.Put("rewardXP", new LogicJSONNumber(m_rewardXP));
+				jsonObject.Put("rewardXP", new LogicJSONNumber(i_rewardXP));
 			}
 
-			if (m_rewardGems >= 1)
+			if (i_rewardGems >= 1)
 			{
-				jsonObject.Put("rewardGems", new LogicJSONNumber(m_rewardGems));
+				jsonObject.Put("rewardGems", new LogicJSONNumber(i_rewardGems));
 			}
 
-			if (m_rewardBooster != null && m_rewardBoosterAmount >= 1)
+			if (m_rewardBooster != null && i_rewardBoosterAmount >= 1)
 			{
-				jsonObject.Put("rewardBoosterAmount", new LogicJSONNumber(m_rewardBoosterAmount));
+				jsonObject.Put("rewardBoosterAmount", new LogicJSONNumber(i_rewardBoosterAmount));
 				LogicJSONHelper.SetLogicData(jsonObject, "rewardBooster", m_rewardBooster);
 			}
 
@@ -157,17 +157,17 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetRewardXP()
 		{
-			return m_rewardXP;
+			return i_rewardXP;
 		}
 
 		public int GetRewardGems()
 		{
-			return m_rewardGems;
+			return i_rewardGems;
 		}
 
 		public int GetRewardBoosterAmount()
 		{
-			return m_rewardBoosterAmount;
+			return i_rewardBoosterAmount;
 		}
 
 		public LogicData GetRewardBooster()

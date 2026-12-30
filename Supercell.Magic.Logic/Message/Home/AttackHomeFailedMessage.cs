@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public const int MESSAGE_TYPE = 23233;
 
 		private Reason m_reason;
-		private int m_protectionEndSeconds;
+		private int i_protectionEndSeconds;
 
 		public AttackHomeFailedMessage() : this(0)
 		{
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Decode();
 
 			m_reason = (Reason)m_stream.ReadInt();
-			m_protectionEndSeconds = m_stream.ReadInt();
+			i_protectionEndSeconds = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Encode();
 
 			m_stream.WriteInt((int)m_reason);
-			m_stream.WriteInt(m_protectionEndSeconds);
+			m_stream.WriteInt(i_protectionEndSeconds);
 		}
 
 		public override short GetMessageType()
@@ -62,12 +62,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetProtectionEndSeconds()
 		{
-			return m_protectionEndSeconds;
+			return i_protectionEndSeconds;
 		}
 
 		public void SetProtectionEndSeconds(int value)
 		{
-			m_protectionEndSeconds = value;
+			i_protectionEndSeconds = value;
 		}
 
 		public enum Reason

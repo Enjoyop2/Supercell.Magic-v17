@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	public sealed class LogicUpdateHousePartsCommand : LogicServerCommand
 	{
 		private AllianceDistrictCapitalHouseData m_houseData;
-		private int m_value32;
+		private int i_value32;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			m_houseData = new AllianceDistrictCapitalHouseData();
 			m_houseData.Decode(stream);
 
-			m_value32 = stream.ReadVInt();
+			i_value32 = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			base.Encode(encoder);
 
 			m_houseData.Encode(encoder);
-			encoder.WriteVInt(m_value32);
+			encoder.WriteVInt(i_value32);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -58,7 +58,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				}
 			}
 
-			return level.RefreshCapitalPlayerHouse(m_houseData, m_value32) ? 0 : -3;
+			return level.RefreshCapitalPlayerHouse(m_houseData, i_value32) ? 0 : -3;
 		}
 	}
 }

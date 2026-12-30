@@ -9,21 +9,21 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 52;
 
-		private string m_cookbookRecipe;
+		private string s_cookbookRecipe;
 		private LogicCookbookArmyData m_cookbookData;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_cookbookRecipe = LogicJSONHelper.GetString(jsonObject, "cookbookRecipe", string.Empty, false);
-			m_cookbookData = LogicDataTables.GetCookbookArmyByName(m_cookbookRecipe, null);
+			s_cookbookRecipe = LogicJSONHelper.GetString(jsonObject, "cookbookRecipe", string.Empty, false);
+			m_cookbookData = LogicDataTables.GetCookbookArmyByName(s_cookbookRecipe, null);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("cookbookRecipe", new LogicJSONString(m_cookbookRecipe));
+			jsonObject.Put("cookbookRecipe", new LogicJSONString(s_cookbookRecipe));
 			return jsonObject;
 		}
 

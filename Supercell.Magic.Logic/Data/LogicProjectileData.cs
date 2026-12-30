@@ -6,33 +6,33 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicProjectileData : LogicGameObjectData
 	{
 		private LogicSpellData m_hitSpellData;
-		private int m_startOffset;
-		private int m_speed;
-		private int m_slowdownDefensePercent;
-		private int m_hitSpellLevel;
-		private int m_fixedTravelTime;
-		private int m_damageDelay;
-		private int m_targetPosRandomRadius;
-		private bool m_trackTarget;
-		private bool m_allowSkinOverride;
-		private bool m_randomHitPositionOnCharacters;
-		private bool m_smallRandomHitPositionOnBuildings;
-		private bool m_hitSpellInheritAffectType;
-		private int m_maxTravelTime;
-		private bool m_useNormalizeLenghtFix;
-		private int m_stopToTargetTime;
-		private bool m_smoothDamage;
-		private int m_penetratingHitBoxWidth;
-		private int m_maxHitBuildings;
-		private int m_maxHitObjects;
-		private bool m_returningProjectile;
-		private bool m_hasBunkerTroops;
-		private bool m_hitsGroundAndAir;
-		private bool m_pullTarget;
-		private bool m_scaleDamageByDistance;
-		private int m_maxBounceDistance;
-		private int m_retargetRadius;
-		private int m_retargetTimer;
+		private int i_startOffset;
+		private int i_speed;
+		private int i_slowdownDefensePercent;
+		private int i_hitSpellLevel;
+		private int i_fixedTravelTime;
+		private int i_damageDelay;
+		private int i_targetPosRandomRadius;
+		private bool b_trackTarget;
+		private bool b_allowSkinOverride;
+		private bool b_randomHitPositionOnCharacters;
+		private bool b_smallRandomHitPositionOnBuildings;
+		private bool b_hitSpellInheritAffectType;
+		private int i_maxTravelTime;
+		private bool b_useNormalizeLenghtFix;
+		private int i_stopToTargetTime;
+		private bool b_smoothDamage;
+		private int i_penetratingHitBoxWidth;
+		private int i_maxHitBuildings;
+		private int i_maxHitObjects;
+		private bool b_returningProjectile;
+		private bool b_hasBunkerTroops;
+		private bool b_hitsGroundAndAir;
+		private bool b_pullTarget;
+		private bool b_scaleDamageByDistance;
+		private int i_maxBounceDistance;
+		private int i_retargetRadius;
+		private int i_retargetTimer;
 		private readonly LogicProjectileVisData m_value232;
 
 		public LogicProjectileData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -45,54 +45,54 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_startOffset = GetIntegerValue("StartOffset", 0);
-			m_randomHitPositionOnCharacters = GetBooleanValue("RandomHitPositionOnCharacters", 0);
-			m_smallRandomHitPositionOnBuildings = GetBooleanValue("SmallRandomHitPositionOnBuildings", 0);
-			m_speed = (GetIntegerValue("Speed", 0) << 9) / 100;
-			m_slowdownDefensePercent = GetIntegerValue("SlowdownDefencePercent", 0);
+			i_startOffset = GetIntegerValue("StartOffset", 0);
+			b_randomHitPositionOnCharacters = GetBooleanValue("RandomHitPositionOnCharacters", 0);
+			b_smallRandomHitPositionOnBuildings = GetBooleanValue("SmallRandomHitPositionOnBuildings", 0);
+			i_speed = (GetIntegerValue("Speed", 0) << 9) / 100;
+			i_slowdownDefensePercent = GetIntegerValue("SlowdownDefencePercent", 0);
 			m_hitSpellData = LogicDataTables.GetSpellByName(GetValue("HitSpell", 0), this);
 
 			if (m_hitSpellData != null)
 			{
-				m_hitSpellLevel = GetIntegerValue("HitSpellLevel", 0) - 1;
-				m_hitSpellInheritAffectType = GetBooleanValue("HitSpellInheritAffectType", 0);
+				i_hitSpellLevel = GetIntegerValue("HitSpellLevel", 0) - 1;
+				b_hitSpellInheritAffectType = GetBooleanValue("HitSpellInheritAffectType", 0);
 			}
 
-			m_trackTarget = GetBooleanValue("DontTrackTarget", 0) ^ true;
-			m_fixedTravelTime = GetIntegerValue("FixedTravelTime", 0);
-			m_maxTravelTime = GetIntegerValue("MaxTravelTime", 0);
-			m_damageDelay = GetIntegerValue("DamageDelay", 0);
-			m_targetPosRandomRadius = GetIntegerValue("TargetPosRandomRadius", 0);
-			m_useNormalizeLenghtFix = GetBooleanValue("UseNormalizeLenghtFix", 0);
-			m_stopToTargetTime = GetIntegerValue("StopToTargetTime", 0);
+			b_trackTarget = GetBooleanValue("DontTrackTarget", 0) ^ true;
+			i_fixedTravelTime = GetIntegerValue("FixedTravelTime", 0);
+			i_maxTravelTime = GetIntegerValue("MaxTravelTime", 0);
+			i_damageDelay = GetIntegerValue("DamageDelay", 0);
+			i_targetPosRandomRadius = GetIntegerValue("TargetPosRandomRadius", 0);
+			b_useNormalizeLenghtFix = GetBooleanValue("UseNormalizeLenghtFix", 0);
+			i_stopToTargetTime = GetIntegerValue("StopToTargetTime", 0);
 
 			int maxBounceDistance = GetIntegerValue("MaxBounceDistance", 0);
 
-			m_maxBounceDistance = (maxBounceDistance << 9) / 100;
+			i_maxBounceDistance = (maxBounceDistance << 9) / 100;
 
 			if (maxBounceDistance > 9042)
 			{
 				Debugger.Warning(GetName() + ": MaxBounceDistance too big");
-				m_maxBounceDistance = 0x7FFFFFFF;
+				i_maxBounceDistance = 0x7FFFFFFF;
 			}
 			else if (maxBounceDistance > 0)
 			{
-				m_maxBounceDistance *= m_maxBounceDistance;
+				i_maxBounceDistance *= i_maxBounceDistance;
 			}
 
-			m_smoothDamage = GetBooleanValue("SmoothDamage", 0);
-			m_penetratingHitBoxWidth = (GetIntegerValue("PenetratingHitBoxWidth", 0) << 9) / 100;
-			m_maxHitBuildings = GetIntegerValue("MaxHitBuildings", 0);
-			m_maxHitObjects = GetIntegerValue("MaxHitObjects", 0);
-			m_returningProjectile = GetBooleanValue("ReturningProjectile", 0);
+			b_smoothDamage = GetBooleanValue("SmoothDamage", 0);
+			i_penetratingHitBoxWidth = (GetIntegerValue("PenetratingHitBoxWidth", 0) << 9) / 100;
+			i_maxHitBuildings = GetIntegerValue("MaxHitBuildings", 0);
+			i_maxHitObjects = GetIntegerValue("MaxHitObjects", 0);
+			b_returningProjectile = GetBooleanValue("ReturningProjectile", 0);
 
-			if (m_trackTarget)
+			if (b_trackTarget)
 			{
-				m_retargetRadius = (GetIntegerValue("RetargetRadius", 0) << 9) / 100;
+				i_retargetRadius = (GetIntegerValue("RetargetRadius", 0) << 9) / 100;
 
-				if (m_retargetRadius > 0)
+				if (i_retargetRadius > 0)
 				{
-					m_retargetTimer = GetIntegerValue("RetargetTimer", 0);
+					i_retargetTimer = GetIntegerValue("RetargetTimer", 0);
 				}
 			}
 
@@ -100,16 +100,16 @@ namespace Supercell.Magic.Logic.Data
 			m_value232.SetCSVRow(m_row);
 			m_value232.CreateReferences();
 
-			m_hasBunkerTroops = GetBooleanValue("HasBunkerTroops", 0);
-			m_hitsGroundAndAir = GetBooleanValue("HitsGroundAndAir", 0);
-			m_allowSkinOverride = GetBooleanValue("AllowSkinOverride", 0);
-			m_pullTarget = GetBooleanValue("PullTarget", 0);
-			m_scaleDamageByDistance = GetBooleanValue("ScaleDamageByDistance", 0);
+			b_hasBunkerTroops = GetBooleanValue("HasBunkerTroops", 0);
+			b_hitsGroundAndAir = GetBooleanValue("HitsGroundAndAir", 0);
+			b_allowSkinOverride = GetBooleanValue("AllowSkinOverride", 0);
+			b_pullTarget = GetBooleanValue("PullTarget", 0);
+			b_scaleDamageByDistance = GetBooleanValue("ScaleDamageByDistance", 0);
 		}
 
 		public bool GetAllowSkinOverride()
 		{
-			return m_allowSkinOverride;
+			return b_allowSkinOverride;
 		}
 
 		public string GetRopeShoot()
@@ -174,12 +174,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetStartOffset()
 		{
-			return m_startOffset;
+			return i_startOffset;
 		}
 
 		public int GetSpeed()
 		{
-			return m_speed;
+			return i_speed;
 		}
 
 		public int GetScale()
@@ -189,12 +189,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetSlowdownDefensePercent()
 		{
-			return m_slowdownDefensePercent;
+			return i_slowdownDefensePercent;
 		}
 
 		public int GetHitSpellLevel()
 		{
-			return m_hitSpellLevel;
+			return i_hitSpellLevel;
 		}
 
 		public int GetBallisticHeight()
@@ -209,17 +209,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetFixedTravelTime()
 		{
-			return m_fixedTravelTime;
+			return i_fixedTravelTime;
 		}
 
 		public int GetDamageDelay()
 		{
-			return m_damageDelay;
+			return i_damageDelay;
 		}
 
 		public int GetTargetPosRandomRadius()
 		{
-			return m_targetPosRandomRadius;
+			return i_targetPosRandomRadius;
 		}
 
 		public bool IsBallistic()
@@ -244,7 +244,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetTrackTarget()
 		{
-			return m_trackTarget;
+			return b_trackTarget;
 		}
 
 		public bool GetScaleTimeline()
@@ -259,98 +259,98 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetRandomHitPositionOnCharacters()
 		{
-			return m_randomHitPositionOnCharacters;
+			return b_randomHitPositionOnCharacters;
 		}
 
 		public bool GetSmallRandomHitPositionOnBuildings()
 		{
-			return m_smallRandomHitPositionOnBuildings;
+			return b_smallRandomHitPositionOnBuildings;
 		}
 
 		public bool GetHitSpellInheritAffectType()
 		{
-			return m_hitSpellInheritAffectType;
+			return b_hitSpellInheritAffectType;
 		}
 
 		public int GetMaxTravelTime()
 		{
-			return m_maxTravelTime;
+			return i_maxTravelTime;
 		}
 
 		public bool GetUseNormalizeLenghtFix()
 		{
-			return m_useNormalizeLenghtFix;
+			return b_useNormalizeLenghtFix;
 		}
 
 		public int GetStopToTargetTime()
 		{
-			return m_stopToTargetTime;
+			return i_stopToTargetTime;
 		}
 
 		public bool GetSmoothDamage()
 		{
-			return m_smoothDamage;
+			return b_smoothDamage;
 		}
 
 		public int GetPenetratingHitBoxWidth()
 		{
-			return m_penetratingHitBoxWidth;
+			return i_penetratingHitBoxWidth;
 		}
 
 		public int GetMaxHitBuildings()
 		{
-			return m_maxHitBuildings;
+			return i_maxHitBuildings;
 		}
 
 		public int GetMaxHitObjects()
 		{
-			return m_maxHitObjects;
+			return i_maxHitObjects;
 		}
 
 		public bool GetReturningProjectile()
 		{
-			return m_returningProjectile;
+			return b_returningProjectile;
 		}
 
 		public bool HasBunkerTroops()
 		{
-			return m_hasBunkerTroops;
+			return b_hasBunkerTroops;
 		}
 
 		public bool GetHitsGroundAndAir()
 		{
-			return m_hitsGroundAndAir;
+			return b_hitsGroundAndAir;
 		}
 
 		public bool GetPullTarget()
 		{
-			return m_pullTarget;
+			return b_pullTarget;
 		}
 
 		public bool GetScaleDamageByDistance()
 		{
-			return m_scaleDamageByDistance;
+			return b_scaleDamageByDistance;
 		}
 
 		/// <summary>The square of the longest distance to the next target of a bounce.</summary>
 		public int GetMaxBounceDistance()
 		{
-			return m_maxBounceDistance;
+			return i_maxBounceDistance;
 		}
 
 		public int GetRetargetRadius()
 		{
-			return m_retargetRadius;
+			return i_retargetRadius;
 		}
 
 		public int GetRetargetTimer()
 		{
-			return m_retargetTimer;
+			return i_retargetTimer;
 		}
 
 		public int GetDamageFalloffMin(int damageBoostPercent)
 		{
-			if (!m_smoothDamage)
+			if (!b_smoothDamage)
 			{
 				return -1;
 			}
@@ -360,7 +360,7 @@ namespace Supercell.Magic.Logic.Data
 				return 0;
 			}
 
-			int damage = m_hitSpellData.GetDamage(m_hitSpellLevel);
+			int damage = m_hitSpellData.GetDamage(i_hitSpellLevel);
 
 			return damageBoostPercent != 0 ? damage * damageBoostPercent / 100 + damage : damage;
 		}

@@ -8,22 +8,22 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	public class ArrangedWarRequestSentEntry : StreamEntry
 	{
 		private LogicLong m_allianceId;
-		private int m_value104;
-		private int m_value108;
-		private int m_state;
-		private int m_cwSize;
-		private int m_warDuration;
-		private int m_prepDuration;
-		private int m_numberOfAttacks;
-		private string m_allianceName;
-		private string m_responderName;
+		private int i_value104;
+		private int i_value108;
+		private int i_state;
+		private int i_cwSize;
+		private int i_warDuration;
+		private int i_prepDuration;
+		private int i_numberOfAttacks;
+		private string s_allianceName;
+		private string s_responderName;
 		private LogicData m_value168;
 
 		public ArrangedWarRequestSentEntry()
 		{
-			m_state = 1;
-			m_allianceName = string.Empty;
-			m_responderName = string.Empty;
+			i_state = 1;
+			s_allianceName = string.Empty;
+			s_responderName = string.Empty;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -31,15 +31,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Decode(stream);
 
 			m_allianceId = stream.ReadLong();
-			m_value104 = stream.ReadVInt();
-			m_value108 = stream.ReadVInt();
-			m_state = stream.ReadVInt();
-			m_cwSize = stream.ReadVInt();
-			m_warDuration = stream.ReadVInt();
-			m_prepDuration = stream.ReadVInt();
-			m_numberOfAttacks = stream.ReadVInt();
-			m_allianceName = stream.ReadStringReference(900000);
-			m_responderName = stream.ReadStringReference(900000);
+			i_value104 = stream.ReadVInt();
+			i_value108 = stream.ReadVInt();
+			i_state = stream.ReadVInt();
+			i_cwSize = stream.ReadVInt();
+			i_warDuration = stream.ReadVInt();
+			i_prepDuration = stream.ReadVInt();
+			i_numberOfAttacks = stream.ReadVInt();
+			s_allianceName = stream.ReadStringReference(900000);
+			s_responderName = stream.ReadStringReference(900000);
 
 			if (!stream.IsAtEnd())
 			{
@@ -52,15 +52,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Encode(encoder);
 
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteVInt(m_value104);
-			encoder.WriteVInt(m_value108);
-			encoder.WriteVInt(m_state);
-			encoder.WriteVInt(m_cwSize);
-			encoder.WriteVInt(m_warDuration);
-			encoder.WriteVInt(m_prepDuration);
-			encoder.WriteVInt(m_numberOfAttacks);
-			encoder.WriteStringReference(m_allianceName);
-			encoder.WriteStringReference(m_responderName);
+			encoder.WriteVInt(i_value104);
+			encoder.WriteVInt(i_value108);
+			encoder.WriteVInt(i_state);
+			encoder.WriteVInt(i_cwSize);
+			encoder.WriteVInt(i_warDuration);
+			encoder.WriteVInt(i_prepDuration);
+			encoder.WriteVInt(i_numberOfAttacks);
+			encoder.WriteStringReference(s_allianceName);
+			encoder.WriteStringReference(s_responderName);
 			ByteStreamHelper.WriteDataReference(encoder, m_value168);
 		}
 
@@ -69,15 +69,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Destruct();
 
 			m_allianceId = null;
-			m_value104 = 0;
-			m_value108 = 0;
-			m_state = 1;
-			m_cwSize = 0;
-			m_warDuration = 0;
-			m_prepDuration = 0;
-			m_numberOfAttacks = 0;
-			m_allianceName = string.Empty;
-			m_responderName = string.Empty;
+			i_value104 = 0;
+			i_value108 = 0;
+			i_state = 1;
+			i_cwSize = 0;
+			i_warDuration = 0;
+			i_prepDuration = 0;
+			i_numberOfAttacks = 0;
+			s_allianceName = string.Empty;
+			s_responderName = string.Empty;
 			m_value168 = null;
 		}
 
@@ -88,64 +88,64 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void SetAllianceId(LogicLong value) => m_allianceId = value;
 
-		public void SetValue104(int value) => m_value104 = value;
+		public void SetValue104(int value) => i_value104 = value;
 
-		public void SetValue108(int value) => m_value108 = value;
+		public void SetValue108(int value) => i_value108 = value;
 
 		public int GetState()
 		{
-			return m_state;
+			return i_state;
 		}
 
 		public void SetState(int value)
 		{
-			m_state = value;
+			i_state = value;
 		}
 
 		public int GetCwSize()
 		{
-			return m_cwSize;
+			return i_cwSize;
 		}
 
-		public void SetCwSize(int value) => m_cwSize = value;
+		public void SetCwSize(int value) => i_cwSize = value;
 
 		public int GetWarDuration()
 		{
-			return m_warDuration;
+			return i_warDuration;
 		}
 
-		public void SetWarDuration(int value) => m_warDuration = value;
+		public void SetWarDuration(int value) => i_warDuration = value;
 
 		public int GetPrepDuration()
 		{
-			return m_prepDuration;
+			return i_prepDuration;
 		}
 
-		public void SetPrepDuration(int value) => m_prepDuration = value;
+		public void SetPrepDuration(int value) => i_prepDuration = value;
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
-		public void SetAllianceName(string value) => m_allianceName = value;
+		public void SetAllianceName(string value) => s_allianceName = value;
 
 		public string GetResponderName()
 		{
-			return m_responderName;
+			return s_responderName;
 		}
 
 		public void SetResponderName(string value)
 		{
-			m_responderName = value;
+			s_responderName = value;
 		}
 
 		public int GetNumberOfAttacks()
 		{
-			return m_numberOfAttacks != 0 ? m_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
+			return i_numberOfAttacks != 0 ? i_numberOfAttacks : LogicDataTables.GetGlobals().GetAllianceWarNumAttacks();
 		}
 
-		public void SetNumberOfAttacks(int value) => m_numberOfAttacks = value;
+		public void SetNumberOfAttacks(int value) => i_numberOfAttacks = value;
 
 		public void SetValue168(LogicData value) => m_value168 = value;
 

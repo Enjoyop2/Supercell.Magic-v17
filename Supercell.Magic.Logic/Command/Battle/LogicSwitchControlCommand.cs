@@ -11,20 +11,20 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player takes over a hero, or gives it back.</summary>
 	public sealed class LogicSwitchControlCommand : LogicCommand
 	{
-		private int m_globalID;
+		private int i_globalID;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_globalID = stream.ReadVInt();
+			i_globalID = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_globalID);
+			encoder.WriteVInt(i_globalID);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			LogicGameObjectManager gameObjectManager = level.GetGameObjectManager();
 
-			if (m_globalID == 0)
+			if (i_globalID == 0)
 			{
 				LogicCharacter hero = gameObjectManager.GetValue848();
 
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return 0;
 			}
 
-			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(m_globalID);
+			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(i_globalID);
 
 			if (gameObject == null)
 			{
@@ -91,7 +91,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_globalID", new LogicJSONNumber(m_globalID));
+			jsonObject.Put("m_globalID", new LogicJSONNumber(i_globalID));
 			jsonObject.Put("base", base.GetJSONForReplay());
 
 			return jsonObject;
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 			}
 
 			base.LoadFromJSON(baseObject);
-			m_globalID = LogicJSONHelper.GetInt(jsonRoot, "m_globalID", 0);
+			i_globalID = LogicJSONHelper.GetInt(jsonRoot, "m_globalID", 0);
 		}
 	}
 }

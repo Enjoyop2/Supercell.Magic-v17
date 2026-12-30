@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetCurrentVillageCommand : LogicCommand
 	{
-		private int m_villageType;
+		private int i_villageType;
 
 		public LogicSetCurrentVillageCommand()
 		{
@@ -15,20 +15,20 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicSetCurrentVillageCommand(int villageType)
 		{
-			m_villageType = villageType;
+			i_villageType = villageType;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicSetCurrentVillageCommand::decode (0x1008ea774)
 			base.Decode(stream);
-			m_villageType = stream.ReadVInt();
+			i_villageType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_villageType);
+			encoder.WriteVInt(i_villageType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -43,11 +43,11 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_villageType >= 0)
+			if (i_villageType >= 0)
 			{
-				if (m_villageType <= 1)
+				if (i_villageType <= 1)
 				{
-					if (m_villageType != level.GetVillageType())
+					if (i_villageType != level.GetVillageType())
 					{
 						if (level.GetGameObjectManagerAt(1).GetTownHall() == null)
 						{
@@ -68,7 +68,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int ChangeVillage(LogicLevel level, bool force)
 		{
-			if (m_villageType != 0 && !force)
+			if (i_villageType != 0 && !force)
 			{
 				LogicVillageObject ship = level.GetGameObjectManagerAt(0).GetShipyard();
 
@@ -80,8 +80,8 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (level.GetGameObjectManagerAt(1).GetTownHall() != null)
 			{
-				level.SetCurrentStage(m_villageType == 1 ? level.GetValue944() : 0);
-				level.SetCurrentVillageType(m_villageType);
+				level.SetCurrentStage(i_villageType == 1 ? level.GetValue944() : 0);
+				level.SetCurrentVillageType(i_villageType);
 				level.SaveCurrentVillageType();
 				level.GetGameObjectManager().RespawnObstacles();
 			}

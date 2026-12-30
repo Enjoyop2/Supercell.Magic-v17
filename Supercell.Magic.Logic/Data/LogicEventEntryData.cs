@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicEventEntryData : LogicData
 	{
-		private string m_itemSWF;
-		private string m_itemExportName;
-		private string m_upcomingItemExportName;
-		private string m_titleTID;
-		private string m_upcomingTitleTID;
-		private string m_buttonTID;
-		private string m_button2TID;
+		private string s_itemSWF;
+		private string s_itemExportName;
+		private string s_upcomingItemExportName;
+		private string s_titleTID;
+		private string s_upcomingTitleTID;
+		private string s_buttonTID;
+		private string s_button2TID;
 
 		private LogicDeeplinkData m_buttonAction;
 		private LogicDeeplinkData m_button2Action;
 
-		private bool m_loadSWF;
+		private bool b_loadSWF;
 
 		public LogicEventEntryData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -41,49 +41,49 @@ namespace Supercell.Magic.Logic.Data
 				m_button2Action = LogicDeeplinkData.GetDeeplinkDataByName(button2Action);
 			}
 
-			m_itemSWF = GetValue("ItemSWF", 0);
-			m_itemExportName = GetValue("ItemExportName", 0);
-			m_upcomingItemExportName = GetValue("UpcomingItemExportName", 0);
-			m_loadSWF = GetBooleanValue("LoadSWF", 0);
-			m_titleTID = GetValue("TitleTID", 0);
-			m_upcomingTitleTID = GetValue("UpcomingTitleTID", 0);
-			m_buttonTID = GetValue("ButtonTID", 0);
-			m_button2TID = GetValue("Button2TID", 0);
+			s_itemSWF = GetValue("ItemSWF", 0);
+			s_itemExportName = GetValue("ItemExportName", 0);
+			s_upcomingItemExportName = GetValue("UpcomingItemExportName", 0);
+			b_loadSWF = GetBooleanValue("LoadSWF", 0);
+			s_titleTID = GetValue("TitleTID", 0);
+			s_upcomingTitleTID = GetValue("UpcomingTitleTID", 0);
+			s_buttonTID = GetValue("ButtonTID", 0);
+			s_button2TID = GetValue("Button2TID", 0);
 		}
 
 		public string GetItemSWF()
 		{
-			return m_itemSWF;
+			return s_itemSWF;
 		}
 
 		public string GetItemExportName()
 		{
-			return m_itemExportName;
+			return s_itemExportName;
 		}
 
 		public string GetUpcomingItemExportName()
 		{
-			return m_upcomingItemExportName;
+			return s_upcomingItemExportName;
 		}
 
 		public bool IsLoadSWF()
 		{
-			return m_loadSWF;
+			return b_loadSWF;
 		}
 
 		public string GetTitleTID()
 		{
-			return m_titleTID;
+			return s_titleTID;
 		}
 
 		public string GetUpcomingTitleTID()
 		{
-			return m_upcomingTitleTID;
+			return s_upcomingTitleTID;
 		}
 
 		public string GetButtonTID()
 		{
-			return m_buttonTID;
+			return s_buttonTID;
 		}
 
 		public LogicDeeplinkData GetButtonAction()
@@ -108,7 +108,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetButton2TID()
 		{
-			return m_button2TID;
+			return s_button2TID;
 		}
 
 		public LogicDeeplinkData GetButton2Action()

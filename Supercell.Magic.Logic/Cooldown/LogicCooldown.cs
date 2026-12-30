@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Cooldown
 {
 	public class LogicCooldown
 	{
-		private int m_targetGlobalId;
-		private int m_cooldownTime;
+		private int i_targetGlobalId;
+		private int i_cooldownTime;
 
 		public LogicCooldown()
 		{
@@ -17,21 +17,21 @@ namespace Supercell.Magic.Logic.Cooldown
 
 		public LogicCooldown(int targetGlobalId, int cooldownSecs)
 		{
-			m_targetGlobalId = targetGlobalId;
-			m_cooldownTime = LogicTime.GetCooldownSecondsInTicks(cooldownSecs);
+			i_targetGlobalId = targetGlobalId;
+			i_cooldownTime = LogicTime.GetCooldownSecondsInTicks(cooldownSecs);
 		}
 
 		public void Tick()
 		{
-			if (m_cooldownTime > 0)
+			if (i_cooldownTime > 0)
 			{
-				--m_cooldownTime;
+				--i_cooldownTime;
 			}
 		}
 
 		public void FastForwardTime(int secs)
 		{
-			m_cooldownTime = LogicMath.Max(m_cooldownTime - LogicTime.GetCooldownSecondsInTicks(secs), 0);
+			i_cooldownTime = LogicMath.Max(i_cooldownTime - LogicTime.GetCooldownSecondsInTicks(secs), 0);
 		}
 
 		public void Load(LogicJSONObject jsonObject)
@@ -51,29 +51,29 @@ namespace Supercell.Magic.Logic.Cooldown
 				return;
 			}
 
-			m_cooldownTime = cooldownNumber.GetIntValue();
-			m_targetGlobalId = targetNumber.GetIntValue();
+			i_cooldownTime = cooldownNumber.GetIntValue();
+			i_targetGlobalId = targetNumber.GetIntValue();
 		}
 
 		public void Save(LogicJSONObject jsonObject)
 		{
-			jsonObject.Put("cooldown", new LogicJSONNumber(m_cooldownTime));
-			jsonObject.Put("target", new LogicJSONNumber(m_targetGlobalId));
+			jsonObject.Put("cooldown", new LogicJSONNumber(i_cooldownTime));
+			jsonObject.Put("target", new LogicJSONNumber(i_targetGlobalId));
 		}
 
 		public int GetCooldownSeconds()
 		{
-			return LogicTime.GetCooldownTicksInSeconds(m_cooldownTime);
+			return LogicTime.GetCooldownTicksInSeconds(i_cooldownTime);
 		}
 
 		public int GetTargetGlobalId()
 		{
-			return m_targetGlobalId;
+			return i_targetGlobalId;
 		}
 
 		public void ExtendTime(int secs)
 		{
-			m_cooldownTime += LogicTime.GetCooldownSecondsInTicks(secs);
+			i_cooldownTime += LogicTime.GetCooldownSecondsInTicks(secs);
 		}
 	}
 }

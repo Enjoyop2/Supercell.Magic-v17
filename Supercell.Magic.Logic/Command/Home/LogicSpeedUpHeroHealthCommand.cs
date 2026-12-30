@@ -10,9 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpHeroHealthCommand : LogicCommand
 	{
-		private int m_villageType;
+		private int i_villageType;
 		private LogicHeroData m_heroData;
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicSpeedUpHeroHealthCommand()
 		{
@@ -22,17 +22,17 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_villageType = stream.ReadVInt();
+			i_villageType = stream.ReadVInt();
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_villageType);
+			encoder.WriteVInt(i_villageType);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -59,8 +59,8 @@ namespace Supercell.Magic.Logic.Command.Home
 				return LogicGamePlayUtil.SpeedUpHealth(heroTavern, m_heroData) ? 0 : -6;
 			}
 
-			LogicGameObjectManager gameObjectManager = (uint)m_villageType <= 1 ? level.GetGameObjectManagerAt(m_villageType) : level.GetGameObjectManager();
-			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(m_gameObjectId);
+			LogicGameObjectManager gameObjectManager = (uint)i_villageType <= 1 ? level.GetGameObjectManagerAt(i_villageType) : level.GetGameObjectManager();
+			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{

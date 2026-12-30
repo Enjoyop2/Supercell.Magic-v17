@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicApplyUnitPresetCommand : LogicCommand
 	{
-		private int m_presetId;
-		private bool m_value16;
+		private int i_presetId;
+		private bool b_value16;
 
 		public LogicApplyUnitPresetCommand()
 		{
@@ -20,15 +20,15 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_presetId = stream.ReadByte();
-			m_value16 = stream.ReadBoolean();
+			i_presetId = stream.ReadByte();
+			b_value16 = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteByte((byte)m_presetId);
-			encoder.WriteBoolean(m_value16);
+			encoder.WriteByte((byte)i_presetId);
+			encoder.WriteBoolean(b_value16);
 			base.Encode(encoder);
 		}
 
@@ -53,13 +53,13 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			// Ids are one above the saved army they name, so Game.i64 never trains the seventh army here.
-			if (m_presetId > 6)
+			if (i_presetId > 6)
 			{
 				return -3;
 			}
 
 			// 0 is the army of the last attack.
-			LogicArrayList<LogicDataSlot> slots = m_presetId == 0 ? level.GetHomeOwnerAvatar().GetPresetUnitList(0) : level.GetArmyPreset(m_presetId - 1);
+			LogicArrayList<LogicDataSlot> slots = i_presetId == 0 ? level.GetHomeOwnerAvatar().GetPresetUnitList(0) : level.GetArmyPreset(i_presetId - 1);
 
 			if (!IsCapacityAvailable(slots, level))
 			{
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			return 0;
 		}
 
-		/// <summary>The whole army has to fit the queues, or with m_value16 at least one of its units.</summary>
+		/// <summary>The whole army has to fit the queues, or with b_value16 at least one of its units.</summary>
 		private bool IsCapacityAvailable(LogicArrayList<LogicDataSlot> slots, LogicLevel level)
 		{
 			for (int type = 0; type <= LogicCombatItemData.COMBAT_ITEM_TYPE_PET; type++)
@@ -93,25 +93,25 @@ namespace Supercell.Magic.Logic.Command.Home
 					{
 						requiredCapacity += data.GetHousingSpace() * slots[i].GetCount();
 
-						if (m_value16 && data.GetHousingSpace() <= availableCapacity)
+						if (b_value16 && data.GetHousingSpace() <= availableCapacity)
 						{
 							return true;
 						}
 					}
 				}
 
-				if (!m_value16 && requiredCapacity > availableCapacity)
+				if (!b_value16 && requiredCapacity > availableCapacity)
 				{
 					return false;
 				}
 			}
 
-			return !m_value16;
+			return !b_value16;
 		}
 
 		private void ApplyPreset(LogicArrayList<LogicDataSlot> slots, LogicLevel level)
 		{
-			if (m_value16 || m_presetId == 0)
+			if (b_value16 || i_presetId == 0)
 			{
 				slots = Sort(slots);
 			}
@@ -128,7 +128,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				int count = slots[i].GetCount();
 
-				if (m_value16)
+				if (b_value16)
 				{
 					count = LogicMath.Min(count, production.GetAvailableTrainingCapacity() / data.GetHousingSpace());
 				}
@@ -161,7 +161,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private bool IsTrainedBefore(LogicCombatItemData data, LogicCombatItemData other)
 		{
-			if (m_value16 && data.GetHousingSpace() != other.GetHousingSpace())
+			if (b_value16 && data.GetHousingSpace() != other.GetHousingSpace())
 			{
 				return data.GetHousingSpace() > other.GetHousingSpace();
 			}

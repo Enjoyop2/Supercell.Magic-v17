@@ -23,14 +23,14 @@ namespace Supercell.Magic.Logic.Manager
 		public const int BANK_MULTIPLIER_VARIABLE = 139;
 		private const int TASK_REQUIREMENT_VARIABLE = 144;
 
-		private int m_currentStreakTier;
-		private int m_lastTierChangeAttackTimestamp;
-		private int m_nextResetTime;
-		private bool m_streakBroken;
-		private int m_streakStartTime;
-		private int m_tierUnlockOffset;
-		private int m_streakStateTransition;
-		private int m_nextUnlockTime;
+		private int i_currentStreakTier;
+		private int i_lastTierChangeAttackTimestamp;
+		private int i_nextResetTime;
+		private bool b_streakBroken;
+		private int i_streakStartTime;
+		private int i_tierUnlockOffset;
+		private int i_streakStateTransition;
+		private int i_nextUnlockTime;
 		private int m_streakTaskUnlockSeen = -1;
 
 		private readonly LogicArrayList<int> m_streakTiersRushed = new LogicArrayList<int>();
@@ -67,7 +67,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetCurrentStreakTier()
 		{
-			return m_currentStreakTier;
+			return i_currentStreakTier;
 		}
 
 		protected override bool IsActiveForPlayer(LogicCalendarEvent calendarEvent)
@@ -80,23 +80,23 @@ namespace Supercell.Magic.Logic.Manager
 			base.StartEvent(calendarEvent);
 			ResetEventProgress();
 			m_claimedLeagueBonus.Clear();
-			m_nextUnlockTime = calendarEvent.GetEndTime();
+			i_nextUnlockTime = calendarEvent.GetEndTime();
 		}
 
 		protected override void EndEvent()
 		{
 			base.EndEvent();
 			ResetEventProgress();
-			m_nextUnlockTime = 0;
+			i_nextUnlockTime = 0;
 		}
 
 		private void ResetEventProgress()
 		{
-			m_currentStreakTier = 0;
-			m_lastTierChangeAttackTimestamp = 0;
-			m_nextResetTime = 0;
-			m_streakBroken = false;
-			m_streakStartTime = 0;
+			i_currentStreakTier = 0;
+			i_lastTierChangeAttackTimestamp = 0;
+			i_nextResetTime = 0;
+			b_streakBroken = false;
+			i_streakStartTime = 0;
 			m_streakTiersRushed.Clear();
 			m_avatar.SetVariableById(LogicStreakEventManager.LEAGUE_BONUS_VARIABLE, 0);
 			m_avatar.SetVariableById(LogicStreakEventManager.TASK_REQUIREMENT_VARIABLE, -1);
@@ -117,11 +117,11 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			// The attack screen shows the destruction that the next tier needs.
-			m_avatar.SetVariableById(LogicStreakEventManager.TASK_REQUIREMENT_VARIABLE, !m_streakBroken && IsNextTierOpen(GetCurrentTime())
-											  ? GetStreakEvent().GetStreakTierParameters()[m_currentStreakTier]
+			m_avatar.SetVariableById(LogicStreakEventManager.TASK_REQUIREMENT_VARIABLE, !b_streakBroken && IsNextTierOpen(GetCurrentTime())
+											  ? GetStreakEvent().GetStreakTierParameters()[i_currentStreakTier]
 											  : -1);
 
-			if (!m_streakBroken)
+			if (!b_streakBroken)
 			{
 				UpdateEvent();
 			}
@@ -129,10 +129,10 @@ namespace Supercell.Magic.Logic.Manager
 
 		protected override void UpdateEvent()
 		{
-			if (m_nextResetTime < GetCurrentTime() && m_currentStreakTier >= 1)
+			if (i_nextResetTime < GetCurrentTime() && i_currentStreakTier >= 1)
 			{
-				m_streakBroken = true;
-				m_streakStateTransition = LogicStreakEventManager.TRANSITION_BROKEN;
+				b_streakBroken = true;
+				i_streakStateTransition = LogicStreakEventManager.TRANSITION_BROKEN;
 				ResetPerks();
 			}
 			else
@@ -154,14 +154,14 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>The last tier has no attack of its own: the ones before it lead there.</summary>
 		private bool IsNextTierOpen(int timestamp)
 		{
-			if (m_currentStreakTier >= GetFreeRewards().Size() || m_currentStreakTier >= GetStreakEvent().GetStreakTierParameters().Size() - 1 ||
-				m_streakStartTime > timestamp || m_event.GetEndTime() < timestamp || m_lastTierChangeAttackTimestamp >= timestamp)
+			if (i_currentStreakTier >= GetFreeRewards().Size() || i_currentStreakTier >= GetStreakEvent().GetStreakTierParameters().Size() - 1 ||
+				i_streakStartTime > timestamp || m_event.GetEndTime() < timestamp || i_lastTierChangeAttackTimestamp >= timestamp)
 			{
 				return false;
 			}
 
-			return m_currentStreakTier < 1 ||
-				   (m_nextUnlockTime <= timestamp || m_streakTiersRushed.IndexOf(m_currentStreakTier) != -1) && m_nextResetTime >= timestamp;
+			return i_currentStreakTier < 1 ||
+				   (i_nextUnlockTime <= timestamp || m_streakTiersRushed.IndexOf(i_currentStreakTier) != -1) && i_nextResetTime >= timestamp;
 		}
 
 		/// <summary>The best attack since the last tier moves the streak on, when it was good enough and not too early.</summary>
@@ -174,12 +174,12 @@ namespace Supercell.Magic.Logic.Manager
 
 			int attackTime = (int)(m_avatar.GetBestHvAttackTimestamp() / 1000);
 
-			if (!IsNextTierOpen(attackTime) || GetStreakEvent().GetStreakTierParameters()[m_currentStreakTier] > m_avatar.GetBestHvAttackDestructionPercentage())
+			if (!IsNextTierOpen(attackTime) || GetStreakEvent().GetStreakTierParameters()[i_currentStreakTier] > m_avatar.GetBestHvAttackDestructionPercentage())
 			{
 				return false;
 			}
 
-			m_lastTierChangeAttackTimestamp = attackTime;
+			i_lastTierChangeAttackTimestamp = attackTime;
 			AdvanceStreak();
 
 			return true;
@@ -190,7 +190,7 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			AdvanceStreak();
 			int bestAttack = m_level.GetPlayerAvatar().GetBestHvAttackDestructionPercentage();
-			m_level.GetGameListener()?.HudPrint($"Current tier: {m_currentStreakTier}, Best atk %{bestAttack}", false);
+			m_level.GetGameListener()?.HudPrint($"Current tier: {i_currentStreakTier}, Best atk %{bestAttack}", false);
 		}
 
 		private void AdvanceStreak()
@@ -200,37 +200,37 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (m_currentStreakTier == 0)
+			if (i_currentStreakTier == 0)
 			{
-				m_streakStartTime = GetCurrentTime();
+				i_streakStartTime = GetCurrentTime();
 			}
 
-			m_currentStreakTier += 1;
+			i_currentStreakTier += 1;
 			SetResetTime();
-			m_avatar.GetChangeListener()?.Slot976(m_event.GetId(), m_event.GetVariantId(), 1, m_currentStreakTier, 0, 0);
+			m_avatar.GetChangeListener()?.Slot976(m_event.GetId(), m_event.GetVariantId(), 1, i_currentStreakTier, 0, 0);
 			m_level.GetGameListener()?.ShowStreakProgressNotification();
-			m_streakStateTransition = LogicStreakEventManager.TRANSITION_ADVANCED;
+			i_streakStateTransition = LogicStreakEventManager.TRANSITION_ADVANCED;
 		}
 
 		/// <summary>Each tier belongs to one cycle after the start. The next tier opens a cycle before the streak breaks.</summary>
 		private void SetResetTime()
 		{
-			if (m_currentStreakTier == 0)
+			if (i_currentStreakTier == 0)
 			{
 				return;
 			}
 
 			int cycleDuration = GetCycleDuration();
 
-			m_nextResetTime = m_currentStreakTier >= GetFreeRewards().Size()
+			i_nextResetTime = i_currentStreakTier >= GetFreeRewards().Size()
 				? m_event.GetEndTime()
-				: m_streakStartTime + cycleDuration * (m_currentStreakTier + 1);
+				: i_streakStartTime + cycleDuration * (i_currentStreakTier + 1);
 			m_avatar.GetChangeListener()?.Slot208();
 			m_avatar.ResetBestHvAttack();
-			m_lastTierChangeAttackTimestamp = 0;
+			i_lastTierChangeAttackTimestamp = 0;
 			int currentTime = GetCurrentTime();
-			m_nextUnlockTime = LogicMath.Min(currentTime + cycleDuration, m_nextResetTime - cycleDuration);
-			m_avatar.GetChangeListener()?.Slot216(1000L * (m_nextUnlockTime - currentTime));
+			i_nextUnlockTime = LogicMath.Min(currentTime + cycleDuration, i_nextResetTime - cycleDuration);
+			m_avatar.GetChangeListener()?.Slot216(1000L * (i_nextUnlockTime - currentTime));
 		}
 
 		private int GetCycleDuration()
@@ -240,7 +240,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetTimeToUnlockSeconds()
 		{
-			return m_currentStreakTier == 0 || m_streakTiersRushed.IndexOf(m_currentStreakTier) != -1 ? 0 : m_nextUnlockTime - GetCurrentTime();
+			return i_currentStreakTier == 0 || m_streakTiersRushed.IndexOf(i_currentStreakTier) != -1 ? 0 : i_nextUnlockTime - GetCurrentTime();
 		}
 
 		public int GetRushGemCost()
@@ -251,22 +251,22 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>Opens the next tier before its cycle starts.</summary>
 		public void RushStreak()
 		{
-			if (m_currentStreakTier != 0 && m_currentStreakTier > (GetCurrentTime() - m_streakStartTime) / GetCycleDuration())
+			if (i_currentStreakTier != 0 && i_currentStreakTier > (GetCurrentTime() - i_streakStartTime) / GetCycleDuration())
 			{
-				m_streakTiersRushed.Add(m_currentStreakTier);
+				m_streakTiersRushed.Add(i_currentStreakTier);
 				SetResetTime();
 			}
 		}
 
 		public int GetContinueStreakGemCost()
 		{
-			return m_currentStreakTier * GetStreakEvent().GetContinueStreakGemCostPerCycle();
+			return i_currentStreakTier * GetStreakEvent().GetContinueStreakGemCostPerCycle();
 		}
 
 		/// <param name="continueStreak">Keeps the tier, as if the streak had started in time for it.</param>
 		public void StreakBreakSeen(bool continueStreak)
 		{
-			m_streakBroken = false;
+			b_streakBroken = false;
 
 			if (!continueStreak)
 			{
@@ -275,7 +275,7 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			m_streakTiersRushed.Clear();
-			m_streakStartTime = GetCurrentTime() - GetCycleDuration() * m_currentStreakTier;
+			i_streakStartTime = GetCurrentTime() - GetCycleDuration() * i_currentStreakTier;
 			SetResetTime();
 			EnableBoosts();
 		}
@@ -285,18 +285,18 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			ResetStreak();
 			int bestAttack = m_avatar.GetBestHvAttackDestructionPercentage();
-			m_level.GetGameListener()?.HudPrint($"Current tier: {m_currentStreakTier}, Best atk %{bestAttack}", false);
+			m_level.GetGameListener()?.HudPrint($"Current tier: {i_currentStreakTier}, Best atk %{bestAttack}", false);
 		}
 
 		private void ResetStreak()
 		{
 			if (m_event != null)
-				m_avatar.GetChangeListener()?.Slot976(m_event.GetId(), m_event.GetVariantId(), -m_currentStreakTier, 0, 1, 0);
+				m_avatar.GetChangeListener()?.Slot976(m_event.GetId(), m_event.GetVariantId(), -i_currentStreakTier, 0, 1, 0);
 
-			m_currentStreakTier = 0;
+			i_currentStreakTier = 0;
 			ResetPerks();
-			m_lastTierChangeAttackTimestamp = 0;
-			m_streakStartTime = GetCurrentTime();
+			i_lastTierChangeAttackTimestamp = 0;
+			i_streakStartTime = GetCurrentTime();
 			m_streakTiersRushed.Clear();
 			m_claimedLeagueBonus.Clear();
 			SetResetTime();
@@ -316,17 +316,17 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void TransitionSeen()
 		{
-			m_streakStateTransition = 0;
+			i_streakStateTransition = 0;
 
 			if (GetTimeToUnlockSeconds() <= 0)
 			{
-				m_streakTaskUnlockSeen = m_currentStreakTier;
+				m_streakTaskUnlockSeen = i_currentStreakTier;
 			}
 		}
 
 		public override bool HasUnlockedReward(int index, bool premium)
 		{
-			return (!premium || m_premiumPurchased) && m_currentStreakTier > index;
+			return (!premium || m_premiumPurchased) && i_currentStreakTier > index;
 		}
 
 		public override bool HasClaimedReward(int index, bool premium)
@@ -341,12 +341,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool ClaimLeagueBoostForTier(int tier)
 		{
-			if (!IsEventActive() || m_currentStreakTier <= tier || m_claimedLeagueBonus.IndexOf(tier) != -1)
+			if (!IsEventActive() || i_currentStreakTier <= tier || m_claimedLeagueBonus.IndexOf(tier) != -1)
 			{
 				return false;
 			}
 
-			if (!m_streakBroken)
+			if (!b_streakBroken)
 			{
 				m_avatar.SetVariableById(LogicStreakEventManager.LEAGUE_BONUS_VARIABLE, m_avatar.GetVariableById(LogicStreakEventManager.LEAGUE_BONUS_VARIABLE) +
 																							 GetStreakEvent().GetStreakTierLeagueBonusMultiplier(tier));
@@ -381,27 +381,27 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			base.Load(jsonObject);
 
-			m_currentStreakTier = LogicJSONHelper.GetInt(jsonObject, "m_currentStreakTier", 0);
-			m_lastTierChangeAttackTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_lastTierChangeAttackTimestamp", 0);
-			m_nextResetTime = LogicJSONHelper.GetInt(jsonObject, "m_nextResetTime", 0);
-			m_streakBroken = LogicJSONHelper.GetBool(jsonObject, "m_streakBroken");
-			m_streakStartTime = LogicJSONHelper.GetInt(jsonObject, "m_streakStartTime", 0);
-			m_tierUnlockOffset = LogicJSONHelper.GetInt(jsonObject, "m_tierUnlockOffset", 0);
+			i_currentStreakTier = LogicJSONHelper.GetInt(jsonObject, "m_currentStreakTier", 0);
+			i_lastTierChangeAttackTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_lastTierChangeAttackTimestamp", 0);
+			i_nextResetTime = LogicJSONHelper.GetInt(jsonObject, "m_nextResetTime", 0);
+			b_streakBroken = LogicJSONHelper.GetBool(jsonObject, "m_streakBroken");
+			i_streakStartTime = LogicJSONHelper.GetInt(jsonObject, "m_streakStartTime", 0);
+			i_tierUnlockOffset = LogicJSONHelper.GetInt(jsonObject, "m_tierUnlockOffset", 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_streakTiersRushed"), m_streakTiersRushed, 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_claimedLeagueBonus"), m_claimedLeagueBonus, 0);
-			m_streakStateTransition = LogicJSONHelper.GetInt(jsonObject, "m_streakStateTransition", 0);
-			m_nextUnlockTime = LogicJSONHelper.GetInt(jsonObject, "m_nextUnlockTime", 0);
+			i_streakStateTransition = LogicJSONHelper.GetInt(jsonObject, "m_streakStateTransition", 0);
+			i_nextUnlockTime = LogicJSONHelper.GetInt(jsonObject, "m_nextUnlockTime", 0);
 			m_streakTaskUnlockSeen = LogicJSONHelper.GetInt(jsonObject, "m_streakTaskUnlockSeen", 0);
 		}
 
 		protected override void SaveCustom(LogicJSONObject jsonObject)
 		{
-			jsonObject.Put("m_currentStreakTier", new LogicJSONNumber(m_currentStreakTier));
-			jsonObject.Put("m_lastTierChangeAttackTimestamp", new LogicJSONNumber(m_lastTierChangeAttackTimestamp));
-			jsonObject.Put("m_nextResetTime", new LogicJSONNumber(m_nextResetTime));
-			jsonObject.Put("m_streakBroken", new LogicJSONBoolean(m_streakBroken));
-			jsonObject.Put("m_streakStartTime", new LogicJSONNumber(m_streakStartTime));
-			jsonObject.Put("m_tierUnlockOffset", new LogicJSONNumber(m_tierUnlockOffset));
+			jsonObject.Put("m_currentStreakTier", new LogicJSONNumber(i_currentStreakTier));
+			jsonObject.Put("m_lastTierChangeAttackTimestamp", new LogicJSONNumber(i_lastTierChangeAttackTimestamp));
+			jsonObject.Put("m_nextResetTime", new LogicJSONNumber(i_nextResetTime));
+			jsonObject.Put("m_streakBroken", new LogicJSONBoolean(b_streakBroken));
+			jsonObject.Put("m_streakStartTime", new LogicJSONNumber(i_streakStartTime));
+			jsonObject.Put("m_tierUnlockOffset", new LogicJSONNumber(i_tierUnlockOffset));
 
 			if (m_streakTiersRushed.Size() > 0)
 			{
@@ -413,8 +413,8 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("m_claimedLeagueBonus", LogicJSONHelper.CreateJSONArray(m_claimedLeagueBonus));
 			}
 
-			jsonObject.Put("m_streakStateTransition", new LogicJSONNumber(m_streakStateTransition));
-			jsonObject.Put("m_nextUnlockTime", new LogicJSONNumber(m_nextUnlockTime));
+			jsonObject.Put("m_streakStateTransition", new LogicJSONNumber(i_streakStateTransition));
+			jsonObject.Put("m_nextUnlockTime", new LogicJSONNumber(i_nextUnlockTime));
 			jsonObject.Put("m_streakTaskUnlockSeen", new LogicJSONNumber(m_streakTaskUnlockSeen));
 
 			base.SaveCustom(jsonObject);

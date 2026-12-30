@@ -5,9 +5,9 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicCapitalReputationData : LogicData
 	{
-		private int m_reputation;
-		private int m_maxEstateLevel;
-		private int m_rewardCurrency;
+		private int i_reputation;
+		private int i_maxEstateLevel;
+		private int i_rewardCurrency;
 
 		public LogicCapitalReputationData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -19,14 +19,14 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_reputation = GetIntegerValue("Reputation", 0);
-			m_maxEstateLevel = GetIntegerValue("MaxEstateLevel", 0);
-			m_rewardCurrency = GetIntegerValue("RewardCurrency", 0);
+			i_reputation = GetIntegerValue("Reputation", 0);
+			i_maxEstateLevel = GetIntegerValue("MaxEstateLevel", 0);
+			i_rewardCurrency = GetIntegerValue("RewardCurrency", 0);
 
 			if (GetInstanceID() >= 1)
 			{
-				int maxEstateLevel = LogicMath.Max(m_maxEstateLevel - 1, LogicDataTables.GetCapitalReputationLevel(GetInstanceID()).m_maxEstateLevel);
-				m_maxEstateLevel = LogicMath.Max(LogicMath.Min(maxEstateLevel, LogicDataTables.GetGlobals().GetCapitalResourceCaps().Length - 1), 0);
+				int maxEstateLevel = LogicMath.Max(i_maxEstateLevel - 1, LogicDataTables.GetCapitalReputationLevel(GetInstanceID()).i_maxEstateLevel);
+				i_maxEstateLevel = LogicMath.Max(LogicMath.Min(maxEstateLevel, LogicDataTables.GetGlobals().GetCapitalResourceCaps().Length - 1), 0);
 			}
 		}
 
@@ -37,17 +37,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetReputation()
 		{
-			return m_reputation;
+			return i_reputation;
 		}
 
 		public int GetMaxEstateLevel()
 		{
-			return m_maxEstateLevel;
+			return i_maxEstateLevel;
 		}
 
 		public int GetRewardCurrency()
 		{
-			return m_rewardCurrency;
+			return i_rewardCurrency;
 		}
 	}
 }

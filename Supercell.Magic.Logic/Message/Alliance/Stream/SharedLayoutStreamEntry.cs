@@ -4,30 +4,30 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class SharedLayoutStreamEntry : StreamEntry
 	{
-		private string m_sharedLayoutCode;
+		private string s_sharedLayoutCode;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_sharedLayoutCode = stream.ReadString(900000);
+			s_sharedLayoutCode = stream.ReadString(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteString(m_sharedLayoutCode);
+			encoder.WriteString(s_sharedLayoutCode);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_sharedLayoutCode = null;
+			s_sharedLayoutCode = null;
 		}
 
 		public string GetSharedLayoutCode()
 		{
-			return m_sharedLayoutCode;
+			return s_sharedLayoutCode;
 		}
 
 		public override bool IsReactable()

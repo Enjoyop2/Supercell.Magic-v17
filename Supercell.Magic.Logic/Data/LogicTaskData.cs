@@ -48,18 +48,18 @@ namespace Supercell.Magic.Logic.Data
 		protected int m_data1;
 		protected int m_data2;
 
-		private string m_set;
-		private string m_group;
-		private int m_score;
-		private int m_durationSeconds;
-		private int m_selectionWeight;
-		private int m_reviveCost;
-		private int m_groupId;
-		private int m_minTownHallLevel;
-		private int m_maxTownHallLevel;
-		private int m_minBuilderHallLevel;
-		private int m_maxBuilderHallLevel;
-		private bool m_disabled;
+		private string s_set;
+		private string s_group;
+		private int i_score;
+		private int i_durationSeconds;
+		private int i_selectionWeight;
+		private int i_reviveCost;
+		private int i_groupId;
+		private int i_minTownHallLevel;
+		private int i_maxTownHallLevel;
+		private int i_minBuilderHallLevel;
+		private int i_maxBuilderHallLevel;
+		private bool b_disabled;
 
 		public LogicTaskData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -108,34 +108,34 @@ namespace Supercell.Magic.Logic.Data
 					break;
 			}
 
-			m_set = GetValue("Set", 0);
-			m_score = GetIntegerValue("Score", 0);
+			s_set = GetValue("Set", 0);
+			i_score = GetIntegerValue("Score", 0);
 			m_quantity = GetIntegerValue("Quantity", 0);
 			m_quantity2 = GetIntegerValue("Quantity2", 0);
-			m_durationSeconds = 60 * GetIntegerValue("DurationMinutes", 0);
-			m_selectionWeight = GetIntegerValue("SelectionWeight", 0);
-			m_reviveCost = GetIntegerValue("ReviveCost", 0);
-			m_disabled = GetBooleanValue("Disabled", 0);
+			i_durationSeconds = 60 * GetIntegerValue("DurationMinutes", 0);
+			i_selectionWeight = GetIntegerValue("SelectionWeight", 0);
+			i_reviveCost = GetIntegerValue("ReviveCost", 0);
+			b_disabled = GetBooleanValue("Disabled", 0);
 			m_data1 = GetDataParamId("Data1");
 			m_data2 = GetDataParamId("Data2");
-			m_group = GetValue("Group", 0);
+			s_group = GetValue("Group", 0);
 
-			if (m_group.Length != 0)
+			if (s_group.Length != 0)
 			{
-				if (!LogicTaskData.m_groupIds.TryGetValue(m_group, out m_groupId))
+				if (!LogicTaskData.m_groupIds.TryGetValue(s_group, out i_groupId))
 				{
-					m_groupId = LogicTaskData.m_nextGroupId++;
-					LogicTaskData.m_groupIds.Add(m_group, m_groupId);
-					LogicTaskData.m_groupTasks.Add(m_groupId, new LogicArrayList<LogicTaskData>());
+					i_groupId = LogicTaskData.m_nextGroupId++;
+					LogicTaskData.m_groupIds.Add(s_group, i_groupId);
+					LogicTaskData.m_groupTasks.Add(i_groupId, new LogicArrayList<LogicTaskData>());
 				}
 
-				LogicTaskData.m_groupTasks[m_groupId].Add(this);
+				LogicTaskData.m_groupTasks[i_groupId].Add(this);
 			}
 
-			m_minTownHallLevel = GetIntegerValue("MinTHLevel", 0) - 1;
-			m_maxTownHallLevel = GetIntegerValue("MaxTHLevel", 0) - 1;
-			m_minBuilderHallLevel = GetIntegerValue("MinBHLevel", 0) - 1;
-			m_maxBuilderHallLevel = GetIntegerValue("MaxBHLevel", 0) - 1;
+			i_minTownHallLevel = GetIntegerValue("MinTHLevel", 0) - 1;
+			i_maxTownHallLevel = GetIntegerValue("MaxTHLevel", 0) - 1;
+			i_minBuilderHallLevel = GetIntegerValue("MinBHLevel", 0) - 1;
+			i_maxBuilderHallLevel = GetIntegerValue("MaxBHLevel", 0) - 1;
 		}
 
 		private int GetDataParamId(string column)
@@ -179,17 +179,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetSet()
 		{
-			return m_set;
+			return s_set;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public int GetDurationSeconds()
 		{
-			return m_durationSeconds;
+			return i_durationSeconds;
 		}
 
 		public int GetQuantity()
@@ -204,7 +204,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetSelectionWeight()
 		{
-			return m_selectionWeight;
+			return i_selectionWeight;
 		}
 
 		/// <returns>The global id of the first parameter, or 0.</returns>
@@ -221,43 +221,43 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetReviveCost()
 		{
-			return m_reviveCost;
+			return i_reviveCost;
 		}
 
 		public bool IsDisabled()
 		{
-			return m_disabled;
+			return b_disabled;
 		}
 
 		/// <returns>0 for a task without a group.</returns>
 		public int GetGroupId()
 		{
-			return m_groupId;
+			return i_groupId;
 		}
 
 		public LogicArrayList<LogicTaskData> GetGroupTasks()
 		{
-			return LogicTaskData.m_groupTasks.TryGetValue(m_groupId, out LogicArrayList<LogicTaskData> tasks) ? tasks : null;
+			return LogicTaskData.m_groupTasks.TryGetValue(i_groupId, out LogicArrayList<LogicTaskData> tasks) ? tasks : null;
 		}
 
 		public int GetMinTownHallLevel()
 		{
-			return m_minTownHallLevel;
+			return i_minTownHallLevel;
 		}
 
 		public int GetMaxTownHallLevel()
 		{
-			return m_maxTownHallLevel;
+			return i_maxTownHallLevel;
 		}
 
 		public int GetMinBuilderHallLevel()
 		{
-			return m_minBuilderHallLevel;
+			return i_minBuilderHallLevel;
 		}
 
 		public int GetMaxBuilderHallLevel()
 		{
-			return m_maxBuilderHallLevel;
+			return i_maxBuilderHallLevel;
 		}
 
 		/// <summary>False for a goal that is read from the state of the home, like the level of a building.</summary>

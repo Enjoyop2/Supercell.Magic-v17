@@ -12,22 +12,22 @@ namespace Supercell.Magic.Logic.Offer
 		private LogicRandomRewardBoxData m_boxData;
 		private string m_poolId = "CommonPool";
 
-		private int m_amount;
-		private int m_source;
-		private int m_calendarEventId;
-		private int m_calendarEventVariantId;
-		private int m_coi;
+		private int i_amount;
+		private int i_source;
+		private int i_calendarEventId;
+		private int i_calendarEventVariantId;
+		private int i_coi;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_calendarEventVariantId = stream.ReadVInt();
-			m_source = stream.ReadVInt();
-			m_coi = stream.ReadVInt();
-			m_calendarEventId = stream.ReadVInt();
+			i_calendarEventVariantId = stream.ReadVInt();
+			i_source = stream.ReadVInt();
+			i_coi = stream.ReadVInt();
+			i_calendarEventId = stream.ReadVInt();
 			m_boxData = (LogicRandomRewardBoxData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RANDOM_REWARD_BOX);
-			m_amount = stream.ReadVInt();
+			i_amount = stream.ReadVInt();
 			m_poolId = stream.ReadStringReference(1024);
 		}
 
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_calendarEventVariantId);
-			encoder.WriteVInt(m_source);
-			encoder.WriteVInt(m_coi);
-			encoder.WriteVInt(m_calendarEventId);
+			encoder.WriteVInt(i_calendarEventVariantId);
+			encoder.WriteVInt(i_source);
+			encoder.WriteVInt(i_coi);
+			encoder.WriteVInt(i_calendarEventId);
 			ByteStreamHelper.WriteDataReference(encoder, m_boxData);
-			encoder.WriteVInt(m_amount);
+			encoder.WriteVInt(i_amount);
 			encoder.WriteStringReference(m_poolId);
 		}
 
@@ -49,11 +49,11 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			jsonObject.Put("poolId", new LogicJSONString(m_poolId));
-			jsonObject.Put("amount", new LogicJSONNumber(m_amount));
-			jsonObject.Put("ceid", new LogicJSONNumber(m_calendarEventId));
-			jsonObject.Put("cevid", new LogicJSONNumber(m_calendarEventVariantId));
-			jsonObject.Put("coi", new LogicJSONNumber(m_coi));
-			jsonObject.Put("source", new LogicJSONNumber(m_source));
+			jsonObject.Put("amount", new LogicJSONNumber(i_amount));
+			jsonObject.Put("ceid", new LogicJSONNumber(i_calendarEventId));
+			jsonObject.Put("cevid", new LogicJSONNumber(i_calendarEventVariantId));
+			jsonObject.Put("coi", new LogicJSONNumber(i_coi));
+			jsonObject.Put("source", new LogicJSONNumber(i_source));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -61,11 +61,11 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_poolId = LogicJSONHelper.GetString(jsonObject, "poolId", "CommonPool", false);
-			m_amount = LogicJSONHelper.GetInt(jsonObject, "amount", 0);
-			m_calendarEventId = LogicJSONHelper.GetInt(jsonObject, "ceid", 0);
-			m_calendarEventVariantId = LogicJSONHelper.GetInt(jsonObject, "cevid", 0);
-			m_coi = LogicJSONHelper.GetInt(jsonObject, "coi", 0);
-			m_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
+			i_amount = LogicJSONHelper.GetInt(jsonObject, "amount", 0);
+			i_calendarEventId = LogicJSONHelper.GetInt(jsonObject, "ceid", 0);
+			i_calendarEventVariantId = LogicJSONHelper.GetInt(jsonObject, "cevid", 0);
+			i_coi = LogicJSONHelper.GetInt(jsonObject, "coi", 0);
+			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
 		public override int GetDeliverableType()
@@ -75,7 +75,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public override bool Deliver(LogicLevel level)
 		{
-			level.GetRewardBoxManager().GiveBox(m_poolId, m_amount, m_calendarEventId, m_calendarEventVariantId, m_coi, m_source);
+			level.GetRewardBoxManager().GiveBox(m_poolId, i_amount, i_calendarEventId, i_calendarEventVariantId, i_coi, i_source);
 			return true;
 		}
 
@@ -91,7 +91,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetAmount()
 		{
-			return m_amount;
+			return i_amount;
 		}
 	}
 }

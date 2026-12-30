@@ -14,9 +14,9 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicResearcherApprentice: the apprentice who speeds up one upgrade of the Laboratory.</summary>
 	public class LogicResearcherApprentice : LogicVillagerApprentice
 	{
-		private int m_targetId;
-		private int m_recurrentTargetId;
-		private int m_totalSavedTime;
+		private int i_targetId;
+		private int i_recurrentTargetId;
+		private int i_totalSavedTime;
 
 		// For each target: when a job began, when it would have ended without the help, and so on.
 		private readonly Dictionary<int, LogicArrayList<int>> m_jobTimestamps = new Dictionary<int, LogicArrayList<int>>();
@@ -32,8 +32,8 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (m_state != LogicVillagerApprentice.STATE_LOCKED)
 			{
-				m_targetId = LogicJSONHelper.GetInt(jsonObject, "targetId", 0);
-				m_recurrentTargetId = LogicJSONHelper.GetInt(jsonObject, "recurrentTargetId", 0);
+				i_targetId = LogicJSONHelper.GetInt(jsonObject, "targetId", 0);
+				i_recurrentTargetId = LogicJSONHelper.GetInt(jsonObject, "recurrentTargetId", 0);
 			}
 
 			LogicJSONArray timestampArray = jsonObject.GetJSONArray("jobTimestamps");
@@ -52,15 +52,15 @@ namespace Supercell.Magic.Logic.Manager
 				m_jobTimestamps[targetId] = timestamps;
 			}
 
-			m_totalSavedTime = LogicJSONHelper.GetInt(jsonObject, "m_totalSavedTime", 0);
+			i_totalSavedTime = LogicJSONHelper.GetInt(jsonObject, "m_totalSavedTime", 0);
 		}
 
 		public override void Save(LogicJSONObject jsonObject, LogicLevel level)
 		{
 			base.Save(jsonObject, level);
 
-			jsonObject.Put("targetId", new LogicJSONNumber(m_targetId));
-			jsonObject.Put("recurrentTargetId", new LogicJSONNumber(m_recurrentTargetId));
+			jsonObject.Put("targetId", new LogicJSONNumber(i_targetId));
+			jsonObject.Put("recurrentTargetId", new LogicJSONNumber(i_recurrentTargetId));
 
 			if (m_jobTimestamps.Count > 0)
 			{
@@ -80,13 +80,13 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("jobTimestamps", timestampArray);
 			}
 
-			jsonObject.Put("m_totalSavedTime", new LogicJSONNumber(m_totalSavedTime));
+			jsonObject.Put("m_totalSavedTime", new LogicJSONNumber(i_totalSavedTime));
 		}
 
 		public override void Tick(LogicLevel level)
 		{
 			// The apprentice rests as soon as there is nothing left to help with.
-			if (m_targetId != 0 && LogicGamePlayUtil.GetWorkTimeRemaining(level, m_targetId, -1) == 0)
+			if (i_targetId != 0 && LogicGamePlayUtil.GetWorkTimeRemaining(level, i_targetId, -1) == 0)
 			{
 				RemoveJob(level, true);
 			}
@@ -102,7 +102,7 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (!IsRecurrentUsage())
 			{
-				m_recurrentTargetId = 0;
+				i_recurrentTargetId = 0;
 			}
 		}
 
@@ -112,7 +112,7 @@ namespace Supercell.Magic.Logic.Manager
 			{
 				StartJobTimer(LogicMath.Max(0, GetJobTimeRemaining(level) - secs), level);
 
-				if (m_targetId != 0)
+				if (i_targetId != 0)
 				{
 					int remainingSeconds = GetJobTimeRemaining(level);
 
@@ -121,7 +121,7 @@ namespace Supercell.Magic.Logic.Manager
 
 					if (remainingSeconds <= 0)
 					{
-						RemoveJob(level, LogicGamePlayUtil.GetWorkTimeRemaining(level, m_targetId, -1) == 0);
+						RemoveJob(level, LogicGamePlayUtil.GetWorkTimeRemaining(level, i_targetId, -1) == 0);
 					}
 				}
 			}
@@ -130,8 +130,8 @@ namespace Supercell.Magic.Logic.Manager
 		public void StartJob(LogicLevel level, int secs, int targetId)
 		{
 			StartJobTimer(secs, level);
-			m_targetId = targetId;
-			m_recurrentTargetId = targetId;
+			i_targetId = targetId;
+			i_recurrentTargetId = targetId;
 			UpdateJobTimestamp(level.GetGameMode().GetCurrentTime());
 			m_state = LogicVillagerApprentice.STATE_WORKING;
 		}
@@ -145,14 +145,14 @@ namespace Supercell.Magic.Logic.Manager
 				m_state = level.GetVillagerApprenticeManager().IsOnCooldown() ? LogicVillagerApprentice.STATE_COOLDOWN : LogicVillagerApprentice.STATE_READY;
 			}
 
-			if (m_targetId != 0)
+			if (i_targetId != 0)
 			{
 				int currentTime = level.GetGameMode().GetCurrentTime();
 
 				if (targetDone)
 				{
-					m_recurrentTargetId = 0;
-					RemoveJobTimestamp(m_targetId, currentTime);
+					i_recurrentTargetId = 0;
+					RemoveJobTimestamp(i_targetId, currentTime);
 				}
 				else
 				{
@@ -160,19 +160,19 @@ namespace Supercell.Magic.Logic.Manager
 					UpdateJobTimestamp(lastTimestamp + m_data.GetBoostMultiplier(m_level) * (currentTime - lastTimestamp));
 				}
 
-				m_targetId = 0;
+				i_targetId = 0;
 			}
 		}
 
 		public override void ProcessRecurrence(LogicLevel level)
 		{
-			if (!IsRecurrentUsage() || m_recurrentTargetId == 0 || LogicGamePlayUtil.GetWorkTimeRemaining(level, m_recurrentTargetId, -1) < 1)
+			if (!IsRecurrentUsage() || i_recurrentTargetId == 0 || LogicGamePlayUtil.GetWorkTimeRemaining(level, i_recurrentTargetId, -1) < 1)
 			{
 				SetRecurrentUsage(false);
 				return;
 			}
 
-			StartJob(level, m_data.GetBoostTimeSeconds(m_level), m_recurrentTargetId);
+			StartJob(level, m_data.GetBoostTimeSeconds(m_level), i_recurrentTargetId);
 			level.GetVillagerApprenticeManager().StartCooldown(LogicDataTables.GetGlobals().GetVillagersCooldownTime());
 		}
 
@@ -187,7 +187,7 @@ namespace Supercell.Magic.Logic.Manager
 
 				for (int i = 0; i < upgradeSlots.Length; i++)
 				{
-					if (upgradeSlots[i]?.GetUnit() != null && upgradeSlots[i].GetUnit().GetGlobalID() == m_targetId)
+					if (upgradeSlots[i]?.GetUnit() != null && upgradeSlots[i].GetUnit().GetGlobalID() == i_targetId)
 					{
 						upgradeSlots[i].GetTimer().AddSpecialFastForwardedSeconds(boostedSeconds);
 					}
@@ -202,7 +202,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool IsAllocatedJob(int targetId)
 		{
-			return m_targetId == targetId;
+			return i_targetId == targetId;
 		}
 
 		/// <summary>Closes the books of all upgrades that ended while the apprentice was not there.</summary>
@@ -222,15 +222,15 @@ namespace Supercell.Magic.Logic.Manager
 
 		private int GetLastTimestamp()
 		{
-			return m_jobTimestamps.TryGetValue(m_targetId, out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
+			return m_jobTimestamps.TryGetValue(i_targetId, out LogicArrayList<int> timestamps) ? timestamps[timestamps.Size() - 1] : 0;
 		}
 
 		private void UpdateJobTimestamp(int timestamp)
 		{
-			if (!m_jobTimestamps.TryGetValue(m_targetId, out LogicArrayList<int> timestamps))
+			if (!m_jobTimestamps.TryGetValue(i_targetId, out LogicArrayList<int> timestamps))
 			{
 				timestamps = new LogicArrayList<int>();
-				m_jobTimestamps.Add(m_targetId, timestamps);
+				m_jobTimestamps.Add(i_targetId, timestamps);
 			}
 
 			timestamps.Add(timestamp);
@@ -243,12 +243,12 @@ namespace Supercell.Magic.Logic.Manager
 			{
 				for (int i = 0; i + 1 < timestamps.Size(); i += 2)
 				{
-					m_totalSavedTime += timestamps[i + 1] - timestamps[i];
+					i_totalSavedTime += timestamps[i + 1] - timestamps[i];
 				}
 
 				if (timestamps.Size() % 2 == 1)
 				{
-					m_totalSavedTime += m_data.GetBoostMultiplier(m_level) * (currentTime - timestamps[timestamps.Size() - 1]);
+					i_totalSavedTime += m_data.GetBoostMultiplier(m_level) * (currentTime - timestamps[timestamps.Size() - 1]);
 				}
 
 				m_jobTimestamps.Remove(targetId);
@@ -258,7 +258,7 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>Moves the beginning of the job that still runs.</summary>
 		private void UpdateLastJobTimestamp(int timestamp)
 		{
-			if (m_jobTimestamps.TryGetValue(m_targetId, out LogicArrayList<int> timestamps) && timestamps.Size() % 2 == 1)
+			if (m_jobTimestamps.TryGetValue(i_targetId, out LogicArrayList<int> timestamps) && timestamps.Size() % 2 == 1)
 			{
 				timestamps[timestamps.Size() - 1] = timestamp;
 			}

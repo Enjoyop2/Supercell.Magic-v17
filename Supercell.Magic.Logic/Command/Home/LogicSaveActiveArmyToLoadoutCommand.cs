@@ -8,14 +8,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSaveActiveArmyToLoadoutCommand : LogicCommand
 	{
 		private string m_name = string.Empty;
-		private int m_loadoutIndex;
+		private int i_loadoutIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
 			m_name = stream.ReadStringReference(64);
-			m_loadoutIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 
 			encoder.WriteStringReference(m_name);
-			encoder.WriteVInt(m_loadoutIndex);
+			encoder.WriteVInt(i_loadoutIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -39,12 +39,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_loadoutIndex < 0)
+			if (i_loadoutIndex < 0)
 			{
 				return -3;
 			}
 
-			if (m_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
+			if (i_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
 			{
 				return -4;
 			}
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -5;
 			}
 
-			level.SetSavedArmyLoadout(activeArmyLoadout, m_loadoutIndex, m_name);
+			level.SetSavedArmyLoadout(activeArmyLoadout, i_loadoutIndex, m_name);
 			return 0;
 		}
 	}

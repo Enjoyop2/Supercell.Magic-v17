@@ -9,10 +9,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>Brings the second stage of the Builder Base that the player attacks.</summary>
 	public sealed class LogicBuilderBaseBattleNextStageCommand : LogicServerCommand
 	{
-		private string m_uncompressedHomeJson;
+		private string s_uncompressedHomeJson;
 
 		private LogicCompressedString m_value32;
-		private int m_stage;
+		private int i_stage;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				m_value32.Decode(stream);
 			}
 
-			m_stage = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteBoolean(m_value32 != null);
 			m_value32?.Encode(encoder);
 
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_stage);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -59,14 +59,14 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (level.GetGameMode().GetValue84() < 0)
 				return -7;
-			if (m_stage < 1)
+			if (i_stage < 1)
 				return -3;
-			if (!level.IsStageUnlocked(1, m_stage))
+			if (!level.IsStageUnlocked(1, i_stage))
 				return -4;
-			if (m_stage != level.GetStage() + 1)
+			if (i_stage != level.GetStage() + 1)
 				return -5;
 
-			string json = m_uncompressedHomeJson ?? m_value32?.Uncompress();
+			string json = s_uncompressedHomeJson ?? m_value32?.Uncompress();
 			LogicJSONObject home = json != null ? LogicJSONParser.ParseObject(json) : null;
 
 			if (home == null)
@@ -78,25 +78,25 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetUncompressedHomeJson(string value)
 		{
-			m_uncompressedHomeJson = value;
+			s_uncompressedHomeJson = value;
 		}
 
 		public override void LoadFromJSON(LogicJSONObject jsonRoot)
 		{
 			base.LoadFromJSON(jsonRoot);
 
-			m_stage = LogicJSONHelper.GetInt(jsonRoot, "s", 0);
+			i_stage = LogicJSONHelper.GetInt(jsonRoot, "s", 0);
 
 			string homeJson = LogicJSONHelper.GetString(jsonRoot, "data");
-			m_uncompressedHomeJson = homeJson.Length != 0 ? homeJson : null;
+			s_uncompressedHomeJson = homeJson.Length != 0 ? homeJson : null;
 		}
 
 		public override LogicJSONObject GetJSONForReplay()
 		{
 			LogicJSONObject jsonObject = base.GetJSONForReplay();
-			jsonObject.Put("s", new LogicJSONNumber(m_stage));
+			jsonObject.Put("s", new LogicJSONNumber(i_stage));
 
-			string homeJson = m_uncompressedHomeJson ?? m_value32?.Uncompress();
+			string homeJson = s_uncompressedHomeJson ?? m_value32?.Uncompress();
 
 			if (homeJson != null)
 			{

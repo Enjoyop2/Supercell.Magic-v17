@@ -11,10 +11,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 29499;
 
 		private AllianceWarHeaderData m_allianceWarHeaderData;
-		private int m_stateChangeTime;
+		private int i_stateChangeTime;
 		private AllianceWarEntry m_ownAllianceWarEntry;
 		private AllianceWarEntry m_opponentAllianceWarEntry;
-		private int m_amountOfAttacks;
+		private int i_amountOfAttacks;
 		private LogicArrayList<WarStreamEntry> m_warStreamEntries;
 		private LogicData m_battleModifierData;
 
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_allianceWarHeaderData = new AllianceWarHeaderData();
 			m_allianceWarHeaderData.Decode(m_stream);
 
-			m_stateChangeTime = m_stream.ReadInt();
+			i_stateChangeTime = m_stream.ReadInt();
 
 			m_ownAllianceWarEntry = new AllianceWarEntry();
 			m_ownAllianceWarEntry.Decode(m_stream);
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 				m_opponentAllianceWarEntry.Decode(m_stream);
 			}
 
-			m_amountOfAttacks = m_stream.ReadVInt();
+			i_amountOfAttacks = m_stream.ReadVInt();
 
 			int count = m_stream.ReadInt();
 
@@ -72,7 +72,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Encode();
 
 			m_allianceWarHeaderData.Encode(m_stream);
-			m_stream.WriteInt(m_stateChangeTime);
+			m_stream.WriteInt(i_stateChangeTime);
 			m_ownAllianceWarEntry.Encode(m_stream);
 
 			if (m_opponentAllianceWarEntry != null)
@@ -85,7 +85,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 				m_stream.WriteBoolean(false);
 			}
 
-			m_stream.WriteVInt(m_amountOfAttacks);
+			m_stream.WriteVInt(i_amountOfAttacks);
 
 			if (m_warStreamEntries != null)
 			{
@@ -120,10 +120,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Destruct();
 
 			m_allianceWarHeaderData = null;
-			m_stateChangeTime = 0;
+			i_stateChangeTime = 0;
 			m_ownAllianceWarEntry = null;
 			m_opponentAllianceWarEntry = null;
-			m_amountOfAttacks = 0;
+			i_amountOfAttacks = 0;
 			m_warStreamEntries = null;
 			m_battleModifierData = null;
 		}
@@ -142,12 +142,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public int GetStateChangeTime()
 		{
-			return m_stateChangeTime;
+			return i_stateChangeTime;
 		}
 
 		public void SetStateChangeTime(int value)
 		{
-			m_stateChangeTime = value;
+			i_stateChangeTime = value;
 		}
 
 		public AllianceWarEntry RemoveOwnAllianceWarEntry()
@@ -176,12 +176,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public int GetAmountOfAttacks()
 		{
-			return m_amountOfAttacks;
+			return i_amountOfAttacks;
 		}
 
 		public void SetAmountOfAttacks(int value)
 		{
-			m_amountOfAttacks = value;
+			i_amountOfAttacks = value;
 		}
 
 		public LogicArrayList<WarStreamEntry> RemoveWarStreamEntries()

@@ -6,8 +6,8 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private static LogicEffectData m_pRecall; // LogicEffectData::sm_pRecall
 
-		private bool m_looping;
-		private bool m_targeted;
+		private bool b_looping;
+		private bool b_targeted;
 
 		public LogicEffectData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -31,18 +31,18 @@ namespace Supercell.Magic.Logic.Data
 			base.CreateReferences();
 
 			// LogicEffectData::createReferences, offsets 341 and 342 (0x100A2A6BC).
-			m_looping = GetBooleanValue("Looping", 0);
-			m_targeted = GetBooleanValue("Targeted", 0);
+			b_looping = GetBooleanValue("Looping", 0);
+			b_targeted = GetBooleanValue("Targeted", 0);
 		}
 
 		public bool GetLooping()
 		{
-			return m_looping;
+			return b_looping;
 		}
 
 		public bool GetTargeted()
 		{
-			return m_targeted;
+			return b_targeted;
 		}
 	}
 }

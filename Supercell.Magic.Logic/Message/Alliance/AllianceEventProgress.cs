@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		private readonly SortedDictionary<long, AllianceEventAvatarContribution> m_value8;
 		private LogicLong m_value48;
-		private int m_value56;
+		private int i_value56;
 
 		public AllianceEventProgress()
 		{
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Decode(ByteStream stream)
 		{
-			m_value56 = stream.ReadVInt();
+			i_value56 = stream.ReadVInt();
 			m_value48 = stream.ReadBoolean() ? stream.ReadLong() : null;
 
 			for (int i = stream.ReadVInt(); i > 0; i--)
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_value56);
+			encoder.WriteVInt(i_value56);
 
 			if (m_value48 != null)
 			{

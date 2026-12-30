@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicMiniLevelUpgradeEntry: what the player paid for a running mini level upgrade.</summary>
 	public class LogicMiniLevelUpgradeEntry
 	{
-		private int m_gameObjectId;
-		private int m_cost;
+		private int i_gameObjectId;
+		private int i_cost;
 		private LogicResourceData m_resourceData;
 
 		public LogicMiniLevelUpgradeEntry()
@@ -18,19 +18,19 @@ namespace Supercell.Magic.Logic.Manager
 
 		public LogicMiniLevelUpgradeEntry(int gameObjectId, LogicResourceData resourceData, int cost)
 		{
-			m_gameObjectId = gameObjectId;
+			i_gameObjectId = gameObjectId;
 			m_resourceData = resourceData;
-			m_cost = cost;
+			i_cost = cost;
 		}
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 
 		public int GetCost()
 		{
-			return m_cost;
+			return i_cost;
 		}
 
 		public LogicResourceData GetResourceData()
@@ -42,8 +42,8 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("g", new LogicJSONNumber(m_gameObjectId));
-			jsonObject.Put("c", new LogicJSONNumber(m_cost));
+			jsonObject.Put("g", new LogicJSONNumber(i_gameObjectId));
+			jsonObject.Put("c", new LogicJSONNumber(i_cost));
 
 			if (m_resourceData != null)
 			{
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_gameObjectId = LogicJSONHelper.GetInt(jsonObject, "g", 0);
-			m_cost = LogicJSONHelper.GetInt(jsonObject, "c", 0);
+			i_gameObjectId = LogicJSONHelper.GetInt(jsonObject, "g", 0);
+			i_cost = LogicJSONHelper.GetInt(jsonObject, "c", 0);
 			m_resourceData = (LogicResourceData)LogicJSONHelper.GetDataFromObject(jsonObject, "r", LogicDataType.RESOURCE, null);
 		}
 	}

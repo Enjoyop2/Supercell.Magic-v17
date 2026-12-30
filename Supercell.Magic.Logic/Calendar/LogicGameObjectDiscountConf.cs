@@ -8,17 +8,17 @@ namespace Supercell.Magic.Logic.Calendar
 	public class LogicGameObjectDiscountConf : LogicDiscountConf
 	{
 		private LogicData m_data;
-		private int m_minUpgradeLevel;
-		private int m_maxUpgradeLevel;
-		private int m_discountPercentageTime;
-		private int m_discountPercentageCost;
+		private int i_minUpgradeLevel;
+		private int i_maxUpgradeLevel;
+		private int i_discountPercentageTime;
+		private int i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_minUpgradeLevel = LogicJSONHelper.GetInt(jsonObject, "minUpgradeLevel", 0);
-			m_maxUpgradeLevel = LogicJSONHelper.GetInt(jsonObject, "maxUpgradeLevel", 0);
-			m_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
-			m_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
+			i_minUpgradeLevel = LogicJSONHelper.GetInt(jsonObject, "minUpgradeLevel", 0);
+			i_maxUpgradeLevel = LogicJSONHelper.GetInt(jsonObject, "maxUpgradeLevel", 0);
+			i_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
+			i_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
 			m_data = LogicJSONHelper.GetLogicData(jsonObject, "type");
 		}
 
@@ -26,10 +26,10 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("minUpgradeLevel", new LogicJSONNumber(m_minUpgradeLevel));
-			jsonObject.Put("maxUpgradeLevel", new LogicJSONNumber(m_maxUpgradeLevel));
-			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(m_discountPercentageTime));
-			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(m_discountPercentageCost));
+			jsonObject.Put("minUpgradeLevel", new LogicJSONNumber(i_minUpgradeLevel));
+			jsonObject.Put("maxUpgradeLevel", new LogicJSONNumber(i_maxUpgradeLevel));
+			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(i_discountPercentageTime));
+			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(i_discountPercentageCost));
 			LogicJSONHelper.SetLogicData(jsonObject, "type", m_data);
 
 			return jsonObject;
@@ -42,22 +42,22 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetMinUpgradeLevel()
 		{
-			return m_minUpgradeLevel;
+			return i_minUpgradeLevel;
 		}
 
 		public int GetMaxUpgradeLevel()
 		{
-			return m_maxUpgradeLevel;
+			return i_maxUpgradeLevel;
 		}
 
 		public override int GetDiscountPercentageTime()
 		{
-			return m_discountPercentageTime;
+			return i_discountPercentageTime;
 		}
 
 		public override int GetDiscountPercentageCost()
 		{
-			return m_discountPercentageCost;
+			return i_discountPercentageCost;
 		}
 	}
 }

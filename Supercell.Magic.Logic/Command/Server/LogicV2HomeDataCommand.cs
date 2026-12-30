@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	public class LogicV2HomeDataCommand : LogicServerCommand
 	{
 		private byte[] m_compressedHomeJSON;
-		private int m_stage;
+		private int i_stage;
 
 		public override void Destruct()
 		{
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				m_compressedHomeJSON = stream.ReadBytes(stream.ReadBytesLength(), 900000);
 			}
 
-			m_stage = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -43,24 +43,24 @@ namespace Supercell.Magic.Logic.Command.Server
 				encoder.WriteBytes(m_compressedHomeJSON, m_compressedHomeJSON.Length);
 			}
 
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_stage);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_stage < 0)
+			if (i_stage < 0)
 			{
 				return -3;
 			}
 
-			if (m_stage != 0)
+			if (i_stage != 0)
 			{
-				if (level.GetMaxUnlockedStage(1) != m_stage - 1)
+				if (level.GetMaxUnlockedStage(1) != i_stage - 1)
 				{
 					return -4;
 				}
 
-				if (LogicGamePlayUtil.GetMaxAllowedStageByBuilderHall(level) < m_stage)
+				if (LogicGamePlayUtil.GetMaxAllowedStageByBuilderHall(level) < i_stage)
 				{
 					return -5;
 				}
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -1;
 			}
 
-			if (level.GetGameObjectManagerAt(1).GetTownHall(m_stage) == null)
+			if (level.GetGameObjectManagerAt(1).GetTownHall(i_stage) == null)
 			{
 				LogicJSONObject jsonObject = level.GetGameListener().ParseCompressedHomeJSON(m_compressedHomeJSON, m_compressedHomeJSON.Length);
 
@@ -87,7 +87,7 @@ namespace Supercell.Magic.Logic.Command.Server
 					return -7;
 				}
 
-				level.SetMaxUnlockedStage(m_stage);
+				level.SetMaxUnlockedStage(i_stage);
 
 				LoadLevelArray(level, jsonObject.GetJSONArray("buildings2"));
 				LoadLevelArray(level, jsonObject.GetJSONArray("obstacles2"));
@@ -98,7 +98,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				level.GetGameObjectManagerAt(1).AddVillageObjects();
 			}
 
-			if (m_stage != 0)
+			if (i_stage != 0)
 			{
 				return 0;
 			}
@@ -137,7 +137,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			LogicBuildingData buildingData = data as LogicBuildingData;
 			LogicTrapData trapData = data as LogicTrapData;
 
-			if (m_stage < 1 || buildingData == null && trapData == null || buildingData != null && buildingData.IsOutpost())
+			if (i_stage < 1 || buildingData == null && trapData == null || buildingData != null && buildingData.IsOutpost())
 			{
 				return false;
 			}
@@ -158,7 +158,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			if (unplacedObject != null)
 			{
 				int upgradeLevel = unplacedObject.GetCount();
-				LogicGameObject gameObject = LogicGameObjectFactory.CreateGameObject(data, level, 1, m_stage);
+				LogicGameObject gameObject = LogicGameObjectFactory.CreateGameObject(data, level, 1, i_stage);
 
 				if (gameObject is LogicBuilding building)
 				{
@@ -181,7 +181,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			{
 				if (gameObjects[i].GetData() == data)
 				{
-					gameObjects[i].SetPositionXY(x, y, m_stage);
+					gameObjects[i].SetPositionXY(x, y, i_stage);
 					LogicV2HomeDataCommand.ResetPositionInOtherLayouts(gameObjects[i]);
 					break;
 				}
@@ -217,14 +217,14 @@ namespace Supercell.Magic.Logic.Command.Server
 					{
 						LogicGameObjectData data = (LogicGameObjectData)LogicDataTables.GetDataById(jsonObject.GetJSONNumber("data").GetIntValue());
 
-						if (data != null && LogicJSONHelper.GetInt(jsonObject, "s", 0) == m_stage)
+						if (data != null && LogicJSONHelper.GetInt(jsonObject, "s", 0) == i_stage)
 						{
 							if (PlaceOwnedObject(level, data, jsonObject))
 							{
 								continue;
 							}
 
-							LogicGameObject gameObject = LogicGameObjectFactory.CreateGameObject(data, level, 1, m_stage);
+							LogicGameObject gameObject = LogicGameObjectFactory.CreateGameObject(data, level, 1, i_stage);
 							gameObject.Load(jsonObject);
 							LogicV2HomeDataCommand.ResetPositionInOtherLayouts(gameObject);
 

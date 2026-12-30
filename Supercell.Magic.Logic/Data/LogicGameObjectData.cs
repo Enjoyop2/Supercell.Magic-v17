@@ -5,7 +5,7 @@ namespace Supercell.Magic.Logic.Data
 	public abstract class LogicGameObjectData : LogicData
 	{
 		protected int m_villageType;
-		private int m_stage;
+		private int i_stage;
 
 		protected LogicGameObjectData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Data
 				m_villageType = m_row.GetIntegerValueAt(columnIndex, 0);
 			}
 
-			m_stage = GetIntegerValue("Stage", 0) - 1;
+			i_stage = GetIntegerValue("Stage", 0) - 1;
 		}
 
 		/// <summary>The bit that protects this object from a spell or a hit with a matching immunity mask, 0 when nothing does.</summary>
@@ -34,12 +34,12 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The only Builder Base stage this may stand on, or -1 when it fits on every stage.</summary>
 		public int GetStage()
 		{
-			return m_stage;
+			return i_stage;
 		}
 
 		public bool IsEnabledOnStage(int stage)
 		{
-			return m_stage == -1 || m_stage == stage;
+			return i_stage == -1 || i_stage == stage;
 		}
 
 		public int GetVillageType()

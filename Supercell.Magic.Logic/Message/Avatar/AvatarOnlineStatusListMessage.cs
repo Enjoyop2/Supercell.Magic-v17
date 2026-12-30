@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		private LogicArrayList<int> m_statusList;
 		private LogicArrayList<LogicLong> m_avatarIdList;
-		private int m_listType;
+		private int i_listType;
 
 		public AvatarOnlineStatusListMessage() : this(0)
 		{
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 			if (!m_stream.IsAtEnd())
 			{
-				m_listType = m_stream.ReadVInt();
+				i_listType = m_stream.ReadVInt();
 			}
 		}
 
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 				m_stream.WriteLong(m_avatarIdList[i]);
 			}
 
-			m_stream.WriteVInt(m_listType);
+			m_stream.WriteVInt(i_listType);
 		}
 
 		public override short GetMessageType()
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 			m_statusList = new LogicArrayList<int>();
 			m_avatarIdList = new LogicArrayList<LogicLong>();
-			m_listType = 0;
+			i_listType = 0;
 		}
 
 		public LogicArrayList<int> GetStatusList()
@@ -95,12 +95,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		public int GetListType()
 		{
-			return m_listType;
+			return i_listType;
 		}
 
 		public void SetListType(int value)
 		{
-			m_listType = value;
+			i_listType = value;
 		}
 	}
 }

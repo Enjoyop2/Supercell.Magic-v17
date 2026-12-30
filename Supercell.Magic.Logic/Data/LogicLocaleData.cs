@@ -5,30 +5,30 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLocaleData : LogicData
 	{
-		private string m_fileName;
-		private string m_localizedName;
-		private string m_usedSystemFont;
-		private string m_helpshiftSDKLanguage;
-		private string m_helpshiftSDKLanguageAndroid;
-		private string m_forcedFontName;
-		private string m_selfHelpUrl;
-		private string m_boomboxLocaleNews;
-		private string m_boomboxLocaleNewsStage;
-		private string m_boomboxLocaleCommunity;
-		private string m_boomboxLocaleCommunityStage;
-		private string m_boomboxLocaleEsports;
-		private string m_boomboxLocaleEsportsStage;
-		private string m_tournamentHubUrl;
-		private string m_tournamentHubStagingUrl;
-		private string m_chestDropChancesUrl;
-		private string m_helpshiftLanguageTagOverride;
+		private string s_fileName;
+		private string s_localizedName;
+		private string s_usedSystemFont;
+		private string s_helpshiftSDKLanguage;
+		private string s_helpshiftSDKLanguageAndroid;
+		private string s_forcedFontName;
+		private string s_selfHelpUrl;
+		private string s_boomboxLocaleNews;
+		private string s_boomboxLocaleNewsStage;
+		private string s_boomboxLocaleCommunity;
+		private string s_boomboxLocaleCommunityStage;
+		private string s_boomboxLocaleEsports;
+		private string s_boomboxLocaleEsportsStage;
+		private string s_tournamentHubUrl;
+		private string s_tournamentHubStagingUrl;
+		private string s_chestDropChancesUrl;
+		private string s_helpshiftLanguageTagOverride;
 
-		private int m_sortOrder;
+		private int i_sortOrder;
 
-		private bool m_hasEvenSpaceCharacters;
-		private bool m_isRTL;
-		private bool m_testLanguage;
-		private bool m_boomboxEnabled;
+		private bool b_hasEvenSpaceCharacters;
+		private bool b_isRTL;
+		private bool b_testLanguage;
+		private bool b_boomboxEnabled;
 
 		private LogicArrayList<LogicLocaleData> m_testExcludes;
 
@@ -41,32 +41,32 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_fileName = GetValue("FileName", 0);
-			m_localizedName = GetValue("LocalizedName", 0);
-			m_hasEvenSpaceCharacters = GetBooleanValue("HasEvenSpaceCharacters", 0);
-			m_isRTL = GetBooleanValue("isRTL", 0);
-			m_usedSystemFont = GetValue("UsedSystemFont", 0);
-			m_helpshiftSDKLanguage = GetValue("HelpshiftSDKLanguage", 0);
-			m_helpshiftSDKLanguageAndroid = GetValue("HelpshiftSDKLanguageAndroid", 0);
-			m_sortOrder = GetIntegerValue("SortOrder", 0);
-			m_testLanguage = GetBooleanValue("TestLanguage", 0);
-			m_boomboxEnabled = GetBooleanValue("BoomboxEnabled", 0);
-			m_forcedFontName = GetValue("ForcedFontName", 0);
-			m_selfHelpUrl = GetValue("SelfHelpUrl", 0);
-			m_boomboxLocaleNews = GetValue("BoomboxLocaleNews", 0);
-			m_boomboxLocaleNewsStage = GetValue("BoomboxLocaleNewsStage", 0);
-			m_boomboxLocaleCommunity = GetValue("BoomboxLocaleCommunity", 0);
-			m_boomboxLocaleCommunityStage = GetValue("BoomboxLocaleCommunityStage", 0);
-			m_boomboxLocaleEsports = GetValue("BoomboxLocaleEsports", 0);
-			m_boomboxLocaleEsportsStage = GetValue("BoomboxLocaleEsportsStage", 0);
-			m_tournamentHubUrl = GetValue("TournamentHubUrl", 0);
-			m_tournamentHubStagingUrl = GetValue("TournamentHubStagingUrl", 0);
-			m_chestDropChancesUrl = GetValue("ChestDropChancesUrl", 0);
-			m_helpshiftLanguageTagOverride = GetValue("HelpshiftLanguageTagOverride", 0);
+			s_fileName = GetValue("FileName", 0);
+			s_localizedName = GetValue("LocalizedName", 0);
+			b_hasEvenSpaceCharacters = GetBooleanValue("HasEvenSpaceCharacters", 0);
+			b_isRTL = GetBooleanValue("isRTL", 0);
+			s_usedSystemFont = GetValue("UsedSystemFont", 0);
+			s_helpshiftSDKLanguage = GetValue("HelpshiftSDKLanguage", 0);
+			s_helpshiftSDKLanguageAndroid = GetValue("HelpshiftSDKLanguageAndroid", 0);
+			i_sortOrder = GetIntegerValue("SortOrder", 0);
+			b_testLanguage = GetBooleanValue("TestLanguage", 0);
+			b_boomboxEnabled = GetBooleanValue("BoomboxEnabled", 0);
+			s_forcedFontName = GetValue("ForcedFontName", 0);
+			s_selfHelpUrl = GetValue("SelfHelpUrl", 0);
+			s_boomboxLocaleNews = GetValue("BoomboxLocaleNews", 0);
+			s_boomboxLocaleNewsStage = GetValue("BoomboxLocaleNewsStage", 0);
+			s_boomboxLocaleCommunity = GetValue("BoomboxLocaleCommunity", 0);
+			s_boomboxLocaleCommunityStage = GetValue("BoomboxLocaleCommunityStage", 0);
+			s_boomboxLocaleEsports = GetValue("BoomboxLocaleEsports", 0);
+			s_boomboxLocaleEsportsStage = GetValue("BoomboxLocaleEsportsStage", 0);
+			s_tournamentHubUrl = GetValue("TournamentHubUrl", 0);
+			s_tournamentHubStagingUrl = GetValue("TournamentHubStagingUrl", 0);
+			s_chestDropChancesUrl = GetValue("ChestDropChancesUrl", 0);
+			s_helpshiftLanguageTagOverride = GetValue("HelpshiftLanguageTagOverride", 0);
 
-			if (m_helpshiftLanguageTagOverride.Length == 0)
+			if (s_helpshiftLanguageTagOverride.Length == 0)
 			{
-				m_helpshiftLanguageTagOverride = GetName().ToLowerInvariant();
+				s_helpshiftLanguageTagOverride = GetName().ToLowerInvariant();
 			}
 
 			m_testExcludes = new LogicArrayList<LogicLocaleData>();
@@ -84,112 +84,112 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetFileName()
 		{
-			return m_fileName;
+			return s_fileName;
 		}
 
 		public string GetLocalizedName()
 		{
-			return m_localizedName;
+			return s_localizedName;
 		}
 
 		public bool IsHasEvenSpaceCharacters()
 		{
-			return m_hasEvenSpaceCharacters;
+			return b_hasEvenSpaceCharacters;
 		}
 
 		public bool IsRTL()
 		{
-			return m_isRTL;
+			return b_isRTL;
 		}
 
 		public string GetUsedSystemFont()
 		{
-			return m_usedSystemFont;
+			return s_usedSystemFont;
 		}
 
 		public string GetHelpshiftSDKLanguage()
 		{
-			return m_helpshiftSDKLanguage;
+			return s_helpshiftSDKLanguage;
 		}
 
 		public string GetHelpshiftSDKLanguageAndroid()
 		{
-			return m_helpshiftSDKLanguageAndroid;
+			return s_helpshiftSDKLanguageAndroid;
 		}
 
 		public int GetSortOrder()
 		{
-			return m_sortOrder;
+			return i_sortOrder;
 		}
 
 		public bool IsTestLanguage()
 		{
-			return m_testLanguage;
+			return b_testLanguage;
 		}
 
 		public bool IsBoomboxEnabled()
 		{
-			return m_boomboxEnabled;
+			return b_boomboxEnabled;
 		}
 
 		public string GetForcedFontName()
 		{
-			return m_forcedFontName;
+			return s_forcedFontName;
 		}
 
 		public string GetSelfHelpUrl()
 		{
-			return m_selfHelpUrl;
+			return s_selfHelpUrl;
 		}
 
 		public string GetBoomboxLocaleNews()
 		{
-			return m_boomboxLocaleNews;
+			return s_boomboxLocaleNews;
 		}
 
 		public string GetBoomboxLocaleNewsStage()
 		{
-			return m_boomboxLocaleNewsStage;
+			return s_boomboxLocaleNewsStage;
 		}
 
 		public string GetBoomboxLocaleCommunity()
 		{
-			return m_boomboxLocaleCommunity;
+			return s_boomboxLocaleCommunity;
 		}
 
 		public string GetBoomboxLocaleCommunityStage()
 		{
-			return m_boomboxLocaleCommunityStage;
+			return s_boomboxLocaleCommunityStage;
 		}
 
 		public string GetBoomboxLocaleEsports()
 		{
-			return m_boomboxLocaleEsports;
+			return s_boomboxLocaleEsports;
 		}
 
 		public string GetBoomboxLocaleEsportsStage()
 		{
-			return m_boomboxLocaleEsportsStage;
+			return s_boomboxLocaleEsportsStage;
 		}
 
 		public string GetTournamentHubUrl()
 		{
-			return m_tournamentHubUrl;
+			return s_tournamentHubUrl;
 		}
 
 		public string GetTournamentHubStagingUrl()
 		{
-			return m_tournamentHubStagingUrl;
+			return s_tournamentHubStagingUrl;
 		}
 
 		public string GetChestDropChancesUrl()
 		{
-			return m_chestDropChancesUrl;
+			return s_chestDropChancesUrl;
 		}
 
 		public string GetHelpshiftLanguageTagOverride()
 		{
-			return m_helpshiftLanguageTagOverride;
+			return s_helpshiftLanguageTagOverride;
 		}
 
 		public LogicArrayList<LogicLocaleData> GetTestExcludes()

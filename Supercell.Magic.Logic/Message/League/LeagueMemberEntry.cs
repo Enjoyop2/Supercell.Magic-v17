@@ -6,47 +6,47 @@ namespace Supercell.Magic.Logic.Message.League
 	public class LeagueMemberEntry
 	{
 		private LogicLong m_id;
-		private string m_name;
-		private int m_order;
-		private int m_score;
-		private int m_previousOrder;
-		private int m_value40;
-		private int m_attackWinCount;
-		private int m_attackLoseCount;
-		private int m_defenseWinCount;
-		private int m_defenseLoseCount;
+		private string s_name;
+		private int i_order;
+		private int i_score;
+		private int i_previousOrder;
+		private int i_value40;
+		private int i_attackWinCount;
+		private int i_attackLoseCount;
+		private int i_defenseWinCount;
+		private int i_defenseLoseCount;
 		private LogicLong m_homeId;
 		private LogicLong m_value72;
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeData;
+		private string s_allianceName;
+		private int i_allianceBadgeData;
 		private LogicLong m_value112;
 
 		public LeagueMemberEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public void Decode(ByteStream stream)
 		{
 			m_id = stream.ReadLong();
-			m_name = stream.ReadString(900000);
-			m_order = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_previousOrder = stream.ReadInt();
-			m_value40 = stream.ReadInt();
-			m_attackWinCount = stream.ReadInt();
-			m_attackLoseCount = stream.ReadInt();
-			m_defenseWinCount = stream.ReadInt();
-			m_defenseLoseCount = stream.ReadInt();
+			s_name = stream.ReadString(900000);
+			i_order = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_previousOrder = stream.ReadInt();
+			i_value40 = stream.ReadInt();
+			i_attackWinCount = stream.ReadInt();
+			i_attackLoseCount = stream.ReadInt();
+			i_defenseWinCount = stream.ReadInt();
+			i_defenseLoseCount = stream.ReadInt();
 			m_homeId = stream.ReadLong();
 			m_value72 = stream.ReadLong();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceBadgeData = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceBadgeData = stream.ReadInt();
 			}
 
 			m_value112 = stream.ReadLong();
@@ -55,15 +55,15 @@ namespace Supercell.Magic.Logic.Message.League
 		public void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_id);
-			encoder.WriteString(m_name);
-			encoder.WriteInt(m_order);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_previousOrder);
-			encoder.WriteInt(m_value40);
-			encoder.WriteInt(m_attackWinCount);
-			encoder.WriteInt(m_attackLoseCount);
-			encoder.WriteInt(m_defenseWinCount);
-			encoder.WriteInt(m_defenseLoseCount);
+			encoder.WriteString(s_name);
+			encoder.WriteInt(i_order);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_previousOrder);
+			encoder.WriteInt(i_value40);
+			encoder.WriteInt(i_attackWinCount);
+			encoder.WriteInt(i_attackLoseCount);
+			encoder.WriteInt(i_defenseWinCount);
+			encoder.WriteInt(i_defenseLoseCount);
 			encoder.WriteLong(m_homeId);
 			encoder.WriteLong(m_value72);
 
@@ -71,8 +71,8 @@ namespace Supercell.Magic.Logic.Message.League
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_allianceId);
-				encoder.WriteString(m_allianceName);
-				encoder.WriteInt(m_allianceBadgeData);
+				encoder.WriteString(s_allianceName);
+				encoder.WriteInt(i_allianceBadgeData);
 			}
 			else
 			{
@@ -85,20 +85,20 @@ namespace Supercell.Magic.Logic.Message.League
 		public void Destruct()
 		{
 			m_id = null;
-			m_name = null;
-			m_order = 0;
-			m_score = 0;
-			m_previousOrder = 0;
-			m_value40 = 0;
-			m_attackWinCount = 0;
-			m_attackLoseCount = 0;
-			m_defenseWinCount = 0;
-			m_defenseLoseCount = 0;
+			s_name = null;
+			i_order = 0;
+			i_score = 0;
+			i_previousOrder = 0;
+			i_value40 = 0;
+			i_attackWinCount = 0;
+			i_attackLoseCount = 0;
+			i_defenseWinCount = 0;
+			i_defenseLoseCount = 0;
 			m_homeId = null;
 			m_value72 = null;
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
 			m_value112 = null;
 		}
 
@@ -114,82 +114,82 @@ namespace Supercell.Magic.Logic.Message.League
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 
 		public int GetOrder()
 		{
-			return m_order;
+			return i_order;
 		}
 
 		public void SetOrder(int value)
 		{
-			m_order = value;
+			i_order = value;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetPreviousOrder()
 		{
-			return m_previousOrder;
+			return i_previousOrder;
 		}
 
 		public void SetPreviousOrder(int value)
 		{
-			m_previousOrder = value;
+			i_previousOrder = value;
 		}
 
 		public int GetAttackWinCount()
 		{
-			return m_attackWinCount;
+			return i_attackWinCount;
 		}
 
 		public void SetAttackWinCount(int value)
 		{
-			m_attackWinCount = value;
+			i_attackWinCount = value;
 		}
 
 		public int GetAttackLoseCount()
 		{
-			return m_attackLoseCount;
+			return i_attackLoseCount;
 		}
 
 		public void SetAttackLoseCount(int value)
 		{
-			m_attackLoseCount = value;
+			i_attackLoseCount = value;
 		}
 
 		public int GetDefenseWinCount()
 		{
-			return m_defenseWinCount;
+			return i_defenseWinCount;
 		}
 
 		public void SetDefenseWinCount(int value)
 		{
-			m_defenseWinCount = value;
+			i_defenseWinCount = value;
 		}
 
 		public int GetDefenseLoseCount()
 		{
-			return m_defenseLoseCount;
+			return i_defenseLoseCount;
 		}
 
 		public void SetDefenseLoseCount(int value)
 		{
-			m_defenseLoseCount = value;
+			i_defenseLoseCount = value;
 		}
 
 		public LogicLong GetHomeId()
@@ -214,22 +214,22 @@ namespace Supercell.Magic.Logic.Message.League
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 	}
 }

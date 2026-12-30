@@ -10,14 +10,14 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceDistrictEntry
 	{
 		private LogicData m_value8;
-		private int m_value16;
-		private int m_value20;
-		private int m_value24;
-		private int m_value28;
+		private int i_value16;
+		private int i_value20;
+		private int i_value24;
+		private int i_value28;
 		private LogicArrayList<LogicDataSlot> m_value32;
 		private LogicArrayList<int> m_value40;
 
-		public void SetValue16(int value) => m_value16 = value;
+		public void SetValue16(int value) => i_value16 = value;
 
 		public void SetValue32(LogicArrayList<LogicDataSlot> value) => m_value32 = value;
 
@@ -53,10 +53,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				}
 			}
 
-			m_value28 = stream.ReadVInt();
+			i_value28 = stream.ReadVInt();
 			m_value8 = ByteStreamHelper.ReadDataReference(stream, LogicDataType.CAPITAL_DISTRICT);
-			m_value16 = stream.ReadVInt();
-			m_value20 = stream.ReadVInt();
+			i_value16 = stream.ReadVInt();
+			i_value20 = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -75,7 +75,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				}
 			}
 
-			m_value24 = stream.ReadVInt();
+			i_value24 = stream.ReadVInt();
 		}
 
 		public void Encode(ChecksumEncoder encoder)
@@ -96,10 +96,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteVInt(m_value28);
+			encoder.WriteVInt(i_value28);
 			ByteStreamHelper.WriteDataReference(encoder, m_value8);
-			encoder.WriteVInt(m_value16);
-			encoder.WriteVInt(m_value20);
+			encoder.WriteVInt(i_value16);
+			encoder.WriteVInt(i_value20);
 
 			if (m_value40 != null)
 			{
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteVInt(m_value24);
+			encoder.WriteVInt(i_value24);
 		}
 
 		public void Destruct()
@@ -148,29 +148,29 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetValue16()
 		{
-			return m_value16;
+			return i_value16;
 		}
 
 		/// <summary>What the buildings of the district are worth in a raid.</summary>
 		public int GetValue28()
 		{
-			return m_value28;
+			return i_value28;
 		}
 
 		public void SetValue28(int value)
 		{
-			m_value28 = value;
+			i_value28 = value;
 		}
 
 		/// <summary>The number of upgrades that the clan has finished in the district.</summary>
 		public int GetValue24()
 		{
-			return m_value24;
+			return i_value24;
 		}
 
 		public void SetValue24(int value)
 		{
-			m_value24 = value;
+			i_value24 = value;
 		}
 
 		public LogicArrayList<LogicDataSlot> GetValue32()

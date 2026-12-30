@@ -4,7 +4,7 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicExperienceLevelData : LogicData
 	{
-		private int m_expPoints;
+		private int i_expPoints;
 
 		public LogicExperienceLevelData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -14,12 +14,12 @@ namespace Supercell.Magic.Logic.Data
 		public override void CreateReferences()
 		{
 			base.CreateReferences();
-			m_expPoints = GetIntegerValue("ExpPoints", 0);
+			i_expPoints = GetIntegerValue("ExpPoints", 0);
 		}
 
 		public int GetMaxExpPoints()
 		{
-			return m_expPoints;
+			return i_expPoints;
 		}
 
 		public static int GetLevelCap()

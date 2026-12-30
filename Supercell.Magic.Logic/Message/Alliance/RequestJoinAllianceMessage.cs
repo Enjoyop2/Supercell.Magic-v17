@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public const int MESSAGE_TYPE = 16022;
 
 		private LogicLong m_allianceId;
-		private string m_message;
+		private string s_message;
 
 		public RequestJoinAllianceMessage() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Decode();
 
 			m_allianceId = m_stream.ReadLong();
-			m_message = m_stream.ReadString(900000);
+			s_message = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Encode();
 
 			m_stream.WriteLong(m_allianceId);
-			m_stream.WriteString(m_message);
+			m_stream.WriteString(s_message);
 		}
 
 		public override short GetMessageType()
@@ -60,12 +60,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 	}
 }

@@ -7,24 +7,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicStartBattlePassSeasonCommand : LogicCommand
 	{
-		private int m_seasonId;
+		private int i_seasonId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_seasonId = stream.ReadInt();
+			i_seasonId = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_seasonId);
+			encoder.WriteInt(i_seasonId);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
 			LogicBattlePassManager battlePassManager = level.GetBattlePassManager();
-			LogicBattlePassSeason season = battlePassManager.FindSeasonById(m_seasonId);
+			LogicBattlePassSeason season = battlePassManager.FindSeasonById(i_seasonId);
 			int timestamp = level.GetGameMode().GetCurrentTime();
 
 			if (season == null)

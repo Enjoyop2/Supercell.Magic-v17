@@ -6,37 +6,37 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLeagueData : LogicData
 	{
-		private string m_leagueBannerIcon;
-		private string m_leagueBannerIconNum;
-		private string m_leagueBannerIconHUD;
+		private string s_leagueBannerIcon;
+		private string s_leagueBannerIconNum;
+		private string s_leagueBannerIconHUD;
 
-		private int m_goldReward;
-		private int m_elixirReward;
-		private int m_darkElixirReward;
-		private int m_goldRewardStarBonus;
-		private int m_elixirRewardStarBonus;
-		private int m_darkElixirRewardStarBonus;
-		private int m_commonOreRewardStarBonus;
-		private int m_rareOreRewardStarBonus;
-		private int m_epicOreRewardStarBonus;
-		private int m_placementLimitLow;
-		private int m_placementLimitHigh;
-		private int m_demoteLimit;
-		private int m_promoteLimit;
-		private int m_allocateAmount;
-		private int m_saverCount;
-		private int m_villageGuardInMins;
-		private int m_shieldReductionInHours;
+		private int i_goldReward;
+		private int i_elixirReward;
+		private int i_darkElixirReward;
+		private int i_goldRewardStarBonus;
+		private int i_elixirRewardStarBonus;
+		private int i_darkElixirRewardStarBonus;
+		private int i_commonOreRewardStarBonus;
+		private int i_rareOreRewardStarBonus;
+		private int i_epicOreRewardStarBonus;
+		private int i_placementLimitLow;
+		private int i_placementLimitHigh;
+		private int i_demoteLimit;
+		private int i_promoteLimit;
+		private int i_allocateAmount;
+		private int i_saverCount;
+		private int i_villageGuardInMins;
+		private int i_shieldReductionInHours;
 
-		private int[] m_bucketPlacementRangeLow;
-		private int[] m_bucketPlacementRangeHigh;
-		private int[] m_bucketPlacementSoftLimit;
-		private int[] m_bucketPlacementHardLimit;
+		private int[] ai_bucketPlacementRangeLow;
+		private int[] ai_bucketPlacementRangeHigh;
+		private int[] ai_bucketPlacementSoftLimit;
+		private int[] ai_bucketPlacementHardLimit;
 
-		private bool m_useStarBonus;
-		private bool m_ignoredByServer;
-		private bool m_demoteEnabled;
-		private bool m_promoteEnabled;
+		private bool b_useStarBonus;
+		private bool b_ignoredByServer;
+		private bool b_demoteEnabled;
+		private bool b_promoteEnabled;
 
 		public LogicLeagueData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -47,110 +47,110 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_leagueBannerIcon = GetValue("LeagueBannerIcon", 0);
-			m_leagueBannerIconNum = GetValue("LeagueBannerIconNum", 0);
-			m_leagueBannerIconHUD = GetValue("LeagueBannerIconHUD", 0);
-			m_goldReward = GetIntegerValue("GoldReward", 0);
-			m_elixirReward = GetIntegerValue("ElixirReward", 0);
-			m_darkElixirReward = GetIntegerValue("DarkElixirReward", 0);
-			m_useStarBonus = GetBooleanValue("UseStarBonus", 0);
-			m_goldRewardStarBonus = GetIntegerValue("GoldRewardStarBonus", 0);
-			m_elixirRewardStarBonus = GetIntegerValue("ElixirRewardStarBonus", 0);
-			m_darkElixirRewardStarBonus = GetIntegerValue("DarkElixirRewardStarBonus", 0);
-			m_commonOreRewardStarBonus = GetIntegerValue("CommonOreRewardStarBonus", 0);
-			m_rareOreRewardStarBonus = GetIntegerValue("RareOreRewardStarBonus", 0);
-			m_epicOreRewardStarBonus = GetIntegerValue("EpicOreRewardStarBonus", 0);
-			m_placementLimitLow = GetIntegerValue("PlacementLimitLow", 0);
-			m_placementLimitHigh = GetIntegerValue("PlacementLimitHigh", 0);
-			m_demoteLimit = GetIntegerValue("DemoteLimit", 0);
-			m_promoteLimit = GetIntegerValue("PromoteLimit", 0);
-			m_ignoredByServer = GetBooleanValue("IgnoredByServer", 0);
-			m_demoteEnabled = GetBooleanValue("DemoteEnabled", 0);
-			m_promoteEnabled = GetBooleanValue("PromoteEnabled", 0);
-			m_allocateAmount = GetIntegerValue("AllocateAmount", 0);
-			m_saverCount = GetIntegerValue("SaverCount", 0);
-			m_villageGuardInMins = GetIntegerValue("VillageGuardInMins", 0);
-			m_shieldReductionInHours = GetIntegerValue("ShieldReductionInHours", 0);
+			s_leagueBannerIcon = GetValue("LeagueBannerIcon", 0);
+			s_leagueBannerIconNum = GetValue("LeagueBannerIconNum", 0);
+			s_leagueBannerIconHUD = GetValue("LeagueBannerIconHUD", 0);
+			i_goldReward = GetIntegerValue("GoldReward", 0);
+			i_elixirReward = GetIntegerValue("ElixirReward", 0);
+			i_darkElixirReward = GetIntegerValue("DarkElixirReward", 0);
+			b_useStarBonus = GetBooleanValue("UseStarBonus", 0);
+			i_goldRewardStarBonus = GetIntegerValue("GoldRewardStarBonus", 0);
+			i_elixirRewardStarBonus = GetIntegerValue("ElixirRewardStarBonus", 0);
+			i_darkElixirRewardStarBonus = GetIntegerValue("DarkElixirRewardStarBonus", 0);
+			i_commonOreRewardStarBonus = GetIntegerValue("CommonOreRewardStarBonus", 0);
+			i_rareOreRewardStarBonus = GetIntegerValue("RareOreRewardStarBonus", 0);
+			i_epicOreRewardStarBonus = GetIntegerValue("EpicOreRewardStarBonus", 0);
+			i_placementLimitLow = GetIntegerValue("PlacementLimitLow", 0);
+			i_placementLimitHigh = GetIntegerValue("PlacementLimitHigh", 0);
+			i_demoteLimit = GetIntegerValue("DemoteLimit", 0);
+			i_promoteLimit = GetIntegerValue("PromoteLimit", 0);
+			b_ignoredByServer = GetBooleanValue("IgnoredByServer", 0);
+			b_demoteEnabled = GetBooleanValue("DemoteEnabled", 0);
+			b_promoteEnabled = GetBooleanValue("PromoteEnabled", 0);
+			i_allocateAmount = GetIntegerValue("AllocateAmount", 0);
+			i_saverCount = GetIntegerValue("SaverCount", 0);
+			i_villageGuardInMins = GetIntegerValue("VillageGuardInMins", 0);
+			i_shieldReductionInHours = GetIntegerValue("ShieldReductionInHours", 0);
 
 			int size = m_row.GetBiggestArraySize();
 
-			m_bucketPlacementRangeLow = new int[size];
-			m_bucketPlacementRangeHigh = new int[size];
-			m_bucketPlacementSoftLimit = new int[size];
-			m_bucketPlacementHardLimit = new int[size];
+			ai_bucketPlacementRangeLow = new int[size];
+			ai_bucketPlacementRangeHigh = new int[size];
+			ai_bucketPlacementSoftLimit = new int[size];
+			ai_bucketPlacementHardLimit = new int[size];
 
 			for (int i = 0; i < size; i++)
 			{
-				m_bucketPlacementRangeLow[i] = GetIntegerValue("BucketPlacementRangeLow", i);
-				m_bucketPlacementRangeHigh[i] = GetIntegerValue("BucketPlacementRangeHigh", i);
-				m_bucketPlacementSoftLimit[i] = GetIntegerValue("BucketPlacementSoftLimit", i);
-				m_bucketPlacementHardLimit[i] = GetIntegerValue("BucketPlacementHardLimit", i);
+				ai_bucketPlacementRangeLow[i] = GetIntegerValue("BucketPlacementRangeLow", i);
+				ai_bucketPlacementRangeHigh[i] = GetIntegerValue("BucketPlacementRangeHigh", i);
+				ai_bucketPlacementSoftLimit[i] = GetIntegerValue("BucketPlacementSoftLimit", i);
+				ai_bucketPlacementHardLimit[i] = GetIntegerValue("BucketPlacementHardLimit", i);
 			}
 		}
 
 		public int GetBucketPlacementRangeLow(int index)
 		{
-			return m_bucketPlacementRangeLow[index];
+			return ai_bucketPlacementRangeLow[index];
 		}
 
 		public int GetBucketPlacementRangeHigh(int index)
 		{
-			return m_bucketPlacementRangeHigh[index];
+			return ai_bucketPlacementRangeHigh[index];
 		}
 
 		public int GetBucketPlacementSoftLimit(int index)
 		{
-			return m_bucketPlacementSoftLimit[index];
+			return ai_bucketPlacementSoftLimit[index];
 		}
 
 		public int GetBucketPlacementHardLimit(int index)
 		{
-			return m_bucketPlacementHardLimit[index];
+			return ai_bucketPlacementHardLimit[index];
 		}
 
 		public string GetLeagueBannerIcon()
 		{
-			return m_leagueBannerIcon;
+			return s_leagueBannerIcon;
 		}
 
 		public string GetLeagueBannerIconNum()
 		{
-			return m_leagueBannerIconNum;
+			return s_leagueBannerIconNum;
 		}
 
 		public string GetLeagueBannerIconHUD()
 		{
-			return m_leagueBannerIconHUD;
+			return s_leagueBannerIconHUD;
 		}
 
 		public int GetGoldReward()
 		{
-			return m_goldReward;
+			return i_goldReward;
 		}
 
 		public int GetElixirReward()
 		{
-			return m_elixirReward;
+			return i_elixirReward;
 		}
 
 		public int GetDarkElixirReward()
 		{
-			return m_darkElixirReward;
+			return i_darkElixirReward;
 		}
 
 		public bool IsUseStarBonus()
 		{
-			return m_useStarBonus;
+			return b_useStarBonus;
 		}
 
 		public int GetGoldRewardStarBonus()
 		{
-			return m_goldRewardStarBonus;
+			return i_goldRewardStarBonus;
 		}
 
 		public int GetElixirRewardStarBonus()
 		{
-			return m_elixirRewardStarBonus;
+			return i_elixirRewardStarBonus;
 		}
 
 		public void GetStarBonusRewardResources(LogicArrayList<LogicDataSlot> resources, int multiplier)
@@ -162,8 +162,8 @@ namespace Supercell.Magic.Logic.Data
 			};
 			int[] counts =
 			{
-				m_goldRewardStarBonus, m_elixirRewardStarBonus, m_darkElixirRewardStarBonus,
-				m_commonOreRewardStarBonus, m_rareOreRewardStarBonus, m_epicOreRewardStarBonus
+				i_goldRewardStarBonus, i_elixirRewardStarBonus, i_darkElixirRewardStarBonus,
+				i_commonOreRewardStarBonus, i_rareOreRewardStarBonus, i_epicOreRewardStarBonus
 			};
 
 			resources.Clear();
@@ -179,62 +179,62 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetDarkElixirRewardStarBonus()
 		{
-			return m_darkElixirRewardStarBonus;
+			return i_darkElixirRewardStarBonus;
 		}
 
 		public int GetPlacementLimitLow()
 		{
-			return m_placementLimitLow;
+			return i_placementLimitLow;
 		}
 
 		public int GetPlacementLimitHigh()
 		{
-			return m_placementLimitHigh;
+			return i_placementLimitHigh;
 		}
 
 		public int GetDemoteLimit()
 		{
-			return m_demoteLimit;
+			return i_demoteLimit;
 		}
 
 		public int GetPromoteLimit()
 		{
-			return m_promoteLimit;
+			return i_promoteLimit;
 		}
 
 		public bool IsIgnoredByServer()
 		{
-			return m_ignoredByServer;
+			return b_ignoredByServer;
 		}
 
 		public bool IsDemoteEnabled()
 		{
-			return m_demoteEnabled;
+			return b_demoteEnabled;
 		}
 
 		public bool IsPromoteEnabled()
 		{
-			return m_promoteEnabled;
+			return b_promoteEnabled;
 		}
 
 		public int GetAllocateAmount()
 		{
-			return m_allocateAmount;
+			return i_allocateAmount;
 		}
 
 		public int GetSaverCount()
 		{
-			return m_saverCount;
+			return i_saverCount;
 		}
 
 		public int GetVillageGuardInMins()
 		{
-			return m_villageGuardInMins;
+			return i_villageGuardInMins;
 		}
 
 		public int GetShieldReductionInHours()
 		{
-			return m_shieldReductionInHours;
+			return i_shieldReductionInHours;
 		}
 	}
 }

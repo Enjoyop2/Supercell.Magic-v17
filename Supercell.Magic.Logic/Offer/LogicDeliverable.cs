@@ -9,16 +9,16 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverable
 	{
-		private bool m_revoke;
+		private bool b_revoke;
 
 		public virtual void Decode(ByteStream stream)
 		{
-			m_revoke = stream.ReadBoolean();
+			b_revoke = stream.ReadBoolean();
 		}
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBoolean(m_revoke);
+			encoder.WriteBoolean(b_revoke);
 		}
 
 		public virtual void Destruct()
@@ -70,13 +70,13 @@ namespace Supercell.Magic.Logic.Offer
 
 		public bool IsRevoke()
 		{
-			return m_revoke;
+			return b_revoke;
 		}
 
 		/// <summary>A revoked deliverable takes back what a refunded purchase gave.</summary>
 		public virtual void SetRevoke(bool revoke)
 		{
-			m_revoke = revoke;
+			b_revoke = revoke;
 		}
 
 		public virtual LogicData GetData()

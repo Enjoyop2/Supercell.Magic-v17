@@ -20,9 +20,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 		private int m_y;
 		private LogicData m_data;
 
-		// The siege machine comes from the clan (m_value32), as number m_value36 of those the clan sent.
-		private bool m_value32;
-		private int m_value36;
+		// The siege machine comes from the clan (b_value32), as number i_value36 of those the clan sent.
+		private bool b_value32;
+		private int i_value36;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -31,8 +31,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			m_data = ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER, LogicDataType.CAPITAL_CHARACTER);
 			m_x = stream.ReadVInt();
 			m_y = stream.ReadVInt();
-			m_value32 = stream.ReadBoolean();
-			m_value36 = stream.ReadInt();
+			b_value32 = stream.ReadBoolean();
+			i_value36 = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -42,8 +42,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
 			encoder.WriteVInt(m_x);
 			encoder.WriteVInt(m_y);
-			encoder.WriteBoolean(m_value32);
-			encoder.WriteInt(m_value36);
+			encoder.WriteBoolean(b_value32);
+			encoder.WriteInt(i_value36);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -118,7 +118,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 					return -7;
 				}
 
-				unitCount = m_value32 ? playerAvatar.GetAllianceSiegeUnitData(m_value36)?.GetCount() ?? 0 : playerAvatar.GetUnitCount(characterData);
+				unitCount = b_value32 ? playerAvatar.GetAllianceSiegeUnitData(i_value36)?.GetCount() ?? 0 : playerAvatar.GetUnitCount(characterData);
 			}
 			else
 			{
@@ -135,15 +135,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 				level.GetGameMode().EndAttackPreparation();
 			}
 
-			LogicPlaceAttackerCommand.PlaceAttacker(playerAvatar, characterData, level, m_x, m_y, m_value32, null, m_value36);
+			LogicPlaceAttackerCommand.PlaceAttacker(playerAvatar, characterData, level, m_x, m_y, b_value32, null, i_value36);
 			level.CheckForReengagementReinforcements();
 
 			return 0;
 		}
 
-		/// <param name="allianceUnit">the siege machine comes from the clan</param>
-		/// <param name="slot">the slot of a Builder Base unit</param>
-		/// <param name="siegeIndex">which siege machine of the clan it is</param>
 		public static LogicCharacter PlaceAttacker(LogicAvatar avatar, LogicCharacterData characterData, LogicLevel level, int x, int y, bool allianceUnit = false,
 												   LogicBuilderBaseUnitSlot slot = null, int siegeIndex = 0)
 		{
@@ -338,8 +335,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			m_x = jsonRoot.GetJSONNumber("x").GetIntValue();
 			m_y = jsonRoot.GetJSONNumber("y").GetIntValue();
-			m_value32 = jsonRoot.GetJSONBoolean("a")?.IsTrue() ?? false;
-			m_value36 = jsonRoot.GetJSONNumber("s")?.GetIntValue() ?? 0;
+			b_value32 = jsonRoot.GetJSONBoolean("a")?.IsTrue() ?? false;
+			i_value36 = jsonRoot.GetJSONNumber("s")?.GetIntValue() ?? 0;
 		}
 
 		public override LogicJSONObject GetJSONForReplay()
@@ -355,8 +352,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			jsonObject.Put("x", new LogicJSONNumber(m_x));
 			jsonObject.Put("y", new LogicJSONNumber(m_y));
-			jsonObject.Put("a", new LogicJSONBoolean(m_value32));
-			jsonObject.Put("s", new LogicJSONNumber(m_value36));
+			jsonObject.Put("a", new LogicJSONBoolean(b_value32));
+			jsonObject.Put("s", new LogicJSONNumber(i_value36));
 
 			return jsonObject;
 		}

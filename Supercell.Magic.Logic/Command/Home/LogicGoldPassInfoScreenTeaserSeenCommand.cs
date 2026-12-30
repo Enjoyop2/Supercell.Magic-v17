@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen the teaser of the Gold Pass.</summary>
 	public sealed class LogicGoldPassInfoScreenTeaserSeenCommand : LogicCommand
 	{
-		private int m_timestamp;
+		private int i_timestamp;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_timestamp = stream.ReadVInt();
+			i_timestamp = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_timestamp);
+			encoder.WriteVInt(i_timestamp);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			playerAvatar.MarkGoldPassInfoScreenTeaserAsSeen(m_timestamp);
+			playerAvatar.MarkGoldPassInfoScreenTeaserAsSeen(i_timestamp);
 			return 0;
 		}
 	}

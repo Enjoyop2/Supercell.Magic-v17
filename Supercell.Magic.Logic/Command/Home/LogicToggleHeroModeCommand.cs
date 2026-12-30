@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleHeroModeCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_mode;
+		private int i_gameObjectId;
+		private int i_mode;
 
 		public LogicToggleHeroModeCommand()
 		{
@@ -17,22 +17,22 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicToggleHeroModeCommand(int gameObjectId, int mode)
 		{
-			m_gameObjectId = gameObjectId;
-			m_mode = mode;
+			i_gameObjectId = gameObjectId;
+			i_mode = mode;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
-			m_mode = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
+			i_mode = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
-			encoder.WriteInt(m_mode);
+			encoder.WriteInt(i_gameObjectId);
+			encoder.WriteInt(i_mode);
 
 			base.Encode(encoder);
 		}
@@ -49,16 +49,16 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject != null && gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING)
 			{
 				LogicBuilding building = (LogicBuilding)gameObject;
 				LogicHeroBaseComponent heroBaseComponent = building.GetHeroBaseComponent();
 
-				if (heroBaseComponent != null && (uint)m_mode <= 1)
+				if (heroBaseComponent != null && (uint)i_mode <= 1)
 				{
-					return heroBaseComponent.SetHeroMode(m_mode) ? 0 : -2;
+					return heroBaseComponent.SetHeroMode(i_mode) ? 0 : -2;
 				}
 			}
 

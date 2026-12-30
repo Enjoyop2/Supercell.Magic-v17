@@ -15,7 +15,7 @@ namespace Supercell.Magic.Logic.Calendar
 		private LogicCalendarErrorHandler m_errorHandler;
 		private LogicArrayList<string> m_parameters;
 
-		private int m_idx;
+		private int i_idx;
 
 		public LogicCalendarFunction(LogicCalendarEvent calendarEvent, int idx, LogicJSONObject jsonObject, LogicCalendarErrorHandler errorHandler)
 		{
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_calendarEvent = calendarEvent;
 			m_errorHandler = errorHandler;
 
-			m_idx = idx;
+			i_idx = idx;
 
 			Load(jsonObject);
 		}

@@ -12,8 +12,8 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 26;
 
-		private bool m_availableInVillage;
-		private bool m_availableInBuilderBase;
+		private bool b_availableInVillage;
+		private bool b_availableInBuilderBase;
 
 		private readonly LogicArrayList<LogicNpcData> m_levels = new LogicArrayList<LogicNpcData>();
 		private readonly LogicArrayList<int> m_levelUnlockTimes = new LogicArrayList<int>();
@@ -25,8 +25,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_availableInVillage = LogicJSONHelper.GetBool(jsonObject, "availableInVillage");
-			m_availableInBuilderBase = LogicJSONHelper.GetBool(jsonObject, "availableInBuilderBase");
+			b_availableInVillage = LogicJSONHelper.GetBool(jsonObject, "availableInVillage");
+			b_availableInBuilderBase = LogicJSONHelper.GetBool(jsonObject, "availableInBuilderBase");
 
 			LogicJSONArray levelArray = jsonObject.GetJSONArray("levels");
 
@@ -54,8 +54,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("availableInVillage", new LogicJSONBoolean(m_availableInVillage));
-			jsonObject.Put("availableInBuilderBase", new LogicJSONBoolean(m_availableInBuilderBase));
+			jsonObject.Put("availableInVillage", new LogicJSONBoolean(b_availableInVillage));
+			jsonObject.Put("availableInBuilderBase", new LogicJSONBoolean(b_availableInBuilderBase));
 
 			LogicJSONArray levelArray = new LogicJSONArray(m_levels.Size());
 

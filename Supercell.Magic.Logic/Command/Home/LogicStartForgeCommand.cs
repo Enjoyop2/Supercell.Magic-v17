@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicStartForgeCommand : LogicCommand
 	{
 		private LogicForgeData m_forgeData;
-		private int m_slot;
+		private int i_slot;
 
 		public LogicStartForgeCommand()
 		{
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		internal LogicStartForgeCommand(int slot, LogicForgeData data)
 		{
-			m_slot = slot;
+			i_slot = slot;
 			m_forgeData = data;
 		}
 
@@ -26,14 +26,14 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 			m_forgeData = (LogicForgeData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.FORGE);
-			m_slot = stream.ReadVInt();
+			i_slot = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 			ByteStreamHelper.WriteDataReference(encoder, m_forgeData);
-			encoder.WriteVInt(m_slot);
+			encoder.WriteVInt(i_slot);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -64,21 +64,21 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			// The native code trusts the client that the slot is not negative and that the data exists.
-			if (m_slot < 0 || m_slot >= LogicForge.SLOT_COUNT)
+			if (i_slot < 0 || i_slot >= LogicForge.SLOT_COUNT)
 			{
 				return -3;
 			}
 
-			if (m_forgeData == null || !forge.CanStartCrafting(m_slot, m_forgeData))
+			if (m_forgeData == null || !forge.CanStartCrafting(i_slot, m_forgeData))
 			{
 				return -4;
 			}
 
-			if (m_slot >= 1)
+			if (i_slot >= 1)
 			{
 				int cost = m_forgeData.GetCost(m_forgeData.GetTier(level), level);
 
-				if (m_slot == LogicForge.BATTLE_PASS_SLOT)
+				if (i_slot == LogicForge.BATTLE_PASS_SLOT)
 				{
 					if (playerAvatar.GetVariableByName("PassPerkAutoForge") <= 0)
 					{
@@ -94,13 +94,13 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 
 				// The slot of the season pass works without a builder.
-				if (m_slot != LogicForge.BATTLE_PASS_SLOT && !level.HasFreeWorkers(this, level.GetVillageType()))
+				if (i_slot != LogicForge.BATTLE_PASS_SLOT && !level.HasFreeWorkers(this, level.GetVillageType()))
 				{
 					return -7;
 				}
 			}
 
-			forge.StartCrafting(m_slot, m_forgeData);
+			forge.StartCrafting(i_slot, m_forgeData);
 			return 0;
 		}
 

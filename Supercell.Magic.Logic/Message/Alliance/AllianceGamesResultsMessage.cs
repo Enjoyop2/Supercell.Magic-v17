@@ -9,9 +9,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 29500;
 
-		private int m_eventId;
-		private int m_value156;
-		private int m_resultCode;
+		private int i_eventId;
+		private int i_value156;
+		private int i_resultCode;
 		private LogicArrayList<RankingEntry> m_resultsList;
 
 		public AllianceGamesResultsMessage() : base(0)
@@ -21,9 +21,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Decode()
 		{
 			base.Decode();
-			m_eventId = m_stream.ReadInt();
-			m_value156 = m_stream.ReadInt();
-			m_resultCode = m_stream.ReadInt();
+			i_eventId = m_stream.ReadInt();
+			i_value156 = m_stream.ReadInt();
+			i_resultCode = m_stream.ReadInt();
 			int resultsListCount = m_stream.ReadInt();
 			m_resultsList = new LogicArrayList<RankingEntry>();
 			for (int i = 0; i < resultsListCount; i++)
@@ -37,9 +37,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_eventId);
-			m_stream.WriteInt(m_value156);
-			m_stream.WriteInt(m_resultCode);
+			m_stream.WriteInt(i_eventId);
+			m_stream.WriteInt(i_value156);
+			m_stream.WriteInt(i_resultCode);
 			int resultsListCount = m_resultsList.Size();
 			m_stream.WriteInt(resultsListCount);
 			for (int i = 0; i < resultsListCount; i++)
@@ -53,23 +53,23 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_eventId = 0;
-			m_value156 = 0;
-			m_resultCode = 0;
+			i_eventId = 0;
+			i_value156 = 0;
+			i_resultCode = 0;
 			m_resultsList = null;
 		}
 
-		public int GetEventId() => m_eventId;
+		public int GetEventId() => i_eventId;
 
-		public void SetEventId(int value) => m_eventId = value;
+		public void SetEventId(int value) => i_eventId = value;
 
-		public int GetValue156() => m_value156;
+		public int GetValue156() => i_value156;
 
-		public void SetValue156(int value) => m_value156 = value;
+		public void SetValue156(int value) => i_value156 = value;
 
-		public int GetResultCode() => m_resultCode;
+		public int GetResultCode() => i_resultCode;
 
-		public void SetResultCode(int value) => m_resultCode = value;
+		public void SetResultCode(int value) => i_resultCode = value;
 
 		public LogicArrayList<RankingEntry> GetResultsList() => m_resultsList;
 

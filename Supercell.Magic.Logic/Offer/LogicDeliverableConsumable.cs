@@ -10,13 +10,13 @@ namespace Supercell.Magic.Logic.Offer
 	public class LogicDeliverableConsumable : LogicDeliverable
 	{
 		private LogicConsumableData m_consumableData;
-		private int m_source;
+		private int i_source;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_source = stream.ReadVInt();
+			i_source = stream.ReadVInt();
 			m_consumableData = (LogicConsumableData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.CONSUMABLE);
 		}
 
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_source);
+			encoder.WriteVInt(i_source);
 			ByteStreamHelper.WriteDataReference(encoder, m_consumableData);
 		}
 
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			LogicJSONHelper.SetLogicData(jsonObject, "consumable", m_consumableData);
-			jsonObject.Put("source", new LogicJSONNumber(m_source));
+			jsonObject.Put("source", new LogicJSONNumber(i_source));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_consumableData = (LogicConsumableData)LogicJSONHelper.GetLogicData(jsonObject, "consumable");
-			m_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
+			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
 		public override int GetDeliverableType()
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Offer
 		public override bool Deliver(LogicLevel level)
 		{
 			level.GetIntermediateStorageManager().AddToIntermediateStorage(
-				m_consumableData, 1, level.GetGameMode().GetCurrentTime() + 86400, m_source);
+				m_consumableData, 1, level.GetGameMode().GetCurrentTime() + 86400, i_source);
 			return true;
 		}
 

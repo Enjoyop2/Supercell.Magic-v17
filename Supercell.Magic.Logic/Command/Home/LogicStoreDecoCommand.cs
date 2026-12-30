@@ -7,26 +7,26 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Takes a decoration or a shoveled obstacle out of a layout.</summary>
 	public sealed class LogicStoreDecoCommand : LogicCommand
 	{
-		private bool m_draft;
-		private int m_gameObjectId;
-		private int m_layoutId;
+		private bool b_draft;
+		private int i_gameObjectId;
+		private int i_layoutId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_draft = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
+			b_draft = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_draft);
-			encoder.WriteVInt(m_gameObjectId);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteBoolean(b_draft);
+			encoder.WriteVInt(i_gameObjectId);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicStoreDecoCommand::execute (0x100928D08)
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -60,9 +60,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			gameObject.SetPositionLayoutXY(-1, -1, 0, m_layoutId, m_draft);
+			gameObject.SetPositionLayoutXY(-1, -1, 0, i_layoutId, b_draft);
 
-			if (!m_draft && m_layoutId == level.GetActiveLayout(level.GetVillageType()))
+			if (!b_draft && i_layoutId == level.GetActiveLayout(level.GetVillageType()))
 			{
 				gameObject.SetPositionXY(-512, -512, 0);
 				level.GetGameListener().MapChanged();

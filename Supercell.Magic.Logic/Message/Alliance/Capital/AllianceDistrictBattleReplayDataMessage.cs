@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 22018;
 
-		private int m_value144;
+		private int i_value144;
 		private byte[] m_compressedReplayDataJSON;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicLong m_entryId;
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public void SetCompressedReplayDataJSON(byte[] value)
 		{
 			m_compressedReplayDataJSON = value;
-			m_value144 = value?.Length ?? -1;
+			i_value144 = value?.Length ?? -1;
 		}
 
 		public CapitalLoadingContext GetCapitalContext() => m_capitalContext;
@@ -43,8 +43,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value144 = m_stream.ReadBytesLength();
-			m_compressedReplayDataJSON = m_stream.ReadBytes(m_value144, 900000);
+			i_value144 = m_stream.ReadBytesLength();
+			m_compressedReplayDataJSON = m_stream.ReadBytes(i_value144, 900000);
 			m_capitalContext = new CapitalLoadingContext();
 			m_capitalContext.Decode(m_stream);
 			m_entryId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
@@ -54,7 +54,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteBytes(m_compressedReplayDataJSON, m_value144);
+			m_stream.WriteBytes(m_compressedReplayDataJSON, i_value144);
 			m_capitalContext.Encode(m_stream);
 			m_stream.WriteBoolean(m_entryId != null);
 			if (m_entryId != null)

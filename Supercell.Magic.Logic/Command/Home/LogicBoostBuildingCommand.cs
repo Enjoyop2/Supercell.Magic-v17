@@ -11,8 +11,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBoostBuildingCommand : LogicCommand
 	{
-		private bool m_allOfType;
-		private int m_gameObjectId;
+		private bool b_allOfType;
+		private int i_gameObjectId;
 		private LogicBoosterData m_boosterData;
 
 		public LogicBoostBuildingCommand()
@@ -23,16 +23,16 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_allOfType = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
+			b_allOfType = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
 			m_boosterData = (LogicBoosterData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BOOSTER);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_allOfType);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteBoolean(b_allOfType);
+			encoder.WriteVInt(i_gameObjectId);
 			ByteStreamHelper.WriteDataReference(encoder, m_boosterData);
 		}
 
@@ -71,19 +71,19 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 			else
 			{
-				if (m_gameObjectId < 1)
+				if (i_gameObjectId < 1)
 				{
 					return -6;
 				}
 
-				LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(m_gameObjectId);
+				LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(i_gameObjectId);
 
 				if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING || gameObject.GetVillageType() != villageType)
 				{
 					return -7;
 				}
 
-				if (m_allOfType)
+				if (b_allOfType)
 				{
 					LogicResourceProductionComponent resourceProductionComponent = gameObject.GetResourceProductionComponent();
 

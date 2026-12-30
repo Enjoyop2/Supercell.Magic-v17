@@ -9,8 +9,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		public const int MESSAGE_TYPE = 26782;
 
 		private LogicArrayList<AvatarTournamentResultEntry> m_avatarTournamentResults;
-		private int m_avatarTournamentMonth;
-		private int m_avatarTournamentYear;
+		private int i_avatarTournamentMonth;
+		private int i_avatarTournamentYear;
 
 		public LastAvatarTournamentResultsMessage() : base(0)
 		{
@@ -28,8 +28,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_avatarTournamentResults.Add(entry);
 			}
 
-			m_avatarTournamentMonth = m_stream.ReadInt();
-			m_avatarTournamentYear = m_stream.ReadInt();
+			i_avatarTournamentMonth = m_stream.ReadInt();
+			i_avatarTournamentYear = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -40,8 +40,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			for (int i = 0; i < count; i++)
 				m_avatarTournamentResults[i].Encode(m_stream);
 
-			m_stream.WriteInt(m_avatarTournamentMonth);
-			m_stream.WriteInt(m_avatarTournamentYear);
+			m_stream.WriteInt(i_avatarTournamentMonth);
+			m_stream.WriteInt(i_avatarTournamentYear);
 		}
 
 		public LogicArrayList<AvatarTournamentResultEntry> RemoveAvatarTournamentResults()
@@ -53,12 +53,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetAvatarTournamentYear()
 		{
-			return m_avatarTournamentYear;
+			return i_avatarTournamentYear;
 		}
 
 		public int GetAvatarTournamentMonth()
 		{
-			return m_avatarTournamentMonth;
+			return i_avatarTournamentMonth;
 		}
 
 		public override short GetMessageType()
@@ -81,8 +81,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_avatarTournamentResults = null;
 			}
 
-			m_avatarTournamentMonth = 0;
-			m_avatarTournamentYear = 0;
+			i_avatarTournamentMonth = 0;
+			i_avatarTournamentYear = 0;
 		}
 	}
 }

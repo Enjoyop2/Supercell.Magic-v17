@@ -13,8 +13,8 @@ namespace Supercell.Magic.Logic.Offer
 	{
 		private LogicDeliverable m_deliverable;
 		private LogicData m_minLeague;
-		private int m_cost;
-		private int m_cooldownHours;
+		private int i_cost;
+		private int i_cooldownHours;
 
 		/// <returns>null while the shop is closed</returns>
 		public static LogicArrayList<LogicPrizeShopItem> GetAllItems(LogicLevel level)
@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetCost()
 		{
-			return m_cost;
+			return i_cost;
 		}
 
 		public int GetCooldownHours()
 		{
-			return m_cooldownHours;
+			return i_cooldownHours;
 		}
 
 		public void ParseJson(LogicJSONObject jsonObject)
@@ -50,9 +50,9 @@ namespace Supercell.Magic.Logic.Offer
 			LogicJSONObject deliverableObject = jsonObject.GetJSONObject("deliverable");
 
 			m_deliverable = deliverableObject != null ? LogicJSONHelper.GetLogicDeliverable(deliverableObject) : null;
-			m_cost = LogicJSONHelper.GetInt(jsonObject, "cost", 0);
+			i_cost = LogicJSONHelper.GetInt(jsonObject, "cost", 0);
 			m_minLeague = LogicJSONHelper.GetLogicData(jsonObject, "minLeague", null);
-			m_cooldownHours = LogicJSONHelper.GetInt(jsonObject, "cooldownHours", 0);
+			i_cooldownHours = LogicJSONHelper.GetInt(jsonObject, "cooldownHours", 0);
 		}
 
 		public LogicJSONObject CreateJson()
@@ -63,16 +63,16 @@ namespace Supercell.Magic.Logic.Offer
 
 			m_deliverable.WriteToJSON(deliverableObject);
 			jsonObject.Put("deliverable", deliverableObject);
-			jsonObject.Put("cost", new LogicJSONNumber(m_cost));
+			jsonObject.Put("cost", new LogicJSONNumber(i_cost));
 
 			if (m_minLeague != null)
 			{
 				LogicJSONHelper.SetLogicData(jsonObject, "minLeague", m_minLeague);
 			}
 
-			if (m_cooldownHours >= 1)
+			if (i_cooldownHours >= 1)
 			{
-				jsonObject.Put("cooldownHours", new LogicJSONNumber(m_cooldownHours));
+				jsonObject.Put("cooldownHours", new LogicJSONNumber(i_cooldownHours));
 			}
 
 			return jsonObject;

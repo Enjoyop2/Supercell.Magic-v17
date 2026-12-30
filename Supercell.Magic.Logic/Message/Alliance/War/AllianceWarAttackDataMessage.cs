@@ -14,8 +14,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		private LogicClientAvatar m_attackerAvatar;
 		private LogicClientHome m_defenderClientHome;
 		private LogicClientAvatar m_defenderAvatar;
-		private int m_currentTimeSecondsSinceEpoch;
-		private int m_warType;
+		private int i_currentTimeSecondsSinceEpoch;
+		private int i_warType;
 		private LogicData m_value176;
 
 		public AllianceWarAttackDataMessage() : base(0)
@@ -32,8 +32,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_defenderClientHome.Decode(m_stream);
 			m_defenderAvatar = new LogicClientAvatar();
 			m_defenderAvatar.Decode(m_stream);
-			m_currentTimeSecondsSinceEpoch = m_stream.ReadInt();
-			m_warType = m_stream.ReadInt();
+			i_currentTimeSecondsSinceEpoch = m_stream.ReadInt();
+			i_warType = m_stream.ReadInt();
 			m_value176 = m_stream.IsAtEnd() ? null : ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.BATTLE_MODIFIER);
 		}
 
@@ -44,8 +44,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_attackerAvatar.Encode(m_stream);
 			m_defenderClientHome.Encode(m_stream);
 			m_defenderAvatar.Encode(m_stream);
-			m_stream.WriteInt(m_currentTimeSecondsSinceEpoch);
-			m_stream.WriteInt(m_warType);
+			m_stream.WriteInt(i_currentTimeSecondsSinceEpoch);
+			m_stream.WriteInt(i_warType);
 			ByteStreamHelper.WriteDataReference(m_stream, m_value176);
 		}
 
@@ -60,8 +60,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_attackerAvatar = null;
 			m_defenderClientHome = null;
 			m_defenderAvatar = null;
-			m_currentTimeSecondsSinceEpoch = 0;
-			m_warType = 0;
+			i_currentTimeSecondsSinceEpoch = 0;
+			i_warType = 0;
 			m_value176 = null;
 		}
 
@@ -92,13 +92,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetDefenderAvatar(LogicClientAvatar value) => m_defenderAvatar = value;
 
-		public int GetCurrentTimeSecondsSinceEpoch() => m_currentTimeSecondsSinceEpoch;
+		public int GetCurrentTimeSecondsSinceEpoch() => i_currentTimeSecondsSinceEpoch;
 
-		public void SetCurrentTimeSecondsSinceEpoch(int value) => m_currentTimeSecondsSinceEpoch = value;
+		public void SetCurrentTimeSecondsSinceEpoch(int value) => i_currentTimeSecondsSinceEpoch = value;
 
-		public int GetWarType() => m_warType;
+		public int GetWarType() => i_warType;
 
-		public void SetWarType(int value) => m_warType = value;
+		public void SetWarType(int value) => i_warType = value;
 
 		public LogicData GetValue176() => m_value176;
 

@@ -11,10 +11,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicPlacePendingBuildingCommand : LogicCommand
 	{
-		private int m_stage;
-		private int m_x;
-		private int m_y;
-		private int m_upgradeLevel;
+		private int i_stage;
+		private int i_x;
+		private int i_y;
+		private int i_upgradeLevel;
 
 		private LogicGameObjectData m_gameObjectData;
 
@@ -25,33 +25,33 @@ namespace Supercell.Magic.Logic.Command.Home
 		public LogicPlacePendingBuildingCommand(LogicGameObjectData data, int upgradeLevel, int x, int y, int stage)
 		{
 			m_gameObjectData = data;
-			m_upgradeLevel = upgradeLevel;
-			m_x = x;
-			m_y = y;
-			m_stage = stage;
+			i_upgradeLevel = upgradeLevel;
+			i_x = x;
+			i_y = y;
+			i_stage = stage;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_stage = stream.ReadVInt();
-			m_x = stream.ReadVInt();
-			m_y = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 			// Not in Game.i64: data that cannot be placed is refused instead of being read as a game object.
 			m_gameObjectData = ByteStreamHelper.ReadDataReference(stream) as LogicGameObjectData;
-			m_upgradeLevel = stream.ReadVInt();
+			i_upgradeLevel = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_stage);
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_stage);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_y);
 			ByteStreamHelper.WriteDataReference(encoder, m_gameObjectData);
-			encoder.WriteVInt(m_upgradeLevel);
+			encoder.WriteVInt(i_upgradeLevel);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -78,17 +78,17 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (!m_gameObjectData.IsEnabledOnStage(m_stage))
+			if (!m_gameObjectData.IsEnabledOnStage(i_stage))
 			{
 				return -4;
 			}
 
-			if (!level.IsStageUnlocked(level.GetVillageType(), m_stage))
+			if (!level.IsStageUnlocked(level.GetVillageType(), i_stage))
 			{
 				return -5;
 			}
 
-			if (level.GetUnplacedBuildingCount(m_gameObjectData, m_upgradeLevel) < 1)
+			if (level.GetUnplacedBuildingCount(m_gameObjectData, i_upgradeLevel) < 1)
 			{
 				switch (m_gameObjectData)
 				{
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private int PlaceStoredDecoration(LogicLevel level, LogicDecoData decoData)
 		{
-			if (!level.IsValidPlaceForDecoration(m_x, m_y, m_stage, decoData.GetWidth(), decoData.GetHeight(), null))
+			if (!level.IsValidPlaceForDecoration(i_x, i_y, i_stage, decoData.GetWidth(), decoData.GetHeight(), null))
 			{
 				return -11;
 			}
@@ -128,7 +128,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -10;
 			}
 
-			deco.SetPositionXY(m_x << 9, m_y << 9, m_stage);
+			deco.SetPositionXY(i_x << 9, i_y << 9, i_stage);
 			return 0;
 		}
 
@@ -146,14 +146,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -21;
 			}
 
-			if (!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, heroFlagData.GetWidth(), heroFlagData.GetHeight(), null))
+			if (!level.IsValidPlaceForBuilding(i_x, i_y, i_stage, heroFlagData.GetWidth(), heroFlagData.GetHeight(), null))
 			{
 				return -12;
 			}
 
-			LogicHeroFlag heroFlag = (LogicHeroFlag)LogicGameObjectFactory.CreateGameObject(heroFlagData, level, level.GetVillageType(), m_stage);
+			LogicHeroFlag heroFlag = (LogicHeroFlag)LogicGameObjectFactory.CreateGameObject(heroFlagData, level, level.GetVillageType(), i_stage);
 
-			heroFlag.SetInitialPosition(m_x << 9, m_y << 9);
+			heroFlag.SetInitialPosition(i_x << 9, i_y << 9);
 			heroFlag.SetInitialHero(false, level.GetActiveLayout(heroFlagData.GetVillageType()));
 			level.GetGameObjectManager().AddGameObject(heroFlag, -1);
 
@@ -163,7 +163,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private int PlaceBuilding(LogicLevel level, LogicBuildingData buildingData)
 		{
-			if (!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, buildingData.GetWidth(), buildingData.GetHeight(), null))
+			if (!level.IsValidPlaceForBuilding(i_x, i_y, i_stage, buildingData.GetWidth(), buildingData.GetHeight(), null))
 			{
 				return 0;
 			}
@@ -173,7 +173,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			int townHallLevel = buildingData.GetVillageType() == 1 ? homeOwnerAvatar.GetVillage2TownHallLevel() : homeOwnerAvatar.GetTownHallLevel();
 
-			if (heroData != null && m_upgradeLevel > heroData.GetMaxUpgradeLevelForTownHallLevel(townHallLevel))
+			if (heroData != null && i_upgradeLevel > heroData.GetMaxUpgradeLevelForTownHallLevel(townHallLevel))
 			{
 				return -66;
 			}
@@ -183,9 +183,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -67;
 			}
 
-			level.UnplacedBuildingConsumed(buildingData, m_upgradeLevel);
+			level.UnplacedBuildingConsumed(buildingData, i_upgradeLevel);
 
-			int upgradeLevel = m_upgradeLevel;
+			int upgradeLevel = i_upgradeLevel;
 
 			if (heroData != null && upgradeLevel >= 1)
 			{
@@ -197,9 +197,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				upgradeLevel = 0;
 			}
 
-			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(buildingData, level, level.GetVillageType(), m_stage);
+			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(buildingData, level, level.GetVillageType(), i_stage);
 
-			building.SetInitialPosition(m_x << 9, m_y << 9);
+			building.SetInitialPosition(i_x << 9, i_y << 9);
 			level.GetGameObjectManager().AddGameObject(building, -1);
 			building.FinishConstruction(false, true);
 			building.SetUpgradeLevel(upgradeLevel);
@@ -246,7 +246,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private int PlaceTrap(LogicLevel level, LogicTrapData trapData)
 		{
-			if (!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, trapData.GetWidth(), trapData.GetHeight(), null))
+			if (!level.IsValidPlaceForBuilding(i_x, i_y, i_stage, trapData.GetWidth(), trapData.GetHeight(), null))
 			{
 				return 0;
 			}
@@ -256,13 +256,13 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -68;
 			}
 
-			level.UnplacedBuildingConsumed(trapData, m_upgradeLevel);
+			level.UnplacedBuildingConsumed(trapData, i_upgradeLevel);
 
-			LogicTrap trap = (LogicTrap)LogicGameObjectFactory.CreateGameObject(trapData, level, level.GetVillageType(), m_stage);
+			LogicTrap trap = (LogicTrap)LogicGameObjectFactory.CreateGameObject(trapData, level, level.GetVillageType(), i_stage);
 
 			trap.FinishConstruction(false);
-			trap.SetInitialPosition(m_x << 9, m_y << 9);
-			trap.SetUpgradeLevel(m_upgradeLevel);
+			trap.SetInitialPosition(i_x << 9, i_y << 9);
+			trap.SetUpgradeLevel(i_upgradeLevel);
 			level.GetGameObjectManager().AddGameObject(trap, -1);
 
 			UpdateDefensiveLayout(level);
@@ -272,16 +272,16 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private int PlaceDecoration(LogicLevel level, LogicDecoData decoData)
 		{
-			if (!level.IsValidPlaceForDecoration(m_x, m_y, m_stage, decoData.GetWidth(), decoData.GetHeight(), null))
+			if (!level.IsValidPlaceForDecoration(i_x, i_y, i_stage, decoData.GetWidth(), decoData.GetHeight(), null))
 			{
 				return 0;
 			}
 
-			level.UnplacedBuildingConsumed(decoData, m_upgradeLevel);
+			level.UnplacedBuildingConsumed(decoData, i_upgradeLevel);
 
-			LogicDeco deco = (LogicDeco)LogicGameObjectFactory.CreateGameObject(decoData, level, level.GetVillageType(), m_stage);
+			LogicDeco deco = (LogicDeco)LogicGameObjectFactory.CreateGameObject(decoData, level, level.GetVillageType(), i_stage);
 
-			deco.SetInitialPosition(m_x << 9, m_y << 9);
+			deco.SetInitialPosition(i_x << 9, i_y << 9);
 			level.GetGameObjectManager().AddGameObject(deco, -1);
 			deco.OnDecoPlaced();
 
@@ -292,7 +292,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		private bool HasRoomOnStage(LogicLevel level)
 		{
 			return level.GetVillageType() != 1 ||
-				   LogicGamePlayUtil.CanAddToBuilderBaseStage(m_gameObjectData, 1, level, m_stage, level.GetActiveLayout(1), false, null);
+				   LogicGamePlayUtil.CanAddToBuilderBaseStage(m_gameObjectData, 1, level, i_stage, level.GetActiveLayout(1), false, null);
 		}
 
 		private void UpdateDefensiveLayout(LogicLevel level)

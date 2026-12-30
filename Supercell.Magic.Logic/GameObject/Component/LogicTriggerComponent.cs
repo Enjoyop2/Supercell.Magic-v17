@@ -9,19 +9,19 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	{
 		private readonly int m_triggerRadius;
 		private readonly int m_minTriggerHousingLimit;
-		private int m_value28;
+		private int i_value28;
 
-		private bool m_triggered;
-		private bool m_airTrigger;
-		private bool m_groundTrigger;
+		private bool b_triggered;
+		private bool b_airTrigger;
+		private bool b_groundTrigger;
 		private readonly bool m_value35; // invisible troops trigger it as well
 
 		public LogicTriggerComponent(LogicGameObject gameObject, int triggerRadius, bool airTrigger, bool groundTrigger, bool value35, int minTriggerHousingLimit) :
 			base(gameObject)
 		{
 			m_triggerRadius = triggerRadius;
-			m_airTrigger = airTrigger;
-			m_groundTrigger = groundTrigger;
+			b_airTrigger = airTrigger;
+			b_groundTrigger = groundTrigger;
 			m_value35 = value35;
 			m_minTriggerHousingLimit = minTriggerHousingLimit;
 		}
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicLevel level = m_parent.GetLevel();
 
-			if (m_triggered || !level.IsInCombatState() || level.GetGameMode().GetValue84() >= 0 || ((level.GetLogicTime().GetTick() / 4) & 7) != 0)
+			if (b_triggered || !level.IsInCombatState() || level.GetGameMode().GetValue84() >= 0 || ((level.GetLogicTime().GetTick() / 4) & 7) != 0)
 			{
 				return;
 			}
@@ -72,14 +72,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 				else if (housingSpace >= 1 && housingSpace >= m_minTriggerHousingLimit)
 				{
-					m_triggered = true;
+					b_triggered = true;
 					return;
 				}
 			}
 
 			if (totalHousingSpace >= 1 && totalHousingSpace >= m_minTriggerHousingLimit)
 			{
-				m_triggered = true;
+				b_triggered = true;
 			}
 		}
 
@@ -95,7 +95,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			LogicCharacterData data = character.GetCharacterData();
 
-			if (m_value28 >= 1 && (data.GetHousingSpace() > m_value28 || character.IsSiegeMachine()))
+			if (i_value28 >= 1 && (data.GetHousingSpace() > i_value28 || character.IsSiegeMachine()))
 			{
 				return 0;
 			}
@@ -112,7 +112,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return 0;
 			}
 
-			if (character.IsFlying() ? !m_airTrigger : !m_groundTrigger)
+			if (character.IsFlying() ? !b_airTrigger : !b_groundTrigger)
 			{
 				return 0;
 			}
@@ -175,27 +175,27 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>Troops that need more housing space than this do not trigger the trap, 0 for no limit.</summary>
 		public void SetValue28(int value)
 		{
-			m_value28 = value;
+			i_value28 = value;
 		}
 
 		public void SetAirTrigger(bool value)
 		{
-			m_airTrigger = value;
+			b_airTrigger = value;
 		}
 
 		public void SetGroundTrigger(bool value)
 		{
-			m_groundTrigger = value;
+			b_groundTrigger = value;
 		}
 
 		public bool IsTriggered()
 		{
-			return m_triggered;
+			return b_triggered;
 		}
 
 		public void SetTriggerToTrue()
 		{
-			m_triggered = true;
+			b_triggered = true;
 		}
 
 		/// <summary>A character that has just come to the battlefield can stand on a trap already.</summary>
@@ -212,13 +212,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				LogicTriggerComponent triggerComponent = (LogicTriggerComponent)components[i];
 
-				if (!triggerComponent.m_triggered)
+				if (!triggerComponent.b_triggered)
 				{
 					int housingSpace = triggerComponent.ObjectClose(character);
 
 					if (housingSpace >= 1 && housingSpace >= triggerComponent.m_minTriggerHousingLimit)
 					{
-						triggerComponent.m_triggered = true;
+						triggerComponent.b_triggered = true;
 					}
 				}
 			}

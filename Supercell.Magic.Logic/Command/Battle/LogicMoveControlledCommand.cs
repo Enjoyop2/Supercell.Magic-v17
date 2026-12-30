@@ -11,9 +11,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player sends the controlled hero to a place or to a target.</summary>
 	public sealed class LogicMoveControlledCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private int m_globalID;
+		private int i_x;
+		private int i_y;
+		private int i_globalID;
 
 		public LogicMoveControlledCommand()
 		{
@@ -21,26 +21,26 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 		public LogicMoveControlledCommand(int x, int y)
 		{
-			m_x = x;
-			m_y = y;
+			i_x = x;
+			i_y = y;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_x = stream.ReadVInt();
-			m_y = stream.ReadVInt();
-			m_globalID = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
+			i_globalID = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_y);
-			encoder.WriteVInt(m_globalID);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_y);
+			encoder.WriteVInt(i_globalID);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -80,27 +80,27 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -5;
 			}
 
-			if (m_globalID == 0)
+			if (i_globalID == 0)
 			{
 				if (!hero.IsFlying())
 				{
-					if (tileMap.GetTile(m_x >> 9, m_y >> 9) == null)
+					if (tileMap.GetTile(i_x >> 9, i_y >> 9) == null)
 					{
 						return -6;
 					}
 
-					if (!tileMap.IsPassablePathFinder(m_x >> 8, m_y >> 8))
+					if (!tileMap.IsPassablePathFinder(i_x >> 8, i_y >> 8))
 					{
 						return -7;
 					}
 				}
 
-				bool moved = hero.GetCombatComponent().SetMovementOverride(m_x, m_y);
-				level.GetGameListener().ControlledUnitMoved(hero.GetCharacterData(), m_x, m_y, hero.GetStage(), !moved);
+				bool moved = hero.GetCombatComponent().SetMovementOverride(i_x, i_y);
+				level.GetGameListener().ControlledUnitMoved(hero.GetCharacterData(), i_x, i_y, hero.GetStage(), !moved);
 				return 0;
 			}
 
-			LogicGameObject target = level.GetGameObjectManager().GetGameObjectByID(m_globalID);
+			LogicGameObject target = level.GetGameObjectManager().GetGameObjectByID(i_globalID);
 
 			if (target == null)
 			{
@@ -146,9 +146,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_globalID", new LogicJSONNumber(m_globalID));
-			jsonObject.Put("m_x", new LogicJSONNumber(m_x));
-			jsonObject.Put("m_y", new LogicJSONNumber(m_y));
+			jsonObject.Put("m_globalID", new LogicJSONNumber(i_globalID));
+			jsonObject.Put("m_x", new LogicJSONNumber(i_x));
+			jsonObject.Put("m_y", new LogicJSONNumber(i_y));
 			jsonObject.Put("base", base.GetJSONForReplay());
 
 			return jsonObject;
@@ -164,9 +164,9 @@ namespace Supercell.Magic.Logic.Command.Battle
 			}
 
 			base.LoadFromJSON(baseObject);
-			m_globalID = LogicJSONHelper.GetInt(jsonRoot, "m_globalID", 0);
-			m_x = LogicJSONHelper.GetInt(jsonRoot, "m_x", 0);
-			m_y = LogicJSONHelper.GetInt(jsonRoot, "m_y", 0);
+			i_globalID = LogicJSONHelper.GetInt(jsonRoot, "m_globalID", 0);
+			i_x = LogicJSONHelper.GetInt(jsonRoot, "m_x", 0);
+			i_y = LogicJSONHelper.GetInt(jsonRoot, "m_y", 0);
 		}
 	}
 }

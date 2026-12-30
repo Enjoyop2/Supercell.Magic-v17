@@ -7,9 +7,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 29388;
 
-		private int m_subtick;
-		private int m_clientChecksum;
-		private int m_serverChecksum;
+		private int i_subtick;
+		private int i_clientChecksum;
+		private int i_serverChecksum;
 
 		private LogicJSONObject m_debugJSON;
 
@@ -27,9 +27,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Decode();
 
-			m_serverChecksum = m_stream.ReadInt();
-			m_clientChecksum = m_stream.ReadInt();
-			m_subtick = m_stream.ReadInt();
+			i_serverChecksum = m_stream.ReadInt();
+			i_clientChecksum = m_stream.ReadInt();
+			i_subtick = m_stream.ReadInt();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -46,9 +46,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_serverChecksum);
-			m_stream.WriteInt(m_clientChecksum);
-			m_stream.WriteInt(m_subtick);
+			m_stream.WriteInt(i_serverChecksum);
+			m_stream.WriteInt(i_clientChecksum);
+			m_stream.WriteInt(i_subtick);
 
 			if (m_debugJSON != null)
 			{
@@ -79,32 +79,32 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetServerChecksum()
 		{
-			return m_serverChecksum;
+			return i_serverChecksum;
 		}
 
 		public void SetServerChecksum(int value)
 		{
-			m_serverChecksum = value;
+			i_serverChecksum = value;
 		}
 
 		public int GetClientChecksum()
 		{
-			return m_clientChecksum;
+			return i_clientChecksum;
 		}
 
 		public void SetClientChecksum(int value)
 		{
-			m_clientChecksum = value;
+			i_clientChecksum = value;
 		}
 
 		public int GetSubTick()
 		{
-			return m_subtick;
+			return i_subtick;
 		}
 
 		public void SetSubTick(int value)
 		{
-			m_subtick = value;
+			i_subtick = value;
 		}
 
 		public LogicJSONObject RemoveDebugJSON()

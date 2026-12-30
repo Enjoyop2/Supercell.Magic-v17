@@ -6,24 +6,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimGamesPersonalRewardCommand : LogicCommand
 	{
-		private int m_threshold;
-		private int m_index;
-		private bool m_alternate;
+		private int i_threshold;
+		private int i_index;
+		private bool b_alternate;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_threshold = stream.ReadInt();
-			m_index = stream.ReadInt();
-			m_alternate = stream.ReadBoolean();
+			i_threshold = stream.ReadInt();
+			i_index = stream.ReadInt();
+			b_alternate = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_threshold);
-			encoder.WriteInt(m_index);
-			encoder.WriteBoolean(m_alternate);
+			encoder.WriteInt(i_threshold);
+			encoder.WriteInt(i_index);
+			encoder.WriteBoolean(b_alternate);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!allianceGamesManager.CheckCanClaimPersonalReward(m_threshold, m_index, m_alternate))
+			if (!allianceGamesManager.CheckCanClaimPersonalReward(i_threshold, i_index, b_alternate))
 			{
 				return -2;
 			}
 
-			return allianceGamesManager.ClaimPersonalReward(m_threshold, m_index, m_alternate) ? 0 : -3;
+			return allianceGamesManager.ClaimPersonalReward(i_threshold, i_index, b_alternate) ? 0 : -3;
 		}
 
 		public override LogicCommandType GetCommandType()

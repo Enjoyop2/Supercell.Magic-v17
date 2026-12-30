@@ -13,14 +13,14 @@ namespace Supercell.Magic.Logic.Command.Home
 		private const int PAY_WITH_RESOURCE = 0;
 		private const int PAY_WITH_BOOSTER = 2;
 
-		private int m_payType;
+		private int i_payType;
 		private LogicSuperLicenceData m_licenceData;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_payType = stream.ReadVInt();
+			i_payType = stream.ReadVInt();
 			m_licenceData = (LogicSuperLicenceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.SUPER_LICENCE);
 		}
 
@@ -28,7 +28,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_payType);
+			encoder.WriteVInt(i_payType);
 			ByteStreamHelper.WriteDataReference(encoder, m_licenceData);
 		}
 
@@ -74,7 +74,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			if (m_payType == LogicBuySuperLicenceCommand.PAY_WITH_BOOSTER)
+			if (i_payType == LogicBuySuperLicenceCommand.PAY_WITH_BOOSTER)
 			{
 				LogicBoosterData booster = m_licenceData.GetBooster();
 
@@ -85,7 +85,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				playerAvatar.CommodityCountChangeHelper(0, booster, -1);
 			}
-			else if (m_payType == LogicBuySuperLicenceCommand.PAY_WITH_RESOURCE)
+			else if (i_payType == LogicBuySuperLicenceCommand.PAY_WITH_RESOURCE)
 			{
 				int cost = superLicencesManager.GetCost(m_licenceData);
 

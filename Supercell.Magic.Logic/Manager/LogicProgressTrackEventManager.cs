@@ -32,28 +32,28 @@ namespace Supercell.Magic.Logic.Manager
 		private LogicCalendar m_calendar;
 		private LogicCalendarEventProgressTrack m_activeEvent;
 
-		private int m_extraTokenRewardAmount;
-		private int m_extraTokensClaimed;
-		private int m_cachedActiveEventId;
-		private int m_eventEndTimestamp;
-		private int m_trackEndTimestamp;
-		private bool m_eventTrackFinished;
-		private bool m_debugUnlockAllCombatItems;
+		private int i_extraTokenRewardAmount;
+		private int i_extraTokensClaimed;
+		private int i_cachedActiveEventId;
+		private int i_eventEndTimestamp;
+		private int i_trackEndTimestamp;
+		private bool b_eventTrackFinished;
+		private bool b_debugUnlockAllCombatItems;
 		private long m_resourceLastCollected;
-		private int m_version;
-		private int m_eventStartTHLevel;
-		private int m_eventStartBHLevel;
-		private bool m_premium;
-		private int m_score;
-		private int m_lastSeenScore;
-		private bool m_seenEventStart;
-		private int m_lastPremiumEnded;
-		private bool m_trackEndNotification;
-		private bool m_trackEndDecoNotification;
-		private int m_trackEndNotificationTimestamp;
-		private bool m_eventEndNotification;
-		private int m_eventEndNotificationGold;
-		private int m_eventEndNotificationTimestamp;
+		private int i_version;
+		private int i_eventStartTHLevel;
+		private int i_eventStartBHLevel;
+		private bool b_premium;
+		private int i_score;
+		private int i_lastSeenScore;
+		private bool b_seenEventStart;
+		private int i_lastPremiumEnded;
+		private bool b_trackEndNotification;
+		private bool b_trackEndDecoNotification;
+		private int i_trackEndNotificationTimestamp;
+		private bool b_eventEndNotification;
+		private int i_eventEndNotificationGold;
+		private int i_eventEndNotificationTimestamp;
 
 		private readonly LogicArrayList<int> m_extraTokenResourceCosts = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_freeRewards = new LogicArrayList<int>();
@@ -77,7 +77,7 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>The player can still move on on the track.</summary>
 		public bool IsEventTrackActive()
 		{
-			return m_activeEvent != null && !m_eventTrackFinished;
+			return m_activeEvent != null && !b_eventTrackFinished;
 		}
 
 		/// <summary>The shop and the rewards stay open after the track is over.</summary>
@@ -97,7 +97,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool ShouldShowPremiumEventPurchase()
 		{
-			if (m_activeEvent == null || m_premium || m_premiumTierRewards.Size() == 0)
+			if (m_activeEvent == null || b_premium || m_premiumTierRewards.Size() == 0)
 				return false;
 
 			int hours = LogicDataTables.GetGlobalByName("PROGRESS_TRACK_EVENT_EVENT_PASS_PURCHASE_CUTOFF_HOURS", null).GetNumberValue();
@@ -106,43 +106,43 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasPremiumEventAccess()
 		{
-			return m_premium;
+			return b_premium;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public int GetLastSeenScore()
 		{
-			return m_lastSeenScore;
+			return i_lastSeenScore;
 		}
 
 		public void SetLastSeenScore(int value)
 		{
-			m_lastSeenScore = value;
+			i_lastSeenScore = value;
 		}
 
 		public bool HasSeenEventStart()
 		{
-			return m_seenEventStart;
+			return b_seenEventStart;
 		}
 
 		public void SetSeenEventStart(bool value)
 		{
-			m_seenEventStart = value;
+			b_seenEventStart = value;
 		}
 
 		// LogicProgressTrackEventManager::debugUnlockAllTroops (0x100e0f5cc)
 		public void DebugUnlockAllTroops()
 		{
-			m_debugUnlockAllCombatItems = true;
+			b_debugUnlockAllCombatItems = true;
 		}
 
 		public bool IsDebugUnlockAllCombatItems()
 		{
-			return m_debugUnlockAllCombatItems;
+			return b_debugUnlockAllCombatItems;
 		}
 
 		private int GetCurrentTime()
@@ -170,17 +170,17 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			m_activeEvent = calendarEvent;
-			m_seenEventStart = false;
-			m_eventTrackFinished = false;
+			b_seenEventStart = false;
+			b_eventTrackFinished = false;
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_VARIABLE, calendarEvent.GetId());
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_FINISHED_VARIABLE, 0);
-			m_eventStartTHLevel = m_avatar.GetTownHallLevel();
-			m_eventStartBHLevel = m_avatar.GetVillage2TownHallLevel();
+			i_eventStartTHLevel = m_avatar.GetTownHallLevel();
+			i_eventStartBHLevel = m_avatar.GetVillage2TownHallLevel();
 			SetMissionCompleted(LogicDataTables.GetMedalEventIntroMissionData(), false);
 			SetMissionCompleted(LogicDataTables.GetMedalEventOutroMissionData(), false);
-			m_version = 1;
-			m_trackEndNotification = false;
-			m_eventEndNotification = false;
+			i_version = 1;
+			b_trackEndNotification = false;
+			b_eventEndNotification = false;
 			m_resourceLastCollected = 0;
 			CacheEventData(calendarEvent);
 
@@ -192,7 +192,7 @@ namespace Supercell.Magic.Logic.Manager
 				// The game reports the intro for the outro as well.
 				m_avatar.SetMissionCompleted(LogicDataTables.GetMedalEventOutroMissionData(), true);
 				m_avatar.GetChangeListener().CommodityCountChanged(0, LogicDataTables.GetMedalEventIntroMissionData(), 1);
-				m_trackEndNotification = false;
+				b_trackEndNotification = false;
 			}
 
 			SetResourceCount(LogicDataTables.GetSourElixirData(), 0);
@@ -216,19 +216,19 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>The track is over: the building and the troops of the event leave the home.</summary>
 		private void FinishEventTrack()
 		{
-			m_eventTrackFinished = true;
+			b_eventTrackFinished = true;
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_FINISHED_VARIABLE, 1);
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.BOOSTED_TROOP_VARIABLE, 0);
-			m_trackEndDecoNotification = RemoveEventBuilding();
+			b_trackEndDecoNotification = RemoveEventBuilding();
 			m_avatar.CleanUpCalendarUnits();
-			m_trackEndNotification = true;
-			m_trackEndNotificationTimestamp = m_eventEndTimestamp;
+			b_trackEndNotification = true;
+			i_trackEndNotificationTimestamp = i_eventEndTimestamp;
 		}
 
 		/// <summary>The player gets the rewards that he left open, and gold for his tokens.</summary>
 		public void EndEvent()
 		{
-			if (!m_eventTrackFinished)
+			if (!b_eventTrackFinished)
 			{
 				FinishEventTrack();
 			}
@@ -246,14 +246,14 @@ namespace Supercell.Magic.Logic.Manager
 			m_eventEndRewards.Clear();
 			m_eventEndRewardsPremium.Clear();
 
-			m_eventEndNotificationGold = ConvertEventTokens();
+			i_eventEndNotificationGold = ConvertEventTokens();
 			RemoveEventTombstones();
-			m_eventEndNotification = true;
-			m_eventEndNotificationTimestamp = m_eventEndTimestamp;
+			b_eventEndNotification = true;
+			i_eventEndNotificationTimestamp = i_eventEndTimestamp;
 
-			if (m_premium)
+			if (b_premium)
 			{
-				m_lastPremiumEnded = m_eventEndTimestamp;
+				i_lastPremiumEnded = i_eventEndTimestamp;
 			}
 
 			LogicArrayList<LogicVariableData> perks = LogicVariableData.GetAllProgressTrackEventPerkData();
@@ -275,10 +275,10 @@ namespace Supercell.Magic.Logic.Manager
 			LogicProgressTrackEventManager.CopyRewards(calendarEvent.GetPremiumTierRewards(), m_premiumTierRewards);
 			m_extraTokenResourceCosts.Clear();
 			m_extraTokenResourceCosts.AddAll(calendarEvent.GetExtraTokenResourceCosts());
-			m_extraTokenRewardAmount = calendarEvent.GetExtraTokenRewardAmount();
-			m_cachedActiveEventId = calendarEvent.GetId();
-			m_eventEndTimestamp = calendarEvent.GetEndTime();
-			m_trackEndTimestamp = calendarEvent.GetProgressTrackEndTime();
+			i_extraTokenRewardAmount = calendarEvent.GetExtraTokenRewardAmount();
+			i_cachedActiveEventId = calendarEvent.GetId();
+			i_eventEndTimestamp = calendarEvent.GetEndTime();
+			i_trackEndTimestamp = calendarEvent.GetProgressTrackEndTime();
 		}
 
 		private static void CopyRewards(LogicArrayList<LogicDataSlot> source, LogicArrayList<LogicDataSlot> destination)
@@ -322,7 +322,7 @@ namespace Supercell.Magic.Logic.Manager
 				gameObjectManager.RemoveGameObject(eventBuildings[i]);
 			}
 
-			if (eventBuildings.Size() == 0 || m_version != 0 || !HasCompletedEvent())
+			if (eventBuildings.Size() == 0 || i_version != 0 || !HasCompletedEvent())
 			{
 				return false;
 			}
@@ -342,7 +342,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasCompletedEvent()
 		{
-			return m_score >= GetEventCompletionScore();
+			return i_score >= GetEventCompletionScore();
 		}
 
 		private int GetEventCompletionScore()
@@ -385,19 +385,19 @@ namespace Supercell.Magic.Logic.Manager
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_VARIABLE, 0);
 			m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_FINISHED_VARIABLE, 0);
 			m_activeEvent = null;
-			m_trackEndTimestamp = 0;
-			m_eventEndTimestamp = 0;
-			m_premium = false;
-			m_score = 0;
-			m_lastSeenScore = 0;
+			i_trackEndTimestamp = 0;
+			i_eventEndTimestamp = 0;
+			b_premium = false;
+			i_score = 0;
+			i_lastSeenScore = 0;
 			m_freeRewards.Clear();
 			m_premiumRewards.Clear();
-			m_extraTokensClaimed = 0;
+			i_extraTokensClaimed = 0;
 			m_freeTierRewards.Clear();
 			m_premiumTierRewards.Clear();
 			m_tierScores.Clear();
-			m_seenEventStart = false;
-			m_eventTrackFinished = false;
+			b_seenEventStart = false;
+			b_eventTrackFinished = false;
 		}
 
 		/// <param name="mini">An event with the mini pass only opens with that one.</param>
@@ -414,7 +414,7 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			m_premium = true;
+			b_premium = true;
 			m_avatar.CommodityCountChangeHelper(0, LogicDataTables.GetSourElixirData(), m_activeEvent.GetExtraSoftCurrencyOnEventPassPurchase());
 			TrackRewardsNeedingAutoClaimAtEventEnd();
 		}
@@ -425,11 +425,11 @@ namespace Supercell.Magic.Logic.Manager
 			m_eventEndRewards.Clear();
 			m_eventEndRewardsPremium.Clear();
 
-			for (int i = 0; i < m_tierScores.Size() && m_tierScores[i] <= m_score; i++)
+			for (int i = 0; i < m_tierScores.Size() && m_tierScores[i] <= i_score; i++)
 			{
 				TrackReward(i, false, m_eventEndRewards);
 
-				if (m_premium)
+				if (b_premium)
 				{
 					TrackReward(i, true, m_eventEndRewardsPremium);
 				}
@@ -451,7 +451,7 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			for (int i = 0; i < m_tierScores.Size(); i++)
 			{
-				if (m_score < m_tierScores[i])
+				if (i_score < m_tierScores[i])
 				{
 					return m_tierScores[i];
 				}
@@ -483,7 +483,7 @@ namespace Supercell.Magic.Logic.Manager
 				return false;
 			}
 
-			return (!premium || m_premium) && m_tierScores[tier] <= m_score;
+			return (!premium || b_premium) && m_tierScores[tier] <= i_score;
 		}
 
 		public bool CanClaimReward(int tier, bool premium, bool alternative)
@@ -509,7 +509,7 @@ namespace Supercell.Magic.Logic.Manager
 				case LogicDataType.CHARACTER:
 				case LogicDataType.SPELL:
 				case LogicDataType.SUPER_LICENCE:
-					return !m_eventTrackFinished;
+					return !b_eventTrackFinished;
 				case LogicDataType.VARIABLE:
 				case LogicDataType.SKIN:
 				case LogicDataType.VILLAGE_BACKGROUND:
@@ -553,8 +553,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			return resourceData.GetVillageType() == 1
-				? LogicDataTables.GetTownHallLevel(m_eventStartBHLevel).GetResourceScalingPercentage2()
-				: LogicDataTables.GetTownHallLevel(m_eventStartTHLevel).GetResourceScalingPercentage();
+				? LogicDataTables.GetTownHallLevel(i_eventStartBHLevel).GetResourceScalingPercentage2()
+				: LogicDataTables.GetTownHallLevel(i_eventStartTHLevel).GetResourceScalingPercentage();
 		}
 
 		private int GetScaledCount(LogicDataSlot reward)
@@ -725,11 +725,11 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>A better perk claims the weaker ones that the player left open.</summary>
 		private void AutoClaimRedundantRewards(LogicDataSlot reward)
 		{
-			for (int i = 0; i < m_tierScores.Size() && m_tierScores[i] <= m_score; i++)
+			for (int i = 0; i < m_tierScores.Size() && m_tierScores[i] <= i_score; i++)
 			{
 				AutoClaimRedundantReward(i, false, reward);
 
-				if (m_premium)
+				if (b_premium)
 				{
 					AutoClaimRedundantReward(i, true, reward);
 				}
@@ -771,14 +771,14 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasClaimedAllExtraTokens()
 		{
-			return m_extraTokensClaimed >= m_extraTokenResourceCosts.Size();
+			return i_extraTokensClaimed >= m_extraTokenResourceCosts.Size();
 		}
 
 		/// <summary>The event resource above the last tier pays for more tokens.</summary>
 		public bool CanClaimExtraTokens()
 		{
 			int resourceCount = m_avatar.GetResourceCount(LogicDataTables.GetSourElixirData());
-			return resourceCount - GetEventCompletionScore() >= (HasClaimedAllExtraTokens() ? 0 : m_extraTokenResourceCosts[m_extraTokensClaimed]);
+			return resourceCount - GetEventCompletionScore() >= (HasClaimedAllExtraTokens() ? 0 : m_extraTokenResourceCosts[i_extraTokensClaimed]);
 		}
 
 		public bool ClaimExtraTokens()
@@ -788,8 +788,8 @@ namespace Supercell.Magic.Logic.Manager
 				return false;
 			}
 
-			m_extraTokensClaimed += 1;
-			m_avatar.CommodityCountChangeHelper(0, LogicDataTables.GetEventTokenData(), m_extraTokenRewardAmount);
+			i_extraTokensClaimed += 1;
+			m_avatar.CommodityCountChangeHelper(0, LogicDataTables.GetEventTokenData(), i_extraTokenRewardAmount);
 
 			return true;
 		}
@@ -801,17 +801,17 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (m_trackEndNotification)
+			if (b_trackEndNotification)
 			{
-				m_trackEndNotification = false;
-				m_trackEndNotificationTimestamp = 0;
+				b_trackEndNotification = false;
+				i_trackEndNotificationTimestamp = 0;
 			}
 
-			if (m_eventEndNotification)
+			if (b_eventEndNotification)
 			{
-				m_eventEndNotification = false;
-				m_eventEndNotificationGold = 0;
-				m_eventEndNotificationTimestamp = 0;
+				b_eventEndNotification = false;
+				i_eventEndNotificationGold = 0;
+				i_eventEndNotificationTimestamp = 0;
 			}
 
 			if (m_activeEvent == null)
@@ -821,9 +821,9 @@ namespace Supercell.Magic.Logic.Manager
 
 			int score = m_avatar.GetResourceCount(LogicDataTables.GetSourElixirData());
 
-			if (m_score != score)
+			if (i_score != score)
 			{
-				m_score = score;
+				i_score = score;
 				TrackRewardsNeedingAutoClaimAtEventEnd();
 			}
 
@@ -833,7 +833,7 @@ namespace Supercell.Magic.Logic.Manager
 			{
 				EndEvent();
 			}
-			else if (!m_eventTrackFinished && currentTime >= m_activeEvent.GetProgressTrackEndTime())
+			else if (!b_eventTrackFinished && currentTime >= m_activeEvent.GetProgressTrackEndTime())
 			{
 				FinishEventTrack();
 			}
@@ -861,9 +861,9 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (homeState || m_version == 0)
+			if (homeState || i_version == 0)
 			{
-				if (m_eventTrackFinished)
+				if (b_eventTrackFinished)
 				{
 					m_avatar.SetVariableById(LogicProgressTrackEventManager.EVENT_FINISHED_VARIABLE, 1);
 				}
@@ -877,11 +877,11 @@ namespace Supercell.Magic.Logic.Manager
 					TrackRewardsNeedingAutoClaimAtEventEnd();
 				}
 
-				if (m_eventEndTimestamp < timestamp)
+				if (i_eventEndTimestamp < timestamp)
 				{
 					EndEvent();
 				}
-				else if (m_trackEndTimestamp < timestamp && !m_eventTrackFinished)
+				else if (i_trackEndTimestamp < timestamp && !b_eventTrackFinished)
 				{
 					FinishEventTrack();
 				}
@@ -889,14 +889,14 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (homeState)
 			{
-				if (m_eventStartTHLevel == 0)
+				if (i_eventStartTHLevel == 0)
 				{
-					m_eventStartTHLevel = m_avatar.GetTownHallLevel();
+					i_eventStartTHLevel = m_avatar.GetTownHallLevel();
 				}
 
-				if (m_eventStartBHLevel == 0)
+				if (i_eventStartBHLevel == 0)
 				{
-					m_eventStartBHLevel = m_avatar.GetVillage2TownHallLevel();
+					i_eventStartBHLevel = m_avatar.GetVillage2TownHallLevel();
 				}
 			}
 		}
@@ -980,24 +980,24 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_extraTokenRewardAmount = LogicJSONHelper.GetInt(jsonObject, "m_extraTokenRewardAmount", 0);
+			i_extraTokenRewardAmount = LogicJSONHelper.GetInt(jsonObject, "m_extraTokenRewardAmount", 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_extraTokenResourceCosts"), m_extraTokenResourceCosts, 0);
-			m_cachedActiveEventId = LogicJSONHelper.GetInt(jsonObject, "m_cachedActiveEventId", 0);
-			m_debugUnlockAllCombatItems = LogicJSONHelper.GetBool(jsonObject, "m_debugUnlockAllCombatItems");
+			i_cachedActiveEventId = LogicJSONHelper.GetInt(jsonObject, "m_cachedActiveEventId", 0);
+			b_debugUnlockAllCombatItems = LogicJSONHelper.GetBool(jsonObject, "m_debugUnlockAllCombatItems");
 			m_resourceLastCollected = LogicJSONHelper.GetLong(jsonObject, "resLastCollected", 0);
-			m_version = LogicJSONHelper.GetInt(jsonObject, "version", 0);
-			m_eventStartTHLevel = LogicJSONHelper.GetInt(jsonObject, "m_eventStartTHLevel", 0);
-			m_eventStartBHLevel = LogicJSONHelper.GetInt(jsonObject, "m_eventStartBHLevel", 0);
-			m_premium = jsonObject.Get("premium") != null;
-			m_score = LogicJSONHelper.GetInt(jsonObject, "score", 0);
-			m_lastSeenScore = LogicJSONHelper.GetInt(jsonObject, "lastSeenScore", 0);
-			m_eventEndTimestamp = LogicJSONHelper.GetInt(jsonObject, "eventEnd", 0);
-			m_trackEndTimestamp = LogicJSONHelper.GetInt(jsonObject, "trackEnd", 0);
-			m_seenEventStart = LogicJSONHelper.GetBool(jsonObject, "seen_event_start");
+			i_version = LogicJSONHelper.GetInt(jsonObject, "version", 0);
+			i_eventStartTHLevel = LogicJSONHelper.GetInt(jsonObject, "m_eventStartTHLevel", 0);
+			i_eventStartBHLevel = LogicJSONHelper.GetInt(jsonObject, "m_eventStartBHLevel", 0);
+			b_premium = jsonObject.Get("premium") != null;
+			i_score = LogicJSONHelper.GetInt(jsonObject, "score", 0);
+			i_lastSeenScore = LogicJSONHelper.GetInt(jsonObject, "lastSeenScore", 0);
+			i_eventEndTimestamp = LogicJSONHelper.GetInt(jsonObject, "eventEnd", 0);
+			i_trackEndTimestamp = LogicJSONHelper.GetInt(jsonObject, "trackEnd", 0);
+			b_seenEventStart = LogicJSONHelper.GetBool(jsonObject, "seen_event_start");
 			// The game saves this flag twice and the second key wins.
-			m_eventTrackFinished = LogicJSONHelper.GetBool(jsonObject, "track_over");
-			m_extraTokensClaimed = LogicJSONHelper.GetInt(jsonObject, "extra_tokens_claimed", 0);
-			m_lastPremiumEnded = LogicJSONHelper.GetInt(jsonObject, "lastPremiumEnded", 0);
+			b_eventTrackFinished = LogicJSONHelper.GetBool(jsonObject, "track_over");
+			i_extraTokensClaimed = LogicJSONHelper.GetInt(jsonObject, "extra_tokens_claimed", 0);
+			i_lastPremiumEnded = LogicJSONHelper.GetInt(jsonObject, "lastPremiumEnded", 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("free_rewards"), m_freeRewards);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("premium_rewards"), m_premiumRewards);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("tier_scores"), m_tierScores);
@@ -1005,32 +1005,32 @@ namespace Supercell.Magic.Logic.Manager
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("event_end_rewards_premium"), m_eventEndRewardsPremium);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("free_tier_rewards"), m_freeTierRewards);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("premium_tier_rewards"), m_premiumTierRewards);
-			m_trackEndNotification = LogicJSONHelper.GetBool(jsonObject, "track_notif");
-			m_trackEndDecoNotification = LogicJSONHelper.GetBool(jsonObject, "track_notif_deco");
-			m_trackEndNotificationTimestamp = LogicJSONHelper.GetInt(jsonObject, "track_notif_time", 0);
-			m_eventEndNotification = LogicJSONHelper.GetBool(jsonObject, "end_notif");
-			m_eventEndNotificationGold = LogicJSONHelper.GetInt(jsonObject, "end_notif_gold", 0);
-			m_eventEndNotificationTimestamp = LogicJSONHelper.GetInt(jsonObject, "end_notif_time", 0);
+			b_trackEndNotification = LogicJSONHelper.GetBool(jsonObject, "track_notif");
+			b_trackEndDecoNotification = LogicJSONHelper.GetBool(jsonObject, "track_notif_deco");
+			i_trackEndNotificationTimestamp = LogicJSONHelper.GetInt(jsonObject, "track_notif_time", 0);
+			b_eventEndNotification = LogicJSONHelper.GetBool(jsonObject, "end_notif");
+			i_eventEndNotificationGold = LogicJSONHelper.GetInt(jsonObject, "end_notif_gold", 0);
+			i_eventEndNotificationTimestamp = LogicJSONHelper.GetInt(jsonObject, "end_notif_time", 0);
 		}
 
 		public LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_extraTokenRewardAmount", new LogicJSONNumber(m_extraTokenRewardAmount));
+			jsonObject.Put("m_extraTokenRewardAmount", new LogicJSONNumber(i_extraTokenRewardAmount));
 
 			if (m_extraTokenResourceCosts.Size() > 0)
 			{
 				jsonObject.Put("m_extraTokenResourceCosts", LogicJSONHelper.CreateJSONArray(m_extraTokenResourceCosts));
 			}
 
-			jsonObject.Put("m_cachedActiveEventId", new LogicJSONNumber(m_cachedActiveEventId));
-			jsonObject.Put("m_eventTrackFinished", new LogicJSONBoolean(m_eventTrackFinished));
-			jsonObject.Put("m_debugUnlockAllCombatItems", new LogicJSONBoolean(m_debugUnlockAllCombatItems));
+			jsonObject.Put("m_cachedActiveEventId", new LogicJSONNumber(i_cachedActiveEventId));
+			jsonObject.Put("m_eventTrackFinished", new LogicJSONBoolean(b_eventTrackFinished));
+			jsonObject.Put("m_debugUnlockAllCombatItems", new LogicJSONBoolean(b_debugUnlockAllCombatItems));
 			LogicJSONHelper.SetLong(jsonObject, "resLastCollected", m_resourceLastCollected);
-			jsonObject.Put("version", new LogicJSONNumber(m_version));
-			jsonObject.Put("m_eventStartTHLevel", new LogicJSONNumber(m_eventStartTHLevel));
-			jsonObject.Put("m_eventStartBHLevel", new LogicJSONNumber(m_eventStartBHLevel));
+			jsonObject.Put("version", new LogicJSONNumber(i_version));
+			jsonObject.Put("m_eventStartTHLevel", new LogicJSONNumber(i_eventStartTHLevel));
+			jsonObject.Put("m_eventStartBHLevel", new LogicJSONNumber(i_eventStartBHLevel));
 			SaveCustom(jsonObject);
 
 			return jsonObject;
@@ -1038,52 +1038,52 @@ namespace Supercell.Magic.Logic.Manager
 
 		private void SaveCustom(LogicJSONObject jsonObject)
 		{
-			if (m_premium)
+			if (b_premium)
 			{
 				jsonObject.Put("premium", new LogicJSONBoolean(true));
 			}
 
-			if (m_score != 0)
+			if (i_score != 0)
 			{
-				jsonObject.Put("score", new LogicJSONNumber(m_score));
+				jsonObject.Put("score", new LogicJSONNumber(i_score));
 			}
 
-			if (m_lastSeenScore != 0)
+			if (i_lastSeenScore != 0)
 			{
-				jsonObject.Put("lastSeenScore", new LogicJSONNumber(m_lastSeenScore));
+				jsonObject.Put("lastSeenScore", new LogicJSONNumber(i_lastSeenScore));
 			}
 
-			if (m_eventEndTimestamp != 0)
+			if (i_eventEndTimestamp != 0)
 			{
-				jsonObject.Put("eventEnd", new LogicJSONNumber(m_eventEndTimestamp));
+				jsonObject.Put("eventEnd", new LogicJSONNumber(i_eventEndTimestamp));
 			}
 
-			if (m_trackEndTimestamp != 0)
+			if (i_trackEndTimestamp != 0)
 			{
-				jsonObject.Put("trackEnd", new LogicJSONNumber(m_trackEndTimestamp));
+				jsonObject.Put("trackEnd", new LogicJSONNumber(i_trackEndTimestamp));
 			}
 
-			if (m_seenEventStart)
+			if (b_seenEventStart)
 			{
 				jsonObject.Put("seen_event_start", new LogicJSONBoolean(true));
 			}
 
-			if (m_eventTrackFinished)
+			if (b_eventTrackFinished)
 			{
 				jsonObject.Put("track_over", new LogicJSONBoolean(true));
 			}
 
-			if (m_extraTokensClaimed != 0)
+			if (i_extraTokensClaimed != 0)
 			{
-				jsonObject.Put("extra_tokens_claimed", new LogicJSONNumber(m_extraTokensClaimed));
+				jsonObject.Put("extra_tokens_claimed", new LogicJSONNumber(i_extraTokensClaimed));
 			}
 
 			jsonObject.Put("free_rewards", LogicJSONHelper.CreateJSONArray(m_freeRewards));
 			jsonObject.Put("premium_rewards", LogicJSONHelper.CreateJSONArray(m_premiumRewards));
 
-			if (m_lastPremiumEnded != 0)
+			if (i_lastPremiumEnded != 0)
 			{
-				jsonObject.Put("lastPremiumEnded", new LogicJSONNumber(m_lastPremiumEnded));
+				jsonObject.Put("lastPremiumEnded", new LogicJSONNumber(i_lastPremiumEnded));
 			}
 
 			if (m_tierScores.Size() > 0)
@@ -1111,34 +1111,34 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("premium_tier_rewards", LogicProgressTrackEventManager.SaveRewards(m_premiumTierRewards));
 			}
 
-			if (m_trackEndNotification)
+			if (b_trackEndNotification)
 			{
 				jsonObject.Put("track_notif", new LogicJSONBoolean(true));
 			}
 
-			if (m_trackEndDecoNotification)
+			if (b_trackEndDecoNotification)
 			{
 				jsonObject.Put("track_notif_deco", new LogicJSONBoolean(true));
 			}
 
-			if (m_trackEndNotificationTimestamp != 0)
+			if (i_trackEndNotificationTimestamp != 0)
 			{
-				jsonObject.Put("track_notif_time", new LogicJSONNumber(m_trackEndNotificationTimestamp));
+				jsonObject.Put("track_notif_time", new LogicJSONNumber(i_trackEndNotificationTimestamp));
 			}
 
-			if (m_eventEndNotification)
+			if (b_eventEndNotification)
 			{
 				jsonObject.Put("end_notif", new LogicJSONBoolean(true));
 			}
 
-			if (m_eventEndNotificationGold != 0)
+			if (i_eventEndNotificationGold != 0)
 			{
-				jsonObject.Put("end_notif_gold", new LogicJSONNumber(m_eventEndNotificationGold));
+				jsonObject.Put("end_notif_gold", new LogicJSONNumber(i_eventEndNotificationGold));
 			}
 
-			if (m_eventEndNotificationTimestamp != 0)
+			if (i_eventEndNotificationTimestamp != 0)
 			{
-				jsonObject.Put("end_notif_time", new LogicJSONNumber(m_eventEndNotificationTimestamp));
+				jsonObject.Put("end_notif_time", new LogicJSONNumber(i_eventEndNotificationTimestamp));
 			}
 		}
 

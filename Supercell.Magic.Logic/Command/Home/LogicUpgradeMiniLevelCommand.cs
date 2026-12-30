@@ -9,22 +9,22 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeMiniLevelCommand : LogicCommand
 	{
-		private int m_costType;
-		private int m_gameObjectId;
+		private int i_costType;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicUpgradeMiniLevelCommand::decode
 			base.Decode(stream);
-			m_costType = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_costType = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_costType);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_costType);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicUpgradeMiniLevelCommand::execute (0x100954B14)
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -59,7 +59,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			int nextLevel = building.GetMiniLevel() + 1;
 			bool needsWorker = miniLevelData.GetUpgradeTime(nextLevel, level) != 0 || LogicDataTables.GetGlobals().WorkerForZeroBuilTime();
 
-			if (m_costType == 2)
+			if (i_costType == 2)
 			{
 				LogicBoosterData boosterData = LogicGamePlayUtil.GetUpgradeBoosterData(miniLevelData);
 
@@ -87,7 +87,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					return 0;
 				}
 			}
-			else if (m_costType == 0)
+			else if (i_costType == 0)
 			{
 				LogicResourceData buildResource = miniLevelData.GetBuildResource();
 
@@ -122,12 +122,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 
 		public int GetCostType()
 		{
-			return m_costType;
+			return i_costType;
 		}
 	}
 }

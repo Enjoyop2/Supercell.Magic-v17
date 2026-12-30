@@ -12,29 +12,29 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player places the units again that a recall spell took back.</summary>
 	public sealed class LogicPlaceRecalledUnitsCommand : LogicCommand
 	{
-		private int m_y;
-		private bool m_value12;
-		private int m_index;
-		private int m_x;
+		private int i_y;
+		private bool b_value12;
+		private int i_index;
+		private int i_x;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_y = stream.ReadVInt();
-			m_value12 = stream.ReadBoolean();
-			m_index = stream.ReadVInt();
-			m_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
+			b_value12 = stream.ReadBoolean();
+			i_index = stream.ReadVInt();
+			i_x = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_y);
-			encoder.WriteBoolean(m_value12);
-			encoder.WriteVInt(m_index);
-			encoder.WriteVInt(m_x);
+			encoder.WriteVInt(i_y);
+			encoder.WriteBoolean(b_value12);
+			encoder.WriteVInt(i_index);
+			encoder.WriteVInt(i_x);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -50,24 +50,24 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -1;
 			}
 
-			if (!level.GetTileMap().IsPassablePathFinder(m_x >> 8, m_y >> 8))
+			if (!level.GetTileMap().IsPassablePathFinder(i_x >> 8, i_y >> 8))
 			{
 				return -2;
 			}
 
-			if (!level.GetTileMap().IsValidAttackPos(m_x >> 9, m_y >> 9))
+			if (!level.GetTileMap().IsValidAttackPos(i_x >> 9, i_y >> 9))
 			{
 				return -3;
 			}
 
-			LogicArrayList<LogicArrayList<LogicCharacter>> recalledUnitLists = level.GetGameObjectManager().GetRecalledUnitLists(m_value12);
+			LogicArrayList<LogicArrayList<LogicCharacter>> recalledUnitLists = level.GetGameObjectManager().GetRecalledUnitLists(b_value12);
 
-			if (m_index < 0 || m_index >= recalledUnitLists.Size())
+			if (i_index < 0 || i_index >= recalledUnitLists.Size())
 			{
 				return -4;
 			}
 
-			LogicArrayList<LogicCharacter> units = recalledUnitLists[m_index];
+			LogicArrayList<LogicCharacter> units = recalledUnitLists[i_index];
 
 			if (units.Size() == 0)
 			{
@@ -84,7 +84,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			for (int i = 0; i < units.Size(); i++)
 			{
-				units[i].SetInitialPosition(m_x, m_y);
+				units[i].SetInitialPosition(i_x, i_y);
 				units[i].DeployRecalled(128 * (i + 1));
 
 				if (i == 0)
@@ -102,10 +102,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
 			jsonObject.Put("base", base.GetJSONForReplay());
-			jsonObject.Put("a", new LogicJSONBoolean(m_value12));
-			jsonObject.Put("i", new LogicJSONNumber(m_index));
-			jsonObject.Put("x", new LogicJSONNumber(m_x));
-			jsonObject.Put("y", new LogicJSONNumber(m_y));
+			jsonObject.Put("a", new LogicJSONBoolean(b_value12));
+			jsonObject.Put("i", new LogicJSONNumber(i_index));
+			jsonObject.Put("x", new LogicJSONNumber(i_x));
+			jsonObject.Put("y", new LogicJSONNumber(i_y));
 
 			return jsonObject;
 		}
@@ -120,10 +120,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 			}
 
 			base.LoadFromJSON(baseObject);
-			m_value12 = LogicJSONHelper.GetBool(jsonRoot, "a");
-			m_index = LogicJSONHelper.GetInt(jsonRoot, "i", 0);
-			m_x = LogicJSONHelper.GetInt(jsonRoot, "x", 0);
-			m_y = LogicJSONHelper.GetInt(jsonRoot, "y", 0);
+			b_value12 = LogicJSONHelper.GetBool(jsonRoot, "a");
+			i_index = LogicJSONHelper.GetInt(jsonRoot, "i", 0);
+			i_x = LogicJSONHelper.GetInt(jsonRoot, "x", 0);
+			i_y = LogicJSONHelper.GetInt(jsonRoot, "y", 0);
 		}
 	}
 }

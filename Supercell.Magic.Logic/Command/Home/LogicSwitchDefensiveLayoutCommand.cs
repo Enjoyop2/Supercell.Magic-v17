@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwitchDefensiveLayoutCommand : LogicCommand
 	{
-		private int m_layoutId;
+		private int i_layoutId;
 
 		public LogicSwitchDefensiveLayoutCommand()
 		{
@@ -16,13 +16,13 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_layoutId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -43,12 +43,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSwitchDefensiveLayoutCommand::execute (0x100930D90)
-			if (m_layoutId < 0 || m_layoutId > 3 || m_layoutId == 1)
+			if (i_layoutId < 0 || i_layoutId > 3 || i_layoutId == 1)
 			{
 				return -10;
 			}
 
-			if (m_layoutId == level.GetDefensiveLayout())
+			if (i_layoutId == level.GetDefensiveLayout())
 			{
 				return -9;
 			}
@@ -60,12 +60,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (!LogicGamePlayUtil.IsValidLayout(level, villageType, m_layoutId, true))
+			if (!LogicGamePlayUtil.IsValidLayout(level, villageType, i_layoutId, true))
 			{
 				return -3;
 			}
 
-			level.SetDefensiveLayout(m_layoutId);
+			level.SetDefensiveLayout(i_layoutId);
 			return 0;
 		}
 	}

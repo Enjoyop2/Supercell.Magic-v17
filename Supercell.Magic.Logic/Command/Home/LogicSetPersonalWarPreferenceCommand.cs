@@ -5,7 +5,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSetPersonalWarPreferenceCommand : LogicCommand
 	{
-		private int m_warPreference;
+		private int i_warPreference;
 
 		public LogicSetPersonalWarPreferenceCommand()
 		{
@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicSetPersonalWarPreferenceCommand(int preference)
 		{
-			m_warPreference = preference;
+			i_warPreference = preference;
 		}
 
 		public override void Destruct()
@@ -24,19 +24,19 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_warPreference = stream.ReadInt();
+			i_warPreference = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_warPreference);
+			encoder.WriteInt(i_warPreference);
 			base.Encode(encoder);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			level.GetPlayerAvatar().GetChangeListener().WarPreferenceChanged(m_warPreference);
+			level.GetPlayerAvatar().GetChangeListener().WarPreferenceChanged(i_warPreference);
 			return 0;
 		}
 

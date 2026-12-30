@@ -11,32 +11,32 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int SECONDS_PER_MONTH = 30 * 86400;
 
-		private int m_requiredWorkerCount;
-		private int m_requiredTownHallLevel;
-		private int m_temporaryWorkerCount;
-		private int m_monthCost;
-		private int m_minCost;
+		private int i_requiredWorkerCount;
+		private int i_requiredTownHallLevel;
+		private int i_temporaryWorkerCount;
+		private int i_monthCost;
+		private int i_minCost;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_requiredWorkerCount = LogicJSONHelper.GetInt(jsonObject, "requiredWorkerCount", 0);
-			m_requiredTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "requiredTownHallLevel", 0);
-			m_temporaryWorkerCount = LogicJSONHelper.GetInt(jsonObject, "temporaryWorkerCount", 0);
-			m_monthCost = LogicJSONHelper.GetInt(jsonObject, "monthCost", 0);
-			m_minCost = LogicJSONHelper.GetInt(jsonObject, "minCost", 0);
+			i_requiredWorkerCount = LogicJSONHelper.GetInt(jsonObject, "requiredWorkerCount", 0);
+			i_requiredTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "requiredTownHallLevel", 0);
+			i_temporaryWorkerCount = LogicJSONHelper.GetInt(jsonObject, "temporaryWorkerCount", 0);
+			i_monthCost = LogicJSONHelper.GetInt(jsonObject, "monthCost", 0);
+			i_minCost = LogicJSONHelper.GetInt(jsonObject, "minCost", 0);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("requiredWorkerCount", new LogicJSONNumber(m_requiredWorkerCount));
-			jsonObject.Put("requiredTownHallLevel", new LogicJSONNumber(m_requiredTownHallLevel));
-			jsonObject.Put("temporaryWorkerCount", new LogicJSONNumber(m_temporaryWorkerCount));
-			jsonObject.Put("monthCost", new LogicJSONNumber(m_monthCost));
-			jsonObject.Put("minCost", new LogicJSONNumber(m_minCost));
+			jsonObject.Put("requiredWorkerCount", new LogicJSONNumber(i_requiredWorkerCount));
+			jsonObject.Put("requiredTownHallLevel", new LogicJSONNumber(i_requiredTownHallLevel));
+			jsonObject.Put("temporaryWorkerCount", new LogicJSONNumber(i_temporaryWorkerCount));
+			jsonObject.Put("monthCost", new LogicJSONNumber(i_monthCost));
+			jsonObject.Put("minCost", new LogicJSONNumber(i_minCost));
 
 			return jsonObject;
 		}
@@ -48,24 +48,24 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetRequiredWorkerCount()
 		{
-			return m_requiredWorkerCount;
+			return i_requiredWorkerCount;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTownHallLevel;
+			return i_requiredTownHallLevel;
 		}
 
 		public int GetTemporaryWorkerCount()
 		{
-			return m_temporaryWorkerCount;
+			return i_temporaryWorkerCount;
 		}
 
 		/// <summary>What a goblin builder costs for this many seconds of work.</summary>
 		public int GetCost(int secs)
 		{
 			// v17.360.13 LogicCalendarEventTemporaryWorker::getCost (0x1007E1FD0)
-			return LogicMath.Max((int)((long)m_monthCost * secs / LogicCalendarEventTemporaryWorker.SECONDS_PER_MONTH), m_minCost);
+			return LogicMath.Max((int)((long)i_monthCost * secs / LogicCalendarEventTemporaryWorker.SECONDS_PER_MONTH), i_minCost);
 		}
 	}
 }

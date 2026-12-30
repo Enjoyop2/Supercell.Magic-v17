@@ -7,23 +7,23 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicMiniLevelData (mini_levels): the small levels after the last level of a building.</summary>
 	public class LogicMiniLevelData : LogicData
 	{
-		private int m_levelCount;
-		private int m_requiredTownHallLevel;
+		private int i_levelCount;
+		private int i_requiredTownHallLevel;
 		private LogicBuildingData m_targetBuildingData;
 		private LogicResourceData m_buildResourceData;
 
-		private int[] m_strengthWeight;
-		private int[] m_upgradeCost;
-		private int[] m_upgradeTime;
+		private int[] ai_strengthWeight;
+		private int[] ai_upgradeCost;
+		private int[] ai_upgradeTime;
 		private int[][] m_maxStoredResource;
-		private int[] m_resourcePer100Hours;
-		private int[] m_resourceMax;
-		private int[] m_hitpoints;
-		private int[] m_dps;
-		private int[] m_dpsLv2;
-		private int[] m_dpsLv3;
-		private int[] m_altDps;
-		private int[] m_projectileSpellDamageBoost;
+		private int[] ai_resourcePer100Hours;
+		private int[] ai_resourceMax;
+		private int[] ai_hitpoints;
+		private int[] ai_dps;
+		private int[] ai_dpsLv2;
+		private int[] ai_dpsLv3;
+		private int[] ai_altDps;
+		private int[] ai_projectileSpellDamageBoost;
 
 		public LogicMiniLevelData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -38,34 +38,34 @@ namespace Supercell.Magic.Logic.Data
 
 			m_targetBuildingData = LogicDataTables.GetBuildingByName(GetValue("TargetBuilding", 0), this);
 			m_buildResourceData = LogicDataTables.GetResourceByName(GetValue("BuildResource", 0), this);
-			m_requiredTownHallLevel = GetIntegerValue("RequiredTownHallLevel", 0) - 1;
-			m_levelCount = m_row.GetBiggestArraySize();
-			m_upgradeCost = new int[m_levelCount];
-			m_upgradeTime = new int[m_levelCount];
+			i_requiredTownHallLevel = GetIntegerValue("RequiredTownHallLevel", 0) - 1;
+			i_levelCount = m_row.GetBiggestArraySize();
+			ai_upgradeCost = new int[i_levelCount];
+			ai_upgradeTime = new int[i_levelCount];
 			m_maxStoredResource = new int[resourceTable.GetItemCount()][];
 
-			for (int i = 0; i < m_levelCount; i++)
+			for (int i = 0; i < i_levelCount; i++)
 			{
-				m_upgradeCost[i] = GetClampedIntegerValue("BuildCost", i);
-				m_upgradeTime[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
+				ai_upgradeCost[i] = GetClampedIntegerValue("BuildCost", i);
+				ai_upgradeTime[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
 										3600 * GetClampedIntegerValue("BuildTimeH", i) +
 										60 * GetClampedIntegerValue("BuildTimeM", i) +
 										GetClampedIntegerValue("BuildTimeS", i);
 			}
 
-			m_strengthWeight = LoadStat("StrengthWeight");
-			m_resourcePer100Hours = LoadStat("ResourcePer100Hours");
-			m_resourceMax = LoadStat("ResourceMax");
-			m_hitpoints = LoadStat("Hitpoints");
-			m_dps = LoadStat("DPS");
-			m_dpsLv2 = LoadStat("DPSLv2");
-			m_dpsLv3 = LoadStat("DPSLv3");
-			m_altDps = LoadStat("AltDPS", "DPS");
-			m_projectileSpellDamageBoost = new int[m_levelCount];
+			ai_strengthWeight = LoadStat("StrengthWeight");
+			ai_resourcePer100Hours = LoadStat("ResourcePer100Hours");
+			ai_resourceMax = LoadStat("ResourceMax");
+			ai_hitpoints = LoadStat("Hitpoints");
+			ai_dps = LoadStat("DPS");
+			ai_dpsLv2 = LoadStat("DPSLv2");
+			ai_dpsLv3 = LoadStat("DPSLv3");
+			ai_altDps = LoadStat("AltDPS", "DPS");
+			ai_projectileSpellDamageBoost = new int[i_levelCount];
 
-			for (int i = 0; i < m_levelCount; i++)
+			for (int i = 0; i < i_levelCount; i++)
 			{
-				m_projectileSpellDamageBoost[i] = GetClampedIntegerValue("ProjectileSpellDamageBoost", i);
+				ai_projectileSpellDamageBoost[i] = GetClampedIntegerValue("ProjectileSpellDamageBoost", i);
 			}
 
 			for (int i = 0; i < resourceTable.GetItemCount(); i++)
@@ -77,9 +77,9 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>One column for all levels. A level without a value takes that of the default column, or else that of the level before.</summary>
 		private int[] LoadStat(string column, string defaultColumn = null)
 		{
-			int[] values = new int[m_levelCount];
+			int[] values = new int[i_levelCount];
 
-			for (int i = 0; i < m_levelCount; i++)
+			for (int i = 0; i < i_levelCount; i++)
 			{
 				values[i] = GetClampedIntegerValue(column, i);
 
@@ -99,12 +99,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLevelCount()
 		{
-			return m_levelCount;
+			return i_levelCount;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTownHallLevel;
+			return i_requiredTownHallLevel;
 		}
 
 		public LogicResourceData GetBuildResource()
@@ -115,18 +115,18 @@ namespace Supercell.Magic.Logic.Data
 		public int GetUpgradeCost(int level, LogicLevel logicLevel)
 		{
 			// v17.360.13 LogicMiniLevelData::getUpgradeCost (0x100A4BAAC)
-			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(m_upgradeCost[level], logicLevel, m_targetBuildingData, level + m_requiredTownHallLevel + 1);
+			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(ai_upgradeCost[level], logicLevel, m_targetBuildingData, level + i_requiredTownHallLevel + 1);
 		}
 
 		public int GetUpgradeTime(int level, LogicLevel logicLevel)
 		{
 			// v17.360.13 LogicMiniLevelData::getUpgradeTime (0x100A4BAD4)
-			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(m_upgradeTime[level], logicLevel, m_targetBuildingData, level + m_requiredTownHallLevel + 1);
+			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(ai_upgradeTime[level], logicLevel, m_targetBuildingData, level + i_requiredTownHallLevel + 1);
 		}
 
 		public int GetStrengthWeight(int level)
 		{
-			return m_strengthWeight[level];
+			return ai_strengthWeight[level];
 		}
 
 		public int GetMaxStoredResourceBuff(int level, LogicResourceData data)
@@ -136,42 +136,42 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetResourcePer100Hours(int level)
 		{
-			return m_resourcePer100Hours[level];
+			return ai_resourcePer100Hours[level];
 		}
 
 		public int GetResourceMax(int level)
 		{
-			return m_resourceMax[level];
+			return ai_resourceMax[level];
 		}
 
 		public int GetHitpoints(int level)
 		{
-			return m_hitpoints[level];
+			return ai_hitpoints[level];
 		}
 
 		public int GetDPS(int level)
 		{
-			return m_dps[level];
+			return ai_dps[level];
 		}
 
 		public int GetDPSLv2(int level)
 		{
-			return m_dpsLv2[level];
+			return ai_dpsLv2[level];
 		}
 
 		public int GetDPSLv3(int level)
 		{
-			return m_dpsLv3[level];
+			return ai_dpsLv3[level];
 		}
 
 		public int GetAltDPS(int level)
 		{
-			return m_altDps[level];
+			return ai_altDps[level];
 		}
 
 		public int GetProjectileSpellDamageBoost(int level)
 		{
-			return m_projectileSpellDamageBoost[level];
+			return ai_projectileSpellDamageBoost[level];
 		}
 	}
 }

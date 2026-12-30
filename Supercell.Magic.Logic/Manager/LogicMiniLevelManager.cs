@@ -16,9 +16,9 @@ namespace Supercell.Magic.Logic.Manager
 	{
 		private LogicLevel m_level;
 
-		private int m_miniLevelCount;
-		private int m_loadedMiniLevelCount;
-		private bool m_hasEverSeenInfoScreens;
+		private int i_miniLevelCount;
+		private int i_loadedMiniLevelCount;
+		private bool b_hasEverSeenInfoScreens;
 
 		private LogicArrayList<LogicData> m_removedBuildingData;
 		private LogicArrayList<LogicData> m_refundResourceData;
@@ -45,17 +45,17 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetMiniLevelCount()
 		{
-			return m_miniLevelCount;
+			return i_miniLevelCount;
 		}
 
 		public void MiniLevelAdded()
 		{
-			m_miniLevelCount += 1;
+			i_miniLevelCount += 1;
 		}
 
 		public void AddLoadedMiniLevels(int count)
 		{
-			m_loadedMiniLevelCount += count;
+			i_loadedMiniLevelCount += count;
 		}
 
 		public void MiniLevelsRemoved(LogicBuilding building)
@@ -98,12 +98,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasEverSeenInfoScreens()
 		{
-			return m_hasEverSeenInfoScreens;
+			return b_hasEverSeenInfoScreens;
 		}
 
 		public void SetHasEverSeenInfoScreens(bool value)
 		{
-			m_hasEverSeenInfoScreens = value;
+			b_hasEverSeenInfoScreens = value;
 		}
 
 		public void UpgradeStarted(LogicBuilding building, LogicResourceData resourceData, int cost)
@@ -159,16 +159,16 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void LoadingFinished()
 		{
-			m_miniLevelCount = LogicMath.Max(m_miniLevelCount, m_loadedMiniLevelCount);
-			m_loadedMiniLevelCount = 0;
+			i_miniLevelCount = LogicMath.Max(i_miniLevelCount, i_loadedMiniLevelCount);
+			i_loadedMiniLevelCount = 0;
 		}
 
 		public LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("cnt", new LogicJSONNumber(m_miniLevelCount));
-			jsonObject.Put("m_hasEverSeenInfoScreens", new LogicJSONBoolean(m_hasEverSeenInfoScreens));
+			jsonObject.Put("cnt", new LogicJSONNumber(i_miniLevelCount));
+			jsonObject.Put("m_hasEverSeenInfoScreens", new LogicJSONBoolean(b_hasEverSeenInfoScreens));
 
 			if (m_removedBuildingData.Size() > 0)
 			{
@@ -202,8 +202,8 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_miniLevelCount = LogicJSONHelper.GetInt(jsonObject, "cnt", 0);
-			m_hasEverSeenInfoScreens = LogicJSONHelper.GetBool(jsonObject, "m_hasEverSeenInfoScreens");
+			i_miniLevelCount = LogicJSONHelper.GetInt(jsonObject, "cnt", 0);
+			b_hasEverSeenInfoScreens = LogicJSONHelper.GetBool(jsonObject, "m_hasEverSeenInfoScreens");
 
 			LogicJSONHelper.CopyDataArray(jsonObject.GetJSONArray("bld"), m_removedBuildingData, LogicDataType.BUILDING);
 			LogicJSONHelper.CopyDataArray(jsonObject.GetJSONArray("res"), m_refundResourceData, LogicDataType.RESOURCE);

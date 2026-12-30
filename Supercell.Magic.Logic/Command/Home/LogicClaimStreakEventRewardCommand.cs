@@ -6,24 +6,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimStreakEventRewardCommand : LogicCommand
 	{
-		private bool m_premium;
-		private bool m_alternative;
-		private int m_tier;
+		private bool b_premium;
+		private bool b_alternative;
+		private int i_tier;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_premium = stream.ReadBoolean();
-			m_alternative = stream.ReadBoolean();
-			m_tier = stream.ReadVInt();
+			b_premium = stream.ReadBoolean();
+			b_alternative = stream.ReadBoolean();
+			i_tier = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_premium);
-			encoder.WriteBoolean(m_alternative);
-			encoder.WriteVInt(m_tier);
+			encoder.WriteBoolean(b_premium);
+			encoder.WriteBoolean(b_alternative);
+			encoder.WriteVInt(i_tier);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!streakEventManager.HasUnlockedReward(m_tier, m_premium))
+			if (!streakEventManager.HasUnlockedReward(i_tier, b_premium))
 			{
 				return -2;
 			}
 
-			if (streakEventManager.HasClaimedReward(m_tier, m_premium))
+			if (streakEventManager.HasClaimedReward(i_tier, b_premium))
 			{
 				return -3;
 			}
@@ -50,20 +50,20 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (!streakEventManager.IsOnlyLeagueBoostTier(m_tier))
+			if (!streakEventManager.IsOnlyLeagueBoostTier(i_tier))
 			{
-				if (!streakEventManager.CanClaimReward(m_tier, m_premium, m_alternative))
+				if (!streakEventManager.CanClaimReward(i_tier, b_premium, b_alternative))
 				{
 					return -5;
 				}
 
-				if (!streakEventManager.ClaimReward(m_tier, m_premium, m_alternative))
+				if (!streakEventManager.ClaimReward(i_tier, b_premium, b_alternative))
 				{
 					return -6;
 				}
 			}
 
-			return streakEventManager.ClaimLeagueBoostForTier(m_tier) ? 0 : -7;
+			return streakEventManager.ClaimLeagueBoostForTier(i_tier) ? 0 : -7;
 		}
 
 		public override LogicCommandType GetCommandType()

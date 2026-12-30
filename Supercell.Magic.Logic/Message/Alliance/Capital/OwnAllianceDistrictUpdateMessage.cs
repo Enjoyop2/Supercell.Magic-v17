@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 23268;
 
 		private LogicLong m_lockedForEditingByAvatarId;
-		private int m_value144;
+		private int i_value144;
 
 		public OwnAllianceDistrictUpdateMessage() : base(0) { }
 
@@ -21,15 +21,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetLockedForEditingByAvatarId(LogicLong value) => m_lockedForEditingByAvatarId = value;
 
-		public int GetValue144() => m_value144;
+		public int GetValue144() => i_value144;
 
-		public void SetValue144(int value) => m_value144 = value;
+		public void SetValue144(int value) => i_value144 = value;
 
 		public override void Decode()
 		{
 			base.Decode();
 			m_lockedForEditingByAvatarId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
-			m_value144 = m_stream.ReadVInt();
+			i_value144 = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 			m_stream.WriteBoolean(m_lockedForEditingByAvatarId != null);
 			if (m_lockedForEditingByAvatarId != null)
 				m_stream.WriteLong(m_lockedForEditingByAvatarId);
-			m_stream.WriteVInt(m_value144);
+			m_stream.WriteVInt(i_value144);
 		}
 	}
 }

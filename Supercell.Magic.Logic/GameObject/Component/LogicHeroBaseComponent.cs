@@ -21,9 +21,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private readonly LogicHeroTickDataHelper m_tickDataHelper;
 		private LogicHeroData m_hero;
 
-		private int m_upgLevel;
+		private int i_upgLevel;
 
-		private bool m_sharedHeroCombatData;
+		private bool b_sharedHeroCombatData;
 
 		public LogicHeroBaseComponent(LogicGameObject gameObject, LogicHeroData data) : base(gameObject)
 		{
@@ -63,7 +63,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			if (m_timer != null)
 			{
-				LogicGamePlayUtil.FinishHeroUpgrade((LogicBuilding)m_parent, m_parent, m_hero, m_upgLevel);
+				LogicGamePlayUtil.FinishHeroUpgrade((LogicBuilding)m_parent, m_parent, m_hero, i_upgLevel);
 
 				m_timer.Destruct();
 				m_timer = null;
@@ -122,7 +122,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetSharedHeroCombatData(bool value)
 		{
-			m_sharedHeroCombatData = value;
+			b_sharedHeroCombatData = value;
 		}
 
 		public override void Save(LogicJSONObject root, int villageType)
@@ -135,7 +135,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				LogicJSONObject jsonObject = new LogicJSONObject();
 
-				jsonObject.Put("level", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("level", new LogicJSONNumber(i_upgLevel));
 				jsonObject.Put("t", new LogicJSONNumber(m_timer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime())));
 
 				if (m_timer.GetEndTimestamp() != -1)
@@ -166,7 +166,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				LogicJSONObject jsonObject = new LogicJSONObject();
 
-				jsonObject.Put("level", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("level", new LogicJSONNumber(i_upgLevel));
 				jsonObject.Put("t", new LogicJSONNumber(0));
 
 				root.Put("hero_upg", jsonObject);
@@ -199,7 +199,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				if (levelObject != null)
 				{
-					m_upgLevel = levelObject.GetIntValue();
+					i_upgLevel = levelObject.GetIntValue();
 				}
 
 				if (timerObject != null)
@@ -256,7 +256,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				if (levelObject != null)
 				{
-					m_upgLevel = levelObject.GetIntValue();
+					i_upgLevel = levelObject.GetIntValue();
 				}
 			}
 		}
@@ -284,7 +284,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				if (m_parent.GetLevel().IsInCombatState())
 				{
-					if (!m_sharedHeroCombatData && !m_hero.HasNoDefence() && !m_parent.GetLevel().GetValue1216())
+					if (!b_sharedHeroCombatData && !m_hero.HasNoDefence() && !m_parent.GetLevel().GetValue1216())
 					{
 						if (m_parent.GetVillageType() == m_parent.GetLevel().GetVillageType())
 						{
@@ -482,7 +482,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				int upgradeLevel = m_parent.GetLevel().GetHomeOwnerAvatar().GetUnitUpgradeLevel(m_hero);
 
 				m_timer = LogicGamePlayUtil.StartHeroUpgrade((LogicBuilding)m_parent, m_parent, m_hero, m_hero.GetUpgradeTime(upgradeLevel, m_parent.GetLevel()));
-				m_upgLevel = upgradeLevel + 1;
+				i_upgLevel = upgradeLevel + 1;
 			}
 		}
 

@@ -18,39 +18,39 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicBuilding : LogicGameObject
 	{
-		private int m_gear;
-		private int m_upgLevel;
-		private int m_direction;
-		private int m_selectedWallTime;
-		private int m_dieTime;
+		private int i_gear;
+		private int i_upgLevel;
+		private int i_direction;
+		private int i_selectedWallTime;
+		private int i_dieTime;
 		private int m_currentMiniLevel = -1;
-		private int m_value512;
-		private int m_value516;
-		private int m_value416;
-		private int m_value520;
-		private int m_value524;
-		private int m_value528;
+		private int i_value512;
+		private int i_value516;
+		private int i_value416;
+		private int i_value520;
+		private int i_value524;
+		private int i_value528;
 
-		private bool m_value348;
-		private bool m_value349;
+		private bool b_value348;
+		private bool b_value349;
 		private bool m_value350 = true;
-		private bool m_locked;
-		private bool m_hidden;
-		private bool m_hasAreaOfEffectSpell;
-		private bool m_gearing;
-		private int m_value400; // what the clan has paid for the next level of a Clan Capital building
-		private int m_value404; // the Capital Gold that the attacker gets for this building
-		private bool m_upgrading;
+		private bool b_locked;
+		private bool b_hidden;
+		private bool b_hasAreaOfEffectSpell;
+		private bool b_gearing;
+		private int i_value400; // what the clan has paid for the next level of a Clan Capital building
+		private int i_value404; // the Capital Gold that the attacker gets for this building
+		private bool b_upgrading;
 		internal bool m_upgradingMiniLevel;
-		private bool m_mergeCompleted;
-		private int m_mergeGameObjectId1;
-		private int m_mergeGameObjectId2;
-		private int m_gate; // one bit for each layout in which this wall of the Clan Capital is a gate
-		private int m_gateDraft;
-		private bool m_boostPause;
-		private bool m_value351;
-		private bool m_value352;
-		private bool m_value353;
+		private bool b_mergeCompleted;
+		private int i_mergeGameObjectId1;
+		private int i_mergeGameObjectId2;
+		private int i_gate; // one bit for each layout in which this wall of the Clan Capital is a gate
+		private int i_gateDraft;
+		private bool b_boostPause;
+		private bool b_value351;
+		private bool b_value352;
+		private bool b_value353;
 
 		private readonly int[] m_weaponMode = new int[LogicLevel.LAYOUT_COUNT];
 		private readonly int[] m_draftWeaponMode = new int[LogicLevel.LAYOUT_COUNT];
@@ -68,8 +68,8 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicBuildingData buildingData = GetBuildingData();
 
-			m_locked = buildingData.IsLocked();
-			m_value351 = true;
+			b_locked = buildingData.IsLocked();
+			b_value351 = true;
 
 			if (buildingData.GetHitpoints(0) > 0)
 			{
@@ -188,7 +188,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (buildingData.GetAreaOfEffectSpell() != null && m_level.IsInCombatState())
 			{
-				m_hasAreaOfEffectSpell = true;
+				b_hasAreaOfEffectSpell = true;
 
 				if (m_filter == null)
 				{
@@ -201,8 +201,8 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (buildingData.GetSpellOnNearbyDamage() != null && m_level.IsInCombatState())
 			{
-				m_value352 = true;
-				m_value416 = GetCombatComponentData().GetAttackSpeed();
+				b_value352 = true;
+				i_value416 = GetCombatComponentData().GetAttackSpeed();
 			}
 
 			RefreshWeapon(false);
@@ -211,13 +211,13 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>A projectile that will pull its target is on its way.</summary>
 		public void SetValue348(bool value)
 		{
-			m_value348 = value;
+			b_value348 = value;
 		}
 
 		/// <summary>A projectile is pulling its target.</summary>
 		public void SetValue349(bool value)
 		{
-			m_value349 = value;
+			b_value349 = value;
 		}
 
 		public void SetValue350(bool value)
@@ -228,24 +228,24 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>The event resource that an attack can take from the building.</summary>
 		public int GetValue512()
 		{
-			return m_value512;
+			return i_value512;
 		}
 
 		/// <summary>What is left of GetValue512.</summary>
 		public int GetValue516()
 		{
-			return m_value516;
+			return i_value516;
 		}
 
 		public void SetValue516(int value)
 		{
-			m_value516 = value;
+			i_value516 = value;
 		}
 
 		/// <summary>The direction in thousandths of a degree.</summary>
 		public void SetDirection(int value)
 		{
-			m_direction = value;
+			i_direction = value;
 		}
 
 		public LogicBuildingData GetBuildingData()
@@ -272,7 +272,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				weaponData = buildingData.GetWeaponData(m_upgLevel);
+				weaponData = buildingData.GetWeaponData(i_upgLevel);
 
 				if (weaponData == null)
 				{
@@ -297,7 +297,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				combatComponent.SetEnabled(!IsConstructing());
 
-				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(i_upgLevel);
 				LogicHeroData heroData = GetHeroBaseComponent()?.GetHeroData();
 
 				if (heroData != null && buildingData.GetShareHeroCombatData())
@@ -314,7 +314,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			int mode = GetWeaponMode(layoutId, draftMode);
 			LogicWeaponComponentData data = mode != 0
-				? ((LogicWeaponData)LogicDataTables.GetDataById(mode)).GetComponentData(m_upgLevel)
+				? ((LogicWeaponData)LogicDataTables.GetDataById(mode)).GetComponentData(i_upgLevel)
 				: GetWeaponComponent().GetWeaponComponentData();
 
 			return data.GetExportName();
@@ -327,7 +327,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetWeaponMode(int index, int layoutId, bool draftMode)
 		{
-			if (index >= 0 && index <= m_upgLevel)
+			if (index >= 0 && index <= i_upgLevel)
 			{
 				int id = GetBuildingData().GetUnlockedWeaponMode(index).GetGlobalID();
 
@@ -374,7 +374,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				combatComponent.SetEnabled(!IsConstructing());
 
-				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(i_upgLevel);
 				LogicHeroData heroData = GetHeroBaseComponent()?.GetHeroData();
 
 				if (heroData != null && buildingData.GetShareHeroCombatData())
@@ -432,7 +432,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (m_level.IsInCombatState() || m_level.IsCapitalScout())
 				{
-					m_hidden = true;
+					b_hidden = true;
 
 					if (m_filter == null)
 					{
@@ -522,17 +522,17 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetGearLevel()
 		{
-			return m_gear;
+			return i_gear;
 		}
 
 		public void SetGearLevel(int value)
 		{
-			m_gear = value;
+			i_gear = value;
 		}
 
 		public LogicAttackerItemData GetAttackerItemData()
 		{
-			return GetBuildingData().GetAttackerItemData(m_upgLevel);
+			return GetBuildingData().GetAttackerItemData(i_upgLevel);
 		}
 
 		public override int GetRemainingBoostTime()
@@ -553,7 +553,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			LogicUnitProductionComponent unitProductionComponent = GetUnitProductionComponent();
-			int boostTime = m_boostPause ? 0 : GetRemainingBoostTime();
+			int boostTime = b_boostPause ? 0 : GetRemainingBoostTime();
 
 			if (unitProductionComponent != null && unitProductionComponent.GetCurrentlyTrainedUnit() != null)
 			{
@@ -609,7 +609,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (GetBuildingData().IsClockTower())
 			{
-				return LogicDataTables.GetGlobals().GetClockTowerBoostSecs(m_upgLevel);
+				return LogicDataTables.GetGlobals().GetClockTowerBoostSecs(i_upgLevel);
 			}
 
 			if (GetBuildingData().IsWorkerBuilding())
@@ -639,7 +639,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public int GetResourcePer100Hours()
 		{
 			LogicBuildingData buildingData = GetBuildingData();
-			int resourcePer100Hours = buildingData.GetResourcePer100Hours(m_upgLevel);
+			int resourcePer100Hours = buildingData.GetResourcePer100Hours(i_upgLevel);
 
 			if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
 			{
@@ -653,7 +653,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public int GetResourceMax()
 		{
 			LogicBuildingData buildingData = GetBuildingData();
-			int resourceMax = buildingData.GetResourceMax(m_upgLevel);
+			int resourceMax = buildingData.GetResourceMax(i_upgLevel);
 
 			if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
 			{
@@ -670,12 +670,12 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicBuildingData data = GetBuildingData();
 			LogicAvatar visitorAvatar = m_level.GetVisitorAvatar();
 
-			if (IsCapitalObject() && m_value404 >= 1 && (m_level.GetMatchType() == 12 || m_level.GetMatchType() == 13))
+			if (IsCapitalObject() && i_value404 >= 1 && (m_level.GetMatchType() == 12 || m_level.GetMatchType() == 13))
 			{
 				LogicResourceData capitalResourceData = LogicDataTables.GetCapitalResourceData();
 
-				m_level.GetBattleLog().IncreaseStolenResourceCount(capitalResourceData, m_value404, 0);
-				m_listener?.ResourcesCollected(capitalResourceData, m_value404, true);
+				m_level.GetBattleLog().IncreaseStolenResourceCount(capitalResourceData, i_value404, 0);
+				m_listener?.ResourcesCollected(capitalResourceData, i_value404, true);
 
 				if (visitorAvatar.IsClientAvatar())
 				{
@@ -683,7 +683,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (freeSpace >= 1)
 					{
-						((LogicClientAvatar)visitorAvatar).AddCapitalResource(LogicMath.Min(freeSpace, m_value404));
+						((LogicClientAvatar)visitorAvatar).AddCapitalResource(LogicMath.Min(freeSpace, i_value404));
 					}
 				}
 
@@ -691,16 +691,16 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (homeOwnerAvatar != null && homeOwnerAvatar.IsNpcAvatar())
 				{
-					visitorAvatar.CommodityCountChangeHelper(1, ((LogicNpcAvatar)homeOwnerAvatar).GetNpcData(), m_value404);
+					visitorAvatar.CommodityCountChangeHelper(1, ((LogicNpcAvatar)homeOwnerAvatar).GetNpcData(), i_value404);
 				}
 			}
 
-			m_level.GetBattleLog().IncrementDestroyedBuildingCount(this, m_upgLevel);
+			m_level.GetBattleLog().IncrementDestroyedBuildingCount(this, i_upgLevel);
 			GetTileMap().OnGameObjectDestroyed(this);
 
 			if (LogicNpcAvatar.GetTrainerAvatar(m_level.GetHomeOwnerAvatar()) == null)
 			{
-				int destructionXP = data.GetDestructionXP(m_upgLevel);
+				int destructionXP = data.GetDestructionXP(i_upgLevel);
 
 				visitorAvatar.XpGainHelper(destructionXP);
 				m_listener?.XpGained(destructionXP);
@@ -712,7 +712,7 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicCombatItemData reinforcementData = m_reinforcement != null ? (LogicCombatItemData)m_reinforcement.GetData() : null;
 
 			bool spellReinforcement = reinforcementData != null && reinforcementData.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL;
-			int troopCount = m_value528;
+			int troopCount = i_value528;
 			int shieldTime = 0;
 
 			if (combatComponent != null && combatComponent.UsesAmmo() && combatComponent.GetSpawnOnAttack() &&
@@ -732,12 +732,12 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else
 				{
-					SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, data.GetSecondaryTroopLvl(m_upgLevel) - 1,
+					SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, data.GetSecondaryTroopLvl(i_upgLevel) - 1,
 																				   shieldTime, false, 0));
 				}
 			}
 
-			if (m_value520 == 1)
+			if (i_value520 == 1)
 			{
 				visitorAvatar.SetVariableById(145, visitorAvatar.GetVariableById(145) + 1);
 				visitorAvatar.SetVariableById(150, visitorAvatar.GetVariableById(150) + 1);
@@ -749,7 +749,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				spell.SetUpgradeLevel(LogicMath.Clamp(m_reinforcement.GetLevel(), 0, reinforcementData.GetUpgradeLevelCount() - 1));
 				spell.SetInitialPosition(GetMidX(), GetMidY());
-				spell.SetDirection(m_direction / 1000);
+				spell.SetDirection(i_direction / 1000);
 				spell.SetTeam(0);
 
 				GetGameObjectManager().AddGameObject(spell, -1);
@@ -771,27 +771,27 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetValue404()
 		{
-			return m_value404;
+			return i_value404;
 		}
 
 		public void SetValue404(int count)
 		{
-			m_value404 = count;
+			i_value404 = count;
 		}
 
 		public bool IsConstructing()
 		{
-			return m_constructionTimer != null || m_value400 > 0;
+			return m_constructionTimer != null || i_value400 > 0;
 		}
 
 		public bool IsUpgrading()
 		{
-			return IsConstructing() && (m_upgrading || m_upgradingMiniLevel);
+			return IsConstructing() && (b_upgrading || m_upgradingMiniLevel);
 		}
 
 		public bool IsGearing()
 		{
-			return m_constructionTimer != null && m_gearing;
+			return m_constructionTimer != null && b_gearing;
 		}
 
 		public bool IsUpgradingAnything()
@@ -803,17 +803,17 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool IsLocked()
 		{
-			return m_locked;
+			return b_locked;
 		}
 
 		public void SetLocked(bool locked)
 		{
-			m_locked = locked;
+			b_locked = locked;
 		}
 
 		public void Lock()
 		{
-			m_locked = true;
+			b_locked = true;
 			SetUpgradeLevel(0);
 		}
 
@@ -824,17 +824,17 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool IsBoostPaused()
 		{
-			return m_boostPause;
+			return b_boostPause;
 		}
 
 		public void SetBoostPause(bool state)
 		{
-			m_boostPause = state;
+			b_boostPause = state;
 		}
 
 		public int GetUpgradeLevel()
 		{
-			return m_upgLevel;
+			return i_upgLevel;
 		}
 
 		public override bool IsWall()
@@ -942,7 +942,7 @@ namespace Supercell.Magic.Logic.GameObject
 						int wallCostBase = LogicDataTables.GetGlobals().GetWallCostBase();
 						int hpMultiplier = 4000 - wallCostBase;
 
-						if (m_selectedWallTime > 0)
+						if (i_selectedWallTime > 0)
 						{
 							hpMultiplier = (3 * hpMultiplier) >> 2;
 						}
@@ -1000,11 +1000,11 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			base.Tick();
 
-			if (m_selectedWallTime > 0)
+			if (i_selectedWallTime > 0)
 			{
-				m_selectedWallTime = LogicMath.Max(m_selectedWallTime - 64, 0);
+				i_selectedWallTime = LogicMath.Max(i_selectedWallTime - 64, 0);
 
-				if (m_selectedWallTime == 0)
+				if (i_selectedWallTime == 0)
 				{
 					RefreshPassable();
 				}
@@ -1053,17 +1053,17 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (m_level.IsInCombatState())
 			{
-				if (m_hidden)
+				if (b_hidden)
 				{
 					UpdateHidden();
 				}
 
-				if (m_hasAreaOfEffectSpell)
+				if (b_hasAreaOfEffectSpell)
 				{
 					UpdateAoe();
 				}
 
-				if (m_value352)
+				if (b_value352)
 				{
 					UpdateSpellOnNearbyDamage();
 				}
@@ -1072,28 +1072,28 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (IsAlive())
 				{
-					if (data.GetSpawnTimer() >= 1 && m_value528 >= 1)
+					if (data.GetSpawnTimer() >= 1 && i_value528 >= 1)
 					{
 						int unitTypes = LogicBunkerComponent.HasUnitsInsideRadius(7680, GetMidX(), GetMidY(),
 																				  m_level.GetGameObjectManager().GetGameObjects(LogicGameObjectType.CHARACTER));
-						int troopLevel = data.GetSecondaryTroopLvl(m_upgLevel) - 1;
+						int troopLevel = data.GetSecondaryTroopLvl(i_upgLevel) - 1;
 
 						LogicAttackerItemData troopAttackerItemData = data.GetSecondaryTroop().GetAttackerItemData(troopLevel);
 
 						if (troopAttackerItemData.GetTrackAirTargets(false) && (unitTypes & 2) != 0 ||
 							troopAttackerItemData.GetTrackGroundTargets(false) && (unitTypes & 1) != 0)
 						{
-							m_value524 += ScaleValueWithFreeze(64);
+							i_value524 += ScaleValueWithFreeze(64);
 
-							if (m_value524 > data.GetSpawnTimer())
+							if (i_value524 > data.GetSpawnTimer())
 							{
 								LogicCombatComponent combatComponent = GetCombatComponent();
 
-								int troopCount = LogicMath.Min(m_value528,
+								int troopCount = LogicMath.Min(i_value528,
 															   combatComponent != null ? LogicMath.Max(combatComponent.GetAttackerItemData().GetSummonTroopCount(), 1) : 1);
 
-								m_value524 = 0;
-								m_value528 -= troopCount;
+								i_value524 = 0;
+								i_value528 -= troopCount;
 								SpawnUnitsFromBuilding(new LogicSpawnUnitFromBuildingConf(data, data.GetSecondaryTroop(), troopCount, troopLevel, 1000, false, 0));
 							}
 						}
@@ -1105,22 +1105,22 @@ namespace Supercell.Magic.Logic.GameObject
 					LogicWeaponComponentData weaponComponentData = weaponComponent?.GetWeaponComponentData();
 
 					bool functional = !IsConstructing() && (weaponComponent == null || !weaponComponent.IsUpgrading());
-					int prevDieTime = m_dieTime;
+					int prevDieTime = i_dieTime;
 
 					if (prevDieTime == 0 && hitpointComponent != null && functional && weaponComponentData != null && weaponComponentData.GetAttackCenterOnDeath())
 					{
 						GetCombatComponent()?.ForceHitSelf();
 					}
 
-					m_dieTime += 64;
+					i_dieTime += 64;
 
 					if (hitpointComponent != null && functional)
 					{
 						int dieDamageDelay = weaponComponentData != null ? weaponComponentData.GetDieDamageDelay() : data.GetDieDamageDelay();
 
-						if (dieDamageDelay >= prevDieTime && dieDamageDelay < m_dieTime)
+						if (dieDamageDelay >= prevDieTime && dieDamageDelay < i_dieTime)
 						{
-							int dieDamage = weaponComponentData != null ? weaponComponentData.GetDieDamage() : data.GetDieDamage(m_upgLevel);
+							int dieDamage = weaponComponentData != null ? weaponComponentData.GetDieDamage() : data.GetDieDamage(i_upgLevel);
 							int dieDamageRadius = weaponComponentData != null ? weaponComponentData.GetDieDamageRadius() : data.GetDieDamageRadius();
 
 							if (dieDamage >= 1 && dieDamageRadius >= 1)
@@ -1145,7 +1145,7 @@ namespace Supercell.Magic.Logic.GameObject
 														0, 0, 0, 0, false, 100, 0, this, 100, 0, 0, 0, false);
 
 								// LogicBuilding::tick (0x100AE5954) takes the effect from the same source as the damage.
-								m_listener?.PlayEffect(weaponComponentData != null ? weaponComponentData.GetDieDamageEffect() : data.GetDieDamageEffect(m_upgLevel));
+								m_listener?.PlayEffect(weaponComponentData != null ? weaponComponentData.GetDieDamageEffect() : data.GetDieDamageEffect(i_upgLevel));
 
 								if (weaponComponentData != null && weaponComponentData.GetDieDamageSpell() != null)
 								{
@@ -1178,31 +1178,31 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (combatComponent.GetTarget(0) != null)
 				{
-					m_value351 = true;
+					b_value351 = true;
 
 					int angleToTarget = GetAngleToTarget();
 
 					if (angleToTarget > 0)
 					{
-						m_direction += 16 * GetTurnSpeed();
+						i_direction += 16 * GetTurnSpeed();
 					}
 					else if (angleToTarget < 0)
 					{
-						m_direction -= 16 * GetTurnSpeed();
+						i_direction -= 16 * GetTurnSpeed();
 					}
 
 					if (angleToTarget * GetAngleToTarget() < 0)
 					{
-						m_direction = 1000 * (GetDirection() + GetAngleToTarget());
+						i_direction = 1000 * (GetDirection() + GetAngleToTarget());
 					}
 
-					if (m_direction >= 360000)
+					if (i_direction >= 360000)
 					{
-						m_direction -= 360000;
+						i_direction -= 360000;
 					}
-					else if (m_direction < 0)
+					else if (i_direction < 0)
 					{
-						m_direction += 360000;
+						i_direction += 360000;
 					}
 
 					int targetingConeAngle = combatComponent.GetAttackerItemData().GetTargetingConeAngle();
@@ -1210,7 +1210,7 @@ namespace Supercell.Magic.Logic.GameObject
 					if (targetingConeAngle > 0)
 					{
 						int aimAngle = 1000 * combatComponent.GetAimAngle(m_level.GetActiveLayout(m_villageType), false);
-						int aimOffset = m_direction - aimAngle;
+						int aimOffset = i_direction - aimAngle;
 
 						if (aimOffset >= 180000)
 						{
@@ -1221,29 +1221,29 @@ namespace Supercell.Magic.Logic.GameObject
 							aimOffset += 360000;
 						}
 
-						m_direction = aimAngle + LogicMath.Clamp(aimOffset, -500 * targetingConeAngle, 500 * targetingConeAngle);
+						i_direction = aimAngle + LogicMath.Clamp(aimOffset, -500 * targetingConeAngle, 500 * targetingConeAngle);
 
-						if (m_direction >= 360000)
+						if (i_direction >= 360000)
 						{
-							m_direction -= 360000;
+							i_direction -= 360000;
 						}
-						else if (m_direction < 0)
+						else if (i_direction < 0)
 						{
-							m_direction += 360000;
+							i_direction += 360000;
 						}
 					}
 				}
-				else if (!m_value351 && combatComponent.GetWakeUpTime() == 0)
+				else if (!b_value351 && combatComponent.GetWakeUpTime() == 0)
 				{
 					LogicBuilding townHall = GetGameObjectManager().GetTownHall(m_stage);
 
 					int angle = townHall != null
-						? 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY()) - m_direction
+						? 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY()) - i_direction
 						: 0;
 
 					if (angle == 0)
 					{
-						m_value351 = true;
+						b_value351 = true;
 					}
 					else
 					{
@@ -1258,21 +1258,21 @@ namespace Supercell.Magic.Logic.GameObject
 
 						int turnAngle = LogicMath.Min(LogicMath.Abs(angle), 16 * GetTurnSpeed());
 
-						m_direction += angle > 0 ? turnAngle : -turnAngle;
+						i_direction += angle > 0 ? turnAngle : -turnAngle;
 
-						if (m_direction >= 360000)
+						if (i_direction >= 360000)
 						{
-							m_direction -= 360000;
+							i_direction -= 360000;
 						}
-						else if (m_direction < 0)
+						else if (i_direction < 0)
 						{
-							m_direction += 360000;
+							i_direction += 360000;
 						}
 					}
 				}
 			}
 
-			if (m_boostCooldownTimer != null && m_boostPause)
+			if (m_boostCooldownTimer != null && b_boostPause)
 			{
 				m_boostCooldownTimer.StartTimer(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime()), m_level.GetLogicTime(), false, -1);
 			}
@@ -1280,21 +1280,21 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
-			if (m_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
+			if (i_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
 			{
-				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("lvl", new LogicJSONNumber(i_upgLevel));
 			}
 			else
 			{
 				jsonObject.Put("lvl", new LogicJSONNumber(-1));
 			}
 
-			if (m_gearing)
+			if (b_gearing)
 			{
 				jsonObject.Put("gearing", new LogicJSONBoolean(true));
 			}
 
-			if (m_mergeCompleted)
+			if (b_mergeCompleted)
 			{
 				jsonObject.Put("mergeCompleted", new LogicJSONBoolean(true));
 			}
@@ -1314,12 +1314,12 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_value400 >= 1)
+			if (i_value400 >= 1)
 			{
-				jsonObject.Put("ccc", new LogicJSONNumber(m_value400));
+				jsonObject.Put("ccc", new LogicJSONNumber(i_value400));
 			}
 
-			if (m_locked)
+			if (b_locked)
 			{
 				jsonObject.Put("locked", new LogicJSONBoolean(true));
 			}
@@ -1332,7 +1332,7 @@ namespace Supercell.Magic.Logic.GameObject
 				jsonObject.Put("boost_t", new LogicJSONNumber(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime())));
 			}
 
-			if (m_boostPause)
+			if (b_boostPause)
 			{
 				jsonObject.Put("boost_pause", new LogicJSONBoolean(true));
 			}
@@ -1342,9 +1342,9 @@ namespace Supercell.Magic.Logic.GameObject
 				jsonObject.Put("bcd", new LogicJSONNumber(GetRemainingBoostCooldownTime()));
 			}
 
-			if (m_gear > 0)
+			if (i_gear > 0)
 			{
-				jsonObject.Put("gear", new LogicJSONNumber(m_gear));
+				jsonObject.Put("gear", new LogicJSONNumber(i_gear));
 			}
 
 			if (IsWall() && m_level.GetValue1296() != null && GetLayoutComponent() != null)
@@ -1380,16 +1380,16 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
-			if (m_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
+			if (i_upgLevel != 0 || m_constructionTimer == null || IsUpgrading())
 			{
-				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("lvl", new LogicJSONNumber(i_upgLevel));
 			}
 			else
 			{
 				jsonObject.Put("lvl", new LogicJSONNumber(-1));
 			}
 
-			if (m_gearing)
+			if (b_gearing)
 			{
 				jsonObject.Put("gearing", new LogicJSONBoolean(true));
 			}
@@ -1399,19 +1399,19 @@ namespace Supercell.Magic.Logic.GameObject
 				jsonObject.Put("const_t", new LogicJSONNumber(m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime())));
 			}
 
-			if (m_value400 >= 1)
+			if (i_value400 >= 1)
 			{
-				jsonObject.Put("ccc", new LogicJSONNumber(m_value400));
+				jsonObject.Put("ccc", new LogicJSONNumber(i_value400));
 			}
 
-			if (m_locked)
+			if (b_locked)
 			{
 				jsonObject.Put("locked", new LogicJSONBoolean(true));
 			}
 
-			if (m_gear > 0)
+			if (i_gear > 0)
 			{
-				jsonObject.Put("gear", new LogicJSONNumber(m_gear));
+				jsonObject.Put("gear", new LogicJSONNumber(i_gear));
 			}
 
 			if (IsWall() && m_level.GetValue1296() != null && IsGate(layoutId, false))
@@ -1428,7 +1428,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (saveState && GetBuildingData().IsHidden() && m_level.GetState() == 2)
 			{
-				jsonObject.Put("hidden", new LogicJSONBoolean(m_hidden));
+				jsonObject.Put("hidden", new LogicJSONBoolean(b_hidden));
 			}
 
 			if (m_weaponMode[layoutId] != 0)
@@ -1449,16 +1449,16 @@ namespace Supercell.Magic.Logic.GameObject
 				m_constructionTimer = null;
 			}
 
-			m_value400 = 0;
-			m_upgrading = false;
-			m_gearing = false;
+			i_value400 = 0;
+			b_upgrading = false;
+			b_gearing = false;
 			m_upgradingMiniLevel = false;
-			m_mergeCompleted = false;
+			b_mergeCompleted = false;
 
 			if (IsCapitalObject())
 			{
-				m_value400 = LogicJSONHelper.GetInt(jsonObject, "ccc", 0);
-				m_upgrading = m_upgLevel >= 0 && m_value400 > 0;
+				i_value400 = LogicJSONHelper.GetInt(jsonObject, "ccc", 0);
+				b_upgrading = i_upgLevel >= 0 && i_value400 > 0;
 			}
 			else
 			{
@@ -1491,14 +1491,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (boostPauseObject != null)
 			{
-				m_boostPause = boostPauseObject.IsTrue();
+				b_boostPause = boostPauseObject.IsTrue();
 			}
 
 			if (m_boostTimer == null)
 			{
 				if (LogicDataTables.GetGlobals().StopBoostPauseWhenBoostTimeZeroOnLoad())
 				{
-					m_boostPause = false;
+					b_boostPause = false;
 				}
 			}
 
@@ -1536,19 +1536,19 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			SetUpgradeLevel(LogicMath.Clamp(m_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
+			SetUpgradeLevel(LogicMath.Clamp(i_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
 			base.Load(jsonObject);
 		}
 
 		private void LoadConstruction(LogicJSONObject jsonObject)
 		{
-			m_mergeCompleted = jsonObject.GetJSONBoolean("mergeCompleted")?.IsTrue() ?? false;
+			b_mergeCompleted = jsonObject.GetJSONBoolean("mergeCompleted")?.IsTrue() ?? false;
 
 			LogicJSONBoolean gearingObject = jsonObject.GetJSONBoolean("gearing");
 
 			if (gearingObject != null)
 			{
-				m_gearing = gearingObject.IsTrue();
+				b_gearing = gearingObject.IsTrue();
 			}
 
 			LogicJSONNumber constTimeObject = jsonObject.GetJSONNumber("const_t");
@@ -1592,9 +1592,9 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						secs = LogicMath.Min(secs, GetBuildingData().GetMiniLevelData().GetUpgradeTime(m_currentMiniLevel + 1, m_level));
 					}
-					else if (m_upgLevel < GetBuildingData().GetUpgradeLevelCount() - 1)
+					else if (i_upgLevel < GetBuildingData().GetUpgradeLevelCount() - 1)
 					{
-						secs = LogicMath.Min(secs, GetBuildingData().GetConstructionTime(m_upgLevel + 1, m_level, 0));
+						secs = LogicMath.Min(secs, GetBuildingData().GetConstructionTime(i_upgLevel + 1, m_level, 0));
 					}
 				}
 
@@ -1614,14 +1614,14 @@ namespace Supercell.Magic.Logic.GameObject
 				m_workerId = LogicJSONHelper.GetInt(jsonObject, "worker_id", 0);
 				m_tempWorker = LogicJSONHelper.GetBool(jsonObject, "temp_worker");
 
-				if (m_gearing)
+				if (b_gearing)
 				{
 					m_level.AllocateGearUpWorker(this);
 				}
 				else
 				{
 					m_level.GetWorkerManagerById(m_villageType).AllocateWorker(this);
-					m_upgrading = m_upgLevel != -1 && !m_upgradingMiniLevel;
+					b_upgrading = i_upgLevel != -1 && !m_upgradingMiniLevel;
 				}
 			}
 		}
@@ -1632,18 +1632,18 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (lvlObject != null)
 			{
-				m_upgLevel = lvlObject.GetIntValue();
+				i_upgLevel = lvlObject.GetIntValue();
 				int maxUpgLevel = GetBuildingData().GetUpgradeLevelCount();
 
-				if (m_upgLevel >= maxUpgLevel)
+				if (i_upgLevel >= maxUpgLevel)
 				{
-					Debugger.Warning(string.Format("LogicBuilding::load() - Loaded upgrade level {0} is over max! (max = {1}) id {2} data id {3}", m_upgLevel, maxUpgLevel,
+					Debugger.Warning(string.Format("LogicBuilding::load() - Loaded upgrade level {0} is over max! (max = {1}) id {2} data id {3}", i_upgLevel, maxUpgLevel,
 												   m_globalId, m_data.GetGlobalID()));
-					m_upgLevel = maxUpgLevel - 1;
+					i_upgLevel = maxUpgLevel - 1;
 				}
 				else
 				{
-					if (m_upgLevel < -1)
+					if (i_upgLevel < -1)
 					{
 						Debugger.Error("LogicBuilding::load() - Loaded an illegal upgrade level!");
 					}
@@ -1652,7 +1652,7 @@ namespace Supercell.Magic.Logic.GameObject
 			else
 			{
 				Debugger.Error("LogicBuilding::load - Upgrade level was not found!");
-				m_upgLevel = 0;
+				i_upgLevel = 0;
 			}
 
 			m_level.DeallocateGearUpWorker(this);
@@ -1662,7 +1662,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (gearObject != null)
 			{
-				m_gear = gearObject.GetIntValue();
+				i_gear = gearObject.GetIntValue();
 			}
 
 			LoadWeaponModes(jsonObject);
@@ -1671,11 +1671,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (lockedObject != null)
 			{
-				m_locked = lockedObject.IsTrue();
+				b_locked = lockedObject.IsTrue();
 			}
 			else
 			{
-				m_locked = false;
+				b_locked = false;
 			}
 
 			LogicBuildingData data = GetBuildingData();
@@ -1723,7 +1723,7 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>Mini levels start after the last real level.</summary>
 		private bool IsMiniLevelAvailable()
 		{
-			return GetBuildingData().GetMiniLevelData() != null && m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
+			return GetBuildingData().GetMiniLevelData() != null && i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
@@ -1739,7 +1739,7 @@ namespace Supercell.Magic.Logic.GameObject
 			if (IsWall() && m_level.GetValue1296() != null && GetLayoutComponent() != null &&
 				LogicJSONHelper.GetBool(jsonObject, LogicLayoutComponent.GetGateVariableName(0, false)))
 			{
-				m_gate = 0x1FFF;
+				i_gate = 0x1FFF;
 			}
 
 			if (loadState)
@@ -1748,11 +1748,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (hiddenObject != null)
 				{
-					m_hidden = hiddenObject.IsTrue();
+					b_hidden = hiddenObject.IsTrue();
 				}
 			}
 
-			SetUpgradeLevel(LogicMath.Clamp(m_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
+			SetUpgradeLevel(LogicMath.Clamp(i_upgLevel, 0, GetBuildingData().GetUpgradeLevelCount() - 1));
 			base.LoadFromSnapshot(jsonObject, loadState);
 
 			if (loadState && !IsAlive())
@@ -1763,7 +1763,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (dieDamageDelay >= 1)
 				{
-					m_dieTime = dieDamageDelay + 64;
+					i_dieTime = dieDamageDelay + 64;
 				}
 			}
 		}
@@ -1782,9 +1782,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void StopBoost()
 		{
-			if (m_boostTimer != null && CanStopBoost() && !m_boostPause)
+			if (m_boostTimer != null && CanStopBoost() && !b_boostPause)
 			{
-				m_boostPause = true;
+				b_boostPause = true;
 			}
 		}
 
@@ -1881,7 +1881,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (m_boostTimer != null)
 			{
-				if (!m_boostPause)
+				if (!b_boostPause)
 				{
 					int remainingSecs = m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime());
 
@@ -1905,7 +1905,7 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					if (GetBuildingData().IsClockTower())
 					{
-						m_boostPause = false;
+						b_boostPause = false;
 					}
 				}
 			}
@@ -1927,7 +1927,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return seasonalDefenseComponent.GetStrengthWeight();
 			}
 
-			int strengthWeight = GetBuildingData().GetStrengthWeight(m_upgLevel);
+			int strengthWeight = GetBuildingData().GetStrengthWeight(i_upgLevel);
 
 			return m_currentMiniLevel >= 0 ? strengthWeight + GetBuildingData().GetMiniLevelData().GetStrengthWeight(m_currentMiniLevel) : strengthWeight;
 		}
@@ -1987,7 +1987,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (IsConstructing() || weaponComponent != null && weaponComponent.IsUpgrading())
 				{
-					m_hidden = false;
+					b_hidden = false;
 				}
 
 				int triggerRadius = GetBuildingData().GetTriggerRadius();
@@ -1998,12 +1998,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (isInArea || m_level.GetBattleLog().GetDestructionPercentage() > LogicDataTables.GetGlobals().GetHiddenBuildingAppearDestructionPercentage())
 				{
-					if (m_hidden)
+					if (b_hidden)
 					{
 						GetTileMap().GetDeployArea()?.OnBuildingMadeVisible(this);
 					}
 
-					m_hidden = false;
+					b_hidden = false;
 					GetCombatComponent()?.RefreshCharacterTargets();
 				}
 			}
@@ -2011,13 +2011,13 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool IsMaxUpgradeLevel()
 		{
-			return m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
+			return i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1;
 		}
 
 		public int GetRequiredTownHallLevelForUpgrade()
 		{
 			// v17.360.13 LogicBuilding::getRequiredTownHallLevelForUpgrade (0x100AE6F64)
-			int nextLevel = LogicMath.Min(m_upgLevel + 1, GetBuildingData().GetUpgradeLevelCount() - 1);
+			int nextLevel = LogicMath.Min(i_upgLevel + 1, GetBuildingData().GetUpgradeLevelCount() - 1);
 
 			if (m_data == LogicDataTables.GetDistrictHallData())
 			{
@@ -2086,7 +2086,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool CanUnlock(bool canCallListener)
 		{
-			if (IsConstructing() || m_upgLevel != 0 || !m_locked)
+			if (IsConstructing() || i_upgLevel != 0 || !b_locked)
 			{
 				return false;
 			}
@@ -2179,7 +2179,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (maxBoostTime > 0)
 					{
-						return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), m_upgLevel) > 0 || GetBuildingData().IsFreeBoost();
+						return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), i_upgLevel) > 0 || GetBuildingData().IsFreeBoost();
 					}
 				}
 			}
@@ -2202,7 +2202,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetBoostCost()
 		{
-			return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), m_upgLevel);
+			return m_level.GetGameMode().GetCalendar().GetBuildingBoostCost(GetBuildingData(), i_upgLevel);
 		}
 
 		public bool SpeedUpConstruction(int costType)
@@ -2238,7 +2238,7 @@ namespace Supercell.Magic.Logic.GameObject
 				playerAvatar.UseDiamonds(speedUpCost);
 
 				LogicData upgradeData = m_upgradingMiniLevel ? GetBuildingData().GetMiniLevelData() : m_data;
-				int upgradeLevel = m_upgradingMiniLevel ? m_currentMiniLevel : m_upgLevel;
+				int upgradeLevel = m_upgradingMiniLevel ? m_currentMiniLevel : i_upgLevel;
 				playerAvatar.GetChangeListener().DiamondPurchaseMade(0, upgradeData.GetGlobalID(), upgradeLevel + (IsUpgrading() ? 2 : 1), speedUpCost, m_level.GetVillageType());
 			}
 
@@ -2260,7 +2260,7 @@ namespace Supercell.Magic.Logic.GameObject
 					if (playerAvatar.HasEnoughDiamonds(speedUpCost, true, m_level))
 					{
 						playerAvatar.UseDiamonds(speedUpCost);
-						playerAvatar.GetChangeListener().DiamondPurchaseMade(17, m_data.GetGlobalID(), m_upgLevel, speedUpCost, m_level.GetVillageType());
+						playerAvatar.GetChangeListener().DiamondPurchaseMade(17, m_data.GetGlobalID(), i_upgLevel, speedUpCost, m_level.GetVillageType());
 
 						m_boostCooldownTimer.Destruct();
 						m_boostCooldownTimer = null;
@@ -2285,11 +2285,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (IsCapitalObject())
 			{
-				m_value400 = 0;
+				i_value400 = 0;
 				return;
 			}
 
-			int constructionTime = GetBuildingData().GetConstructionTime(m_upgLevel, m_level, 1);
+			int constructionTime = GetBuildingData().GetConstructionTime(i_upgLevel, m_level, 1);
 
 			if (constructionTime <= 0)
 			{
@@ -2303,7 +2303,7 @@ namespace Supercell.Magic.Logic.GameObject
 				m_level.GetWorkerManagerById(GetBuildingData().GetVillageType()).AllocateWorker(this);
 			}
 
-			if (m_villageType == 1 && m_locked)
+			if (m_villageType == 1 && b_locked)
 			{
 				// this.m_level.GetGameListener.???
 			}
@@ -2322,8 +2322,8 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetMergeParameters(int gameObjectId1, int gameObjectId2)
 		{
-			m_mergeGameObjectId1 = gameObjectId1;
-			m_mergeGameObjectId2 = gameObjectId2;
+			i_mergeGameObjectId1 = gameObjectId1;
+			i_mergeGameObjectId2 = gameObjectId2;
 		}
 
 		/// <summary>Uses up the two buildings of <see cref="SetMergeParameters" /> and starts to build this one.</summary>
@@ -2337,18 +2337,18 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			LogicGameObjectManager gameObjectManager = m_level.GetGameObjectManager();
-			LogicBuilding building1 = (LogicBuilding)gameObjectManager.GetGameObjectByID(m_mergeGameObjectId1);
-			LogicBuilding building2 = (LogicBuilding)gameObjectManager.GetGameObjectByID(m_mergeGameObjectId2);
+			LogicBuilding building1 = (LogicBuilding)gameObjectManager.GetGameObjectByID(i_mergeGameObjectId1);
+			LogicBuilding building2 = (LogicBuilding)gameObjectManager.GetGameObjectByID(i_mergeGameObjectId2);
 
-			building1.m_mergeCompleted = true;
-			building2.m_mergeCompleted = true;
+			building1.b_mergeCompleted = true;
+			building2.b_mergeCompleted = true;
 
 			LogicAvatarChangeListener changeListener = m_level.GetHomeOwnerAvatar().GetChangeListener();
-			changeListener.Slot136(building1.m_globalId, building1.m_data.GetGlobalID(), building1.m_upgLevel);
-			changeListener.Slot136(building2.m_globalId, building2.m_data.GetGlobalID(), building2.m_upgLevel);
+			changeListener.Slot136(building1.m_globalId, building1.m_data.GetGlobalID(), building1.i_upgLevel);
+			changeListener.Slot136(building2.m_globalId, building2.m_data.GetGlobalID(), building2.i_upgLevel);
 
-			m_mergeGameObjectId1 = 0;
-			m_mergeGameObjectId2 = 0;
+			i_mergeGameObjectId1 = 0;
+			i_mergeGameObjectId2 = 0;
 			StartConstructing(updateListener);
 		}
 
@@ -2357,7 +2357,7 @@ namespace Supercell.Magic.Logic.GameObject
 			// v17.360.13 LogicBuilding::hasVisibleMiniLevelUpgrades (0x100AE4510)
 			LogicMiniLevelData miniLevelData = GetBuildingData().GetMiniLevelData();
 
-			return miniLevelData != null && m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1 && m_level.GetHomeOwnerAvatar() != null &&
+			return miniLevelData != null && i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1 && m_level.GetHomeOwnerAvatar() != null &&
 				   m_level.GetHomeOwnerAvatar().GetTownHallLevel() >= miniLevelData.GetRequiredTownHallLevel();
 		}
 
@@ -2374,8 +2374,8 @@ namespace Supercell.Magic.Logic.GameObject
 				return miniLevelData.GetUpgradeTime(LogicMath.Min(m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1), m_level);
 			}
 
-			bool upgrade = IsConstructing() && m_upgrading || next && m_upgLevel < buildingData.GetUpgradeLevelCount() - 1;
-			return buildingData.GetConstructionTime(upgrade ? m_upgLevel + 1 : m_upgLevel, m_level, upgrade ? 0 : 1);
+			bool upgrade = IsConstructing() && b_upgrading || next && i_upgLevel < buildingData.GetUpgradeLevelCount() - 1;
+			return buildingData.GetConstructionTime(upgrade ? i_upgLevel + 1 : i_upgLevel, m_level, upgrade ? 0 : 1);
 		}
 
 		public bool IsConstructingAnything()
@@ -2389,23 +2389,23 @@ namespace Supercell.Magic.Logic.GameObject
 			// v17.360.13 LogicBuilding::setGate (0x100AE94E4)
 			if (draft)
 			{
-				m_gateDraft = gate ? m_gateDraft | 1 << layoutId : m_gateDraft & ~(1 << layoutId);
+				i_gateDraft = gate ? i_gateDraft | 1 << layoutId : i_gateDraft & ~(1 << layoutId);
 			}
 			else
 			{
-				m_gate = gate ? m_gate | 1 << layoutId : m_gate & ~(1 << layoutId);
+				i_gate = gate ? i_gate | 1 << layoutId : i_gate & ~(1 << layoutId);
 			}
 		}
 
 		public bool IsGate(int layoutId, bool draft)
 		{
-			return ((draft ? m_gateDraft : m_gate) >> layoutId & 1) != 0;
+			return ((draft ? i_gateDraft : i_gate) >> layoutId & 1) != 0;
 		}
 
 		/// <summary>A building used up by a merge leaves the map on the next tick.</summary>
 		public override bool ShouldDestruct()
 		{
-			return m_mergeCompleted;
+			return b_mergeCompleted;
 		}
 
 		public void StartUpgrading(bool updateListener, bool gearup, bool miniLevel = false)
@@ -2420,16 +2420,16 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (IsCapitalObject())
 			{
-				m_value400 = 0;
-				m_upgrading = true;
+				i_value400 = 0;
+				b_upgrading = true;
 				m_level.GetActionsTracker().StartedUpgrade(m_data);
 				return;
 			}
 
 			if (gearup)
 			{
-				constructionTime = GetBuildingData().GetGearUpTime(m_upgLevel, m_level);
-				m_gearing = true;
+				constructionTime = GetBuildingData().GetGearUpTime(i_upgLevel, m_level);
+				b_gearing = true;
 			}
 			else if (miniLevel)
 			{
@@ -2438,8 +2438,8 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				constructionTime = GetBuildingData().GetConstructionTime(m_upgLevel + 1, m_level, 0);
-				m_upgrading = true;
+				constructionTime = GetBuildingData().GetConstructionTime(i_upgLevel + 1, m_level, 0);
+				b_upgrading = true;
 			}
 
 			if (constructionTime <= 0)
@@ -2448,7 +2448,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				m_level.GetWorkerManagerById(m_gearing ? 1 : GetBuildingData().GetVillageType()).AllocateWorker(this, m_gearing);
+				m_level.GetWorkerManagerById(b_gearing ? 1 : GetBuildingData().GetVillageType()).AllocateWorker(this, b_gearing);
 
 				if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
 				{
@@ -2468,9 +2468,9 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_mergeGameObjectId1 != 0)
+			if (i_mergeGameObjectId1 != 0)
 			{
-				((LogicBuilding)GetGameObjectManager().GetGameObjectByID(m_mergeGameObjectId1)).m_mergeCompleted = true;
+				((LogicBuilding)GetGameObjectManager().GetGameObjectByID(i_mergeGameObjectId1)).b_mergeCompleted = true;
 			}
 
 			m_level.GetActionsTracker().StartedUpgrade(miniLevel ? (LogicData)GetBuildingData().GetMiniLevelData() : m_data);
@@ -2494,20 +2494,20 @@ namespace Supercell.Magic.Logic.GameObject
 							m_constructionTimer = null;
 						}
 
-						m_value400 = 0;
+						i_value400 = 0;
 
 						if (!IsCapitalObject())
 						{
-							m_level.GetWorkerManagerById(m_gearing ? 1 : GetBuildingData().GetVillageType()).DeallocateWorker(this);
+							m_level.GetWorkerManagerById(b_gearing ? 1 : GetBuildingData().GetVillageType()).DeallocateWorker(this);
 						}
 
-						m_locked = false;
+						b_locked = false;
 
 						bool firstConstruction = false;
 
-						if (m_gearing)
+						if (b_gearing)
 						{
-							m_gear += 1;
+							i_gear += 1;
 
 							LogicCombatComponent combatComponent = GetCombatComponent(false);
 
@@ -2516,7 +2516,7 @@ namespace Supercell.Magic.Logic.GameObject
 								combatComponent.ToggleAttackMode(m_level.GetLayoutIndex(), false);
 							}
 
-							m_level.UpgradeCompleted(m_data, m_upgLevel, false);
+							m_level.UpgradeCompleted(m_data, i_upgLevel, false);
 						}
 						else if (m_upgradingMiniLevel)
 						{
@@ -2525,17 +2525,17 @@ namespace Supercell.Magic.Logic.GameObject
 							m_currentMiniLevel = LogicMath.Min(m_currentMiniLevel + 1, miniLevelData.GetLevelCount() - 1);
 							m_level.GetMiniLevelManager().UpgradeCompleted(this);
 							m_level.GetMiniLevelManager().MiniLevelAdded();
-							SetUpgradeLevel(m_upgLevel);
+							SetUpgradeLevel(i_upgLevel);
 							m_level.UpgradeCompleted(miniLevelData, m_currentMiniLevel, false);
 							XpGainHelper(LogicGamePlayUtil.TimeToExp(miniLevelData.GetUpgradeTime(m_currentMiniLevel, m_level)), homeOwnerAvatar, ignoreState);
 						}
 						else
 						{
-							if (m_upgLevel != 0 || m_upgrading)
+							if (i_upgLevel != 0 || b_upgrading)
 							{
-								int newUpgLevel = m_upgLevel + 1;
+								int newUpgLevel = i_upgLevel + 1;
 
-								if (m_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1)
+								if (i_upgLevel >= GetBuildingData().GetUpgradeLevelCount() - 1)
 								{
 									Debugger.Warning("LogicBuilding - Trying to upgrade to level that doesn't exist! - " + GetBuildingData().GetName());
 									newUpgLevel = GetBuildingData().GetUpgradeLevelCount() - 1;
@@ -2562,7 +2562,7 @@ namespace Supercell.Magic.Logic.GameObject
 									}
 								}
 
-								m_level.UpgradeCompleted(GetHeroBaseComponent()?.GetHeroData() ?? m_data, m_upgLevel, false);
+								m_level.UpgradeCompleted(GetHeroBaseComponent()?.GetHeroData() ?? m_data, i_upgLevel, false);
 							}
 							else
 							{
@@ -2570,7 +2570,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 								int constructionTime = GetBuildingData().GetConstructionTime(0, m_level, 0);
 								int xpGain = LogicGamePlayUtil.TimeToExp(constructionTime);
-								SetUpgradeLevel(m_upgLevel);
+								SetUpgradeLevel(i_upgLevel);
 								m_level.UpgradeCompleted(m_data, 0, false);
 
 								if (!IsCapitalObject())
@@ -2607,13 +2607,13 @@ namespace Supercell.Magic.Logic.GameObject
 							}
 						}
 
-						if (m_gearing)
+						if (b_gearing)
 						{
 							m_level.GetActionsTracker().FinishedGearUp(m_data);
 						}
 						else if (!IsCapitalObject())
 						{
-							m_level.GetActionsTracker().FinishedUpgrade(m_data, m_upgLevel);
+							m_level.GetActionsTracker().FinishedUpgrade(m_data, i_upgLevel);
 						}
 
 						if (GetComponent(LogicComponentType.RESOURCE_PRODUCTION) != null)
@@ -2621,11 +2621,11 @@ namespace Supercell.Magic.Logic.GameObject
 							((LogicResourceProductionComponent)GetComponent(LogicComponentType.RESOURCE_PRODUCTION)).RestartTimer();
 						}
 
-						m_upgrading = false;
+						b_upgrading = false;
 						m_upgradingMiniLevel = false;
-						m_gearing = false;
-						m_mergeGameObjectId1 = 0;
-						m_mergeGameObjectId2 = 0;
+						b_gearing = false;
+						i_mergeGameObjectId1 = 0;
+						i_mergeGameObjectId2 = 0;
 
 						if (m_listener != null)
 						{
@@ -2678,19 +2678,19 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					m_constructionTimer?.Destruct();
 					m_constructionTimer = null;
-					m_value400 = 0;
+					i_value400 = 0;
 
 					// v17.360.13 LogicBuilding::cancelConstruction (0x100AE72E0) forgets the job before it pays the refund.
-					bool upgrading = m_upgrading;
-					bool gearing = m_gearing;
+					bool upgrading = b_upgrading;
+					bool gearing = b_gearing;
 
-					m_upgrading = false;
-					m_gearing = false;
+					b_upgrading = false;
+					b_gearing = false;
 
 					if (m_upgradingMiniLevel)
 					{
 						m_upgradingMiniLevel = false;
-						SetUpgradeLevel(m_upgLevel);
+						SetUpgradeLevel(i_upgLevel);
 						m_level.GetMiniLevelManager().UpgradeCanceled(this, LogicDataTables.GetGlobals().GetBuildCancelMultiplier());
 						m_level.GetWorkerManagerById(m_data.GetVillageType()).DeallocateWorker(this);
 
@@ -2702,11 +2702,11 @@ namespace Supercell.Magic.Logic.GameObject
 						return;
 					}
 
-					int upgLevel = m_upgLevel;
+					int upgLevel = i_upgLevel;
 
 					if (upgrading)
 					{
-						SetUpgradeLevel(m_upgLevel);
+						SetUpgradeLevel(i_upgLevel);
 						upgLevel += 1;
 					}
 
@@ -2733,7 +2733,7 @@ namespace Supercell.Magic.Logic.GameObject
 					if (gearing)
 					{
 						buildResourceData = data.GetGearUpResource();
-						buildCost = data.GetGearUpCost(m_upgLevel, m_level);
+						buildCost = data.GetGearUpCost(i_upgLevel, m_level);
 					}
 
 					homeOwnerAvatar.CommodityCountChangeHelper(0, buildResourceData, LogicMath.Max(LogicDataTables.GetGlobals().GetBuildCancelMultiplier() * buildCost / 100, 0));
@@ -2790,19 +2790,19 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicBuildingData buildingData = (LogicBuildingData)m_data;
 
-			m_upgLevel = LogicMath.Clamp(level, 0, buildingData.GetUpgradeLevelCount() - 1);
+			i_upgLevel = LogicMath.Clamp(level, 0, buildingData.GetUpgradeLevelCount() - 1);
 
-			if ((buildingData.GetDefenceTroopCharacter(m_upgLevel) != null || buildingData.GetDefenceTroopDynamic()) && GetDefenceUnitProduction() == null)
+			if ((buildingData.GetDefenceTroopCharacter(i_upgLevel) != null || buildingData.GetDefenceTroopDynamic()) && GetDefenceUnitProduction() == null)
 			{
 				AddComponent(new LogicDefenceUnitProductionComponent(this));
 			}
 
 			if (m_level.GetHomeOwnerAvatar() != null)
 			{
-				if (buildingData.IsAllianceCastle() && !m_locked)
+				if (buildingData.IsAllianceCastle() && !b_locked)
 				{
-					m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(m_upgLevel);
-					m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(i_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(i_upgLevel);
 
 					LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
 
@@ -2813,8 +2813,8 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else if (buildingData.IsTownHall())
 				{
-					m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(m_upgLevel);
-					m_level.GetHomeOwnerAvatar().SetTownHallLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(i_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetTownHallLevel(i_upgLevel);
 
 					LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
 
@@ -2825,53 +2825,53 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else if (buildingData.IsTownHallVillage2())
 				{
-					m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(m_upgLevel);
-					m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(m_upgLevel);
+					m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(i_upgLevel);
+					m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(i_upgLevel);
 					m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
 				}
 				else if (buildingData.IsLaboratory())
 				{
 					if (buildingData.GetVillageType() == 1)
 					{
-						m_level.GetHomeOwnerAvatar().SetLaboratoryLevelVillage2(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetLaboratoryLevelVillage2(i_upgLevel);
 					}
 					else
 					{
-						m_level.GetHomeOwnerAvatar().SetLaboratoryLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetLaboratoryLevel(i_upgLevel);
 					}
 				}
-				else if (!IsConstructing() || m_upgrading)
+				else if (!IsConstructing() || b_upgrading)
 				{
 					if (buildingData.IsPetShop())
 					{
-						m_level.GetHomeOwnerAvatar().SetPetShopLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetPetShopLevel(i_upgLevel);
 					}
 					else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
 					{
-						m_level.GetHomeOwnerAvatar().SetRecoveryBuildingLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetRecoveryBuildingLevel(i_upgLevel);
 					}
 					else if (buildingData.IsBlacksmith())
 					{
-						m_level.GetHomeOwnerAvatar().SetBlacksmithLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetBlacksmithLevel(i_upgLevel);
 					}
 					else if (buildingData.IsHeroTavern())
 					{
-						m_level.GetHomeOwnerAvatar().SetHeroTavernLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetHeroTavernLevel(i_upgLevel);
 					}
 				}
 
-				if (buildingData.GetUnitProduction(m_upgLevel) >= 1)
+				if (buildingData.GetUnitProduction(i_upgLevel) >= 1)
 				{
 					m_level.GetHomeOwnerAvatar().SetProductionBuildingLevel(this);
 				}
 			}
 
-			if (m_upgLevel != 0 || m_upgrading || !IsConstructing())
+			if (i_upgLevel != 0 || b_upgrading || !IsConstructing())
 			{
 				bool enable = !IsConstructing();
 
-				EnableComponent(LogicComponentType.UNIT_PRODUCTION, enable || m_upgrading);
-				EnableComponent(LogicComponentType.UNIT_UPGRADE, !m_locked);
+				EnableComponent(LogicComponentType.UNIT_PRODUCTION, enable || b_upgrading);
+				EnableComponent(LogicComponentType.UNIT_UPGRADE, !b_locked);
 				EnableComponent(LogicComponentType.COMBAT, enable);
 				EnableComponent(LogicComponentType.VILLAGE2_UNIT, enable);
 				EnableComponent(LogicComponentType.RESOURCE_PRODUCTION, enable);
@@ -2880,14 +2880,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (unitStorageComponent != null)
 				{
-					unitStorageComponent.SetMaxCapacity(buildingData.GetCombatStorageCapacity(m_upgLevel, unitStorageComponent.GetStorageType()));
+					unitStorageComponent.SetMaxCapacity(buildingData.GetCombatStorageCapacity(i_upgLevel, unitStorageComponent.GetStorageType()));
 				}
 
 				LogicBunkerComponent bunkerComponent = GetBunkerComponent();
 
 				if (bunkerComponent != null)
 				{
-					bunkerComponent.SetMaxCapacity(buildingData.GetUnitStorageCapacity(m_upgLevel));
+					bunkerComponent.SetMaxCapacity(buildingData.GetUnitStorageCapacity(i_upgLevel));
 				}
 
 				LogicDefenceUnitProductionComponent defenceUnitProductionComponent = GetDefenceUnitProduction();
@@ -2907,15 +2907,15 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else if (defenceUnitProductionComponent != null)
 				{
-					defenceUnitProductionComponent.SetDefenceTroops(buildingData.GetDefenceTroopCharacter(m_upgLevel), buildingData.GetDefenceTroopCharacter2(m_upgLevel),
-													 buildingData.GetDefenceTroopCount(m_upgLevel), buildingData.GetDefenceTroopLevel(m_upgLevel), 1);
+					defenceUnitProductionComponent.SetDefenceTroops(buildingData.GetDefenceTroopCharacter(i_upgLevel), buildingData.GetDefenceTroopCharacter2(i_upgLevel),
+													 buildingData.GetDefenceTroopCount(i_upgLevel), buildingData.GetDefenceTroopLevel(i_upgLevel), 1);
 				}
 
 				LogicHitpointComponent hitpointComponent = GetHitpointComponent();
 
 				if (hitpointComponent != null)
 				{
-					if (m_locked)
+					if (b_locked)
 					{
 						hitpointComponent.SetMaxHitpoints(0);
 						hitpointComponent.SetHitpoints(0);
@@ -2927,11 +2927,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 						hitpointComponent.SetMaxHitpoints(hitpoints);
 						hitpointComponent.SetHitpoints(hitpoints);
-						hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(m_upgLevel));
+						hitpointComponent.SetMaxRegenerationTime(buildingData.GetRegenerationTime(i_upgLevel));
 					}
 				}
 
-				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(m_upgLevel);
+				LogicAttackerItemData attackerItemData = buildingData.GetAttackerItemData(i_upgLevel);
 
 				if (GetHeroBaseComponent()?.GetHeroData() != null && buildingData.GetShareHeroCombatData())
 				{
@@ -2977,7 +2977,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (resourceStorageComponent != null)
 				{
-					LogicArrayList<int> maxStoredResourceCounts = buildingData.GetMaxStoredResourceCounts(m_upgLevel);
+					LogicArrayList<int> maxStoredResourceCounts = buildingData.GetMaxStoredResourceCounts(i_upgLevel);
 
 					if (m_currentMiniLevel >= 0 && buildingData.GetMiniLevelData() != null)
 					{
@@ -2994,11 +2994,11 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 
 					resourceStorageComponent.SetMaxArray(maxStoredResourceCounts);
-					resourceStorageComponent.SetMaxPercentageArray(buildingData.GetMaxPercentageStoredResourceCounts(m_upgLevel));
+					resourceStorageComponent.SetMaxPercentageArray(buildingData.GetMaxPercentageStoredResourceCounts(i_upgLevel));
 				}
 
 				SetTreasurySize();
-				m_value528 = buildingData.GetSecondaryTroopCnt(m_upgLevel);
+				i_value528 = buildingData.GetSecondaryTroopCnt(i_upgLevel);
 
 				if (m_reinforcement == null)
 				{
@@ -3016,7 +3016,7 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				if (buildingData.HasSpecialAbilities(m_upgLevel))
+				if (buildingData.HasSpecialAbilities(i_upgLevel))
 				{
 					LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
@@ -3026,7 +3026,7 @@ namespace Supercell.Magic.Logic.GameObject
 						AddComponent(specialAbilityComponent);
 					}
 
-					specialAbilityComponent.SetData(buildingData.GetSpecialAbilities(m_upgLevel), buildingData.GetSpecialAbilitiesLevel(m_upgLevel));
+					specialAbilityComponent.SetData(buildingData.GetSpecialAbilities(i_upgLevel), buildingData.GetSpecialAbilitiesLevel(i_upgLevel));
 				}
 			}
 		}
@@ -3055,7 +3055,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			m_level.GetMiniLevelManager().MiniLevelsRemoved(this);
-			SetUpgradeLevel(m_upgLevel);
+			SetUpgradeLevel(i_upgLevel);
 		}
 
 		public void SetTreasurySize()
@@ -3076,7 +3076,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (component != null)
 			{
-				component.SetMaxArray(data.GetMaxStoredResourceCounts(m_upgLevel));
+				component.SetMaxArray(data.GetMaxStoredResourceCounts(i_upgLevel));
 			}
 		}
 
@@ -3088,13 +3088,13 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (IsCapitalObject())
 				{
-					if (m_value400 >= 1)
+					if (i_value400 >= 1)
 					{
 						if (IsMaxUpgradeLevel())
 						{
 							CancelConstruction();
 						}
-						else if (m_value400 >= GetBuildingData().GetBuildCost(m_upgLevel + 1, m_level))
+						else if (i_value400 >= GetBuildingData().GetBuildCost(i_upgLevel + 1, m_level))
 						{
 							FinishConstruction(false, false);
 						}
@@ -3107,9 +3107,9 @@ namespace Supercell.Magic.Logic.GameObject
 					int remainingSecs = m_constructionTimer.GetRemainingSeconds(m_level.GetLogicTime());
 					int totalSecs = 0;
 
-					if (m_gearing)
+					if (b_gearing)
 					{
-						totalSecs = buildingData.GetGearUpTime(m_upgLevel, m_level);
+						totalSecs = buildingData.GetGearUpTime(i_upgLevel, m_level);
 					}
 					else if (m_upgradingMiniLevel)
 					{
@@ -3117,7 +3117,7 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 					else
 					{
-						int upgLevel = m_upgrading ? m_upgLevel : -1;
+						int upgLevel = b_upgrading ? i_upgLevel : -1;
 
 						if (upgLevel < buildingData.GetUpgradeLevelCount() - 1)
 						{
@@ -3138,12 +3138,12 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				LogicBuildingData buildingData = GetBuildingData();
 
-				if (buildingData.IsAllianceCastle() && !m_locked)
+				if (buildingData.IsAllianceCastle() && !b_locked)
 				{
-					if (homeOwnerAvatar.GetAllianceCastleLevel() != m_upgLevel)
+					if (homeOwnerAvatar.GetAllianceCastleLevel() != i_upgLevel)
 					{
-						m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(m_upgLevel);
-						m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetAllianceCastleLevel(i_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetAllianceCastleLevel(i_upgLevel);
 
 						LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
 
@@ -3155,10 +3155,10 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else if (buildingData.IsTownHall())
 				{
-					if (homeOwnerAvatar.GetTownHallLevel() != m_upgLevel)
+					if (homeOwnerAvatar.GetTownHallLevel() != i_upgLevel)
 					{
-						m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(m_upgLevel);
-						m_level.GetHomeOwnerAvatar().SetTownHallLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetTownHallLevel(i_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetTownHallLevel(i_upgLevel);
 
 						LogicBuilding building = m_level.GetGameObjectManagerAt(0).GetAllianceCastle();
 
@@ -3170,10 +3170,10 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 				else if (buildingData.IsTownHallVillage2())
 				{
-					if (homeOwnerAvatar.GetVillage2TownHallLevel() != m_upgLevel)
+					if (homeOwnerAvatar.GetVillage2TownHallLevel() != i_upgLevel)
 					{
-						m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(m_upgLevel);
-						m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(m_upgLevel);
+						m_level.GetHomeOwnerAvatar().GetChangeListener().SetVillage2TownHallLevel(i_upgLevel);
+						m_level.GetHomeOwnerAvatar().SetVillage2TownHallLevel(i_upgLevel);
 						m_level.GetGameObjectManagerAt(1).GetLootCart()?.RefreshResourceStorageCapacity();
 					}
 				}
@@ -3181,34 +3181,34 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					if (buildingData.GetVillageType() == 1)
 					{
-						homeOwnerAvatar.SetLaboratoryLevelVillage2(m_upgLevel);
+						homeOwnerAvatar.SetLaboratoryLevelVillage2(i_upgLevel);
 					}
 					else
 					{
-						homeOwnerAvatar.SetLaboratoryLevel(m_upgLevel);
+						homeOwnerAvatar.SetLaboratoryLevel(i_upgLevel);
 					}
 				}
-				else if (!IsConstructing() || m_upgrading)
+				else if (!IsConstructing() || b_upgrading)
 				{
 					if (buildingData.IsPetShop())
 					{
-						homeOwnerAvatar.SetPetShopLevel(m_upgLevel);
+						homeOwnerAvatar.SetPetShopLevel(i_upgLevel);
 					}
 					else if (buildingData == LogicDataTables.GetRecoveryBuildingData())
 					{
-						homeOwnerAvatar.SetRecoveryBuildingLevel(m_upgLevel);
+						homeOwnerAvatar.SetRecoveryBuildingLevel(i_upgLevel);
 					}
 					else if (buildingData.IsBlacksmith())
 					{
-						homeOwnerAvatar.SetBlacksmithLevel(m_upgLevel);
+						homeOwnerAvatar.SetBlacksmithLevel(i_upgLevel);
 					}
 					else if (buildingData.IsHeroTavern())
 					{
-						homeOwnerAvatar.SetHeroTavernLevel(m_upgLevel);
+						homeOwnerAvatar.SetHeroTavernLevel(i_upgLevel);
 					}
 				}
 
-				if (buildingData.GetUnitProduction(m_upgLevel) >= 1)
+				if (buildingData.GetUnitProduction(i_upgLevel) >= 1)
 				{
 					homeOwnerAvatar.SetProductionBuildingLevel(this);
 				}
@@ -3217,18 +3217,18 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			LogicBuildingData data = GetBuildingData();
-			LogicAttackerItemData attackerItemData = data.GetAttackerItemData(m_upgLevel);
+			LogicAttackerItemData attackerItemData = data.GetAttackerItemData(i_upgLevel);
 			LogicCombatComponent combatComponent = GetCombatComponent();
 
 			if (combatComponent != null)
 			{
 				if (combatComponent.GetAttackerItemData().GetTargetingConeAngle() >= 1)
 				{
-					m_direction = 1000 * combatComponent.GetAimAngle(m_level.GetActiveLayout(m_villageType), false);
+					i_direction = 1000 * combatComponent.GetAimAngle(m_level.GetActiveLayout(m_villageType), false);
 				}
 				else if (data.IsWorkerBuilding())
 				{
-					m_value351 = false;
+					b_value351 = false;
 				}
 				else
 				{
@@ -3236,7 +3236,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (townHall != null)
 					{
-						m_direction = 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY());
+						i_direction = 1000 * LogicMath.GetAngle(GetMidX() - townHall.GetMidX(), GetMidY() - townHall.GetMidY());
 					}
 				}
 
@@ -3252,11 +3252,11 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						LogicHitpointComponent hitpointComponent = GetHitpointComponent();
 
-						if (hitpointComponent != null && !m_locked && m_level.IsInCombatState())
+						if (hitpointComponent != null && !b_locked && m_level.IsInCombatState())
 						{
 							hitpointComponent.SetMaxHitpoints(heroData.GetHitpoints(heroUpgLevel));
 							hitpointComponent.SetHitpoints(heroData.GetHitpoints(heroUpgLevel));
-							hitpointComponent.SetMaxRegenerationTime(data.GetRegenerationTime(m_upgLevel));
+							hitpointComponent.SetMaxRegenerationTime(data.GetRegenerationTime(i_upgLevel));
 						}
 					}
 					else
@@ -3285,12 +3285,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override int GetDirection()
 		{
-			return m_direction / 1000;
+			return i_direction / 1000;
 		}
 
 		public override bool IsHidden()
 		{
-			return m_hidden;
+			return b_hidden;
 		}
 
 		public override LogicGameObjectType GetGameObjectType()
@@ -3313,7 +3313,7 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 			LogicMiniLevelData miniLevelData = buildingData.GetMiniLevelData();
 
-			int upgLevel = m_upgLevel;
+			int upgLevel = i_upgLevel;
 
 			if (statGetType == 2)
 			{
@@ -3390,7 +3390,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 							m_areaOfEffectSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(spellData, m_level, m_villageType, m_stage);
 							m_areaOfEffectSpell.InitAsDefensiveAoe();
-							m_areaOfEffectSpell.SetUpgradeLevel(m_upgLevel);
+							m_areaOfEffectSpell.SetUpgradeLevel(i_upgLevel);
 							m_areaOfEffectSpell.SetInitialPosition(GetMidX(), GetMidY());
 
 							GetGameObjectManager().AddGameObject(m_areaOfEffectSpell, -1);
@@ -3439,30 +3439,30 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			int remainingTime = m_value416 - GetCombatComponent().GetTickLength();
+			int remainingTime = i_value416 - GetCombatComponent().GetTickLength();
 
-			m_value416 = LogicMath.Max(remainingTime, 0);
+			i_value416 = LogicMath.Max(remainingTime, 0);
 
 			if (damagedNearby)
 			{
 				if (remainingTime <= 0)
 				{
-					m_value353 = true;
+					b_value353 = true;
 				}
 			}
 			else
 			{
-				m_value416 = LogicMath.Max(m_value416, GetCombatComponentData().GetAttackSpeed());
+				i_value416 = LogicMath.Max(i_value416, GetCombatComponentData().GetAttackSpeed());
 			}
 
-			if (m_value353 && m_level.GetBattleLog().GetBattleStarted())
+			if (b_value353 && m_level.GetBattleLog().GetBattleStarted())
 			{
 				LogicCombatComponent combatComponent = GetCombatComponent();
 
 				if (combatComponent.GetDeployedHousingSpace() >= combatComponent.GetAttackerItemData().GetWakeUpSpace() && combatComponent.GetWakeUpTime() == 0)
 				{
-					m_value353 = false;
-					m_value416 = GetCombatComponentData().GetAttackCooldownOverride() + GetCombatComponentData().GetAttackSpeed();
+					b_value353 = false;
+					i_value416 = GetCombatComponentData().GetAttackCooldownOverride() + GetCombatComponentData().GetAttackSpeed();
 
 					LogicSpell spell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(GetBuildingData().GetSpellOnNearbyDamage(), m_level, m_villageType,
 																							m_stage);
@@ -3511,7 +3511,7 @@ namespace Supercell.Magic.Logic.GameObject
 					return null;
 				}
 
-				upgLevel = GetBuildingData().GetSecondaryTroopLvl(m_upgLevel) - 1;
+				upgLevel = GetBuildingData().GetSecondaryTroopLvl(i_upgLevel) - 1;
 			}
 
 			upgLevel = LogicMath.Clamp(upgLevel, 0, data.GetUpgradeLevelCount() - 1);
@@ -3716,7 +3716,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public LogicAttackerItemData GetCombatComponentData()
 		{
-			return m_shareHeroCombatData ?? GetBuildingData().GetAttackerItemData(m_upgLevel);
+			return m_shareHeroCombatData ?? GetBuildingData().GetAttackerItemData(i_upgLevel);
 		}
 
 		public void AttachAttacker()
@@ -3725,14 +3725,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (selectedWallTime > 0 && IsWall())
 			{
-				if (m_selectedWallTime == 0)
+				if (i_selectedWallTime == 0)
 				{
-					m_selectedWallTime = selectedWallTime;
+					i_selectedWallTime = selectedWallTime;
 					RefreshPassable();
 					GetTileMap().GetPathFinder().InvalidateCache();
 				}
 
-				m_selectedWallTime = selectedWallTime;
+				i_selectedWallTime = selectedWallTime;
 			}
 		}
 
@@ -3778,18 +3778,18 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>What the clan pays for the next level.</summary>
 		public int GetTotalCapitalConstructionCost()
 		{
-			return GetBuildingData().GetBuildCost(m_upgLevel + 1, m_level);
+			return GetBuildingData().GetBuildCost(i_upgLevel + 1, m_level);
 		}
 
 		/// <summary>What the clan still has to pay for the upgrade that has started.</summary>
 		public int GetRemainingCapitalDonationProgress()
 		{
-			return m_value400 < 1 ? 0 : LogicMath.Max(GetTotalCapitalConstructionCost() - m_value400, 0);
+			return i_value400 < 1 ? 0 : LogicMath.Max(GetTotalCapitalConstructionCost() - i_value400, 0);
 		}
 
 		public override bool HasOngoingCapitalUpgrade()
 		{
-			return m_value400 > 0;
+			return i_value400 > 0;
 		}
 
 		public override bool CanHaveCapitalUpgrade()
@@ -3800,7 +3800,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public override AllianceCapitalUpgradeEntry GetCapitalUpgradeEntry()
 		{
 			// v17.360.13 LogicBuilding::getCapitalUpgradeEntry (0x100AEC6A8)
-			if (m_value400 <= 0 && !CanUpgrade(false))
+			if (i_value400 <= 0 && !CanUpgrade(false))
 			{
 				return null;
 			}
@@ -3812,13 +3812,13 @@ namespace Supercell.Magic.Logic.GameObject
 				return new AllianceCapitalUpgradeEntry(this, true, weaponComponent.GetWeaponLevel(), weaponComponent.GetValue36(), weaponComponent.GetTotalCapitalUpgradeCost());
 			}
 
-			return new AllianceCapitalUpgradeEntry(this, false, m_upgLevel, m_value400, GetTotalCapitalConstructionCost());
+			return new AllianceCapitalUpgradeEntry(this, false, i_upgLevel, i_value400, GetTotalCapitalConstructionCost());
 		}
 
 		public override LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry)
 		{
 			// v17.360.13 LogicBuilding::applyCapitalUpgradeEntry (0x100AEC7A4)
-			if (entry.GetValue36() != m_upgLevel)
+			if (entry.GetValue36() != i_upgLevel)
 			{
 				Debugger.Print("Level mismatch in LogicBuilding::applyCapitalUpgradeEntry");
 				return this;
@@ -3835,7 +3835,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else if (!IsConstructing())
 			{
-				if (m_upgLevel != 0 || !m_locked)
+				if (i_upgLevel != 0 || !b_locked)
 				{
 					StartUpgrading(true, false, false);
 				}
@@ -3845,11 +3845,11 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			int previousProgress = m_value400;
+			int previousProgress = i_value400;
 
-			m_value400 = LogicMath.Min(entry.GetValue40(), GetTotalCapitalConstructionCost());
+			i_value400 = LogicMath.Min(entry.GetValue40(), GetTotalCapitalConstructionCost());
 
-			if (m_value400 >= GetTotalCapitalConstructionCost())
+			if (i_value400 >= GetTotalCapitalConstructionCost())
 			{
 				FinishConstruction(false, true);
 			}

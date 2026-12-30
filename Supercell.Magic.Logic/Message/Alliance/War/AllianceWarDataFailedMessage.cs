@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int WAR_DATA_ERROR_ERROR_NO_LONGER_AVAILABLE = 0;
 		public const int MESSAGE_TYPE = 29600;
 
-		private int m_reason;
+		private int i_reason;
 
 		public AllianceWarDataFailedMessage() : this(0)
 		{
@@ -24,13 +24,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public override void Decode()
 		{
 			base.Decode();
-			m_reason = m_stream.ReadInt();
+			i_reason = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_reason);
+			m_stream.WriteInt(i_reason);
 		}
 
 		public override short GetMessageType()
@@ -47,17 +47,17 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Destruct();
 
-			m_reason = 0;
+			i_reason = 0;
 		}
 
 		public int GetReason()
 		{
-			return m_reason;
+			return i_reason;
 		}
 
 		public void SetReason(int value)
 		{
-			m_reason = value;
+			i_reason = value;
 		}
 	}
 }

@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public sealed class LogicXpDeliveryEntry : LogicDeliveryEntry
 	{
-		private int m_amount;
+		private int i_amount;
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_amount);
+			encoder.WriteVInt(i_amount);
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_amount = stream.ReadVInt();
+			i_amount = stream.ReadVInt();
 		}
 
 		public override int GetDeliveryEntryType()
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public override bool Deliver(LogicLevel level, LogicDeliveryResult result)
 		{
-			level.GetPlayerAvatar()?.XpGainHelper(m_amount);
+			level.GetPlayerAvatar()?.XpGainHelper(i_amount);
 			return true;
 		}
 	}

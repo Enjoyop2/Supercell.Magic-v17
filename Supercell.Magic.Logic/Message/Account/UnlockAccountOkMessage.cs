@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Account
 		public const int MESSAGE_TYPE = 25874;
 
 		private LogicLong m_accountId;
-		private string m_passToken;
+		private string s_passToken;
 
 		public UnlockAccountOkMessage() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Decode();
 
 			m_accountId = m_stream.ReadLong();
-			m_passToken = m_stream.ReadString(900000);
+			s_passToken = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Encode();
 
 			m_stream.WriteLong(m_accountId);
-			m_stream.WriteString(m_passToken);
+			m_stream.WriteString(s_passToken);
 		}
 
 		public override short GetMessageType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Destruct();
 
 			m_accountId = null;
-			m_passToken = null;
+			s_passToken = null;
 		}
 
 		public LogicLong RemoveAccountId()
@@ -68,14 +68,14 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public string RemovePassToken()
 		{
-			string tmp = m_passToken;
-			m_passToken = null;
+			string tmp = s_passToken;
+			s_passToken = null;
 			return tmp;
 		}
 
 		public void SetPassToken(string value)
 		{
-			m_passToken = value;
+			s_passToken = value;
 		}
 	}
 }

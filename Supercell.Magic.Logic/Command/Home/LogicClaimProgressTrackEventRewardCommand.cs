@@ -6,24 +6,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimProgressTrackEventRewardCommand : LogicCommand
 	{
-		private bool m_premium;
-		private bool m_alternative;
-		private int m_tier;
+		private bool b_premium;
+		private bool b_alternative;
+		private int i_tier;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_premium = stream.ReadBoolean();
-			m_alternative = stream.ReadBoolean();
-			m_tier = stream.ReadVInt();
+			b_premium = stream.ReadBoolean();
+			b_alternative = stream.ReadBoolean();
+			i_tier = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_premium);
-			encoder.WriteBoolean(m_alternative);
-			encoder.WriteVInt(m_tier);
+			encoder.WriteBoolean(b_premium);
+			encoder.WriteBoolean(b_alternative);
+			encoder.WriteVInt(i_tier);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!progressTrackEventManager.HasUnlockedReward(m_tier, m_premium))
+			if (!progressTrackEventManager.HasUnlockedReward(i_tier, b_premium))
 			{
 				return -2;
 			}
 
-			if (progressTrackEventManager.HasClaimedReward(m_tier, m_premium))
+			if (progressTrackEventManager.HasClaimedReward(i_tier, b_premium))
 			{
 				return -3;
 			}
@@ -50,12 +50,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (!progressTrackEventManager.CanClaimReward(m_tier, m_premium, m_alternative))
+			if (!progressTrackEventManager.CanClaimReward(i_tier, b_premium, b_alternative))
 			{
 				return -5;
 			}
 
-			return progressTrackEventManager.ClaimReward(m_tier, m_premium, m_alternative) ? 0 : -6;
+			return progressTrackEventManager.ClaimReward(i_tier, b_premium, b_alternative) ? 0 : -6;
 		}
 
 		public override LogicCommandType GetCommandType()

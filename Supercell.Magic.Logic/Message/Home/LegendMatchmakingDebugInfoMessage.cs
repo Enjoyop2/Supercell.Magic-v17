@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 21001;
 
-		private string m_debugInfo;
+		private string s_debugInfo;
 
 		public LegendMatchmakingDebugInfoMessage() : base(0)
 		{
@@ -16,19 +16,19 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_debugInfo = m_stream.ReadString(900000);
+			s_debugInfo = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteString(m_debugInfo);
+			m_stream.WriteString(s_debugInfo);
 		}
 
 		public string RemoveDebugInfo()
 		{
-			string info = m_debugInfo;
-			m_debugInfo = null;
+			string info = s_debugInfo;
+			s_debugInfo = null;
 			return info;
 		}
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_debugInfo = null;
+			s_debugInfo = null;
 		}
 	}
 }

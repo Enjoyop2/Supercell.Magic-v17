@@ -9,32 +9,32 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapDefensiveHeroCommand : LogicCommand
 	{
-		private int m_layoutId;
-		private bool m_draft;
-		private int m_gameObjectId;
+		private int i_layoutId;
+		private bool b_draft;
+		private int i_gameObjectId;
 		private LogicHeroData m_heroData;
 
 		public LogicSwapDefensiveHeroCommand()
 		{
-			m_layoutId = -1;
+			i_layoutId = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_draft = stream.ReadBoolean();
+			b_draft = stream.ReadBoolean();
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_layoutId = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_draft);
+			encoder.WriteBoolean(b_draft);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteVInt(m_layoutId);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_layoutId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		/// <summary>v17.360.13 LogicSwapDefensiveHeroCommand::execute: a flag that has the hero already takes the replaced one.</summary>
 		public override int Execute(LogicLevel level)
 		{
-			if (m_layoutId < 0 || m_layoutId >= LogicLevel.LAYOUT_COUNT)
+			if (i_layoutId < 0 || i_layoutId >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -2;
 			}
@@ -62,7 +62,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			LogicGameObjectManager gameObjectManager = level.GetGameObjectManager();
-			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -85,21 +85,21 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			LogicHeroFlag heroFlag = (LogicHeroFlag)gameObject;
-			LogicHeroData replacedHero = heroFlag.GetDefendingHero(m_layoutId, m_draft);
+			LogicHeroData replacedHero = heroFlag.GetDefendingHero(i_layoutId, b_draft);
 			LogicArrayList<LogicGameObject> heroFlags = gameObjectManager.GetGameObjects(LogicGameObjectType.HERO_FLAG);
 
 			for (int i = 0; i < heroFlags.Size(); i++)
 			{
 				LogicHeroFlag otherFlag = (LogicHeroFlag)heroFlags[i];
 
-				if (otherFlag.GetDefendingHero(m_layoutId, m_draft) == m_heroData)
+				if (otherFlag.GetDefendingHero(i_layoutId, b_draft) == m_heroData)
 				{
-					otherFlag.SetDefendingHero(replacedHero, m_layoutId, m_draft);
+					otherFlag.SetDefendingHero(replacedHero, i_layoutId, b_draft);
 					break;
 				}
 			}
 
-			heroFlag.SetDefendingHero(m_heroData, m_layoutId, m_draft);
+			heroFlag.SetDefendingHero(m_heroData, i_layoutId, b_draft);
 			return 0;
 		}
 	}

@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Util
 		private readonly int m_stage;
 		private readonly int[] m_remainingBuildings;
 
-		private int m_remainingTraps;
-		private int m_remainingDefenses;
+		private int i_remainingTraps;
+		private int i_remainingDefenses;
 
 		public LogicBBStageLimitsHelper(LogicBBStageData stageData, int builderHallLevel)
 		{
@@ -24,8 +24,8 @@ namespace Supercell.Magic.Logic.Util
 
 		public void Reset()
 		{
-			m_remainingTraps = m_stageData.GetMaxTrapCount(m_builderHallLevel);
-			m_remainingDefenses = m_stageData.GetMaxDefenseCount(m_builderHallLevel);
+			i_remainingTraps = m_stageData.GetMaxTrapCount(m_builderHallLevel);
+			i_remainingDefenses = m_stageData.GetMaxDefenseCount(m_builderHallLevel);
 
 			for (int i = 0; i < m_stageData.GetBuildings().Size(); i++)
 			{
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Util
 				case LogicDataType.BUILDING:
 					return GetRemainingBuildingCount((LogicBuildingData)data) > 0;
 				case LogicDataType.TRAP:
-					return m_remainingTraps > 0;
+					return i_remainingTraps > 0;
 				default:
 					return true;
 			}
@@ -77,13 +77,13 @@ namespace Supercell.Magic.Logic.Util
 
 			if (data.GetDataType() == LogicDataType.TRAP)
 			{
-				m_remainingTraps += count;
+				i_remainingTraps += count;
 			}
 			else if (data is LogicBuildingData buildingData)
 			{
 				if (buildingData.IsDefenseForBuildingLimits())
 				{
-					m_remainingDefenses += count;
+					i_remainingDefenses += count;
 				}
 				else
 				{
@@ -94,7 +94,7 @@ namespace Supercell.Magic.Logic.Util
 
 		private int GetRemainingBuildingCount(LogicBuildingData data)
 		{
-			return data.IsDefenseForBuildingLimits() ? m_remainingDefenses : m_remainingBuildings[data.GetInstanceID()];
+			return data.IsDefenseForBuildingLimits() ? i_remainingDefenses : m_remainingBuildings[data.GetInstanceID()];
 		}
 	}
 }

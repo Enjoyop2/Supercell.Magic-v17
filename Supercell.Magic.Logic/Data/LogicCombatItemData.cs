@@ -20,23 +20,23 @@ namespace Supercell.Magic.Logic.Data
 
 		protected int m_upgradeLevelCount;
 
-		private int[] m_upgradeTime;
-		private int[] m_upgradeCost;
-		private int[] m_trainingTime;
-		private int[] m_laboratoryLevel;
-		private int[] m_upgradeLevelByTownHall;
+		private int[] ai_upgradeTime;
+		private int[] ai_upgradeCost;
+		private int[] ai_trainingTime;
+		private int[] ai_laboratoryLevel;
+		private int[] ai_upgradeLevelByTownHall;
 
-		private int m_housingSpace;
+		private int i_housingSpace;
 		private LogicBuildingData m_productionBuildingData;
-		private int m_unlockByTownHall;
-		private int m_donateCost;
+		private int i_unlockByTownHall;
+		private int i_donateCost;
 
-		private bool m_productionEnabled;
-		private bool m_enableByCalendar;
-		private bool m_disableDonate;
+		private bool b_productionEnabled;
+		private bool b_enableByCalendar;
+		private bool b_disableDonate;
 		private LogicData m_superLicence;
 
-		private int m_healerWeight;
+		private int i_healerWeight;
 
 		public LogicCombatItemData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -49,21 +49,21 @@ namespace Supercell.Magic.Logic.Data
 
 			int size = m_upgradeLevelCount = m_row.GetBiggestArraySize();
 
-			m_upgradeLevelByTownHall = new int[size];
-			m_upgradeTime = new int[size];
-			m_upgradeCost = new int[size];
-			m_trainingTime = new int[size];
-			m_laboratoryLevel = new int[size];
+			ai_upgradeLevelByTownHall = new int[size];
+			ai_upgradeTime = new int[size];
+			ai_upgradeCost = new int[size];
+			ai_trainingTime = new int[size];
+			ai_laboratoryLevel = new int[size];
 
 			m_upgradeResourceData = new LogicResourceData[size];
 
 			for (int i = 0; i < size; i++)
 			{
-				m_upgradeLevelByTownHall[i] = GetClampedIntegerValue("UpgradeLevelByTH", i);
-				m_upgradeTime[i] = 3600 * GetIntegerValue("UpgradeTimeH", i) + 60 * GetIntegerValue("UpgradeTimeM", i);
-				m_upgradeCost[i] = GetClampedIntegerValue("UpgradeCost", i);
-				m_trainingTime[i] = GetClampedIntegerValue("TrainingTime", i);
-				m_laboratoryLevel[i] = GetClampedIntegerValue("LaboratoryLevel", i) - 1;
+				ai_upgradeLevelByTownHall[i] = GetClampedIntegerValue("UpgradeLevelByTH", i);
+				ai_upgradeTime[i] = 3600 * GetIntegerValue("UpgradeTimeH", i) + 60 * GetIntegerValue("UpgradeTimeM", i);
+				ai_upgradeCost[i] = GetClampedIntegerValue("UpgradeCost", i);
+				ai_trainingTime[i] = GetClampedIntegerValue("TrainingTime", i);
+				ai_laboratoryLevel[i] = GetClampedIntegerValue("LaboratoryLevel", i) - 1;
 
 				m_upgradeResourceData[i] = LogicDataTables.GetResourceByName(GetClampedValue("UpgradeResource", i), this);
 
@@ -76,33 +76,33 @@ namespace Supercell.Magic.Logic.Data
 
 			if (GetName().Equals("Barbarian2"))
 			{
-				if (m_upgradeTime[0] == 0)
+				if (ai_upgradeTime[0] == 0)
 				{
-					m_upgradeTime[0] = 30;
+					ai_upgradeTime[0] = 30;
 				}
 			}
 
-			m_housingSpace = GetIntegerValue("HousingSpace", 0);
-			m_productionEnabled = !GetBooleanValue("DisableProduction", 0);
-			m_enableByCalendar = GetBooleanValue("EnabledByCalendar", 0);
+			i_housingSpace = GetIntegerValue("HousingSpace", 0);
+			b_productionEnabled = !GetBooleanValue("DisableProduction", 0);
+			b_enableByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 			m_productionBuildingData = LogicDataTables.GetBuildingByName(GetValue("ProductionBuilding", 0), this);
-			m_unlockByTownHall = GetIntegerValue("UnlockByTH", 0) - 1;
-			m_donateCost = LogicMath.Max(1, GetIntegerValue("DonateCost", 0));
-			m_disableDonate = GetBooleanValue("DisableDonate", 0);
+			i_unlockByTownHall = GetIntegerValue("UnlockByTH", 0) - 1;
+			i_donateCost = LogicMath.Max(1, GetIntegerValue("DonateCost", 0));
+			b_disableDonate = GetBooleanValue("DisableDonate", 0);
 
 			// v17.360.13 LogicCombatItemData::createReferences (0x100A0BCFC): the rows that wait for a new troop.
 			if (IsDeprecated())
 			{
-				m_productionEnabled = false;
-				m_enableByCalendar = false;
-				m_disableDonate = true;
+				b_productionEnabled = false;
+				b_enableByCalendar = false;
+				b_disableDonate = true;
 			}
 
-			m_healerWeight = GetIntegerValue("HealerWeight", 0);
+			i_healerWeight = GetIntegerValue("HealerWeight", 0);
 
 			if (GetValue("HealerWeight", 0).Length == 0)
 			{
-				m_healerWeight = m_housingSpace;
+				i_healerWeight = i_housingSpace;
 			}
 		}
 
@@ -145,13 +145,13 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsDonationDisabled()
 		{
-			return m_disableDonate;
+			return b_disableDonate;
 		}
 
 		public bool CanBeDonated()
 		{
 			// v17.360.13 LogicCombatItemData::canBeDonated (0x100A0C88C)
-			return !m_disableDonate && !IsEnableByCalendar() && IsProductionEnabled() && !(this is LogicCharacterData characterData && characterData.IsSecondaryTroop());
+			return !b_disableDonate && !IsEnableByCalendar() && IsProductionEnabled() && !(this is LogicCharacterData characterData && characterData.IsSecondaryTroop());
 		}
 
 		/// <summary>A clan castle takes troops from at most four laboratory levels above its own.</summary>
@@ -220,7 +220,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetDonateCost()
 		{
-			return m_donateCost;
+			return i_donateCost;
 		}
 
 		public int GetUpgradeLevelCount()
@@ -231,8 +231,8 @@ namespace Supercell.Magic.Logic.Data
 		public int GetUpgradeTime(int idx, LogicLevel level)
 		{
 			return GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_HERO
-				? LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(m_upgradeTime[idx], level, this, idx + 1)
-				: LogicGamePlayUtil.CalcResearchTimeWithDiscounts(m_upgradeTime[idx], level, this, idx + 1);
+				? LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(ai_upgradeTime[idx], level, this, idx + 1)
+				: LogicGamePlayUtil.CalcResearchTimeWithDiscounts(ai_upgradeTime[idx], level, this, idx + 1);
 		}
 
 		public LogicResourceData GetUpgradeResource(int idx)
@@ -243,8 +243,8 @@ namespace Supercell.Magic.Logic.Data
 		public int GetUpgradeCost(int idx, LogicLevel level)
 		{
 			return GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_HERO
-				? LogicGamePlayUtil.CalcBuildingCostWithDiscounts(m_upgradeCost[idx], level, this, idx + 1)
-				: LogicGamePlayUtil.CalcResearchCostWithDiscounts(m_upgradeCost[idx], level, this, idx + 1);
+				? LogicGamePlayUtil.CalcBuildingCostWithDiscounts(ai_upgradeCost[idx], level, this, idx + 1)
+				: LogicGamePlayUtil.CalcResearchCostWithDiscounts(ai_upgradeCost[idx], level, this, idx + 1);
 		}
 
 		public int GetUnitOfType()
@@ -254,12 +254,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetUnlockByTownHall()
 		{
-			return m_unlockByTownHall;
+			return i_unlockByTownHall;
 		}
 
 		public int GetRequiredLaboratoryLevel(int idx)
 		{
-			return m_laboratoryLevel[idx];
+			return ai_laboratoryLevel[idx];
 		}
 
 		public virtual int GetRequiredProductionHouseLevel()
@@ -275,9 +275,9 @@ namespace Supercell.Magic.Logic.Data
 				return false;
 			}
 
-			if (m_unlockByTownHall >= 0)
+			if (i_unlockByTownHall >= 0)
 			{
-				return houseLevel >= 0 && level != null && level.GetTownHallLevel(GetVillageType()) >= m_unlockByTownHall;
+				return houseLevel >= 0 && level != null && level.GetTownHallLevel(GetVillageType()) >= i_unlockByTownHall;
 			}
 
 			if (IsEnabledBySuperLicence() && GetCombatItemType() != LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL)
@@ -318,7 +318,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetHousingSpace()
 		{
-			return m_housingSpace;
+			return i_housingSpace;
 		}
 
 		public int GetUpgradeLevelByTownHall(int townHallLevel)
@@ -329,7 +329,7 @@ namespace Supercell.Magic.Logic.Data
 			{
 				int index = 1;
 
-				while (townHallLevel + 1 >= m_upgradeLevelByTownHall[index])
+				while (townHallLevel + 1 >= ai_upgradeLevelByTownHall[index])
 				{
 					if (++index >= levelCount)
 					{
@@ -355,7 +355,7 @@ namespace Supercell.Magic.Logic.Data
 		{
 			int count = 0;
 
-			while (count < m_upgradeLevelCount && m_laboratoryLevel[count] <= laboratoryLevel)
+			while (count < m_upgradeLevelCount && ai_laboratoryLevel[count] <= laboratoryLevel)
 			{
 				count += 1;
 			}
@@ -365,12 +365,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool UseUpgradeLevelByTownHall()
 		{
-			return m_upgradeLevelByTownHall[0] > 0;
+			return ai_upgradeLevelByTownHall[0] > 0;
 		}
 
 		public int GetTrainingTime(int index, LogicLevel level)
 		{
-			int trainingTime = m_trainingTime[index];
+			int trainingTime = ai_trainingTime[index];
 
 			if (level.GetComponentManagerById(0).AllProductionBuildingsUpgrading(m_productionBuildingData))
 			{
@@ -383,12 +383,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsProductionEnabled()
 		{
-			return m_productionEnabled;
+			return b_productionEnabled;
 		}
 
 		public override bool IsEnableByCalendar()
 		{
-			return m_enableByCalendar;
+			return b_enableByCalendar;
 		}
 
 		public virtual int GetCombatItemType()
@@ -398,7 +398,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetHealerWeight()
 		{
-			return m_healerWeight;
+			return i_healerWeight;
 		}
 	}
 }

@@ -21,14 +21,14 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int PASS_PERK_GEM_DONATION_COST = 40;
 
-		private int m_donateCostType;
-		private int m_fixedCostForDonate;
-		private int m_pctCostForDonate;
+		private int i_donateCostType;
+		private int i_fixedCostForDonate;
+		private int i_pctCostForDonate;
 
 		public LogicCalendarEventGemDonation()
 		{
-			m_fixedCostForDonate = 1;
-			m_pctCostForDonate = 100;
+			i_fixedCostForDonate = 1;
+			i_pctCostForDonate = 100;
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -43,12 +43,12 @@ namespace Supercell.Magic.Logic.Calendar
 			switch (donateCostType)
 			{
 				case LogicCalendarEventGemDonation.TYPE_ID_FIXED:
-					m_donateCostType = LogicCalendarEventGemDonation.COST_TYPE_FIXED;
-					m_fixedCostForDonate = LogicJSONHelper.GetInt(jsonObject, "fixedCostForDonate");
+					i_donateCostType = LogicCalendarEventGemDonation.COST_TYPE_FIXED;
+					i_fixedCostForDonate = LogicJSONHelper.GetInt(jsonObject, "fixedCostForDonate");
 					break;
 				case LogicCalendarEventGemDonation.TYPE_ID_RELATIVE:
-					m_donateCostType = LogicCalendarEventGemDonation.COST_TYPE_RELATIVE;
-					m_pctCostForDonate = LogicJSONHelper.GetInt(jsonObject, "pctCostForDonate");
+					i_donateCostType = LogicCalendarEventGemDonation.COST_TYPE_RELATIVE;
+					i_pctCostForDonate = LogicJSONHelper.GetInt(jsonObject, "pctCostForDonate");
 					break;
 				default:
 					DoAssert(false, "Gem donation cost type " + donateCostType + " of wrong type.");
@@ -61,17 +61,17 @@ namespace Supercell.Magic.Logic.Calendar
 			// v17.360.13 LogicCalendarEventGemDonation::createJson (0x1007B8B10)
 			LogicJSONObject jsonObject = base.Save();
 
-			switch (m_donateCostType)
+			switch (i_donateCostType)
 			{
 				case LogicCalendarEventGemDonation.COST_TYPE_FIXED:
-					DoAssert(m_fixedCostForDonate > 0, "Gem donate fixed cost has to larger than 0");
+					DoAssert(i_fixedCostForDonate > 0, "Gem donate fixed cost has to larger than 0");
 					jsonObject.Put("donateCostType", new LogicJSONString(LogicCalendarEventGemDonation.TYPE_ID_FIXED));
-					jsonObject.Put("fixedCostForDonate", new LogicJSONNumber(m_fixedCostForDonate));
+					jsonObject.Put("fixedCostForDonate", new LogicJSONNumber(i_fixedCostForDonate));
 					break;
 				case LogicCalendarEventGemDonation.COST_TYPE_RELATIVE:
-					DoAssert(m_pctCostForDonate > 0, "Gem donate relative pct cost has to larger than 0");
+					DoAssert(i_pctCostForDonate > 0, "Gem donate relative pct cost has to larger than 0");
 					jsonObject.Put("donateCostType", new LogicJSONString(LogicCalendarEventGemDonation.TYPE_ID_RELATIVE));
-					jsonObject.Put("pctCostForDonate", new LogicJSONNumber(m_pctCostForDonate));
+					jsonObject.Put("pctCostForDonate", new LogicJSONNumber(i_pctCostForDonate));
 					break;
 				default:
 					DoAssert(false, "Gem donate has to be either Fixed cost or Relative cost.");
@@ -124,12 +124,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private int GetCost(int cost)
 		{
-			switch (m_donateCostType)
+			switch (i_donateCostType)
 			{
 				case LogicCalendarEventGemDonation.COST_TYPE_FIXED:
-					return m_fixedCostForDonate;
+					return i_fixedCostForDonate;
 				case LogicCalendarEventGemDonation.COST_TYPE_RELATIVE:
-					return LogicMath.Max((int)((long)m_pctCostForDonate * cost / 100L), 1);
+					return LogicMath.Max((int)((long)i_pctCostForDonate * cost / 100L), 1);
 				default:
 					return cost;
 			}

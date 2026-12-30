@@ -11,30 +11,30 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 18;
 
 		private LogicVillageBackgroundData m_villageBackground;
-		private bool m_isFree;
-		private bool m_nightMode;
-		private bool m_update;
-		private string m_foregroundExportName;
-		private string m_backgroundExportName;
-		private string m_additiveLayerExportName;
-		private string m_topLayerExportName;
-		private string m_tid;
-		private string m_makeCreator;
-		private int m_homeType;
-		private int m_requiredTHLevel;
-		private int m_maxZoom;
-		private bool m_isLarge;
+		private bool b_isFree;
+		private bool b_nightMode;
+		private bool b_update;
+		private string s_foregroundExportName;
+		private string s_backgroundExportName;
+		private string s_additiveLayerExportName;
+		private string s_topLayerExportName;
+		private string s_tid;
+		private string s_makeCreator;
+		private int i_homeType;
+		private int i_requiredTHLevel;
+		private int i_maxZoom;
+		private bool b_isLarge;
 		private LogicCalendarFile m_sceneryScFile;
 		private LogicCalendarFile m_baseScFile;
 		private LogicCalendarFile m_buildingBasesScFile;
 		private LogicCalendarFile m_iconFile;
 		private LogicCalendarFile m_animatedIconScFile;
-		private string m_animatedIconExportName;
+		private string s_animatedIconExportName;
 		private LogicCalendarFile m_thumbnailFile;
 		private LogicCalendarFile m_musicFile;
 		private LogicCalendarFile m_enterAnimScFile;
-		private string m_enterAnimExportName;
-		private string m_enterAnimEffectName;
+		private string s_enterAnimExportName;
+		private string s_enterAnimEffectName;
 
 		private readonly LogicArrayList<string> m_parallaxLayers = new LogicArrayList<string>();
 		private readonly LogicArrayList<int> m_parallaxStrengths = new LogicArrayList<int>();
@@ -55,33 +55,33 @@ namespace Supercell.Magic.Logic.Calendar
 
 			m_villageBackground =
 				LogicJSONHelper.GetDataFromObject(jsonObject, "villageBackground", LogicDataType.VILLAGE_BACKGROUND, null) as LogicVillageBackgroundData;
-			m_isFree = LogicJSONHelper.GetBool(jsonObject, "isFree");
-			m_nightMode = LogicJSONHelper.GetBool(jsonObject, "nightMode");
-			m_update = LogicJSONHelper.GetBool(jsonObject, "update");
-			m_foregroundExportName = LogicJSONHelper.GetString(jsonObject, "foregroundExportName", string.Empty, false);
-			m_backgroundExportName = LogicJSONHelper.GetString(jsonObject, "backgroundExportName", string.Empty, false);
-			m_additiveLayerExportName = LogicJSONHelper.GetString(jsonObject, "additiveLayerExportName", string.Empty, false);
-			m_topLayerExportName = LogicJSONHelper.GetString(jsonObject, "topLayerExportName", string.Empty, false);
-			m_tid = LogicJSONHelper.GetString(jsonObject, "tid", string.Empty, false);
-			m_makeCreator = LogicJSONHelper.GetString(jsonObject, "makeCreator", string.Empty, false);
-			m_homeType = LogicJSONHelper.GetInt(jsonObject, "homeType", 0);
-			m_requiredTHLevel = LogicJSONHelper.GetInt(jsonObject, "requiredTHLevel", 0) - 1;
-			m_maxZoom = LogicJSONHelper.GetInt(jsonObject, "maxZoom", 0);
-			m_isLarge = LogicJSONHelper.GetBool(jsonObject, "isLarge");
+			b_isFree = LogicJSONHelper.GetBool(jsonObject, "isFree");
+			b_nightMode = LogicJSONHelper.GetBool(jsonObject, "nightMode");
+			b_update = LogicJSONHelper.GetBool(jsonObject, "update");
+			s_foregroundExportName = LogicJSONHelper.GetString(jsonObject, "foregroundExportName", string.Empty, false);
+			s_backgroundExportName = LogicJSONHelper.GetString(jsonObject, "backgroundExportName", string.Empty, false);
+			s_additiveLayerExportName = LogicJSONHelper.GetString(jsonObject, "additiveLayerExportName", string.Empty, false);
+			s_topLayerExportName = LogicJSONHelper.GetString(jsonObject, "topLayerExportName", string.Empty, false);
+			s_tid = LogicJSONHelper.GetString(jsonObject, "tid", string.Empty, false);
+			s_makeCreator = LogicJSONHelper.GetString(jsonObject, "makeCreator", string.Empty, false);
+			i_homeType = LogicJSONHelper.GetInt(jsonObject, "homeType", 0);
+			i_requiredTHLevel = LogicJSONHelper.GetInt(jsonObject, "requiredTHLevel", 0) - 1;
+			i_maxZoom = LogicJSONHelper.GetInt(jsonObject, "maxZoom", 0);
+			b_isLarge = LogicJSONHelper.GetBool(jsonObject, "isLarge");
 			m_sceneryScFile = ParseFile(jsonObject, "sceneryScFile", "sc", null);
 			m_baseScFile = ParseFile(jsonObject, "baseScFile", "sc", null);
 			m_buildingBasesScFile = ParseFile(jsonObject, "buildingBasesScFile", "sc", null);
 			m_iconFile = ParseFile(jsonObject, "iconFile", "ktx", "sctx");
 			m_animatedIconScFile = ParseFile(jsonObject, "animatedIconScFile", "sc", null);
-			m_animatedIconExportName = LogicJSONHelper.GetString(jsonObject, "animatedIconExportName", string.Empty, false);
-			DoFieldAssert((m_animatedIconScFile != null) == (m_animatedIconExportName.Length != 0), "animatedIconExportName",
+			s_animatedIconExportName = LogicJSONHelper.GetString(jsonObject, "animatedIconExportName", string.Empty, false);
+			DoFieldAssert((m_animatedIconScFile != null) == (s_animatedIconExportName.Length != 0), "animatedIconExportName",
 							   "animatedIconScFile and animatedIconExportName must be both set or both unset.");
 			m_thumbnailFile = ParseFile(jsonObject, "thumbnailFile", "ktx", "sctx");
 			m_musicFile = ParseFile(jsonObject, "musicFile", "ogg", null);
 			m_enterAnimScFile = ParseFile(jsonObject, "enterAnimScFile", "sc", null);
-			m_enterAnimExportName = LogicJSONHelper.GetString(jsonObject, "enterAnimExportName", string.Empty, false);
-			m_enterAnimEffectName = LogicJSONHelper.GetString(jsonObject, "enterAnimEffectName", string.Empty, false);
-			DoFieldAssert((m_enterAnimScFile != null) == (m_enterAnimExportName.Length != 0), "enterAnimExportName",
+			s_enterAnimExportName = LogicJSONHelper.GetString(jsonObject, "enterAnimExportName", string.Empty, false);
+			s_enterAnimEffectName = LogicJSONHelper.GetString(jsonObject, "enterAnimEffectName", string.Empty, false);
+			DoFieldAssert((m_enterAnimScFile != null) == (s_enterAnimExportName.Length != 0), "enterAnimExportName",
 							   "enterAnimScFile and enterAnimExportName must be both set or both unset.");
 
 			LoadParallaxLayers(jsonObject.GetJSONArray("parallaxLayers"));
@@ -99,21 +99,21 @@ namespace Supercell.Magic.Logic.Calendar
 			{
 				RaiseFieldError("villageBackground", "Missing village background object");
 			}
-			else if (m_foregroundExportName.Length == 0 && m_backgroundExportName.Length == 0)
+			else if (s_foregroundExportName.Length == 0 && s_backgroundExportName.Length == 0)
 			{
 				RaiseFieldError("foregroundExportName", "Either foreground or background export name must be specified");
 			}
-			else if (m_homeType < LogicVillageBackgroundData.HOME_TYPE_HOME || m_homeType > LogicVillageBackgroundData.HOME_TYPE_CAPITAL)
+			else if (i_homeType < LogicVillageBackgroundData.HOME_TYPE_HOME || i_homeType > LogicVillageBackgroundData.HOME_TYPE_CAPITAL)
 			{
 				RaiseFieldError("homeType", "Incorrect home type");
 			}
-			else if (!m_villageBackground.IsEnableByCalendar() && m_villageBackground.GetHomeType() != m_homeType)
+			else if (!m_villageBackground.IsEnableByCalendar() && m_villageBackground.GetHomeType() != i_homeType)
 			{
 				RaiseFieldError("homeType", "Home type does not match the replaced data");
 			}
 			else
 			{
-				DoFieldAssert(m_update != m_villageBackground.IsEnableByCalendar(), "update",
+				DoFieldAssert(b_update != m_villageBackground.IsEnableByCalendar(), "update",
 								   "Check update if you want to update and existing scenery");
 			}
 
@@ -188,35 +188,35 @@ namespace Supercell.Magic.Logic.Calendar
 				LogicJSONHelper.SetLogicData(jsonObject, "villageBackground", m_villageBackground);
 			}
 
-			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "isFree", m_isFree);
-			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "nightMode", m_nightMode);
-			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "update", m_update);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "foregroundExportName", m_foregroundExportName);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "backgroundExportName", m_backgroundExportName);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "additiveLayerExportName", m_additiveLayerExportName);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "topLayerExportName", m_topLayerExportName);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "tid", m_tid);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "makeCreator", m_makeCreator);
-			LogicCalendarEventVillageBackground.SaveNumber(jsonObject, "homeType", m_homeType);
+			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "isFree", b_isFree);
+			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "nightMode", b_nightMode);
+			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "update", b_update);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "foregroundExportName", s_foregroundExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "backgroundExportName", s_backgroundExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "additiveLayerExportName", s_additiveLayerExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "topLayerExportName", s_topLayerExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "tid", s_tid);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "makeCreator", s_makeCreator);
+			LogicCalendarEventVillageBackground.SaveNumber(jsonObject, "homeType", i_homeType);
 
-			if (m_requiredTHLevel >= 1)
+			if (i_requiredTHLevel >= 1)
 			{
-				jsonObject.Put("requiredTHLevel", new LogicJSONNumber(m_requiredTHLevel + 1));
+				jsonObject.Put("requiredTHLevel", new LogicJSONNumber(i_requiredTHLevel + 1));
 			}
 
-			LogicCalendarEventVillageBackground.SaveNumber(jsonObject, "maxZoom", m_maxZoom);
-			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "isLarge", m_isLarge);
+			LogicCalendarEventVillageBackground.SaveNumber(jsonObject, "maxZoom", i_maxZoom);
+			LogicCalendarEventVillageBackground.SaveFlag(jsonObject, "isLarge", b_isLarge);
 			LogicCalendarEvent.SaveFile(jsonObject, "sceneryScFile", m_sceneryScFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "baseScFile", m_baseScFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "buildingBasesScFile", m_buildingBasesScFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "iconFile", m_iconFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "animatedIconScFile", m_animatedIconScFile);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "animatedIconExportName", m_animatedIconExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "animatedIconExportName", s_animatedIconExportName);
 			LogicCalendarEvent.SaveFile(jsonObject, "thumbnailFile", m_thumbnailFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "musicFile", m_musicFile);
 			LogicCalendarEvent.SaveFile(jsonObject, "enterAnimScFile", m_enterAnimScFile);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "enterAnimExportName", m_enterAnimExportName);
-			LogicCalendarEventVillageBackground.SaveString(jsonObject, "enterAnimEffectName", m_enterAnimEffectName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "enterAnimExportName", s_enterAnimExportName);
+			LogicCalendarEventVillageBackground.SaveString(jsonObject, "enterAnimEffectName", s_enterAnimEffectName);
 
 			SaveParallaxLayers(jsonObject);
 			LogicCalendarEventVillageBackground.SaveStrings(jsonObject, "clanBadgeClips", m_clanBadgeClips);
@@ -339,17 +339,17 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsFree()
 		{
-			return m_isFree;
+			return b_isFree;
 		}
 
 		public int GetHomeType()
 		{
-			return m_homeType;
+			return i_homeType;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTHLevel;
+			return i_requiredTHLevel;
 		}
 	}
 }

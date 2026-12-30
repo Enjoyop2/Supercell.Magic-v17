@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetNewsStorySeenCommand : LogicCommand
 	{
-		private int m_lastNewsStorySeen;
+		private int i_lastNewsStorySeen;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_lastNewsStorySeen = stream.ReadVInt();
+			i_lastNewsStorySeen = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_lastNewsStorySeen);
+			encoder.WriteVInt(i_lastNewsStorySeen);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -31,12 +31,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (level.GetLastNewsStorySeen() >= m_lastNewsStorySeen)
+			if (level.GetLastNewsStorySeen() >= i_lastNewsStorySeen)
 			{
 				return -2;
 			}
 
-			level.SetLastNewsStorySeen(m_lastNewsStorySeen);
+			level.SetLastNewsStorySeen(i_lastNewsStorySeen);
 			return 0;
 		}
 	}

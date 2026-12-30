@@ -12,20 +12,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	public class LogicClaimTroopEventRewardCommand : LogicCommand
 	{
 		private LogicData m_data;
-		private bool m_alternative;
+		private bool b_alternative;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 			m_data = ByteStreamHelper.ReadDataReference(stream);
-			m_alternative = stream.ReadBoolean();
+			b_alternative = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteBoolean(m_alternative);
+			encoder.WriteBoolean(b_alternative);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -55,7 +55,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicBoosterData boosterData = calendarUseTroop.GetBooster();
 
-			if (boosterData != null && !m_alternative &&
+			if (boosterData != null && !b_alternative &&
 				!EventRewardUtil.CanClaimBoosterReward(playerAvatar, boosterData, calendarUseTroop.GetParameter(4)))
 			{
 				return -4;

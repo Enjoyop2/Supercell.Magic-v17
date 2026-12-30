@@ -8,13 +8,13 @@ namespace Supercell.Magic.Logic.Calendar
 	public class LogicReengagementRewardType
 	{
 		private LogicData m_reward;
-		private int m_rewardAmount;
-		private int m_minTH;
+		private int i_rewardAmount;
+		private int i_minTH;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_rewardAmount = LogicJSONHelper.GetInt(jsonObject, "rewardAmount", 0);
-			m_minTH = LogicJSONHelper.GetInt(jsonObject, "minTH", 0);
+			i_rewardAmount = LogicJSONHelper.GetInt(jsonObject, "rewardAmount", 0);
+			i_minTH = LogicJSONHelper.GetInt(jsonObject, "minTH", 0);
 			m_reward = LogicJSONHelper.GetLogicData(jsonObject, "reward");
 		}
 
@@ -22,8 +22,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("rewardAmount", new LogicJSONNumber(m_rewardAmount));
-			jsonObject.Put("minTH", new LogicJSONNumber(m_minTH));
+			jsonObject.Put("rewardAmount", new LogicJSONNumber(i_rewardAmount));
+			jsonObject.Put("minTH", new LogicJSONNumber(i_minTH));
 			LogicJSONHelper.SetLogicData(jsonObject, "reward", m_reward);
 
 			return jsonObject;
@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetRewardAmount()
 		{
-			return m_rewardAmount;
+			return i_rewardAmount;
 		}
 
 		public int GetMinTownHall()
 		{
-			return m_minTH;
+			return i_minTH;
 		}
 	}
 }

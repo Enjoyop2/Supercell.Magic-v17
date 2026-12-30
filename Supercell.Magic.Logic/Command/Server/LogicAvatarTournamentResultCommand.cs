@@ -6,13 +6,13 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAvatarTournamentResultCommand : LogicServerCommand
 	{
-		private int m_seasonId;
-		private int m_seasonMonth;
-		private int m_seasonYear;
-		private int m_rank;
-		private int m_score;
-		private int m_scoreChange;
-		private int m_villageType;
+		private int i_seasonId;
+		private int i_seasonMonth;
+		private int i_seasonYear;
+		private int i_rank;
+		private int i_score;
+		private int i_scoreChange;
+		private int i_villageType;
 
 		// On the wire at offset 56, never read by Game.i64.
 		private long m_unused56;
@@ -24,26 +24,26 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public override void Decode(ByteStream stream)
 		{
-			m_seasonId = stream.ReadInt();
-			m_seasonMonth = stream.ReadInt();
-			m_seasonYear = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_rank = stream.ReadInt();
-			m_scoreChange = stream.ReadInt();
-			m_villageType = stream.ReadInt();
+			i_seasonId = stream.ReadInt();
+			i_seasonMonth = stream.ReadInt();
+			i_seasonYear = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_rank = stream.ReadInt();
+			i_scoreChange = stream.ReadInt();
+			i_villageType = stream.ReadInt();
 			m_unused56 = stream.ReadLongLong();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_seasonId);
-			encoder.WriteInt(m_seasonMonth);
-			encoder.WriteInt(m_seasonYear);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_rank);
-			encoder.WriteInt(m_scoreChange);
-			encoder.WriteInt(m_villageType);
+			encoder.WriteInt(i_seasonId);
+			encoder.WriteInt(i_seasonMonth);
+			encoder.WriteInt(i_seasonYear);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_rank);
+			encoder.WriteInt(i_scoreChange);
+			encoder.WriteInt(i_villageType);
 			encoder.WriteLongLong(m_unused56);
 			base.Encode(encoder);
 		}
@@ -53,55 +53,55 @@ namespace Supercell.Magic.Logic.Command.Server
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 			LogicAvatarTournamentStats stats;
 
-			if (m_villageType == 1)
+			if (i_villageType == 1)
 			{
 				stats = playerAvatar.GetAvatarDuelTournamentStats();
 
-				if (stats.LastId == m_seasonId)
+				if (stats.LastId == i_seasonId)
 				{
 					return -1;
 				}
 
-				playerAvatar.SetBuilderBaseTrophies(playerAvatar.GetBuilderBaseTrophies() - m_scoreChange);
-				playerAvatar.SetDuelPrestigeScore(playerAvatar.GetDuelPrestigeScore() + m_scoreChange);
+				playerAvatar.SetBuilderBaseTrophies(playerAvatar.GetBuilderBaseTrophies() - i_scoreChange);
+				playerAvatar.SetDuelPrestigeScore(playerAvatar.GetDuelPrestigeScore() + i_scoreChange);
 			}
 			else
 			{
-				if (m_villageType != 0)
+				if (i_villageType != 0)
 				{
 					return -2;
 				}
 
 				stats = playerAvatar.GetAvatarTournamentStats();
 
-				if (stats.LastId == m_seasonId)
+				if (stats.LastId == i_seasonId)
 				{
 					return -1;
 				}
 
-				playerAvatar.SetScore(playerAvatar.GetScore() - m_scoreChange);
-				playerAvatar.SetPrestigeScore(playerAvatar.GetPrestigeScore() + m_scoreChange);
+				playerAvatar.SetScore(playerAvatar.GetScore() - i_scoreChange);
+				playerAvatar.SetPrestigeScore(playerAvatar.GetPrestigeScore() + i_scoreChange);
 			}
 
-			stats.LastId = m_seasonId;
-			stats.LastMonth = m_seasonMonth;
-			stats.LastYear = m_seasonYear;
-			stats.LastRank = m_rank;
-			stats.LastScore = m_score;
+			stats.LastId = i_seasonId;
+			stats.LastMonth = i_seasonMonth;
+			stats.LastYear = i_seasonYear;
+			stats.LastRank = i_rank;
+			stats.LastScore = i_score;
 
-			bool bestSeason = stats.BestId == 0 || m_rank < stats.BestRank || m_rank == stats.BestRank && m_score > stats.BestScore;
+			bool bestSeason = stats.BestId == 0 || i_rank < stats.BestRank || i_rank == stats.BestRank && i_score > stats.BestScore;
 
 			if (bestSeason)
 			{
-				stats.BestId = m_seasonId;
-				stats.BestMonth = m_seasonMonth;
-				stats.BestYear = m_seasonYear;
-				stats.BestRank = m_rank;
-				stats.BestScore = m_score;
+				stats.BestId = i_seasonId;
+				stats.BestMonth = i_seasonMonth;
+				stats.BestYear = i_seasonYear;
+				stats.BestRank = i_rank;
+				stats.BestScore = i_score;
 			}
 
-			playerAvatar.GetChangeListener().LegendSeasonScoreChanged(m_seasonId, m_score, m_scoreChange, bestSeason, m_villageType);
-			level.GetGameListener().LegendSeasonScoreChanged(m_seasonId, m_score, m_scoreChange, bestSeason, m_villageType);
+			playerAvatar.GetChangeListener().LegendSeasonScoreChanged(i_seasonId, i_score, i_scoreChange, bestSeason, i_villageType);
+			level.GetGameListener().LegendSeasonScoreChanged(i_seasonId, i_score, i_scoreChange, bestSeason, i_villageType);
 
 			return 0;
 		}

@@ -10,32 +10,32 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicMoveVillageEditModeCommand : LogicCommand
 	{
-		private int m_y;
-		private int m_layoutId;
-		private int m_stage;
-		private int m_rotation;
-		private int m_x;
+		private int i_y;
+		private int i_layoutId;
+		private int i_stage;
+		private int i_rotation;
+		private int i_x;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_y = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
-			m_stage = stream.ReadVInt();
-			m_rotation = stream.ReadVInt();
-			m_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
+			i_rotation = stream.ReadVInt();
+			i_x = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_y);
-			encoder.WriteVInt(m_layoutId);
-			encoder.WriteVInt(m_stage);
-			encoder.WriteVInt(m_rotation);
-			encoder.WriteVInt(m_x);
+			encoder.WriteVInt(i_y);
+			encoder.WriteVInt(i_layoutId);
+			encoder.WriteVInt(i_stage);
+			encoder.WriteVInt(i_rotation);
+			encoder.WriteVInt(i_x);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -51,12 +51,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicMoveVillageEditModeCommand::execute (0x100895504). Every map and every object is square.
-			if (m_layoutId < 0 || m_layoutId >= LogicLevel.LAYOUT_COUNT)
+			if (i_layoutId < 0 || i_layoutId >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -10;
 			}
 
-			switch (m_layoutId)
+			switch (i_layoutId)
 			{
 				case 6:
 					return -5;
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -8;
 			}
 
-			if (m_x < -1 || m_x > 1 || m_y < -1 || m_y > 1)
+			if (i_x < -1 || i_x > 1 || i_y < -1 || i_y > 1)
 			{
 				return -11;
 			}
 
-			if (!level.IsStageUnlocked(level.GetVillageType(), m_stage))
+			if (!level.IsStageUnlocked(level.GetVillageType(), i_stage))
 			{
 				return -13;
 			}
@@ -83,21 +83,21 @@ namespace Supercell.Magic.Logic.Command.Home
 			level.GetGameObjectManager().GetGameObjects(gameObjects, filter);
 			filter.Destruct();
 
-			int turns = m_rotation % 4;
+			int turns = i_rotation % 4;
 			LogicVector2[] positions = new LogicVector2[gameObjects.Size()];
 
 			for (int i = 0; i < gameObjects.Size(); i++)
 			{
 				LogicGameObject gameObject = gameObjects[i];
-				LogicVector2 position = gameObject.GetPositionLayout(m_layoutId, true);
+				LogicVector2 position = gameObject.GetPositionLayout(i_layoutId, true);
 
-				if (position.m_x == -1 && position.m_y == -1 || gameObject.GetStageLayout(m_layoutId, true) != m_stage)
+				if (position.m_x == -1 && position.m_y == -1 || gameObject.GetStageLayout(i_layoutId, true) != i_stage)
 				{
 					continue;
 				}
 
-				int x = position.m_x + m_x;
-				int y = position.m_y + m_y;
+				int x = position.m_x + i_x;
+				int y = position.m_y + i_y;
 
 				for (int j = 0; j < turns; j++)
 				{
@@ -112,7 +112,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -1;
 				}
 
-				if ((m_layoutId == 0 || m_layoutId == 2 || m_layoutId == 3) &&
+				if ((i_layoutId == 0 || i_layoutId == 2 || i_layoutId == 3) &&
 					LogicMoveVillageEditModeCommand.Overlaps(staticObjects, x, y, gameObject.GetWidthInTiles(), gameObject.GetHeightInTiles()))
 				{
 					return -1;
@@ -146,7 +146,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					Turn(gameObjects[i], turns);
 				}
 
-				gameObjects[i].SetPositionLayoutXY(positions[i].m_x, positions[i].m_y, m_stage, m_layoutId, true);
+				gameObjects[i].SetPositionLayoutXY(positions[i].m_x, positions[i].m_y, i_stage, i_layoutId, true);
 			}
 
 			return 0;
@@ -171,7 +171,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				{
 					filter.AddIgnoreObject(obstacles[i]);
 
-					if (obstacles[i].GetStage() == m_stage)
+					if (obstacles[i].GetStage() == i_stage)
 					{
 						staticObjects.Add(obstacles[i]);
 					}
@@ -184,7 +184,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				{
 					filter.AddIgnoreObject(buildings[i]);
 
-					if (buildings[i].GetStage() == m_stage)
+					if (buildings[i].GetStage() == i_stage)
 					{
 						staticObjects.Add(buildings[i]);
 					}
@@ -222,7 +222,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (directionCount > 0 && directionCount % 4 == 0)
 				{
-					trap.SetDirection(m_layoutId, true, (trap.GetDirection(m_layoutId, true) + directionCount / 4 * turns) % directionCount);
+					trap.SetDirection(i_layoutId, true, (trap.GetDirection(i_layoutId, true) + directionCount / 4 * turns) % directionCount);
 				}
 			}
 			else if (gameObject is LogicBuilding building)
@@ -231,7 +231,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (aimRotateStep > 0 && 90 % aimRotateStep == 0)
 				{
-					building.GetCombatComponent(false)?.ToggleAimAngle(90 * turns, m_layoutId, true);
+					building.GetCombatComponent(false)?.ToggleAimAngle(90 * turns, i_layoutId, true);
 				}
 			}
 		}

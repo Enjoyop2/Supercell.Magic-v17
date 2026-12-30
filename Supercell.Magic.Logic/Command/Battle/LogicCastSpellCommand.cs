@@ -13,10 +13,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicCastSpellCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private int m_upgLevel;
-		private bool m_allianceSpell;
+		private int i_x;
+		private int i_y;
+		private int i_upgLevel;
+		private bool b_allianceSpell;
 
 		private LogicData m_data;
 
@@ -25,10 +25,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Decode(stream);
 
 			m_data = ByteStreamHelper.ReadDataReference(stream, LogicDataType.SPELL, LogicDataType.CAPITAL_SPELL);
-			m_x = stream.ReadVInt();
-			m_y = stream.ReadVInt();
-			m_allianceSpell = stream.ReadBoolean();
-			m_upgLevel = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
+			b_allianceSpell = stream.ReadBoolean();
+			i_upgLevel = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -36,10 +36,10 @@ namespace Supercell.Magic.Logic.Command.Battle
 			base.Encode(encoder);
 
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_y);
-			encoder.WriteBoolean(m_allianceSpell);
-			encoder.WriteVInt(m_upgLevel);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_y);
+			encoder.WriteBoolean(b_allianceSpell);
+			encoder.WriteVInt(i_upgLevel);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -60,7 +60,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -1;
 			}
 
-			if (level.GetTileMap(level.GetCurrentStage()).GetTile(m_x >> 9, m_y >> 9) == null)
+			if (level.GetTileMap(level.GetCurrentStage()).GetTile(i_x >> 9, i_y >> 9) == null)
 			{
 				return -2;
 			}
@@ -89,13 +89,13 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			if (trainerAvatar != null)
 			{
-				spellCount = m_allianceSpell
-					? LogicUnitSlot.GetCount(trainerAvatar.GetFixedArmyAllianceUnits(), spellData, m_upgLevel)
+				spellCount = b_allianceSpell
+					? LogicUnitSlot.GetCount(trainerAvatar.GetFixedArmyAllianceUnits(), spellData, i_upgLevel)
 					: trainerAvatar.GetFixedArmyUnitCount(spellData);
 			}
 			else
 			{
-				spellCount = m_allianceSpell ? playerAvatar.GetBattleAllianceUnitCount(spellData, m_upgLevel) : playerAvatar.GetUnitCount(spellData);
+				spellCount = b_allianceSpell ? playerAvatar.GetBattleAllianceUnitCount(spellData, i_upgLevel) : playerAvatar.GetUnitCount(spellData);
 			}
 
 			if (spellCount < 1)
@@ -108,7 +108,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				level.GetGameMode().EndAttackPreparation();
 			}
 
-			LogicCastSpellCommand.CastSpell(playerAvatar, spellData, m_allianceSpell, m_upgLevel, level, m_x, m_y);
+			LogicCastSpellCommand.CastSpell(playerAvatar, spellData, b_allianceSpell, i_upgLevel, level, i_x, i_y);
 
 			return 0;
 		}
@@ -221,15 +221,15 @@ namespace Supercell.Magic.Logic.Command.Battle
 				Debugger.Error("Replay LogicCastSpellCommand load failed! Data is NULL!");
 			}
 
-			m_x = jsonRoot.GetJSONNumber("x").GetIntValue();
-			m_y = jsonRoot.GetJSONNumber("y").GetIntValue();
+			i_x = jsonRoot.GetJSONNumber("x").GetIntValue();
+			i_y = jsonRoot.GetJSONNumber("y").GetIntValue();
 
 			LogicJSONNumber dataLevelNumber = jsonRoot.GetJSONNumber("dl");
 
 			if (dataLevelNumber != null)
 			{
-				m_allianceSpell = true;
-				m_upgLevel = dataLevelNumber.GetIntValue();
+				b_allianceSpell = true;
+				i_upgLevel = dataLevelNumber.GetIntValue();
 			}
 		}
 
@@ -244,12 +244,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 				jsonObject.Put("d", new LogicJSONNumber(m_data.GetGlobalID()));
 			}
 
-			jsonObject.Put("x", new LogicJSONNumber(m_x));
-			jsonObject.Put("y", new LogicJSONNumber(m_y));
+			jsonObject.Put("x", new LogicJSONNumber(i_x));
+			jsonObject.Put("y", new LogicJSONNumber(i_y));
 
-			if (m_allianceSpell)
+			if (b_allianceSpell)
 			{
-				jsonObject.Put("dl", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("dl", new LogicJSONNumber(i_upgLevel));
 			}
 
 			return jsonObject;

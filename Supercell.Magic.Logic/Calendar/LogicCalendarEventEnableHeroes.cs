@@ -10,18 +10,18 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 42;
 
-		private int m_notificationFrequencySeconds;
+		private int i_notificationFrequencySeconds;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
-			m_notificationFrequencySeconds = LogicJSONHelper.GetInt(jsonObject, "notificationFrequencySeconds", 0);
+			i_notificationFrequencySeconds = LogicJSONHelper.GetInt(jsonObject, "notificationFrequencySeconds", 0);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("notificationFrequencySeconds", new LogicJSONNumber(m_notificationFrequencySeconds));
+			jsonObject.Put("notificationFrequencySeconds", new LogicJSONNumber(i_notificationFrequencySeconds));
 			return jsonObject;
 		}
 

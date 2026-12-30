@@ -6,21 +6,21 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceGamesUpdatePlayerScoreCommand : LogicServerCommand
 	{
-		private int m_gamesId;
-		private int m_score;
+		private int i_gamesId;
+		private int i_score;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gamesId = stream.ReadInt();
-			m_score = stream.ReadInt();
+			i_gamesId = stream.ReadInt();
+			i_score = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_gamesId);
-			encoder.WriteInt(m_score);
+			encoder.WriteInt(i_gamesId);
+			encoder.WriteInt(i_score);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -37,14 +37,14 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -2;
 			}
 
-			if (allianceGamesManager.GetLastParticipatedGamesId() != m_gamesId)
+			if (allianceGamesManager.GetLastParticipatedGamesId() != i_gamesId)
 			{
 				return -3;
 			}
 
-			int points = m_score - allianceGamesManager.GetPersonalScore();
+			int points = i_score - allianceGamesManager.GetPersonalScore();
 
-			allianceGamesManager.SetPersonalScore(m_score);
+			allianceGamesManager.SetPersonalScore(i_score);
 
 			if (points >= 1)
 			{
@@ -59,12 +59,12 @@ namespace Supercell.Magic.Logic.Command.Server
 			return LogicCommandType.ALLIANCE_GAMES_UPDATE_PLAYER_SCORE;
 		}
 
-		public int GetGamesId() => m_gamesId;
+		public int GetGamesId() => i_gamesId;
 
-		public void SetGamesId(int value) => m_gamesId = value;
+		public void SetGamesId(int value) => i_gamesId = value;
 
-		public int GetScore() => m_score;
+		public int GetScore() => i_score;
 
-		public void SetScore(int value) => m_score = value;
+		public void SetScore(int value) => i_score = value;
 	}
 }

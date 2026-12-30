@@ -10,14 +10,14 @@ namespace Supercell.Magic.Logic.GameObject
 		private readonly int m_count;
 		private readonly int m_upgLevel;
 
-		private int m_shieldTime;
-		private int m_x;
-		private int m_y;
+		private int i_shieldTime;
+		private int i_x;
+		private int i_y;
 		private LogicSpecialAbilityData m_specialAbilityData;
-		private int m_specialAbilityLevel;
-		private int m_value44;
-		private bool m_value48;
-		private bool m_value49;
+		private int i_specialAbilityLevel;
+		private int i_value44;
+		private bool b_value48;
+		private bool b_value49;
 
 		public SpawnEventParams(LogicCharacterData data, int count, int upgLevel)
 		{
@@ -43,28 +43,28 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetShieldTime()
 		{
-			return m_shieldTime;
+			return i_shieldTime;
 		}
 
 		public void SetShieldTime(int value)
 		{
-			m_shieldTime = value;
+			i_shieldTime = value;
 		}
 
 		public int GetX()
 		{
-			return m_x;
+			return i_x;
 		}
 
 		public int GetY()
 		{
-			return m_y;
+			return i_y;
 		}
 
 		public void SetPosition(int x, int y)
 		{
-			m_x = x;
-			m_y = y;
+			i_x = x;
+			i_y = y;
 		}
 
 		public LogicSpecialAbilityData GetSpecialAbilityData()
@@ -74,44 +74,44 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetSpecialAbilityLevel()
 		{
-			return m_specialAbilityLevel;
+			return i_specialAbilityLevel;
 		}
 
 		public void SetSpecialAbility(LogicSpecialAbilityData data, int level)
 		{
 			m_specialAbilityData = data;
-			m_specialAbilityLevel = level;
+			i_specialAbilityLevel = level;
 		}
 
 		/// <summary>How the troops are arranged around the spawner.</summary>
 		public int GetValue44()
 		{
-			return m_value44;
+			return i_value44;
 		}
 
 		public void SetValue44(int value)
 		{
-			m_value44 = value;
+			i_value44 = value;
 		}
 
 		public bool GetValue48()
 		{
-			return m_value48;
+			return b_value48;
 		}
 
 		public void SetValue48(bool value)
 		{
-			m_value48 = value;
+			b_value48 = value;
 		}
 
 		public bool GetValue49()
 		{
-			return m_value49;
+			return b_value49;
 		}
 
 		public void SetValue49(bool value)
 		{
-			m_value49 = value;
+			b_value49 = value;
 		}
 	}
 }

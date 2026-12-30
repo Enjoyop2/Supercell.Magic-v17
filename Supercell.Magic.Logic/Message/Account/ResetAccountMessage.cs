@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 17701;
 
-		private int m_accountPreset;
+		private int i_accountPreset;
 
 		public ResetAccountMessage() : this(0)
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Message.Account
 		public override void Decode()
 		{
 			base.Decode();
-			m_accountPreset = m_stream.ReadInt();
+			i_accountPreset = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_accountPreset);
+			m_stream.WriteInt(i_accountPreset);
 		}
 
 		public override short GetMessageType()
@@ -47,12 +47,12 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public int GetAccountPreset()
 		{
-			return m_accountPreset;
+			return i_accountPreset;
 		}
 
 		public void SetAccountPreset(int value)
 		{
-			m_accountPreset = value;
+			i_accountPreset = value;
 		}
 	}
 }

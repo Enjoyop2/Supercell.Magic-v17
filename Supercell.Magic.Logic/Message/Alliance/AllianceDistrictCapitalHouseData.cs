@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceDistrictCapitalHouseData
 	{
 		private LogicLong m_value32;
-		private string m_value24;
+		private string s_value24;
 		private LogicArrayList<LogicData> m_value8;
 
 		public AllianceDistrictCapitalHouseData()
@@ -18,14 +18,14 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_value8 = new LogicArrayList<LogicData>();
 		}
 
-		public void SetValue24(string value) => m_value24 = value;
+		public void SetValue24(string value) => s_value24 = value;
 
 		public void SetValue32(LogicLong value) => m_value32 = value;
 
 		public void Decode(ByteStream stream)
 		{
 			m_value32 = stream.ReadLong();
-			m_value24 = stream.ReadString(900000);
+			s_value24 = stream.ReadString(900000);
 
 			int count = stream.ReadVInt();
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_value32);
-			encoder.WriteString(m_value24);
+			encoder.WriteString(s_value24);
 
 			encoder.WriteVInt(m_value8.Size());
 
@@ -58,14 +58,14 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Destruct()
 		{
 			m_value32 = null;
-			m_value24 = null;
+			s_value24 = null;
 			m_value8 = new LogicArrayList<LogicData>();
 		}
 
 		/// <summary>The name of the owner.</summary>
 		public string GetValue24()
 		{
-			return m_value24;
+			return s_value24;
 		}
 
 		public LogicLong GetValue32()

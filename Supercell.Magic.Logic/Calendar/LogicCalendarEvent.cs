@@ -22,36 +22,36 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE_TASK_NPC_CHALLENGE = 17;
 		public const int EVENT_TYPE_GAME_OBJECT_DISCOUNT = 55;
 
-		private int m_id;
-		private int m_version;
-		private int m_variantId;
-		private int m_impressionId;
-		private int m_eventPriority;
-		private bool m_hideEventEntry;
+		private int i_id;
+		private int i_version;
+		private int i_variantId;
+		private int i_impressionId;
+		private int i_eventPriority;
+		private bool b_hideEventEntry;
 
-		private int m_visibleTime;
-		private int m_startTime;
-		private int m_endTime;
-		private int m_visibleEndTime;
+		private int i_visibleTime;
+		private int i_startTime;
+		private int i_endTime;
+		private int i_visibleEndTime;
 
-		private int m_newTrainingBoostBarracksCost;
-		private int m_newTrainingBoostSpellCost;
-		private int m_allianceXpMultiplier;
-		private int m_allianceWarWinLootMultiplier;
-		private int m_allianceWarDrawLootMultiplier;
-		private int m_allianceWarLooseLootMultiplier;
-		private int m_allianceWarWinOreMultiplier;
-		private int m_allianceWarDrawOreMultiplier;
-		private int m_allianceWarLooseOreMultiplier;
-		private int m_starBonusMultiplier;
-		private int m_builderBaseStarBonusMultiplier;
-		private int m_heroHealTimePercent;
-		private int m_troopTrainingTimePercent;
-		private int m_spellBrewingTimePercent;
-		private int m_builderUpgradeTimeDiscount;
-		private int m_labResearchTimeDiscount;
+		private int i_newTrainingBoostBarracksCost;
+		private int i_newTrainingBoostSpellCost;
+		private int i_allianceXpMultiplier;
+		private int i_allianceWarWinLootMultiplier;
+		private int i_allianceWarDrawLootMultiplier;
+		private int i_allianceWarLooseLootMultiplier;
+		private int i_allianceWarWinOreMultiplier;
+		private int i_allianceWarDrawOreMultiplier;
+		private int i_allianceWarLooseOreMultiplier;
+		private int i_starBonusMultiplier;
+		private int i_builderBaseStarBonusMultiplier;
+		private int i_heroHealTimePercent;
+		private int i_troopTrainingTimePercent;
+		private int i_spellBrewingTimePercent;
+		private int i_builderUpgradeTimeDiscount;
+		private int i_labResearchTimeDiscount;
 
-		private string m_notificationTid;
+		private string s_notificationTid;
 
 		private readonly LogicArrayList<LogicCalendarFunction> m_functions;
 		private readonly LogicArrayList<LogicDataSlot> m_buildingBoostCost;
@@ -89,20 +89,20 @@ namespace Supercell.Magic.Logic.Calendar
 			m_freeSuperLicences = new LogicArrayList<LogicSuperLicenceData>();
 			m_bonusMultiplayerTroops = new LogicArrayList<LogicCalendarBonusMultiplayerTroop>();
 
-			m_impressionId = 1;
-			m_allianceXpMultiplier = 1;
-			m_allianceWarWinLootMultiplier = 1;
-			m_allianceWarDrawLootMultiplier = 1;
-			m_allianceWarLooseLootMultiplier = 1;
-			m_allianceWarWinOreMultiplier = 1;
-			m_allianceWarDrawOreMultiplier = 1;
-			m_allianceWarLooseOreMultiplier = 1;
-			m_starBonusMultiplier = 1;
-			m_builderBaseStarBonusMultiplier = 1;
-			m_heroHealTimePercent = 100;
-			m_troopTrainingTimePercent = 100;
-			m_spellBrewingTimePercent = 100;
-			m_notificationTid = string.Empty;
+			i_impressionId = 1;
+			i_allianceXpMultiplier = 1;
+			i_allianceWarWinLootMultiplier = 1;
+			i_allianceWarDrawLootMultiplier = 1;
+			i_allianceWarLooseLootMultiplier = 1;
+			i_allianceWarWinOreMultiplier = 1;
+			i_allianceWarDrawOreMultiplier = 1;
+			i_allianceWarLooseOreMultiplier = 1;
+			i_starBonusMultiplier = 1;
+			i_builderBaseStarBonusMultiplier = 1;
+			i_heroHealTimePercent = 100;
+			i_troopTrainingTimePercent = 100;
+			i_spellBrewingTimePercent = 100;
+			s_notificationTid = string.Empty;
 		}
 
 		public virtual void Destruct()
@@ -127,7 +127,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_localizationFile = null;
 			m_imageFile = null;
 			m_scFile = null;
-			m_notificationTid = string.Empty;
+			s_notificationTid = string.Empty;
 			m_spawnUnitFromBuildingConf = null;
 			m_targeting = null;
 			m_errorHandler = null;
@@ -148,68 +148,68 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			DoAssert(jsonObject != null, "Json cannot be null");
 
-			m_id = LogicJSONHelper.GetInt(jsonObject, "id", -1);
-			m_version = LogicJSONHelper.GetInt(jsonObject, "version", 0);
-			m_variantId = LogicJSONHelper.GetInt(jsonObject, "variantId", 0);
-			m_impressionId = LogicJSONHelper.GetInt(jsonObject, "impressionId", 1);
-			m_eventPriority = LogicJSONHelper.GetInt(jsonObject, "eventPriority", 0);
-			m_hideEventEntry = LogicJSONHelper.GetBool(jsonObject, "hideEventEntry");
+			i_id = LogicJSONHelper.GetInt(jsonObject, "id", -1);
+			i_version = LogicJSONHelper.GetInt(jsonObject, "version", 0);
+			i_variantId = LogicJSONHelper.GetInt(jsonObject, "variantId", 0);
+			i_impressionId = LogicJSONHelper.GetInt(jsonObject, "impressionId", 1);
+			i_eventPriority = LogicJSONHelper.GetInt(jsonObject, "eventPriority", 0);
+			b_hideEventEntry = LogicJSONHelper.GetBool(jsonObject, "hideEventEntry");
 
-			m_newTrainingBoostBarracksCost = LogicDataTables.GetGlobals().GetNewTrainingBoostBarracksCost();
-			m_newTrainingBoostSpellCost = LogicDataTables.GetGlobals().GetNewTrainingBoostLaboratoryCost();
+			i_newTrainingBoostBarracksCost = LogicDataTables.GetGlobals().GetNewTrainingBoostBarracksCost();
+			i_newTrainingBoostSpellCost = LogicDataTables.GetGlobals().GetNewTrainingBoostLaboratoryCost();
 
 			m_imageFile = ParseFile(jsonObject, "imageFile", "png", "ktx");
 			m_scFile = ParseFile(jsonObject, "scFile", "sc", null);
 			m_localizationFile = ParseFile(jsonObject, "localizationFile", "csv", null);
 
-			m_startTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "startTime"), false);
-			m_endTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "endTime"), true);
+			i_startTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "startTime"), false);
+			i_endTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "endTime"), true);
 
-			bool withoutTimes = m_startTime == 0 && m_endTime == 0;
+			bool withoutTimes = i_startTime == 0 && i_endTime == 0;
 
-			DoFieldAssert(withoutTimes || m_startTime < m_endTime, "endTime", "End time must be after start time.");
+			DoFieldAssert(withoutTimes || i_startTime < i_endTime, "endTime", "End time must be after start time.");
 
 			string visibleTime = LogicJSONHelper.GetString(jsonObject, "visibleTime", string.Empty, false);
 
 			if (visibleTime.Length != 0)
 			{
-				m_visibleTime = LogicCalendarEvent.ConvertStringToTimestamp(visibleTime, false);
-				DoFieldAssert(m_visibleTime == 0 || m_visibleTime <= m_startTime, "visibleTime", "Visible time must be before or at start time.");
+				i_visibleTime = LogicCalendarEvent.ConvertStringToTimestamp(visibleTime, false);
+				DoFieldAssert(i_visibleTime == 0 || i_visibleTime <= i_startTime, "visibleTime", "Visible time must be before or at start time.");
 			}
 			else
 			{
-				m_visibleTime = 0;
+				i_visibleTime = 0;
 			}
 
 			if (!SupportsVisibleTime())
 			{
-				if (m_visibleTime == m_startTime)
+				if (i_visibleTime == i_startTime)
 				{
-					m_visibleTime = 0;
+					i_visibleTime = 0;
 				}
 
-				DoFieldAssert(m_visibleTime == 0, "visibleTime", "Visible time should not be set for this event type.");
+				DoFieldAssert(i_visibleTime == 0, "visibleTime", "Visible time should not be set for this event type.");
 			}
 
 			string visibleEndTime = LogicJSONHelper.GetString(jsonObject, "visibleEndTime", string.Empty, false);
 
 			if (visibleEndTime.Length != 0)
 			{
-				m_visibleEndTime = LogicCalendarEvent.ConvertStringToTimestamp(visibleEndTime, false);
-				DoFieldAssert(m_visibleEndTime == 0 || m_visibleEndTime >= m_endTime, "visibleEndTime",
+				i_visibleEndTime = LogicCalendarEvent.ConvertStringToTimestamp(visibleEndTime, false);
+				DoFieldAssert(i_visibleEndTime == 0 || i_visibleEndTime >= i_endTime, "visibleEndTime",
 								   "Visible end time must be after or at end time.");
 			}
 			else
 			{
-				m_visibleEndTime = 0;
+				i_visibleEndTime = 0;
 			}
 
-			if (HasEventEntry() && SupportsVisibleTime() && m_visibleTime == 0)
+			if (HasEventEntry() && SupportsVisibleTime() && i_visibleTime == 0)
 			{
-				m_visibleTime = m_startTime;
+				i_visibleTime = i_startTime;
 			}
 
-			m_notificationTid = LogicJSONHelper.GetString(jsonObject, "notificationTid", string.Empty, false);
+			s_notificationTid = LogicJSONHelper.GetString(jsonObject, "notificationTid", string.Empty, false);
 
 			LogicJSONObject targetingObject = jsonObject.GetJSONObject("targeting");
 
@@ -234,16 +234,16 @@ namespace Supercell.Magic.Logic.Calendar
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
 			jsonObject.Put("type", new LogicJSONNumber(GetCalendarEventType()));
-			jsonObject.Put("id", new LogicJSONNumber(m_id));
-			jsonObject.Put("version", new LogicJSONNumber(m_version));
-			jsonObject.Put("variantId", new LogicJSONNumber(m_variantId));
-			jsonObject.Put("eventPriority", new LogicJSONNumber(m_eventPriority));
-			jsonObject.Put("hideEventEntry", new LogicJSONBoolean(m_hideEventEntry));
-			jsonObject.Put("impressionId", new LogicJSONNumber(m_impressionId));
-			jsonObject.Put("visibleTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_visibleTime)));
-			jsonObject.Put("startTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_startTime)));
-			jsonObject.Put("endTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_endTime)));
-			jsonObject.Put("visibleEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_visibleEndTime)));
+			jsonObject.Put("id", new LogicJSONNumber(i_id));
+			jsonObject.Put("version", new LogicJSONNumber(i_version));
+			jsonObject.Put("variantId", new LogicJSONNumber(i_variantId));
+			jsonObject.Put("eventPriority", new LogicJSONNumber(i_eventPriority));
+			jsonObject.Put("hideEventEntry", new LogicJSONBoolean(b_hideEventEntry));
+			jsonObject.Put("impressionId", new LogicJSONNumber(i_impressionId));
+			jsonObject.Put("visibleTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_visibleTime)));
+			jsonObject.Put("startTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_startTime)));
+			jsonObject.Put("endTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_endTime)));
+			jsonObject.Put("visibleEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_visibleEndTime)));
 
 			LogicEventEntryData eventEntryData = GetEventEntryData();
 
@@ -252,9 +252,9 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("eventEntryName", new LogicJSONString(eventEntryData.GetName()));
 			}
 
-			if (m_notificationTid.Length != 0)
+			if (s_notificationTid.Length != 0)
 			{
-				jsonObject.Put("notificationTid", new LogicJSONString(m_notificationTid));
+				jsonObject.Put("notificationTid", new LogicJSONString(s_notificationTid));
 			}
 
 			LogicCalendarEvent.SaveFile(jsonObject, "imageFile", m_imageFile);
@@ -428,77 +428,77 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetId()
 		{
-			return m_id;
+			return i_id;
 		}
 
 		public void SetId(int value)
 		{
-			m_id = value;
+			i_id = value;
 		}
 
 		public int GetVersion()
 		{
-			return m_version;
+			return i_version;
 		}
 
 		public void SetVersion(int value)
 		{
-			m_version = value;
+			i_version = value;
 		}
 
 		public int GetStartTime()
 		{
-			return m_startTime;
+			return i_startTime;
 		}
 
 		public void SetStartTime(int value)
 		{
-			m_startTime = value;
+			i_startTime = value;
 		}
 
 		public int GetEndTime()
 		{
-			return m_endTime;
+			return i_endTime;
 		}
 
 		public void SetEndTime(int value)
 		{
-			m_endTime = value;
+			i_endTime = value;
 		}
 
 		public int GetVisibleTime()
 		{
-			return m_visibleTime;
+			return i_visibleTime;
 		}
 
 		public void SetVisibleTime(int value)
 		{
-			m_visibleTime = value;
+			i_visibleTime = value;
 		}
 
 		public int GetVisibleEndTime()
 		{
-			return m_visibleEndTime;
+			return i_visibleEndTime;
 		}
 
 		public void SetVisibleEndTime(int value)
 		{
-			m_visibleEndTime = value;
+			i_visibleEndTime = value;
 		}
 
 		public int GetVariantId()
 		{
-			return m_variantId;
+			return i_variantId;
 		}
 
 		public int GetImpressionId()
 		{
-			return m_impressionId;
+			return i_impressionId;
 		}
 
 		public string GetNotificationTid()
 		{
-			return m_notificationTid;
+			return s_notificationTid;
 		}
 
 		public LogicCalendarFile GetImageFile()
@@ -518,7 +518,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public virtual bool HasEventEntry()
 		{
-			return !m_hideEventEntry;
+			return !b_hideEventEntry;
 		}
 
 		public virtual bool SupportsVisibleTime()
@@ -538,48 +538,48 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetSecondsUntilEnd(int timestamp)
 		{
-			return m_endTime - timestamp;
+			return i_endTime - timestamp;
 		}
 
 		public int GetSecondsUntilStart(int timestamp)
 		{
-			return m_startTime - timestamp;
+			return i_startTime - timestamp;
 		}
 
 		public bool IsVisible(int timestamp, bool useVisibleEndTime)
 		{
-			if (m_visibleTime == 0 || m_visibleTime > timestamp)
+			if (i_visibleTime == 0 || i_visibleTime > timestamp)
 			{
 				return false;
 			}
 
-			int endTime = useVisibleEndTime && m_visibleEndTime != 0 ? m_visibleEndTime : m_endTime;
+			int endTime = useVisibleEndTime && i_visibleEndTime != 0 ? i_visibleEndTime : i_endTime;
 			return endTime >= timestamp;
 		}
 
 		public bool IsActive(int timestamp)
 		{
-			return m_startTime <= timestamp && m_endTime >= timestamp;
+			return i_startTime <= timestamp && i_endTime >= timestamp;
 		}
 
 		public int GetNewTrainingBoostBarracksCost()
 		{
-			return m_newTrainingBoostBarracksCost;
+			return i_newTrainingBoostBarracksCost;
 		}
 
 		public void SetNewTrainingBoostBarracksCost(int value)
 		{
-			m_newTrainingBoostBarracksCost = value;
+			i_newTrainingBoostBarracksCost = value;
 		}
 
 		public int GetNewTrainingBoostSpellCost()
 		{
-			return m_newTrainingBoostSpellCost;
+			return i_newTrainingBoostSpellCost;
 		}
 
 		public void SetNewTrainingBoostSpellCost(int value)
 		{
-			m_newTrainingBoostSpellCost = value;
+			i_newTrainingBoostSpellCost = value;
 		}
 
 		public void AddBuildingBoost(LogicData data, int count)
@@ -690,7 +690,7 @@ namespace Supercell.Magic.Logic.Calendar
 			if (data.GetVillageType() == 0)
 			{
 				bool spell = data.GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL;
-				return ((spell ? m_spellBrewingTimePercent : m_troopTrainingTimePercent) * trainingTime + 99) / 100;
+				return ((spell ? i_spellBrewingTimePercent : i_troopTrainingTimePercent) * trainingTime + 99) / 100;
 			}
 
 			return trainingTime;
@@ -749,7 +749,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public virtual int GetFreeSuperLicenceGrantedForCombatItemEndTime(LogicCombatItemData data, LogicLevel level)
 		{
-			return IsFreeSuperLicenceGrantedForCombatItem(data, level) ? m_endTime : 0;
+			return IsFreeSuperLicenceGrantedForCombatItem(data, level) ? i_endTime : 0;
 		}
 
 		/// <summary>The game keeps the free troops with the discounts and never hands them out.</summary>
@@ -796,149 +796,149 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetAllianceXpMultiplier()
 		{
-			return m_allianceXpMultiplier;
+			return i_allianceXpMultiplier;
 		}
 
 		public void SetAllianceXpMultiplier(int value)
 		{
-			m_allianceXpMultiplier = value;
+			i_allianceXpMultiplier = value;
 		}
 
 		public int GetStarBonusMultiplier()
 		{
-			return m_starBonusMultiplier;
+			return i_starBonusMultiplier;
 		}
 
 		public void SetStarBonusMultiplier(int value)
 		{
-			m_starBonusMultiplier = value;
+			i_starBonusMultiplier = value;
 		}
 
 		public int GetAllianceWarWinLootMultiplier()
 		{
-			return m_allianceWarWinLootMultiplier;
+			return i_allianceWarWinLootMultiplier;
 		}
 
 		public void SetAllianceWarWinLootMultiplier(int value)
 		{
-			m_allianceWarWinLootMultiplier = value;
+			i_allianceWarWinLootMultiplier = value;
 		}
 
 		public int GetAllianceWarDrawLootMultiplier()
 		{
-			return m_allianceWarDrawLootMultiplier;
+			return i_allianceWarDrawLootMultiplier;
 		}
 
 		public void SetAllianceWarDrawLootMultiplier(int value)
 		{
-			m_allianceWarDrawLootMultiplier = value;
+			i_allianceWarDrawLootMultiplier = value;
 		}
 
 		public int GetAllianceWarLooseLootMultiplier()
 		{
-			return m_allianceWarLooseLootMultiplier;
+			return i_allianceWarLooseLootMultiplier;
 		}
 
 		public void SetAllianceWarLooseLootMultiplier(int value)
 		{
-			m_allianceWarLooseLootMultiplier = value;
+			i_allianceWarLooseLootMultiplier = value;
 		}
 
 		public int GetAllianceWarWinOreMultiplier()
 		{
-			return m_allianceWarWinOreMultiplier;
+			return i_allianceWarWinOreMultiplier;
 		}
 
 		public void SetAllianceWarWinOreMultiplier(int value)
 		{
-			m_allianceWarWinOreMultiplier = value;
+			i_allianceWarWinOreMultiplier = value;
 		}
 
 		public int GetAllianceWarDrawOreMultiplier()
 		{
-			return m_allianceWarDrawOreMultiplier;
+			return i_allianceWarDrawOreMultiplier;
 		}
 
 		public void SetAllianceWarDrawOreMultiplier(int value)
 		{
-			m_allianceWarDrawOreMultiplier = value;
+			i_allianceWarDrawOreMultiplier = value;
 		}
 
 		public int GetAllianceWarLooseOreMultiplier()
 		{
-			return m_allianceWarLooseOreMultiplier;
+			return i_allianceWarLooseOreMultiplier;
 		}
 
 		public void SetAllianceWarLooseOreMultiplier(int value)
 		{
-			m_allianceWarLooseOreMultiplier = value;
+			i_allianceWarLooseOreMultiplier = value;
 		}
 
 		public int GetBuilderBaseStarBonusMultiplier()
 		{
-			return m_builderBaseStarBonusMultiplier;
+			return i_builderBaseStarBonusMultiplier;
 		}
 
 		public void SetBuilderBaseStarBonusMultiplier(int value)
 		{
-			m_builderBaseStarBonusMultiplier = value;
+			i_builderBaseStarBonusMultiplier = value;
 		}
 
 		public int GetHeroHealTimePercent()
 		{
-			return m_heroHealTimePercent;
+			return i_heroHealTimePercent;
 		}
 
 		public void SetHeroHealTimePercent(int value)
 		{
-			m_heroHealTimePercent = value;
+			i_heroHealTimePercent = value;
 		}
 
 		public int GetTroopTrainingTimePercent()
 		{
-			return m_troopTrainingTimePercent;
+			return i_troopTrainingTimePercent;
 		}
 
 		public void SetTroopTrainingTimePercent(int value)
 		{
-			m_troopTrainingTimePercent = value;
+			i_troopTrainingTimePercent = value;
 		}
 
 		public int GetSpellBrewingTimePercent()
 		{
-			return m_spellBrewingTimePercent;
+			return i_spellBrewingTimePercent;
 		}
 
 		public void SetSpellBrewingTimePercent(int value)
 		{
-			m_spellBrewingTimePercent = value;
+			i_spellBrewingTimePercent = value;
 		}
 
 		public int GetBuilderUpgradeTimeDiscount()
 		{
-			return m_builderUpgradeTimeDiscount;
+			return i_builderUpgradeTimeDiscount;
 		}
 
 		public void SetBuilderUpgradeTimeDiscount(int value)
 		{
-			m_builderUpgradeTimeDiscount = value;
+			i_builderUpgradeTimeDiscount = value;
 		}
 
 		public int GetLabResearchTimeDiscount()
 		{
-			return m_labResearchTimeDiscount;
+			return i_labResearchTimeDiscount;
 		}
 
 		public void SetLabResearchTimeDiscount(int value)
 		{
-			m_labResearchTimeDiscount = value;
+			i_labResearchTimeDiscount = value;
 		}
 
 		public bool IsEqual(LogicCalendarEvent calendarEvent)
 		{
-			if (m_id == calendarEvent.m_id)
+			if (i_id == calendarEvent.i_id)
 			{
-				return m_version == calendarEvent.m_version;
+				return i_version == calendarEvent.i_version;
 			}
 
 			return false;

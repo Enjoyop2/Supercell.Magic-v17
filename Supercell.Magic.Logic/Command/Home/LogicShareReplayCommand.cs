@@ -10,17 +10,17 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private LogicLong m_battleEntryId;
 
-		private bool m_duelReplay;
-		private string m_message;
+		private bool b_duelReplay;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
 			m_battleEntryId = stream.ReadLong();
-			m_duelReplay = stream.ReadBoolean();
+			b_duelReplay = stream.ReadBoolean();
 
 			if (stream.ReadBoolean())
 			{
-				m_message = stream.ReadString(900000);
+				s_message = stream.ReadString(900000);
 			}
 
 			base.Decode(stream);
@@ -29,12 +29,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_battleEntryId);
-			encoder.WriteBoolean(m_duelReplay);
+			encoder.WriteBoolean(b_duelReplay);
 
-			if (m_message != null)
+			if (s_message != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteString(m_message);
+				encoder.WriteString(s_message);
 			}
 			else
 			{
@@ -53,13 +53,13 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_message = null;
+			s_message = null;
 			m_battleEntryId = null;
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (!string.IsNullOrEmpty(m_message) && level.GetPlayerAvatar().IsChatMuted())
+			if (!string.IsNullOrEmpty(s_message) && level.GetPlayerAvatar().IsChatMuted())
 			{
 				return -1;
 			}
@@ -76,14 +76,14 @@ namespace Supercell.Magic.Logic.Command.Home
 					{
 						bunkerComponent.StartReplayShareCooldownTime();
 
-						if (m_duelReplay)
+						if (b_duelReplay)
 						{
 							level.GetGameListener().DuelReplayShared(m_battleEntryId);
-							level.GetHomeOwnerAvatar().GetChangeListener().ShareDuelReplay(m_battleEntryId, m_message);
+							level.GetHomeOwnerAvatar().GetChangeListener().ShareDuelReplay(m_battleEntryId, s_message);
 						}
 						else
 						{
-							level.GetHomeOwnerAvatar().GetChangeListener().ShareReplay(m_battleEntryId, m_message);
+							level.GetHomeOwnerAvatar().GetChangeListener().ShareReplay(m_battleEntryId, s_message);
 						}
 
 						return 0;

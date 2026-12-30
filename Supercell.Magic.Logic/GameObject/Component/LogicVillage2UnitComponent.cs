@@ -13,8 +13,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicData m_slotData;
 		private LogicCombatItemData m_unitData;
 
-		private int m_unitCount;
-		private bool m_refreshPending;
+		private int i_unitCount;
+		private bool b_refreshPending;
 
 		public LogicVillage2UnitComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public void SetUnitType(LogicCombatItemData data)
 		{
 			m_unitData = data;
-			m_unitCount = data != null ? GetMaxUnitCount(data) : 0;
+			i_unitCount = data != null ? GetMaxUnitCount(data) : 0;
 			m_parent.GetLevel().GetHomeOwnerAvatar().SetBuilderBaseUnitSlot(m_slotData, data, GetStage());
 		}
 
@@ -102,7 +102,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsEmpty()
 		{
-			return m_unitData == null || m_unitCount == 0;
+			return m_unitData == null || i_unitCount == 0;
 		}
 
 		public LogicData GetSlotData()
@@ -117,7 +117,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetUnitCount()
 		{
-			return m_unitCount;
+			return i_unitCount;
 		}
 
 		public override LogicComponentType GetComponentType()
@@ -127,16 +127,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public override void Tick()
 		{
-			if (m_refreshPending && m_parent.GetLevel().GetState() == 1)
+			if (b_refreshPending && m_parent.GetLevel().GetState() == 1)
 			{
 				RefreshUnitCount();
-				m_refreshPending = false;
+				b_refreshPending = false;
 			}
 		}
 
 		public override void LoadingFinished()
 		{
-			m_refreshPending = true;
+			b_refreshPending = true;
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -178,7 +178,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				LogicJSONArray unitArray = new LogicJSONArray();
 				unitArray.Add(new LogicJSONNumber(m_unitData.GetGlobalID()));
-				unitArray.Add(new LogicJSONNumber(m_unitCount));
+				unitArray.Add(new LogicJSONNumber(i_unitCount));
 				campObject.Put("unit", unitArray);
 			}
 

@@ -8,22 +8,22 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player looks at another layout, and the platform becomes the defense that it is there.</summary>
 	public sealed class LogicRefreshSeasonalDefenseCommand : LogicCommand
 	{
-		private int m_layout;
-		private bool m_draftMode;
+		private int i_layout;
+		private bool b_draftMode;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicRefreshSeasonalDefenseCommand::decode (0x1008A91D4)
 			base.Decode(stream);
-			m_draftMode = stream.ReadBoolean();
-			m_layout = stream.ReadVInt();
+			b_draftMode = stream.ReadBoolean();
+			i_layout = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_draftMode);
-			encoder.WriteVInt(m_layout);
+			encoder.WriteBoolean(b_draftMode);
+			encoder.WriteVInt(i_layout);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicRefreshSeasonalDefenseCommand::execute (0x1008A90F4)
-			if (m_layout < 0 || m_layout >= LogicLevel.LAYOUT_COUNT)
+			if (i_layout < 0 || i_layout >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -1;
 			}
@@ -43,7 +43,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			for (int i = 0; i < components.Size(); i++)
 			{
-				((LogicSeasonalDefenseComponent)components[i]).RefreshState(m_layout, m_draftMode);
+				((LogicSeasonalDefenseComponent)components[i]).RefreshState(i_layout, b_draftMode);
 			}
 
 			return 0;

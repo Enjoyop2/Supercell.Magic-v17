@@ -9,16 +9,16 @@ namespace Supercell.Magic.Logic.Command.Server
 	public sealed class LogicAllianceEventProgressUpdateAvatarLockedAllianceCommand : LogicServerCommand
 	{
 		private long m_allianceId;
-		private bool m_locked;
-		private int m_eventId;
+		private bool b_locked;
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
 			m_allianceId = stream.ReadVLong();
-			m_locked = stream.ReadBoolean();
-			m_eventId = stream.ReadVInt();
+			b_locked = stream.ReadBoolean();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -26,8 +26,8 @@ namespace Supercell.Magic.Logic.Command.Server
 			base.Encode(encoder);
 
 			encoder.WriteVLong(m_allianceId);
-			encoder.WriteBoolean(m_locked);
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteBoolean(b_locked);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -3;
 			}
 
-			playerAvatar.SetLockedAllianceId(m_locked ? (LogicLong)m_allianceId : null);
-			playerAvatar.SetLockedEventId(m_locked ? m_eventId : -1);
+			playerAvatar.SetLockedAllianceId(b_locked ? (LogicLong)m_allianceId : null);
+			playerAvatar.SetLockedEventId(b_locked ? i_eventId : -1);
 			return 0;
 		}
 	}

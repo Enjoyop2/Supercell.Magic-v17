@@ -15,8 +15,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicPlaceHeroCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
+		private int i_x;
+		private int i_y;
 
 		private LogicHeroData m_data;
 
@@ -27,26 +27,26 @@ namespace Supercell.Magic.Logic.Command.Battle
 		public LogicPlaceHeroCommand(LogicHeroData data, int x, int y)
 		{
 			m_data = data;
-			m_x = x;
-			m_y = y;
+			i_x = x;
+			i_y = y;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_y = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 			m_data = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_x = stream.ReadVInt();
+			i_x = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_y);
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteVInt(m_x);
+			encoder.WriteVInt(i_x);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -73,24 +73,24 @@ namespace Supercell.Magic.Logic.Command.Battle
 			}
 
 			// Not in Game.i64: beside a small village it reads past the end of the temperature map.
-			if (m_x < 0 || m_x >= level.GetWidth() || m_y < 0 || m_y >= level.GetHeight())
+			if (i_x < 0 || i_x >= level.GetWidth() || i_y < 0 || i_y >= level.GetHeight())
 			{
 				return -3;
 			}
 
 			LogicTileMap tileMap = level.GetTileMap(level.GetStage());
 
-			if (tileMap.GetTile(m_x >> 9, m_y >> 9) == null)
+			if (tileMap.GetTile(i_x >> 9, i_y >> 9) == null)
 			{
 				return -3;
 			}
 
-			if (!tileMap.IsPassablePathFinder(m_x >> 8, m_y >> 8))
+			if (!tileMap.IsPassablePathFinder(i_x >> 8, i_y >> 8))
 			{
 				return -2;
 			}
 
-			if (!tileMap.IsValidAttackPos(m_x >> 9, m_y >> 9))
+			if (!tileMap.IsValidAttackPos(i_x >> 9, i_y >> 9))
 			{
 				return -4;
 			}
@@ -159,7 +159,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				level.GetGameMode().EndAttackPreparation();
 			}
 
-			LogicCharacter character = LogicPlaceHeroCommand.PlaceHero(playerAvatar, m_data, level, m_x, m_y, hitpoints, upgLevel, trainerAvatar, null,
+			LogicCharacter character = LogicPlaceHeroCommand.PlaceHero(playerAvatar, m_data, level, i_x, i_y, hitpoints, upgLevel, trainerAvatar, null,
 																	   level.GetAllowDirectHeroControls() ? 1000000 : 0);
 			level.SetAttackerHeroPlaced(m_data, character);
 
@@ -368,8 +368,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				Debugger.Error("Replay LogicPlaceHeroCommand load failed! Hero is NULL!");
 			}
 
-			m_x = jsonRoot.GetJSONNumber("x").GetIntValue();
-			m_y = jsonRoot.GetJSONNumber("y").GetIntValue();
+			i_x = jsonRoot.GetJSONNumber("x").GetIntValue();
+			i_y = jsonRoot.GetJSONNumber("y").GetIntValue();
 		}
 
 		public override LogicJSONObject GetJSONForReplay()
@@ -383,8 +383,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				jsonObject.Put("d", new LogicJSONNumber(m_data.GetGlobalID()));
 			}
 
-			jsonObject.Put("x", new LogicJSONNumber(m_x));
-			jsonObject.Put("y", new LogicJSONNumber(m_y));
+			jsonObject.Put("x", new LogicJSONNumber(i_x));
+			jsonObject.Put("y", new LogicJSONNumber(i_y));
 
 			return jsonObject;
 		}

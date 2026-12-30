@@ -14,51 +14,51 @@ namespace Supercell.Magic.Logic.Data
 		private readonly LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> m_extraAbilities;
 		private readonly LogicArrayList<LogicArrayList<int>> m_extraAbilityLevels;
 
-		private int m_levelCount;
-		private bool m_isCapitalAbility;
-		private string m_swf;
-		private string m_iconExportName;
-		private string[] m_animation;
-		private string m_bigPictureSWF;
-		private string m_hideOnActivationClipName;
-		private string m_hideOnDepletionClipName;
-		private string[] m_bigPicture;
+		private int i_levelCount;
+		private bool b_isCapitalAbility;
+		private string s_swf;
+		private string s_iconExportName;
+		private string[] as_animation;
+		private string s_bigPictureSWF;
+		private string s_hideOnActivationClipName;
+		private string s_hideOnDepletionClipName;
+		private string[] as_bigPicture;
 
-		private int[] m_infoScreenAttribute1;
-		private int[] m_infoScreenAttribute1Divider;
-		private int[] m_preActivationDelayTime;
-		private int[] m_preDeactivationDelayTime;
-		private int[] m_maxActivations;
-		private bool[] m_spawnRemainingTroopsOnDeath;
-		private bool[] m_simulatePlayerInputOnDeath;
-		private bool[] m_activationCanOverrideActiveAbility;
-		private bool[] m_deactivateWhenAnyCriteriaMet;
-		private int[] m_activeAfterTime;
-		private int[] m_activeAfterTakingDamage;
-		private bool[] m_activeAfterPlayerInput;
-		private bool[] m_activeAfterPlaceCommand;
-		private int[] m_activeOnExtraPowerLevel;
-		private int[] m_activeAfterNumHits;
-		private int[] m_activateAfterNumReceivedHits;
-		private bool[] m_activeOnDeath;
-		private bool[] m_activeOnMasterDeath;
-		private int[] m_activeAfterFriendlyHousingSpaceDied;
-		private int[] m_deactivateAfterTime;
-		private int[] m_deactivateAfterNumberOfHits;
-		private int[] m_deactivateAfterTakingDamage;
-		private int[] m_deactivateAfterNumReceivedHits;
-		private bool[] m_deactivateAfterPlayerInput;
-		private bool[] m_deactivateAfterMasterDies;
-		private bool[] m_deactivateWhenAllSpawnsDone;
-		private bool[] m_triggerCooldownOnDeactivation;
-		private bool[] m_activateFromGameSystem;
-		private bool[] m_activeOnBattleBegin;
-		private bool[] m_deactivateFromGameSystem;
-		private int[] m_activeAfterTimeTargeting;
-		private int[] m_deactivateAfterTimeTargeting;
-		private bool[] m_deactivateAfterTargetingTimeReset;
-		private int[] m_activationCooldown;
-		private int[] m_growthScale;
+		private int[] ai_infoScreenAttribute1;
+		private int[] ai_infoScreenAttribute1Divider;
+		private int[] ai_preActivationDelayTime;
+		private int[] ai_preDeactivationDelayTime;
+		private int[] ai_maxActivations;
+		private bool[] ab_spawnRemainingTroopsOnDeath;
+		private bool[] ab_simulatePlayerInputOnDeath;
+		private bool[] ab_activationCanOverrideActiveAbility;
+		private bool[] ab_deactivateWhenAnyCriteriaMet;
+		private int[] ai_activeAfterTime;
+		private int[] ai_activeAfterTakingDamage;
+		private bool[] ab_activeAfterPlayerInput;
+		private bool[] ab_activeAfterPlaceCommand;
+		private int[] ai_activeOnExtraPowerLevel;
+		private int[] ai_activeAfterNumHits;
+		private int[] ai_activateAfterNumReceivedHits;
+		private bool[] ab_activeOnDeath;
+		private bool[] ab_activeOnMasterDeath;
+		private int[] ai_activeAfterFriendlyHousingSpaceDied;
+		private int[] ai_deactivateAfterTime;
+		private int[] ai_deactivateAfterNumberOfHits;
+		private int[] ai_deactivateAfterTakingDamage;
+		private int[] ai_deactivateAfterNumReceivedHits;
+		private bool[] ab_deactivateAfterPlayerInput;
+		private bool[] ab_deactivateAfterMasterDies;
+		private bool[] ab_deactivateWhenAllSpawnsDone;
+		private bool[] ab_triggerCooldownOnDeactivation;
+		private bool[] ab_activateFromGameSystem;
+		private bool[] ab_activeOnBattleBegin;
+		private bool[] ab_deactivateFromGameSystem;
+		private int[] ai_activeAfterTimeTargeting;
+		private int[] ai_deactivateAfterTimeTargeting;
+		private bool[] ab_deactivateAfterTargetingTimeReset;
+		private int[] ai_activationCooldown;
+		private int[] ai_growthScale;
 
 		public LogicSpecialAbilityData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -71,55 +71,55 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_levelCount = m_row.GetBiggestArraySize();
-			m_iconExportName = GetValue("IconExportName", 0);
-			m_animation = new string[m_levelCount];
-			m_swf = GetValue("SWF", 0);
-			m_bigPictureSWF = GetValue("BigPictureSWF", 0);
-			m_isCapitalAbility = GetBooleanValue("IsCapitalAbility", 0);
-			m_hideOnActivationClipName = GetValue("HideOnActivationClipName", 0);
-			m_hideOnDepletionClipName = GetValue("HideOnDepletionClipName", 0);
-			m_bigPicture = new string[m_levelCount];
+			i_levelCount = m_row.GetBiggestArraySize();
+			s_iconExportName = GetValue("IconExportName", 0);
+			as_animation = new string[i_levelCount];
+			s_swf = GetValue("SWF", 0);
+			s_bigPictureSWF = GetValue("BigPictureSWF", 0);
+			b_isCapitalAbility = GetBooleanValue("IsCapitalAbility", 0);
+			s_hideOnActivationClipName = GetValue("HideOnActivationClipName", 0);
+			s_hideOnDepletionClipName = GetValue("HideOnDepletionClipName", 0);
+			as_bigPicture = new string[i_levelCount];
 
-			m_infoScreenAttribute1 = new int[m_levelCount];
-			m_infoScreenAttribute1Divider = new int[m_levelCount];
-			m_preActivationDelayTime = new int[m_levelCount];
-			m_preDeactivationDelayTime = new int[m_levelCount];
-			m_maxActivations = new int[m_levelCount];
-			m_spawnRemainingTroopsOnDeath = new bool[m_levelCount];
-			m_simulatePlayerInputOnDeath = new bool[m_levelCount];
-			m_activationCanOverrideActiveAbility = new bool[m_levelCount];
-			m_deactivateWhenAnyCriteriaMet = new bool[m_levelCount];
-			m_activeAfterTime = new int[m_levelCount];
-			m_activeAfterTakingDamage = new int[m_levelCount];
-			m_activeAfterPlayerInput = new bool[m_levelCount];
-			m_activeAfterPlaceCommand = new bool[m_levelCount];
-			m_activeOnExtraPowerLevel = new int[m_levelCount];
-			m_activeAfterNumHits = new int[m_levelCount];
-			m_activateAfterNumReceivedHits = new int[m_levelCount];
-			m_activeOnDeath = new bool[m_levelCount];
-			m_activeOnMasterDeath = new bool[m_levelCount];
-			m_activeAfterFriendlyHousingSpaceDied = new int[m_levelCount];
-			m_deactivateAfterTime = new int[m_levelCount];
-			m_deactivateAfterNumberOfHits = new int[m_levelCount];
-			m_deactivateAfterTakingDamage = new int[m_levelCount];
-			m_deactivateAfterNumReceivedHits = new int[m_levelCount];
-			m_deactivateAfterPlayerInput = new bool[m_levelCount];
-			m_deactivateAfterMasterDies = new bool[m_levelCount];
-			m_deactivateWhenAllSpawnsDone = new bool[m_levelCount];
-			m_triggerCooldownOnDeactivation = new bool[m_levelCount];
-			m_activateFromGameSystem = new bool[m_levelCount];
-			m_activeOnBattleBegin = new bool[m_levelCount];
-			m_deactivateFromGameSystem = new bool[m_levelCount];
-			m_activeAfterTimeTargeting = new int[m_levelCount];
-			m_deactivateAfterTimeTargeting = new int[m_levelCount];
-			m_deactivateAfterTargetingTimeReset = new bool[m_levelCount];
-			m_activationCooldown = new int[m_levelCount];
-			m_growthScale = new int[m_levelCount];
+			ai_infoScreenAttribute1 = new int[i_levelCount];
+			ai_infoScreenAttribute1Divider = new int[i_levelCount];
+			ai_preActivationDelayTime = new int[i_levelCount];
+			ai_preDeactivationDelayTime = new int[i_levelCount];
+			ai_maxActivations = new int[i_levelCount];
+			ab_spawnRemainingTroopsOnDeath = new bool[i_levelCount];
+			ab_simulatePlayerInputOnDeath = new bool[i_levelCount];
+			ab_activationCanOverrideActiveAbility = new bool[i_levelCount];
+			ab_deactivateWhenAnyCriteriaMet = new bool[i_levelCount];
+			ai_activeAfterTime = new int[i_levelCount];
+			ai_activeAfterTakingDamage = new int[i_levelCount];
+			ab_activeAfterPlayerInput = new bool[i_levelCount];
+			ab_activeAfterPlaceCommand = new bool[i_levelCount];
+			ai_activeOnExtraPowerLevel = new int[i_levelCount];
+			ai_activeAfterNumHits = new int[i_levelCount];
+			ai_activateAfterNumReceivedHits = new int[i_levelCount];
+			ab_activeOnDeath = new bool[i_levelCount];
+			ab_activeOnMasterDeath = new bool[i_levelCount];
+			ai_activeAfterFriendlyHousingSpaceDied = new int[i_levelCount];
+			ai_deactivateAfterTime = new int[i_levelCount];
+			ai_deactivateAfterNumberOfHits = new int[i_levelCount];
+			ai_deactivateAfterTakingDamage = new int[i_levelCount];
+			ai_deactivateAfterNumReceivedHits = new int[i_levelCount];
+			ab_deactivateAfterPlayerInput = new bool[i_levelCount];
+			ab_deactivateAfterMasterDies = new bool[i_levelCount];
+			ab_deactivateWhenAllSpawnsDone = new bool[i_levelCount];
+			ab_triggerCooldownOnDeactivation = new bool[i_levelCount];
+			ab_activateFromGameSystem = new bool[i_levelCount];
+			ab_activeOnBattleBegin = new bool[i_levelCount];
+			ab_deactivateFromGameSystem = new bool[i_levelCount];
+			ai_activeAfterTimeTargeting = new int[i_levelCount];
+			ai_deactivateAfterTimeTargeting = new int[i_levelCount];
+			ab_deactivateAfterTargetingTimeReset = new bool[i_levelCount];
+			ai_activationCooldown = new int[i_levelCount];
+			ai_growthScale = new int[i_levelCount];
 
-			m_combatData.EnsureCapacity(m_levelCount);
+			m_combatData.EnsureCapacity(i_levelCount);
 
-			for (int i = 0; i < m_levelCount; i++)
+			for (int i = 0; i < i_levelCount; i++)
 			{
 				LogicSpecialAbilityCombatData combatData = new LogicSpecialAbilityCombatData();
 
@@ -127,44 +127,44 @@ namespace Supercell.Magic.Logic.Data
 
 				m_combatData.Add(combatData);
 				// The animation table is not loaded by the server. Keep the per-level table name.
-				m_animation[i] = GetClampedValue("Animation", i);
-				m_bigPicture[i] = GetClampedValue("BigPicture", i);
+				as_animation[i] = GetClampedValue("Animation", i);
+				as_bigPicture[i] = GetClampedValue("BigPicture", i);
 
-				m_infoScreenAttribute1[i] = GetClampedIntegerValue("InfoScreenAttribute1", i);
-				m_infoScreenAttribute1Divider[i] = LogicMath.Max(GetClampedIntegerValue("InfoScreenAttribute1Divider", i), 1);
-				m_preActivationDelayTime[i] = GetClampedIntegerValue("PreActivationDelayTime", i);
-				m_preDeactivationDelayTime[i] = GetClampedIntegerValue("PreDeactivationDelayTime", i);
-				m_maxActivations[i] = GetClampedIntegerValue("MaxActivations", i);
-				m_spawnRemainingTroopsOnDeath[i] = GetClampedBooleanValue("SpawnRemainingTroopsOnDeath", i);
-				m_simulatePlayerInputOnDeath[i] = GetClampedBooleanValue("SimulatePlayerInputOnDeath", i);
-				m_activationCanOverrideActiveAbility[i] = GetClampedBooleanValue("ActivationCanOverrideActiveAbility", i);
-				m_deactivateWhenAnyCriteriaMet[i] = GetClampedBooleanValue("DeactivateWhenAnyCriteriaMet", i);
-				m_activeAfterTime[i] = GetClampedIntegerValue("ActiveAfterTime", i);
-				m_activeAfterTakingDamage[i] = 100 * GetClampedIntegerValue("ActiveAfterTakingDamage", i);
-				m_activeAfterPlayerInput[i] = GetClampedBooleanValue("ActiveAfterPlayerInput", i);
-				m_activeAfterPlaceCommand[i] = GetClampedBooleanValue("ActiveAfterPlaceCommand", i);
-				m_activeOnExtraPowerLevel[i] = GetClampedIntegerValue("ActiveOnExtraPowerLevel", i);
-				m_activeAfterNumHits[i] = GetClampedIntegerValue("ActiveAfterNumHits", i);
-				m_activateAfterNumReceivedHits[i] = GetClampedIntegerValue("ActivateAfterNumReceivedHits", i);
-				m_activeOnDeath[i] = GetClampedBooleanValue("ActiveOnDeath", i);
-				m_activeOnMasterDeath[i] = GetClampedBooleanValue("ActiveOnMasterDeath", i);
-				m_activeAfterFriendlyHousingSpaceDied[i] = GetClampedIntegerValue("ActiveAfterFriendlyHousingSpaceDied", i);
-				m_deactivateAfterTime[i] = GetClampedIntegerValue("DeactivateAfterTime", i);
-				m_deactivateAfterNumberOfHits[i] = GetClampedIntegerValue("DeactivateAfterNumberOfHits", i);
-				m_deactivateAfterTakingDamage[i] = GetClampedIntegerValue("DeactivateAfterTakingDamage", i);
-				m_deactivateAfterNumReceivedHits[i] = GetClampedIntegerValue("DeactivateAfterNumReceivedHits", i);
-				m_deactivateAfterPlayerInput[i] = GetClampedBooleanValue("DeactivateAfterPlayerInput", i);
-				m_deactivateAfterMasterDies[i] = GetClampedBooleanValue("DeactivateAfterMasterDies", i);
-				m_deactivateWhenAllSpawnsDone[i] = GetClampedBooleanValue("DeactivateWhenAllSpawnsDone", i);
-				m_triggerCooldownOnDeactivation[i] = GetClampedBooleanValue("TriggerCooldownOnDeactivation", i);
-				m_activateFromGameSystem[i] = GetClampedBooleanValue("ActivateFromGameSystem", i);
-				m_activeOnBattleBegin[i] = GetClampedBooleanValue("ActiveOnBattleBegin", i);
-				m_deactivateFromGameSystem[i] = GetClampedBooleanValue("DeactivateFromGameSystem", i);
-				m_activeAfterTimeTargeting[i] = GetClampedIntegerValue("ActiveAfterTimeTargeting", i);
-				m_deactivateAfterTimeTargeting[i] = GetClampedIntegerValue("DeactivateAfterTimeTargeting", i);
-				m_deactivateAfterTargetingTimeReset[i] = GetClampedBooleanValue("DeactivateAfterTargetingTimeReset", i);
-				m_activationCooldown[i] = GetClampedIntegerValue("ActivationCooldown", i);
-				m_growthScale[i] = GetClampedIntegerValue("GrowthScale", i);
+				ai_infoScreenAttribute1[i] = GetClampedIntegerValue("InfoScreenAttribute1", i);
+				ai_infoScreenAttribute1Divider[i] = LogicMath.Max(GetClampedIntegerValue("InfoScreenAttribute1Divider", i), 1);
+				ai_preActivationDelayTime[i] = GetClampedIntegerValue("PreActivationDelayTime", i);
+				ai_preDeactivationDelayTime[i] = GetClampedIntegerValue("PreDeactivationDelayTime", i);
+				ai_maxActivations[i] = GetClampedIntegerValue("MaxActivations", i);
+				ab_spawnRemainingTroopsOnDeath[i] = GetClampedBooleanValue("SpawnRemainingTroopsOnDeath", i);
+				ab_simulatePlayerInputOnDeath[i] = GetClampedBooleanValue("SimulatePlayerInputOnDeath", i);
+				ab_activationCanOverrideActiveAbility[i] = GetClampedBooleanValue("ActivationCanOverrideActiveAbility", i);
+				ab_deactivateWhenAnyCriteriaMet[i] = GetClampedBooleanValue("DeactivateWhenAnyCriteriaMet", i);
+				ai_activeAfterTime[i] = GetClampedIntegerValue("ActiveAfterTime", i);
+				ai_activeAfterTakingDamage[i] = 100 * GetClampedIntegerValue("ActiveAfterTakingDamage", i);
+				ab_activeAfterPlayerInput[i] = GetClampedBooleanValue("ActiveAfterPlayerInput", i);
+				ab_activeAfterPlaceCommand[i] = GetClampedBooleanValue("ActiveAfterPlaceCommand", i);
+				ai_activeOnExtraPowerLevel[i] = GetClampedIntegerValue("ActiveOnExtraPowerLevel", i);
+				ai_activeAfterNumHits[i] = GetClampedIntegerValue("ActiveAfterNumHits", i);
+				ai_activateAfterNumReceivedHits[i] = GetClampedIntegerValue("ActivateAfterNumReceivedHits", i);
+				ab_activeOnDeath[i] = GetClampedBooleanValue("ActiveOnDeath", i);
+				ab_activeOnMasterDeath[i] = GetClampedBooleanValue("ActiveOnMasterDeath", i);
+				ai_activeAfterFriendlyHousingSpaceDied[i] = GetClampedIntegerValue("ActiveAfterFriendlyHousingSpaceDied", i);
+				ai_deactivateAfterTime[i] = GetClampedIntegerValue("DeactivateAfterTime", i);
+				ai_deactivateAfterNumberOfHits[i] = GetClampedIntegerValue("DeactivateAfterNumberOfHits", i);
+				ai_deactivateAfterTakingDamage[i] = GetClampedIntegerValue("DeactivateAfterTakingDamage", i);
+				ai_deactivateAfterNumReceivedHits[i] = GetClampedIntegerValue("DeactivateAfterNumReceivedHits", i);
+				ab_deactivateAfterPlayerInput[i] = GetClampedBooleanValue("DeactivateAfterPlayerInput", i);
+				ab_deactivateAfterMasterDies[i] = GetClampedBooleanValue("DeactivateAfterMasterDies", i);
+				ab_deactivateWhenAllSpawnsDone[i] = GetClampedBooleanValue("DeactivateWhenAllSpawnsDone", i);
+				ab_triggerCooldownOnDeactivation[i] = GetClampedBooleanValue("TriggerCooldownOnDeactivation", i);
+				ab_activateFromGameSystem[i] = GetClampedBooleanValue("ActivateFromGameSystem", i);
+				ab_activeOnBattleBegin[i] = GetClampedBooleanValue("ActiveOnBattleBegin", i);
+				ab_deactivateFromGameSystem[i] = GetClampedBooleanValue("DeactivateFromGameSystem", i);
+				ai_activeAfterTimeTargeting[i] = GetClampedIntegerValue("ActiveAfterTimeTargeting", i);
+				ai_deactivateAfterTimeTargeting[i] = GetClampedIntegerValue("DeactivateAfterTimeTargeting", i);
+				ab_deactivateAfterTargetingTimeReset[i] = GetClampedBooleanValue("DeactivateAfterTargetingTimeReset", i);
+				ai_activationCooldown[i] = GetClampedIntegerValue("ActivationCooldown", i);
+				ai_growthScale[i] = GetClampedIntegerValue("GrowthScale", i);
 
 				string extraAbilities = GetClampedValue("ExtraAbilities", i);
 				string extraAbilityLevels = GetClampedValue("ExtraAbilityLevels", i);
@@ -236,212 +236,212 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLevelCount()
 		{
-			return m_levelCount;
+			return i_levelCount;
 		}
 
 		public bool IsCapitalAbility()
 		{
-			return m_isCapitalAbility;
+			return b_isCapitalAbility;
 		}
 
 		public string GetSWF()
 		{
-			return m_swf;
+			return s_swf;
 		}
 
 		public string GetBigPictureSWF()
 		{
-			return m_bigPictureSWF;
+			return s_bigPictureSWF;
 		}
 
 		public string GetBigPictureExportName(int level)
 		{
-			return m_bigPicture[level];
+			return as_bigPicture[level];
 		}
 
 		public string GetHideOnActivationClipName()
 		{
-			return m_hideOnActivationClipName;
+			return s_hideOnActivationClipName;
 		}
 
 		public string GetHideOnDepletionClipName()
 		{
-			return m_hideOnDepletionClipName;
+			return s_hideOnDepletionClipName;
 		}
 
 		public int GetInfoScreenAttribute1(int level)
 		{
-			return m_infoScreenAttribute1[level];
+			return ai_infoScreenAttribute1[level];
 		}
 
 		public int GetInfoScreenAttribute1Divider(int level)
 		{
-			return m_infoScreenAttribute1Divider[level];
+			return ai_infoScreenAttribute1Divider[level];
 		}
 
 		public int GetPreActivationDelayTime(int level)
 		{
-			return m_preActivationDelayTime[level];
+			return ai_preActivationDelayTime[level];
 		}
 
 		public int GetPreDeactivationDelayTime(int level)
 		{
-			return m_preDeactivationDelayTime[level];
+			return ai_preDeactivationDelayTime[level];
 		}
 
 		public int GetMaxActivations(int level)
 		{
-			return m_maxActivations[level];
+			return ai_maxActivations[level];
 		}
 
 		public bool GetSpawnRemainingTroopsOnDeath(int level)
 		{
-			return m_spawnRemainingTroopsOnDeath[level];
+			return ab_spawnRemainingTroopsOnDeath[level];
 		}
 
 		public bool GetSimulatePlayerInputOnDeath(int level)
 		{
-			return m_simulatePlayerInputOnDeath[level];
+			return ab_simulatePlayerInputOnDeath[level];
 		}
 
 		public bool GetActivationCanOverrideActiveAbility(int level)
 		{
-			return m_activationCanOverrideActiveAbility[level];
+			return ab_activationCanOverrideActiveAbility[level];
 		}
 
 		public bool GetDeactivateWhenAnyCriteriaMet(int level)
 		{
-			return m_deactivateWhenAnyCriteriaMet[level];
+			return ab_deactivateWhenAnyCriteriaMet[level];
 		}
 
 		public int GetActiveAfterTime(int level)
 		{
-			return m_activeAfterTime[level];
+			return ai_activeAfterTime[level];
 		}
 
 		public int GetActiveAfterTakingDamage(int level)
 		{
-			return m_activeAfterTakingDamage[level];
+			return ai_activeAfterTakingDamage[level];
 		}
 
 		public bool GetActiveAfterPlayerInput(int level)
 		{
-			return m_activeAfterPlayerInput[level];
+			return ab_activeAfterPlayerInput[level];
 		}
 
 		public bool GetActiveAfterPlaceCommand(int level)
 		{
-			return m_activeAfterPlaceCommand[level];
+			return ab_activeAfterPlaceCommand[level];
 		}
 
 		public int GetActiveOnExtraPowerLevel(int level)
 		{
-			return m_activeOnExtraPowerLevel[level];
+			return ai_activeOnExtraPowerLevel[level];
 		}
 
 		public int GetActiveAfterNumHits(int level)
 		{
-			return m_activeAfterNumHits[level];
+			return ai_activeAfterNumHits[level];
 		}
 
 		public int GetActivateAfterNumReceivedHits(int level)
 		{
-			return m_activateAfterNumReceivedHits[level];
+			return ai_activateAfterNumReceivedHits[level];
 		}
 
 		public bool GetActiveOnDeath(int level)
 		{
-			return m_activeOnDeath[level];
+			return ab_activeOnDeath[level];
 		}
 
 		public bool GetActiveOnMasterDeath(int level)
 		{
-			return m_activeOnMasterDeath[level];
+			return ab_activeOnMasterDeath[level];
 		}
 
 		public int GetActiveAfterFriendlyHousingSpaceDied(int level)
 		{
-			return m_activeAfterFriendlyHousingSpaceDied[level];
+			return ai_activeAfterFriendlyHousingSpaceDied[level];
 		}
 
 		public int GetDeactivateAfterTime(int level)
 		{
-			return m_deactivateAfterTime[level];
+			return ai_deactivateAfterTime[level];
 		}
 
 		public int GetDeactivateAfterNumberOfHits(int level)
 		{
-			return m_deactivateAfterNumberOfHits[level];
+			return ai_deactivateAfterNumberOfHits[level];
 		}
 
 		public int GetDeactivateAfterTakingDamage(int level)
 		{
-			return m_deactivateAfterTakingDamage[level];
+			return ai_deactivateAfterTakingDamage[level];
 		}
 
 		public int GetDeactivateAfterNumReceivedHits(int level)
 		{
-			return m_deactivateAfterNumReceivedHits[level];
+			return ai_deactivateAfterNumReceivedHits[level];
 		}
 
 		public bool GetDeactivateAfterPlayerInput(int level)
 		{
-			return m_deactivateAfterPlayerInput[level];
+			return ab_deactivateAfterPlayerInput[level];
 		}
 
 		public bool GetDeactivateAfterMasterDies(int level)
 		{
-			return m_deactivateAfterMasterDies[level];
+			return ab_deactivateAfterMasterDies[level];
 		}
 
 		public bool GetDeactivateWhenAllSpawnsDone(int level)
 		{
-			return m_deactivateWhenAllSpawnsDone[level];
+			return ab_deactivateWhenAllSpawnsDone[level];
 		}
 
 		public bool GetTriggerCooldownOnDeactivation(int level)
 		{
-			return m_triggerCooldownOnDeactivation[level];
+			return ab_triggerCooldownOnDeactivation[level];
 		}
 
 		public bool GetActivateFromGameSystem(int level)
 		{
-			return m_activateFromGameSystem[level];
+			return ab_activateFromGameSystem[level];
 		}
 
 		public bool GetActiveOnBattleBegin(int level)
 		{
-			return m_activeOnBattleBegin[level];
+			return ab_activeOnBattleBegin[level];
 		}
 
 		public bool GetDeactivateFromGameSystem(int level)
 		{
-			return m_deactivateFromGameSystem[level];
+			return ab_deactivateFromGameSystem[level];
 		}
 
 		public int GetActiveAfterTimeTargeting(int level)
 		{
-			return m_activeAfterTimeTargeting[level];
+			return ai_activeAfterTimeTargeting[level];
 		}
 
 		public int GetDeactivateAfterTimeTargeting(int level)
 		{
-			return m_deactivateAfterTimeTargeting[level];
+			return ai_deactivateAfterTimeTargeting[level];
 		}
 
 		public bool GetDeactivateAfterTargetingTimeReset(int level)
 		{
-			return m_deactivateAfterTargetingTimeReset[level];
+			return ab_deactivateAfterTargetingTimeReset[level];
 		}
 
 		public int GetActivationCooldown(int level)
 		{
-			return m_activationCooldown[level];
+			return ai_activationCooldown[level];
 		}
 
 		public int GetGrowthScale(int level)
 		{
-			return m_growthScale[level];
+			return ai_growthScale[level];
 		}
 	}
 }

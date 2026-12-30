@@ -17,9 +17,9 @@ namespace Supercell.Magic.Logic.Level
 		private readonly LogicGameObject[] m_gameObjects;
 		private readonly int[] m_buildingCounts;
 
-		private int m_defenseCount;
-		private int m_wallCount;
-		private int m_trapCount;
+		private int i_defenseCount;
+		private int i_wallCount;
+		private int i_trapCount;
 
 		public LogicSimpleTileMap(int stage, int builderHallLevel, int width, int height, int borderSize)
 		{
@@ -73,7 +73,7 @@ namespace Supercell.Magic.Logic.Level
 
 			if (type == LogicGameObjectType.TRAP)
 			{
-				m_trapCount += 1;
+				i_trapCount += 1;
 			}
 			else if (type == LogicGameObjectType.BUILDING)
 			{
@@ -81,11 +81,11 @@ namespace Supercell.Magic.Logic.Level
 
 				if (buildingData.IsDefenseForBuildingLimits())
 				{
-					m_defenseCount += 1;
+					i_defenseCount += 1;
 				}
 				else if (buildingData.IsWall())
 				{
-					m_wallCount += 1;
+					i_wallCount += 1;
 				}
 				else
 				{
@@ -115,18 +115,18 @@ namespace Supercell.Magic.Logic.Level
 			switch (gameObject.GetGameObjectType())
 			{
 				case LogicGameObjectType.TRAP:
-					return m_trapCount >= maxCount;
+					return i_trapCount >= maxCount;
 				case LogicGameObjectType.BUILDING:
 					LogicBuildingData buildingData = (LogicBuildingData)data;
 
 					if (buildingData.IsDefenseForBuildingLimits())
 					{
-						return m_defenseCount >= maxCount;
+						return i_defenseCount >= maxCount;
 					}
 
 					if (buildingData.IsWall())
 					{
-						return m_wallCount >= maxCount;
+						return i_wallCount >= maxCount;
 					}
 
 					// Buildings that the stage does not limit have a count of 0.
@@ -138,9 +138,9 @@ namespace Supercell.Magic.Logic.Level
 
 		public void Clear()
 		{
-			m_defenseCount = 0;
-			m_wallCount = 0;
-			m_trapCount = 0;
+			i_defenseCount = 0;
+			i_wallCount = 0;
+			i_trapCount = 0;
 
 			for (int i = 0; i < m_buildingCounts.Length; i++)
 			{

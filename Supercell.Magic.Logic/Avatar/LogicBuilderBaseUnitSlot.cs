@@ -11,9 +11,9 @@ namespace Supercell.Magic.Logic.Avatar
 	{
 		private LogicData m_slot;
 		private LogicData m_unit;
-		private int m_stage;
-		private int m_unitCount;
-		private int m_totalUnitCount;
+		private int i_stage;
+		private int i_unitCount;
+		private int i_totalUnitCount;
 
 		public LogicData Slot
 		{
@@ -25,22 +25,22 @@ namespace Supercell.Magic.Logic.Avatar
 		}
 		public int Stage
 		{
-			get => m_stage; set => m_stage = value;
+			get => i_stage; set => i_stage = value;
 		}
 		public int UnitCount
 		{
-			get => m_unitCount; set => m_unitCount = value;
+			get => i_unitCount; set => i_unitCount = value;
 		}
 		public int TotalUnitCount
 		{
-			get => m_totalUnitCount; set => m_totalUnitCount = value;
+			get => i_totalUnitCount; set => i_totalUnitCount = value;
 		}
 
 		// The deployed units are used by the checksum, outside the avatar wire record.
 		private readonly LogicArrayList<LogicCharacter> m_units = new LogicArrayList<LogicCharacter>();
 
 		// True once a unit of the slot was placed.
-		private bool m_value48;
+		private bool b_value48;
 
 		public LogicArrayList<LogicCharacter> GetUnits()
 		{
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			// v17.360.13 LogicBuilderBaseUnitSlot::addUnit (0x100E4F4DC)
 			m_units.Add(character);
-			m_value48 = true;
+			b_value48 = true;
 		}
 
 		public bool RemoveUnit(LogicCharacter character)
@@ -135,13 +135,13 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public bool GetValue48()
 		{
-			return m_value48;
+			return b_value48;
 		}
 
 		// Inlined store at +48 in LogicAvatar::refreshBuilderBaseUnitCounts (0x10073ED58).
 		internal void SetValue48(bool value)
 		{
-			m_value48 = value;
+			b_value48 = value;
 		}
 
 		public void Decode(ByteStream stream)

@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
-		private bool m_search;
+		private bool b_search;
 
 		public AskForAvatarProfileMessage() : this(0)
 		{
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 				m_homeId = m_stream.ReadLong();
 			}
 
-			m_search = m_stream.ReadBoolean();
+			b_search = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 				m_stream.WriteBoolean(false);
 			}
 
-			m_stream.WriteBoolean(m_search);
+			m_stream.WriteBoolean(b_search);
 		}
 
 		public override short GetMessageType()
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 			m_avatarId = null;
 			m_homeId = null;
-			m_search = false;
+			b_search = false;
 		}
 
 		public LogicLong RemoveAvatarId()
@@ -99,12 +99,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		public bool IsSearch()
 		{
-			return m_search;
+			return b_search;
 		}
 
 		public void SetSearch(bool value)
 		{
-			m_search = value;
+			b_search = value;
 		}
 	}
 }

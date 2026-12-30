@@ -13,20 +13,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicAddUnitToArmyLoadoutCommand : LogicCommand
 	{
 		private LogicCombatItemData m_data;
-		private int m_count;
-		private int m_loadoutIndex;
-		private int m_slotType;
-		private int m_loadoutType;
+		private int i_count;
+		private int i_loadoutIndex;
+		private int i_slotType;
+		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
 			m_data = ByteStreamHelper.ReadDataReference(stream) as LogicCombatItemData;
-			m_count = stream.ReadVInt();
-			m_loadoutIndex = stream.ReadVInt();
-			m_slotType = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
+			i_count = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_slotType = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -34,10 +34,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteVInt(m_count);
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_slotType);
-			encoder.WriteVInt(m_loadoutType);
+			encoder.WriteVInt(i_count);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_slotType);
+			encoder.WriteVInt(i_loadoutType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -53,12 +53,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_slotType == LogicArmySlotType.COUNT)
+			if (i_slotType == LogicArmySlotType.COUNT)
 			{
 				return -3;
 			}
 
-			if (!LogicArmySlotType.IsUnit(m_slotType))
+			if (!LogicArmySlotType.IsUnit(i_slotType))
 			{
 				return -4;
 			}
@@ -68,39 +68,39 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -5;
 			}
 
-			if (!LogicArmySlotType.IsCombatItemAllowed(m_slotType, m_data))
+			if (!LogicArmySlotType.IsCombatItemAllowed(i_slotType, m_data))
 			{
 				return -6;
 			}
 
-			if (m_count < 1)
+			if (i_count < 1)
 			{
 				return -7;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 
-			if (loadout.GetCanAddItemCount(m_slotType, m_data, level) < m_count)
+			if (loadout.GetCanAddItemCount(i_slotType, m_data, level) < i_count)
 			{
 				return -10;
 			}
 
 			LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
 			int maxDonationLevel = m_data.GetMaxDonationLevel(homeOwnerAvatar.GetAllianceCastleLevel());
-			int slotIndex = loadout.GetItemIndex(m_slotType, m_data);
+			int slotIndex = loadout.GetItemIndex(i_slotType, m_data);
 
 			if (slotIndex != -1)
 			{
-				loadout.TryChangeCount(m_slotType, slotIndex, m_count);
+				loadout.TryChangeCount(i_slotType, slotIndex, i_count);
 			}
 			else
 			{
-				loadout.TryAddSlot(LogicArmySlot.TryCreate(m_slotType, m_data, m_count, maxDonationLevel));
+				loadout.TryAddSlot(LogicArmySlot.TryCreate(i_slotType, m_data, i_count, maxDonationLevel));
 			}
 
-			bool clanCastle = m_slotType == LogicArmySlotType.CLAN_CASTLE;
+			bool clanCastle = i_slotType == LogicArmySlotType.CLAN_CASTLE;
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				if (clanCastle)
 				{
@@ -112,11 +112,11 @@ namespace Supercell.Magic.Logic.Command.Home
 					level.ApplyActiveArmyLoadoutToUnits(m_data.GetProductionQueueType());
 				}
 			}
-			else if (m_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
+			else if (i_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
 			{
 				if (clanCastle)
 				{
-					for (int i = 0; i < m_count; i++)
+					for (int i = 0; i < i_count; i++)
 					{
 						homeOwnerAvatar.AddFriendlyAllianceUnit(m_data, maxDonationLevel);
 					}

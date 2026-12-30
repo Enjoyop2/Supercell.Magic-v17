@@ -22,8 +22,8 @@ namespace Supercell.Magic.Logic.Manager
 		private readonly LogicLevel m_level;
 		private LogicCalendarEventTraderOffer m_event;
 
-		private int m_eventId;
-		private bool m_seen;
+		private int i_eventId;
+		private bool b_seen;
 		private long m_hash;
 
 		private readonly Dictionary<int, int> m_purchased = new Dictionary<int, int>();
@@ -48,14 +48,14 @@ namespace Supercell.Magic.Logic.Manager
 			{
 				EventChanged();
 			}
-			else if (m_eventId == 0)
+			else if (i_eventId == 0)
 			{
 				CheckChronosEvent();
 			}
 
-			if (m_eventId >= 1 && m_event == null)
+			if (i_eventId >= 1 && m_event == null)
 			{
-				m_event = m_level.GetCalendar().GetCalendarEventById(m_eventId) as LogicCalendarEventTraderOffer;
+				m_event = m_level.GetCalendar().GetCalendarEventById(i_eventId) as LogicCalendarEventTraderOffer;
 
 				if (m_event != null)
 				{
@@ -63,7 +63,7 @@ namespace Supercell.Magic.Logic.Manager
 				}
 				else
 				{
-					m_eventId = 0;
+					i_eventId = 0;
 				}
 			}
 		}
@@ -71,7 +71,7 @@ namespace Supercell.Magic.Logic.Manager
 		private void CheckChronosEvent()
 		{
 			// v17.360.13 LogicTraderManager::checkChronosEvent (0x100E41014)
-			if (m_eventId != 0 || m_event != null)
+			if (i_eventId != 0 || m_event != null)
 			{
 				return;
 			}
@@ -82,10 +82,10 @@ namespace Supercell.Magic.Logic.Manager
 			if (calendarEvent != null && (!calendarEvent.IsPersonallyTargeted() || m_level.GetShopPersonalisation()))
 			{
 				m_event = calendarEvent;
-				m_eventId = calendarEvent.GetId();
+				i_eventId = calendarEvent.GetId();
 				m_purchasedEvent.Clear();
 				m_purchasedEventFreeItems.Clear();
-				m_seen = false;
+				b_seen = false;
 				m_hash = 0;
 			}
 		}
@@ -93,7 +93,7 @@ namespace Supercell.Magic.Logic.Manager
 		private void EventChanged()
 		{
 			// v17.360.13 LogicTraderManager::eventChanged (0x100E42668)
-			m_eventId = 0;
+			i_eventId = 0;
 			m_event = null;
 			m_hash = 0;
 			CheckChronosEvent();
@@ -117,8 +117,8 @@ namespace Supercell.Magic.Logic.Manager
 			else if (m_event.IsPersonallyTargeted() && !m_level.GetShopPersonalisation())
 			{
 				m_event = null;
-				m_eventId = 0;
-				m_seen = true;
+				i_eventId = 0;
+				b_seen = true;
 			}
 			else if (m_level.GetGameMode().GetCurrentTime() > m_event.GetEndTime())
 			{
@@ -127,7 +127,7 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (m_event != null && m_event.UpdateActiveFreeItems(LogicMath.Max(m_level.GetGameMode().GetCurrentTime() - m_event.GetStartTime(), 0) / 60))
 			{
-				m_seen = false;
+				b_seen = false;
 				m_hash = m_event.GetActiveFreeItemMask();
 			}
 		}
@@ -161,12 +161,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasSeenCurrentCycle()
 		{
-			return m_seen || m_event == null;
+			return b_seen || m_event == null;
 		}
 
 		public void SetSeenCurrentCycle()
 		{
-			m_seen = true;
+			b_seen = true;
 		}
 
 		public ILogicTraderCycle GetCurrentCycle()
@@ -189,7 +189,7 @@ namespace Supercell.Magic.Logic.Manager
 				return m_purchasedEventFreeItems.GetValueOrDefault(freeItemIndex);
 			}
 
-			return (m_eventId != 0 ? m_purchasedEvent : m_purchased).GetValueOrDefault(index);
+			return (i_eventId != 0 ? m_purchasedEvent : m_purchased).GetValueOrDefault(index);
 		}
 
 		public int GetBoughtSpecialItemCount(int index)
@@ -328,7 +328,7 @@ namespace Supercell.Magic.Logic.Manager
 			}
 			else
 			{
-				Dictionary<int, int> purchased = m_eventId != 0 ? m_purchasedEvent : m_purchased;
+				Dictionary<int, int> purchased = i_eventId != 0 ? m_purchasedEvent : m_purchased;
 				purchased[index] = purchased.GetValueOrDefault(index) + 1;
 			}
 
@@ -400,8 +400,8 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_eventId = LogicJSONHelper.GetInt(jsonObject, "event", 0);
-			m_seen = LogicJSONHelper.GetBool(jsonObject, "seen");
+			i_eventId = LogicJSONHelper.GetInt(jsonObject, "event", 0);
+			b_seen = LogicJSONHelper.GetBool(jsonObject, "seen");
 			m_hash = LogicJSONHelper.GetLong(jsonObject, "hash", 0);
 			LogicJSONHelper.CopyMapFromJSON(jsonObject.GetJSONArray("purchased"), m_purchased);
 			LogicJSONHelper.CopyMapFromJSON(jsonObject.GetJSONArray("purchased_event"), m_purchasedEvent);
@@ -413,8 +413,8 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("event", new LogicJSONNumber(m_eventId));
-			jsonObject.Put("seen", new LogicJSONBoolean(m_seen));
+			jsonObject.Put("event", new LogicJSONNumber(i_eventId));
+			jsonObject.Put("seen", new LogicJSONBoolean(b_seen));
 
 			if (m_hash != 0)
 			{

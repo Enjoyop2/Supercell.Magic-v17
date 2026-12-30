@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCancelOfferPurchaseCommand : LogicCommand
 	{
-		private int m_offerUid;
+		private int i_offerUid;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_offerUid = stream.ReadVInt();
+			i_offerUid = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_offerUid);
+			encoder.WriteVInt(i_offerUid);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			LogicOffer offer = level.GetOfferManager().GetOffer(m_offerUid);
+			LogicOffer offer = level.GetOfferManager().GetOffer(i_offerUid);
 
 			if (offer == null)
 			{

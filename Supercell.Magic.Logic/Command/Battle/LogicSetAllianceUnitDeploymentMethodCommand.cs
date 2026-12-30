@@ -12,23 +12,23 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player chooses what brings the troops of the clan castle: a siege machine of the castle (0), nothing (1) or an own siege machine.</summary>
 	public sealed class LogicSetAllianceUnitDeploymentMethodCommand : LogicCommand
 	{
-		private int m_method;
-		private int m_siegeMachineIndex;
+		private int i_method;
+		private int i_siegeMachineIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_method = stream.ReadInt();
-			m_siegeMachineIndex = stream.ReadInt();
+			i_method = stream.ReadInt();
+			i_siegeMachineIndex = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_method);
-			encoder.WriteInt(m_siegeMachineIndex);
+			encoder.WriteInt(i_method);
+			encoder.WriteInt(i_siegeMachineIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -69,14 +69,14 @@ namespace Supercell.Magic.Logic.Command.Battle
 			bool allianceUnits = false;
 			LogicCombatItemData siegeMachineData = null;
 
-			if (m_method == 0)
+			if (i_method == 0)
 			{
-				if (m_siegeMachineIndex >= playerAvatar.GetAllianceCastleUsedSiegeMachineCapacity())
+				if (i_siegeMachineIndex >= playerAvatar.GetAllianceCastleUsedSiegeMachineCapacity())
 				{
 					return -2;
 				}
 			}
-			else if (m_method == 1)
+			else if (i_method == 1)
 			{
 				if (playerAvatar.GetAllianceCastleUsedCapacity() <= 0)
 				{
@@ -87,7 +87,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 			}
 			else
 			{
-				siegeMachineData = LogicGamePlayUtil.GetOwnedSiegeMachineFromAllianceDeploymentMethod(playerAvatar, m_method);
+				siegeMachineData = LogicGamePlayUtil.GetOwnedSiegeMachineFromAllianceDeploymentMethod(playerAvatar, i_method);
 
 				if (siegeMachineData == null)
 				{
@@ -95,7 +95,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				}
 			}
 
-			playerAvatar.SetAllianceUnitDeploymentMethod(m_method, m_siegeMachineIndex);
+			playerAvatar.SetAllianceUnitDeploymentMethod(i_method, i_siegeMachineIndex);
 			level.GetGameListener().AllianceUnitDeploymentMethodChanged(allianceUnits, siegeMachineData);
 			return 0;
 		}
@@ -104,8 +104,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 		{
 			LogicJSONObject jsonObject = base.GetJSONForReplay();
 
-			jsonObject.Put("m", new LogicJSONNumber(m_method));
-			jsonObject.Put("s", new LogicJSONNumber(m_siegeMachineIndex));
+			jsonObject.Put("m", new LogicJSONNumber(i_method));
+			jsonObject.Put("s", new LogicJSONNumber(i_siegeMachineIndex));
 
 			return jsonObject;
 		}
@@ -113,8 +113,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 		public override void LoadFromJSON(LogicJSONObject jsonRoot)
 		{
 			base.LoadFromJSON(jsonRoot);
-			m_method = LogicJSONHelper.GetInt(jsonRoot, "m", -1);
-			m_siegeMachineIndex = LogicJSONHelper.GetInt(jsonRoot, "s", -1);
+			i_method = LogicJSONHelper.GetInt(jsonRoot, "m", -1);
+			i_siegeMachineIndex = LogicJSONHelper.GetInt(jsonRoot, "s", -1);
 		}
 	}
 }

@@ -7,18 +7,18 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player pressed the buy button. The purchase goes on when the server answers.</summary>
 	public sealed class LogicStartOfferPurchaseCommand : LogicCommand
 	{
-		private int m_offerUid;
+		private int i_offerUid;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_offerUid = stream.ReadVInt();
+			i_offerUid = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_offerUid);
+			encoder.WriteVInt(i_offerUid);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			return LogicStartOfferPurchaseCommand.StartPurchase(level, m_offerUid, false);
+			return LogicStartOfferPurchaseCommand.StartPurchase(level, i_offerUid, false);
 		}
 
 		/// <param name="scid">The player pays in the web store.</param>

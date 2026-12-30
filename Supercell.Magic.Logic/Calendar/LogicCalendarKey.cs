@@ -5,8 +5,8 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarKey
 	{
-		private string m_key;
-		private string m_nonce;
+		private string s_key;
+		private string s_nonce;
 
 		public static LogicCalendarKey Create(LogicJSONObject jsonObject)
 		{
@@ -19,15 +19,15 @@ namespace Supercell.Magic.Logic.Calendar
 
 			return new LogicCalendarKey
 			{
-				m_key = key,
-				m_nonce = LogicJSONHelper.GetString(jsonObject, "Nonce", string.Empty, false)
+				s_key = key,
+				s_nonce = LogicJSONHelper.GetString(jsonObject, "Nonce", string.Empty, false)
 			};
 		}
 
 		public void Save(LogicJSONObject jsonObject)
 		{
-			jsonObject.Put("Key", new LogicJSONString(m_key));
-			jsonObject.Put("Nonce", new LogicJSONString(m_nonce));
+			jsonObject.Put("Key", new LogicJSONString(s_key));
+			jsonObject.Put("Nonce", new LogicJSONString(s_nonce));
 		}
 	}
 }

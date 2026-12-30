@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	public class LogicChangeLeagueCommand : LogicServerCommand
 	{
 		private LogicLong m_leagueInstanceId;
-		private int m_leagueType;
+		private int i_leagueType;
 
 		public override void Destruct()
 		{
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				m_leagueInstanceId = stream.ReadLong();
 			}
 
-			m_leagueType = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
 
 			base.Decode(stream);
 		}
@@ -39,7 +39,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteInt(m_leagueType);
+			encoder.WriteInt(i_leagueType);
 
 			base.Encode(encoder);
 		}
@@ -50,9 +50,9 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (playerAvatar != null)
 			{
-				playerAvatar.SetLeagueType(m_leagueType);
+				playerAvatar.SetLeagueType(i_leagueType);
 
-				if (m_leagueType != 0)
+				if (i_leagueType != 0)
 				{
 					playerAvatar.SetLeagueInstanceId(m_leagueInstanceId.Clone());
 				}
@@ -65,7 +65,7 @@ namespace Supercell.Magic.Logic.Command.Server
 					playerAvatar.SetDefenseLoseCount(0);
 				}
 
-				playerAvatar.GetChangeListener().LeagueChanged(m_leagueType, m_leagueInstanceId);
+				playerAvatar.GetChangeListener().LeagueChanged(i_leagueType, m_leagueInstanceId);
 				return 0;
 			}
 
@@ -80,7 +80,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public void SetDatas(LogicLong id, int leagueType)
 		{
 			m_leagueInstanceId = id;
-			m_leagueType = leagueType;
+			i_leagueType = leagueType;
 		}
 	}
 }

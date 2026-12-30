@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.League
 	{
 		public const int MESSAGE_TYPE = 23805;
 
-		private int m_nextEndTimeSeconds;
+		private int i_nextEndTimeSeconds;
 		private LogicArrayList<LeagueMemberEntry> m_leagueMemberList;
 
 		public LeagueMemberListMessage() : this(0)
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.League
 		{
 			base.Decode();
 
-			m_nextEndTimeSeconds = m_stream.ReadInt();
+			i_nextEndTimeSeconds = m_stream.ReadInt();
 
 			int count = m_stream.ReadInt();
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Message.League
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_nextEndTimeSeconds);
+			m_stream.WriteInt(i_nextEndTimeSeconds);
 
 			if (m_leagueMemberList != null)
 			{
@@ -76,18 +76,18 @@ namespace Supercell.Magic.Logic.Message.League
 		{
 			base.Destruct();
 
-			m_nextEndTimeSeconds = 0;
+			i_nextEndTimeSeconds = 0;
 			m_leagueMemberList = null;
 		}
 
 		public int GetNextEndTimeSeconds()
 		{
-			return m_nextEndTimeSeconds;
+			return i_nextEndTimeSeconds;
 		}
 
 		public void SetNextEndTimeSeconds(int value)
 		{
-			m_nextEndTimeSeconds = value;
+			i_nextEndTimeSeconds = value;
 		}
 
 		public LogicArrayList<LeagueMemberEntry> RemoveLeagueMemberList()

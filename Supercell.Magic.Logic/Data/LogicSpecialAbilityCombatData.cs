@@ -84,37 +84,37 @@ namespace Supercell.Magic.Logic.Data
 
 		private readonly long[] m_properties;
 
-		private string m_exportName;
-		private string m_overrideExportName;
-		private string m_overrideExportNameBase;
-		private string m_overrideTID;
-		private string m_overrideInfoTID;
+		private string s_exportName;
+		private string s_overrideExportName;
+		private string s_overrideExportNameBase;
+		private string s_overrideTID;
+		private string s_overrideInfoTID;
 		private readonly LogicArrayList<int> m_overrideStatBars = new LogicArrayList<int>();
 		private LogicData m_overridePreviewScenario;
 
-		private int m_attackRange;
-		private int m_minAttackRange;
-		private int m_attackSpeed;
-		private int m_singleHitDamage;
-		private int m_damage;
-		private int m_damageRadius;
+		private int i_attackRange;
+		private int i_minAttackRange;
+		private int i_attackSpeed;
+		private int i_singleHitDamage;
+		private int i_damage;
+		private int i_damageRadius;
 		private LogicBuildingClassData m_preferedTargetBuildingClass;
 		private LogicBuildingClassData m_secondaryTargetBuildingClass;
-		private int m_pushback;
-		private int m_coolDownOverride;
-		private int m_speed;
-		private int m_stunOnHitTime;
-		private int m_frostOnHitTime;
-		private int m_frostOnHitPercent;
-		private int m_jumpHeightPercentage;
-		private int m_dieDamage;
-		private int m_boostDamagePercentage;
-		private int m_extraDamageFlat;
-		private int m_extraDamagePercentageAgainstTarget;
-		private int m_speedBoost;
+		private int i_pushback;
+		private int i_coolDownOverride;
+		private int i_speed;
+		private int i_stunOnHitTime;
+		private int i_frostOnHitTime;
+		private int i_frostOnHitPercent;
+		private int i_jumpHeightPercentage;
+		private int i_dieDamage;
+		private int i_boostDamagePercentage;
+		private int i_extraDamageFlat;
+		private int i_extraDamagePercentageAgainstTarget;
+		private int i_speedBoost;
 		private LogicBuildingClassData m_extraDamageTarget;
-		private int m_healthOverride;
-		private int m_percentHealthIncrease;
+		private int i_healthOverride;
+		private int i_percentHealthIncrease;
 		private LogicEffectData m_attackEffect;
 		private LogicEffectData m_hitEffect;
 		private LogicEffectData m_abilityEffect;
@@ -123,65 +123,65 @@ namespace Supercell.Magic.Logic.Data
 		private LogicEffectData m_preDeactivationDelayEffect;
 		private LogicEffectData m_activationCriteriaProgressEffect;
 		private LogicSpellData m_auraSpell;
-		private int m_auraSpellLevel;
+		private int i_auraSpellLevel;
 		private LogicSpellData m_selfSpell;
-		private int m_selfSpellLevel;
-		private bool m_increasingDamage;
-		private int m_projectileBounces;
-		private int m_chainShootingDistance;
-		private bool m_chainAttackFrostOrStunEnabled;
-		private int m_chainAttackDistance;
-		private int m_chainAttackDepth;
-		private int m_chainAttackFactor;
-		private int m_chainAttackDelay;
-		private int m_chainAttackDamageReductionPercent;
+		private int i_selfSpellLevel;
+		private bool b_increasingDamage;
+		private int i_projectileBounces;
+		private int i_chainShootingDistance;
+		private bool b_chainAttackFrostOrStunEnabled;
+		private int i_chainAttackDistance;
+		private int i_chainAttackDepth;
+		private int i_chainAttackFactor;
+		private int i_chainAttackDelay;
+		private int i_chainAttackDamageReductionPercent;
 		private LogicEffectData m_chainAttackEffect;
 		private LogicEffectData m_preAttackEffect;
-		private bool m_fightWithGroups;
+		private bool b_fightWithGroups;
 		private LogicProjectileData m_projectile;
 		private LogicProjectileData m_projectileOnActivation;
-		private int m_projectileOnActivationDirection;
-		private bool m_projectileOnActivationCopyTarget;
-		private int m_penetratingExtraRange;
-		private int m_penetratingRadius;
+		private int i_projectileOnActivationDirection;
+		private bool b_projectileOnActivationCopyTarget;
+		private int i_penetratingExtraRange;
+		private int i_penetratingRadius;
 		private LogicCharacterData m_giveAbilityToCharacter;
-		private bool m_giveAbilityToMaster;
+		private bool b_giveAbilityToMaster;
 		private LogicSpecialAbilityData m_givenAbility;
-		private int m_givenAbilityLevel;
-		private bool m_givenAbilityTargetsOwner;
-		private bool m_airTargets;
-		private bool m_groundTargets;
-		private bool m_multiTargets;
-		private int m_numMultiTargets;
-		private bool m_isJumper;
-		private bool m_smoothJump;
-		private bool m_ignoreObstacles;
-		private bool m_reflectsDamage;
-		private int m_shieldProtectionPercent;
-		private int m_trapShieldProtectionPercent;
-		private bool m_isInvisible;
-		private int m_healOnActivation;
-		private bool m_dontHealDuringPreactivateDelay;
+		private int i_givenAbilityLevel;
+		private bool b_givenAbilityTargetsOwner;
+		private bool b_airTargets;
+		private bool b_groundTargets;
+		private bool b_multiTargets;
+		private int i_numMultiTargets;
+		private bool b_isJumper;
+		private bool b_smoothJump;
+		private bool b_ignoreObstacles;
+		private bool b_reflectsDamage;
+		private int i_shieldProtectionPercent;
+		private int i_trapShieldProtectionPercent;
+		private bool b_isInvisible;
+		private int i_healOnActivation;
+		private bool b_dontHealDuringPreactivateDelay;
 		private LogicCharacterData m_spawnedTroop;
-		private int m_troopCount;
-		private int m_troopLevel;
-		private int m_spawnDelayBetweenHitsMS;
-		private int m_spawnnedTroopsPerHit;
-		private bool m_copySpawnnedTroopLevelFromAvatar;
-		private bool m_giveAbilityToSpawnedTroop;
-		private int m_spawnnedTroopsChancePercentage;
-		private int m_spawnnedTroopsPerDamage;
-		private int m_spawnPattern;
-		private bool m_retargetAfterHit;
-		private int m_burstCount;
-		private int m_burstDelay;
-		private int m_selfDamagePerHit;
-		private int m_regeneration;
-		private int m_regenerationTimeBetweenHitsMS;
-		private int m_extraDamageTaken;
-		private int m_lootIncreasePercentage;
-		private int m_turnSpeed;
-		private bool m_fixedTargeting;
+		private int i_troopCount;
+		private int i_troopLevel;
+		private int i_spawnDelayBetweenHitsMS;
+		private int i_spawnnedTroopsPerHit;
+		private bool b_copySpawnnedTroopLevelFromAvatar;
+		private bool b_giveAbilityToSpawnedTroop;
+		private int i_spawnnedTroopsChancePercentage;
+		private int i_spawnnedTroopsPerDamage;
+		private int i_spawnPattern;
+		private bool b_retargetAfterHit;
+		private int i_burstCount;
+		private int i_burstDelay;
+		private int i_selfDamagePerHit;
+		private int i_regeneration;
+		private int i_regenerationTimeBetweenHitsMS;
+		private int i_extraDamageTaken;
+		private int i_lootIncreasePercentage;
+		private int i_turnSpeed;
+		private bool b_fixedTargeting;
 
 		public LogicSpecialAbilityCombatData()
 		{
@@ -216,37 +216,37 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-			m_exportName = row.GetClampedValue("ExportName", index);
-			m_overrideExportName = row.GetClampedValue("OverrideExportName", index);
-			m_overrideExportNameBase = row.GetClampedValue("OverrideExportNameBase", index);
-			m_overrideTID = row.GetClampedValue("OverrideTID", index);
-			m_overrideInfoTID = row.GetClampedValue("OverrideInfoTID", index);
+			s_exportName = row.GetClampedValue("ExportName", index);
+			s_overrideExportName = row.GetClampedValue("OverrideExportName", index);
+			s_overrideExportNameBase = row.GetClampedValue("OverrideExportNameBase", index);
+			s_overrideTID = row.GetClampedValue("OverrideTID", index);
+			s_overrideInfoTID = row.GetClampedValue("OverrideInfoTID", index);
 			data.ParseStatBars(row.GetClampedValue("OverrideStatBars", index), m_overrideStatBars);
 			string preview = row.GetClampedValue("OverridePreviewScenario", index);
 			m_overridePreviewScenario = preview.Length > 0 ? LogicDataTables.GetPreviewScenarioByName(preview, data) : null;
-			m_attackRange = (row.GetClampedIntegerValue("AttackRange", index) << 9) / 100;
-			m_minAttackRange = (row.GetClampedIntegerValue("MinAttackRange", index) << 9) / 100;
-			m_attackSpeed = row.GetClampedIntegerValue("AttackSpeed", index);
-			m_singleHitDamage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DPS", index), m_attackSpeed);
-			m_damage = 100 * row.GetClampedIntegerValue("Damage", index);
-			m_damageRadius = (row.GetClampedIntegerValue("DamageRadius", index) << 9) / 100;
+			i_attackRange = (row.GetClampedIntegerValue("AttackRange", index) << 9) / 100;
+			i_minAttackRange = (row.GetClampedIntegerValue("MinAttackRange", index) << 9) / 100;
+			i_attackSpeed = row.GetClampedIntegerValue("AttackSpeed", index);
+			i_singleHitDamage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DPS", index), i_attackSpeed);
+			i_damage = 100 * row.GetClampedIntegerValue("Damage", index);
+			i_damageRadius = (row.GetClampedIntegerValue("DamageRadius", index) << 9) / 100;
 			m_preferedTargetBuildingClass = LogicDataTables.GetBuildingClassByName(row.GetClampedValue("PreferedTargetBuildingClass", index), data);
 			m_secondaryTargetBuildingClass = LogicDataTables.GetBuildingClassByName(row.GetClampedValue("SecondaryTargetBuildingClass", index), data);
-			m_pushback = (row.GetClampedIntegerValue("Pushback", index) << 9) / 100;
-			m_coolDownOverride = row.GetClampedIntegerValue("CoolDownOverride", index);
-			m_speed = (row.GetClampedIntegerValue("Speed", index) << 9) / 100;
-			m_stunOnHitTime = row.GetClampedIntegerValue("StunOnHitTime", index);
-			m_frostOnHitTime = row.GetClampedIntegerValue("FrostOnHitTime", index);
-			m_frostOnHitPercent = row.GetClampedIntegerValue("FrostOnHitPercent", index);
-			m_jumpHeightPercentage = row.GetClampedIntegerValue("JumpHeightPercentage", index);
-			m_dieDamage = 100 * row.GetClampedIntegerValue("DieDamage", index);
-			m_boostDamagePercentage = row.GetClampedIntegerValue("BoostDamagePercentage", index);
-			m_extraDamageFlat = 100 * row.GetClampedIntegerValue("ExtraDamageFlat", index);
-			m_extraDamagePercentageAgainstTarget = row.GetClampedIntegerValue("ExtraDamagePercentageAgainstTarget", index);
-			m_speedBoost = (row.GetClampedIntegerValue("SpeedBoost", index) << 9) / 100;
+			i_pushback = (row.GetClampedIntegerValue("Pushback", index) << 9) / 100;
+			i_coolDownOverride = row.GetClampedIntegerValue("CoolDownOverride", index);
+			i_speed = (row.GetClampedIntegerValue("Speed", index) << 9) / 100;
+			i_stunOnHitTime = row.GetClampedIntegerValue("StunOnHitTime", index);
+			i_frostOnHitTime = row.GetClampedIntegerValue("FrostOnHitTime", index);
+			i_frostOnHitPercent = row.GetClampedIntegerValue("FrostOnHitPercent", index);
+			i_jumpHeightPercentage = row.GetClampedIntegerValue("JumpHeightPercentage", index);
+			i_dieDamage = 100 * row.GetClampedIntegerValue("DieDamage", index);
+			i_boostDamagePercentage = row.GetClampedIntegerValue("BoostDamagePercentage", index);
+			i_extraDamageFlat = 100 * row.GetClampedIntegerValue("ExtraDamageFlat", index);
+			i_extraDamagePercentageAgainstTarget = row.GetClampedIntegerValue("ExtraDamagePercentageAgainstTarget", index);
+			i_speedBoost = (row.GetClampedIntegerValue("SpeedBoost", index) << 9) / 100;
 			m_extraDamageTarget = LogicDataTables.GetBuildingClassByName(row.GetClampedValue("ExtraDamageTarget", index), data);
-			m_healthOverride = 100 * row.GetClampedIntegerValue("HealthOverride", index);
-			m_percentHealthIncrease = row.GetClampedIntegerValue("PercentHealthIncrease", index);
+			i_healthOverride = 100 * row.GetClampedIntegerValue("HealthOverride", index);
+			i_percentHealthIncrease = row.GetClampedIntegerValue("PercentHealthIncrease", index);
 			m_attackEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("AttackEffect", index), data);
 			m_hitEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("HitEffect", index), data);
 			m_abilityEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("AbilityEffect", index), data);
@@ -255,26 +255,26 @@ namespace Supercell.Magic.Logic.Data
 			m_preDeactivationDelayEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("PreDeactivationDelayEffect", index), data);
 			m_activationCriteriaProgressEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("ActivationCriteriaProgressEffect", index), data);
 			m_auraSpell = LogicDataTables.GetSpellByName(row.GetClampedValue("AuraSpell", index), data);
-			m_auraSpellLevel = LogicMath.Max(row.GetClampedIntegerValue("AuraSpellLevel", index), 1) - 1;
+			i_auraSpellLevel = LogicMath.Max(row.GetClampedIntegerValue("AuraSpellLevel", index), 1) - 1;
 			m_selfSpell = LogicDataTables.GetSpellByName(row.GetClampedValue("SelfSpell", index), data);
 
 			if (m_selfSpell != null)
 			{
-				m_selfSpellLevel = row.GetClampedIntegerValue("SelfSpellLevel", index) - 1;
+				i_selfSpellLevel = row.GetClampedIntegerValue("SelfSpellLevel", index) - 1;
 			}
 
-			m_increasingDamage = row.GetClampedBooleanValue("IncreasingDamage", index);
-			m_projectileBounces = row.GetClampedIntegerValue("ProjectileBounces", index);
-			m_chainShootingDistance = row.GetClampedIntegerValue("ChainShootingDistance", index);
-			m_chainAttackFrostOrStunEnabled = row.GetClampedBooleanValue("ChainAttackFrostOrStunEnabled", index);
-			m_chainAttackDistance = (row.GetClampedIntegerValue("ChainAttackDistance", index) << 9) / 100;
-			m_chainAttackDepth = row.GetClampedIntegerValue("ChainAttackDepth", index);
-			m_chainAttackFactor = row.GetClampedIntegerValue("ChainAttackFactor", index);
-			m_chainAttackDelay = row.GetClampedIntegerValue("ChainAttackDelay", index);
-			m_chainAttackDamageReductionPercent = row.GetClampedIntegerValue("ChainAttackDamageReductionPercent", index);
+			b_increasingDamage = row.GetClampedBooleanValue("IncreasingDamage", index);
+			i_projectileBounces = row.GetClampedIntegerValue("ProjectileBounces", index);
+			i_chainShootingDistance = row.GetClampedIntegerValue("ChainShootingDistance", index);
+			b_chainAttackFrostOrStunEnabled = row.GetClampedBooleanValue("ChainAttackFrostOrStunEnabled", index);
+			i_chainAttackDistance = (row.GetClampedIntegerValue("ChainAttackDistance", index) << 9) / 100;
+			i_chainAttackDepth = row.GetClampedIntegerValue("ChainAttackDepth", index);
+			i_chainAttackFactor = row.GetClampedIntegerValue("ChainAttackFactor", index);
+			i_chainAttackDelay = row.GetClampedIntegerValue("ChainAttackDelay", index);
+			i_chainAttackDamageReductionPercent = row.GetClampedIntegerValue("ChainAttackDamageReductionPercent", index);
 			m_chainAttackEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("ChainAttackEffect", index), data);
 			m_preAttackEffect = LogicDataTables.GetEffectByName(row.GetClampedValue("PreAttackEffect", index), data);
-			m_fightWithGroups = row.GetClampedBooleanValue("FightWithGroups", index);
+			b_fightWithGroups = row.GetClampedBooleanValue("FightWithGroups", index);
 
 			string projectile = row.GetClampedValue("Projectile", index);
 
@@ -284,39 +284,39 @@ namespace Supercell.Magic.Logic.Data
 			}
 
 			m_projectileOnActivation = LogicDataTables.GetProjectileByName(row.GetClampedValue("ProjectileOnActivation", index), data);
-			m_projectileOnActivationDirection = row.GetClampedIntegerValue("ProjectileOnActivationDirection", index);
-			m_projectileOnActivationCopyTarget = row.GetClampedBooleanValue("ProjectileOnActivationCopyTarget", index);
-			m_penetratingExtraRange = row.GetClampedIntegerValue("PenetratingExtraRange", index);
-			m_penetratingRadius = (row.GetClampedIntegerValue("PenetratingRadius", index) << 9) / 100;
+			i_projectileOnActivationDirection = row.GetClampedIntegerValue("ProjectileOnActivationDirection", index);
+			b_projectileOnActivationCopyTarget = row.GetClampedBooleanValue("ProjectileOnActivationCopyTarget", index);
+			i_penetratingExtraRange = row.GetClampedIntegerValue("PenetratingExtraRange", index);
+			i_penetratingRadius = (row.GetClampedIntegerValue("PenetratingRadius", index) << 9) / 100;
 			m_giveAbilityToCharacter = LogicDataTables.GetCharacterByName(row.GetClampedValue("GiveAbilityToCharacter", index), data);
-			m_giveAbilityToMaster = row.GetClampedBooleanValue("GiveAbilityToMaster", index);
+			b_giveAbilityToMaster = row.GetClampedBooleanValue("GiveAbilityToMaster", index);
 			m_givenAbility = LogicDataTables.GetSpecialAbilityByName(row.GetClampedValue("GivenAbility", index), data);
-			m_givenAbilityLevel = LogicMath.Max(row.GetClampedIntegerValue("GivenAbilityLevel", index), 1) - 1;
-			m_givenAbilityTargetsOwner = row.GetClampedBooleanValue("GivenAbilityTargetsOwner", index);
-			m_airTargets = row.GetClampedBooleanValue("AirTargets", index);
-			m_groundTargets = row.GetClampedBooleanValue("GroundTargets", index);
-			m_multiTargets = row.GetClampedBooleanValue("MultiTargets", index);
-			m_numMultiTargets = m_multiTargets ? LogicMath.Max(row.GetClampedIntegerValue("NumMultiTargets", index), 1) : 1;
-			m_isJumper = row.GetClampedBooleanValue("IsJumper", index);
-			m_smoothJump = row.GetClampedBooleanValue("SmoothJump", index);
-			m_ignoreObstacles = row.GetClampedBooleanValue("IgnoreObstacles", index);
-			m_reflectsDamage = row.GetClampedBooleanValue("ReflectsDamage", index);
-			m_shieldProtectionPercent = row.GetClampedIntegerValue("ShieldProtectionPercent", index);
-			m_trapShieldProtectionPercent = row.GetClampedIntegerValue("TrapShieldProtectionPercent", index);
-			m_isInvisible = row.GetClampedBooleanValue("IsInvisible", index);
-			m_healOnActivation = row.GetClampedIntegerValue("HealOnActivation", index);
-			m_dontHealDuringPreactivateDelay = row.GetClampedBooleanValue("DontHealDuringPreactivateDelay", index);
+			i_givenAbilityLevel = LogicMath.Max(row.GetClampedIntegerValue("GivenAbilityLevel", index), 1) - 1;
+			b_givenAbilityTargetsOwner = row.GetClampedBooleanValue("GivenAbilityTargetsOwner", index);
+			b_airTargets = row.GetClampedBooleanValue("AirTargets", index);
+			b_groundTargets = row.GetClampedBooleanValue("GroundTargets", index);
+			b_multiTargets = row.GetClampedBooleanValue("MultiTargets", index);
+			i_numMultiTargets = b_multiTargets ? LogicMath.Max(row.GetClampedIntegerValue("NumMultiTargets", index), 1) : 1;
+			b_isJumper = row.GetClampedBooleanValue("IsJumper", index);
+			b_smoothJump = row.GetClampedBooleanValue("SmoothJump", index);
+			b_ignoreObstacles = row.GetClampedBooleanValue("IgnoreObstacles", index);
+			b_reflectsDamage = row.GetClampedBooleanValue("ReflectsDamage", index);
+			i_shieldProtectionPercent = row.GetClampedIntegerValue("ShieldProtectionPercent", index);
+			i_trapShieldProtectionPercent = row.GetClampedIntegerValue("TrapShieldProtectionPercent", index);
+			b_isInvisible = row.GetClampedBooleanValue("IsInvisible", index);
+			i_healOnActivation = row.GetClampedIntegerValue("HealOnActivation", index);
+			b_dontHealDuringPreactivateDelay = row.GetClampedBooleanValue("DontHealDuringPreactivateDelay", index);
 			m_spawnedTroop = LogicDataTables.GetCharacterOrHeroByName(row.GetClampedValue("SpawnedTroop", index), data);
-			m_troopCount = row.GetClampedIntegerValue("TroopCount", index);
-			m_troopLevel = LogicMath.Max(row.GetClampedIntegerValue("TroopLevel", index), 1) - 1;
-			m_spawnDelayBetweenHitsMS = row.GetClampedIntegerValue("SpawnDelayBetweenHitsMS", index);
-			m_spawnnedTroopsPerHit = row.GetClampedIntegerValue("SpawnnedTroopsPerHit", index);
-			m_copySpawnnedTroopLevelFromAvatar = row.GetClampedBooleanValue("CopySpawnnedTroopLevelFromAvatar", index);
-			m_giveAbilityToSpawnedTroop = row.GetClampedBooleanValue("GiveAbilityToSpawnedTroop", index);
-			m_spawnnedTroopsChancePercentage = row.GetClampedIntegerValue("SpawnnedTroopsChancePercentage", index);
-			m_spawnnedTroopsPerDamage = row.GetClampedIntegerValue("SpawnnedTroopsPerDamage", index);
+			i_troopCount = row.GetClampedIntegerValue("TroopCount", index);
+			i_troopLevel = LogicMath.Max(row.GetClampedIntegerValue("TroopLevel", index), 1) - 1;
+			i_spawnDelayBetweenHitsMS = row.GetClampedIntegerValue("SpawnDelayBetweenHitsMS", index);
+			i_spawnnedTroopsPerHit = row.GetClampedIntegerValue("SpawnnedTroopsPerHit", index);
+			b_copySpawnnedTroopLevelFromAvatar = row.GetClampedBooleanValue("CopySpawnnedTroopLevelFromAvatar", index);
+			b_giveAbilityToSpawnedTroop = row.GetClampedBooleanValue("GiveAbilityToSpawnedTroop", index);
+			i_spawnnedTroopsChancePercentage = row.GetClampedIntegerValue("SpawnnedTroopsChancePercentage", index);
+			i_spawnnedTroopsPerDamage = row.GetClampedIntegerValue("SpawnnedTroopsPerDamage", index);
 
-			m_spawnPattern = row.GetClampedValue("SpawnPattern", index).ToUpperInvariant() switch
+			i_spawnPattern = row.GetClampedValue("SpawnPattern", index).ToUpperInvariant() switch
 			{
 				"CIRCLE" => 1,
 				"SEMICIRCLEBEHIND" => 2,
@@ -325,16 +325,16 @@ namespace Supercell.Magic.Logic.Data
 				_ => 0
 			};
 
-			m_retargetAfterHit = row.GetClampedBooleanValue("RetargetAfterHit", index);
-			m_burstCount = row.GetClampedIntegerValue("BurstCount", index);
-			m_burstDelay = row.GetClampedIntegerValue("BurstDelay", index);
-			m_selfDamagePerHit = 100 * row.GetClampedIntegerValue("SelfDamagePerHit", index);
-			m_regeneration = 100 * row.GetClampedIntegerValue("Regeneration", index);
-			m_regenerationTimeBetweenHitsMS = LogicMath.Max(row.GetClampedIntegerValue("RegenerationTimeBetweenHitsMS", index), 1);
-			m_extraDamageTaken = 100 * row.GetClampedIntegerValue("ExtraDamageTaken", index);
-			m_lootIncreasePercentage = row.GetClampedIntegerValue("LootIncreasePercentage", index);
-			m_turnSpeed = row.GetClampedIntegerValue("TurnSpeed", index);
-			m_fixedTargeting = row.GetClampedBooleanValue("FixedTargeting", index);
+			b_retargetAfterHit = row.GetClampedBooleanValue("RetargetAfterHit", index);
+			i_burstCount = row.GetClampedIntegerValue("BurstCount", index);
+			i_burstDelay = row.GetClampedIntegerValue("BurstDelay", index);
+			i_selfDamagePerHit = 100 * row.GetClampedIntegerValue("SelfDamagePerHit", index);
+			i_regeneration = 100 * row.GetClampedIntegerValue("Regeneration", index);
+			i_regenerationTimeBetweenHitsMS = LogicMath.Max(row.GetClampedIntegerValue("RegenerationTimeBetweenHitsMS", index), 1);
+			i_extraDamageTaken = 100 * row.GetClampedIntegerValue("ExtraDamageTaken", index);
+			i_lootIncreasePercentage = row.GetClampedIntegerValue("LootIncreasePercentage", index);
+			i_turnSpeed = row.GetClampedIntegerValue("TurnSpeed", index);
+			b_fixedTargeting = row.GetClampedBooleanValue("FixedTargeting", index);
 		}
 
 		public bool HasProperty(int property)
@@ -348,10 +348,10 @@ namespace Supercell.Magic.Logic.Data
 			int targets = 0;
 			int count = 1;
 
-			for (int i = 0; i < m_chainAttackDepth; i++)
+			for (int i = 0; i < i_chainAttackDepth; i++)
 			{
 				targets += count;
-				count *= m_chainAttackFactor;
+				count *= i_chainAttackFactor;
 			}
 
 			return targets;
@@ -360,47 +360,47 @@ namespace Supercell.Magic.Logic.Data
 		// 0x100A7E2F0 prefers fixed damage to a converted DPS value.
 		public int GetDPS()
 		{
-			int damage = m_damage > 0 ? m_damage : m_singleHitDamage;
-			return LogicGamePlayUtil.SingleHitToDPS(m_numMultiTargets * damage, m_attackSpeed);
+			int damage = i_damage > 0 ? i_damage : i_singleHitDamage;
+			return LogicGamePlayUtil.SingleHitToDPS(i_numMultiTargets * damage, i_attackSpeed);
 		}
 
 		public bool IsConsideredAttackingAbility()
 		{
-			return m_damage > 0 ||
-				   m_singleHitDamage > 0 ||
-				   m_extraDamageFlat > 0 ||
-				   m_dieDamage > 0 ||
-				   m_increasingDamage ||
-				   m_reflectsDamage ||
-				   m_givenAbility != null && m_givenAbility.IsConsideredAttackingAbility(m_givenAbilityLevel) ||
-				   m_auraSpell != null && m_auraSpell.IsConsideredAttackingSpell(m_auraSpellLevel, true) ||
-				   m_selfSpell != null && m_selfSpell.IsConsideredAttackingSpell(m_selfSpellLevel, true) ||
+			return i_damage > 0 ||
+				   i_singleHitDamage > 0 ||
+				   i_extraDamageFlat > 0 ||
+				   i_dieDamage > 0 ||
+				   b_increasingDamage ||
+				   b_reflectsDamage ||
+				   m_givenAbility != null && m_givenAbility.IsConsideredAttackingAbility(i_givenAbilityLevel) ||
+				   m_auraSpell != null && m_auraSpell.IsConsideredAttackingSpell(i_auraSpellLevel, true) ||
+				   m_selfSpell != null && m_selfSpell.IsConsideredAttackingSpell(i_selfSpellLevel, true) ||
 				   m_spawnedTroop != null;
 		}
 
 		public string GetExportName()
 		{
-			return m_exportName;
+			return s_exportName;
 		}
 
 		public string GetOverrideExportName()
 		{
-			return m_overrideExportName;
+			return s_overrideExportName;
 		}
 
 		public string GetOverrideExportNameBase()
 		{
-			return m_overrideExportNameBase;
+			return s_overrideExportNameBase;
 		}
 
 		public string GetOverrideTID()
 		{
-			return m_overrideTID;
+			return s_overrideTID;
 		}
 
 		public string GetOverrideInfoTID()
 		{
-			return m_overrideInfoTID;
+			return s_overrideInfoTID;
 		}
 
 		public LogicArrayList<int> GetOverrideStatBars()
@@ -415,33 +415,33 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetAttackRange()
 		{
-			return m_attackRange;
+			return i_attackRange;
 		}
 
 		public int GetMinAttackRange()
 		{
-			return m_minAttackRange;
+			return i_minAttackRange;
 		}
 
 		public int GetAttackSpeed()
 		{
-			return m_attackSpeed;
+			return i_attackSpeed;
 		}
 
 		/// <summary>The damage of one hit that comes from the damage per second.</summary>
 		public int GetSingleHitDamage()
 		{
-			return m_singleHitDamage;
+			return i_singleHitDamage;
 		}
 
 		public int GetDamage()
 		{
-			return m_damage;
+			return i_damage;
 		}
 
 		public int GetDamageRadius()
 		{
-			return m_damageRadius;
+			return i_damageRadius;
 		}
 
 		public LogicBuildingClassData GetPreferedTargetBuildingClass()
@@ -456,62 +456,62 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetPushback()
 		{
-			return m_pushback;
+			return i_pushback;
 		}
 
 		public int GetCoolDownOverride()
 		{
-			return m_coolDownOverride;
+			return i_coolDownOverride;
 		}
 
 		public int GetSpeed()
 		{
-			return m_speed;
+			return i_speed;
 		}
 
 		public int GetStunOnHitTime()
 		{
-			return m_stunOnHitTime;
+			return i_stunOnHitTime;
 		}
 
 		public int GetFrostOnHitTime()
 		{
-			return m_frostOnHitTime;
+			return i_frostOnHitTime;
 		}
 
 		public int GetFrostOnHitPercent()
 		{
-			return m_frostOnHitPercent;
+			return i_frostOnHitPercent;
 		}
 
 		public int GetJumpHeightPercentage()
 		{
-			return m_jumpHeightPercentage;
+			return i_jumpHeightPercentage;
 		}
 
 		public int GetDieDamage()
 		{
-			return m_dieDamage;
+			return i_dieDamage;
 		}
 
 		public int GetBoostDamagePercentage()
 		{
-			return m_boostDamagePercentage;
+			return i_boostDamagePercentage;
 		}
 
 		public int GetExtraDamageFlat()
 		{
-			return m_extraDamageFlat;
+			return i_extraDamageFlat;
 		}
 
 		public int GetExtraDamagePercentageAgainstTarget()
 		{
-			return m_extraDamagePercentageAgainstTarget;
+			return i_extraDamagePercentageAgainstTarget;
 		}
 
 		public int GetSpeedBoost()
 		{
-			return m_speedBoost;
+			return i_speedBoost;
 		}
 
 		public LogicBuildingClassData GetExtraDamageTarget()
@@ -522,12 +522,12 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The hitpoints that the owner gets instead of its own, times 100. Zero when it keeps them.</summary>
 		public int GetHealthOverride()
 		{
-			return m_healthOverride;
+			return i_healthOverride;
 		}
 
 		public int GetPercentHealthIncrease()
 		{
-			return m_percentHealthIncrease;
+			return i_percentHealthIncrease;
 		}
 
 		public LogicEffectData GetAttackEffect()
@@ -572,7 +572,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetAuraSpellLevel()
 		{
-			return m_auraSpellLevel;
+			return i_auraSpellLevel;
 		}
 
 		public LogicSpellData GetSelfSpell()
@@ -582,52 +582,52 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetSelfSpellLevel()
 		{
-			return m_selfSpellLevel;
+			return i_selfSpellLevel;
 		}
 
 		public bool GetIncreasingDamage()
 		{
-			return m_increasingDamage;
+			return b_increasingDamage;
 		}
 
 		public int GetProjectileBounces()
 		{
-			return m_projectileBounces;
+			return i_projectileBounces;
 		}
 
 		public int GetChainShootingDistance()
 		{
-			return m_chainShootingDistance;
+			return i_chainShootingDistance;
 		}
 
 		public bool IsChainAttackFrostOrStunEnabled()
 		{
-			return m_chainAttackFrostOrStunEnabled;
+			return b_chainAttackFrostOrStunEnabled;
 		}
 
 		public int GetChainAttackDistance()
 		{
-			return m_chainAttackDistance;
+			return i_chainAttackDistance;
 		}
 
 		public int GetChainAttackDepth()
 		{
-			return m_chainAttackDepth;
+			return i_chainAttackDepth;
 		}
 
 		public int GetChainAttackFactor()
 		{
-			return m_chainAttackFactor;
+			return i_chainAttackFactor;
 		}
 
 		public int GetChainAttackDelay()
 		{
-			return m_chainAttackDelay;
+			return i_chainAttackDelay;
 		}
 
 		public int GetChainAttackDamageReductionPercent()
 		{
-			return m_chainAttackDamageReductionPercent;
+			return i_chainAttackDamageReductionPercent;
 		}
 
 		public LogicEffectData GetChainAttackEffect()
@@ -642,7 +642,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetFightWithGroups()
 		{
-			return m_fightWithGroups;
+			return b_fightWithGroups;
 		}
 
 		public LogicProjectileData GetProjectile()
@@ -657,22 +657,22 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetProjectileOnActivationDirection()
 		{
-			return m_projectileOnActivationDirection;
+			return i_projectileOnActivationDirection;
 		}
 
 		public bool GetProjectileOnActivationCopyTarget()
 		{
-			return m_projectileOnActivationCopyTarget;
+			return b_projectileOnActivationCopyTarget;
 		}
 
 		public int GetPenetratingExtraRange()
 		{
-			return m_penetratingExtraRange;
+			return i_penetratingExtraRange;
 		}
 
 		public int GetPenetratingRadius()
 		{
-			return m_penetratingRadius;
+			return i_penetratingRadius;
 		}
 
 		public LogicCharacterData GetGiveAbilityToCharacter()
@@ -682,7 +682,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetGiveAbilityToMaster()
 		{
-			return m_giveAbilityToMaster;
+			return b_giveAbilityToMaster;
 		}
 
 		public LogicSpecialAbilityData GetGivenAbility()
@@ -692,77 +692,77 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetGivenAbilityLevel()
 		{
-			return m_givenAbilityLevel;
+			return i_givenAbilityLevel;
 		}
 
 		public bool GetGivenAbilityTargetsOwner()
 		{
-			return m_givenAbilityTargetsOwner;
+			return b_givenAbilityTargetsOwner;
 		}
 
 		public bool GetAirTargets()
 		{
-			return m_airTargets;
+			return b_airTargets;
 		}
 
 		public bool GetGroundTargets()
 		{
-			return m_groundTargets;
+			return b_groundTargets;
 		}
 
 		public bool GetMultiTargets()
 		{
-			return m_multiTargets;
+			return b_multiTargets;
 		}
 
 		public int GetNumMultiTargets()
 		{
-			return m_numMultiTargets;
+			return i_numMultiTargets;
 		}
 
 		public bool IsJumper()
 		{
-			return m_isJumper;
+			return b_isJumper;
 		}
 
 		public bool GetSmoothJump()
 		{
-			return m_smoothJump;
+			return b_smoothJump;
 		}
 
 		public bool GetIgnoreObstacles()
 		{
-			return m_ignoreObstacles;
+			return b_ignoreObstacles;
 		}
 
 		public bool GetReflectsDamage()
 		{
-			return m_reflectsDamage;
+			return b_reflectsDamage;
 		}
 
 		public int GetShieldProtectionPercent()
 		{
-			return m_shieldProtectionPercent;
+			return i_shieldProtectionPercent;
 		}
 
 		public int GetTrapShieldProtectionPercent()
 		{
-			return m_trapShieldProtectionPercent;
+			return i_trapShieldProtectionPercent;
 		}
 
 		public bool IsInvisible()
 		{
-			return m_isInvisible;
+			return b_isInvisible;
 		}
 
 		public int GetHealOnActivation()
 		{
-			return m_healOnActivation;
+			return i_healOnActivation;
 		}
 
 		public bool GetDontHealDuringPreactivateDelay()
 		{
-			return m_dontHealDuringPreactivateDelay;
+			return b_dontHealDuringPreactivateDelay;
 		}
 
 		public LogicCharacterData GetSpawnedTroop()
@@ -772,98 +772,98 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetTroopCount()
 		{
-			return m_troopCount;
+			return i_troopCount;
 		}
 
 		public int GetTroopLevel()
 		{
-			return m_troopLevel;
+			return i_troopLevel;
 		}
 
 		public int GetSpawnDelayBetweenHitsMS()
 		{
-			return m_spawnDelayBetweenHitsMS;
+			return i_spawnDelayBetweenHitsMS;
 		}
 
 		public int GetSpawnnedTroopsPerHit()
 		{
-			return m_spawnnedTroopsPerHit;
+			return i_spawnnedTroopsPerHit;
 		}
 
 		public bool GetCopySpawnnedTroopLevelFromAvatar()
 		{
-			return m_copySpawnnedTroopLevelFromAvatar;
+			return b_copySpawnnedTroopLevelFromAvatar;
 		}
 
 		public bool GetGiveAbilityToSpawnedTroop()
 		{
-			return m_giveAbilityToSpawnedTroop;
+			return b_giveAbilityToSpawnedTroop;
 		}
 
 		public int GetSpawnnedTroopsChancePercentage()
 		{
-			return m_spawnnedTroopsChancePercentage;
+			return i_spawnnedTroopsChancePercentage;
 		}
 
 		public int GetSpawnnedTroopsPerDamage()
 		{
-			return m_spawnnedTroopsPerDamage;
+			return i_spawnnedTroopsPerDamage;
 		}
 
 		/// <summary>0 like other spawns, 1 circle, 2 half circle behind, 3 half circle in front, 4 in front.</summary>
 		public int GetSpawnPattern()
 		{
-			return m_spawnPattern;
+			return i_spawnPattern;
 		}
 
 		public bool GetRetargetAfterHit()
 		{
-			return m_retargetAfterHit;
+			return b_retargetAfterHit;
 		}
 
 		public int GetBurstCount()
 		{
-			return m_burstCount;
+			return i_burstCount;
 		}
 
 		public int GetBurstDelay()
 		{
-			return m_burstDelay;
+			return i_burstDelay;
 		}
 
 		public int GetSelfDamagePerHit()
 		{
-			return m_selfDamagePerHit;
+			return i_selfDamagePerHit;
 		}
 
 		public int GetRegeneration()
 		{
-			return m_regeneration;
+			return i_regeneration;
 		}
 
 		public int GetRegenerationTimeBetweenHitsMS()
 		{
-			return m_regenerationTimeBetweenHitsMS;
+			return i_regenerationTimeBetweenHitsMS;
 		}
 
 		public int GetExtraDamageTaken()
 		{
-			return m_extraDamageTaken;
+			return i_extraDamageTaken;
 		}
 
 		public int GetLootIncreasePercentage()
 		{
-			return m_lootIncreasePercentage;
+			return i_lootIncreasePercentage;
 		}
 
 		public int GetTurnSpeed()
 		{
-			return m_turnSpeed;
+			return i_turnSpeed;
 		}
 
 		public bool GetFixedTargeting()
 		{
-			return m_fixedTargeting;
+			return b_fixedTargeting;
 		}
 	}
 }

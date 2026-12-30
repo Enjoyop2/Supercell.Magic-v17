@@ -6,8 +6,8 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 20911;
 
-		private int m_value144;
-		private int m_value148;
+		private int i_value144;
+		private int i_value148;
 
 		public ReportUserStatusMessage() : this(0)
 		{
@@ -23,16 +23,16 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Decode();
 
-			m_value144 = m_stream.ReadInt();
-			m_value148 = m_stream.ReadInt();
+			i_value144 = m_stream.ReadInt();
+			i_value148 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_value144);
-			m_stream.WriteInt(m_value148);
+			m_stream.WriteInt(i_value144);
+			m_stream.WriteInt(i_value148);
 		}
 
 		public override short GetMessageType()
@@ -49,8 +49,8 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Destruct();
 
-			m_value144 = 0;
-			m_value148 = 0;
+			i_value144 = 0;
+			i_value148 = 0;
 		}
 	}
 }

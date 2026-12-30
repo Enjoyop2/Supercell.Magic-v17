@@ -11,14 +11,14 @@ namespace Supercell.Magic.Logic.Data
 		public const int HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO = 1;
 		public const int HERO_DEATH_ABILITY_TYPE_SWITCH_HERO = 2;
 
-		private int m_leashLength;
-		private int m_heroDeathAbilityType;
-		private int[] m_heroDeathAbilityLevel;
+		private int i_leashLength;
+		private int i_heroDeathAbilityType;
+		private int[] ai_heroDeathAbilityLevel;
 		private LogicSpellData m_heroDeathAbilitySpellData;
-		private bool m_carriesMaster;
-		private bool m_recallWithMaster;
-		private string m_value1184;
-		private string m_value1200;
+		private bool b_carriesMaster;
+		private bool b_recallWithMaster;
+		private string s_value1184;
+		private string s_value1200;
 
 		public LogicPetData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -29,35 +29,35 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_leashLength = (GetIntegerValue("LeashLength", 0) << 9) / 100;
-			m_carriesMaster = GetBooleanValue("CarriesMaster", 0);
-			m_recallWithMaster = GetBooleanValue("RecallWithMaster", 0);
-			m_heroDeathAbilityLevel = new int[GetUpgradeLevelCount()];
+			i_leashLength = (GetIntegerValue("LeashLength", 0) << 9) / 100;
+			b_carriesMaster = GetBooleanValue("CarriesMaster", 0);
+			b_recallWithMaster = GetBooleanValue("RecallWithMaster", 0);
+			ai_heroDeathAbilityLevel = new int[GetUpgradeLevelCount()];
 
-			for (int i = 0; i < m_heroDeathAbilityLevel.Length; i++)
+			for (int i = 0; i < ai_heroDeathAbilityLevel.Length; i++)
 			{
-				m_heroDeathAbilityLevel[i] = GetClampedIntegerValue("HeroDeathAbilityLevel", i);
+				ai_heroDeathAbilityLevel[i] = GetClampedIntegerValue("HeroDeathAbilityLevel", i);
 			}
 
 			string heroDeathAbilityType = GetValue("HeroDeathAbilityType", 0);
 
 			if (string.Equals(heroDeathAbilityType, "BoostSelf", StringComparison.InvariantCultureIgnoreCase))
 			{
-				m_heroDeathAbilityType = LogicPetData.HERO_DEATH_ABILITY_TYPE_BOOST_SELF;
+				i_heroDeathAbilityType = LogicPetData.HERO_DEATH_ABILITY_TYPE_BOOST_SELF;
 			}
 			else if (string.Equals(heroDeathAbilityType, "ResurrectHero", StringComparison.InvariantCultureIgnoreCase))
 			{
-				m_heroDeathAbilityType = LogicPetData.HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO;
+				i_heroDeathAbilityType = LogicPetData.HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO;
 			}
 			else
 			{
-				m_heroDeathAbilityType = string.Equals(heroDeathAbilityType, "SwitchHero", StringComparison.InvariantCultureIgnoreCase)
+				i_heroDeathAbilityType = string.Equals(heroDeathAbilityType, "SwitchHero", StringComparison.InvariantCultureIgnoreCase)
 					? LogicPetData.HERO_DEATH_ABILITY_TYPE_SWITCH_HERO
 					: -1;
 			}
 
-			if (m_heroDeathAbilityType == LogicPetData.HERO_DEATH_ABILITY_TYPE_BOOST_SELF ||
-				m_heroDeathAbilityType == LogicPetData.HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO)
+			if (i_heroDeathAbilityType == LogicPetData.HERO_DEATH_ABILITY_TYPE_BOOST_SELF ||
+				i_heroDeathAbilityType == LogicPetData.HERO_DEATH_ABILITY_TYPE_RESURRECT_HERO)
 			{
 				string heroDeathAbilitySpell = GetValue("HeroDeathAbilitySpell", 0);
 				Debugger.DoAssert(heroDeathAbilitySpell.Length > 0, "Hero death ability requires spell attribute");
@@ -66,8 +66,8 @@ namespace Supercell.Magic.Logic.Data
 				Debugger.DoAssert(m_heroDeathAbilitySpellData != null, string.Format("{0} is not valid spell", heroDeathAbilitySpell));
 			}
 
-			m_value1184 = GetValue("ArmyTrainingPictureSWF", 0);
-			m_value1200 = GetValue("ArmyTrainingPicture", 0);
+			s_value1184 = GetValue("ArmyTrainingPictureSWF", 0);
+			s_value1200 = GetValue("ArmyTrainingPicture", 0);
 			ParseStatBars();
 		}
 
@@ -94,17 +94,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLeashLength()
 		{
-			return m_leashLength;
+			return i_leashLength;
 		}
 
 		public int GetHeroDeathAbilityType()
 		{
-			return m_heroDeathAbilityType;
+			return i_heroDeathAbilityType;
 		}
 
 		public int GetHeroDeathAbilityLevel(int upgLevel)
 		{
-			return m_heroDeathAbilityLevel[upgLevel];
+			return ai_heroDeathAbilityLevel[upgLevel];
 		}
 
 		public LogicSpellData GetHeroDeathAbilitySpell()
@@ -114,12 +114,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetCarriesMaster()
 		{
-			return m_carriesMaster;
+			return b_carriesMaster;
 		}
 
 		public bool GetRecallWithMaster()
 		{
-			return m_recallWithMaster;
+			return b_recallWithMaster;
 		}
 
 		public override int GetCombatItemType()

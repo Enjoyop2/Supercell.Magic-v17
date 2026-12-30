@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSeenProgressTrackEventScoreCommand : LogicCommand
 	{
-		private int m_score;
+		private int i_score;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_score = stream.ReadVInt();
+			i_score = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_score);
+			encoder.WriteVInt(i_score);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -29,12 +29,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_score < progressTrackEventManager.GetLastSeenScore() || m_score > progressTrackEventManager.GetScore())
+			if (i_score < progressTrackEventManager.GetLastSeenScore() || i_score > progressTrackEventManager.GetScore())
 			{
 				return -2;
 			}
 
-			progressTrackEventManager.SetLastSeenScore(m_score);
+			progressTrackEventManager.SetLastSeenScore(i_score);
 			return 0;
 		}
 

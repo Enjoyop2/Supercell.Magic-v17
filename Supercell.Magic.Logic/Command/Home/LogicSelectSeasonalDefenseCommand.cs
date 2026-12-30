@@ -10,31 +10,31 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a layout another one of the defenses of the season.</summary>
 	public sealed class LogicSelectSeasonalDefenseCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_layout;
-		private bool m_draftMode;
-		private bool m_value21;
+		private int i_gameObjectId;
+		private int i_layout;
+		private bool b_draftMode;
+		private bool b_value21;
 		private LogicSpecialAbilityData m_archetype;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicSelectSeasonalDefenseCommand::decode (0x1008D811C)
 			base.Decode(stream);
-			m_draftMode = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
+			b_draftMode = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
 			m_archetype = (LogicSpecialAbilityData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.SPECIAL_ABILITY);
-			m_layout = stream.ReadVInt();
-			m_value21 = stream.ReadBoolean();
+			i_layout = stream.ReadVInt();
+			b_value21 = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_draftMode);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteBoolean(b_draftMode);
+			encoder.WriteVInt(i_gameObjectId);
 			ByteStreamHelper.WriteDataReference(encoder, m_archetype);
-			encoder.WriteVInt(m_layout);
-			encoder.WriteBoolean(m_value21);
+			encoder.WriteVInt(i_layout);
+			encoder.WriteBoolean(b_value21);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -50,12 +50,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSelectSeasonalDefenseCommand::execute (0x1008D7FC8)
-			if (m_layout < 0 || m_layout >= LogicLevel.LAYOUT_COUNT)
+			if (i_layout < 0 || i_layout >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -2;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			seasonalDefenseComponent.SetArchetype(m_archetype, m_layout, m_draftMode);
+			seasonalDefenseComponent.SetArchetype(m_archetype, i_layout, b_draftMode);
 			return 0;
 		}
 	}

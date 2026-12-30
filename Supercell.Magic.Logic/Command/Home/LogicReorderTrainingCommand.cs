@@ -7,24 +7,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicReorderTrainingCommand : LogicCommand
 	{
-		private int m_productionType;
-		private int m_slotIdx;
-		private int m_dragIdx;
+		private int i_productionType;
+		private int i_slotIdx;
+		private int i_dragIdx;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_productionType = stream.ReadInt();
-			m_slotIdx = stream.ReadInt();
-			m_dragIdx = stream.ReadInt();
+			i_productionType = stream.ReadInt();
+			i_slotIdx = stream.ReadInt();
+			i_dragIdx = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_productionType);
-			encoder.WriteInt(m_slotIdx);
-			encoder.WriteInt(m_dragIdx);
+			encoder.WriteInt(i_productionType);
+			encoder.WriteInt(i_slotIdx);
+			encoder.WriteInt(i_dragIdx);
 
 			base.Encode(encoder);
 		}
@@ -42,34 +42,34 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -51;
 			}
 
-			LogicUnitProduction unitProduction = level.GetGameObjectManager().GetUnitProduction(m_productionType);
+			LogicUnitProduction unitProduction = level.GetGameObjectManager().GetUnitProduction(i_productionType);
 
 			if (unitProduction == null)
 			{
 				return -6;
 			}
 
-			if (m_slotIdx >= unitProduction.GetSlotCount())
+			if (i_slotIdx >= unitProduction.GetSlotCount())
 			{
 				return -1;
 			}
 
-			if (m_dragIdx > unitProduction.GetSlotCount())
+			if (i_dragIdx > unitProduction.GetSlotCount())
 			{
 				return -2;
 			}
 
-			if (m_slotIdx < 0)
+			if (i_slotIdx < 0)
 			{
 				return -3;
 			}
 
-			if (m_dragIdx < 0)
+			if (i_dragIdx < 0)
 			{
 				return -4;
 			}
 
-			return unitProduction.DragSlot(m_slotIdx, m_dragIdx) ? 0 : -5;
+			return unitProduction.DragSlot(i_slotIdx, i_dragIdx) ? 0 : -5;
 		}
 	}
 }

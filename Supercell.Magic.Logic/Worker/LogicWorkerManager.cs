@@ -14,14 +14,14 @@ namespace Supercell.Magic.Logic.Worker
 		private LogicArrayList<LogicGameObject> m_workers;
 		private LogicArrayList<LogicGameObject> m_workerTargets;
 		private LogicArrayList<LogicGameObject> m_temporaryWorkerTargets;
-		private int m_freeTemporaryWorkers;
+		private int i_freeTemporaryWorkers;
 
-		private bool m_loadingFinished;
+		private bool b_loadingFinished;
 
 		// The building that waits for the master builder while the home loads.
 		private LogicGameObject m_value56;
 		// Whether the master builder is gearing up a building.
-		private bool m_value77;
+		private bool b_value77;
 
 		public LogicWorkerManager(LogicLevel level)
 		{
@@ -125,14 +125,14 @@ namespace Supercell.Magic.Logic.Worker
 		/// </summary>
 		public void LoadingFinished()
 		{
-			if (m_loadingFinished)
+			if (b_loadingFinished)
 			{
 				return;
 			}
 
 			LogicArrayList<LogicGameObject> loadedTargets = m_workerTargets;
 
-			m_loadingFinished = true;
+			b_loadingFinished = true;
 			m_workerTargets = new LogicArrayList<LogicGameObject>();
 
 			for (int i = 0; i < m_workers.Size(); i++)
@@ -197,7 +197,7 @@ namespace Supercell.Magic.Logic.Worker
 				}
 			}
 
-			if (!m_loadingFinished)
+			if (!b_loadingFinished)
 			{
 				if (gearUp && m_value56 == null)
 				{
@@ -223,13 +223,13 @@ namespace Supercell.Magic.Logic.Worker
 				{
 					Debugger.Warning("LogicWorkerManager::allocateWorker called twice for same target!");
 				}
-				else if (m_freeTemporaryWorkers <= m_temporaryWorkerTargets.Size())
+				else if (i_freeTemporaryWorkers <= m_temporaryWorkerTargets.Size())
 				{
 					Debugger.Warning("no free workers available!");
 				}
 				else
 				{
-					m_freeTemporaryWorkers -= 1;
+					i_freeTemporaryWorkers -= 1;
 					m_temporaryWorkerTargets.Add(gameObject);
 					gameObject.SetTempWorker(true);
 				}
@@ -251,7 +251,7 @@ namespace Supercell.Magic.Logic.Worker
 				}
 				else
 				{
-					m_value77 = true;
+					b_value77 = true;
 					index = lastIndex;
 				}
 			}
@@ -294,9 +294,9 @@ namespace Supercell.Magic.Logic.Worker
 
 			if (index == lastIndex)
 			{
-				m_value77 = false;
+				b_value77 = false;
 			}
-			else if (m_workerTargets[lastIndex] != null && !m_value77 && index < lastIndex)
+			else if (m_workerTargets[lastIndex] != null && !b_value77 && index < lastIndex)
 			{
 				// The other builder takes over, so that the master builder can gear up.
 				m_workerTargets[index] = m_workerTargets[lastIndex];
@@ -596,28 +596,28 @@ namespace Supercell.Magic.Logic.Worker
 
 		public bool HasFreeTemporaryWorker()
 		{
-			return m_freeTemporaryWorkers > 0;
+			return i_freeTemporaryWorkers > 0;
 		}
 
 		public bool AddTemporaryWorker()
 		{
-			if (GetTemporaryWorkersUnlocked() <= m_freeTemporaryWorkers)
+			if (GetTemporaryWorkersUnlocked() <= i_freeTemporaryWorkers)
 			{
 				return false;
 			}
 
-			m_freeTemporaryWorkers += 1;
+			i_freeTemporaryWorkers += 1;
 			return true;
 		}
 
 		public bool RemoveTemporaryWorker()
 		{
-			if (m_freeTemporaryWorkers < 1)
+			if (i_freeTemporaryWorkers < 1)
 			{
 				return false;
 			}
 
-			m_freeTemporaryWorkers -= 1;
+			i_freeTemporaryWorkers -= 1;
 			return true;
 		}
 	}

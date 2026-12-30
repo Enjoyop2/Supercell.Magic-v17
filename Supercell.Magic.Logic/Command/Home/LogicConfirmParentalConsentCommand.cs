@@ -6,20 +6,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A parent agrees that the player may play.</summary>
 	public sealed class LogicConfirmParentalConsentCommand : LogicCommand
 	{
-		private string m_value16;
+		private string s_value16;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value16 = stream.ReadStringReference(900000);
+			s_value16 = stream.ReadStringReference(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteStringReference(m_value16);
+			encoder.WriteStringReference(s_value16);
 		}
 
 		public override LogicCommandType GetCommandType()

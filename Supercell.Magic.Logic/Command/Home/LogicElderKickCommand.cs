@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicElderKickCommand : LogicCommand
 	{
 		private LogicLong m_playerId;
-		private string m_message;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (stream.ReadBoolean())
 			{
-				m_message = stream.ReadString(900000);
+				s_message = stream.ReadString(900000);
 			}
 
 			base.Decode(stream);
@@ -28,10 +28,10 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			encoder.WriteLong(m_playerId);
 
-			if (m_message != null)
+			if (s_message != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteString(m_message);
+				encoder.WriteString(s_message);
 			}
 			else
 			{
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Destruct();
 
 			m_playerId = null;
-			m_message = null;
+			s_message = null;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -68,7 +68,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (allianceRole == LogicAvatarAllianceRole.LEADER || allianceRole == LogicAvatarAllianceRole.CO_LEADER)
 				{
-					level.GetHomeOwnerAvatar().GetChangeListener().KickPlayer(m_playerId, m_message);
+					level.GetHomeOwnerAvatar().GetChangeListener().KickPlayer(m_playerId, s_message);
 					return 0;
 				}
 
@@ -83,7 +83,7 @@ namespace Supercell.Magic.Logic.Command.Home
 						if (bunkerComponent.GetElderCooldownTime() == 0)
 						{
 							bunkerComponent.StartElderKickCooldownTime();
-							level.GetHomeOwnerAvatar().GetChangeListener().KickPlayer(m_playerId, m_message);
+							level.GetHomeOwnerAvatar().GetChangeListener().KickPlayer(m_playerId, s_message);
 							return 0;
 						}
 					}

@@ -11,16 +11,16 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		private LogicArrayList<string> m_contentUrlList;
 
-		private bool m_bannedShowHelpshiftContact;
+		private bool b_bannedShowHelpshiftContact;
 
 		private ErrorCode m_errorCode;
-		private int m_endMaintenanceTime;
+		private int i_endMaintenanceTime;
 
-		private string m_resourceFingerprintContent;
-		private string m_redirectDomain;
-		private string m_reason;
-		private string m_updateUrl;
-		private string m_contentUrl;
+		private string s_resourceFingerprintContent;
+		private string s_redirectDomain;
+		private string s_reason;
+		private string s_updateUrl;
+		private string s_contentUrl;
 
 		private byte[] m_compressedFingerprintData;
 
@@ -61,22 +61,22 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Decode();
 
 			m_errorCode = (ErrorCode)m_stream.ReadInt();
-			m_resourceFingerprintContent = m_stream.ReadString(900000);
-			m_redirectDomain = m_stream.ReadString(900000);
-			m_contentUrl = m_stream.ReadString(900000);
+			s_resourceFingerprintContent = m_stream.ReadString(900000);
+			s_redirectDomain = m_stream.ReadString(900000);
+			s_contentUrl = m_stream.ReadString(900000);
 
 			if (m_version < 1)
 				return;
-			m_updateUrl = m_stream.ReadString(900000);
+			s_updateUrl = m_stream.ReadString(900000);
 			if (m_version < 2)
 				return;
-			m_reason = m_stream.ReadString(900000);
+			s_reason = m_stream.ReadString(900000);
 			if (m_version < 3)
 				return;
-			m_endMaintenanceTime = m_stream.ReadInt();
+			i_endMaintenanceTime = m_stream.ReadInt();
 			if (m_version < 4)
 				return;
-			m_bannedShowHelpshiftContact = m_stream.ReadBoolean();
+			b_bannedShowHelpshiftContact = m_stream.ReadBoolean();
 			if (m_version < 5)
 				return;
 			m_compressedFingerprintData = m_stream.ReadBytes(m_stream.ReadBytesLength(), 900000);
@@ -115,13 +115,13 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Encode();
 
 			m_stream.WriteInt((int)m_errorCode);
-			m_stream.WriteString(m_resourceFingerprintContent);
-			m_stream.WriteString(m_redirectDomain);
-			m_stream.WriteString(m_contentUrl);
-			m_stream.WriteString(m_updateUrl);
-			m_stream.WriteString(m_reason);
-			m_stream.WriteInt(m_endMaintenanceTime);
-			m_stream.WriteBoolean(m_bannedShowHelpshiftContact);
+			m_stream.WriteString(s_resourceFingerprintContent);
+			m_stream.WriteString(s_redirectDomain);
+			m_stream.WriteString(s_contentUrl);
+			m_stream.WriteString(s_updateUrl);
+			m_stream.WriteString(s_reason);
+			m_stream.WriteInt(i_endMaintenanceTime);
+			m_stream.WriteBoolean(b_bannedShowHelpshiftContact);
 			m_stream.WriteBytes(m_compressedFingerprintData, m_compressedFingerprintData?.Length ?? -1);
 
 			int contentUrlListSize = m_contentUrlList?.Size() ?? -1;
@@ -155,11 +155,11 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Destruct();
 
-			m_resourceFingerprintContent = null;
-			m_redirectDomain = null;
-			m_reason = null;
-			m_updateUrl = null;
-			m_contentUrl = null;
+			s_resourceFingerprintContent = null;
+			s_redirectDomain = null;
+			s_reason = null;
+			s_updateUrl = null;
+			s_contentUrl = null;
 			m_compressedFingerprintData = null;
 			m_contentUrlList = null;
 		}
@@ -176,12 +176,12 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public bool IsBannedShowHelpshiftContact()
 		{
-			return m_bannedShowHelpshiftContact;
+			return b_bannedShowHelpshiftContact;
 		}
 
 		public void SetBannedShowHelpshiftContact(bool value)
 		{
-			m_bannedShowHelpshiftContact = value;
+			b_bannedShowHelpshiftContact = value;
 		}
 
 		public ErrorCode GetErrorCode()
@@ -196,62 +196,62 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public int GetEndMaintenanceTime()
 		{
-			return m_endMaintenanceTime;
+			return i_endMaintenanceTime;
 		}
 
 		public void SetEndMaintenanceTime(int value)
 		{
-			m_endMaintenanceTime = value;
+			i_endMaintenanceTime = value;
 		}
 
 		public string GetResourceFingerprintContent()
 		{
-			return m_resourceFingerprintContent;
+			return s_resourceFingerprintContent;
 		}
 
 		public void SetResourceFingerprintContent(string value)
 		{
-			m_resourceFingerprintContent = value;
+			s_resourceFingerprintContent = value;
 		}
 
 		public string GetRedirectDomain()
 		{
-			return m_redirectDomain;
+			return s_redirectDomain;
 		}
 
 		public void SetRedirectDomain(string value)
 		{
-			m_redirectDomain = value;
+			s_redirectDomain = value;
 		}
 
 		public string GetReason()
 		{
-			return m_reason;
+			return s_reason;
 		}
 
 		public void SetReason(string value)
 		{
-			m_reason = value;
+			s_reason = value;
 		}
 
 		public string GetUpdateUrl()
 		{
-			return m_updateUrl;
+			return s_updateUrl;
 		}
 
 		public void SetUpdateUrl(string value)
 		{
-			m_updateUrl = value;
+			s_updateUrl = value;
 		}
 
 		public string GetContentUrl()
 		{
-			return m_contentUrl;
+			return s_contentUrl;
 		}
 
 		public void SetContentUrl(string value)
 		{
-			m_contentUrl = value;
+			s_contentUrl = value;
 		}
 
 		public byte[] GetCompressedFingerprint()

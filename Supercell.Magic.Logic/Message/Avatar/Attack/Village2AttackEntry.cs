@@ -9,8 +9,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 		public const int ATTACK_ENTRY_TYPE_BASE = 0;
 		public const int ATTACK_ENTRY_TYPE_BATTLE_PROGRESS = 1;
 
-		private bool m_new;
-		private bool m_removed;
+		private bool b_new;
+		private bool b_removed;
 
 		private LogicLong m_id;
 		private LogicLong m_accountId;
@@ -18,24 +18,24 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 		private LogicLong m_homeId;
 		private LogicLong m_allianceId;
 
-		private string m_name;
-		private string m_allianceName;
+		private string s_name;
+		private string s_allianceName;
 
-		private int m_allianceBadgeId;
-		private int m_allianceExpLevel;
-		private int m_remainingSeconds;
+		private int i_allianceBadgeId;
+		private int i_allianceExpLevel;
+		private int i_remainingSeconds;
 
 		public Village2AttackEntry()
 		{
-			m_new = true;
+			b_new = true;
 		}
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBoolean(m_new);
-			encoder.WriteBoolean(m_removed);
+			encoder.WriteBoolean(b_new);
+			encoder.WriteBoolean(b_removed);
 
-			if (!m_removed)
+			if (!b_removed)
 			{
 				encoder.WriteLong(m_id);
 
@@ -43,9 +43,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 				{
 					encoder.WriteBoolean(true);
 					encoder.WriteLong(m_allianceId);
-					encoder.WriteString(m_allianceName);
-					encoder.WriteInt(m_allianceBadgeId);
-					encoder.WriteInt(m_allianceExpLevel);
+					encoder.WriteString(s_allianceName);
+					encoder.WriteInt(i_allianceBadgeId);
+					encoder.WriteInt(i_allianceExpLevel);
 				}
 				else
 				{
@@ -54,7 +54,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 
 				encoder.WriteLong(m_accountId);
 				encoder.WriteLong(m_avatarId);
-				encoder.WriteString(m_name);
+				encoder.WriteString(s_name);
 				encoder.WriteInt(-1);
 
 				if (m_homeId != null)
@@ -72,30 +72,30 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 				encoder.WriteVInt(15);
 				encoder.WriteVInt(20);
 				encoder.WriteBoolean(false);
-				encoder.WriteVInt(m_remainingSeconds);
+				encoder.WriteVInt(i_remainingSeconds);
 			}
 		}
 
 		public virtual void Decode(ByteStream stream)
 		{
-			m_new = stream.ReadBoolean();
-			m_removed = stream.ReadBoolean();
+			b_new = stream.ReadBoolean();
+			b_removed = stream.ReadBoolean();
 
-			if (!m_removed)
+			if (!b_removed)
 			{
 				m_id = stream.ReadLong();
 
 				if (stream.ReadBoolean())
 				{
 					m_allianceId = stream.ReadLong();
-					m_allianceName = stream.ReadString(900000);
-					m_allianceBadgeId = stream.ReadInt();
-					m_allianceExpLevel = stream.ReadInt();
+					s_allianceName = stream.ReadString(900000);
+					i_allianceBadgeId = stream.ReadInt();
+					i_allianceExpLevel = stream.ReadInt();
 				}
 
 				m_accountId = stream.ReadLong();
 				m_avatarId = stream.ReadLong();
-				m_name = stream.ReadString(900000);
+				s_name = stream.ReadString(900000);
 
 				stream.ReadInt();
 
@@ -110,7 +110,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 				stream.ReadVInt();
 				stream.ReadBoolean();
 
-				m_remainingSeconds = stream.ReadVInt();
+				i_remainingSeconds = stream.ReadVInt();
 			}
 		}
 
@@ -121,22 +121,22 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 
 		public bool IsNew()
 		{
-			return m_new;
+			return b_new;
 		}
 
 		public void SetNew(bool value)
 		{
-			m_new = value;
+			b_new = value;
 		}
 
 		public bool IsRemoved()
 		{
-			return m_removed;
+			return b_removed;
 		}
 
 		public void SetRemoved(bool value)
 		{
-			m_removed = value;
+			b_removed = value;
 		}
 
 		public LogicLong GetId()
@@ -191,52 +191,52 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeId()
 		{
-			return m_allianceBadgeId;
+			return i_allianceBadgeId;
 		}
 
 		public void SetAllianceBadgeId(int value)
 		{
-			m_allianceBadgeId = value;
+			i_allianceBadgeId = value;
 		}
 
 		public int GetAllianceExpLevel()
 		{
-			return m_allianceExpLevel;
+			return i_allianceExpLevel;
 		}
 
 		public void SetAllianceExpLevel(int value)
 		{
-			m_allianceExpLevel = value;
+			i_allianceExpLevel = value;
 		}
 
 		public int GetRemainingSeconds()
 		{
-			return m_remainingSeconds;
+			return i_remainingSeconds;
 		}
 
 		public void SetRemainingSeconds(int value)
 		{
-			m_remainingSeconds = value;
+			i_remainingSeconds = value;
 		}
 
 		public virtual void Load(LogicJSONObject jsonObject)
@@ -246,9 +246,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 			if (allianceIdHighNumber != null)
 			{
 				m_allianceId = new LogicLong(allianceIdHighNumber.GetIntValue(), jsonObject.GetJSONNumber("alliance_id_lo").GetIntValue());
-				m_allianceName = jsonObject.GetJSONString("alliance_name").GetStringValue();
-				m_allianceBadgeId = jsonObject.GetJSONNumber("alliance_badge").GetIntValue();
-				m_allianceExpLevel = jsonObject.GetJSONNumber("alliance_xp_lvl").GetIntValue();
+				s_allianceName = jsonObject.GetJSONString("alliance_name").GetStringValue();
+				i_allianceBadgeId = jsonObject.GetJSONNumber("alliance_badge").GetIntValue();
+				i_allianceExpLevel = jsonObject.GetJSONNumber("alliance_xp_lvl").GetIntValue();
 			}
 
 			m_accountId = new LogicLong(jsonObject.GetJSONNumber("acc_id_hi").GetIntValue(), jsonObject.GetJSONNumber("acc_id_lo").GetIntValue());
@@ -261,8 +261,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 				m_homeId = new LogicLong(homeIdHighNumber.GetIntValue(), jsonObject.GetJSONNumber("home_id_lo").GetIntValue());
 			}
 
-			m_name = jsonObject.GetJSONString("name").GetStringValue();
-			m_remainingSeconds = jsonObject.GetJSONNumber("remainingSecs").GetIntValue();
+			s_name = jsonObject.GetJSONString("name").GetStringValue();
+			i_remainingSeconds = jsonObject.GetJSONNumber("remainingSecs").GetIntValue();
 		}
 
 		public virtual void Save(LogicJSONObject jsonObject)
@@ -271,9 +271,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 			{
 				jsonObject.Put("alliance_id_hi", new LogicJSONNumber(m_allianceId.GetHigherInt()));
 				jsonObject.Put("alliance_id_lo", new LogicJSONNumber(m_allianceId.GetLowerInt()));
-				jsonObject.Put("alliance_name", new LogicJSONString(m_allianceName));
-				jsonObject.Put("alliance_badge", new LogicJSONNumber(m_allianceBadgeId));
-				jsonObject.Put("alliance_xp_lvl", new LogicJSONNumber(m_allianceExpLevel));
+				jsonObject.Put("alliance_name", new LogicJSONString(s_allianceName));
+				jsonObject.Put("alliance_badge", new LogicJSONNumber(i_allianceBadgeId));
+				jsonObject.Put("alliance_xp_lvl", new LogicJSONNumber(i_allianceExpLevel));
 			}
 
 			jsonObject.Put("acc_id_hi", new LogicJSONNumber(m_accountId.GetHigherInt()));
@@ -287,8 +287,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Attack
 				jsonObject.Put("home_id_lo", new LogicJSONNumber(m_homeId.GetLowerInt()));
 			}
 
-			jsonObject.Put("name", new LogicJSONString(m_name));
-			jsonObject.Put("remainingSecs", new LogicJSONNumber(m_remainingSeconds));
+			jsonObject.Put("name", new LogicJSONString(s_name));
+			jsonObject.Put("remainingSecs", new LogicJSONNumber(i_remainingSeconds));
 		}
 	}
 }

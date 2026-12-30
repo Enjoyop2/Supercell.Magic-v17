@@ -6,17 +6,17 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicLeagueVillage2Data : LogicData
 	{
-		private int m_trophyLimitLow;
-		private int m_trophyLimitHigh;
-		private int m_seasonTrophyReset;
-		private int m_maxDiamondCost;
-		private int m_starBonusNumStars;
-		private int m_starBonusGold;
-		private int m_starBonusElixir;
-		private int m_goldRewardBase;
-		private int m_elixirRewardBase;
-		private int m_trophyLoseMultiplier;
-		private int m_nextTrophyLoseMultiplier;
+		private int i_trophyLimitLow;
+		private int i_trophyLimitHigh;
+		private int i_seasonTrophyReset;
+		private int i_maxDiamondCost;
+		private int i_starBonusNumStars;
+		private int i_starBonusGold;
+		private int i_starBonusElixir;
+		private int i_goldRewardBase;
+		private int i_elixirRewardBase;
+		private int i_trophyLoseMultiplier;
+		private int i_nextTrophyLoseMultiplier;
 
 		private LogicArrayList<int> m_rewardStar;
 
@@ -29,15 +29,15 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_trophyLimitLow = GetIntegerValue("TrophyLimitLow", 0);
-			m_seasonTrophyReset = GetIntegerValue("SeasonTrophyReset", 0);
-			m_maxDiamondCost = GetIntegerValue("MaxDiamondCost", 0);
-			m_starBonusNumStars = GetIntegerValue("StarBonusNumStars", 0);
-			m_starBonusGold = GetIntegerValue("StarBonusGold", 0);
-			m_starBonusElixir = GetIntegerValue("StarBonusElixir", 0);
-			m_goldRewardBase = GetIntegerValue("GoldRewardBase", 0);
-			m_elixirRewardBase = GetIntegerValue("ElixirRewardBase", 0);
-			m_trophyLoseMultiplier = GetIntegerValue("TrophyLoseMultiplier", 0);
+			i_trophyLimitLow = GetIntegerValue("TrophyLimitLow", 0);
+			i_seasonTrophyReset = GetIntegerValue("SeasonTrophyReset", 0);
+			i_maxDiamondCost = GetIntegerValue("MaxDiamondCost", 0);
+			i_starBonusNumStars = GetIntegerValue("StarBonusNumStars", 0);
+			i_starBonusGold = GetIntegerValue("StarBonusGold", 0);
+			i_starBonusElixir = GetIntegerValue("StarBonusElixir", 0);
+			i_goldRewardBase = GetIntegerValue("GoldRewardBase", 0);
+			i_elixirRewardBase = GetIntegerValue("ElixirRewardBase", 0);
+			i_trophyLoseMultiplier = GetIntegerValue("TrophyLoseMultiplier", 0);
 			m_rewardStar = new LogicArrayList<int>();
 
 			for (int i = 1; m_row.GetColumnIndexByName("RewardStar" + i) != -1; i++)
@@ -56,35 +56,35 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicLeagueVillage2Data nextLeague = (LogicLeagueVillage2Data)m_table.GetItemAt(nextIndex);
 
-				m_trophyLimitHigh = nextLeague.m_trophyLimitLow;
-				m_nextTrophyLoseMultiplier = nextLeague.m_trophyLoseMultiplier;
+				i_trophyLimitHigh = nextLeague.i_trophyLimitLow;
+				i_nextTrophyLoseMultiplier = nextLeague.i_trophyLoseMultiplier;
 			}
 			else
 			{
-				m_trophyLimitHigh = int.MaxValue;
-				m_nextTrophyLoseMultiplier = m_trophyLoseMultiplier;
+				i_trophyLimitHigh = int.MaxValue;
+				i_nextTrophyLoseMultiplier = i_trophyLoseMultiplier;
 			}
 		}
 
 		public int GetStarBonusNumStars()
 		{
-			return m_starBonusNumStars;
+			return i_starBonusNumStars;
 		}
 
 		public int GetStarBonusGold()
 		{
-			return m_starBonusGold;
+			return i_starBonusGold;
 		}
 
 		public int GetStarBonusElixir()
 		{
-			return m_starBonusElixir;
+			return i_starBonusElixir;
 		}
 
 		/// <summary>The gold for an attack: a fixed part, and one for every star.</summary>
 		public int GetAttackGoldReward(int stars)
 		{
-			int gold = m_goldRewardBase;
+			int gold = i_goldRewardBase;
 
 			for (int i = 0; i < LogicMath.Min(stars, m_rewardStar.Size()); i++)
 			{
@@ -97,7 +97,7 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The elixir for a defense: every star of the attacker takes a part away.</summary>
 		public int GetDefenceElixirReward(int stars)
 		{
-			int elixir = m_elixirRewardBase;
+			int elixir = i_elixirRewardBase;
 
 			for (int i = 0; i < LogicMath.Min(stars, m_rewardStar.Size()); i++)
 			{
@@ -109,33 +109,33 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetTrophyLimitLow()
 		{
-			return m_trophyLimitLow;
+			return i_trophyLimitLow;
 		}
 
 		public int GetTrophyLimitHigh()
 		{
-			return m_trophyLimitHigh;
+			return i_trophyLimitHigh;
 		}
 
 		public int GetTrophyLoseMultiplier()
 		{
-			return m_trophyLoseMultiplier;
+			return i_trophyLoseMultiplier;
 		}
 
 		/// <summary>The multiplier of the league above, or the own one of the last league.</summary>
 		public int GetNextTrophyLoseMultiplier()
 		{
-			return m_nextTrophyLoseMultiplier;
+			return i_nextTrophyLoseMultiplier;
 		}
 
 		public int GetSeasonTrophyReset()
 		{
-			return m_seasonTrophyReset;
+			return i_seasonTrophyReset;
 		}
 
 		public int GetMaxDiamondCost()
 		{
-			return m_maxDiamondCost;
+			return i_maxDiamondCost;
 		}
 	}
 }

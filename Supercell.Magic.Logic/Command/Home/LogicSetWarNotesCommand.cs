@@ -11,12 +11,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Somebody of the clan writes notes for a target of the war.</summary>
 	public sealed class LogicSetWarNotesCommand : LogicCommand
 	{
-		private string m_notes;
+		private string s_notes;
 		private LogicLong m_id;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_notes = stream.ReadString(900000);
+			s_notes = stream.ReadString(900000);
 			m_id = stream.ReadLong();
 
 			base.Decode(stream);
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_notes);
+			encoder.WriteString(s_notes);
 			encoder.WriteLong(m_id);
 
 			base.Encode(encoder);
@@ -48,12 +48,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (m_notes == null || m_notes.EnumerateRunes().Count() > 160)
+			if (s_notes == null || s_notes.EnumerateRunes().Count() > 160)
 			{
 				return -2;
 			}
 
-			level.GetGameListener().Slot1272(m_id, m_notes);
+			level.GetGameListener().Slot1272(m_id, s_notes);
 			return 0;
 		}
 

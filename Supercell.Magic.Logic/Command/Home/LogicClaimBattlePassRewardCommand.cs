@@ -6,24 +6,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimBattlePassRewardCommand : LogicCommand
 	{
-		private int m_tier;
-		private bool m_premium;
-		private bool m_alternative;
+		private int i_tier;
+		private bool b_premium;
+		private bool b_alternative;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_tier = stream.ReadInt();
-			m_premium = stream.ReadBoolean();
-			m_alternative = stream.ReadBoolean();
+			i_tier = stream.ReadInt();
+			b_premium = stream.ReadBoolean();
+			b_alternative = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_tier);
-			encoder.WriteBoolean(m_premium);
-			encoder.WriteBoolean(m_alternative);
+			encoder.WriteInt(i_tier);
+			encoder.WriteBoolean(b_premium);
+			encoder.WriteBoolean(b_alternative);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!battlePassManager.HasUnlockedReward(m_tier, m_premium))
+			if (!battlePassManager.HasUnlockedReward(i_tier, b_premium))
 			{
 				return -2;
 			}
 
-			if (battlePassManager.HasClaimedReward(m_tier, m_premium))
+			if (battlePassManager.HasClaimedReward(i_tier, b_premium))
 			{
 				return -3;
 			}
@@ -50,12 +50,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (!battlePassManager.CanClaimReward(m_tier, m_premium, m_alternative))
+			if (!battlePassManager.CanClaimReward(i_tier, b_premium, b_alternative))
 			{
 				return -5;
 			}
 
-			battlePassManager.ClaimReward(m_tier, m_premium, m_alternative);
+			battlePassManager.ClaimReward(i_tier, b_premium, b_alternative);
 			return 0;
 		}
 

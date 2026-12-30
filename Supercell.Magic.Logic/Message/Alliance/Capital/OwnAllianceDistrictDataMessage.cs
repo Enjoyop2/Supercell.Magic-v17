@@ -10,12 +10,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 23371;
 
-		private int m_value192;
+		private int i_value192;
 		private LogicClientAvatar m_ownerAvatar;
 		private LogicLong m_lockedForEditingByAvatarId;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicClientHome m_logicClientHome;
-		private bool m_value176;
+		private bool b_value176;
 		private LogicClientAvatar m_playerAvatar;
 
 		public OwnAllianceDistrictDataMessage() : base(0) { }
@@ -24,9 +24,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 55;
 
-		public int GetValue192() => m_value192;
+		public int GetValue192() => i_value192;
 
-		public void SetValue192(int value) => m_value192 = value;
+		public void SetValue192(int value) => i_value192 = value;
 
 		public LogicClientAvatar GetOwnerAvatar() => m_ownerAvatar;
 
@@ -44,9 +44,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetLogicClientHome(LogicClientHome value) => m_logicClientHome = value;
 
-		public bool GetValue176() => m_value176;
+		public bool GetValue176() => b_value176;
 
-		public void SetValue176(bool value) => m_value176 = value;
+		public void SetValue176(bool value) => b_value176 = value;
 
 		public LogicClientAvatar GetPlayerAvatar() => m_playerAvatar;
 
@@ -55,7 +55,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value192 = m_stream.ReadVInt();
+			i_value192 = m_stream.ReadVInt();
 			m_ownerAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
 			m_ownerAvatar?.Decode(m_stream);
 			m_lockedForEditingByAvatarId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
@@ -63,7 +63,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 			m_capitalContext?.Decode(m_stream);
 			m_logicClientHome = m_stream.ReadBoolean() ? new LogicClientHome() : null;
 			m_logicClientHome?.Decode(m_stream);
-			m_value176 = m_stream.ReadBoolean();
+			b_value176 = m_stream.ReadBoolean();
 			m_playerAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
 			m_playerAvatar?.Decode(m_stream);
 		}
@@ -71,7 +71,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value192);
+			m_stream.WriteVInt(i_value192);
 			m_stream.WriteBoolean(m_ownerAvatar != null);
 			m_ownerAvatar?.Encode(m_stream);
 			m_stream.WriteBoolean(m_lockedForEditingByAvatarId != null);
@@ -81,7 +81,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 			m_capitalContext?.Encode(m_stream);
 			m_stream.WriteBoolean(m_logicClientHome != null);
 			m_logicClientHome?.Encode(m_stream);
-			m_stream.WriteBoolean(m_value176);
+			m_stream.WriteBoolean(b_value176);
 			m_stream.WriteBoolean(m_playerAvatar != null);
 			m_playerAvatar?.Encode(m_stream);
 		}

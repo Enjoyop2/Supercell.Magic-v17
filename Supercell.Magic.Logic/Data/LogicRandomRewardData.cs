@@ -5,14 +5,14 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicRandomRewardData (random_rewards): one reward, with an amount per town hall and builder hall level.</summary>
 	public class LogicRandomRewardData : LogicData
 	{
-		private int m_rewardType;
-		private string m_rewardId;
-		private string m_iconSWF;
+		private int i_rewardType;
+		private string s_rewardId;
+		private string s_iconSWF;
 
-		private int[] m_minAmounts;
-		private int[] m_maxAmounts;
-		private int[] m_requiredTownHallLevels;
-		private int[] m_requiredBuilderHallLevels;
+		private int[] ai_minAmounts;
+		private int[] ai_maxAmounts;
+		private int[] ai_requiredTownHallLevels;
+		private int[] ai_requiredBuilderHallLevels;
 
 		public LogicRandomRewardData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -23,13 +23,13 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_rewardType = LogicRandomRewardData.GetRewardTypeByName(GetValue("RewardType", 0));
-			m_rewardId = GetValue("RewardId", 0);
-			m_iconSWF = GetValue("IconSWF", 0);
-			m_minAmounts = GetIntegerValues("MinAmount");
-			m_maxAmounts = GetIntegerValues("MaxAmount");
-			m_requiredTownHallLevels = GetIntegerValues("RequiredTHLevel");
-			m_requiredBuilderHallLevels = GetIntegerValues("RequiredBHLevel");
+			i_rewardType = LogicRandomRewardData.GetRewardTypeByName(GetValue("RewardType", 0));
+			s_rewardId = GetValue("RewardId", 0);
+			s_iconSWF = GetValue("IconSWF", 0);
+			ai_minAmounts = GetIntegerValues("MinAmount");
+			ai_maxAmounts = GetIntegerValues("MaxAmount");
+			ai_requiredTownHallLevels = GetIntegerValues("RequiredTHLevel");
+			ai_requiredBuilderHallLevels = GetIntegerValues("RequiredBHLevel");
 		}
 
 		private int[] GetIntegerValues(string column)
@@ -70,42 +70,42 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The data type of the reward, or -1.</summary>
 		public int GetRewardType()
 		{
-			return m_rewardType;
+			return i_rewardType;
 		}
 
 		public string GetRewardId()
 		{
-			return m_rewardId;
+			return s_rewardId;
 		}
 
 		public string GetIconSWF()
 		{
-			return m_iconSWF;
+			return s_iconSWF;
 		}
 
 		public int GetLevelCount()
 		{
-			return m_requiredTownHallLevels.Length;
+			return ai_requiredTownHallLevels.Length;
 		}
 
 		public int GetMinAmount(int index)
 		{
-			return m_minAmounts[index];
+			return ai_minAmounts[index];
 		}
 
 		public int GetMaxAmount(int index)
 		{
-			return m_maxAmounts[index];
+			return ai_maxAmounts[index];
 		}
 
 		public int GetRequiredTownHallLevel(int index)
 		{
-			return m_requiredTownHallLevels[index];
+			return ai_requiredTownHallLevels[index];
 		}
 
 		public int GetRequiredBuilderHallLevel(int index)
 		{
-			return m_requiredBuilderHallLevels[index];
+			return ai_requiredBuilderHallLevels[index];
 		}
 	}
 }

@@ -6,35 +6,35 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class ChatStreamEntry : StreamEntry
 	{
-		private string m_message;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_message = stream.ReadString(900000);
+			s_message = stream.ReadString(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteString(m_message);
+			encoder.WriteString(s_message);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_message = null;
+			s_message = null;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public override bool IsReactable()
@@ -62,7 +62,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			if (messageObject != null)
 			{
-				m_message = messageObject.GetStringValue();
+				s_message = messageObject.GetStringValue();
 			}
 		}
 
@@ -73,7 +73,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("message", new LogicJSONString(m_message));
+			jsonObject.Put("message", new LogicJSONString(s_message));
 		}
 	}
 }

@@ -16,10 +16,10 @@ namespace Supercell.Magic.Logic.Mission
 		private LogicLevel m_level;
 		private LogicMissionData m_data;
 
-		private int m_progress;
-		private int m_requireProgress;
+		private int i_progress;
+		private int i_requireProgress;
 
-		private bool m_finished;
+		private bool b_finished;
 
 		public LogicMission(LogicMissionData data, LogicLevel level)
 		{
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Mission
 
 			m_data = data;
 			m_level = level;
-			m_requireProgress = 1;
+			i_requireProgress = 1;
 
 			switch (data.GetMissionType())
 			{
@@ -39,14 +39,14 @@ namespace Supercell.Magic.Logic.Mission
 				case 15:
 				case 16:
 				case 17:
-					m_requireProgress = 2;
+					i_requireProgress = 2;
 					break;
 				case 0:
 				case 4:
-					m_requireProgress = data.GetBuildBuildingCount();
+					i_requireProgress = data.GetBuildBuildingCount();
 					break;
 				case 3:
-					m_requireProgress = data.GetTrainTroopCount();
+					i_requireProgress = data.GetTrainTroopCount();
 					break;
 			}
 		}
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Mission
 		{
 			m_data = null;
 			m_level = null;
-			m_progress = 0;
-			m_requireProgress = 0;
+			i_progress = 0;
+			i_requireProgress = 0;
 		}
 
 		public int GetMissionType()
@@ -71,7 +71,7 @@ namespace Supercell.Magic.Logic.Mission
 
 		public int GetProgress()
 		{
-			return m_progress;
+			return i_progress;
 		}
 
 		public void RefreshProgress()
@@ -82,7 +82,7 @@ namespace Supercell.Magic.Logic.Mission
 			{
 				case 0:
 				case 4:
-					m_progress = 0;
+					i_progress = 0;
 
 					if (m_level.GetState() == 1)
 					{
@@ -95,24 +95,24 @@ namespace Supercell.Magic.Logic.Mission
 							if (building.GetBuildingData() == m_data.GetBuildBuildingData() && (!building.IsConstructing() || building.IsUpgrading()) &&
 								building.GetUpgradeLevel() >= m_data.GetBuildBuildingLevel())
 							{
-								++m_progress;
+								++i_progress;
 							}
 						}
 					}
 
 					break;
 				case 3:
-					m_progress = m_level.GetPlayerAvatar().GetUnitsTotalCapacity();
+					i_progress = m_level.GetPlayerAvatar().GetUnitsTotalCapacity();
 					break;
 				case 5:
 					if (m_level.GetPlayerAvatar().GetNameSetByUser())
 					{
-						m_progress = 1;
+						i_progress = 1;
 					}
 
 					break;
 				case 11:
-					m_progress = 0;
+					i_progress = 0;
 
 					if (m_level.GetState() == 1)
 					{
@@ -125,23 +125,23 @@ namespace Supercell.Magic.Logic.Mission
 							if (villageObject.GetVillageObjectData() == m_data.GetFixVillageObjectData() &&
 								villageObject.GetUpgradeLevel() >= m_data.GetBuildBuildingLevel())
 							{
-								++m_progress;
+								++i_progress;
 							}
 						}
 					}
 
 					break;
 				case 12:
-					m_progress = 0;
+					i_progress = 0;
 
 					if (m_level.GetState() == 1 && m_level.GetVillageType() == 1)
 					{
-						++m_progress;
+						++i_progress;
 					}
 
 					break;
 				case 13:
-					m_progress = 0;
+					i_progress = 0;
 
 					if (m_level.GetState() == 1)
 					{
@@ -153,29 +153,29 @@ namespace Supercell.Magic.Logic.Mission
 
 							if (building.GetBuildingData() == m_data.GetBuildBuildingData() && !building.IsLocked())
 							{
-								++m_progress;
+								++i_progress;
 							}
 						}
 					}
 
 					break;
 				case 15:
-					m_progress = 0;
+					i_progress = 0;
 
 					if (m_level.GetState() == 1 && m_level.GetVillageType() == 1)
 					{
 						if (m_level.GetPlayerAvatar().GetUnitUpgradeLevel(m_data.GetCharacterData()) > 0)
 						{
-							m_progress = 2;
+							i_progress = 2;
 						}
 					}
 
 					break;
 			}
 
-			if (m_progress >= m_requireProgress)
+			if (i_progress >= i_requireProgress)
 			{
-				m_progress = m_requireProgress;
+				i_progress = i_requireProgress;
 				Finished();
 			}
 		}
@@ -185,10 +185,10 @@ namespace Supercell.Magic.Logic.Mission
 			switch (m_data.GetMissionType())
 			{
 				case 1:
-					if (m_progress == 0)
+					if (i_progress == 0)
 					{
 						m_level.GetGameMode().StartDefendState(LogicNpcAvatar.GetNpcAvatar(m_data.GetDefendNpcData(), m_level.GetPlayerAvatar().GetTownHallLevel()));
-						m_progress = 1;
+						i_progress = 1;
 					}
 
 					break;
@@ -205,15 +205,15 @@ namespace Supercell.Magic.Logic.Mission
 				case 25:
 				case 26:
 				case 27:
-					m_progress = 1;
+					i_progress = 1;
 					Finished();
 
 					break;
 				case 14:
-					m_progress += 1;
+					i_progress += 1;
 					break;
 				case 17:
-					if (m_progress == 1)
+					if (i_progress == 1)
 					{
 						LogicClientAvatar playerAvatar = m_level.GetPlayerAvatar();
 						int duelScoreGain = LogicDataTables.GetGlobals().GetVillage2FirstVictoryTrophies();
@@ -223,7 +223,7 @@ namespace Supercell.Magic.Logic.Mission
 						playerAvatar.SetBuilderBaseTrophies(playerAvatar.GetBuilderBaseTrophies() + LogicDataTables.GetGlobals().GetVillage2FirstVictoryTrophies());
 						playerAvatar.GetChangeListener().DuelScoreChanged(playerAvatar.GetAllianceId(), duelScoreGain, -1, false);
 
-						m_progress = 2;
+						i_progress = 2;
 						Finished();
 					}
 
@@ -281,7 +281,7 @@ namespace Supercell.Magic.Logic.Mission
 				}
 			}
 
-			m_finished = true;
+			b_finished = true;
 		}
 
 		public bool CanActivate()
@@ -331,7 +331,7 @@ namespace Supercell.Magic.Logic.Mission
 			switch (missionType)
 			{
 				case 1:
-					if (m_level.GetState() == 1 && m_progress == 1)
+					if (m_level.GetState() == 1 && i_progress == 1)
 					{
 						Finished();
 					}
@@ -349,21 +349,21 @@ namespace Supercell.Magic.Logic.Mission
 
 					break;
 				case 16:
-					if (m_progress == 0)
+					if (i_progress == 0)
 					{
 						if (m_level.GetHomeOwnerAvatar().IsNpcAvatar() && m_level.GetState() == 2)
 						{
-							m_progress = 1;
+							i_progress = 1;
 							m_level.GetGameListener().ShowTroopPlacementTutorial(m_data.GetCustomData());
 						}
 					}
-					else if (m_progress == 1)
+					else if (i_progress == 1)
 					{
 						if (m_level.GetHomeOwnerAvatar().IsNpcAvatar() && m_level.GetState() == 2)
 						{
 							if (m_level.GetBattleLog().GetBattleEnded())
 							{
-								m_progress = 2;
+								i_progress = 2;
 								Finished();
 							}
 						}
@@ -371,9 +371,9 @@ namespace Supercell.Magic.Logic.Mission
 
 					break;
 				case 17:
-					if (m_level.GetState() == 1 && m_progress == 0)
+					if (m_level.GetState() == 1 && i_progress == 0)
 					{
-						m_progress = 1;
+						i_progress = 1;
 						StateChangeConfirmed();
 					}
 
@@ -381,7 +381,7 @@ namespace Supercell.Magic.Logic.Mission
 				case 26:
 					if (m_level.GetHomeOwnerAvatar().IsAccountBound(LogicAvatar.ACCOUNT_BOUND_SUPERCELL_ID))
 					{
-						m_progress = 1;
+						i_progress = 1;
 						Finished();
 					}
 
@@ -391,7 +391,7 @@ namespace Supercell.Magic.Logic.Mission
 
 		public bool IsFinished()
 		{
-			return m_finished;
+			return b_finished;
 		}
 
 		public void AddRewardUnits()

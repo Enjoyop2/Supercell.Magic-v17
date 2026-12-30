@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		private LogicLong m_streamEntryId;
 		private LogicLong m_avatarId;
-		private int m_reactionType;
+		private int i_reactionType;
 
 		public ReactionToAllianceStreamEntryMessage() : this(0)
 		{
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			// v17.360.13 ReactionToAllianceStreamEntryMessage::decode (0x100C9F0E4)
 			base.Decode();
 
-			m_reactionType = m_stream.ReadVInt();
+			i_reactionType = m_stream.ReadVInt();
 			m_streamEntryId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
 			m_avatarId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
 		}
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			// v17.360.13 ReactionToAllianceStreamEntryMessage::encode (0x100C9F04C)
 			base.Encode();
 
-			m_stream.WriteVInt(m_reactionType);
+			m_stream.WriteVInt(i_reactionType);
 
 			m_stream.WriteBoolean(m_streamEntryId != null);
 
@@ -94,12 +94,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public int GetReactionType()
 		{
-			return m_reactionType;
+			return i_reactionType;
 		}
 
 		public void SetReactionType(int value)
 		{
-			m_reactionType = value;
+			i_reactionType = value;
 		}
 	}
 }

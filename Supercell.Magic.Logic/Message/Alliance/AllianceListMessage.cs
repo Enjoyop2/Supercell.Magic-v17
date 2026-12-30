@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 29511;
 
-		private string m_searchString;
+		private string s_searchString;
 		private LogicArrayList<AllianceHeaderEntry> m_alliances;
 		private LogicArrayList<LogicLong> m_friendsAllianceIds;
 
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Decode();
 
-			m_searchString = m_stream.ReadString(900000);
+			s_searchString = m_stream.ReadString(900000);
 
 			int count = m_stream.ReadInt();
 
@@ -59,7 +59,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_searchString);
+			m_stream.WriteString(s_searchString);
 
 			if (m_alliances != null)
 			{
@@ -104,21 +104,21 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Destruct();
 
-			m_searchString = null;
+			s_searchString = null;
 			m_alliances = null;
 			m_friendsAllianceIds = null;
 		}
 
 		public string RemoveSearchString()
 		{
-			string tmp = m_searchString;
-			m_searchString = null;
+			string tmp = s_searchString;
+			s_searchString = null;
 			return tmp;
 		}
 
 		public void SetSearchString(string value)
 		{
-			m_searchString = value;
+			s_searchString = value;
 		}
 
 		public LogicArrayList<AllianceHeaderEntry> RemoveAlliances()

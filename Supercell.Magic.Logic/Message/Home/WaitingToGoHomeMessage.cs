@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 20695;
 
-		private int m_estimatedTimeSeconds;
+		private int i_estimatedTimeSeconds;
 
 		public WaitingToGoHomeMessage() : this(0)
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_estimatedTimeSeconds = m_stream.ReadInt();
+			i_estimatedTimeSeconds = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_estimatedTimeSeconds);
+			m_stream.WriteInt(i_estimatedTimeSeconds);
 		}
 
 		public override short GetMessageType()
@@ -47,12 +47,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetEstimatedTimeSeconds()
 		{
-			return m_estimatedTimeSeconds;
+			return i_estimatedTimeSeconds;
 		}
 
 		public void SetEstimatedTimeSeconds(int value)
 		{
-			m_estimatedTimeSeconds = value;
+			i_estimatedTimeSeconds = value;
 		}
 	}
 }

@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSeenVillagerApprenticeCommand : LogicCommand
 	{
-		private int m_type;
+		private int i_type;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_type = stream.ReadVInt();
+			i_type = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_type);
+			encoder.WriteVInt(i_type);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -31,12 +31,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (level.GetVillagerApprenticeManager().GetHasSeenVillagerApprentice(m_type))
+			if (level.GetVillagerApprenticeManager().GetHasSeenVillagerApprentice(i_type))
 			{
 				return -2;
 			}
 
-			level.GetVillagerApprenticeManager().SetHasSeenVillagerApprentice(m_type, true);
+			level.GetVillagerApprenticeManager().SetHasSeenVillagerApprentice(i_type, true);
 			return 0;
 		}
 	}

@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicTrainUnitVillage2Command : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 		private LogicCharacterData m_unitData;
 
 		public LogicTrainUnitVillage2Command()
@@ -21,14 +21,14 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 			m_unitData = (LogicCharacterData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
 		}
 
@@ -41,13 +41,13 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_gameObjectId = 0;
+			i_gameObjectId = 0;
 			m_unitData = null;
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_gameObjectId < 1)
+			if (i_gameObjectId < 1)
 			{
 				return -1;
 			}
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicGameObjectManager gameObjectManager = level.GetGameObjectManagerAt(1);
 
-			if (!(gameObjectManager.GetGameObjectByID(m_gameObjectId) is LogicBuilding building))
+			if (!(gameObjectManager.GetGameObjectByID(i_gameObjectId) is LogicBuilding building))
 			{
 				return -5;
 			}

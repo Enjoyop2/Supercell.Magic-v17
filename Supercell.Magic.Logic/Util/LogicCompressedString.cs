@@ -10,32 +10,32 @@ namespace Supercell.Magic.Logic.Util
 	public class LogicCompressedString
 	{
 		private byte[] m_compressedData;
-		private int m_compressedLength;
+		private int i_compressedLength;
 
 		public LogicCompressedString()
 		{
-			m_compressedLength = -1;
+			i_compressedLength = -1;
 		}
 
 		public void Decode(ByteStream stream)
 		{
-			m_compressedLength = stream.ReadBytesLength();
-			m_compressedData = stream.ReadBytes(m_compressedLength, 900000);
+			i_compressedLength = stream.ReadBytesLength();
+			m_compressedData = stream.ReadBytes(i_compressedLength, 900000);
 		}
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBytes(m_compressedData, m_compressedLength);
+			encoder.WriteBytes(m_compressedData, i_compressedLength);
 		}
 
 		public string Uncompress()
 		{
-			if (m_compressedLength < 4)
+			if (i_compressedLength < 4)
 			{
 				return null;
 			}
 
-			using (MemoryStream input = new MemoryStream(m_compressedData, 4, m_compressedLength - 4))
+			using (MemoryStream input = new MemoryStream(m_compressedData, 4, i_compressedLength - 4))
 			using (ZLibStream zlibStream = new ZLibStream(input, CompressionMode.Decompress))
 			using (MemoryStream output = new MemoryStream())
 			{

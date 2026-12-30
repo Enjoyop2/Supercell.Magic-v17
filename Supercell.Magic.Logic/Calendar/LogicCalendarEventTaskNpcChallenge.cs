@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Calendar
 		private LogicCalendarInlineFile m_challengeData;
 		private LogicCalendarInlineFile m_levelJSON;
 		private LogicNpcData m_eventSlot;
-		private int m_villageType;
+		private int i_villageType;
 
 		public override void Destruct()
 		{
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Calendar
 				m_levelJSON = new LogicCalendarInlineFile(levelObject);
 			}
 
-			m_villageType = LogicJSONHelper.GetInt(jsonObject, "villageType", 0);
+			i_villageType = LogicJSONHelper.GetInt(jsonObject, "villageType", 0);
 			m_eventSlot = (LogicNpcData)LogicJSONHelper.GetDataFromObject(jsonObject, "eventSlot", LogicDataType.NPC, null);
 
 			if (m_eventSlot == null)
@@ -68,9 +68,9 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("levelJSON", m_levelJSON.Save());
 			}
 
-			if (m_villageType != 0)
+			if (i_villageType != 0)
 			{
-				jsonObject.Put("villageType", new LogicJSONNumber(m_villageType));
+				jsonObject.Put("villageType", new LogicJSONNumber(i_villageType));
 			}
 
 			if (m_eventSlot != null)
@@ -130,7 +130,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 	}
 }

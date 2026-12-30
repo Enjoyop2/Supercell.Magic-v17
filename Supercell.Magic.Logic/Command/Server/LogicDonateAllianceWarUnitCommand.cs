@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		private LogicLong m_streamId;
 		private LogicCombatItemData m_unitData;
 
-		private bool m_quickDonate;
+		private bool b_quickDonate;
 
 		public LogicLong GetUnused24() => m_unused24;
 
@@ -33,15 +33,15 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetUnitData(LogicCombatItemData value) => m_unitData = value;
 
-		public bool GetQuickDonate() => m_quickDonate;
+		public bool GetQuickDonate() => b_quickDonate;
 
-		public void SetQuickDonate(bool value) => m_quickDonate = value;
+		public void SetQuickDonate(bool value) => b_quickDonate = value;
 
 		public void SetData(LogicCombatItemData data, LogicLong streamId, bool quickDonate)
 		{
 			m_unitData = data;
 			m_streamId = streamId;
-			m_quickDonate = quickDonate;
+			b_quickDonate = quickDonate;
 		}
 
 		public override void Destruct()
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			m_unused24 = stream.ReadLong();
 			m_streamId = stream.ReadLong();
 			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER);
-			m_quickDonate = stream.ReadBoolean();
+			b_quickDonate = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
@@ -66,7 +66,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			encoder.WriteLong(m_unused24);
 			encoder.WriteLong(m_streamId);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteBoolean(m_quickDonate);
+			encoder.WriteBoolean(b_quickDonate);
 			base.Encode(encoder);
 		}
 
@@ -93,13 +93,13 @@ namespace Supercell.Magic.Logic.Command.Server
 			LogicUnitProduction unitProduction = gameObjectManager.GetUnitProduction(m_unitData.GetProductionQueueType());
 
 			int upgLevel = playerAvatar.GetUnitUpgradeLevel(m_unitData);
-			int cost = m_quickDonate ? LogicCalendarEventGemDonation.GetDonateCost(level, m_unitData) : m_unitData.GetDonateCost();
-			bool armyLoadouts = !m_quickDonate && level.GetLiveGlobalManager().IsArmyLoadoutsEnabled();
-			bool inFinishedQueue = !m_quickDonate && !armyLoadouts && unitProduction.GetWaitingForSpaceUnitCount(m_unitData) > 0;
+			int cost = b_quickDonate ? LogicCalendarEventGemDonation.GetDonateCost(level, m_unitData) : m_unitData.GetDonateCost();
+			bool armyLoadouts = !b_quickDonate && level.GetLiveGlobalManager().IsArmyLoadoutsEnabled();
+			bool inFinishedQueue = !b_quickDonate && !armyLoadouts && unitProduction.GetWaitingForSpaceUnitCount(m_unitData) > 0;
 			LogicResourceData donationResource = null;
 			bool canDonate = upgLevel >= m_unitData.GetMinDonationLevel();
 
-			if (m_quickDonate)
+			if (b_quickDonate)
 			{
 				canDonate = canDonate && playerAvatar.HasEnoughDiamonds(cost, true, level) &&
 							m_unitData.IsUnlockedForProductionHouseLevel(gameObjectManager.GetHighestBuildingLevel(m_unitData.GetProductionHouseData()), level) &&
@@ -125,13 +125,13 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (!canDonate)
 			{
-				playerAvatar.GetChangeListener().WarDonateFailed(m_unitData, upgLevel, m_streamId, m_quickDonate);
+				playerAvatar.GetChangeListener().WarDonateFailed(m_unitData, upgLevel, m_streamId, b_quickDonate);
 				return 0;
 			}
 
-			playerAvatar.GetChangeListener().WarDonateOk(m_unitData, upgLevel, m_streamId, m_quickDonate);
+			playerAvatar.GetChangeListener().WarDonateOk(m_unitData, upgLevel, m_streamId, b_quickDonate);
 
-			if (m_quickDonate)
+			if (b_quickDonate)
 			{
 				playerAvatar.UseDiamonds(cost);
 				playerAvatar.GetChangeListener().DiamondPurchaseMade(12, m_unitData.GetGlobalID(), 0, cost, level.GetVillageType());

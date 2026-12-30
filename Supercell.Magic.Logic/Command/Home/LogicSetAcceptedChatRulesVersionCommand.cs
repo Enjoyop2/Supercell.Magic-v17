@@ -11,21 +11,21 @@ namespace Supercell.Magic.Logic.Command.Home
 		private const int CHAT_RULES_VERSION = 31;
 		private const int CHAT_RULES_VERSION_TIMESTAMP = 32;
 
-		private int m_version;
-		private bool m_accepted;
+		private int i_version;
+		private bool b_accepted;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_version = stream.ReadInt();
-			m_accepted = stream.ReadBoolean();
+			i_version = stream.ReadInt();
+			b_accepted = stream.ReadBoolean();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_version);
-			encoder.WriteBoolean(m_accepted);
+			encoder.WriteInt(i_version);
+			encoder.WriteBoolean(b_accepted);
 
 			base.Encode(encoder);
 		}
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSetAcceptedChatRulesVersionCommand::execute (0x1008E1C48)
-			if (!m_accepted)
+			if (!b_accepted)
 			{
 				return -1;
 			}
@@ -48,14 +48,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_version < 0)
+			if (i_version < 0)
 			{
 				return -3;
 			}
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			playerAvatar.SetVariableById(LogicSetAcceptedChatRulesVersionCommand.CHAT_RULES_VERSION, m_version);
+			playerAvatar.SetVariableById(LogicSetAcceptedChatRulesVersionCommand.CHAT_RULES_VERSION, i_version);
 			playerAvatar.SetVariableById(LogicSetAcceptedChatRulesVersionCommand.CHAT_RULES_VERSION_TIMESTAMP, level.GetGameMode().GetCurrentTime());
 			return 0;
 		}

@@ -10,35 +10,35 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Two buildings become one.</summary>
 	public sealed class LogicMergeBuildingCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_gameObjectId1;
-		private int m_gameObjectId2;
+		private int i_x;
+		private int i_gameObjectId1;
+		private int i_gameObjectId2;
 		private LogicBuildingData m_buildingData;
-		private int m_y;
-		private int m_stage;
+		private int i_y;
+		private int i_stage;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_x = stream.ReadVInt();
-			m_gameObjectId1 = stream.ReadVInt();
-			m_gameObjectId2 = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_gameObjectId1 = stream.ReadVInt();
+			i_gameObjectId2 = stream.ReadVInt();
 			m_buildingData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.BUILDING) as LogicBuildingData;
-			m_y = stream.ReadVInt();
-			m_stage = stream.ReadVInt();
+			i_y = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_gameObjectId1);
-			encoder.WriteVInt(m_gameObjectId2);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_gameObjectId1);
+			encoder.WriteVInt(i_gameObjectId2);
 			ByteStreamHelper.WriteDataReference(encoder, m_buildingData);
-			encoder.WriteVInt(m_y);
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_y);
+			encoder.WriteVInt(i_stage);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicMergeBuildingCommand::execute (0x100888A9C)
-			if (m_gameObjectId1 == m_gameObjectId2)
+			if (i_gameObjectId1 == i_gameObjectId2)
 			{
 				return -20;
 			}
@@ -67,10 +67,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			LogicGameObjectManager gameObjectManager = level.GetGameObjectManager();
-			LogicGameObject gameObject1 = gameObjectManager.GetGameObjectByID(m_gameObjectId1);
-			LogicGameObject gameObject2 = gameObjectManager.GetGameObjectByID(m_gameObjectId2);
+			LogicGameObject gameObject1 = gameObjectManager.GetGameObjectByID(i_gameObjectId1);
+			LogicGameObject gameObject2 = gameObjectManager.GetGameObjectByID(i_gameObjectId2);
 
-			if (!level.IsValidPlaceForBuildingWithIgnoreList(m_x, m_y, m_stage, m_buildingData.GetWidth(), m_buildingData.GetHeight(),
+			if (!level.IsValidPlaceForBuildingWithIgnoreList(i_x, i_y, i_stage, m_buildingData.GetWidth(), m_buildingData.GetHeight(),
 															  new[] { gameObject1, gameObject2 }, 2))
 			{
 				return -26;
@@ -119,10 +119,10 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			playerAvatar.CommodityCountChangeHelper(0, buildResource, -buildCost);
 
-			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(m_buildingData, level, level.GetVillageType(), m_stage);
+			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(m_buildingData, level, level.GetVillageType(), i_stage);
 
-			building.SetInitialPosition(m_x << 9, m_y << 9);
-			building.SetMergeParameters(m_gameObjectId1, m_gameObjectId2);
+			building.SetInitialPosition(i_x << 9, i_y << 9);
+			building.SetMergeParameters(i_gameObjectId1, i_gameObjectId2);
 			gameObjectManager.AddGameObject(building, -1);
 			building.StartMerging(true);
 

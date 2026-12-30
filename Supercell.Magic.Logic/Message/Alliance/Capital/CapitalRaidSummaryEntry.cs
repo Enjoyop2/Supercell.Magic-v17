@@ -12,11 +12,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		private LogicArrayList<CapitalRaidDistrictSummaryEntry> m_value40;
 		private LogicLong m_value24;
 		private CapitalRaidAllianceEntry m_value32;
-		private int m_value52;
+		private int i_value52;
 		private LogicLong m_value8;
 		private CapitalRaidAllianceEntry m_value16;
 		private LogicLong m_value0;
-		private int m_value48;
+		private int i_value48;
 
 		public LogicArrayList<CapitalRaidDistrictSummaryEntry> GetValue40() => m_value40;
 
@@ -30,9 +30,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetValue32(CapitalRaidAllianceEntry value) => m_value32 = value;
 
-		public int GetValue52() => m_value52;
+		public int GetValue52() => i_value52;
 
-		public void SetValue52(int value) => m_value52 = value;
+		public void SetValue52(int value) => i_value52 = value;
 
 		public LogicLong GetValue8() => m_value8;
 
@@ -46,9 +46,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetValue0(LogicLong value) => m_value0 = value;
 
-		public int GetValue48() => m_value48;
+		public int GetValue48() => i_value48;
 
-		public void SetValue48(int value) => m_value48 = value;
+		public void SetValue48(int value) => i_value48 = value;
 
 		public void Decode(ByteStream stream)
 		{
@@ -73,12 +73,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 			m_value24 = stream.ReadBoolean() ? stream.ReadLong() : null;
 			m_value32 = stream.ReadBoolean() ? new CapitalRaidAllianceEntry() : null;
 			m_value32?.Decode(stream);
-			m_value52 = stream.ReadVInt();
+			i_value52 = stream.ReadVInt();
 			m_value8 = stream.ReadBoolean() ? stream.ReadLong() : null;
 			m_value16 = stream.ReadBoolean() ? new CapitalRaidAllianceEntry() : null;
 			m_value16?.Decode(stream);
 			m_value0 = stream.ReadBoolean() ? stream.ReadLong() : null;
-			m_value48 = stream.ReadVInt();
+			i_value48 = stream.ReadVInt();
 		}
 
 		public void Encode(ChecksumEncoder encoder)
@@ -98,7 +98,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 				encoder.WriteLong(m_value24);
 			encoder.WriteBoolean(m_value32 != null);
 			m_value32?.Encode(encoder);
-			encoder.WriteVInt(m_value52);
+			encoder.WriteVInt(i_value52);
 			encoder.WriteBoolean(m_value8 != null);
 			if (m_value8 != null)
 				encoder.WriteLong(m_value8);
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 			encoder.WriteBoolean(m_value0 != null);
 			if (m_value0 != null)
 				encoder.WriteLong(m_value0);
-			encoder.WriteVInt(m_value48);
+			encoder.WriteVInt(i_value48);
 		}
 	}
 }

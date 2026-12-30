@@ -13,26 +13,26 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player places a troop or the hero of a camp in an attack on a Builder Base.</summary>
 	public sealed class LogicBuilderBasePlaceAttackerCommand : LogicCommand
 	{
-		private int m_y;
+		private int i_y;
 		private LogicData m_slotData;
-		private int m_x;
+		private int i_x;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_y = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 			m_slotData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.BB_UNIT_SLOT) as LogicData;
-			m_x = stream.ReadVInt();
+			i_x = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_y);
 			ByteStreamHelper.WriteDataReference(encoder, m_slotData);
-			encoder.WriteVInt(m_x);
+			encoder.WriteVInt(i_x);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -58,13 +58,13 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -3;
 			}
 
-			if (m_x < 0 || m_x >= level.GetWidth() || m_y < 0 || m_y >= level.GetHeight())
+			if (i_x < 0 || i_x >= level.GetWidth() || i_y < 0 || i_y >= level.GetHeight())
 			{
 				return -5;
 			}
 
-			int tileX = m_x >> 9;
-			int tileY = m_y >> 9;
+			int tileX = i_x >> 9;
+			int tileY = i_y >> 9;
 
 			LogicTileMap tileMap = level.GetTileMap(level.GetStage());
 
@@ -73,7 +73,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -5;
 			}
 
-			if (!tileMap.IsPassablePathFinder(m_x >> 8, m_y >> 8))
+			if (!tileMap.IsPassablePathFinder(i_x >> 8, i_y >> 8))
 			{
 				return -4;
 			}
@@ -143,7 +143,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 					}
 
 					recalledHero.SetStage(level.GetStage());
-					recalledHero.SetInitialPosition(m_x, m_y);
+					recalledHero.SetInitialPosition(i_x, i_y);
 					recalledHero.DeployRecalled(0);
 					recalledHero.GetCombatComponent().RefreshTarget(true);
 
@@ -180,7 +180,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 					level.GetGameMode().EndAttackPreparation();
 				}
 
-				level.SetAttackerHeroPlaced(heroData, LogicPlaceHeroCommand.PlaceHero(playerAvatar, heroData, level, m_x, m_y, hitpoints, upgradeLevel, trainerAvatar, slot, 0));
+				level.SetAttackerHeroPlaced(heroData, LogicPlaceHeroCommand.PlaceHero(playerAvatar, heroData, level, i_x, i_y, hitpoints, upgradeLevel, trainerAvatar, slot, 0));
 				return 0;
 			}
 
@@ -227,7 +227,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 			if (recalledUnit != null)
 			{
 				recalledUnit.SetStage(level.GetStage());
-				recalledUnit.SetInitialPosition(m_x, m_y);
+				recalledUnit.SetInitialPosition(i_x, i_y);
 				recalledUnit.DeployRecalled(0);
 				recalledUnit.GetCombatComponent().RefreshTarget(true);
 
@@ -237,7 +237,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return 0;
 			}
 
-			LogicPlaceAttackerCommand.PlaceAttacker(playerAvatar, (LogicCharacterData)unitData, level, m_x, m_y, false, slot);
+			LogicPlaceAttackerCommand.PlaceAttacker(playerAvatar, (LogicCharacterData)unitData, level, i_x, i_y, false, slot);
 			return 0;
 		}
 
@@ -251,8 +251,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				jsonObject.Put("s", new LogicJSONNumber(m_slotData.GetGlobalID()));
 			}
 
-			jsonObject.Put("x", new LogicJSONNumber(m_x));
-			jsonObject.Put("y", new LogicJSONNumber(m_y));
+			jsonObject.Put("x", new LogicJSONNumber(i_x));
+			jsonObject.Put("y", new LogicJSONNumber(i_y));
 
 			return jsonObject;
 		}
@@ -268,8 +268,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			base.LoadFromJSON(baseObject);
 			m_slotData = LogicJSONHelper.GetDataFromObject(jsonRoot, "s", LogicDataType.BB_UNIT_SLOT, null);
-			m_x = LogicJSONHelper.GetInt(jsonRoot, "x", 0);
-			m_y = LogicJSONHelper.GetInt(jsonRoot, "y", 0);
+			i_x = LogicJSONHelper.GetInt(jsonRoot, "x", 0);
+			i_y = LogicJSONHelper.GetInt(jsonRoot, "y", 0);
 		}
 	}
 }

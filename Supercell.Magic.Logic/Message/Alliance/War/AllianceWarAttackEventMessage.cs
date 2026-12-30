@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 25364;
 
 		private AllianceWarMemberEntry m_allianceWarMemberEntry;
-		private int m_value152;
+		private int i_value152;
 
 		public AllianceWarAttackEventMessage() : base(0)
 		{
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceWarMemberEntry = new AllianceWarMemberEntry();
 			m_allianceWarMemberEntry.Decode(m_stream);
-			m_value152 = m_stream.ReadInt();
+			i_value152 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Encode();
 
 			m_allianceWarMemberEntry.Encode(m_stream);
-			m_stream.WriteInt(m_value152);
+			m_stream.WriteInt(i_value152);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Destruct();
 
 			m_allianceWarMemberEntry = null;
-			m_value152 = 0;
+			i_value152 = 0;
 		}
 
 		public LogicLong GetWarId() => m_allianceWarMemberEntry?.GetWarId();
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetAllianceWarMemberEntry(AllianceWarMemberEntry value) => m_allianceWarMemberEntry = value;
 
-		public int GetValue152() => m_value152;
+		public int GetValue152() => i_value152;
 
-		public void SetValue152(int value) => m_value152 = value;
+		public void SetValue152(int value) => i_value152 = value;
 	}
 }

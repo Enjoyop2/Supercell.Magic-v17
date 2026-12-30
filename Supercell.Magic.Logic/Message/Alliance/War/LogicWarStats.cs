@@ -6,28 +6,28 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	public class LogicWarStats
 	{
 		private LogicLong m_avatarId;
-		private int m_attacks;
-		private int m_attackStars;
-		private int m_defenseStars;
-		private int m_destructionPct;
+		private int i_attacks;
+		private int i_attackStars;
+		private int i_defenseStars;
+		private int i_destructionPct;
 
 		public virtual void Destruct()
 		{
 			m_avatarId = null;
-			m_attacks = 0;
-			m_attackStars = 0;
-			m_defenseStars = 0;
-			m_destructionPct = 0;
+			i_attacks = 0;
+			i_attackStars = 0;
+			i_defenseStars = 0;
+			i_destructionPct = 0;
 		}
 
 		/// <summary>LogicWarStats::encode (0x100CD7338).</summary>
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
 			m_avatarId.Encode(encoder);
-			encoder.WriteInt(m_attacks);
-			encoder.WriteInt(m_attackStars);
-			encoder.WriteInt(m_defenseStars);
-			encoder.WriteInt(m_destructionPct);
+			encoder.WriteInt(i_attacks);
+			encoder.WriteInt(i_attackStars);
+			encoder.WriteInt(i_defenseStars);
+			encoder.WriteInt(i_destructionPct);
 		}
 
 		/// <summary>LogicWarStats::decode (0x100CD73AC).</summary>
@@ -35,10 +35,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			m_avatarId = new LogicLong();
 			m_avatarId.Decode(stream);
-			m_attacks = stream.ReadInt();
-			m_attackStars = stream.ReadInt();
-			m_defenseStars = stream.ReadInt();
-			m_destructionPct = stream.ReadInt();
+			i_attacks = stream.ReadInt();
+			i_attackStars = stream.ReadInt();
+			i_defenseStars = stream.ReadInt();
+			i_destructionPct = stream.ReadInt();
 		}
 
 		public LogicLong GetAvatarId()
@@ -48,32 +48,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public int GetAttacks()
 		{
-			return m_attacks;
+			return i_attacks;
 		}
 
 		public int GetAttackStars()
 		{
-			return m_attackStars;
+			return i_attackStars;
 		}
 
 		public int GetDefenseStars()
 		{
-			return m_defenseStars;
+			return i_defenseStars;
 		}
 
 		public int GetDestructionPct()
 		{
-			return m_destructionPct;
+			return i_destructionPct;
 		}
 
 		public void SetAvatarId(LogicLong value) => m_avatarId = value;
 
-		public void SetAttacks(int value) => m_attacks = value;
+		public void SetAttacks(int value) => i_attacks = value;
 
-		public void SetAttackStars(int value) => m_attackStars = value;
+		public void SetAttackStars(int value) => i_attackStars = value;
 
-		public void SetDefenseStars(int value) => m_defenseStars = value;
+		public void SetDefenseStars(int value) => i_defenseStars = value;
 
-		public void SetDestructionPct(int value) => m_destructionPct = value;
+		public void SetDestructionPct(int value) => i_destructionPct = value;
 	}
 }

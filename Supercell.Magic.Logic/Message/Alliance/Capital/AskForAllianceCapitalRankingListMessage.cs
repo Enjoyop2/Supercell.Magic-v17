@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 13877;
 
-		private bool m_value152;
+		private bool b_value152;
 		private LogicLong m_allianceId;
 
 		public AskForAllianceCapitalRankingListMessage() : base(0) { }
@@ -17,9 +17,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 66;
 
-		public bool GetValue152() => m_value152;
+		public bool GetValue152() => b_value152;
 
-		public void SetValue152(bool value) => m_value152 = value;
+		public void SetValue152(bool value) => b_value152 = value;
 
 		public LogicLong GetAllianceId() => m_allianceId;
 
@@ -28,14 +28,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value152 = m_stream.ReadBoolean();
+			b_value152 = m_stream.ReadBoolean();
 			m_allianceId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteBoolean(m_value152);
+			m_stream.WriteBoolean(b_value152);
 			m_stream.WriteBoolean(m_allianceId != null);
 			if (m_allianceId != null)
 				m_stream.WriteLong(m_allianceId);

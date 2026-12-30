@@ -6,11 +6,11 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicTransactionsRevokedCommand : LogicServerCommand
 	{
-		private int m_diamondCount;
+		private int i_diamondCount;
 
 		public void SetAmount(int diamondCount)
 		{
-			m_diamondCount = diamondCount;
+			i_diamondCount = diamondCount;
 		}
 
 		public override void Destruct()
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_diamondCount = stream.ReadVInt();
+			i_diamondCount = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_diamondCount);
+			encoder.WriteVInt(i_diamondCount);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -36,10 +36,10 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (playerAvatar != null)
 			{
-				if (m_diamondCount >= 1)
+				if (i_diamondCount >= 1)
 				{
-					playerAvatar.UseDiamonds(m_diamondCount);
-					playerAvatar.AddCumulativePurchasedDiamonds(-m_diamondCount);
+					playerAvatar.UseDiamonds(i_diamondCount);
+					playerAvatar.AddCumulativePurchasedDiamonds(-i_diamondCount);
 				}
 
 				return 0;

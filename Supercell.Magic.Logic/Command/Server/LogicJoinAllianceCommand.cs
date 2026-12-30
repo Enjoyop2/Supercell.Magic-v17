@@ -12,40 +12,40 @@ namespace Supercell.Magic.Logic.Command.Server
 		private LogicLong m_allianceId;
 		private LogicTask m_allianceGamesTask;
 
-		private string m_allianceName;
+		private string s_allianceName;
 
-		private int m_allianceBadgeId;
-		private int m_allianceExpLevel;
-		private int m_allianceGamesTaskProgress;
-		private int m_allianceGamesTaskExpirationTime;
+		private int i_allianceBadgeId;
+		private int i_allianceExpLevel;
+		private int i_allianceGamesTaskProgress;
+		private int i_allianceGamesTaskExpirationTime;
 
-		private bool m_allianceCreate;
-		private bool m_allianceLeader;
+		private bool b_allianceCreate;
+		private bool b_allianceLeader;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
 			m_allianceId = null;
-			m_allianceName = null;
+			s_allianceName = null;
 			m_allianceGamesTask = null;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			m_allianceId = stream.ReadLong();
-			m_allianceName = stream.ReadString(900000);
-			m_allianceBadgeId = stream.ReadInt();
-			m_allianceCreate = stream.ReadBoolean();
-			m_allianceExpLevel = stream.ReadInt();
-			m_allianceLeader = stream.ReadBoolean();
+			s_allianceName = stream.ReadString(900000);
+			i_allianceBadgeId = stream.ReadInt();
+			b_allianceCreate = stream.ReadBoolean();
+			i_allianceExpLevel = stream.ReadInt();
+			b_allianceLeader = stream.ReadBoolean();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceGamesTask = new LogicTask();
 				m_allianceGamesTask.Decode(stream);
-				m_allianceGamesTaskProgress = stream.ReadInt();
-				m_allianceGamesTaskExpirationTime = stream.ReadInt();
+				i_allianceGamesTaskProgress = stream.ReadInt();
+				i_allianceGamesTaskExpirationTime = stream.ReadInt();
 			}
 
 			base.Decode(stream);
@@ -54,19 +54,19 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteString(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeId);
-			encoder.WriteBoolean(m_allianceCreate);
-			encoder.WriteInt(m_allianceExpLevel);
-			encoder.WriteBoolean(m_allianceLeader);
+			encoder.WriteString(s_allianceName);
+			encoder.WriteInt(i_allianceBadgeId);
+			encoder.WriteBoolean(b_allianceCreate);
+			encoder.WriteInt(i_allianceExpLevel);
+			encoder.WriteBoolean(b_allianceLeader);
 
 			encoder.WriteBoolean(m_allianceGamesTask != null);
 
 			if (m_allianceGamesTask != null)
 			{
 				m_allianceGamesTask.Encode(encoder);
-				encoder.WriteInt(m_allianceGamesTaskProgress);
-				encoder.WriteInt(m_allianceGamesTaskExpirationTime);
+				encoder.WriteInt(i_allianceGamesTaskProgress);
+				encoder.WriteInt(i_allianceGamesTaskExpirationTime);
 			}
 
 			base.Encode(encoder);
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (playerAvatar != null)
 			{
-				if (m_allianceCreate)
+				if (b_allianceCreate)
 				{
 					LogicGlobals globals = LogicDataTables.GetGlobals();
 					LogicResourceData resource = globals.GetAllianceCreateResourceData();
@@ -89,26 +89,26 @@ namespace Supercell.Magic.Logic.Command.Server
 				}
 
 				playerAvatar.SetAllianceId(m_allianceId.Clone());
-				playerAvatar.SetAllianceName(m_allianceName);
-				playerAvatar.SetAllianceBadgeInfo(m_allianceBadgeId);
-				playerAvatar.SetAllianceExpLevel(m_allianceExpLevel);
-				playerAvatar.SetAllianceRole(m_allianceLeader || m_allianceCreate ? LogicAvatarAllianceRole.LEADER : LogicAvatarAllianceRole.MEMBER);
+				playerAvatar.SetAllianceName(s_allianceName);
+				playerAvatar.SetAllianceBadgeInfo(i_allianceBadgeId);
+				playerAvatar.SetAllianceExpLevel(i_allianceExpLevel);
+				playerAvatar.SetAllianceRole(b_allianceLeader || b_allianceCreate ? LogicAvatarAllianceRole.LEADER : LogicAvatarAllianceRole.MEMBER);
 				playerAvatar.SetAllianceGamesTask(m_allianceGamesTask);
 
 				if (playerAvatar.GetAllianceGamesTaskProgress() != null)
 				{
-					playerAvatar.GetAllianceGamesTaskProgress().ExpirationTime = m_allianceGamesTaskExpirationTime;
-					playerAvatar.GetAllianceGamesTaskProgress().Progress = m_allianceGamesTaskProgress;
+					playerAvatar.GetAllianceGamesTaskProgress().ExpirationTime = i_allianceGamesTaskExpirationTime;
+					playerAvatar.GetAllianceGamesTaskProgress().Progress = i_allianceGamesTaskProgress;
 				}
 
-				playerAvatar.GetChangeListener().AllianceJoined(playerAvatar.GetAllianceId(), m_allianceName, m_allianceBadgeId, m_allianceExpLevel,
+				playerAvatar.GetChangeListener().AllianceJoined(playerAvatar.GetAllianceId(), s_allianceName, i_allianceBadgeId, i_allianceExpLevel,
 																playerAvatar.GetAllianceRole());
 
 				LogicGameListener gameListener = level.GetGameListener();
 
 				if (gameListener != null)
 				{
-					if (m_allianceCreate)
+					if (b_allianceCreate)
 					{
 						gameListener.AllianceCreated();
 					}
@@ -137,17 +137,17 @@ namespace Supercell.Magic.Logic.Command.Server
 		public void SetAllianceData(LogicLong allianceId, string allianceName, int allianceBadgeId, int allianceExpLevel, bool isNewAlliance)
 		{
 			m_allianceId = allianceId;
-			m_allianceName = allianceName;
-			m_allianceBadgeId = allianceBadgeId;
-			m_allianceExpLevel = allianceExpLevel;
-			m_allianceCreate = isNewAlliance;
+			s_allianceName = allianceName;
+			i_allianceBadgeId = allianceBadgeId;
+			i_allianceExpLevel = allianceExpLevel;
+			b_allianceCreate = isNewAlliance;
 		}
 
 		public void SetAllianceGamesTask(LogicTask task) => m_allianceGamesTask = task;
 
-		public void SetAllianceGamesTaskProgress(int progress) => m_allianceGamesTaskProgress = progress;
+		public void SetAllianceGamesTaskProgress(int progress) => i_allianceGamesTaskProgress = progress;
 
-		public void SetAllianceGamesTaskExpirationTime(int time) => m_allianceGamesTaskExpirationTime = time;
+		public void SetAllianceGamesTaskExpirationTime(int time) => i_allianceGamesTaskExpirationTime = time;
 
 		public LogicLong GetAllianceId()
 		{

@@ -17,48 +17,48 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		private const string JSON_ATTRIBUTE_ALLIANCE_NAME = "name";
 		private const string JSON_ATTRIBUTE_ALLIANCE_BADGE_ID = "badgeId";
 
-		private int m_expLevel;
-		private int m_attackWinCount;
-		private int m_attackLoseCount;
-		private int m_defenseWinCount;
-		private int m_defenseLoseCount;
-		private int m_leagueType;
-		private int m_allianceBadgeData;
-		private int m_value100;
-		private int m_value104;
+		private int i_expLevel;
+		private int i_attackWinCount;
+		private int i_attackLoseCount;
+		private int i_defenseWinCount;
+		private int i_defenseLoseCount;
+		private int i_leagueType;
+		private int i_allianceBadgeData;
+		private int i_value100;
+		private int i_value104;
 
-		private string m_country;
-		private string m_allianceName;
+		private string s_country;
+		private string s_allianceName;
 
 		private LogicLong m_homeId;
 		private LogicLong m_allianceId;
 
 		public AvatarRankingEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_expLevel);
-			encoder.WriteInt(m_attackWinCount);
-			encoder.WriteInt(m_attackLoseCount);
-			encoder.WriteInt(m_defenseWinCount);
-			encoder.WriteInt(m_defenseLoseCount);
-			encoder.WriteInt(m_leagueType);
-			encoder.WriteString(m_country);
+			encoder.WriteInt(i_expLevel);
+			encoder.WriteInt(i_attackWinCount);
+			encoder.WriteInt(i_attackLoseCount);
+			encoder.WriteInt(i_defenseWinCount);
+			encoder.WriteInt(i_defenseLoseCount);
+			encoder.WriteInt(i_leagueType);
+			encoder.WriteString(s_country);
 			encoder.WriteLong(m_homeId);
-			encoder.WriteInt(m_value100);
-			encoder.WriteInt(m_value104);
+			encoder.WriteInt(i_value100);
+			encoder.WriteInt(i_value104);
 
 			if (m_allianceId != null)
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_allianceId);
-				encoder.WriteString(m_allianceName);
-				encoder.WriteInt(m_allianceBadgeData);
+				encoder.WriteString(s_allianceName);
+				encoder.WriteInt(i_allianceBadgeData);
 			}
 			else
 			{
@@ -70,22 +70,22 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Decode(stream);
 
-			m_expLevel = stream.ReadInt();
-			m_attackWinCount = stream.ReadInt();
-			m_attackLoseCount = stream.ReadInt();
-			m_defenseWinCount = stream.ReadInt();
-			m_defenseLoseCount = stream.ReadInt();
-			m_leagueType = stream.ReadInt();
-			m_country = stream.ReadString(900000);
+			i_expLevel = stream.ReadInt();
+			i_attackWinCount = stream.ReadInt();
+			i_attackLoseCount = stream.ReadInt();
+			i_defenseWinCount = stream.ReadInt();
+			i_defenseLoseCount = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
+			s_country = stream.ReadString(900000);
 			m_homeId = stream.ReadLong();
-			m_value100 = stream.ReadInt();
-			m_value104 = stream.ReadInt();
+			i_value100 = stream.ReadInt();
+			i_value104 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceBadgeData = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceBadgeData = stream.ReadInt();
 			}
 		}
 
@@ -99,17 +99,17 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			clone.SetScore(GetScore());
 			clone.SetPreviousOrder(GetPreviousOrder());
 
-			clone.m_expLevel = m_expLevel;
-			clone.m_attackWinCount = m_attackWinCount;
-			clone.m_attackLoseCount = m_attackLoseCount;
-			clone.m_defenseWinCount = m_defenseWinCount;
-			clone.m_defenseLoseCount = m_defenseLoseCount;
-			clone.m_leagueType = m_leagueType;
-			clone.m_value100 = m_value100;
-			clone.m_value104 = m_value104;
-			clone.m_country = m_country;
-			clone.m_allianceName = m_allianceName;
-			clone.m_allianceBadgeData = m_allianceBadgeData;
+			clone.i_expLevel = i_expLevel;
+			clone.i_attackWinCount = i_attackWinCount;
+			clone.i_attackLoseCount = i_attackLoseCount;
+			clone.i_defenseWinCount = i_defenseWinCount;
+			clone.i_defenseLoseCount = i_defenseLoseCount;
+			clone.i_leagueType = i_leagueType;
+			clone.i_value100 = i_value100;
+			clone.i_value104 = i_value104;
+			clone.s_country = s_country;
+			clone.s_allianceName = s_allianceName;
+			clone.i_allianceBadgeData = i_allianceBadgeData;
 			clone.m_homeId = m_homeId.Clone();
 			clone.m_allianceId = m_allianceId?.Clone();
 
@@ -120,109 +120,109 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Destruct();
 
-			m_expLevel = 0;
-			m_attackWinCount = 0;
-			m_attackLoseCount = 0;
-			m_defenseWinCount = 0;
-			m_defenseLoseCount = 0;
-			m_leagueType = 0;
-			m_country = null;
+			i_expLevel = 0;
+			i_attackWinCount = 0;
+			i_attackLoseCount = 0;
+			i_defenseWinCount = 0;
+			i_defenseLoseCount = 0;
+			i_leagueType = 0;
+			s_country = null;
 			m_homeId = null;
-			m_value100 = 0;
-			m_value104 = 0;
+			i_value100 = 0;
+			i_value104 = 0;
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetAttackWinCount()
 		{
-			return m_attackWinCount;
+			return i_attackWinCount;
 		}
 
 		public void SetAttackWinCount(int value)
 		{
-			m_attackWinCount = value;
+			i_attackWinCount = value;
 		}
 
 		public int GetAttackLoseCount()
 		{
-			return m_attackLoseCount;
+			return i_attackLoseCount;
 		}
 
 		public void SetAttackLoseCount(int value)
 		{
-			m_attackLoseCount = value;
+			i_attackLoseCount = value;
 		}
 
 		public int GetDefenseWinCount()
 		{
-			return m_defenseWinCount;
+			return i_defenseWinCount;
 		}
 
 		public void SetDefenseWinCount(int value)
 		{
-			m_defenseWinCount = value;
+			i_defenseWinCount = value;
 		}
 
 		public int GetDefenseLoseCount()
 		{
-			return m_defenseLoseCount;
+			return i_defenseLoseCount;
 		}
 
 		public void SetDefenseLoseCount(int value)
 		{
-			m_defenseLoseCount = value;
+			i_defenseLoseCount = value;
 		}
 
 		public int GetLeagueType()
 		{
-			return m_leagueType;
+			return i_leagueType;
 		}
 
 		public void SetLeagueType(int value)
 		{
-			m_leagueType = value;
+			i_leagueType = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public string GetCountry()
 		{
-			return m_country;
+			return s_country;
 		}
 
 		public void SetCountry(string value)
 		{
-			m_country = value;
+			s_country = value;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public LogicLong GetHomeId()
@@ -249,12 +249,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL, new LogicJSONNumber(m_expLevel));
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_WIN_COUNT, new LogicJSONNumber(m_attackWinCount));
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_LOSE_COUNT, new LogicJSONNumber(m_attackLoseCount));
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_WIN_COUNT, new LogicJSONNumber(m_defenseWinCount));
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_LOSE_COUNT, new LogicJSONNumber(m_defenseLoseCount));
-			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_LEAGUE_TYPE, new LogicJSONNumber(m_leagueType));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL, new LogicJSONNumber(i_expLevel));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_WIN_COUNT, new LogicJSONNumber(i_attackWinCount));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_LOSE_COUNT, new LogicJSONNumber(i_attackLoseCount));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_WIN_COUNT, new LogicJSONNumber(i_defenseWinCount));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_LOSE_COUNT, new LogicJSONNumber(i_defenseLoseCount));
+			jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_LEAGUE_TYPE, new LogicJSONNumber(i_leagueType));
 
 			if (m_allianceId != null)
 			{
@@ -265,8 +265,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				allianceIdArray.Add(new LogicJSONNumber(m_allianceId.GetLowerInt()));
 
 				allianceObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_ID, allianceIdArray);
-				allianceObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_NAME, new LogicJSONString(m_allianceName));
-				allianceObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_BADGE_ID, new LogicJSONNumber(m_allianceBadgeData));
+				allianceObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_NAME, new LogicJSONString(s_allianceName));
+				allianceObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_BADGE_ID, new LogicJSONNumber(i_allianceBadgeData));
 
 				jsonObject.Put(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE, allianceObject);
 			}
@@ -278,12 +278,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Load(jsonObject);
 
-			m_expLevel = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL).GetIntValue();
-			m_attackWinCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_WIN_COUNT).GetIntValue();
-			m_attackLoseCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_LOSE_COUNT).GetIntValue();
-			m_defenseWinCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_WIN_COUNT).GetIntValue();
-			m_defenseLoseCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_LOSE_COUNT).GetIntValue();
-			m_leagueType = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_LEAGUE_TYPE).GetIntValue();
+			i_expLevel = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL).GetIntValue();
+			i_attackWinCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_WIN_COUNT).GetIntValue();
+			i_attackLoseCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ATTACK_LOSE_COUNT).GetIntValue();
+			i_defenseWinCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_WIN_COUNT).GetIntValue();
+			i_defenseLoseCount = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_DEFENSE_LOSE_COUNT).GetIntValue();
+			i_leagueType = jsonObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_LEAGUE_TYPE).GetIntValue();
 
 			LogicJSONObject allianceObject = jsonObject.GetJSONObject(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE);
 
@@ -292,8 +292,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				LogicJSONArray allianceIdArray = allianceObject.GetJSONArray(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_ID);
 
 				m_allianceId = new LogicLong(allianceIdArray.GetJSONNumber(0).GetIntValue(), allianceIdArray.GetJSONNumber(1).GetIntValue());
-				m_allianceName = allianceObject.GetJSONString(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_NAME).GetStringValue();
-				m_allianceBadgeData = allianceObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_BADGE_ID).GetIntValue();
+				s_allianceName = allianceObject.GetJSONString(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_NAME).GetStringValue();
+				i_allianceBadgeData = allianceObject.GetJSONNumber(AvatarRankingEntry.JSON_ATTRIBUTE_ALLIANCE_BADGE_ID).GetIntValue();
 			}
 
 			m_homeId = GetId().Clone();

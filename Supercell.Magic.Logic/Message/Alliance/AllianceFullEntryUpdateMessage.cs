@@ -7,10 +7,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 22767;
 
-		private string m_description;
+		private string s_description;
 		private AllianceWarHeaderList m_allianceWarHeaderList;
 		private AllianceHeaderEntry m_allianceHeaderEntry;
-		private bool m_value208;
+		private bool b_value208;
 		private AllianceCapitalInfo m_allianceCapitalInfo;
 		private AllianceNotice m_allianceNotice;
 		private LogicArrayList<AllianceEventProgress> m_allianceEventProgressList;
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public AllianceFullEntryUpdateMessage(short messageVersion) : base(messageVersion)
 		{
-			m_description = string.Empty;
+			s_description = string.Empty;
 			m_allianceWarHeaderList = new AllianceWarHeaderList();
 		}
 
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Decode();
 
-			m_description = m_stream.ReadStringReference(1000);
+			s_description = m_stream.ReadStringReference(1000);
 
 			m_allianceWarHeaderList = new AllianceWarHeaderList();
 			m_allianceWarHeaderList.Decode(m_stream);
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceHeaderEntry = new AllianceHeaderEntry();
 			m_allianceHeaderEntry.Decode(m_stream);
 
-			m_value208 = m_stream.ReadBoolean();
+			b_value208 = m_stream.ReadBoolean();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -71,10 +71,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Encode();
 
-			m_stream.WriteStringReference(m_description);
+			m_stream.WriteStringReference(s_description);
 			m_allianceWarHeaderList.Encode(m_stream);
 			m_allianceHeaderEntry.Encode(m_stream);
-			m_stream.WriteBoolean(m_value208);
+			m_stream.WriteBoolean(b_value208);
 
 			if (m_allianceCapitalInfo != null)
 			{
@@ -125,10 +125,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Destruct();
 
-			m_description = string.Empty;
+			s_description = string.Empty;
 			m_allianceWarHeaderList = new AllianceWarHeaderList();
 			m_allianceHeaderEntry = null;
-			m_value208 = false;
+			b_value208 = false;
 			m_allianceCapitalInfo = null;
 			m_allianceNotice = null;
 			m_allianceEventProgressList = null;
@@ -136,12 +136,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetDescription()
 		{
-			return m_description;
+			return s_description;
 		}
 
 		public void SetDescription(string value)
 		{
-			m_description = value;
+			s_description = value;
 		}
 
 		public AllianceWarHeaderList GetAllianceWarHeaderList()

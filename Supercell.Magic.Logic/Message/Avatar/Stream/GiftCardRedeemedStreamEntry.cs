@@ -5,7 +5,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class GiftCardRedeemedStreamEntry : AvatarStreamEntry
 	{
-		private int m_value48;
+		private int i_value48;
 		private LogicDeliverableBundle m_value56;
 
 		public GiftCardRedeemedStreamEntry()
@@ -15,7 +15,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public override void Decode(ByteStream stream)
 		{
-			m_value48 = stream.ReadInt();
+			i_value48 = stream.ReadInt();
 
 			m_value56 = new LogicDeliverableBundle();
 			m_value56.Decode(stream);
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_value48);
+			encoder.WriteInt(i_value48);
 			m_value56.Encode(encoder);
 			base.Encode(encoder);
 		}
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 		{
 			base.Destruct();
 
-			m_value48 = 0;
+			i_value48 = 0;
 			m_value56 = new LogicDeliverableBundle();
 		}
 

@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 13261;
 
-		private bool m_value152;
+		private bool b_value152;
 		private LogicCapitalDistrictData m_value144;
 
 		public GoOwnAllianceDistrictMessage() : base(0) { }
@@ -18,9 +18,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 9;
 
-		public bool GetValue152() => m_value152;
+		public bool GetValue152() => b_value152;
 
-		public void SetValue152(bool value) => m_value152 = value;
+		public void SetValue152(bool value) => b_value152 = value;
 
 		public LogicCapitalDistrictData GetValue144() => m_value144;
 
@@ -29,14 +29,14 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value152 = m_stream.ReadBoolean();
+			b_value152 = m_stream.ReadBoolean();
 			m_value144 = (LogicCapitalDistrictData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CAPITAL_DISTRICT);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteBoolean(m_value152);
+			m_stream.WriteBoolean(b_value152);
 			ByteStreamHelper.WriteDataReference(m_stream, m_value144);
 		}
 	}

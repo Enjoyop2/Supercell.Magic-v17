@@ -11,19 +11,19 @@ namespace Supercell.Magic.Logic.Offer
 	public class LogicDeliverableResource : LogicDeliverable
 	{
 		private LogicResourceData m_resourceData;
-		private int m_resourceAmount;
+		private int i_resourceAmount;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_resourceAmount = stream.ReadVInt();
+			i_resourceAmount = stream.ReadVInt();
 			m_resourceData = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_resourceAmount);
+			encoder.WriteVInt(i_resourceAmount);
 			ByteStreamHelper.WriteDataReference(encoder, m_resourceData);
 		}
 
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			LogicJSONHelper.SetLogicData(jsonObject, "resource", m_resourceData);
-			jsonObject.Put("resourceAmount", new LogicJSONNumber(m_resourceAmount));
+			jsonObject.Put("resourceAmount", new LogicJSONNumber(i_resourceAmount));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_resourceData = (LogicResourceData)LogicJSONHelper.GetLogicData(jsonObject, "resource");
-			m_resourceAmount = LogicJSONHelper.GetInt(jsonObject, "resourceAmount");
+			i_resourceAmount = LogicJSONHelper.GetInt(jsonObject, "resourceAmount");
 		}
 
 		public override int GetDeliverableType()
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			if (IsRevoke())
 			{
-				return LogicRevokeHelper.RevokeResources(level, m_resourceData, m_resourceAmount);
+				return LogicRevokeHelper.RevokeResources(level, m_resourceData, i_resourceAmount);
 			}
 
 			if (m_resourceData.IsPremiumCurrency())
@@ -64,20 +64,20 @@ namespace Supercell.Magic.Logic.Offer
 
 			if (m_resourceData == LogicDataTables.GetCapitalResourceData())
 			{
-				avatar.AddCapitalResource(m_resourceAmount);
+				avatar.AddCapitalResource(i_resourceAmount);
 			}
 			else if (m_resourceData.IsUncapped())
 			{
-				if (GetMaxDeliverableResourceAmount(level) < m_resourceAmount)
+				if (GetMaxDeliverableResourceAmount(level) < i_resourceAmount)
 				{
 					return false;
 				}
 
-				avatar.CommodityCountChangeHelper(0, m_resourceData, m_resourceAmount);
+				avatar.CommodityCountChangeHelper(0, m_resourceData, i_resourceAmount);
 			}
 			else
 			{
-				int count = avatar.GetResourceCount(m_resourceData) + m_resourceAmount;
+				int count = avatar.GetResourceCount(m_resourceData) + i_resourceAmount;
 
 				avatar.SetResourceCount(m_resourceData, count);
 				avatar.GetChangeListener().CommodityCountChanged(0, m_resourceData, count);
@@ -93,7 +93,7 @@ namespace Supercell.Magic.Logic.Offer
 				return false;
 			}
 
-			return IsRevoke() || !checkLimits && !m_resourceData.IsUncapped() || GetMaxDeliverableResourceAmount(level) >= m_resourceAmount;
+			return IsRevoke() || !checkLimits && !m_resourceData.IsUncapped() || GetMaxDeliverableResourceAmount(level) >= i_resourceAmount;
 		}
 
 		/// <summary>The part that fits below the limit of the player. Medals and event resources have limits of their own.</summary>
@@ -105,10 +105,10 @@ namespace Supercell.Magic.Logic.Offer
 
 			if (maxCount != 0)
 			{
-				return LogicMath.Clamp(maxCount - count, 0, m_resourceAmount);
+				return LogicMath.Clamp(maxCount - count, 0, i_resourceAmount);
 			}
 
-			return LogicMath.Min(avatar.GetResourceCap(m_resourceData) - count, m_resourceAmount);
+			return LogicMath.Min(avatar.GetResourceCap(m_resourceData) - count, i_resourceAmount);
 		}
 
 		private int GetUncappedResourceLimit()
@@ -138,7 +138,7 @@ namespace Supercell.Magic.Logic.Offer
 
 			LogicDeliverableBundle bundle = new LogicDeliverableBundle();
 			int amount = GetMaxDeliverableResourceAmount(level);
-			int overflow = m_resourceAmount - amount;
+			int overflow = i_resourceAmount - amount;
 
 			bundle.AddResources(m_resourceData, amount);
 
@@ -188,12 +188,12 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetResourceAmount()
 		{
-			return m_resourceAmount;
+			return i_resourceAmount;
 		}
 
 		public void SetResourceAmount(int value)
 		{
-			m_resourceAmount = value;
+			i_resourceAmount = value;
 		}
 	}
 }

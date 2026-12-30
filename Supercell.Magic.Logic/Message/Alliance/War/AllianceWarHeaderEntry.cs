@@ -6,44 +6,44 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	public class AllianceWarHeaderEntry
 	{
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeInfo;
-		private int m_allianceExpLevel;
-		private int m_value32;
+		private string s_allianceName;
+		private int i_allianceBadgeInfo;
+		private int i_allianceExpLevel;
+		private int i_value32;
 		private long m_value40;
 
 		public AllianceWarHeaderEntry()
 		{
-			m_allianceName = string.Empty;
+			s_allianceName = string.Empty;
 		}
 
 		public void Decode(ByteStream stream)
 		{
 			m_allianceId = stream.ReadLong();
-			m_allianceName = stream.ReadStringReference(900000);
-			m_allianceBadgeInfo = stream.ReadInt();
-			m_allianceExpLevel = stream.ReadInt();
-			m_value32 = stream.ReadInt();
+			s_allianceName = stream.ReadStringReference(900000);
+			i_allianceBadgeInfo = stream.ReadInt();
+			i_allianceExpLevel = stream.ReadInt();
+			i_value32 = stream.ReadInt();
 			m_value40 = stream.ReadLongLong();
 		}
 
 		public void Encode(ByteStream stream)
 		{
 			stream.WriteLong(m_allianceId);
-			stream.WriteStringReference(m_allianceName);
-			stream.WriteInt(m_allianceBadgeInfo);
-			stream.WriteInt(m_allianceExpLevel);
-			stream.WriteInt(m_value32);
+			stream.WriteStringReference(s_allianceName);
+			stream.WriteInt(i_allianceBadgeInfo);
+			stream.WriteInt(i_allianceExpLevel);
+			stream.WriteInt(i_value32);
 			stream.WriteLongLong(m_value40);
 		}
 
 		public void Destruct()
 		{
 			m_allianceId = null;
-			m_allianceName = string.Empty;
-			m_allianceBadgeInfo = 0;
-			m_allianceExpLevel = 0;
-			m_value32 = 0;
+			s_allianceName = string.Empty;
+			i_allianceBadgeInfo = 0;
+			i_allianceExpLevel = 0;
+			i_value32 = 0;
 			m_value40 = 0;
 		}
 
@@ -59,32 +59,32 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeInfo()
 		{
-			return m_allianceBadgeInfo;
+			return i_allianceBadgeInfo;
 		}
 
 		public void SetAllianceBadgeInfo(int value)
 		{
-			m_allianceBadgeInfo = value;
+			i_allianceBadgeInfo = value;
 		}
 
 		public int GetAllianceExpLevel()
 		{
-			return m_allianceExpLevel;
+			return i_allianceExpLevel;
 		}
 
 		public void SetAllianceExpLevel(int value)
 		{
-			m_allianceExpLevel = value;
+			i_allianceExpLevel = value;
 		}
 	}
 }

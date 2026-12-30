@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCancelForgeCommand : LogicCommand
 	{
-		private int m_slot;
+		private int i_slot;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_slot = stream.ReadVInt();
+			i_slot = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_slot);
+			encoder.WriteVInt(i_slot);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -39,12 +39,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_slot < 1 || m_slot >= LogicForge.SLOT_COUNT)
+			if (i_slot < 1 || i_slot >= LogicForge.SLOT_COUNT)
 			{
 				return -2;
 			}
 
-			return forge.CancelForge(m_slot) ? 0 : -3;
+			return forge.CancelForge(i_slot) ? 0 : -3;
 		}
 	}
 }

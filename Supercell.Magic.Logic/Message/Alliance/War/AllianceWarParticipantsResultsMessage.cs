@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 27999;
 
-		private int m_result;
+		private int i_result;
 		private LogicArrayList<LogicLong> m_value152 = new LogicArrayList<LogicLong>();
 
 		public AllianceWarParticipantsResultsMessage() : base(0)
@@ -20,9 +20,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Decode();
 
-			m_result = m_stream.ReadVInt();
+			i_result = m_stream.ReadVInt();
 
-			if (m_result == 0)
+			if (i_result == 0)
 			{
 				int count = m_stream.ReadVInt();
 				m_value152.Clear();
@@ -38,9 +38,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Encode();
 
-			m_stream.WriteVInt(m_result);
+			m_stream.WriteVInt(i_result);
 
-			if (m_result == 0)
+			if (i_result == 0)
 			{
 				m_stream.WriteVInt(m_value152.Size());
 
@@ -59,13 +59,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Destruct();
 
-			m_result = 0;
+			i_result = 0;
 			m_value152 = null;
 		}
 
-		public int GetResult() => m_result;
+		public int GetResult() => i_result;
 
-		public void SetResult(int value) => m_result = value;
+		public void SetResult(int value) => i_result = value;
 
 		public LogicArrayList<LogicLong> GetValue152() => m_value152;
 

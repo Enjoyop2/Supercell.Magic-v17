@@ -5,9 +5,9 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicHeroFlagData (hero_flags).</summary>
 	public class LogicHeroFlagData : LogicGameObjectData
 	{
-		private int m_width;
-		private int m_height;
-		private int m_passableSubtilesAtEdge;
+		private int i_width;
+		private int i_height;
+		private int i_passableSubtilesAtEdge;
 
 		public LogicHeroFlagData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -18,24 +18,24 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_width = GetIntegerValue("Width", 0);
-			m_height = GetIntegerValue("Height", 0);
-			m_passableSubtilesAtEdge = GetIntegerValue("PassableSubtilesAtEdge", 0);
+			i_width = GetIntegerValue("Width", 0);
+			i_height = GetIntegerValue("Height", 0);
+			i_passableSubtilesAtEdge = GetIntegerValue("PassableSubtilesAtEdge", 0);
 		}
 
 		public int GetWidth()
 		{
-			return m_width;
+			return i_width;
 		}
 
 		public int GetHeight()
 		{
-			return m_height;
+			return i_height;
 		}
 
 		public int GetPassableSubtilesAtEdge()
 		{
-			return m_passableSubtilesAtEdge;
+			return i_passableSubtilesAtEdge;
 		}
 	}
 }

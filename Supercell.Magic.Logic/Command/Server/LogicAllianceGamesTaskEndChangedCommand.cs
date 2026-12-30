@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicAllianceGamesTaskEndChangedCommand : LogicServerCommand
 	{
-		private int m_taskId;
-		private int m_expirationTime;
+		private int i_taskId;
+		private int i_expirationTime;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_taskId = stream.ReadInt();
-			m_expirationTime = stream.ReadInt();
+			i_taskId = stream.ReadInt();
+			i_expirationTime = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_taskId);
-			encoder.WriteInt(m_expirationTime);
+			encoder.WriteInt(i_taskId);
+			encoder.WriteInt(i_expirationTime);
 			base.Encode(encoder);
 		}
 
@@ -28,12 +28,12 @@ namespace Supercell.Magic.Logic.Command.Server
 		{
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			if (m_taskId == -1)
+			if (i_taskId == -1)
 			{
 				return -1;
 			}
 
-			if (m_expirationTime < 1 || playerAvatar == null)
+			if (i_expirationTime < 1 || playerAvatar == null)
 			{
 				return -2;
 			}
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -4;
 			}
 
-			if (task.InstanceId != m_taskId)
+			if (task.InstanceId != i_taskId)
 			{
 				return -5;
 			}
@@ -71,13 +71,13 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -8;
 			}
 
-			if (taskProgress.GetExpirationTime() > m_expirationTime)
+			if (taskProgress.GetExpirationTime() > i_expirationTime)
 			{
 				return -9;
 			}
 
-			taskProgress.SetExpirationTime(m_expirationTime);
-			playerAvatar.GetChangeListener().AllianceGamesTaskChanged(task, taskProgress.GetProgress(), m_expirationTime);
+			taskProgress.SetExpirationTime(i_expirationTime);
+			playerAvatar.GetChangeListener().AllianceGamesTaskChanged(task, taskProgress.GetProgress(), i_expirationTime);
 			return 0;
 		}
 
@@ -86,12 +86,12 @@ namespace Supercell.Magic.Logic.Command.Server
 			return LogicCommandType.ALLIANCE_GAMES_TASK_END_CHANGED;
 		}
 
-		public int GetTaskId() => m_taskId;
+		public int GetTaskId() => i_taskId;
 
-		public void SetTaskId(int value) => m_taskId = value;
+		public void SetTaskId(int value) => i_taskId = value;
 
-		public int GetExpirationTime() => m_expirationTime;
+		public int GetExpirationTime() => i_expirationTime;
 
-		public void SetExpirationTime(int value) => m_expirationTime = value;
+		public void SetExpirationTime(int value) => i_expirationTime = value;
 	}
 }

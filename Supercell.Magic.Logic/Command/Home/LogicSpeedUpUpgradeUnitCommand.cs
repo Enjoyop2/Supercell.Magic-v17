@@ -9,8 +9,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpUpgradeUnitCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_costType;
+		private int i_gameObjectId;
+		private int i_costType;
 		private LogicCombatItemData m_unitData;
 		private LogicCommand m_command;
 
@@ -23,9 +23,9 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 
-			m_gameObjectId = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
 			m_unitData = ByteStreamHelper.ReadDataReference(stream) as LogicCombatItemData;
-			m_costType = stream.ReadInt();
+			i_costType = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -37,9 +37,9 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_gameObjectId);
+			encoder.WriteInt(i_gameObjectId);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteInt(m_costType);
+			encoder.WriteInt(i_costType);
 			encoder.WriteBoolean(m_command != null);
 
 			if (m_command != null)
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_gameObjectId = 0;
+			i_gameObjectId = 0;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -67,7 +67,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			LogicBuilding building = level.GetGameObjectManagerAt(m_unitData.GetVillageType()).GetGameObjectByID(m_gameObjectId) as LogicBuilding;
+			LogicBuilding building = level.GetGameObjectManagerAt(m_unitData.GetVillageType()).GetGameObjectByID(i_gameObjectId) as LogicBuilding;
 
 			if (building == null)
 			{
@@ -83,7 +83,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (unitUpgradeComponent.GetCurrentlyUpgradedUnit() == m_unitData)
 			{
-				if (!unitUpgradeComponent.SpeedUp(m_costType))
+				if (!unitUpgradeComponent.SpeedUp(i_costType))
 				{
 					return -5;
 				}
@@ -97,7 +97,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -7;
 				}
 
-				if (!unitUpgradeComponent.SpeedUpTemp(m_costType))
+				if (!unitUpgradeComponent.SpeedUpTemp(i_costType))
 				{
 					return -6;
 				}

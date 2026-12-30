@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Message.Home
 {
 	public abstract class BaseEndClientTurnMessage : PiranhaMessage
 	{
-		private int m_subTick;
-		private int m_checksum;
+		private int i_subTick;
+		private int i_checksum;
 		private LogicArrayList<LogicCommand> m_commands;
 
 		protected BaseEndClientTurnMessage() : this(0)
@@ -25,8 +25,8 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Decode();
 
-			m_subTick = m_stream.ReadInt();
-			m_checksum = m_stream.ReadInt();
+			i_subTick = m_stream.ReadInt();
+			i_checksum = m_stream.ReadInt();
 
 			m_commands = new LogicArrayList<LogicCommand>();
 
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_subTick);
-			m_stream.WriteInt(m_checksum);
+			m_stream.WriteInt(i_subTick);
+			m_stream.WriteInt(i_checksum);
 
 			if (m_commands != null)
 			{
@@ -77,29 +77,29 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_subTick = 0;
-			m_checksum = 0;
+			i_subTick = 0;
+			i_checksum = 0;
 			m_commands = null;
 		}
 
 		public int GetSubTick()
 		{
-			return m_subTick;
+			return i_subTick;
 		}
 
 		public void SetSubTick(int value)
 		{
-			m_subTick = value;
+			i_subTick = value;
 		}
 
 		public int GetChecksum()
 		{
-			return m_checksum;
+			return i_checksum;
 		}
 
 		public void SetChecksum(int value)
 		{
-			m_checksum = value;
+			i_checksum = value;
 		}
 
 		public LogicArrayList<LogicCommand> GetCommands()

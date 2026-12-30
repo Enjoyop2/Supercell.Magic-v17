@@ -8,29 +8,29 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicWeaponComponentData: one upgrade level of a weapon.</summary>
 	public class LogicWeaponComponentData
 	{
-		private string m_exportName;
-		private int m_upgradeTime;
-		private int m_upgradeCost;
-		private int m_strengthWeight;
-		private int m_attackRange;
-		private int m_attackSpeed;
-		private int m_damage;
-		private int m_dieDamage;
-		private int m_dieDamageRadius;
-		private int m_dieDamageDelay;
-		private int m_pushback;
-		private int m_cooldownOverride;
-		private int m_numMultiTargets;
-		private int m_damageToTriggerSpell;
-		private int m_spellOnDamageCount;
+		private string s_exportName;
+		private int i_upgradeTime;
+		private int i_upgradeCost;
+		private int i_strengthWeight;
+		private int i_attackRange;
+		private int i_attackSpeed;
+		private int i_damage;
+		private int i_dieDamage;
+		private int i_dieDamageRadius;
+		private int i_dieDamageDelay;
+		private int i_pushback;
+		private int i_cooldownOverride;
+		private int i_numMultiTargets;
+		private int i_damageToTriggerSpell;
+		private int i_spellOnDamageCount;
 
-		private bool m_airTargets;
-		private bool m_groundTargets;
-		private bool m_multiTargets;
-		private bool m_multiHitsTarget;
-		private bool m_selfAsAoeCenter;
-		private bool m_customTargetHitBuildingInRange;
-		private bool m_attackCenterOnDeath;
+		private bool b_airTargets;
+		private bool b_groundTargets;
+		private bool b_multiTargets;
+		private bool b_multiHitsTarget;
+		private bool b_selfAsAoeCenter;
+		private bool b_customTargetHitBuildingInRange;
+		private bool b_attackCenterOnDeath;
 
 		private LogicResourceData m_upgradeResource;
 		private LogicProjectileData m_projectileData;
@@ -45,21 +45,21 @@ namespace Supercell.Magic.Logic.Data
 		public void CreateReferences(CSVRow row, LogicData data, int upgLevel)
 		{
 			// LogicWeaponComponentData::load (0x100AA4580).
-			m_exportName = row.GetClampedValue("ExportName", upgLevel);
-			m_upgradeTime = 86400 * row.GetClampedIntegerValue("BuildTimeD", upgLevel) +
+			s_exportName = row.GetClampedValue("ExportName", upgLevel);
+			i_upgradeTime = 86400 * row.GetClampedIntegerValue("BuildTimeD", upgLevel) +
 								 3600 * row.GetClampedIntegerValue("BuildTimeH", upgLevel) +
 								 60 * row.GetClampedIntegerValue("BuildTimeM", upgLevel) +
 								 row.GetClampedIntegerValue("BuildTimeS", upgLevel);
 			m_upgradeResource = LogicDataTables.GetResourceByName(row.GetClampedValue("BuildResource", upgLevel), data);
-			m_upgradeCost = row.GetClampedIntegerValue("BuildCost", upgLevel);
-			m_attackRange = (row.GetClampedIntegerValue("AttackRange", upgLevel) << 9) / 100;
-			m_attackSpeed = row.GetClampedIntegerValue("AttackSpeed", upgLevel);
-			m_damage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DPS", upgLevel), m_attackSpeed);
-			m_dieDamage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DieDamage", upgLevel), 1000);
-			m_dieDamageRadius = (row.GetClampedIntegerValue("DieDamageRadius", upgLevel) << 9) / 100;
-			m_dieDamageDelay = row.GetClampedIntegerValue("DieDamageDelay", upgLevel);
-			m_pushback = (row.GetClampedIntegerValue("Pushback", upgLevel) << 9) / 100;
-			m_cooldownOverride = row.GetClampedIntegerValue("CoolDownOverride", upgLevel);
+			i_upgradeCost = row.GetClampedIntegerValue("BuildCost", upgLevel);
+			i_attackRange = (row.GetClampedIntegerValue("AttackRange", upgLevel) << 9) / 100;
+			i_attackSpeed = row.GetClampedIntegerValue("AttackSpeed", upgLevel);
+			i_damage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DPS", upgLevel), i_attackSpeed);
+			i_dieDamage = LogicGamePlayUtil.DPSToSingleHit(row.GetClampedIntegerValue("DieDamage", upgLevel), 1000);
+			i_dieDamageRadius = (row.GetClampedIntegerValue("DieDamageRadius", upgLevel) << 9) / 100;
+			i_dieDamageDelay = row.GetClampedIntegerValue("DieDamageDelay", upgLevel);
+			i_pushback = (row.GetClampedIntegerValue("Pushback", upgLevel) << 9) / 100;
+			i_cooldownOverride = row.GetClampedIntegerValue("CoolDownOverride", upgLevel);
 			m_projectileData = LogicDataTables.GetProjectileByName(row.GetClampedValue("Projectile", upgLevel), data);
 			m_dieDamageSpellData = LogicDataTables.GetSpellByName(row.GetClampedValue("DieDamageSpell", upgLevel), data);
 			m_attackEffectData = LogicDataTables.GetEffectByName(row.GetClampedValue("AttackEffect", upgLevel), data);
@@ -67,18 +67,18 @@ namespace Supercell.Magic.Logic.Data
 			m_hitEffectData = LogicDataTables.GetEffectByName(row.GetClampedValue("HitEffect", upgLevel), data);
 			m_value96 = LogicDataTables.GetEffectByName(row.GetClampedValue("ActivationEffect", upgLevel), data);
 			m_value104 = LogicDataTables.GetEffectByName(row.GetClampedValue("DieDamageEffect", upgLevel), data);
-			m_airTargets = row.GetClampedBooleanValue("AirTargets", upgLevel);
-			m_groundTargets = row.GetClampedBooleanValue("GroundTargets", upgLevel);
-			m_multiTargets = row.GetClampedBooleanValue("MultiTargets", upgLevel);
-			m_selfAsAoeCenter = row.GetClampedBooleanValue("SelfAsAoeCenter", upgLevel);
-			m_numMultiTargets = m_multiTargets ? LogicMath.Max(row.GetClampedIntegerValue("NumMultiTargets", upgLevel), 1) : 1;
-			m_strengthWeight = row.GetClampedIntegerValue("StrengthWeight", upgLevel);
+			b_airTargets = row.GetClampedBooleanValue("AirTargets", upgLevel);
+			b_groundTargets = row.GetClampedBooleanValue("GroundTargets", upgLevel);
+			b_multiTargets = row.GetClampedBooleanValue("MultiTargets", upgLevel);
+			b_selfAsAoeCenter = row.GetClampedBooleanValue("SelfAsAoeCenter", upgLevel);
+			i_numMultiTargets = b_multiTargets ? LogicMath.Max(row.GetClampedIntegerValue("NumMultiTargets", upgLevel), 1) : 1;
+			i_strengthWeight = row.GetClampedIntegerValue("StrengthWeight", upgLevel);
 			m_spellOnDamageData = LogicDataTables.GetSpellByName(row.GetClampedValue("SpellOnDamage", upgLevel), data);
-			m_damageToTriggerSpell = 100 * row.GetClampedIntegerValue("DamageToTriggerSpell", upgLevel);
-			m_spellOnDamageCount = row.GetClampedIntegerValue("SpellOnDamageCount", upgLevel);
-			m_customTargetHitBuildingInRange = row.GetBooleanValue("CustomTargetHitBuildingInRange", 0);
-			m_attackCenterOnDeath = row.GetBooleanValue("AttackCenterOnDeath", 0);
-			m_multiHitsTarget = row.GetClampedBooleanValue("MultiHitsTarget", upgLevel);
+			i_damageToTriggerSpell = 100 * row.GetClampedIntegerValue("DamageToTriggerSpell", upgLevel);
+			i_spellOnDamageCount = row.GetClampedIntegerValue("SpellOnDamageCount", upgLevel);
+			b_customTargetHitBuildingInRange = row.GetBooleanValue("CustomTargetHitBuildingInRange", 0);
+			b_attackCenterOnDeath = row.GetBooleanValue("AttackCenterOnDeath", 0);
+			b_multiHitsTarget = row.GetClampedBooleanValue("MultiHitsTarget", upgLevel);
 		}
 
 		public LogicResourceData GetUpgradeResource()
@@ -88,124 +88,124 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetUpgradeCost(LogicLevel level, LogicGameObjectData data, int upgLevel)
 		{
-			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(m_upgradeCost, level, data, upgLevel);
+			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(i_upgradeCost, level, data, upgLevel);
 		}
 
 		public int GetUpgradeTime(LogicLevel level, LogicGameObjectData data, int upgLevel)
 		{
-			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(m_upgradeTime, level, data, upgLevel);
+			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(i_upgradeTime, level, data, upgLevel);
 		}
 
 		public int GetUpgradeTimeUnmodified()
 		{
-			return m_upgradeTime;
+			return i_upgradeTime;
 		}
 
 		public int GetStrengthWeight()
 		{
-			return m_strengthWeight;
+			return i_strengthWeight;
 		}
 
 		public int GetAttackRange()
 		{
-			return m_attackRange;
+			return i_attackRange;
 		}
 
 		public int GetAttackSpeed()
 		{
-			return m_attackSpeed;
+			return i_attackSpeed;
 		}
 
 		// The first field is returned directly by LogicBuilding::getExportWeaponModeName (0x100AEC154).
 		public string GetExportName()
 		{
-			return m_exportName;
+			return s_exportName;
 		}
 
 		public int GetDPS()
 		{
 			// LogicWeaponComponentData::getDPS (0x100AA4C90), before subtracting the weapon's cooldown.
-			return LogicGamePlayUtil.SingleHitToDPS(m_numMultiTargets * m_damage, m_attackSpeed);
+			return LogicGamePlayUtil.SingleHitToDPS(i_numMultiTargets * i_damage, i_attackSpeed);
 		}
 
 		public int GetDamage()
 		{
-			return m_damage;
+			return i_damage;
 		}
 
 		public int GetDieDamage()
 		{
-			return m_dieDamage;
+			return i_dieDamage;
 		}
 
 		public int GetDieDamageRadius()
 		{
-			return m_dieDamageRadius;
+			return i_dieDamageRadius;
 		}
 
 		public int GetDieDamageDelay()
 		{
-			return m_dieDamageDelay;
+			return i_dieDamageDelay;
 		}
 
 		public int GetPushback()
 		{
-			return m_pushback;
+			return i_pushback;
 		}
 
 		public int GetCooldownOverride()
 		{
-			return m_cooldownOverride;
+			return i_cooldownOverride;
 		}
 
 		public int GetNumMultiTargets()
 		{
-			return m_numMultiTargets;
+			return i_numMultiTargets;
 		}
 
 		public int GetDamageToTriggerSpell()
 		{
-			return m_damageToTriggerSpell;
+			return i_damageToTriggerSpell;
 		}
 
 		public int GetSpellOnDamageCount()
 		{
-			return m_spellOnDamageCount;
+			return i_spellOnDamageCount;
 		}
 
 		public bool GetAirTargets()
 		{
-			return m_airTargets;
+			return b_airTargets;
 		}
 
 		public bool GetGroundTargets()
 		{
-			return m_groundTargets;
+			return b_groundTargets;
 		}
 
 		public bool GetMultiTargets()
 		{
-			return m_multiTargets;
+			return b_multiTargets;
 		}
 
 		public bool GetMultiHitsTarget()
 		{
-			return m_multiHitsTarget;
+			return b_multiHitsTarget;
 		}
 
 		public bool GetSelfAsAoeCenter()
 		{
-			return m_selfAsAoeCenter;
+			return b_selfAsAoeCenter;
 		}
 
 		public bool GetCustomTargetHitBuildingInRange()
 		{
-			return m_customTargetHitBuildingInRange;
+			return b_customTargetHitBuildingInRange;
 		}
 
 		public bool GetAttackCenterOnDeath()
 		{
-			return m_attackCenterOnDeath;
+			return b_attackCenterOnDeath;
 		}
 
 		public LogicProjectileData GetProjectile()

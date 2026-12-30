@@ -7,29 +7,29 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Moves a hero of an army to another place.</summary>
 	public sealed class LogicReorderLoadoutHeroesCommand : LogicCommand
 	{
-		private int m_toIndex;
-		private int m_loadoutIndex;
-		private int m_loadoutType;
-		private int m_fromIndex;
+		private int i_toIndex;
+		private int i_loadoutIndex;
+		private int i_loadoutType;
+		private int i_fromIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_toIndex = stream.ReadVInt();
-			m_loadoutIndex = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
-			m_fromIndex = stream.ReadVInt();
+			i_toIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
+			i_fromIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_toIndex);
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_loadoutType);
-			encoder.WriteVInt(m_fromIndex);
+			encoder.WriteVInt(i_toIndex);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_loadoutType);
+			encoder.WriteVInt(i_fromIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -40,12 +40,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicReorderLoadoutHeroesCommand::execute (0x1008B2A44)
-			if (m_fromIndex == m_toIndex)
+			if (i_fromIndex == i_toIndex)
 			{
 				return -1;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 
 			if (loadout.IsEmpty())
 			{
@@ -54,19 +54,19 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			int slotsCount = loadout.GetSlotsCount(LogicArmySlotType.HERO);
 
-			if (m_fromIndex < 0 || m_fromIndex >= slotsCount)
+			if (i_fromIndex < 0 || i_fromIndex >= slotsCount)
 			{
 				return -3;
 			}
 
-			if (m_toIndex < 0 || m_toIndex >= slotsCount)
+			if (i_toIndex < 0 || i_toIndex >= slotsCount)
 			{
 				return -4;
 			}
 
-			loadout.ReorderSlot(LogicArmySlotType.HERO, m_fromIndex, m_toIndex);
+			loadout.ReorderSlot(LogicArmySlotType.HERO, i_fromIndex, i_toIndex);
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadoutToHeroes(false);
 			}

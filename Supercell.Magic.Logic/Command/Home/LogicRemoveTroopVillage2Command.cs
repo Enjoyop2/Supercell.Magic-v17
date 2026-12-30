@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicRemoveTroopVillage2Command : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicRemoveTroopVillage2Command()
 		{
@@ -18,13 +18,13 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -35,12 +35,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_gameObjectId = 0;
+			i_gameObjectId = 0;
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_gameObjectId < 1)
+			if (i_gameObjectId < 1)
 			{
 				return -1;
 			}
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (!(level.GetGameObjectManagerAt(1).GetGameObjectByID(m_gameObjectId) is LogicBuilding building))
+			if (!(level.GetGameObjectManagerAt(1).GetGameObjectByID(i_gameObjectId) is LogicBuilding building))
 			{
 				return -3;
 			}

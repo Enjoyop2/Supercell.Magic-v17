@@ -11,20 +11,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player takes a reward of the event of the clan.</summary>
 	public sealed class LogicClaimClanProgressEventRewardCommand : LogicCommand
 	{
-		private int m_tierIndex;
+		private int i_tierIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_tierIndex = stream.ReadVInt();
+			i_tierIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_tierIndex);
+			encoder.WriteVInt(i_tierIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -73,21 +73,21 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -8;
 			}
 
-			if (m_tierIndex < 0 || m_tierIndex >= track.GetTiers().Size())
+			if (i_tierIndex < 0 || i_tierIndex >= track.GetTiers().Size())
 			{
 				return -9;
 			}
 
-			LogicEventRewardTrackTier tier = track.GetTiers()[m_tierIndex];
+			LogicEventRewardTrackTier tier = track.GetTiers()[i_tierIndex];
 
 			if (tier?.GetReward() == null)
 			{
 				return -10;
 			}
 
-			if (track.GetClaimed().IndexOf(m_tierIndex) == -1)
+			if (track.GetClaimed().IndexOf(i_tierIndex) == -1)
 			{
-				level.GetHomeOwnerAvatarChangeListener().Slot712(avatar.GetAllianceId(), eventId, m_tierIndex, tier.GetProgress());
+				level.GetHomeOwnerAvatarChangeListener().Slot712(avatar.GetAllianceId(), eventId, i_tierIndex, tier.GetProgress());
 			}
 
 			return 0;

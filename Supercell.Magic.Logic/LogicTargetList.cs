@@ -10,10 +10,10 @@ namespace Supercell.Magic.Logic
 		private readonly int m_charVersusCharRandomDistance;
 		private readonly int m_targetListSize;
 
-		private int m_value20;
+		private int i_value20;
 
 		private LogicGameObject[] m_targets;
-		private int[] m_targetCosts;
+		private int[] ai_targetCosts;
 
 		public LogicTargetList()
 		{
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic
 			m_targetListSize = globals.GetExtraTargetPathCostPenalty() <= 0 ? globals.GetTargetListSize() : globals.GetMaxTargetListSize();
 
 			m_targets = new LogicGameObject[m_targetListSize];
-			m_targetCosts = new int[m_targetListSize];
+			ai_targetCosts = new int[m_targetListSize];
 
 			Clear();
 		}
@@ -31,13 +31,13 @@ namespace Supercell.Magic.Logic
 		public void Destruct()
 		{
 			m_targets = null;
-			m_targetCosts = null;
+			ai_targetCosts = null;
 		}
 
 		/// <summary>The number of candidates in the list.</summary>
 		public int GetValue20()
 		{
-			return m_value20;
+			return i_value20;
 		}
 
 		public void Clear()
@@ -45,24 +45,24 @@ namespace Supercell.Magic.Logic
 			for (int i = 0; i < m_targetListSize; i++)
 			{
 				m_targets[i] = null;
-				m_targetCosts[i] = 0x7FFFFFFF;
+				ai_targetCosts[i] = 0x7FFFFFFF;
 			}
 
-			m_value20 = 0;
+			i_value20 = 0;
 		}
 
 		public LogicGameObject EvaluateTargets(LogicCombatComponent combatComponent)
 		{
 			LogicGameObject parent = combatComponent.GetParent();
 
-			if (m_value20 >= 2 && combatComponent.GetAttackerItemData().GetRandomizeTarget())
+			if (i_value20 >= 2 && combatComponent.GetAttackerItemData().GetRandomizeTarget())
 			{
 				bool hasTargetInRange = false;
 				int firstX = 0;
 				int firstY = 0;
 				int count = 0;
 
-				for (; count < m_value20; count++)
+				for (; count < i_value20; count++)
 				{
 					LogicGameObject target = m_targets[count];
 
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic
 
 			LogicMovementComponent movementComponent = parent.GetMovementComponent();
 
-			if (movementComponent == null || m_value20 == 1 || movementComponent.IsFlying() || movementComponent.GetMovementSystem().GetValue136() <= 0)
+			if (movementComponent == null || i_value20 == 1 || movementComponent.IsFlying() || movementComponent.GetMovementSystem().GetValue136() <= 0)
 			{
 				return m_targets[0];
 			}
@@ -124,7 +124,7 @@ namespace Supercell.Magic.Logic
 			{
 				int count = 0;
 
-				for (int i = 0; i < m_value20; i++)
+				for (int i = 0; i < i_value20; i++)
 				{
 					LogicGameObject target = m_targets[i];
 
@@ -157,7 +157,7 @@ namespace Supercell.Magic.Logic
 				return closestTarget;
 			}
 
-			for (int i = 0; i < m_value20; i++)
+			for (int i = 0; i < i_value20; i++)
 			{
 				LogicGameObject target = m_targets[i];
 
@@ -225,7 +225,7 @@ namespace Supercell.Magic.Logic
 
 			if (onlyMovingTargets && minCost != 0x7FFFFFFF && maxCost != 0 && maxCost - minCost < m_charVersusCharRandomDistance)
 			{
-				return m_targets[parent.GetGlobalID() % LogicMath.Min(targetListSize, m_value20)];
+				return m_targets[parent.GetGlobalID() % LogicMath.Min(targetListSize, i_value20)];
 			}
 
 			return closestTarget;
@@ -235,20 +235,20 @@ namespace Supercell.Magic.Logic
 		{
 			for (int i = 0; i < m_targetListSize; i++)
 			{
-				if (m_targetCosts[i] > cost)
+				if (ai_targetCosts[i] > cost)
 				{
 					for (int j = m_targetListSize - 1; j > i; j--)
 					{
 						m_targets[j] = m_targets[j - 1];
-						m_targetCosts[j] = m_targetCosts[j - 1];
+						ai_targetCosts[j] = ai_targetCosts[j - 1];
 					}
 
 					m_targets[i] = target;
-					m_targetCosts[i] = cost;
+					ai_targetCosts[i] = cost;
 
-					if (m_value20 < m_targetListSize)
+					if (i_value20 < m_targetListSize)
 					{
-						m_value20 += 1;
+						i_value20 += 1;
 					}
 
 					return;

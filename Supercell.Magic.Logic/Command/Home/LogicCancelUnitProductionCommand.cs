@@ -16,10 +16,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private LogicCombatItemData m_unitData;
 
-		private int m_unitType;
-		private int m_unitCount;
-		private int m_gameObjectId;
-		private int m_slotId;
+		private int i_unitType;
+		private int i_unitCount;
+		private int i_gameObjectId;
+		private int i_slotId;
 
 		public LogicCancelUnitProductionCommand()
 		{
@@ -28,22 +28,22 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
-			m_unitType = stream.ReadInt();
-			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, (m_unitType == 0 || m_unitType == 3) ? LogicDataType.CHARACTER : LogicDataType.SPELL);
-			m_unitCount = stream.ReadInt();
-			m_slotId = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
+			i_unitType = stream.ReadInt();
+			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, (i_unitType == 0 || i_unitType == 3) ? LogicDataType.CHARACTER : LogicDataType.SPELL);
+			i_unitCount = stream.ReadInt();
+			i_slotId = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
-			encoder.WriteInt(m_unitType);
+			encoder.WriteInt(i_gameObjectId);
+			encoder.WriteInt(i_unitType);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteInt(m_unitCount);
-			encoder.WriteInt(m_slotId);
+			encoder.WriteInt(i_unitCount);
+			encoder.WriteInt(i_slotId);
 
 			base.Encode(encoder);
 		}
@@ -57,10 +57,10 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_gameObjectId = 0;
-			m_unitType = 0;
-			m_slotId = 0;
-			m_unitCount = 0;
+			i_gameObjectId = 0;
+			i_unitType = 0;
+			i_slotId = 0;
+			i_unitCount = 0;
 			m_unitData = null;
 		}
 
@@ -83,12 +83,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -23;
 			}
 
-			if (m_unitCount < 1)
+			if (i_unitCount < 1)
 			{
 				return -1;
 			}
 
-			for (int i = 0; i < m_unitCount && production.RemoveUnit(m_unitData, m_slotId); i++)
+			for (int i = 0; i < i_unitCount && production.RemoveUnit(m_unitData, i_slotId); i++)
 			{
 			}
 

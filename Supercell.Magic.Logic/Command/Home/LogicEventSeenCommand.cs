@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicEventSeenCommand : LogicCommand
 	{
-		private int m_timestamp;
+		private int i_timestamp;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_timestamp = stream.ReadVInt();
+			i_timestamp = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_timestamp);
+			encoder.WriteVInt(i_timestamp);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			level.GetGameMode().GetCalendar().SetLastSeenTime(m_timestamp);
+			level.GetGameMode().GetCalendar().SetLastSeenTime(i_timestamp);
 			return 0;
 		}
 	}

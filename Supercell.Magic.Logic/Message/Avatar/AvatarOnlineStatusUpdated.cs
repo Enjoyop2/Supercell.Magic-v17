@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		public const int MESSAGE_TYPE = 20206;
 
 		private LogicLong m_avatarId;
-		private int m_status;
+		private int i_status;
 
 		public AvatarOnlineStatusUpdated() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			base.Decode();
 
 			m_avatarId = m_stream.ReadLong();
-			m_status = m_stream.ReadVInt();
+			i_status = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			base.Encode();
 
 			m_stream.WriteLong(m_avatarId);
-			m_stream.WriteVInt(m_status);
+			m_stream.WriteVInt(i_status);
 		}
 
 		public override short GetMessageType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			base.Destruct();
 
 			m_avatarId = null;
-			m_status = 0;
+			i_status = 0;
 		}
 
 		public LogicLong GetAvatarId()
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		public int GetStatus()
 		{
-			return m_status;
+			return i_status;
 		}
 
 		public void SetStatus(int value)
 		{
-			m_status = value;
+			i_status = value;
 		}
 	}
 }

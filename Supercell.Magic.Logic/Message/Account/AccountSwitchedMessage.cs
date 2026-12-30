@@ -8,9 +8,9 @@ namespace Supercell.Magic.Logic.Message.Account
 		public const int MESSAGE_TYPE = 18392;
 
 		private LogicLong m_switchedToAccountId;
-		private bool m_deleteOldAccount;
-		private bool m_moveOpenIdIfPossible;
-		private string m_value160;
+		private bool b_deleteOldAccount;
+		private bool b_moveOpenIdIfPossible;
+		private string s_value160;
 
 		public AccountSwitchedMessage() : this(0)
 		{
@@ -27,9 +27,9 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Decode();
 
 			m_switchedToAccountId = m_stream.ReadLong();
-			m_deleteOldAccount = m_stream.ReadBoolean();
-			m_moveOpenIdIfPossible = m_stream.ReadBoolean();
-			m_value160 = m_stream.ReadString(900000);
+			b_deleteOldAccount = m_stream.ReadBoolean();
+			b_moveOpenIdIfPossible = m_stream.ReadBoolean();
+			s_value160 = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
@@ -37,9 +37,9 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Encode();
 
 			m_stream.WriteLong(m_switchedToAccountId ?? new LogicLong());
-			m_stream.WriteBoolean(m_deleteOldAccount);
-			m_stream.WriteBoolean(m_moveOpenIdIfPossible);
-			m_stream.WriteString(m_value160);
+			m_stream.WriteBoolean(b_deleteOldAccount);
+			m_stream.WriteBoolean(b_moveOpenIdIfPossible);
+			m_stream.WriteString(s_value160);
 		}
 
 		public override short GetMessageType()
@@ -57,9 +57,9 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Destruct();
 
 			m_switchedToAccountId = null;
-			m_deleteOldAccount = false;
-			m_moveOpenIdIfPossible = false;
-			m_value160 = null;
+			b_deleteOldAccount = false;
+			b_moveOpenIdIfPossible = false;
+			s_value160 = null;
 		}
 
 		public LogicLong RemoveSwitchedToAccountId()
@@ -76,22 +76,22 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public bool GetDeleteOldAccount()
 		{
-			return m_deleteOldAccount;
+			return b_deleteOldAccount;
 		}
 
 		public void SetDeleteOldAccount(bool value)
 		{
-			m_deleteOldAccount = value;
+			b_deleteOldAccount = value;
 		}
 
 		public bool GetMoveOpenIdIfPossible()
 		{
-			return m_moveOpenIdIfPossible;
+			return b_moveOpenIdIfPossible;
 		}
 
 		public void SetMoveOpenIdIfPossible(bool value)
 		{
-			m_moveOpenIdIfPossible = value;
+			b_moveOpenIdIfPossible = value;
 		}
 	}
 }

@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Message.Account
 		public const int MESSAGE_TYPE = 13708;
 
 		private byte[] m_deviceToken;
-		private int m_deviceTokenLength;
-		private int m_antihackFlags;
+		private int i_deviceTokenLength;
+		private int i_antihackFlags;
 
 		public SetDeviceTokenMessage() : this(0)
 		{
@@ -27,23 +27,23 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Decode();
 
-			m_deviceTokenLength = m_stream.ReadBytesLength();
+			i_deviceTokenLength = m_stream.ReadBytesLength();
 
-			if (m_deviceTokenLength > 1000)
+			if (i_deviceTokenLength > 1000)
 			{
 				Debugger.Error("Illegal byte array length encountered.");
 			}
 
-			m_deviceToken = m_stream.ReadBytes(m_deviceTokenLength, 900000);
-			m_antihackFlags = m_stream.ReadInt();
+			m_deviceToken = m_stream.ReadBytes(i_deviceTokenLength, 900000);
+			i_antihackFlags = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteBytes(m_deviceToken, m_deviceTokenLength);
-			m_stream.WriteInt(m_antihackFlags);
+			m_stream.WriteBytes(m_deviceToken, i_deviceTokenLength);
+			m_stream.WriteInt(i_antihackFlags);
 		}
 
 		public override short GetMessageType()
@@ -61,8 +61,8 @@ namespace Supercell.Magic.Logic.Message.Account
 			base.Destruct();
 
 			m_deviceToken = null;
-			m_deviceTokenLength = 0;
-			m_antihackFlags = 0;
+			i_deviceTokenLength = 0;
+			i_antihackFlags = 0;
 		}
 
 		public byte[] GetDeviceToken()
@@ -72,23 +72,23 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public int GetDeviceTokenLength()
 		{
-			return m_deviceTokenLength;
+			return i_deviceTokenLength;
 		}
 
 		public int GetAntihackFlags()
 		{
-			return m_antihackFlags;
+			return i_antihackFlags;
 		}
 
 		public void SetAntihackFlags(int value)
 		{
-			m_antihackFlags = value;
+			i_antihackFlags = value;
 		}
 
 		public void SetDeviceToken(byte[] value, int length)
 		{
 			m_deviceToken = null;
-			m_deviceTokenLength = length;
+			i_deviceTokenLength = length;
 
 			if (value != null)
 			{

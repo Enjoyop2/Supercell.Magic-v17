@@ -6,49 +6,49 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicForgeDiscountConf: what an event takes off the time and the cost of the forge.</summary>
 	public class LogicForgeDiscountConf : LogicDiscountConf
 	{
-		private int m_minForgeTier;
-		private int m_maxForgeTier;
-		private int m_discountPercentageTime;
-		private int m_discountPercentageCost;
+		private int i_minForgeTier;
+		private int i_maxForgeTier;
+		private int i_discountPercentageTime;
+		private int i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_minForgeTier = LogicJSONHelper.GetInt(jsonObject, "minForgeTier", 0);
-			m_maxForgeTier = LogicJSONHelper.GetInt(jsonObject, "maxForgeTier", 0);
-			m_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
-			m_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
+			i_minForgeTier = LogicJSONHelper.GetInt(jsonObject, "minForgeTier", 0);
+			i_maxForgeTier = LogicJSONHelper.GetInt(jsonObject, "maxForgeTier", 0);
+			i_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
+			i_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
 		}
 
 		public LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("minForgeTier", new LogicJSONNumber(m_minForgeTier));
-			jsonObject.Put("maxForgeTier", new LogicJSONNumber(m_maxForgeTier));
-			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(m_discountPercentageTime));
-			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(m_discountPercentageCost));
+			jsonObject.Put("minForgeTier", new LogicJSONNumber(i_minForgeTier));
+			jsonObject.Put("maxForgeTier", new LogicJSONNumber(i_maxForgeTier));
+			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(i_discountPercentageTime));
+			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(i_discountPercentageCost));
 
 			return jsonObject;
 		}
 
 		public int GetMinForgeTier()
 		{
-			return m_minForgeTier;
+			return i_minForgeTier;
 		}
 
 		public int GetMaxForgeTier()
 		{
-			return m_maxForgeTier;
+			return i_maxForgeTier;
 		}
 
 		public override int GetDiscountPercentageTime()
 		{
-			return m_discountPercentageTime;
+			return i_discountPercentageTime;
 		}
 
 		public override int GetDiscountPercentageCost()
 		{
-			return m_discountPercentageCost;
+			return i_discountPercentageCost;
 		}
 	}
 }

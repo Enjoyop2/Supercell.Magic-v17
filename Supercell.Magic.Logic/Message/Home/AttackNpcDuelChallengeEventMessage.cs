@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 15717;
 
-		private int m_value144;
+		private int i_value144;
 
 		public AttackNpcDuelChallengeEventMessage() : this(0)
 		{
@@ -20,19 +20,19 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_value144 = m_stream.ReadVInt();
+			i_value144 = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value144);
+			m_stream.WriteVInt(i_value144);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
 		public override int GetServiceNodeType() => 10;
 
-		public int GetValue144() => m_value144;
-		public void SetValue144(int value) => m_value144 = value;
+		public int GetValue144() => i_value144;
+		public void SetValue144(int value) => i_value144 = value;
 	}
 }

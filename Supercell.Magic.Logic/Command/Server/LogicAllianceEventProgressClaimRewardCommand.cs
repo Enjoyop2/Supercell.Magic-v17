@@ -8,26 +8,26 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The answer to a claimed reward of the event of the clan.</summary>
 	public sealed class LogicAllianceEventProgressClaimRewardCommand : LogicServerCommand
 	{
-		private bool m_success;
-		private int m_eventId;
-		private int m_tierIndex;
+		private bool b_success;
+		private int i_eventId;
+		private int i_tierIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_success = stream.ReadBoolean();
-			m_eventId = stream.ReadVInt();
-			m_tierIndex = stream.ReadVInt();
+			b_success = stream.ReadBoolean();
+			i_eventId = stream.ReadVInt();
+			i_tierIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_success);
-			encoder.WriteVInt(m_eventId);
-			encoder.WriteVInt(m_tierIndex);
+			encoder.WriteBoolean(b_success);
+			encoder.WriteVInt(i_eventId);
+			encoder.WriteVInt(i_tierIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -48,9 +48,9 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -2;
 			}
 
-			if (!m_success)
+			if (!b_success)
 			{
-				LogicClanProgressEventUtil.ClaimRewardFailed(level, m_eventId, m_tierIndex);
+				LogicClanProgressEventUtil.ClaimRewardFailed(level, i_eventId, i_tierIndex);
 				return 0;
 			}
 
@@ -59,31 +59,31 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -3;
 			}
 
-			LogicEventRewardTrack track = level.GetEventRewardTrackManager().GetTrack(m_eventId, 0);
+			LogicEventRewardTrack track = level.GetEventRewardTrackManager().GetTrack(i_eventId, 0);
 
 			if (track == null)
 			{
 				return -4;
 			}
 
-			if (m_tierIndex < 0 || m_tierIndex >= track.GetTiers().Size())
+			if (i_tierIndex < 0 || i_tierIndex >= track.GetTiers().Size())
 			{
 				return -5;
 			}
 
-			LogicEventRewardTrackTier tier = track.GetTiers()[m_tierIndex];
+			LogicEventRewardTrackTier tier = track.GetTiers()[i_tierIndex];
 
 			if (tier == null || tier.GetReward() == null)
 			{
 				return -6;
 			}
 
-			if (!LogicEventRewardTrackUtil.ClaimReward(m_tierIndex, tier.GetProgress(), track, level))
+			if (!LogicEventRewardTrackUtil.ClaimReward(i_tierIndex, tier.GetProgress(), track, level))
 			{
 				return -7;
 			}
 
-			LogicClanProgressEventUtil.ClaimRewardSuccess(level, m_eventId, tier.GetReward(), m_tierIndex);
+			LogicClanProgressEventUtil.ClaimRewardSuccess(level, i_eventId, tier.GetReward(), i_tierIndex);
 			return 0;
 		}
 	}

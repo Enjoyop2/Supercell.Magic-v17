@@ -9,13 +9,13 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 37;
 
-		private string m_key;
+		private string s_key;
 		private readonly Dictionary<string, string> m_configStringList = new();
 		private readonly Dictionary<string, int> m_configIntList = new();
 		private readonly Dictionary<string, bool> m_configBooleanList = new();
 
 		public override int GetCalendarEventType() => EVENT_TYPE;
-		public string GetKey() => m_key;
+		public string GetKey() => s_key;
 		public bool HasBooleanConfigProperty(string key) => m_configBooleanList.ContainsKey(key);
 		public bool HasIntConfigProperty(string key) => m_configIntList.ContainsKey(key);
 		public int GetIntConfigProperty(string key) => m_configIntList.GetValueOrDefault(key);
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
-			m_key = LogicJSONHelper.GetString(jsonObject, "key");
+			s_key = LogicJSONHelper.GetString(jsonObject, "key");
 
 			LogicJSONArray integers = jsonObject.GetJSONArray("configIntList");
 			for (int i = 0; integers != null && i < integers.Size(); i++)
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("key", new LogicJSONString(m_key));
+			jsonObject.Put("key", new LogicJSONString(s_key));
 			LogicJSONArray integers = new LogicJSONArray();
 			foreach (var pair in m_configIntList)
 			{

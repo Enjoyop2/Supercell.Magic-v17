@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Avatar
 	{
 		public const int MESSAGE_TYPE = 17173;
 
-		private string m_name;
+		private string s_name;
 
 		public AvatarNameCheckRequestMessage() : this(0)
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		public override void Decode()
 		{
 			base.Decode();
-			m_name = m_stream.ReadString(900000);
+			s_name = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteString(m_name);
+			m_stream.WriteString(s_name);
 		}
 
 		public override short GetMessageType()
@@ -44,17 +44,17 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		{
 			base.Destruct();
 
-			m_name = null;
+			s_name = null;
 		}
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 	}
 }

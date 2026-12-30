@@ -9,12 +9,12 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicWarCallForTargetCommand : LogicCommand
 	{
 		private LogicLong m_id;
-		private bool m_value40;
+		private bool b_value40;
 
 		public override void Decode(ByteStream stream)
 		{
 			m_id = stream.ReadLong();
-			m_value40 = stream.ReadBoolean();
+			b_value40 = stream.ReadBoolean();
 
 			base.Decode(stream);
 		}
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_id);
-			encoder.WriteBoolean(m_value40);
+			encoder.WriteBoolean(b_value40);
 
 			base.Encode(encoder);
 		}
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			level.GetGameListener().Slot1280(m_id, m_value40);
+			level.GetGameListener().Slot1280(m_id, b_value40);
 			return 0;
 		}
 	}

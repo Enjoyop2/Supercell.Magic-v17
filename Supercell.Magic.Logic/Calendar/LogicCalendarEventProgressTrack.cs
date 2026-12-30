@@ -19,19 +19,19 @@ namespace Supercell.Magic.Logic.Calendar
 		private const int GEM_DONATION_VARIABLE = 40;
 		private const int BUILDER_SEASON_BANK_VARIABLE = 122;
 
-		private int m_progressTrackEndTime;
-		private int m_minTownHallLevel;
-		private int m_costForTierUnlock;
-		private bool m_hasPremiumRewards;
-		private int m_extraTokenRewardAmount;
-		private int m_lootBonusTroopPercentage;
-		private int m_bonusLootPctInLegendLeague;
-		private int m_freeSuperTroopTrainingBoostPct;
-		private int m_passiveEventResourcePerDay;
-		private int m_passiveEventResourceMax;
-		private int m_extraSoftCurrencyOnEventPassPurchase;
-		private bool m_useMiniPass;
-		private bool m_resourceScalingEnabled;
+		private int i_progressTrackEndTime;
+		private int i_minTownHallLevel;
+		private int i_costForTierUnlock;
+		private bool b_hasPremiumRewards;
+		private int i_extraTokenRewardAmount;
+		private int i_lootBonusTroopPercentage;
+		private int i_bonusLootPctInLegendLeague;
+		private int i_freeSuperTroopTrainingBoostPct;
+		private int i_passiveEventResourcePerDay;
+		private int i_passiveEventResourceMax;
+		private int i_extraSoftCurrencyOnEventPassPurchase;
+		private bool b_useMiniPass;
+		private bool b_resourceScalingEnabled;
 
 		private LogicData m_lootBonusTroop;
 		private LogicData m_tombstoneClass;
@@ -86,13 +86,13 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_lootBonusTroopPercentage = LogicJSONHelper.GetInt(jsonObject, "lootBonusTroopPercentage", 0);
-			m_bonusLootPctInLegendLeague = LogicJSONHelper.GetInt(jsonObject, "bonusLootPctInLegendLeague", 0);
-			m_freeSuperTroopTrainingBoostPct = LogicJSONHelper.GetInt(jsonObject, "freeSuperTroopTrainingBoostPct", 0);
-			m_passiveEventResourcePerDay = LogicJSONHelper.GetInt(jsonObject, "passiveEventResourcePerDay", 0);
-			m_passiveEventResourceMax = LogicJSONHelper.GetInt(jsonObject, "passiveEventResourceMax", 0);
-			m_useMiniPass = LogicJSONHelper.GetBool(jsonObject, "useMiniPass");
-			m_resourceScalingEnabled = LogicJSONHelper.GetBool(jsonObject, "resourceScalingEnabled");
+			i_lootBonusTroopPercentage = LogicJSONHelper.GetInt(jsonObject, "lootBonusTroopPercentage", 0);
+			i_bonusLootPctInLegendLeague = LogicJSONHelper.GetInt(jsonObject, "bonusLootPctInLegendLeague", 0);
+			i_freeSuperTroopTrainingBoostPct = LogicJSONHelper.GetInt(jsonObject, "freeSuperTroopTrainingBoostPct", 0);
+			i_passiveEventResourcePerDay = LogicJSONHelper.GetInt(jsonObject, "passiveEventResourcePerDay", 0);
+			i_passiveEventResourceMax = LogicJSONHelper.GetInt(jsonObject, "passiveEventResourceMax", 0);
+			b_useMiniPass = LogicJSONHelper.GetBool(jsonObject, "useMiniPass");
+			b_resourceScalingEnabled = LogicJSONHelper.GetBool(jsonObject, "resourceScalingEnabled");
 
 			LoadCustom(jsonObject);
 		}
@@ -101,16 +101,16 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			int endNotificationHours = LogicDataTables.GetGlobals().GetProgressTrackEventEndNotificationPeriodHours();
 
-			m_progressTrackEndTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "progressTrackEndTime"), true);
+			i_progressTrackEndTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "progressTrackEndTime"), true);
 
-			DoFieldAssert(GetStartTime() < m_progressTrackEndTime, "progressTrackEndTime", "Progress track end time must be after event start time.");
-			DoFieldAssert(m_progressTrackEndTime <= GetEndTime(), "progressTrackEndTime",
+			DoFieldAssert(GetStartTime() < i_progressTrackEndTime, "progressTrackEndTime", "Progress track end time must be after event start time.");
+			DoFieldAssert(i_progressTrackEndTime <= GetEndTime(), "progressTrackEndTime",
 							   "Progress track end time must be before or same as event end time.");
 			DoFieldAssert(GetVisibleEndTime() >= GetEndTime() + 3600 * endNotificationHours, "visibleEndTime",
 							   string.Format("Visible end time must be at least {0} hours after event end time.", endNotificationHours));
 
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
-			m_costForTierUnlock = LogicJSONHelper.GetInt(jsonObject, "costForTierUnlock", 100);
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
+			i_costForTierUnlock = LogicJSONHelper.GetInt(jsonObject, "costForTierUnlock", 100);
 
 			LoadShopItems(jsonObject.GetJSONArray("shopItems"));
 			LoadRewardTiers(jsonObject.GetJSONArray("rewardTiers"));
@@ -129,7 +129,7 @@ namespace Supercell.Magic.Logic.Calendar
 			AddSuperLicenceRewards(m_premiumTierRewards, true);
 			AddSuperLicenceRewards(m_freeTierRewards, false);
 
-			m_extraTokenRewardAmount = LogicJSONHelper.GetInt(jsonObject, "extraTokenRewardAmount", 0);
+			i_extraTokenRewardAmount = LogicJSONHelper.GetInt(jsonObject, "extraTokenRewardAmount", 0);
 
 			LogicJSONObject tutorialObject = jsonObject.GetJSONObject("tutorialCsv");
 
@@ -144,7 +144,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_lootBonusTroop = LogicJSONHelper.GetLogicData(jsonObject, "lootBonusTroop", null);
 			LoadLootCycles(jsonObject.GetJSONArray("lootCycles"));
 
-			m_extraSoftCurrencyOnEventPassPurchase = LogicJSONHelper.GetInt(jsonObject, "extraSoftCurrencyOnEventPassPurchase", 0);
+			i_extraSoftCurrencyOnEventPassPurchase = LogicJSONHelper.GetInt(jsonObject, "extraSoftCurrencyOnEventPassPurchase", 0);
 
 			m_trackProgressSound = ParseFile(jsonObject, "trackProgressSound", "ogg", null);
 			m_trackMilestoneReachedSound = ParseFile(jsonObject, "trackMilestoneReachedSound", "ogg", null);
@@ -204,7 +204,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 				DoFieldAssert(freeReward != null || premiumReward != null, "rewardTiers", "Either a free or premium reward must be specified in tier " + (i + 1));
 
-				m_hasPremiumRewards |= premiumReward != null;
+				b_hasPremiumRewards |= premiumReward != null;
 				m_tierScores.Add(points);
 				m_freeTierRewards.Add(freeReward);
 				m_premiumTierRewards.Add(premiumReward);
@@ -329,13 +329,13 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("lootBonusTroopPercentage", new LogicJSONNumber(m_lootBonusTroopPercentage));
-			jsonObject.Put("bonusLootPctInLegendLeague", new LogicJSONNumber(m_bonusLootPctInLegendLeague));
-			jsonObject.Put("freeSuperTroopTrainingBoostPct", new LogicJSONNumber(m_freeSuperTroopTrainingBoostPct));
-			jsonObject.Put("passiveEventResourcePerDay", new LogicJSONNumber(m_passiveEventResourcePerDay));
-			jsonObject.Put("passiveEventResourceMax", new LogicJSONNumber(m_passiveEventResourceMax));
-			jsonObject.Put("useMiniPass", new LogicJSONBoolean(m_useMiniPass));
-			jsonObject.Put("resourceScalingEnabled", new LogicJSONBoolean(m_resourceScalingEnabled));
+			jsonObject.Put("lootBonusTroopPercentage", new LogicJSONNumber(i_lootBonusTroopPercentage));
+			jsonObject.Put("bonusLootPctInLegendLeague", new LogicJSONNumber(i_bonusLootPctInLegendLeague));
+			jsonObject.Put("freeSuperTroopTrainingBoostPct", new LogicJSONNumber(i_freeSuperTroopTrainingBoostPct));
+			jsonObject.Put("passiveEventResourcePerDay", new LogicJSONNumber(i_passiveEventResourcePerDay));
+			jsonObject.Put("passiveEventResourceMax", new LogicJSONNumber(i_passiveEventResourceMax));
+			jsonObject.Put("useMiniPass", new LogicJSONBoolean(b_useMiniPass));
+			jsonObject.Put("resourceScalingEnabled", new LogicJSONBoolean(b_resourceScalingEnabled));
 
 			SaveCustom(jsonObject);
 			return jsonObject;
@@ -343,13 +343,13 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private void SaveCustom(LogicJSONObject jsonObject)
 		{
-			jsonObject.Put("progressTrackEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_progressTrackEndTime)));
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel + 1));
-			jsonObject.Put("costForTierUnlock", new LogicJSONNumber(m_costForTierUnlock));
+			jsonObject.Put("progressTrackEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_progressTrackEndTime)));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel + 1));
+			jsonObject.Put("costForTierUnlock", new LogicJSONNumber(i_costForTierUnlock));
 			jsonObject.Put("shopItems", SaveShopItems());
 			jsonObject.Put("rewardTiers", SaveRewardTiers());
 			jsonObject.Put("extraTokenResourceCost", LogicJSONHelper.CreateJSONArray(m_extraTokenResourceCosts));
-			jsonObject.Put("extraTokenRewardAmount", new LogicJSONNumber(m_extraTokenRewardAmount));
+			jsonObject.Put("extraTokenRewardAmount", new LogicJSONNumber(i_extraTokenRewardAmount));
 
 			if (m_tutorialCsv != null)
 			{
@@ -377,7 +377,7 @@ namespace Supercell.Magic.Logic.Calendar
 			LogicCalendarEvent.SaveFile(jsonObject, "collectResourceSound", m_collectResourceSound);
 			LogicCalendarEvent.SaveFile(jsonObject, "buildingSelectedSound", m_buildingSelectedSound);
 
-			jsonObject.Put("extraSoftCurrencyOnEventPassPurchase", new LogicJSONNumber(m_extraSoftCurrencyOnEventPassPurchase));
+			jsonObject.Put("extraSoftCurrencyOnEventPassPurchase", new LogicJSONNumber(i_extraSoftCurrencyOnEventPassPurchase));
 
 			if (m_tombstoneClass != null)
 			{
@@ -476,22 +476,22 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetProgressTrackEndTime()
 		{
-			return m_progressTrackEndTime;
+			return i_progressTrackEndTime;
 		}
 
 		public int GetCostForTierUnlock()
 		{
-			return m_costForTierUnlock;
+			return i_costForTierUnlock;
 		}
 
 		public bool HasPremiumRewards()
 		{
-			return m_hasPremiumRewards;
+			return b_hasPremiumRewards;
 		}
 
 		public int GetExtraTokenRewardAmount()
 		{
-			return m_extraTokenRewardAmount;
+			return i_extraTokenRewardAmount;
 		}
 
 		public LogicArrayList<int> GetTierScores()
@@ -531,12 +531,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetLootBonusTroopPercentage()
 		{
-			return m_lootBonusTroopPercentage;
+			return i_lootBonusTroopPercentage;
 		}
 
 		public int GetBonusLootPctInLegendLeague()
 		{
-			return m_bonusLootPctInLegendLeague;
+			return i_bonusLootPctInLegendLeague;
 		}
 
 		/// <summary>What an attack brings in the loot cycle of the day. The last cycle goes on until the event ends.</summary>
@@ -568,37 +568,37 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetFreeSuperTroopTrainingBoostPct()
 		{
-			return m_freeSuperTroopTrainingBoostPct;
+			return i_freeSuperTroopTrainingBoostPct;
 		}
 
 		public int GetPassiveEventResourcePerDay()
 		{
-			return m_passiveEventResourcePerDay;
+			return i_passiveEventResourcePerDay;
 		}
 
 		public int GetPassiveEventResourceMax()
 		{
-			return m_passiveEventResourceMax;
+			return i_passiveEventResourceMax;
 		}
 
 		public int GetExtraSoftCurrencyOnEventPassPurchase()
 		{
-			return m_extraSoftCurrencyOnEventPassPurchase;
+			return i_extraSoftCurrencyOnEventPassPurchase;
 		}
 
 		public bool UseMiniPass()
 		{
-			return m_useMiniPass;
+			return b_useMiniPass;
 		}
 
 		public bool IsResourceScalingEnabled()
 		{
-			return m_resourceScalingEnabled;
+			return b_resourceScalingEnabled;
 		}
 
 		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
 		{
-			return m_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
+			return i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 		}
 
 		/// <summary>The units of the event stay locked until the player claims them on the track.</summary>
@@ -651,7 +651,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public override int GetFreeSuperLicenceGrantedForCombatItemEndTime(LogicCombatItemData data, LogicLevel level)
 		{
-			return IsFreeSuperLicenceGrantedForCombatItem(data, level) ? m_progressTrackEndTime : 0;
+			return IsFreeSuperLicenceGrantedForCombatItem(data, level) ? i_progressTrackEndTime : 0;
 		}
 
 		public LogicArrayList<LogicData> GetShopItems()

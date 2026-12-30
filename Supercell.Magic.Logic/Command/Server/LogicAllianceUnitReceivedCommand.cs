@@ -10,14 +10,14 @@ namespace Supercell.Magic.Logic.Command.Server
 	{
 		private LogicCombatItemData m_unitData;
 
-		private int m_upgLevel;
-		private string m_senderName;
+		private int i_upgLevel;
+		private string s_senderName;
 
 		public void SetData(string senderName, LogicCombatItemData data, int upgLevel)
 		{
-			m_senderName = senderName;
+			s_senderName = senderName;
 			m_unitData = data;
-			m_upgLevel = upgLevel;
+			i_upgLevel = upgLevel;
 		}
 
 		public override void Destruct()
@@ -28,23 +28,23 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public override void Decode(ByteStream stream)
 		{
-			m_senderName = stream.ReadString(900000);
+			s_senderName = stream.ReadString(900000);
 			int combatItemType = stream.ReadInt();
 			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(
 				stream, combatItemType == LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER || combatItemType == LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE
 					? LogicDataType.CHARACTER
 					: LogicDataType.SPELL);
-			m_upgLevel = stream.ReadInt();
+			i_upgLevel = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_senderName);
+			encoder.WriteString(s_senderName);
 			encoder.WriteInt(m_unitData.GetCombatItemType());
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteInt(m_upgLevel);
+			encoder.WriteInt(i_upgLevel);
 
 			base.Encode(encoder);
 		}
@@ -57,9 +57,9 @@ namespace Supercell.Magic.Logic.Command.Server
 			{
 				if (m_unitData != null)
 				{
-					playerAvatar.AddAllianceUnit(m_unitData, m_upgLevel);
-					playerAvatar.GetChangeListener().AllianceUnitAdded(m_unitData, m_upgLevel);
-					level.GetGameListener().UnitReceivedFromAlliance(m_senderName, m_unitData, m_upgLevel);
+					playerAvatar.AddAllianceUnit(m_unitData, i_upgLevel);
+					playerAvatar.GetChangeListener().AllianceUnitAdded(m_unitData, i_upgLevel);
+					level.GetGameListener().UnitReceivedFromAlliance(s_senderName, m_unitData, i_upgLevel);
 
 					if (level.GetState() == 1 || level.GetState() == 3)
 					{

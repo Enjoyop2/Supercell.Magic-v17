@@ -5,12 +5,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class AllianceStreamEntryReaction
 	{
-		private int m_reactionType;
+		private int i_reactionType;
 		private LogicLong m_avatarId;
 
 		public void Decode(ByteStream stream)
 		{
-			m_reactionType = stream.ReadVInt();
+			i_reactionType = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -20,7 +20,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_reactionType);
+			encoder.WriteVInt(i_reactionType);
 
 			if (m_avatarId != null)
 			{
@@ -35,18 +35,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void Destruct()
 		{
-			m_reactionType = 0;
+			i_reactionType = 0;
 			m_avatarId = null;
 		}
 
 		public int GetReactionType()
 		{
-			return m_reactionType;
+			return i_reactionType;
 		}
 
 		public void SetReactionType(int value)
 		{
-			m_reactionType = value;
+			i_reactionType = value;
 		}
 
 		public LogicLong GetAvatarId()

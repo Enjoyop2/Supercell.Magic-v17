@@ -7,11 +7,11 @@ namespace Supercell.Magic.Logic.Unit
 	/// <summary>v17.360.13 LogicUnitArmySlot: a number of units of one kind.</summary>
 	public abstract class LogicUnitArmySlot : LogicArmySlot
 	{
-		private int m_count;
+		private int i_count;
 
 		public override int GetCount()
 		{
-			return m_count;
+			return i_count;
 		}
 
 		public override bool TrySetCount(int count)
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Unit
 				return false;
 			}
 
-			m_count = count;
+			i_count = count;
 			return true;
 		}
 
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Unit
 			LogicUnitArmySlot slot = (LogicUnitArmySlot)LogicArmySlot.Create(GetSlotType());
 
 			slot.SetCombatItemData(GetCombatItemData());
-			slot.m_count = m_count;
+			slot.i_count = i_count;
 
 			return slot;
 		}
@@ -38,25 +38,25 @@ namespace Supercell.Magic.Logic.Unit
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_count);
+			encoder.WriteVInt(i_count);
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_count = stream.ReadVInt();
+			i_count = stream.ReadVInt();
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
-			m_count = LogicJSONHelper.GetInt(jsonObject, "m_count", 0);
+			i_count = LogicJSONHelper.GetInt(jsonObject, "m_count", 0);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("m_count", new LogicJSONNumber(m_count));
+			jsonObject.Put("m_count", new LogicJSONNumber(i_count));
 			return jsonObject;
 		}
 	}

@@ -26,27 +26,27 @@ namespace Supercell.Magic.Logic.Mode
 	{
 		private const int REPLAY_LEAD_IN_SUB_TICKS = 187;
 
-		private bool m_battleOver;
-		private bool m_liveReplayMode;
-		private bool m_value14; // the live replay has all commands of the attack
-		private bool m_value116;
+		private bool b_battleOver;
+		private bool b_liveReplayMode;
+		private bool b_value14; // the live replay has all commands of the attack
+		private bool b_value116;
 
-		private int m_state;
-		private int m_visitType;
-		private int m_currentTimestamp;
-		private int m_debugFastForwardSecs;
-		private int m_shieldTime;
-		private int m_guardTime;
-		private int m_personalBreakTime;
-		private int m_startGuardTime;
-		private int m_secondsSinceLastMaintenance;
-		private int m_reengagementSeconds;
-		private int m_value80; // sub tick up to which the commands of a replay are known
+		private int i_state;
+		private int i_visitType;
+		private int i_currentTimestamp;
+		private int i_debugFastForwardSecs;
+		private int i_shieldTime;
+		private int i_guardTime;
+		private int i_personalBreakTime;
+		private int i_startGuardTime;
+		private int i_secondsSinceLastMaintenance;
+		private int i_reengagementSeconds;
+		private int i_value80; // sub tick up to which the commands of a replay are known
 		private int m_value84 = -1; // milliseconds until the next stage of the battle, -1 when no stage change is going on
-		private int m_value88; // remaining attack seconds while waiting for the next stage
-		private int m_villageType;
-		private int m_legendMatchmakingStartTimestamp;
-		private int m_legendMatchmakingEndTimestamp;
+		private int i_value88; // remaining attack seconds while waiting for the next stage
+		private int i_villageType;
+		private int i_legendMatchmakingStartTimestamp;
+		private int i_legendMatchmakingEndTimestamp;
 
 		private readonly LogicLevel m_level;
 		private readonly LogicCommandManager m_commandManager;
@@ -64,7 +64,7 @@ namespace Supercell.Magic.Logic.Mode
 			m_calendar = new LogicCalendar();
 			m_calendar.SetLevel(m_level);
 			m_configuration = new LogicConfiguration();
-			m_currentTimestamp = -1;
+			i_currentTimestamp = -1;
 		}
 
 		public int GetValue84()
@@ -98,7 +98,7 @@ namespace Supercell.Magic.Logic.Mode
 			checksum.StartObject("LogicGameMode");
 
 			checksum.WriteValue("subtick", m_level.GetLogicTime().GetTick());
-			checksum.WriteValue("m_currentTimestamp", m_currentTimestamp);
+			checksum.WriteValue("m_currentTimestamp", i_currentTimestamp);
 
 			if (includeAvatars)
 			{
@@ -174,45 +174,45 @@ namespace Supercell.Magic.Logic.Mode
 
 		public int GetCurrentTime()
 		{
-			return 16 * m_level.GetLogicTime().GetTick() / 1000 + m_currentTimestamp + m_debugFastForwardSecs;
+			return 16 * m_level.GetLogicTime().GetTick() / 1000 + i_currentTimestamp + i_debugFastForwardSecs;
 		}
 
 		public int GetStartTime()
 		{
-			return m_currentTimestamp;
+			return i_currentTimestamp;
 		}
 
 		public int GetDebugFastForwardSecs()
 		{
-			return m_debugFastForwardSecs;
+			return i_debugFastForwardSecs;
 		}
 
 		public void SetDebugFastForwardSecs(int secs)
 		{
-			m_debugFastForwardSecs = secs;
+			i_debugFastForwardSecs = secs;
 		}
 
 		public int GetSecondsSinceLastMaintenance()
 		{
-			return m_secondsSinceLastMaintenance;
+			return i_secondsSinceLastMaintenance;
 		}
 
 		public int GetReengagementSeconds()
 		{
-			return m_reengagementSeconds;
+			return i_reengagementSeconds;
 		}
 
 		/// <returns>true in a friendly challenge and in a friendly versus battle</returns>
 		public bool GetValue116()
 		{
-			return m_value116;
+			return b_value116;
 		}
 
 		public int GetVisitType()
 		{
-			if (m_state == 4)
+			if (i_state == 4)
 			{
-				return m_visitType;
+				return i_visitType;
 			}
 
 			return -1;
@@ -220,9 +220,9 @@ namespace Supercell.Magic.Logic.Mode
 
 		public int GetVillageType()
 		{
-			if (m_state == 1)
+			if (i_state == 1)
 			{
-				return m_villageType;
+				return i_villageType;
 			}
 
 			return -1;
@@ -259,7 +259,7 @@ namespace Supercell.Magic.Logic.Mode
 		/// </summary>
 		public void SetBattleOver(bool byPlayer = false)
 		{
-			if (m_battleOver)
+			if (b_battleOver)
 			{
 				return;
 			}
@@ -272,7 +272,7 @@ namespace Supercell.Magic.Logic.Mode
 			{
 				if (!byPlayer && battleLog.GetDestructionPercentage() == 100 && m_level.IsStageUnlocked(1, m_level.GetStage() + 1))
 				{
-					m_value88 = GetRemainingAttackSeconds(false);
+					i_value88 = GetRemainingAttackSeconds(false);
 					m_value84 = LogicMath.Max(1, LogicDataTables.GetGlobals().GetDelayBetweenStages());
 					m_level.SetReadyForAttack(false);
 					m_level.GetGameObjectManager().StageCompleted();
@@ -303,9 +303,9 @@ namespace Supercell.Magic.Logic.Mode
 				combatComponent.ClearBoosts();
 			}
 
-			if (m_state == 3)
+			if (i_state == 3)
 			{
-				m_state = 1;
+				i_state = 1;
 				m_level.DefenseStateEnded();
 			}
 			else if (battleLog.GetBattleStarted())
@@ -328,7 +328,7 @@ namespace Supercell.Magic.Logic.Mode
 					{
 						((LogicClientAvatar)visitorAvatar).SaveUsedArmyToLastUsed(battleLog.GetCastedUnits(), battleLog.GetCastedSpells());
 
-						if (m_state == 2 && !m_value116 && m_level.GetMissionManager().IsTutorialCompleted() &&
+						if (i_state == 2 && !b_value116 && m_level.GetMissionManager().IsTutorialCompleted() &&
 							LogicDataTables.GetGlobals().EnableAutomaticTraining())
 						{
 							visitorAvatar.SetVariableFlag(2, true);
@@ -337,7 +337,7 @@ namespace Supercell.Magic.Logic.Mode
 				}
 			}
 
-			m_battleOver = true;
+			b_battleOver = true;
 		}
 
 		private int GetBattleSeconds()
@@ -390,12 +390,12 @@ namespace Supercell.Magic.Logic.Mode
 					}
 				}
 
-				if (m_state != 5 && matchType != 10 && battleLog.GetDestructionPercentage() >= 1 && !m_level.GetValue456())
+				if (i_state != 5 && matchType != 10 && battleLog.GetDestructionPercentage() >= 1 && !m_level.GetValue456())
 				{
 					StartVillageGuardOfDefender(defender);
 				}
 
-				LogicProgressTrackEventUtil.HandleLootForBattleEnd(m_level, m_currentTimestamp);
+				LogicProgressTrackEventUtil.HandleLootForBattleEnd(m_level, i_currentTimestamp);
 			}
 
 			battleLog.SetAttackerScore(attacker.GetScore() - originalAttackerScore);
@@ -403,7 +403,7 @@ namespace Supercell.Magic.Logic.Mode
 			battleLog.SetOriginalAttackerScore(originalAttackerScore);
 			battleLog.SetOriginalDefenderScore(originalDefenderScore);
 
-			if (m_state != 5)
+			if (i_state != 5)
 			{
 				TrackPlayerBattleResult(stars, deployedUnits);
 
@@ -454,7 +454,7 @@ namespace Supercell.Magic.Logic.Mode
 
 					break;
 				case 13:
-					if (!m_value116)
+					if (!b_value116)
 					{
 						actionsTracker.CapitalRaidAttackResult(battleLog.GetStars() - battleLog.GetStartStars(),
 															   battleLog.GetDestructionPercentage() - battleLog.GetStartDestructionPercentage(), deployedUnits,
@@ -566,64 +566,64 @@ namespace Supercell.Magic.Logic.Mode
 
 		public int GetState()
 		{
-			return m_state;
+			return i_state;
 		}
 
 		public int GetShieldRemainingSeconds()
 		{
-			return LogicMath.Max(LogicTime.GetTicksInSeconds(m_shieldTime - m_level.GetLogicTime().GetTick()), 0);
+			return LogicMath.Max(LogicTime.GetTicksInSeconds(i_shieldTime - m_level.GetLogicTime().GetTick()), 0);
 		}
 
 		public void SetShieldRemainingSeconds(int secs)
 		{
-			m_shieldTime = LogicTime.GetSecondsInTicks(secs) + m_level.GetLogicTime().GetTick();
+			i_shieldTime = LogicTime.GetSecondsInTicks(secs) + m_level.GetLogicTime().GetTick();
 
 			int logicTime = m_level.GetLogicTime().GetTick();
-			int startGuardTime = m_shieldTime;
+			int startGuardTime = i_shieldTime;
 
-			if (m_shieldTime < logicTime)
+			if (i_shieldTime < logicTime)
 			{
 				startGuardTime = logicTime;
 			}
 
-			m_startGuardTime = startGuardTime;
+			i_startGuardTime = startGuardTime;
 		}
 
 		public int GetVillageGuardRemainingSeconds()
 		{
-			int startTime = m_startGuardTime - m_level.GetLogicTime().GetTick();
+			int startTime = i_startGuardTime - m_level.GetLogicTime().GetTick();
 
 			if (startTime > 0)
 			{
 				startTime = 0;
 			}
 
-			return LogicMath.Max(LogicTime.GetTicksInSeconds(m_guardTime + startTime), 0);
+			return LogicMath.Max(LogicTime.GetTicksInSeconds(i_guardTime + startTime), 0);
 		}
 
 		public void SetVillageGuardRemainingSeconds(int secs)
 		{
-			m_guardTime = LogicTime.GetSecondsInTicks(secs);
+			i_guardTime = LogicTime.GetSecondsInTicks(secs);
 
 			int logicTime = m_level.GetLogicTime().GetTick();
 			int startGuardTime = logicTime;
 
-			if (m_shieldTime >= logicTime)
+			if (i_shieldTime >= logicTime)
 			{
-				startGuardTime = m_shieldTime;
+				startGuardTime = i_shieldTime;
 			}
 
-			m_startGuardTime = startGuardTime;
+			i_startGuardTime = startGuardTime;
 		}
 
 		public int GetPersonalBreakRemainingSeconds()
 		{
-			return LogicMath.Max(LogicTime.GetTicksInSeconds(m_personalBreakTime - m_level.GetLogicTime().GetTick()), 0);
+			return LogicMath.Max(LogicTime.GetTicksInSeconds(i_personalBreakTime - m_level.GetLogicTime().GetTick()), 0);
 		}
 
 		public void SetPersonalBreakRemainingSeconds(int secs)
 		{
-			m_personalBreakTime = LogicTime.GetSecondsInTicks(secs) + m_level.GetLogicTime().GetTick();
+			i_personalBreakTime = LogicTime.GetSecondsInTicks(secs) + m_level.GetLogicTime().GetTick();
 		}
 
 		public void SaveToJSON(LogicJSONObject jsonObject)
@@ -633,7 +633,7 @@ namespace Supercell.Magic.Logic.Mode
 
 		public void SubTick()
 		{
-			if (m_state == 1)
+			if (i_state == 1)
 			{
 				m_calendar.Update(GetCurrentTime(), m_level.GetHomeOwnerAvatar(), m_level);
 			}
@@ -649,7 +649,7 @@ namespace Supercell.Magic.Logic.Mode
 			if (m_value84 > 0)
 			{
 				m_value84 = LogicMath.Max(0, m_value84 - 16);
-				if (m_value84 == 0 && m_state == 2)
+				if (m_value84 == 0 && i_state == 2)
 				{
 					if (m_level.GetMatchType() == 9)
 					{
@@ -678,7 +678,7 @@ namespace Supercell.Magic.Logic.Mode
 		{
 			LogicTime time = m_level.GetLogicTime();
 
-			if (m_state != 2 || !m_battleOver)
+			if (i_state != 2 || !b_battleOver)
 			{
 				SubTick();
 
@@ -698,15 +698,15 @@ namespace Supercell.Magic.Logic.Mode
 
 			m_level.IncreaseSubTick();
 
-			return m_battleOver;
+			return b_battleOver;
 		}
 
 		public void StartDefendState(LogicAvatar avatar)
 		{
-			if (m_state == 1 || m_state == 3)
+			if (i_state == 1 || i_state == 3)
 			{
-				m_state = 3;
-				m_battleOver = false;
+				i_state = 3;
+				b_battleOver = false;
 				m_level.DefenseStateStarted(avatar);
 			}
 			else
@@ -748,7 +748,7 @@ namespace Supercell.Magic.Logic.Mode
 
 		public bool IsInAttackPreparationMode()
 		{
-			if ((m_state == 2 || m_state == 5) && (m_level.GetHomeOwnerAvatar().IsClientAvatar() || m_level.GetValue1216()))
+			if ((i_state == 2 || i_state == 5) && (m_level.GetHomeOwnerAvatar().IsClientAvatar() || m_level.GetValue1216()))
 			{
 				return GetRemainingAttackSeconds(false) > LogicDataTables.GetGlobals().GetAttackLength(m_level.GetVillageType());
 			}
@@ -760,13 +760,13 @@ namespace Supercell.Magic.Logic.Mode
 
 		public bool IsBattleOver()
 		{
-			return m_battleOver;
+			return b_battleOver;
 		}
 
 		/// <param name="noMinimum">false: a running battle has at least 1 second left</param>
 		public int GetRemainingAttackSeconds(bool noMinimum)
 		{
-			if (m_state != 2 && m_state != 5 || m_battleOver)
+			if (i_state != 2 && i_state != 5 || b_battleOver)
 			{
 				return 0;
 			}
@@ -777,7 +777,7 @@ namespace Supercell.Magic.Logic.Mode
 			}
 
 			if (m_value84 >= 0)
-				return m_value88;
+				return i_value88;
 
 			int remainingSecs = m_battleTimer != null
 				? m_battleTimer.GetRemainingSeconds(m_level.GetLogicTime())
@@ -796,14 +796,14 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadClanWarsAttackState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave,
 											int previousAttackStars, int warType, int currentTimestamp, LogicBattleModifierData battleModifierData = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadAttackState called from invalid state");
 			}
 			else
 			{
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 				StartPreparation(0);
 
@@ -830,7 +830,7 @@ namespace Supercell.Magic.Logic.Mode
 		private void LoadGlobalsAndEvents(LogicClientHome home)
 		{
 			m_configuration.Load(LogicJSONParser.ParseObject(home.GetGlobalsJSON().Get()));
-			m_calendar.Load(home.GetEventsJSON().Get(), m_currentTimestamp);
+			m_calendar.Load(home.GetEventsJSON().Get(), i_currentTimestamp);
 		}
 
 		private void ApplyCapitalContext(CapitalLoadingContext capitalContext)
@@ -856,16 +856,16 @@ namespace Supercell.Magic.Logic.Mode
 							   int currentTimestamp, int matchType, bool shadow, bool skipPreSimulation, LogicBattleModifierData battleModifierData = null,
 							   CapitalLoadingContext capitalContext = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadReplay called from invalid state");
 			}
 			else
 			{
-				m_liveReplayMode = false;
-				m_value14 = false;
-				m_state = 5;
-				m_currentTimestamp = currentTimestamp;
+				b_liveReplayMode = false;
+				b_value14 = false;
+				i_state = 5;
+				i_currentTimestamp = currentTimestamp;
 
 				if (home.GetGlobalsJSON().Get() != null)
 				{
@@ -884,7 +884,7 @@ namespace Supercell.Magic.Logic.Mode
 				ApplyCapitalContext(capitalContext);
 				m_level.SetHome(home, true, homeOwnerAvatar, visitorAvatar);
 				m_level.LoadingFinished();
-				m_value80 = endSubTick;
+				i_value80 = endSubTick;
 
 				for (int i = 0; i < commands.Size(); i++)
 				{
@@ -914,7 +914,7 @@ namespace Supercell.Magic.Logic.Mode
 
 			if (startSubTick == -1)
 			{
-				startSubTick = m_value80;
+				startSubTick = i_value80;
 			}
 
 			while (startSubTick > m_level.GetLogicTime().GetTick() + REPLAY_LEAD_IN_SUB_TICKS)
@@ -926,14 +926,14 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadLiveReplay(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int currentTimestamp, bool village2, int matchType,
 								   LogicBattleModifierData battleModifierData = null, CapitalLoadingContext capitalContext = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadLiveReplay called from invalid state");
 			}
 			else
 			{
-				m_state = 5;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 5;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 				StartPreparation(village2 ? 1 : 0);
 				m_level.SetMatchType(matchType, null);
@@ -941,9 +941,9 @@ namespace Supercell.Magic.Logic.Mode
 				ApplyCapitalContext(capitalContext);
 				m_level.SetHome(home, true, homeOwnerAvatar, visitorAvatar);
 				m_level.LoadingFinished();
-				m_value80 = 0;
-				m_liveReplayMode = true;
-				m_value14 = false;
+				i_value80 = 0;
+				b_liveReplayMode = true;
+				b_value14 = false;
 			}
 		}
 
@@ -952,9 +952,9 @@ namespace Supercell.Magic.Logic.Mode
 		/// <param name="ignoreBattleEnd">false: the end of the battle ends the live replay at once</param>
 		public void AppendLiveReplayCommands(LogicArrayList<LogicCommand> commands, int subTick, bool preSimulate, bool ignoreBattleEnd)
 		{
-			if (m_liveReplayMode)
+			if (b_liveReplayMode)
 			{
-				m_value80 = subTick;
+				i_value80 = subTick;
 
 				for (int i = 0; commands != null && i < commands.Size(); i++)
 				{
@@ -963,7 +963,7 @@ namespace Supercell.Magic.Logic.Mode
 					if (!ignoreBattleEnd && commands[i].GetCommandType() == LogicCommandType.END_COMBAT)
 					{
 						SetBattleOver();
-						m_value14 = true;
+						b_value14 = true;
 					}
 				}
 
@@ -984,50 +984,50 @@ namespace Supercell.Magic.Logic.Mode
 
 		public int GetSubticksBehindLiveReplayFeed()
 		{
-			return m_liveReplayMode ? m_value80 - m_level.GetLogicTime().GetTick() : 0;
+			return b_liveReplayMode ? i_value80 - m_level.GetLogicTime().GetTick() : 0;
 		}
 
 		public bool IsLiveReplayFullyPlayed()
 		{
-			return m_liveReplayMode && m_value14 && m_value80 <= m_level.GetLogicTime().GetTick();
+			return b_liveReplayMode && b_value14 && i_value80 <= m_level.GetLogicTime().GetTick();
 		}
 
 		/// <summary>A live replay shows the clock of the attack, any other one the time until its end.</summary>
 		public int GetRemainingReplaySeconds()
 		{
-			if (m_state != 5)
+			if (i_state != 5)
 			{
 				return 0;
 			}
 
-			if (m_liveReplayMode)
+			if (b_liveReplayMode)
 			{
 				return GetRemainingAttackSeconds(false);
 			}
 
-			return LogicMath.Max((16 * (m_value80 - m_level.GetLogicTime().GetTick()) + 999) / 1000, 0);
+			return LogicMath.Max((16 * (i_value80 - m_level.GetLogicTime().GetTick()) + 999) / 1000, 0);
 		}
 
 		/// <summary>The player looks at a home that they or their clan may attack.</summary>
 		public bool IsScouting()
 		{
-			return m_state == 4 && (m_visitType > 9 || m_visitType >= 1 && m_visitType <= 5);
+			return i_state == 4 && (i_visitType > 9 || i_visitType >= 1 && i_visitType <= 5);
 		}
 
 		public bool IsWarScout()
 		{
-			return m_state == 4 && (m_visitType == 1 || m_visitType == 4 || m_visitType == 5);
+			return i_state == 4 && (i_visitType == 1 || i_visitType == 4 || i_visitType == 5);
 		}
 
 		/// <summary>War layouts do not show the obstacles of the home.</summary>
 		public bool GetHideObstacles()
 		{
-			if (IsWarScout() || m_state == 4 && m_visitType == 3)
+			if (IsWarScout() || i_state == 4 && i_visitType == 3)
 			{
 				return true;
 			}
 
-			return m_level.GetMatchType() == 5 || m_level.GetMatchType() == 7 || m_state == 1 && m_villageType == 1;
+			return m_level.GetMatchType() == 5 || m_level.GetMatchType() == 7 || i_state == 1 && i_villageType == 1;
 		}
 
 		/// <summary>Days since 1970.</summary>
@@ -1077,8 +1077,8 @@ namespace Supercell.Magic.Logic.Mode
 		{
 			int currentTime = GetCurrentTime();
 
-			m_legendMatchmakingEndTimestamp = currentTime + secondsUntilEnd;
-			m_legendMatchmakingStartTimestamp = currentTime + (secondsUntilStart != 0 ? secondsUntilStart : secondsUntilEnd);
+			i_legendMatchmakingEndTimestamp = currentTime + secondsUntilEnd;
+			i_legendMatchmakingStartTimestamp = currentTime + (secondsUntilStart != 0 ? secondsUntilStart : secondsUntilEnd);
 		}
 
 		/// <summary>How long the layout for the Legend League (12) stays as it is. It can change at once as long as a building has no place in it.</summary>
@@ -1107,17 +1107,17 @@ namespace Supercell.Magic.Logic.Mode
 				}
 			}
 
-			if (m_legendMatchmakingEndTimestamp < 1)
+			if (i_legendMatchmakingEndTimestamp < 1)
 			{
 				return cooldownTicks;
 			}
 
 			int currentTime = GetCurrentTime();
-			int remainingSecs = m_legendMatchmakingEndTimestamp - currentTime;
+			int remainingSecs = i_legendMatchmakingEndTimestamp - currentTime;
 
-			if (currentTime < m_legendMatchmakingStartTimestamp)
+			if (currentTime < i_legendMatchmakingStartTimestamp)
 			{
-				if (currentTime + cooldownTicks / 15 < m_legendMatchmakingStartTimestamp)
+				if (currentTime + cooldownTicks / 15 < i_legendMatchmakingStartTimestamp)
 				{
 					return 0;
 				}
@@ -1142,8 +1142,8 @@ namespace Supercell.Magic.Logic.Mode
 			{
 				bool villageChanged = false;
 
-				m_state = 1;
-				m_villageType = villageType;
+				i_state = 1;
+				i_villageType = villageType;
 
 				if (LogicDataTables.GetGlobals().StartInLastUsedVillage())
 				{
@@ -1166,9 +1166,9 @@ namespace Supercell.Magic.Logic.Mode
 					villageChanged = startVillage != lastUsedVillage;
 				}
 
-				m_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
-				m_reengagementSeconds = reengagementSeconds;
-				m_currentTimestamp = currentTimestamp;
+				i_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
+				i_reengagementSeconds = reengagementSeconds;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 				ApplyCapitalContext(capitalContext);
 				m_level.SetHome(home, false, homeOwnerAvatar, null);
@@ -1190,19 +1190,19 @@ namespace Supercell.Magic.Logic.Mode
 					m_level.SaveCurrentVillageType();
 				}
 
-				m_shieldTime = LogicTime.GetSecondsInTicks(home.GetShieldDurationSeconds());
-				m_guardTime = LogicTime.GetSecondsInTicks(home.GetGuardDurationSeconds());
-				m_personalBreakTime = LogicTime.GetSecondsInTicks(home.GetPersonalBreakSeconds());
+				i_shieldTime = LogicTime.GetSecondsInTicks(home.GetShieldDurationSeconds());
+				i_guardTime = LogicTime.GetSecondsInTicks(home.GetGuardDurationSeconds());
+				i_personalBreakTime = LogicTime.GetSecondsInTicks(home.GetPersonalBreakSeconds());
 
 				int logicTime = m_level.GetLogicTime().GetTick();
 				int startGuardTime = logicTime;
 
-				if (m_shieldTime >= logicTime)
+				if (i_shieldTime >= logicTime)
 				{
-					startGuardTime = m_shieldTime;
+					startGuardTime = i_shieldTime;
 				}
 
-				m_startGuardTime = startGuardTime;
+				i_startGuardTime = startGuardTime;
 
 				if (homeOwnerAvatar.IsClientAvatar())
 				{
@@ -1213,14 +1213,14 @@ namespace Supercell.Magic.Logic.Mode
 
 		public void LoadNpcAttackState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave, int currentTimestamp)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadAttackState called from invalid state");
 			}
 			else
 			{
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 
 				if (homeOwnerAvatar.IsNpcAvatar())
@@ -1255,14 +1255,14 @@ namespace Supercell.Magic.Logic.Mode
 
 		public void LoadNpcDuelState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave, int currentTimestamp)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadNpcDuelState called from invalid state");
 			}
 			else
 			{
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 
 				m_level.SetMatchType(9, null);
@@ -1282,16 +1282,16 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadVisitState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave, int visitType, int currentTimestamp,
 								   LogicBattleModifierData battleModifierData = null, CapitalLoadingContext capitalContext = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadVisitState called from invalid state");
 			}
 			else
 			{
-				m_state = 4;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 4;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
-				m_visitType = visitType;
+				i_visitType = visitType;
 
 				if (visitType != 0)
 				{
@@ -1322,15 +1322,15 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadMatchedAttackState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave,
 										   int secondsSinceLastMaintenance, int currentTimestamp, bool legendLeague, bool shadow, CapitalLoadingContext capitalContext = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadAttackState called from invalid state");
 			}
 			else
 			{
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
-				m_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
+				i_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
 				LoadGlobalsAndEvents(home);
 				StartPreparation(0);
 
@@ -1375,15 +1375,15 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadRevengeAttackState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave,
 										   LogicLong revengeId, int secondsSinceLastMaintenance, int currentTimestamp)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadAttackState called from invalid state");
 			}
 			else
 			{
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
-				m_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
+				i_secondsSinceLastMaintenance = secondsSinceLastMaintenance;
 				LoadGlobalsAndEvents(home);
 				StartPreparation(0);
 
@@ -1415,8 +1415,8 @@ namespace Supercell.Magic.Logic.Mode
 
 			m_level.SetNextStageAttack(home);
 			m_value84 = -1;
-			m_value88 = 0;
-			if (m_state == 5 && !m_liveReplayMode)
+			i_value88 = 0;
+			if (i_state == 5 && !b_liveReplayMode)
 				PreSimulateUntilFirstCommand();
 		}
 
@@ -1424,7 +1424,7 @@ namespace Supercell.Magic.Logic.Mode
 		public void LoadDirectAttackState(LogicClientHome home, LogicAvatar homeOwnerAvatar, LogicAvatar visitorAvatar, int secondsSinceLastSave, int attackType,
 										  int currentTimestamp, LogicBattleModifierData battleModifierData = null, CapitalLoadingContext capitalContext = null)
 		{
-			if (m_state != 0)
+			if (i_state != 0)
 			{
 				Debugger.Error("loadAttackState called from invalid state");
 			}
@@ -1432,14 +1432,14 @@ namespace Supercell.Magic.Logic.Mode
 			{
 				bool builderBase = attackType == 3 || attackType == 4;
 
-				m_state = 2;
-				m_currentTimestamp = currentTimestamp;
+				i_state = 2;
+				i_currentTimestamp = currentTimestamp;
 				LoadGlobalsAndEvents(home);
 
 				// LogicGameMode::loadDirectAttackState (0x100E00F0C). Only types 0, 1, 3 and 4 write this flag.
 				if (builderBase)
 				{
-					m_value116 = attackType == 4;
+					b_value116 = attackType == 4;
 				}
 
 				if (attackType == 2)
@@ -1452,7 +1452,7 @@ namespace Supercell.Magic.Logic.Mode
 
 					if ((uint)attackType <= 1)
 					{
-						m_value116 = true;
+						b_value116 = true;
 					}
 				}
 

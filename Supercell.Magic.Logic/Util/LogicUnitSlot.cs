@@ -10,14 +10,14 @@ namespace Supercell.Magic.Logic.Util
 	{
 		private LogicData m_data;
 
-		private int m_level;
-		private int m_count;
+		private int i_level;
+		private int i_count;
 
 		public LogicUnitSlot(LogicData data, int level, int count)
 		{
 			m_data = data;
-			m_level = level;
-			m_count = count;
+			i_level = level;
+			i_count = count;
 		}
 
 		public void Destruct()
@@ -28,9 +28,9 @@ namespace Supercell.Magic.Logic.Util
 		public void Decode(ByteStream stream)
 		{
 			m_data = ByteStreamHelper.ReadDataReference(stream);
-			m_count = stream.ReadVInt();
+			i_count = stream.ReadVInt();
 			int persistedLevel = stream.ReadVInt();
-			m_level = m_data is LogicCombatItemData combatItem
+			i_level = m_data is LogicCombatItemData combatItem
 				? combatItem.PersistedLevelToUnitLevel(persistedLevel)
 				: persistedLevel;
 		}
@@ -38,10 +38,10 @@ namespace Supercell.Magic.Logic.Util
 		public void Encode(ChecksumEncoder encoder)
 		{
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteVInt(m_count);
+			encoder.WriteVInt(i_count);
 			int persistedLevel = m_data is LogicCombatItemData combatItem
-				? combatItem.UnitLevelToPersistedLevel(m_level)
-				: m_level;
+				? combatItem.UnitLevelToPersistedLevel(i_level)
+				: i_level;
 			encoder.WriteVInt(persistedLevel);
 		}
 
@@ -52,12 +52,12 @@ namespace Supercell.Magic.Logic.Util
 
 		public int GetCount()
 		{
-			return m_count;
+			return i_count;
 		}
 
 		public int GetLevel()
 		{
-			return m_level;
+			return i_level;
 		}
 
 		public void GetChecksum(ChecksumHelper checksumHelper)
@@ -69,19 +69,19 @@ namespace Supercell.Magic.Logic.Util
 				checksumHelper.WriteValue("globalID", m_data.GetGlobalID());
 			}
 
-			checksumHelper.WriteValue("m_level", m_level);
-			checksumHelper.WriteValue("m_count", m_count);
+			checksumHelper.WriteValue("m_level", i_level);
+			checksumHelper.WriteValue("m_count", i_count);
 			checksumHelper.EndObject();
 		}
 
 		public void SetCount(int count)
 		{
-			m_count = count;
+			i_count = count;
 		}
 
 		public LogicUnitSlot Clone()
 		{
-			return new LogicUnitSlot(m_data, m_level, m_count);
+			return new LogicUnitSlot(m_data, i_level, i_count);
 		}
 
 		public static LogicArrayList<LogicUnitSlot> CloneArray(LogicArrayList<LogicUnitSlot> slots)
@@ -100,7 +100,7 @@ namespace Supercell.Magic.Logic.Util
 		{
 			for (int i = 0; i < slots.Size(); i++)
 			{
-				if (slots[i].m_data == data && slots[i].m_level == level)
+				if (slots[i].m_data == data && slots[i].i_level == level)
 				{
 					return i;
 				}
@@ -112,7 +112,7 @@ namespace Supercell.Magic.Logic.Util
 		public static int GetCount(LogicArrayList<LogicUnitSlot> slots, LogicCombatItemData data, int level)
 		{
 			int index = LogicUnitSlot.GetDataIndex(slots, data, level);
-			return index != -1 ? slots[index].m_count : 0;
+			return index != -1 ? slots[index].i_count : 0;
 		}
 
 		public static void AddCount(LogicArrayList<LogicUnitSlot> slots, LogicCombatItemData data, int level, int count)
@@ -150,7 +150,7 @@ namespace Supercell.Magic.Logic.Util
 
 		private static (int, int, int) GetSortKey(LogicUnitSlot slot)
 		{
-			return (((LogicCombatItemData)slot.m_data).GetHousingSpace(), slot.m_data.GetGlobalID(), slot.m_level);
+			return (((LogicCombatItemData)slot.m_data).GetHousingSpace(), slot.m_data.GetGlobalID(), slot.i_level);
 		}
 
 		public void ReadFromJSON(LogicJSONObject jsonObject)
@@ -162,16 +162,16 @@ namespace Supercell.Magic.Logic.Util
 				m_data = LogicDataTables.GetDataById(id.GetIntValue());
 			}
 
-			m_count = LogicJSONHelper.GetInt(jsonObject, "cnt");
+			i_count = LogicJSONHelper.GetInt(jsonObject, "cnt");
 			int persistedLevel = LogicJSONHelper.GetInt(jsonObject, "lvl");
-			m_level = m_data is LogicCombatItemData combatItem ? combatItem.PersistedLevelToUnitLevel(persistedLevel) : persistedLevel;
+			i_level = m_data is LogicCombatItemData combatItem ? combatItem.PersistedLevelToUnitLevel(persistedLevel) : persistedLevel;
 		}
 
 		public void WriteToJSON(LogicJSONObject jsonObject)
 		{
 			jsonObject.Put("id", new LogicJSONNumber(m_data != null ? m_data.GetGlobalID() : 0));
-			jsonObject.Put("cnt", new LogicJSONNumber(m_count));
-			jsonObject.Put("lvl", new LogicJSONNumber(m_data is LogicCombatItemData combatItem ? combatItem.UnitLevelToPersistedLevel(m_level) : m_level));
+			jsonObject.Put("cnt", new LogicJSONNumber(i_count));
+			jsonObject.Put("lvl", new LogicJSONNumber(m_data is LogicCombatItemData combatItem ? combatItem.UnitLevelToPersistedLevel(i_level) : i_level));
 		}
 	}
 }

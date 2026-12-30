@@ -15,8 +15,8 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		private LogicLevel m_level;
 
-		private int m_activeTimestamp;
-		private int m_eventSeenTime;
+		private int i_activeTimestamp;
+		private int i_eventSeenTime;
 		internal bool m_value89;
 
 		private readonly LogicCalendarEventFastForwardHelper m_fastForwardHelper;
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public LogicCalendar()
 		{
-			m_activeTimestamp = -1;
+			i_activeTimestamp = -1;
 			m_startedEvents = new LogicArrayList<int>();
 			m_calendarEvents = new LogicArrayList<LogicCalendarEvent>();
 			m_activeCalendarEvents = new LogicArrayList<LogicCalendarEvent>();
@@ -84,7 +84,7 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 
 			checksum.EndArray();
-			checksum.WriteValue("m_activeTimestamp", m_activeTimestamp);
+			checksum.WriteValue("m_activeTimestamp", i_activeTimestamp);
 			checksum.EndObject();
 		}
 
@@ -103,7 +103,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_calendarEvents.Clear();
 			m_activeCalendarEvents.Clear();
 			ParseEventsJson(json);
-			m_activeCalendarEvents = GetActiveCalendarEvents(m_activeTimestamp, m_activeTimestamp);
+			m_activeCalendarEvents = GetActiveCalendarEvents(i_activeTimestamp, i_activeTimestamp);
 
 			if (m_level != null && m_level.GetHomeOwnerAvatar() != null)
 			{
@@ -185,7 +185,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			if (endSessionNumber != null)
 			{
-				m_eventSeenTime = endSessionNumber.GetIntValue();
+				i_eventSeenTime = endSessionNumber.GetIntValue();
 			}
 		}
 
@@ -203,26 +203,26 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("events", eventArray);
 			}
 
-			jsonObject.Put("es", new LogicJSONNumber(m_eventSeenTime));
+			jsonObject.Put("es", new LogicJSONNumber(i_eventSeenTime));
 		}
 
 		public int GetLastSeenTime()
 		{
-			return m_eventSeenTime;
+			return i_eventSeenTime;
 		}
 
 		public void SetLastSeenTime(int timestamp)
 		{
-			m_eventSeenTime = timestamp;
+			i_eventSeenTime = timestamp;
 		}
 
 		public void Update(int activeTimestamp, LogicAvatar homeOwnerAvatar, LogicLevel level)
 		{
 			Debugger.DoAssert(activeTimestamp != -1, "You must set a valid time for calendar.");
 
-			if (m_activeTimestamp != activeTimestamp)
+			if (i_activeTimestamp != activeTimestamp)
 			{
-				m_activeTimestamp = activeTimestamp;
+				i_activeTimestamp = activeTimestamp;
 
 				if (HasNewActiveCalendarEvents(m_activeCalendarEvents, activeTimestamp))
 				{

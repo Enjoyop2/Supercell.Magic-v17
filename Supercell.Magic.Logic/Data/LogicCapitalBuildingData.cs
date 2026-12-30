@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A building of the Clan Capital.</summary>
 	public class LogicCapitalBuildingData : LogicBuildingData
 	{
-		private bool m_value1416; // the house of a member
+		private bool b_value1416; // the house of a member
 		private LogicCombatItemData m_value1424; // the troop or the spell that this building trains
-		private int[] m_capitalHallLevel;
+		private int[] ai_capitalHallLevel;
 
 		public LogicCapitalBuildingData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,12 +20,12 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_value1416 = GetName().Equals("Player House");
-			m_capitalHallLevel = new int[GetUpgradeLevelCount()];
+			b_value1416 = GetName().Equals("Player House");
+			ai_capitalHallLevel = new int[GetUpgradeLevelCount()];
 
-			for (int i = 0; i < m_capitalHallLevel.Length; i++)
+			for (int i = 0; i < ai_capitalHallLevel.Length; i++)
 			{
-				m_capitalHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("CapitalHallLevel", i), 1) - 1;
+				ai_capitalHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("CapitalHallLevel", i), 1) - 1;
 			}
 		}
 
@@ -58,13 +58,13 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>v17.360.13 LogicCapitalBuildingData::getRequiredCapitalHallLevel (0x1009E2F08).</summary>
 		public int GetRequiredCapitalHallLevel(int upgLevel)
 		{
-			return m_capitalHallLevel[upgLevel];
+			return ai_capitalHallLevel[upgLevel];
 		}
 
 		/// <summary>v17.360.13 0x1009E2F14.</summary>
 		public bool GetValue1416()
 		{
-			return m_value1416;
+			return b_value1416;
 		}
 
 		/// <summary>v17.360.13 0x1009E2F1C.</summary>

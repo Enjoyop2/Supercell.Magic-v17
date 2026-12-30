@@ -7,23 +7,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player buys something from the trader.</summary>
 	public sealed class LogicBuyTraderOfferCommand : LogicCommand
 	{
-		private int m_itemIndex;
-		private int m_cycleId;
+		private int i_itemIndex;
+		private int i_cycleId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_itemIndex = stream.ReadVInt();
-			m_cycleId = stream.ReadVInt();
+			i_itemIndex = stream.ReadVInt();
+			i_cycleId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_itemIndex);
-			encoder.WriteVInt(m_cycleId);
+			encoder.WriteVInt(i_itemIndex);
+			encoder.WriteVInt(i_cycleId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -48,17 +48,17 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			ILogicTraderCycle cycle = traderManager.GetCurrentCycle();
 
-			if (cycle == null || cycle.GetCycleId() != m_cycleId)
+			if (cycle == null || cycle.GetCycleId() != i_cycleId)
 			{
 				return -3;
 			}
 
-			if (!traderManager.CanBuyItem(m_itemIndex))
+			if (!traderManager.CanBuyItem(i_itemIndex))
 			{
 				return -4;
 			}
 
-			return traderManager.BuyItem(m_itemIndex) ? 0 : -5;
+			return traderManager.BuyItem(i_itemIndex) ? 0 : -5;
 		}
 	}
 }

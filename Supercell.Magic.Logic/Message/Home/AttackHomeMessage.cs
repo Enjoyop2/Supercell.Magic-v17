@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public const int MESSAGE_TYPE = 14868;
 
 		private LogicLong m_homeId;
-		private int m_attackSource;
+		private int i_attackSource;
 		private LogicLong m_avatarStreamEntryId;
 
 		public AttackHomeMessage() : this(0)
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public AttackHomeMessage(short messageVersion) : base(messageVersion)
 		{
-			m_attackSource = -1;
+			i_attackSource = -1;
 		}
 
 		public override void Decode()
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Decode();
 
 			m_homeId = m_stream.ReadLong();
-			m_attackSource = m_stream.ReadInt();
+			i_attackSource = m_stream.ReadInt();
 			m_avatarStreamEntryId = m_stream.ReadLong();
 		}
 
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Encode();
 
 			m_stream.WriteLong(m_homeId);
-			m_stream.WriteInt(m_attackSource);
+			m_stream.WriteInt(i_attackSource);
 			m_stream.WriteLong(m_avatarStreamEntryId);
 		}
 
@@ -54,7 +54,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Destruct();
 
 			m_homeId = null;
-			m_attackSource = -1;
+			i_attackSource = -1;
 			m_avatarStreamEntryId = null;
 		}
 
@@ -72,12 +72,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetAttackSource()
 		{
-			return m_attackSource;
+			return i_attackSource;
 		}
 
 		public void SetAttackSource(int value)
 		{
-			m_attackSource = value;
+			i_attackSource = value;
 		}
 
 		public LogicLong GetAvatarStreamEntryId()

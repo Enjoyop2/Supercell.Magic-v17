@@ -9,16 +9,16 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 51;
 
-		private string m_armyName;
-		private string m_armyNameTID;
-		private string m_creatorName;
-		private string m_armyCode;
-		private string m_languageCode;
-		private string m_guideUrl;
+		private string s_armyName;
+		private string s_armyNameTID;
+		private string s_creatorName;
+		private string s_armyCode;
+		private string s_languageCode;
+		private string s_guideUrl;
 
-		private int m_armyType;
-		private int m_minRequiredTH;
-		private int m_maxRequiredTH;
+		private int i_armyType;
+		private int i_minRequiredTH;
+		private int i_maxRequiredTH;
 
 		private LogicCookbookArmyData m_cookbookData;
 
@@ -27,32 +27,32 @@ namespace Supercell.Magic.Logic.Calendar
 			// v17.360.13 LogicCalendarEventArmyCookbookRecipe::parseJson (0x1007A3B3C)
 			base.Load(jsonObject);
 
-			m_armyName = LogicJSONHelper.GetString(jsonObject, "armyName", string.Empty, false);
-			m_armyNameTID = LogicJSONHelper.GetString(jsonObject, "armyNameTID", string.Empty, false);
-			m_creatorName = LogicJSONHelper.GetString(jsonObject, "creatorName", string.Empty, false);
-			m_armyCode = LogicJSONHelper.GetString(jsonObject, "armyCode", string.Empty, false);
-			m_armyType = LogicCookbookArmyData.StringToArmyType(LogicJSONHelper.GetString(jsonObject, "armyType", string.Empty, false), false);
-			m_minRequiredTH = LogicJSONHelper.GetInt(jsonObject, "minRequiredTH", 0);
-			m_maxRequiredTH = LogicJSONHelper.GetInt(jsonObject, "maxRequiredTH", 0);
-			m_languageCode = LogicJSONHelper.GetString(jsonObject, "languageCode", string.Empty, false);
-			m_guideUrl = LogicJSONHelper.GetString(jsonObject, "guideUrl", string.Empty, false);
+			s_armyName = LogicJSONHelper.GetString(jsonObject, "armyName", string.Empty, false);
+			s_armyNameTID = LogicJSONHelper.GetString(jsonObject, "armyNameTID", string.Empty, false);
+			s_creatorName = LogicJSONHelper.GetString(jsonObject, "creatorName", string.Empty, false);
+			s_armyCode = LogicJSONHelper.GetString(jsonObject, "armyCode", string.Empty, false);
+			i_armyType = LogicCookbookArmyData.StringToArmyType(LogicJSONHelper.GetString(jsonObject, "armyType", string.Empty, false), false);
+			i_minRequiredTH = LogicJSONHelper.GetInt(jsonObject, "minRequiredTH", 0);
+			i_maxRequiredTH = LogicJSONHelper.GetInt(jsonObject, "maxRequiredTH", 0);
+			s_languageCode = LogicJSONHelper.GetString(jsonObject, "languageCode", string.Empty, false);
+			s_guideUrl = LogicJSONHelper.GetString(jsonObject, "guideUrl", string.Empty, false);
 
-			m_cookbookData = new LogicCookbookArmyData(m_armyName, m_armyCode, m_armyType);
+			m_cookbookData = new LogicCookbookArmyData(s_armyName, s_armyCode, i_armyType);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("armyName", new LogicJSONString(m_armyName));
-			jsonObject.Put("armyNameTID", new LogicJSONString(m_armyNameTID));
-			jsonObject.Put("creatorName", new LogicJSONString(m_creatorName));
-			jsonObject.Put("armyCode", new LogicJSONString(m_armyCode));
-			jsonObject.Put("armyType", new LogicJSONString(LogicCookbookArmyData.ArmyTypeToString(m_armyType)));
-			jsonObject.Put("minRequiredTH", new LogicJSONNumber(m_minRequiredTH));
-			jsonObject.Put("maxRequiredTH", new LogicJSONNumber(m_maxRequiredTH));
-			jsonObject.Put("languageCode", new LogicJSONString(m_languageCode));
-			jsonObject.Put("guideUrl", new LogicJSONString(m_guideUrl));
+			jsonObject.Put("armyName", new LogicJSONString(s_armyName));
+			jsonObject.Put("armyNameTID", new LogicJSONString(s_armyNameTID));
+			jsonObject.Put("creatorName", new LogicJSONString(s_creatorName));
+			jsonObject.Put("armyCode", new LogicJSONString(s_armyCode));
+			jsonObject.Put("armyType", new LogicJSONString(LogicCookbookArmyData.ArmyTypeToString(i_armyType)));
+			jsonObject.Put("minRequiredTH", new LogicJSONNumber(i_minRequiredTH));
+			jsonObject.Put("maxRequiredTH", new LogicJSONNumber(i_maxRequiredTH));
+			jsonObject.Put("languageCode", new LogicJSONString(s_languageCode));
+			jsonObject.Put("guideUrl", new LogicJSONString(s_guideUrl));
 
 			return jsonObject;
 		}
@@ -71,8 +71,8 @@ namespace Supercell.Magic.Logic.Calendar
 		public bool IsAvailableForTownHallLevel(int townHallLevel)
 		{
 			// v17.360.13 LogicCalendarEventArmyCookbookRecipe::isAvailableForTownHallLevel (0x1007A37E4)
-			return (m_maxRequiredTH == 0 || m_maxRequiredTH > townHallLevel) &&
-				   (m_minRequiredTH == 0 || m_minRequiredTH - 1 <= townHallLevel);
+			return (i_maxRequiredTH == 0 || i_maxRequiredTH > townHallLevel) &&
+				   (i_minRequiredTH == 0 || i_minRequiredTH - 1 <= townHallLevel);
 		}
 	}
 }

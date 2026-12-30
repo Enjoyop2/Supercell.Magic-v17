@@ -7,19 +7,19 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>A member has paid for an upgrade in the Clan Capital.</summary>
 	public sealed class LogicApplyCapitalUpgradeDonation : LogicServerCommand
 	{
-		private int m_value48;
+		private int i_value48;
 		private AllianceCapitalUpgradeEntry m_upgradeEntry;
-		private string m_value32;
+		private string s_value32;
 
-		public void SetValue48(int value) => m_value48 = value;
-		public void SetValue32(string value) => m_value32 = value;
+		public void SetValue48(int value) => i_value48 = value;
+		public void SetValue32(string value) => s_value32 = value;
 		public void SetUpgradeEntry(AllianceCapitalUpgradeEntry value) => m_upgradeEntry = value;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value48 = stream.ReadVInt();
+			i_value48 = stream.ReadVInt();
 
 			m_upgradeEntry = null;
 
@@ -29,19 +29,19 @@ namespace Supercell.Magic.Logic.Command.Server
 				m_upgradeEntry.Decode(stream);
 			}
 
-			m_value32 = stream.ReadStringReference(900000);
+			s_value32 = stream.ReadStringReference(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_value48);
+			encoder.WriteVInt(i_value48);
 
 			encoder.WriteBoolean(m_upgradeEntry != null);
 			m_upgradeEntry?.Encode(encoder);
 
-			encoder.WriteStringReference(m_value32);
+			encoder.WriteStringReference(s_value32);
 		}
 
 		public override LogicCommandType GetCommandType()

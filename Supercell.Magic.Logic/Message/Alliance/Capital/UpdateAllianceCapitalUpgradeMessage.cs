@@ -8,8 +8,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 23215;
 
 		private string m_value152 = string.Empty;
-		private int m_value168;
-		private int m_value172;
+		private int i_value168;
+		private int i_value172;
 		private AllianceCapitalUpgradeEntry m_value144;
 
 		public UpdateAllianceCapitalUpgradeMessage() : base(0) { }
@@ -22,13 +22,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetValue152(string value) => m_value152 = value;
 
-		public int GetValue168() => m_value168;
+		public int GetValue168() => i_value168;
 
-		public void SetValue168(int value) => m_value168 = value;
+		public void SetValue168(int value) => i_value168 = value;
 
-		public int GetValue172() => m_value172;
+		public int GetValue172() => i_value172;
 
-		public void SetValue172(int value) => m_value172 = value;
+		public void SetValue172(int value) => i_value172 = value;
 
 		public AllianceCapitalUpgradeEntry GetValue144() => m_value144;
 
@@ -38,8 +38,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		{
 			base.Decode();
 			m_value152 = m_stream.ReadStringReference(900000);
-			m_value168 = m_stream.ReadVInt();
-			m_value172 = m_stream.ReadVInt();
+			i_value168 = m_stream.ReadVInt();
+			i_value172 = m_stream.ReadVInt();
 			m_value144 = m_stream.ReadBoolean() ? new AllianceCapitalUpgradeEntry() : null;
 			m_value144?.Decode(m_stream);
 		}
@@ -48,8 +48,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		{
 			base.Encode();
 			m_stream.WriteStringReference(m_value152);
-			m_stream.WriteVInt(m_value168);
-			m_stream.WriteVInt(m_value172);
+			m_stream.WriteVInt(i_value168);
+			m_stream.WriteVInt(i_value172);
 			m_stream.WriteBoolean(m_value144 != null);
 			m_value144?.Encode(m_stream);
 		}

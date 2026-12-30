@@ -9,8 +9,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 27675;
 
-		private bool m_value176;
-		private int m_value180;
+		private bool b_value176;
+		private int i_value180;
 		private AllianceWarMemberEntry m_attackerEntry;
 		private AllianceWarMemberEntry m_defenderEntry;
 		private AllianceWarHeaderEntry m_attackerTeam;
@@ -25,8 +25,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Decode();
 
-			m_value176 = m_stream.ReadBoolean();
-			m_value180 = m_stream.ReadInt();
+			b_value176 = m_stream.ReadBoolean();
+			i_value180 = m_stream.ReadInt();
 			m_attackerEntry = new AllianceWarMemberEntry();
 			m_attackerEntry.Decode(m_stream);
 			m_defenderEntry = new AllianceWarMemberEntry();
@@ -48,8 +48,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Encode();
 
-			m_stream.WriteBoolean(m_value176);
-			m_stream.WriteInt(m_value180);
+			m_stream.WriteBoolean(b_value176);
+			m_stream.WriteInt(i_value180);
 			m_attackerEntry.Encode(m_stream);
 			m_defenderEntry.Encode(m_stream);
 			m_attackerTeam.Encode(m_stream);
@@ -70,8 +70,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Destruct();
 
-			m_value176 = false;
-			m_value180 = 0;
+			b_value176 = false;
+			i_value180 = 0;
 			m_attackerEntry = null;
 			m_defenderEntry = null;
 			m_attackerTeam = null;
@@ -81,13 +81,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public LogicLong GetWarId() => m_attackerEntry?.GetWarId();
 
-		public bool GetValue176() => m_value176;
+		public bool GetValue176() => b_value176;
 
-		public void SetValue176(bool value) => m_value176 = value;
+		public void SetValue176(bool value) => b_value176 = value;
 
-		public int GetValue180() => m_value180;
+		public int GetValue180() => i_value180;
 
-		public void SetValue180(int value) => m_value180 = value;
+		public void SetValue180(int value) => i_value180 = value;
 
 		public AllianceWarMemberEntry RemoveAttackerEntry()
 		{

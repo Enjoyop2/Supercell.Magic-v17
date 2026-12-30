@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		private LogicArrayList<AllianceWarResultEntry> m_allianceWarHistoryList;
 		private LogicLong m_allianceId;
-		private bool m_ownAlliance;
+		private bool b_ownAlliance;
 
 		public AllianceWarHistoryMessage() : this(0)
 		{
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			}
 
 			m_allianceId = m_stream.ReadLong();
-			m_ownAlliance = m_stream.ReadBoolean();
+			b_ownAlliance = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
@@ -71,7 +71,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			}
 
 			m_stream.WriteLong(m_allianceId);
-			m_stream.WriteBoolean(m_ownAlliance);
+			m_stream.WriteBoolean(b_ownAlliance);
 		}
 
 		public override short GetMessageType()
@@ -90,7 +90,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceWarHistoryList = null;
 			m_allianceId = null;
-			m_ownAlliance = false;
+			b_ownAlliance = false;
 		}
 
 		public LogicArrayList<AllianceWarResultEntry> RemoveAllianceWarHistoryList()
@@ -119,12 +119,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public bool IsOwnAlliance()
 		{
-			return m_ownAlliance;
+			return b_ownAlliance;
 		}
 
 		public void SetOwnAlliance(bool value)
 		{
-			m_ownAlliance = value;
+			b_ownAlliance = value;
 		}
 	}
 }

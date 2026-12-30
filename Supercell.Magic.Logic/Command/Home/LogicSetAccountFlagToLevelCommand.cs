@@ -5,21 +5,21 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetAccountFlagToLevelCommand : LogicCommand
 	{
-		private int m_flag;
-		private bool m_value;
+		private int i_flag;
+		private bool b_value;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_flag = stream.ReadInt();
-			m_value = stream.ReadBoolean();
+			i_flag = stream.ReadInt();
+			b_value = stream.ReadBoolean();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_flag);
-			encoder.WriteBoolean(m_value);
+			encoder.WriteInt(i_flag);
+			encoder.WriteBoolean(b_value);
 
 			base.Encode(encoder);
 		}
@@ -36,19 +36,19 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			switch (m_flag)
+			switch (i_flag)
 			{
 				case 0:
-					level.SetHelpOpened(m_value);
+					level.SetHelpOpened(b_value);
 					break;
 				case 1:
 					level.SetEditModeShown();
 					break;
 				case 2:
-					level.SetValue921(m_value);
+					level.SetValue921(b_value);
 					break;
 				case 3:
-					level.SetValue922(m_value);
+					level.SetValue922(b_value);
 					break;
 				default:
 					return -1;

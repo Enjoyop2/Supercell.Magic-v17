@@ -12,15 +12,15 @@ namespace Supercell.Magic.Logic.Data
 		public const int TYPE_RESEARCHER = 2;
 		public const int TYPE_ALCHEMIST = 3;
 
-		private int m_type;
+		private int i_type;
 		private LogicResourceData m_costResource;
 
-		private int[] m_requiredTownHallLevel;
-		private int[] m_cost;
-		private int[] m_boostMultiplier;
-		private int[] m_boostTimeSeconds;
-		private int[] m_maxSourceResourceMultiplier;
-		private int[] m_resourceConvertionMultiplier;
+		private int[] ai_requiredTownHallLevel;
+		private int[] ai_cost;
+		private int[] ai_boostMultiplier;
+		private int[] ai_boostTimeSeconds;
+		private int[] ai_maxSourceResourceMultiplier;
+		private int[] ai_resourceConvertionMultiplier;
 
 		private LogicArrayList<LogicResourceData> m_sourceResources;
 		private LogicArrayList<LogicResourceData> m_targetResources;
@@ -39,21 +39,21 @@ namespace Supercell.Magic.Logic.Data
 			int levelCount = m_row.GetBiggestArraySize();
 
 			m_costResource = LogicDataTables.GetResourceByName(GetValue("CostResource", 0), this);
-			m_requiredTownHallLevel = new int[levelCount];
-			m_cost = new int[levelCount];
-			m_boostMultiplier = new int[levelCount];
-			m_boostTimeSeconds = new int[levelCount];
-			m_maxSourceResourceMultiplier = new int[levelCount];
-			m_resourceConvertionMultiplier = new int[levelCount];
+			ai_requiredTownHallLevel = new int[levelCount];
+			ai_cost = new int[levelCount];
+			ai_boostMultiplier = new int[levelCount];
+			ai_boostTimeSeconds = new int[levelCount];
+			ai_maxSourceResourceMultiplier = new int[levelCount];
+			ai_resourceConvertionMultiplier = new int[levelCount];
 
 			for (int i = 0; i < levelCount; i++)
 			{
-				m_requiredTownHallLevel[i] = GetClampedIntegerValue("RequiredTownHallLevel", i) - 1;
-				m_cost[i] = GetClampedIntegerValue("Cost", i);
-				m_maxSourceResourceMultiplier[i] = GetClampedIntegerValue("MaxSourceResourceMultiplier", i);
-				m_resourceConvertionMultiplier[i] = GetClampedIntegerValue("ResourceConvertionMultiplier", i);
-				m_boostMultiplier[i] = GetClampedIntegerValue("BoostMultiplier", i);
-				m_boostTimeSeconds[i] = GetClampedIntegerValue("BoostTimeSeconds", i);
+				ai_requiredTownHallLevel[i] = GetClampedIntegerValue("RequiredTownHallLevel", i) - 1;
+				ai_cost[i] = GetClampedIntegerValue("Cost", i);
+				ai_maxSourceResourceMultiplier[i] = GetClampedIntegerValue("MaxSourceResourceMultiplier", i);
+				ai_resourceConvertionMultiplier[i] = GetClampedIntegerValue("ResourceConvertionMultiplier", i);
+				ai_boostMultiplier[i] = GetClampedIntegerValue("BoostMultiplier", i);
+				ai_boostTimeSeconds[i] = GetClampedIntegerValue("BoostTimeSeconds", i);
 			}
 
 			m_sourceResources = GetResources("SourceResource");
@@ -64,13 +64,13 @@ namespace Supercell.Magic.Logic.Data
 			switch (GetValue("Type", 0))
 			{
 				case "BUILDER":
-					m_type = LogicVillagerApprenticeData.TYPE_BUILDER;
+					i_type = LogicVillagerApprenticeData.TYPE_BUILDER;
 					break;
 				case "RESEARCHER":
-					m_type = LogicVillagerApprenticeData.TYPE_RESEARCHER;
+					i_type = LogicVillagerApprenticeData.TYPE_RESEARCHER;
 					break;
 				case "ALCHEMIST":
-					m_type = LogicVillagerApprenticeData.TYPE_ALCHEMIST;
+					i_type = LogicVillagerApprenticeData.TYPE_ALCHEMIST;
 					break;
 			}
 		}
@@ -101,12 +101,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetApprenticeType()
 		{
-			return m_type;
+			return i_type;
 		}
 
 		public int GetLevelCount()
 		{
-			return m_boostMultiplier.Length;
+			return ai_boostMultiplier.Length;
 		}
 
 		public LogicResourceData GetCostResource()
@@ -116,32 +116,32 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetRequiredTownHallLevel(int level)
 		{
-			return m_requiredTownHallLevel[level];
+			return ai_requiredTownHallLevel[level];
 		}
 
 		public int GetCost(int level)
 		{
-			return m_cost[level];
+			return ai_cost[level];
 		}
 
 		public int GetBoostMultiplier(int level)
 		{
-			return m_boostMultiplier[level];
+			return ai_boostMultiplier[level];
 		}
 
 		public int GetBoostTimeSeconds(int level)
 		{
-			return m_boostTimeSeconds[level];
+			return ai_boostTimeSeconds[level];
 		}
 
 		public int GetMaxSourceResourceMultiplier(int level)
 		{
-			return m_maxSourceResourceMultiplier[level];
+			return ai_maxSourceResourceMultiplier[level];
 		}
 
 		public int GetResourceConvertionMultiplier(int level)
 		{
-			return m_resourceConvertionMultiplier[level];
+			return ai_resourceConvertionMultiplier[level];
 		}
 
 		/// <summary>How much of a resource the first level can take in one trade, 0 for a resource that it does not take.</summary>

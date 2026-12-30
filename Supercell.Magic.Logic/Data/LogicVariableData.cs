@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Data
 		private static LogicArrayList<LogicVariableData> m_allProgressTrackEventPerkData;
 		private static LogicArrayList<LogicVariableData> m_allStreakEventPerkData;
 
-		private int m_defaultValue;
+		private int i_defaultValue;
 
 		public LogicVariableData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Data
 		public override void CreateReferences()
 		{
 			base.CreateReferences();
-			m_defaultValue = GetIntegerValue("DefaultValue", 0);
+			i_defaultValue = GetIntegerValue("DefaultValue", 0);
 
 			LogicVariableData.m_allPassPerkData = null;
 			LogicVariableData.m_allSeasonalPassTaskData = null;
@@ -117,7 +117,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetDefaultValue()
 		{
-			return m_defaultValue;
+			return i_defaultValue;
 		}
 	}
 }

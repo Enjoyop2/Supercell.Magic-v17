@@ -12,9 +12,9 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 38;
 
-		private bool m_availableInVillage;
-		private bool m_availableInBuilderBase;
-		private int m_minTownHallLevel;
+		private bool b_availableInVillage;
+		private bool b_availableInBuilderBase;
+		private int i_minTownHallLevel;
 
 		private LogicCalendarInlineFile m_tutorialCsv;
 
@@ -28,8 +28,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_availableInVillage = LogicJSONHelper.GetBool(jsonObject, "availableInVillage");
-			m_availableInBuilderBase = LogicJSONHelper.GetBool(jsonObject, "availableInBuilderBase");
+			b_availableInVillage = LogicJSONHelper.GetBool(jsonObject, "availableInVillage");
+			b_availableInBuilderBase = LogicJSONHelper.GetBool(jsonObject, "availableInBuilderBase");
 
 			LogicJSONArray levelArray = jsonObject.GetJSONArray("levels");
 
@@ -59,15 +59,15 @@ namespace Supercell.Magic.Logic.Calendar
 				m_tutorialCsv = new LogicCalendarInlineFile(tutorialObject);
 			}
 
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("availableInVillage", new LogicJSONBoolean(m_availableInVillage));
-			jsonObject.Put("availableInBuilderBase", new LogicJSONBoolean(m_availableInBuilderBase));
+			jsonObject.Put("availableInVillage", new LogicJSONBoolean(b_availableInVillage));
+			jsonObject.Put("availableInBuilderBase", new LogicJSONBoolean(b_availableInBuilderBase));
 
 			LogicJSONArray levelArray = new LogicJSONArray(m_levels.Size());
 
@@ -100,7 +100,7 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("tutorialCsv", m_tutorialCsv.Save());
 			}
 
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel + 1));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel + 1));
 			return jsonObject;
 		}
 
@@ -147,7 +147,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsShownForPlayer(int townHallLevel)
 		{
-			return m_minTownHallLevel <= townHallLevel;
+			return i_minTownHallLevel <= townHallLevel;
 		}
 
 		public bool HasPlayableLevel(int timestamp)

@@ -7,28 +7,28 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a spell tower another one of its weapons in one layout.</summary>
 	public sealed class LogicSelectWeaponModeCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_layout;
-		private int m_weaponMode;
-		private bool m_draftMode;
+		private int i_gameObjectId;
+		private int i_layout;
+		private int i_weaponMode;
+		private bool b_draftMode;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicSelectWeaponModeCommand::decode (0x1008DA3D0)
 			base.Decode(stream);
-			m_weaponMode = stream.ReadVInt();
-			m_draftMode = stream.ReadBoolean();
-			m_layout = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_weaponMode = stream.ReadVInt();
+			b_draftMode = stream.ReadBoolean();
+			i_layout = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_weaponMode);
-			encoder.WriteBoolean(m_draftMode);
-			encoder.WriteVInt(m_layout);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_weaponMode);
+			encoder.WriteBoolean(b_draftMode);
+			encoder.WriteVInt(i_layout);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -39,12 +39,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSelectWeaponModeCommand::execute (0x1008DA238)
-			if (m_layout < 0 || m_layout >= LogicLevel.LAYOUT_COUNT)
+			if (i_layout < 0 || i_layout >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -4;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{
@@ -58,17 +58,17 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -95;
 			}
 
-			if (m_weaponMode < 0 || m_weaponMode > building.GetUpgradeLevel())
+			if (i_weaponMode < 0 || i_weaponMode > building.GetUpgradeLevel())
 			{
 				return -2;
 			}
 
-			if (building.GetWeaponMode(m_layout, m_draftMode) < 1)
+			if (building.GetWeaponMode(i_layout, b_draftMode) < 1)
 			{
 				return -3;
 			}
 
-			building.SetWeaponMode(m_weaponMode, m_layout, m_draftMode);
+			building.SetWeaponMode(i_weaponMode, i_layout, b_draftMode);
 			building.GetListener().RefreshState();
 
 			return 0;

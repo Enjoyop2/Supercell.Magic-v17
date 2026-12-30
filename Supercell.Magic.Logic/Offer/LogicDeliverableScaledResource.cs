@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Offer
 	public class LogicDeliverableScaledResource : LogicDeliverable
 	{
 		private LogicResourceData m_scaledResourceData;
-		private int m_scaledResourceMultiplier;
+		private int i_scaledResourceMultiplier;
 
 		public override void Destruct()
 		{
@@ -21,14 +21,14 @@ namespace Supercell.Magic.Logic.Offer
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_scaledResourceMultiplier = stream.ReadVInt();
+			i_scaledResourceMultiplier = stream.ReadVInt();
 			m_scaledResourceData = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_scaledResourceMultiplier);
+			encoder.WriteVInt(i_scaledResourceMultiplier);
 			ByteStreamHelper.WriteDataReference(encoder, m_scaledResourceData);
 		}
 
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			LogicJSONHelper.SetLogicData(jsonObject, "scaledResource", m_scaledResourceData);
-			jsonObject.Put("scaledResourceMultiplier", new LogicJSONNumber(m_scaledResourceMultiplier));
+			jsonObject.Put("scaledResourceMultiplier", new LogicJSONNumber(i_scaledResourceMultiplier));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_scaledResourceData = (LogicResourceData)LogicJSONHelper.GetLogicData(jsonObject, "scaledResource");
-			m_scaledResourceMultiplier = LogicJSONHelper.GetInt(jsonObject, "scaledResourceMultiplier");
+			i_scaledResourceMultiplier = LogicJSONHelper.GetInt(jsonObject, "scaledResourceMultiplier");
 		}
 
 		public override int GetDeliverableType()
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Offer
 			}
 
 			LogicAvatar avatar = level.GetHomeOwnerAvatar();
-			int count = avatar.GetResourceCount(m_scaledResourceData) + m_scaledResourceMultiplier;
+			int count = avatar.GetResourceCount(m_scaledResourceData) + i_scaledResourceMultiplier;
 
 			avatar.SetResourceCount(m_scaledResourceData, count);
 			avatar.GetChangeListener().CommodityCountChanged(0, m_scaledResourceData, count);
@@ -72,7 +72,7 @@ namespace Supercell.Magic.Logic.Offer
 		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
 		{
 			LogicAvatar avatar = level.GetHomeOwnerAvatar();
-			return !checkLimits || avatar.GetResourceCount(m_scaledResourceData) + m_scaledResourceMultiplier <= avatar.GetResourceCap(m_scaledResourceData);
+			return !checkLimits || avatar.GetResourceCount(m_scaledResourceData) + i_scaledResourceMultiplier <= avatar.GetResourceCap(m_scaledResourceData);
 		}
 
 		public override LogicDeliverable CloneFinal(LogicClientAvatar avatar)
@@ -96,7 +96,7 @@ namespace Supercell.Magic.Logic.Offer
 				Debugger.Error("Resource cannot be scaled!");
 
 			resource.SetResourceData(m_scaledResourceData);
-			resource.SetResourceAmount(m_scaledResourceMultiplier * packAmount / 100);
+			resource.SetResourceAmount(i_scaledResourceMultiplier * packAmount / 100);
 			resource.SetRevoke(IsRevoke());
 
 			return resource;
@@ -119,12 +119,12 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetScaledResourceMultiplier()
 		{
-			return m_scaledResourceMultiplier;
+			return i_scaledResourceMultiplier;
 		}
 
 		public void SetScaledResourceMultiplier(int value)
 		{
-			m_scaledResourceMultiplier = value;
+			i_scaledResourceMultiplier = value;
 		}
 	}
 }

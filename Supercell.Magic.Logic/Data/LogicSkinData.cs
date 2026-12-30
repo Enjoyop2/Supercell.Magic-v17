@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicSkinData : LogicData
 	{
 		private LogicCharacterData m_character;
-		private bool m_isDefaultSkin;
-		private bool m_enabledByCalendar;
+		private bool b_isDefaultSkin;
+		private bool b_enabledByCalendar;
 
 		public LogicSkinData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -19,8 +19,8 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_isDefaultSkin = GetBooleanValue("IsDefaultSkin", 0);
-			m_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
+			b_isDefaultSkin = GetBooleanValue("IsDefaultSkin", 0);
+			b_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 
 			string character = GetValue("Character", 0);
 
@@ -41,12 +41,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsDefaultSkin()
 		{
-			return m_isDefaultSkin;
+			return b_isDefaultSkin;
 		}
 
 		public override bool IsEnableByCalendar()
 		{
-			return m_enabledByCalendar;
+			return b_enabledByCalendar;
 		}
 
 		public bool CanPurchaseWithDiamonds(LogicCalendar calendar)

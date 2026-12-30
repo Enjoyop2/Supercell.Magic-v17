@@ -10,19 +10,19 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 29;
 
-		private int m_minAbsenceDays;
-		private int m_maxAbsenceDays;
-		private int m_minUpgradeScaling;
-		private int m_maxUpgradeScaling;
-		private int m_trainingBoostHours;
-		private int m_starBonusBoostHours;
-		private int m_trainingBoostMultiplier;
-		private int m_cooldownDays;
-		private int m_seasonEndDays;
-		private int m_bpMinBonusDaysLeft;
-		private int m_bpMaxBonusDaysLeft;
-		private int m_bpMinBonusPercentage;
-		private int m_bpMaxBonusPercentage;
+		private int i_minAbsenceDays;
+		private int i_maxAbsenceDays;
+		private int i_minUpgradeScaling;
+		private int i_maxUpgradeScaling;
+		private int i_trainingBoostHours;
+		private int i_starBonusBoostHours;
+		private int i_trainingBoostMultiplier;
+		private int i_cooldownDays;
+		private int i_seasonEndDays;
+		private int i_bpMinBonusDaysLeft;
+		private int i_bpMaxBonusDaysLeft;
+		private int i_bpMinBonusPercentage;
+		private int i_bpMaxBonusPercentage;
 
 		private readonly LogicArrayList<LogicArrayList<LogicData>> m_days = new LogicArrayList<LogicArrayList<LogicData>>();
 		private readonly LogicArrayList<LogicReengagementRewardTier> m_rewards = new LogicArrayList<LogicReengagementRewardTier>();
@@ -32,19 +32,19 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_minAbsenceDays = LogicJSONHelper.GetInt(jsonObject, "minAbsenceDays", 0);
-			m_maxAbsenceDays = LogicJSONHelper.GetInt(jsonObject, "maxAbsenceDays", 0);
-			m_minUpgradeScaling = LogicJSONHelper.GetInt(jsonObject, "minUpgradeScaling", 0);
-			m_maxUpgradeScaling = LogicJSONHelper.GetInt(jsonObject, "maxUpgradeScaling", 0);
-			m_trainingBoostHours = LogicJSONHelper.GetInt(jsonObject, "trainingBoostHours", 0);
-			m_starBonusBoostHours = LogicJSONHelper.GetInt(jsonObject, "starBonusBoostHours", 0);
-			m_trainingBoostMultiplier = LogicJSONHelper.GetInt(jsonObject, "trainingBoostMultiplier", 0);
-			m_cooldownDays = LogicJSONHelper.GetInt(jsonObject, "cooldownDays", 0);
-			m_seasonEndDays = LogicJSONHelper.GetInt(jsonObject, "seasonEndDays", 0);
-			m_bpMinBonusDaysLeft = LogicJSONHelper.GetInt(jsonObject, "bpMinBonusDaysLeft", 0);
-			m_bpMaxBonusDaysLeft = LogicJSONHelper.GetInt(jsonObject, "bpMaxBonusDaysLeft", 0);
-			m_bpMinBonusPercentage = LogicJSONHelper.GetInt(jsonObject, "bpMinBonusPercentage", 0);
-			m_bpMaxBonusPercentage = LogicJSONHelper.GetInt(jsonObject, "bpMaxBonusPercentage", 0);
+			i_minAbsenceDays = LogicJSONHelper.GetInt(jsonObject, "minAbsenceDays", 0);
+			i_maxAbsenceDays = LogicJSONHelper.GetInt(jsonObject, "maxAbsenceDays", 0);
+			i_minUpgradeScaling = LogicJSONHelper.GetInt(jsonObject, "minUpgradeScaling", 0);
+			i_maxUpgradeScaling = LogicJSONHelper.GetInt(jsonObject, "maxUpgradeScaling", 0);
+			i_trainingBoostHours = LogicJSONHelper.GetInt(jsonObject, "trainingBoostHours", 0);
+			i_starBonusBoostHours = LogicJSONHelper.GetInt(jsonObject, "starBonusBoostHours", 0);
+			i_trainingBoostMultiplier = LogicJSONHelper.GetInt(jsonObject, "trainingBoostMultiplier", 0);
+			i_cooldownDays = LogicJSONHelper.GetInt(jsonObject, "cooldownDays", 0);
+			i_seasonEndDays = LogicJSONHelper.GetInt(jsonObject, "seasonEndDays", 0);
+			i_bpMinBonusDaysLeft = LogicJSONHelper.GetInt(jsonObject, "bpMinBonusDaysLeft", 0);
+			i_bpMaxBonusDaysLeft = LogicJSONHelper.GetInt(jsonObject, "bpMaxBonusDaysLeft", 0);
+			i_bpMinBonusPercentage = LogicJSONHelper.GetInt(jsonObject, "bpMinBonusPercentage", 0);
+			i_bpMaxBonusPercentage = LogicJSONHelper.GetInt(jsonObject, "bpMaxBonusPercentage", 0);
 
 			m_rewards.Clear();
 			m_thReducedDifficultyAmount.Clear();
@@ -121,20 +121,20 @@ namespace Supercell.Magic.Logic.Calendar
 
 			DoFieldAssert(m_rewards.Size() == 0 == (m_days.Size() == 0), "rewards",
 							   m_days.Size() != 0 ? "Rewards list can't be empty" : "Rewards list must be empty");
-			DoFieldAssert(m_minAbsenceDays > 31, "minAbsenceDays",
+			DoFieldAssert(i_minAbsenceDays > 31, "minAbsenceDays",
 							   "Min absence days must be more than 31 days to make sure re-engagement doesn't interrupt Season Challenges");
-			DoFieldAssert(m_maxAbsenceDays > m_minAbsenceDays, "maxAbsenceDays", "Max absence days must be higher than min absence days");
-			DoFieldAssert(m_minUpgradeScaling >= 0 && m_minUpgradeScaling <= 100, "minUpgradeScaling", "Min upgrade scaling must be in range [0..100]");
-			DoFieldAssert(m_maxUpgradeScaling >= 0 && m_maxUpgradeScaling <= 100, "maxUpgradeScaling", "Max upgrade scaling must be in range [0..100]");
-			DoFieldAssert(m_minUpgradeScaling <= m_maxUpgradeScaling, "maxUpgradeScaling", "Max upgrade scaling must be higher than or equal to min scaling");
-			DoFieldAssert(m_bpMinBonusPercentage >= 0 && m_bpMinBonusPercentage <= 100, "bpMinBonusPercentage",
+			DoFieldAssert(i_maxAbsenceDays > i_minAbsenceDays, "maxAbsenceDays", "Max absence days must be higher than min absence days");
+			DoFieldAssert(i_minUpgradeScaling >= 0 && i_minUpgradeScaling <= 100, "minUpgradeScaling", "Min upgrade scaling must be in range [0..100]");
+			DoFieldAssert(i_maxUpgradeScaling >= 0 && i_maxUpgradeScaling <= 100, "maxUpgradeScaling", "Max upgrade scaling must be in range [0..100]");
+			DoFieldAssert(i_minUpgradeScaling <= i_maxUpgradeScaling, "maxUpgradeScaling", "Max upgrade scaling must be higher than or equal to min scaling");
+			DoFieldAssert(i_bpMinBonusPercentage >= 0 && i_bpMinBonusPercentage <= 100, "bpMinBonusPercentage",
 							   "Min bonus percentage must be in range [0..100]");
-			DoFieldAssert(m_bpMaxBonusPercentage >= 0 && m_bpMaxBonusPercentage <= 100, "bpMaxBonusPercentage",
+			DoFieldAssert(i_bpMaxBonusPercentage >= 0 && i_bpMaxBonusPercentage <= 100, "bpMaxBonusPercentage",
 							   "Max bonus percentage must be in range [0..100]");
-			DoFieldAssert(m_bpMinBonusPercentage <= m_bpMaxBonusPercentage, "bpMaxBonusPercentage",
+			DoFieldAssert(i_bpMinBonusPercentage <= i_bpMaxBonusPercentage, "bpMaxBonusPercentage",
 							   "Max bonus percentage must be higher than or equal to min bonus percentage");
-			DoFieldAssert(m_bpMinBonusDaysLeft >= 0, "bpMinBonusDaysLeft", "Min bonus days left must be in higher than or equal to 0");
-			DoFieldAssert(m_bpMinBonusDaysLeft >= m_bpMaxBonusDaysLeft, "bpMaxBonusDaysLeft",
+			DoFieldAssert(i_bpMinBonusDaysLeft >= 0, "bpMinBonusDaysLeft", "Min bonus days left must be in higher than or equal to 0");
+			DoFieldAssert(i_bpMinBonusDaysLeft >= i_bpMaxBonusDaysLeft, "bpMaxBonusDaysLeft",
 							   "Max bonus days left must be less than or equal to min bonus days left");
 		}
 
@@ -142,19 +142,19 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("minAbsenceDays", new LogicJSONNumber(m_minAbsenceDays));
-			jsonObject.Put("maxAbsenceDays", new LogicJSONNumber(m_maxAbsenceDays));
-			jsonObject.Put("minUpgradeScaling", new LogicJSONNumber(m_minUpgradeScaling));
-			jsonObject.Put("maxUpgradeScaling", new LogicJSONNumber(m_maxUpgradeScaling));
-			jsonObject.Put("trainingBoostHours", new LogicJSONNumber(m_trainingBoostHours));
-			jsonObject.Put("starBonusBoostHours", new LogicJSONNumber(m_starBonusBoostHours));
-			jsonObject.Put("trainingBoostMultiplier", new LogicJSONNumber(m_trainingBoostMultiplier));
-			jsonObject.Put("cooldownDays", new LogicJSONNumber(m_cooldownDays));
-			jsonObject.Put("seasonEndDays", new LogicJSONNumber(m_seasonEndDays));
-			jsonObject.Put("bpMinBonusDaysLeft", new LogicJSONNumber(m_bpMinBonusDaysLeft));
-			jsonObject.Put("bpMaxBonusDaysLeft", new LogicJSONNumber(m_bpMaxBonusDaysLeft));
-			jsonObject.Put("bpMinBonusPercentage", new LogicJSONNumber(m_bpMinBonusPercentage));
-			jsonObject.Put("bpMaxBonusPercentage", new LogicJSONNumber(m_bpMaxBonusPercentage));
+			jsonObject.Put("minAbsenceDays", new LogicJSONNumber(i_minAbsenceDays));
+			jsonObject.Put("maxAbsenceDays", new LogicJSONNumber(i_maxAbsenceDays));
+			jsonObject.Put("minUpgradeScaling", new LogicJSONNumber(i_minUpgradeScaling));
+			jsonObject.Put("maxUpgradeScaling", new LogicJSONNumber(i_maxUpgradeScaling));
+			jsonObject.Put("trainingBoostHours", new LogicJSONNumber(i_trainingBoostHours));
+			jsonObject.Put("starBonusBoostHours", new LogicJSONNumber(i_starBonusBoostHours));
+			jsonObject.Put("trainingBoostMultiplier", new LogicJSONNumber(i_trainingBoostMultiplier));
+			jsonObject.Put("cooldownDays", new LogicJSONNumber(i_cooldownDays));
+			jsonObject.Put("seasonEndDays", new LogicJSONNumber(i_seasonEndDays));
+			jsonObject.Put("bpMinBonusDaysLeft", new LogicJSONNumber(i_bpMinBonusDaysLeft));
+			jsonObject.Put("bpMaxBonusDaysLeft", new LogicJSONNumber(i_bpMaxBonusDaysLeft));
+			jsonObject.Put("bpMinBonusPercentage", new LogicJSONNumber(i_bpMinBonusPercentage));
+			jsonObject.Put("bpMaxBonusPercentage", new LogicJSONNumber(i_bpMaxBonusPercentage));
 
 			if (m_rewards.Size() > 0)
 			{
@@ -208,67 +208,67 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetMinAbsenceDays()
 		{
-			return m_minAbsenceDays;
+			return i_minAbsenceDays;
 		}
 
 		public int GetMaxAbsenceDays()
 		{
-			return m_maxAbsenceDays;
+			return i_maxAbsenceDays;
 		}
 
 		public int GetMinUpgradeScaling()
 		{
-			return m_minUpgradeScaling;
+			return i_minUpgradeScaling;
 		}
 
 		public int GetMaxUpgradeScaling()
 		{
-			return m_maxUpgradeScaling;
+			return i_maxUpgradeScaling;
 		}
 
 		public int GetTrainingBoostHours()
 		{
-			return m_trainingBoostHours;
+			return i_trainingBoostHours;
 		}
 
 		public int GetStarBonusBoostHours()
 		{
-			return m_starBonusBoostHours;
+			return i_starBonusBoostHours;
 		}
 
 		public int GetTrainingBoostMultiplier()
 		{
-			return m_trainingBoostMultiplier;
+			return i_trainingBoostMultiplier;
 		}
 
 		public int GetCooldownDays()
 		{
-			return m_cooldownDays;
+			return i_cooldownDays;
 		}
 
 		public int GetSeasonEndDays()
 		{
-			return m_seasonEndDays;
+			return i_seasonEndDays;
 		}
 
 		public int GetBpMinBonusDaysLeft()
 		{
-			return m_bpMinBonusDaysLeft;
+			return i_bpMinBonusDaysLeft;
 		}
 
 		public int GetBpMaxBonusDaysLeft()
 		{
-			return m_bpMaxBonusDaysLeft;
+			return i_bpMaxBonusDaysLeft;
 		}
 
 		public int GetBpMinBonusPercentage()
 		{
-			return m_bpMinBonusPercentage;
+			return i_bpMinBonusPercentage;
 		}
 
 		public int GetBpMaxBonusPercentage()
 		{
-			return m_bpMaxBonusPercentage;
+			return i_bpMaxBonusPercentage;
 		}
 
 		public LogicArrayList<LogicArrayList<LogicData>> GetDays()

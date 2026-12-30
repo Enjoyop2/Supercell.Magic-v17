@@ -22,10 +22,10 @@ namespace Supercell.Magic.Logic.Manager
 		private LogicCalendarEventSeasonalDefense m_event;
 		private LogicSeasonalDefenseData m_seasonalDefenseData;
 
-		private int m_endTime;
-		private int m_eventId;
-		private int m_ineligibleEventId;
-		private int m_upgradeCount;
+		private int i_endTime;
+		private int i_eventId;
+		private int i_ineligibleEventId;
+		private int i_upgradeCount;
 
 		public LogicSeasonalDefenseManager(LogicLevel level)
 		{
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetEventId()
 		{
-			return m_eventId;
+			return i_eventId;
 		}
 
 		public LogicSeasonalDefenseData GetSeasonalDefenseData()
@@ -44,12 +44,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetUpgradeCount()
 		{
-			return m_upgradeCount;
+			return i_upgradeCount;
 		}
 
 		public void UpgradeComplete()
 		{
-			m_upgradeCount += 1;
+			i_upgradeCount += 1;
 		}
 
 		public void LoadingFinished(LogicAvatar avatar, int currentTime)
@@ -62,17 +62,17 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (m_eventId != 0)
+			if (i_eventId != 0)
 			{
-				m_event = FindSeasonById(m_eventId);
+				m_event = FindSeasonById(i_eventId);
 
 				if (m_event != null)
 				{
-					m_endTime = m_event.GetEndTime();
+					i_endTime = m_event.GetEndTime();
 					m_seasonalDefenseData = LogicDataTables.GetSeasonalDefenseDataByName(m_event.GetConfig().GetSeasonName(), null);
 				}
 
-				if (m_endTime < currentTime)
+				if (i_endTime < currentTime)
 				{
 					EndSeason();
 				}
@@ -101,8 +101,8 @@ namespace Supercell.Magic.Logic.Manager
 
 			m_event = null;
 			m_seasonalDefenseData = null;
-			m_endTime = 0;
-			m_eventId = 0;
+			i_endTime = 0;
+			i_eventId = 0;
 
 			for (int i = 0; i < components.Size(); i++)
 			{
@@ -124,12 +124,12 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (calendarEvent.IsActiveForPlayer(GetCurrentTime(), m_level.GetTownHallLevel(0)))
 			{
-				if (calendarEvent.GetId() != m_eventId && CanStartSeason(calendarEvent, ignoreState))
+				if (calendarEvent.GetId() != i_eventId && CanStartSeason(calendarEvent, ignoreState))
 				{
 					StartSeason(calendarEvent);
 				}
 			}
-			else if (calendarEvent.GetId() != m_ineligibleEventId && CanHandleIneligibleSeasonStarted(calendarEvent, ignoreState))
+			else if (calendarEvent.GetId() != i_ineligibleEventId && CanHandleIneligibleSeasonStarted(calendarEvent, ignoreState))
 			{
 				IneligibleSeasonStarted(calendarEvent);
 			}
@@ -155,19 +155,19 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (m_eventId != 0)
+			if (i_eventId != 0)
 			{
 				EndSeason();
 			}
 
 			m_event = calendarEvent;
 			m_seasonalDefenseData = seasonalDefenseData;
-			m_endTime = calendarEvent.GetEndTime();
-			m_eventId = calendarEvent.GetId();
+			i_endTime = calendarEvent.GetEndTime();
+			i_eventId = calendarEvent.GetId();
 
-			if (m_ineligibleEventId == m_eventId)
+			if (i_ineligibleEventId == i_eventId)
 			{
-				m_ineligibleEventId = 0;
+				i_ineligibleEventId = 0;
 			}
 
 			LogicArrayList<LogicComponent> components = m_level.GetComponentManagerById(0).GetComponents(LogicComponentType.SEASONAL_DEFENSE);
@@ -187,13 +187,13 @@ namespace Supercell.Magic.Logic.Manager
 		public void IneligibleSeasonStarted(LogicCalendarEventSeasonalDefense calendarEvent)
 		{
 			// v17.360.13 LogicSeasonalDefenseManager::ineligibleSeasonStarted (0x100E299F4)
-			if (m_eventId != 0)
+			if (i_eventId != 0)
 			{
 				EndSeason();
 			}
 
 			RemovePlatform();
-			m_ineligibleEventId = calendarEvent.GetId();
+			i_ineligibleEventId = calendarEvent.GetId();
 		}
 
 		private void RemovePlatform()
@@ -225,10 +225,10 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("season", new LogicJSONNumber(m_seasonalDefenseData.GetGlobalID()));
 			}
 
-			jsonObject.Put("endTime", new LogicJSONNumber(m_endTime));
-			jsonObject.Put("eventId", new LogicJSONNumber(m_eventId));
-			jsonObject.Put("ineligibleEventID", new LogicJSONNumber(m_ineligibleEventId));
-			jsonObject.Put("upgradeCount", new LogicJSONNumber(m_upgradeCount));
+			jsonObject.Put("endTime", new LogicJSONNumber(i_endTime));
+			jsonObject.Put("eventId", new LogicJSONNumber(i_eventId));
+			jsonObject.Put("ineligibleEventID", new LogicJSONNumber(i_ineligibleEventId));
+			jsonObject.Put("upgradeCount", new LogicJSONNumber(i_upgradeCount));
 
 			return jsonObject;
 		}
@@ -236,10 +236,10 @@ namespace Supercell.Magic.Logic.Manager
 		public void Load(LogicJSONObject jsonObject)
 		{
 			m_seasonalDefenseData = (LogicSeasonalDefenseData)LogicJSONHelper.GetDataFromObject(jsonObject, "season", LogicDataType.SEASONAL_DEFENSE, null);
-			m_endTime = LogicJSONHelper.GetInt(jsonObject, "endTime", 0);
-			m_eventId = LogicJSONHelper.GetInt(jsonObject, "eventId", 0);
-			m_ineligibleEventId = LogicJSONHelper.GetInt(jsonObject, "ineligibleEventID", 0);
-			m_upgradeCount = LogicJSONHelper.GetInt(jsonObject, "upgradeCount", 0);
+			i_endTime = LogicJSONHelper.GetInt(jsonObject, "endTime", 0);
+			i_eventId = LogicJSONHelper.GetInt(jsonObject, "eventId", 0);
+			i_ineligibleEventId = LogicJSONHelper.GetInt(jsonObject, "ineligibleEventID", 0);
+			i_upgradeCount = LogicJSONHelper.GetInt(jsonObject, "upgradeCount", 0);
 		}
 	}
 }

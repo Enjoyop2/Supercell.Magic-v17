@@ -4,12 +4,12 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicWarData : LogicData
 	{
-		private int m_teamSize;
-		private int m_preparationMinutes;
-		private int m_warMinutes;
+		private int i_teamSize;
+		private int i_preparationMinutes;
+		private int i_warMinutes;
 
-		private bool m_disableProduction;
-		private bool m_allowArrangedWar;
+		private bool b_disableProduction;
+		private bool b_allowArrangedWar;
 
 		public LogicWarData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,36 +20,36 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_teamSize = GetIntegerValue("TeamSize", 0);
-			m_preparationMinutes = GetIntegerValue("PreparationMinutes", 0);
-			m_warMinutes = GetIntegerValue("WarMinutes", 0);
-			m_disableProduction = GetBooleanValue("DisableProduction", 0);
-			m_allowArrangedWar = GetBooleanValue("AllowArrangedWar", 0);
+			i_teamSize = GetIntegerValue("TeamSize", 0);
+			i_preparationMinutes = GetIntegerValue("PreparationMinutes", 0);
+			i_warMinutes = GetIntegerValue("WarMinutes", 0);
+			b_disableProduction = GetBooleanValue("DisableProduction", 0);
+			b_allowArrangedWar = GetBooleanValue("AllowArrangedWar", 0);
 		}
 
 		public int GetTeamSize()
 		{
-			return m_teamSize;
+			return i_teamSize;
 		}
 
 		public int GetPreparationMinutes()
 		{
-			return m_preparationMinutes;
+			return i_preparationMinutes;
 		}
 
 		public int GetWarMinutes()
 		{
-			return m_warMinutes;
+			return i_warMinutes;
 		}
 
 		public bool IsDisableProduction()
 		{
-			return m_disableProduction;
+			return b_disableProduction;
 		}
 
 		public bool IsAllowArrangedWar()
 		{
-			return m_allowArrangedWar;
+			return b_allowArrangedWar;
 		}
 
 		public static bool IsValidWarSize(int size, bool allSizes, bool arrangedWar)
@@ -60,7 +60,7 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicWarData data = (LogicWarData)table.GetItemAt(i);
 
-				if ((allSizes || (arrangedWar ? data.m_allowArrangedWar : !data.m_disableProduction)) && data.m_teamSize == size)
+				if ((allSizes || (arrangedWar ? data.b_allowArrangedWar : !data.b_disableProduction)) && data.i_teamSize == size)
 				{
 					return true;
 				}
@@ -78,9 +78,9 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicWarData data = (LogicWarData)table.GetItemAt(i);
 
-				if (allSizes || !data.m_disableProduction)
+				if (allSizes || !data.b_disableProduction)
 				{
-					validSize = data.m_teamSize;
+					validSize = data.i_teamSize;
 
 					if (validSize > size)
 					{
@@ -101,9 +101,9 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicWarData data = (LogicWarData)table.GetItemAt(i);
 
-				if ((allSizes || (arrangedWar ? data.m_allowArrangedWar : !data.m_disableProduction)) && (maxSize <= 0 || data.m_teamSize <= maxSize))
+				if ((allSizes || (arrangedWar ? data.b_allowArrangedWar : !data.b_disableProduction)) && (maxSize <= 0 || data.i_teamSize <= maxSize))
 				{
-					validSize = data.m_teamSize;
+					validSize = data.i_teamSize;
 
 					if (validSize < size)
 					{
@@ -123,9 +123,9 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicWarData data = (LogicWarData)table.GetItemAt(i);
 
-				if (allSizes || (arrangedWar ? data.m_allowArrangedWar : !data.m_disableProduction))
+				if (allSizes || (arrangedWar ? data.b_allowArrangedWar : !data.b_disableProduction))
 				{
-					return data.m_teamSize;
+					return data.i_teamSize;
 				}
 			}
 
@@ -141,9 +141,9 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicWarData data = (LogicWarData)table.GetItemAt(i);
 
-				if ((allSizes || !data.m_disableProduction) && (maxSize < 1 || data.m_teamSize <= maxSize))
+				if ((allSizes || !data.b_disableProduction) && (maxSize < 1 || data.i_teamSize <= maxSize))
 				{
-					validSize = data.m_teamSize;
+					validSize = data.i_teamSize;
 				}
 			}
 

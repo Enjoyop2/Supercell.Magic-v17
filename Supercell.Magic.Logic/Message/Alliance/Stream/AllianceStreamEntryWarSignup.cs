@@ -5,12 +5,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class AllianceStreamEntryWarSignup
 	{
-		private bool m_value8;
+		private bool b_value8;
 		private LogicLong m_avatarId;
 
 		public void Decode(ByteStream stream)
 		{
-			m_value8 = stream.ReadBoolean();
+			b_value8 = stream.ReadBoolean();
 
 			if (stream.ReadBoolean())
 			{
@@ -20,7 +20,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBoolean(m_value8);
+			encoder.WriteBoolean(b_value8);
 
 			if (m_avatarId != null)
 			{
@@ -35,18 +35,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void Destruct()
 		{
-			m_value8 = false;
+			b_value8 = false;
 			m_avatarId = null;
 		}
 
 		public bool GetValue8()
 		{
-			return m_value8;
+			return b_value8;
 		}
 
 		public void SetValue8(bool value)
 		{
-			m_value8 = value;
+			b_value8 = value;
 		}
 
 		public LogicLong GetAvatarId()

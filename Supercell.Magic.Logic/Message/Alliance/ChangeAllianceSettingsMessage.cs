@@ -9,19 +9,19 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 11206;
 
-		private string m_allianceDescription;
-		private string m_value152;
-		private int m_allianceBadgeData;
-		private int m_allianceType;
-		private int m_requiredScore;
-		private int m_requiredDuelScore;
-		private int m_requiredTownHallLevel;
-		private int m_warFrequency;
+		private string s_allianceDescription;
+		private string s_value152;
+		private int i_allianceBadgeData;
+		private int i_allianceType;
+		private int i_requiredScore;
+		private int i_requiredDuelScore;
+		private int i_requiredTownHallLevel;
+		private int i_warFrequency;
 		private LogicData m_region;
 		private LogicData m_chatLocale;
-		private bool m_publishWarLog;
-		private bool m_allowArrangedWarRequests;
-		private bool m_familyFriendly;
+		private bool b_publishWarLog;
+		private bool b_allowArrangedWarRequests;
+		private bool b_familyFriendly;
 		private LogicArrayList<LogicData> m_tagList;
 
 		public ChangeAllianceSettingsMessage() : this(0)
@@ -38,19 +38,19 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Decode();
 
-			m_allianceDescription = m_stream.ReadString(900000);
-			m_value152 = m_stream.ReadString(900000);
-			m_allianceBadgeData = m_stream.ReadInt();
-			m_allianceType = m_stream.ReadInt();
-			m_requiredScore = m_stream.ReadInt();
-			m_requiredDuelScore = m_stream.ReadInt();
-			m_requiredTownHallLevel = m_stream.ReadInt();
-			m_warFrequency = m_stream.ReadInt();
+			s_allianceDescription = m_stream.ReadString(900000);
+			s_value152 = m_stream.ReadString(900000);
+			i_allianceBadgeData = m_stream.ReadInt();
+			i_allianceType = m_stream.ReadInt();
+			i_requiredScore = m_stream.ReadInt();
+			i_requiredDuelScore = m_stream.ReadInt();
+			i_requiredTownHallLevel = m_stream.ReadInt();
+			i_warFrequency = m_stream.ReadInt();
 			m_region = ByteStreamHelper.ReadDataReference(m_stream);
 			m_chatLocale = ByteStreamHelper.ReadDataReference(m_stream);
-			m_publishWarLog = m_stream.ReadBoolean();
-			m_allowArrangedWarRequests = m_stream.ReadBoolean();
-			m_familyFriendly = m_stream.ReadBoolean();
+			b_publishWarLog = m_stream.ReadBoolean();
+			b_allowArrangedWarRequests = m_stream.ReadBoolean();
+			b_familyFriendly = m_stream.ReadBoolean();
 
 			m_tagList.Clear();
 
@@ -69,19 +69,19 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_allianceDescription);
-			m_stream.WriteString(m_value152);
-			m_stream.WriteInt(m_allianceBadgeData);
-			m_stream.WriteInt(m_allianceType);
-			m_stream.WriteInt(m_requiredScore);
-			m_stream.WriteInt(m_requiredDuelScore);
-			m_stream.WriteInt(m_requiredTownHallLevel);
-			m_stream.WriteInt(m_warFrequency);
+			m_stream.WriteString(s_allianceDescription);
+			m_stream.WriteString(s_value152);
+			m_stream.WriteInt(i_allianceBadgeData);
+			m_stream.WriteInt(i_allianceType);
+			m_stream.WriteInt(i_requiredScore);
+			m_stream.WriteInt(i_requiredDuelScore);
+			m_stream.WriteInt(i_requiredTownHallLevel);
+			m_stream.WriteInt(i_warFrequency);
 			ByteStreamHelper.WriteDataReference(m_stream, m_region);
 			ByteStreamHelper.WriteDataReference(m_stream, m_chatLocale);
-			m_stream.WriteBoolean(m_publishWarLog);
-			m_stream.WriteBoolean(m_allowArrangedWarRequests);
-			m_stream.WriteBoolean(m_familyFriendly);
+			m_stream.WriteBoolean(b_publishWarLog);
+			m_stream.WriteBoolean(b_allowArrangedWarRequests);
+			m_stream.WriteBoolean(b_familyFriendly);
 
 			m_stream.WriteByte((byte)m_tagList.Size());
 
@@ -105,90 +105,90 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Destruct();
 
-			m_allianceDescription = null;
-			m_value152 = null;
-			m_allianceBadgeData = 0;
-			m_allianceType = 0;
-			m_requiredScore = 0;
-			m_requiredDuelScore = 0;
-			m_requiredTownHallLevel = 0;
-			m_warFrequency = 0;
+			s_allianceDescription = null;
+			s_value152 = null;
+			i_allianceBadgeData = 0;
+			i_allianceType = 0;
+			i_requiredScore = 0;
+			i_requiredDuelScore = 0;
+			i_requiredTownHallLevel = 0;
+			i_warFrequency = 0;
 			m_region = null;
 			m_chatLocale = null;
-			m_publishWarLog = false;
-			m_allowArrangedWarRequests = false;
-			m_familyFriendly = false;
+			b_publishWarLog = false;
+			b_allowArrangedWarRequests = false;
+			b_familyFriendly = false;
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
 		public string GetAllianceDescription()
 		{
-			return m_allianceDescription;
+			return s_allianceDescription;
 		}
 
 		public void SetAllianceDescription(string value)
 		{
-			m_allianceDescription = value;
+			s_allianceDescription = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public int GetAllianceType()
 		{
-			return m_allianceType;
+			return i_allianceType;
 		}
 
 		public void SetAllianceType(int value)
 		{
-			m_allianceType = value;
+			i_allianceType = value;
 		}
 
 		public int GetRequiredScore()
 		{
-			return m_requiredScore;
+			return i_requiredScore;
 		}
 
 		public void SetRequiredScore(int value)
 		{
-			m_requiredScore = value;
+			i_requiredScore = value;
 		}
 
 		public int GetRequiredDuelScore()
 		{
-			return m_requiredDuelScore;
+			return i_requiredDuelScore;
 		}
 
 		public void SetRequiredDuelScore(int value)
 		{
-			m_requiredDuelScore = value;
+			i_requiredDuelScore = value;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTownHallLevel;
+			return i_requiredTownHallLevel;
 		}
 
 		public void SetRequiredTownHallLevel(int value)
 		{
-			m_requiredTownHallLevel = value;
+			i_requiredTownHallLevel = value;
 		}
 
 		public int GetWarFrequency()
 		{
-			return m_warFrequency;
+			return i_warFrequency;
 		}
 
 		public void SetWarFrequency(int value)
 		{
-			m_warFrequency = value;
+			i_warFrequency = value;
 		}
 
 		public LogicData GetRegion()
@@ -213,32 +213,32 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public bool GetPublishWarLog()
 		{
-			return m_publishWarLog;
+			return b_publishWarLog;
 		}
 
 		public void SetPublishWarLog(bool value)
 		{
-			m_publishWarLog = value;
+			b_publishWarLog = value;
 		}
 
 		public bool GetAllowArrangedWarRequests()
 		{
-			return m_allowArrangedWarRequests;
+			return b_allowArrangedWarRequests;
 		}
 
 		public void SetAllowArrangedWarRequests(bool value)
 		{
-			m_allowArrangedWarRequests = value;
+			b_allowArrangedWarRequests = value;
 		}
 
 		public bool GetFamilyFriendly()
 		{
-			return m_familyFriendly;
+			return b_familyFriendly;
 		}
 
 		public void SetFamilyFriendly(bool value)
 		{
-			m_familyFriendly = value;
+			b_familyFriendly = value;
 		}
 
 		public LogicArrayList<LogicData> GetTagList()

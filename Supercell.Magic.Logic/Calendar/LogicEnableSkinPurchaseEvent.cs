@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 21;
 
 		private LogicSkinData m_skin;
-		private int m_price;
+		private int i_price;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -20,15 +20,15 @@ namespace Supercell.Magic.Logic.Calendar
 			m_skin = LogicJSONHelper.GetDataFromObject(jsonObject, "skin", LogicDataType.SKIN, null) as LogicSkinData;
 			DoFieldAssert(m_skin != null, "skin", "Skin must be set");
 			DoFieldAssert(m_skin != null && !m_skin.IsDefaultSkin(), "skin", "Skin must not be a default skin");
-			m_price = LogicJSONHelper.GetInt(jsonObject, "price");
-			DoFieldAssert(m_price > 0, "price", "Price must be greater than 0");
+			i_price = LogicJSONHelper.GetInt(jsonObject, "price");
+			DoFieldAssert(i_price > 0, "price", "Price must be greater than 0");
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 			LogicJSONHelper.SetLogicData(jsonObject, "skin", m_skin);
-			jsonObject.Put("price", new LogicJSONNumber(m_price));
+			jsonObject.Put("price", new LogicJSONNumber(i_price));
 			return jsonObject;
 		}
 
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetPrice()
 		{
-			return m_price;
+			return i_price;
 		}
 
 		public static LogicEnableSkinPurchaseEvent FindEventForSkin(LogicCalendar calendar, LogicSkinData data)

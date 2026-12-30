@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		public const int MESSAGE_TYPE = 23825;
 
-		private int m_ownAgeInClanInSeconds;
+		private int i_ownAgeInClanInSeconds;
 		private LogicArrayList<StreamEntry> m_streamEntries;
 
 		public AllianceStreamMessage() : this(0)
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Decode();
 
-			m_ownAgeInClanInSeconds = m_stream.ReadInt();
+			i_ownAgeInClanInSeconds = m_stream.ReadInt();
 
 			int count = m_stream.ReadInt();
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_ownAgeInClanInSeconds);
+			m_stream.WriteInt(i_ownAgeInClanInSeconds);
 
 			if (m_streamEntries != null)
 			{
@@ -77,18 +77,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_ownAgeInClanInSeconds = 0;
+			i_ownAgeInClanInSeconds = 0;
 			m_streamEntries = null;
 		}
 
 		public int GetOwnAgeInClanInSeconds()
 		{
-			return m_ownAgeInClanInSeconds;
+			return i_ownAgeInClanInSeconds;
 		}
 
 		public void SetOwnAgeInClanInSeconds(int value)
 		{
-			m_ownAgeInClanInSeconds = value;
+			i_ownAgeInClanInSeconds = value;
 		}
 
 		public void SetStreamEntries(LogicArrayList<StreamEntry> value)

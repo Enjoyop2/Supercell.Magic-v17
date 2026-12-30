@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class RequestAllianceNoticesFailedMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 21679;
-		private int m_errorCode;
+		private int i_errorCode;
 
 		public RequestAllianceNoticesFailedMessage() : this(0) { }
 		public RequestAllianceNoticesFailedMessage(short messageVersion) : base(messageVersion) { }
@@ -14,13 +14,13 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Decode()
 		{
 			base.Decode();
-			m_errorCode = m_stream.ReadVInt();
+			i_errorCode = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_errorCode);
+			m_stream.WriteVInt(i_errorCode);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -29,10 +29,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_errorCode = 0;
+			i_errorCode = 0;
 		}
 
-		public int GetErrorCode() => m_errorCode;
-		public void SetErrorCode(int value) => m_errorCode = value;
+		public int GetErrorCode() => i_errorCode;
+		public void SetErrorCode(int value) => i_errorCode = value;
 	}
 }

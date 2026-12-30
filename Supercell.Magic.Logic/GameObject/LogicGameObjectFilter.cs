@@ -6,27 +6,27 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public class LogicGameObjectFilter
 	{
-		private int m_team;
-		private int m_villageType;
-		private bool m_enemyOnly;
-		private bool m_aliveOnly;
-		private bool m_value26;
-		private bool[] m_gameObjectTypes;
+		private int i_team;
+		private int i_villageType;
+		private bool b_enemyOnly;
+		private bool b_aliveOnly;
+		private bool b_value26;
+		private bool[] ab_gameObjectTypes;
 
 		private LogicArrayList<int> m_objectData;
 		private LogicArrayList<int> m_ignoreGameObjects;
 
 		public LogicGameObjectFilter()
 		{
-			m_team = -1;
-			m_villageType = -1;
-			m_aliveOnly = true;
+			i_team = -1;
+			i_villageType = -1;
+			b_aliveOnly = true;
 		}
 
 		public virtual void Destruct()
 		{
 			m_objectData = null;
-			m_gameObjectTypes = null;
+			ab_gameObjectTypes = null;
 
 			if (m_ignoreGameObjects != null)
 			{
@@ -37,42 +37,42 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool ContainsGameObjectType(int type)
 		{
-			if (m_gameObjectTypes != null)
-				return m_gameObjectTypes[type];
+			if (ab_gameObjectTypes != null)
+				return ab_gameObjectTypes[type];
 			return true;
 		}
 
 		public void AddGameObjectType(LogicGameObjectType type)
 		{
-			if (m_gameObjectTypes == null)
-				m_gameObjectTypes = new bool[LogicGameObject.GAMEOBJECT_TYPE_COUNT];
-			m_gameObjectTypes[(int)type] = true;
+			if (ab_gameObjectTypes == null)
+				ab_gameObjectTypes = new bool[LogicGameObject.GAMEOBJECT_TYPE_COUNT];
+			ab_gameObjectTypes[(int)type] = true;
 		}
 
 
 		public virtual bool TestGameObject(LogicGameObject gameObject)
 		{
-			if (m_villageType >= 0 && gameObject.GetVillageType() != m_villageType)
+			if (i_villageType >= 0 && gameObject.GetVillageType() != i_villageType)
 				return false;
-			if (m_gameObjectTypes != null && !m_gameObjectTypes[(int)gameObject.GetGameObjectType()])
+			if (ab_gameObjectTypes != null && !ab_gameObjectTypes[(int)gameObject.GetGameObjectType()])
 				return false;
 			if (m_objectData != null && m_objectData.IndexOf(gameObject.GetData().GetGlobalID()) == -1)
 				return false;
 			if (m_ignoreGameObjects != null && m_ignoreGameObjects.IndexOf(gameObject.GetGlobalID()) != -1)
 				return false;
 
-			if (m_team != -1)
+			if (i_team != -1)
 			{
 				LogicHitpointComponent hitpointComponent = gameObject.GetHitpointComponent();
 
 				if (hitpointComponent != null)
 				{
-					if (m_enemyOnly != (hitpointComponent.GetTeam() != m_team) || m_aliveOnly && !gameObject.IsAlive())
+					if (b_enemyOnly != (hitpointComponent.GetTeam() != i_team) || b_aliveOnly && !gameObject.IsAlive())
 					{
 						return false;
 					}
 
-					if (m_value26)
+					if (b_value26)
 					{
 						LogicCombatComponent combatComponent = gameObject.GetCombatComponent();
 
@@ -98,12 +98,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (hitpointComponent != null)
 			{
-				m_team = hitpointComponent.GetTeam();
-				m_enemyOnly = true;
+				i_team = hitpointComponent.GetTeam();
+				b_enemyOnly = true;
 			}
 			else
 			{
-				m_team = -1;
+				i_team = -1;
 			}
 		}
 
@@ -113,12 +113,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (hitpointComponent != null)
 			{
-				m_team = hitpointComponent.GetTeam();
-				m_enemyOnly = false;
+				i_team = hitpointComponent.GetTeam();
+				b_enemyOnly = false;
 			}
 			else
 			{
-				m_team = -1;
+				i_team = -1;
 			}
 		}
 
@@ -147,12 +147,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetAliveOnly(bool value)
 		{
-			m_aliveOnly = value;
+			b_aliveOnly = value;
 		}
 
 		public void SetValue26(bool value)
 		{
-			m_value26 = value;
+			b_value26 = value;
 		}
 	}
 }

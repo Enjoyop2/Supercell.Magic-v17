@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public sealed class SaveAllianceNoticeMessage : PiranhaMessage
 	{
 		public const int MESSAGE_TYPE = 15715;
-		private string m_customDescription;
-		private bool m_useCustomDescription;
-		private int m_background;
+		private string s_customDescription;
+		private bool b_useCustomDescription;
+		private int i_background;
 
 		public SaveAllianceNoticeMessage() : this(0) { }
 		public SaveAllianceNoticeMessage(short messageVersion) : base(messageVersion) { }
@@ -16,17 +16,17 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Decode()
 		{
 			base.Decode();
-			m_useCustomDescription = m_stream.ReadBoolean();
-			m_background = m_stream.ReadVInt();
-			m_customDescription = m_stream.ReadString(1024);
+			b_useCustomDescription = m_stream.ReadBoolean();
+			i_background = m_stream.ReadVInt();
+			s_customDescription = m_stream.ReadString(1024);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteBoolean(m_useCustomDescription);
-			m_stream.WriteVInt(m_background);
-			m_stream.WriteString(m_customDescription);
+			m_stream.WriteBoolean(b_useCustomDescription);
+			m_stream.WriteVInt(i_background);
+			m_stream.WriteString(s_customDescription);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -35,18 +35,18 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_customDescription = null;
-			m_useCustomDescription = false;
-			m_background = 0;
+			s_customDescription = null;
+			b_useCustomDescription = false;
+			i_background = 0;
 		}
 
-		public string GetCustomDescription() => m_customDescription;
-		public void SetCustomDescription(string value) => m_customDescription = value;
+		public string GetCustomDescription() => s_customDescription;
+		public void SetCustomDescription(string value) => s_customDescription = value;
 
-		public bool GetUseCustomDescription() => m_useCustomDescription;
-		public void SetUseCustomDescription(bool value) => m_useCustomDescription = value;
+		public bool GetUseCustomDescription() => b_useCustomDescription;
+		public void SetUseCustomDescription(bool value) => b_useCustomDescription = value;
 
-		public int GetBackground() => m_background;
-		public void SetBackground(int value) => m_background = value;
+		public int GetBackground() => i_background;
+		public void SetBackground(int value) => i_background = value;
 	}
 }

@@ -8,24 +8,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicStartBuilderApprenticeJobCommand : LogicCommand
 	{
-		private int m_targetId;
-		private int m_forgeSlot;
-		private bool m_recurrentUsage;
+		private int i_targetId;
+		private int i_forgeSlot;
+		private bool b_recurrentUsage;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_forgeSlot = stream.ReadVInt();
-			m_recurrentUsage = stream.ReadBoolean();
-			m_targetId = stream.ReadVInt();
+			i_forgeSlot = stream.ReadVInt();
+			b_recurrentUsage = stream.ReadBoolean();
+			i_targetId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_forgeSlot);
-			encoder.WriteBoolean(m_recurrentUsage);
-			encoder.WriteVInt(m_targetId);
+			encoder.WriteVInt(i_forgeSlot);
+			encoder.WriteBoolean(b_recurrentUsage);
+			encoder.WriteVInt(i_targetId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_targetId == 0)
+			if (i_targetId == 0)
 			{
 				return -1;
 			}
@@ -72,13 +72,13 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -6;
 			}
 
-			if (LogicGamePlayUtil.GetWorkTimeRemaining(level, m_targetId, m_forgeSlot) == 0)
+			if (LogicGamePlayUtil.GetWorkTimeRemaining(level, i_targetId, i_forgeSlot) == 0)
 			{
 				return -8;
 			}
 
-			apprentice.SetRecurrentUsage(m_recurrentUsage);
-			apprentice.StartJob(level, apprentice.GetData().GetBoostTimeSeconds(apprentice.GetLevel()), m_targetId, m_forgeSlot);
+			apprentice.SetRecurrentUsage(b_recurrentUsage);
+			apprentice.StartJob(level, apprentice.GetData().GetBoostTimeSeconds(apprentice.GetLevel()), i_targetId, i_forgeSlot);
 			level.GetVillagerApprenticeManager().StartCooldown(LogicDataTables.GetGlobals().GetVillagersCooldownTime());
 			return 0;
 		}

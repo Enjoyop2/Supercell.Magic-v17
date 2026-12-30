@@ -25,31 +25,31 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicTimer m_arrangeWarCooldownTimer;
 		private LogicArrayList<LogicVector2> m_patrolPath;
 
-		private int m_team;
-		private int m_mode;
-		private int m_updateAvatarCooldown;
-		private int m_bunkerSearchTime;
-		private int m_troopSpawnOffset;
-		private int m_unloadSpeed;
-		private int m_value92;
-		private int m_value120;
+		private int i_team;
+		private int i_mode;
+		private int i_updateAvatarCooldown;
+		private int i_bunkerSearchTime;
+		private int i_troopSpawnOffset;
+		private int i_unloadSpeed;
+		private int i_value92;
+		private int i_value120;
 
-		private bool m_value184;
-		private bool m_value185;
-		private bool m_value186;
-		private bool m_value187;
+		private bool b_value184;
+		private bool b_value185;
+		private bool b_value186;
+		private bool b_value187;
 
 		public LogicBunkerComponent(LogicGameObject gameObject, int capacity) : base(gameObject, capacity)
 		{
-			m_team = 1;
-			m_mode = 1;
+			i_team = 1;
+			i_mode = 1;
 
 			m_filter = new LogicGameObjectFilter();
 			m_filter.AddGameObjectType(LogicGameObjectType.CHARACTER);
 			m_filter.PassEnemyOnly(gameObject);
 
-			m_unloadSpeed = -1;
-			m_value185 = true;
+			i_unloadSpeed = -1;
+			b_value185 = true;
 		}
 
 		public override void Destruct()
@@ -70,58 +70,58 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>The time until the next troop comes out.</summary>
 		public void SetBunkerSearchTime(int value)
 		{
-			m_bunkerSearchTime = value;
+			i_bunkerSearchTime = value;
 		}
 
 		/// <summary>The time between two troops, 0 for the one from the globals.</summary>
 		public void SetValue92(int value)
 		{
-			m_value92 = value;
+			i_value92 = value;
 		}
 
 		/// <summary>How far from the middle of the object the troops come out, 0 for its edge.</summary>
 		public void SetValue120(int value)
 		{
-			m_value120 = value;
+			i_value120 = value;
 		}
 
 		/// <summary>Whether the units are troops of a clan castle.</summary>
 		public void SetValue185(bool value)
 		{
-			m_value185 = value;
+			b_value185 = value;
 		}
 
 		/// <summary>Whether the troops come out at the position of the object itself.</summary>
 		public void SetValue186(bool value)
 		{
-			m_value186 = value;
+			b_value186 = value;
 		}
 
 		/// <summary>Whether the units are in the order in which they come out.</summary>
 		public void SetValue187(bool value)
 		{
-			m_value187 = value;
+			b_value187 = value;
 		}
 
 		public int GetTeam()
 		{
-			return m_team;
+			return i_team;
 		}
 
 		public void SetTeam(int value)
 		{
-			m_team = value;
+			i_team = value;
 		}
 
 		public int GetMode()
 		{
-			return m_mode;
+			return i_mode;
 		}
 
 		/// <summary>0 lets the troops come out, 1 keeps them asleep inside.</summary>
 		public void SetMode(int value)
 		{
-			m_mode = value;
+			i_mode = value;
 			m_parent.GetListener()?.RefreshState();
 		}
 
@@ -455,12 +455,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			jsonObject.Put("mode", new LogicJSONNumber(m_mode));
+			jsonObject.Put("mode", new LogicJSONNumber(i_mode));
 		}
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
-			jsonObject.Put("mode", new LogicJSONNumber(m_mode));
+			jsonObject.Put("mode", new LogicJSONNumber(i_mode));
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
@@ -476,9 +476,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (homeOwnerAvatar != null && (state == 1 || state == 4))
 			{
-				m_updateAvatarCooldown += 64;
+				i_updateAvatarCooldown += 64;
 
-				if (m_updateAvatarCooldown > 1000)
+				if (i_updateAvatarCooldown > 1000)
 				{
 					if (state == 1)
 					{
@@ -490,11 +490,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					homeOwnerAvatar.HeroPotionTickSecond();
 
-					m_updateAvatarCooldown -= 1000;
+					i_updateAvatarCooldown -= 1000;
 				}
 			}
 
-			if (!m_parent.IsAlive() || IsEmpty() || m_mode == 1)
+			if (!m_parent.IsAlive() || IsEmpty() || i_mode == 1)
 			{
 				return;
 			}
@@ -513,16 +513,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				consumedByProjectiles = parent.GetCharacterData().GetProjetileConsumesBunkerTroops();
 			}
 
-			if (m_bunkerSearchTime > 0 || consumedByProjectiles)
+			if (i_bunkerSearchTime > 0 || consumedByProjectiles)
 			{
-				m_bunkerSearchTime -= 64;
+				i_bunkerSearchTime -= 64;
 				return;
 			}
 
 			int unitTypes = 0;
 			bool unitsAllowed = true;
 
-			if (m_team == 1)
+			if (i_team == 1)
 			{
 				int radius = m_parent.GetGameObjectType() == LogicGameObjectType.CHARACTER ? 38400 : LogicDataTables.GetGlobals().GetClanCastleRadius();
 
@@ -549,10 +549,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (unitsAllowed)
 			{
-				if (!m_value187)
+				if (!b_value187)
 				{
 					SortUnits();
-					m_value187 = true;
+					b_value187 = true;
 				}
 
 				for (int i = 0; i < GetUnitTypeCount(); i++)
@@ -562,7 +562,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						continue;
 					}
 
-					m_value184 = true;
+					b_value184 = true;
 
 					if (GetUnitType(i).GetCombatItemType() != LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER)
 					{
@@ -586,7 +586,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (data != null)
 			{
-				LogicCharacterData spawnData = m_team == 1 && data.GetDefensiveTroop() != null ? data.GetDefensiveTroop() : data;
+				LogicCharacterData spawnData = i_team == 1 && data.GetDefensiveTroop() != null ? data.GetDefensiveTroop() : data;
 				LogicCharacter character = (LogicCharacter)LogicGameObjectFactory.CreateGameObject(spawnData, m_parent.GetLevel(), m_parent.GetVillageType(), m_parent.GetStage());
 
 				if (spawnData != data)
@@ -594,7 +594,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					character.SetValue464(data);
 				}
 
-				character.GetHitpointComponent().SetTeam(m_team);
+				character.GetHitpointComponent().SetTeam(i_team);
 
 				upgLevel = upgLevel == -1 ? 0 : upgLevel;
 
@@ -606,7 +606,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					character.GetMovementComponent().EnableJump(3600000);
 				}
 
-				if (m_team != 0)
+				if (i_team != 0)
 				{
 					if (LogicDataTables.GetGlobals().EnableDefendingAllianceTroopJump())
 					{
@@ -623,7 +623,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						}
 					}
 
-					if (m_value185)
+					if (b_value185)
 					{
 						m_parent.GetLevel().GetBattleLog().IncrementDeployedDefenderClanCastleUnits(spawnData, 1, upgLevel);
 					}
@@ -634,7 +634,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					bool warAttack = level.GetState() == 2 && (level.GetMatchType() == 3 || level.GetMatchType() == 7 || level.GetMatchType() == 5 && level.GetArrangedWar());
 
-					if (LogicNpcAvatar.GetTrainerAvatar(level.GetHomeOwnerAvatar()) == null && m_value185 && (!warAttack || level.GetValue1216()))
+					if (LogicNpcAvatar.GetTrainerAvatar(level.GetHomeOwnerAvatar()) == null && b_value185 && (!warAttack || level.GetValue1216()))
 					{
 						LogicAvatar visitorAvatar = m_parent.GetLevel().GetVisitorAvatar();
 
@@ -642,7 +642,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						visitorAvatar.GetChangeListener().AllianceUnitRemoved(spawnData, character.GetUpgradeLevel());
 					}
 
-					if (m_value185)
+					if (b_value185)
 					{
 						LogicBattleLog battleLog = m_parent.GetLevel().GetBattleLog();
 
@@ -651,13 +651,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 				}
 
-				if (m_team == 1 && m_parent.GetGameObjectType() != LogicGameObjectType.CHARACTER)
+				if (i_team == 1 && m_parent.GetGameObjectType() != LogicGameObjectType.CHARACTER)
 				{
-					int direction = (m_troopSpawnOffset & 1) != 0 ? -1 : 1;
-					int directionX = (m_troopSpawnOffset & 2) != 0 ? 0 : direction;
-					int directionY = (m_troopSpawnOffset & 2) != 0 ? direction : 0;
+					int direction = (i_troopSpawnOffset & 1) != 0 ? -1 : 1;
+					int directionX = (i_troopSpawnOffset & 2) != 0 ? 0 : direction;
+					int directionY = (i_troopSpawnOffset & 2) != 0 ? direction : 0;
 
-					m_troopSpawnOffset = m_troopSpawnOffset <= 2 ? m_troopSpawnOffset + 1 : 0;
+					i_troopSpawnOffset = i_troopSpawnOffset <= 2 ? i_troopSpawnOffset + 1 : 0;
 
 					character.SetInitialPosition(m_parent.GetMidX() + ((m_parent.GetWidthInTiles() << 8) - 128) * directionX,
 												 m_parent.GetMidY() + ((m_parent.GetHeightInTiles() << 8) - 128) * directionY);
@@ -667,14 +667,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					int posX = m_parent.GetX();
 					int posY = m_parent.GetY();
 
-					if (!m_value186)
+					if (!b_value186)
 					{
-						if (m_value120 >= 1)
+						if (i_value120 >= 1)
 						{
 							int angle = m_parent.GetDirection();
 
-							posX += (m_value120 * LogicMath.Cos(angle)) >> 10;
-							posY += (m_value120 * LogicMath.Sin(angle)) >> 10;
+							posX += (i_value120 * LogicMath.Cos(angle)) >> 10;
+							posY += (i_value120 * LogicMath.Sin(angle)) >> 10;
 						}
 						else
 						{
@@ -723,16 +723,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			if (m_unloadSpeed >= 0)
+			if (i_unloadSpeed >= 0)
 			{
-				m_bunkerSearchTime += m_unloadSpeed;
+				i_bunkerSearchTime += i_unloadSpeed;
 			}
 			else
 			{
-				m_bunkerSearchTime = m_value92 > 0 ? m_value92 : LogicDataTables.GetGlobals().GetBunkerSearchTime();
+				i_bunkerSearchTime = i_value92 > 0 ? i_value92 : LogicDataTables.GetGlobals().GetBunkerSearchTime();
 			}
 
-			m_bunkerSearchTime -= 64;
+			i_bunkerSearchTime -= 64;
 		}
 
 		public override void FastForwardTime(int time)
@@ -870,13 +870,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			upgLevel = -1;
 
-			if (!m_value187)
+			if (!b_value187)
 			{
 				SortUnits();
-				m_value187 = true;
+				b_value187 = true;
 			}
 
-			if (m_team != 0)
+			if (i_team != 0)
 			{
 				return null;
 			}
@@ -887,7 +887,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				if (GetUnitType(i) != null && GetUnitCount(i) >= 1)
 				{
-					m_value184 = true;
+					b_value184 = true;
 
 					if (GetUnitType(i).GetCombatItemType() == LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER)
 					{
@@ -905,7 +905,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			RemoveUnits(data, upgLevel, 1);
 
-			if (m_value185)
+			if (b_value185)
 			{
 				LogicAvatar visitorAvatar = m_parent.GetLevel().GetVisitorAvatar();
 
@@ -927,7 +927,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			while (data != null)
 			{
-				LogicCharacterData spawnData = m_team == 1 && data.GetDefensiveTroop() != null ? data.GetDefensiveTroop() : data;
+				LogicCharacterData spawnData = i_team == 1 && data.GetDefensiveTroop() != null ? data.GetDefensiveTroop() : data;
 				LogicCharacter character = (LogicCharacter)LogicGameObjectFactory.CreateGameObject(spawnData, m_parent.GetLevel(), m_parent.GetVillageType(), m_parent.GetStage());
 
 				if (spawnData != data)
@@ -935,7 +935,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					character.SetValue464(data);
 				}
 
-				character.GetHitpointComponent().SetTeam(m_team);
+				character.GetHitpointComponent().SetTeam(i_team);
 
 				upgLevel = upgLevel == -1 ? 0 : upgLevel;
 
@@ -947,13 +947,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					character.GetMovementComponent().EnableJump(3600000);
 				}
 
-				if (m_team == 1)
+				if (i_team == 1)
 				{
-					int direction = (m_troopSpawnOffset & 1) != 0 ? -1 : 1;
-					int directionX = (m_troopSpawnOffset & 2) != 0 ? 0 : direction;
-					int directionY = (m_troopSpawnOffset & 2) != 0 ? direction : 0;
+					int direction = (i_troopSpawnOffset & 1) != 0 ? -1 : 1;
+					int directionX = (i_troopSpawnOffset & 2) != 0 ? 0 : direction;
+					int directionY = (i_troopSpawnOffset & 2) != 0 ? direction : 0;
 
-					m_troopSpawnOffset = m_troopSpawnOffset <= 2 ? m_troopSpawnOffset + 1 : 0;
+					i_troopSpawnOffset = i_troopSpawnOffset <= 2 ? i_troopSpawnOffset + 1 : 0;
 
 					character.SetInitialPosition(m_parent.GetMidX() + ((m_parent.GetWidthInTiles() << 8) - 128) * directionX,
 												 m_parent.GetMidY() + ((m_parent.GetHeightInTiles() << 8) - 128) * directionY);
@@ -963,14 +963,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					int posX = m_parent.GetX();
 					int posY = m_parent.GetY();
 
-					if (!m_value186)
+					if (!b_value186)
 					{
-						if (m_value120 >= 1)
+						if (i_value120 >= 1)
 						{
 							int angle = m_parent.GetDirection();
 
-							posX += (m_value120 * LogicMath.Cos(angle)) >> 10;
-							posY += (m_value120 * LogicMath.Sin(angle)) >> 10;
+							posX += (i_value120 * LogicMath.Cos(angle)) >> 10;
+							posY += (i_value120 * LogicMath.Sin(angle)) >> 10;
 						}
 						else
 						{
@@ -1041,7 +1041,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (count > 1 && LogicDataTables.GetGlobals().GetBunkerSearchTime() * (count - 1) > maxTime)
 			{
-				m_unloadSpeed = maxTime / (count - 1);
+				i_unloadSpeed = maxTime / (count - 1);
 			}
 		}
 	}

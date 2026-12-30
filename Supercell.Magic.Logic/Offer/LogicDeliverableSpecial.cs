@@ -9,41 +9,41 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverableSpecial : LogicDeliverable
 	{
-		private int m_id;
+		private int i_id;
 
 		public LogicDeliverableSpecial()
 		{
-			m_id = -1;
+			i_id = -1;
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_id = -1;
+			i_id = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_id = stream.ReadVInt();
+			i_id = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_id);
+			encoder.WriteVInt(i_id);
 		}
 
 		public override void WriteToJSON(LogicJSONObject jsonObject)
 		{
 			base.WriteToJSON(jsonObject);
-			jsonObject.Put("id", new LogicJSONNumber(m_id));
+			jsonObject.Put("id", new LogicJSONNumber(i_id));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
 		{
 			base.ReadFromJSON(jsonObject);
-			m_id = LogicJSONHelper.GetInt(jsonObject, "id");
+			i_id = LogicJSONHelper.GetInt(jsonObject, "id");
 		}
 
 		public override int GetDeliverableType()
@@ -60,13 +60,13 @@ namespace Supercell.Magic.Logic.Offer
 
 			LogicClientAvatar avatar = (LogicClientAvatar)level.GetHomeOwnerAvatar();
 
-			switch (m_id)
+			switch (i_id)
 			{
 				case 0:
 					avatar.SetRedPackageState(avatar.GetRedPackageState() | 0x13);
 					break;
 				default:
-					Debugger.Warning("Unknown special delivery id " + m_id);
+					Debugger.Warning("Unknown special delivery id " + i_id);
 					break;
 			}
 
@@ -75,12 +75,12 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetId()
 		{
-			return m_id;
+			return i_id;
 		}
 
 		public void SetId(int value)
 		{
-			m_id = value;
+			i_id = value;
 		}
 	}
 }

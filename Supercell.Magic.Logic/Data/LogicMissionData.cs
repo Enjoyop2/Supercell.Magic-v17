@@ -7,17 +7,17 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicMissionData : LogicData
 	{
-		private int m_missionType;
-		private int m_missionCategory;
-		private int m_buildBuildingCount;
-		private int m_buildBuildingLevel;
-		private int m_trainTroopCount;
-		private int m_rewardResourceCount;
-		private int m_customData;
-		private int m_rewardXp;
-		private int m_rewardCharacterCount;
-		private int m_villageType;
-		private int m_linkedReengagementStep;
+		private int i_missionType;
+		private int i_missionCategory;
+		private int i_buildBuildingCount;
+		private int i_buildBuildingLevel;
+		private int i_trainTroopCount;
+		private int i_rewardResourceCount;
+		private int i_customData;
+		private int i_rewardXp;
+		private int i_rewardCharacterCount;
+		private int i_villageType;
+		private int i_linkedReengagementStep;
 
 
 
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public LogicMissionData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
-			m_missionType = -1;
+			i_missionType = -1;
 			m_missionDependencies = new LogicArrayList<LogicMissionData>();
 		}
 
@@ -53,67 +53,67 @@ namespace Supercell.Magic.Logic.Data
 
 			string action = GetValue("Action", 0);
 
-			m_missionCategory = LogicMissionData.ParseCategory(GetValue("MissionCategory", 0));
+			i_missionCategory = LogicMissionData.ParseCategory(GetValue("MissionCategory", 0));
 			m_fixVillageObjectData = LogicDataTables.GetVillageObjectByName(GetValue("FixVillageObject", 0), this);
 
 			if (m_fixVillageObjectData != null)
 			{
-				m_buildBuildingLevel = GetIntegerValue("BuildBuildingLevel", 0) - 1;
-				m_missionType = 11;
+				i_buildBuildingLevel = GetIntegerValue("BuildBuildingLevel", 0) - 1;
+				i_missionType = 11;
 			}
 
 			switch (action)
 			{
 				case "travel":
-					m_missionType = 12;
+					i_missionType = 12;
 					break;
 				case "upgrade2":
-					m_missionType = 15;
+					i_missionType = 15;
 					m_characterData = LogicDataTables.GetCharacterByName(GetValue("Character", 0), this);
 					break;
 				case "duel":
-					m_missionType = 16;
+					i_missionType = 16;
 					m_attackNpcData = LogicDataTables.GetNpcByName(GetValue("AttackNPC", 0), this);
 					break;
 				case "duel_end":
-					m_missionType = 17;
+					i_missionType = 17;
 					m_attackNpcData = LogicDataTables.GetNpcByName(GetValue("AttackNPC", 0), this);
 					break;
 				case "duel_end2":
-					m_missionType = 18;
+					i_missionType = 18;
 					break;
 				case "show_builder_menu":
-					m_missionType = 19;
+					i_missionType = 19;
 					break;
 				case "open_info":
-					m_missionType = 9;
+					i_missionType = 9;
 					break;
 				case "switch_sides":
-					m_missionType = 6;
+					i_missionType = 6;
 					break;
 				case "change_name":
-					m_missionType = 5;
+					i_missionType = 5;
 					break;
 				case "tap_game_object":
-					m_missionType = 20;
+					i_missionType = 20;
 					break;
 				case "show_wl_menu":
-					m_missionType = 22;
+					i_missionType = 22;
 					break;
 				case "show_wl_info":
-					m_missionType = 23;
+					i_missionType = 23;
 					break;
 				case "give_reward":
-					m_missionType = 24;
+					i_missionType = 24;
 					break;
 				case "enter_age":
-					m_missionType = 25;
+					i_missionType = 25;
 					break;
 				case "check_parental_consent":
-					m_missionType = 26;
+					i_missionType = 26;
 					break;
 				case "custom":
-					m_missionType = 27;
+					i_missionType = 27;
 					break;
 			}
 
@@ -121,75 +121,75 @@ namespace Supercell.Magic.Logic.Data
 
 			if (m_buildBuildingData != null)
 			{
-				m_buildBuildingCount = GetIntegerValue("BuildBuildingCount", 0);
-				m_buildBuildingLevel = GetIntegerValue("BuildBuildingLevel", 0) - 1;
+				i_buildBuildingCount = GetIntegerValue("BuildBuildingCount", 0);
+				i_buildBuildingLevel = GetIntegerValue("BuildBuildingLevel", 0) - 1;
 
 				switch (action)
 				{
 					case "info":
-						m_missionType = 21;
+						i_missionType = 21;
 						break;
 					case "unlock":
-						m_missionType = 13;
+						i_missionType = 13;
 						break;
 					default:
-						m_missionType = m_buildBuildingLevel != 0 ? 4 : 0;
+						i_missionType = i_buildBuildingLevel != 0 ? 4 : 0;
 						break;
 				}
 
-				if (m_buildBuildingCount < 0)
+				if (i_buildBuildingCount < 0)
 				{
 					Debugger.Error("missions.csv: BuildBuildingCount is invalid!");
 				}
 			}
 
-			if (m_missionType == -1)
+			if (i_missionType == -1)
 			{
 				m_defendNpcData = LogicDataTables.GetNpcByName(GetValue("DefendNPC", 0), this);
 
 				if (m_defendNpcData != null)
 				{
-					m_missionType = 1;
+					i_missionType = 1;
 				}
 				else
 				{
 					m_attackNpcData = LogicDataTables.GetNpcByName(GetValue("AttackNPC", 0), this);
-					m_trainTroopCount = GetIntegerValue("TrainTroops", 0);
+					i_trainTroopCount = GetIntegerValue("TrainTroops", 0);
 
 					if (m_attackNpcData != null)
 					{
-						m_missionType = 2;
+						i_missionType = 2;
 					}
-					else if (m_trainTroopCount > 0)
+					else if (i_trainTroopCount > 0)
 					{
-						m_missionType = 3;
+						i_missionType = 3;
 					}
 				}
 			}
 
 			if (GetIntegerValue("Villagers", 0) > 0)
 			{
-				m_missionType = 14;
+				i_missionType = 14;
 			}
 
-			if (m_missionType == -1)
+			if (i_missionType == -1)
 			{
 				Debugger.Warning(string.Format("missions.csv: invalid mission ({0})", GetName()));
 			}
 
 			m_rewardResourceData = LogicDataTables.GetResourceByName(GetValue("RewardResource", 0), this);
-			m_rewardResourceCount = GetIntegerValue("RewardResourceCount", 0);
+			i_rewardResourceCount = GetIntegerValue("RewardResourceCount", 0);
 
 			if (m_rewardResourceData != null)
 			{
-				if (m_rewardResourceCount != 0)
+				if (i_rewardResourceCount != 0)
 				{
-					if (m_rewardResourceCount < 0)
+					if (i_rewardResourceCount < 0)
 					{
 						Debugger.Error("missions.csv: RewardResourceCount is negative!");
 
 						m_rewardResourceData = null;
-						m_rewardResourceCount = 0;
+						i_rewardResourceCount = 0;
 					}
 				}
 				else
@@ -197,34 +197,34 @@ namespace Supercell.Magic.Logic.Data
 					m_rewardResourceData = null;
 				}
 			}
-			else if (m_rewardResourceCount != 0)
+			else if (i_rewardResourceCount != 0)
 			{
 				Debugger.Warning("missions.csv: RewardResourceCount defined but RewardResource is not!");
-				m_rewardResourceCount = 0;
+				i_rewardResourceCount = 0;
 			}
 
-			m_customData = GetIntegerValue("CustomData", 0);
-			m_rewardXp = GetIntegerValue("RewardXP", 0);
+			i_customData = GetIntegerValue("CustomData", 0);
+			i_rewardXp = GetIntegerValue("RewardXP", 0);
 
-			if (m_rewardXp < 0)
+			if (i_rewardXp < 0)
 			{
 				Debugger.Warning("missions.csv: RewardXP is negative!");
-				m_rewardXp = 0;
+				i_rewardXp = 0;
 			}
 
 			m_rewardCharacterData = LogicDataTables.GetCharacterByName(GetValue("RewardTroop", 0), this);
-			m_rewardCharacterCount = GetIntegerValue("RewardTroopCount", 0);
+			i_rewardCharacterCount = GetIntegerValue("RewardTroopCount", 0);
 
 			if (m_rewardCharacterData != null)
 			{
-				if (m_rewardCharacterCount != 0)
+				if (i_rewardCharacterCount != 0)
 				{
-					if (m_rewardCharacterCount < 0)
+					if (i_rewardCharacterCount < 0)
 					{
 						Debugger.Error("missions.csv: RewardTroopCount is negative!");
 
 						m_rewardCharacterData = null;
-						m_rewardCharacterCount = 0;
+						i_rewardCharacterCount = 0;
 					}
 				}
 				else
@@ -232,14 +232,14 @@ namespace Supercell.Magic.Logic.Data
 					m_rewardCharacterData = null;
 				}
 			}
-			else if (m_rewardCharacterCount != 0)
+			else if (i_rewardCharacterCount != 0)
 			{
 				Debugger.Warning("missions.csv: RewardTroopCount defined but RewardTroop is not!");
-				m_rewardCharacterCount = 0;
+				i_rewardCharacterCount = 0;
 			}
 
-			m_villageType = GetIntegerValue("VillageType", 0);
-			m_linkedReengagementStep = GetIntegerValue("LinkedReengagementStep", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
+			i_linkedReengagementStep = GetIntegerValue("LinkedReengagementStep", 0);
 
 			string linkedMission = GetValue("LinkedMission", 0);
 
@@ -292,7 +292,7 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicMissionData data = (LogicMissionData)table.GetItemAt(i);
 
-				if (data.m_missionType == missionType && avatar.IsMissionCompleted(data))
+				if (data.i_missionType == missionType && avatar.IsMissionCompleted(data))
 				{
 					return true;
 				}
@@ -303,7 +303,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsOpenForAvatar(LogicClientAvatar avatar)
 		{
-			if (IsDeprecated() || avatar.GetExpLevel() >= 10 && m_missionCategory == 0 || avatar.IsMissionCompleted(this))
+			if (IsDeprecated() || avatar.GetExpLevel() >= 10 && i_missionCategory == 0 || avatar.IsMissionCompleted(this))
 			{
 				return false;
 			}
@@ -322,7 +322,7 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>Start, ship, reengagement and challenge campaign missions; the others wait until the player is home.</summary>
 		public bool IsAllowedInBattle()
 		{
-			return m_missionCategory == 0 || m_missionCategory == 2 || m_missionCategory == 5 || m_missionCategory == 10;
+			return i_missionCategory == 0 || i_missionCategory == 2 || i_missionCategory == 5 || i_missionCategory == 10;
 		}
 
 		public bool DependsOn(LogicMissionData data)
@@ -338,17 +338,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLinkedReengagementStep()
 		{
-			return m_linkedReengagementStep;
+			return i_linkedReengagementStep;
 		}
 
 		public int GetMissionType()
 		{
-			return m_missionType;
+			return i_missionType;
 		}
 
 		public int GetCustomData()
 		{
-			return m_customData;
+			return i_customData;
 		}
 
 		public LogicCharacterData GetCharacterData()
@@ -388,42 +388,42 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetRewardResourceCount()
 		{
-			return m_rewardResourceCount;
+			return i_rewardResourceCount;
 		}
 
 		public int GetRewardCharacterCount()
 		{
-			return m_rewardCharacterCount;
+			return i_rewardCharacterCount;
 		}
 
 		public int GetRewardXp()
 		{
-			return m_rewardXp;
+			return i_rewardXp;
 		}
 
 		public int GetBuildBuildingLevel()
 		{
-			return m_buildBuildingLevel;
+			return i_buildBuildingLevel;
 		}
 
 		public int GetBuildBuildingCount()
 		{
-			return m_buildBuildingCount;
+			return i_buildBuildingCount;
 		}
 
 		public int GetTrainTroopCount()
 		{
-			return m_trainTroopCount;
+			return i_trainTroopCount;
 		}
 
 		public int GetMissionCategory()
 		{
-			return m_missionCategory;
+			return i_missionCategory;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 	}
 }

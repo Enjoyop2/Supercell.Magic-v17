@@ -4,11 +4,11 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicAlliancePortalData : LogicGameObjectData
 	{
-		private string m_swf;
-		private string m_exportName;
+		private string s_swf;
+		private string s_exportName;
 
-		private int m_width;
-		private int m_height;
+		private int i_width;
+		private int i_height;
 
 		public LogicAlliancePortalData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -19,20 +19,20 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_swf = GetValue("SWF", 0);
-			m_exportName = GetValue("ExportName", 0);
-			m_width = GetIntegerValue("Width", 0);
-			m_height = GetIntegerValue("Height", 0);
+			s_swf = GetValue("SWF", 0);
+			s_exportName = GetValue("ExportName", 0);
+			i_width = GetIntegerValue("Width", 0);
+			i_height = GetIntegerValue("Height", 0);
 		}
 
 		public int GetWidth()
 		{
-			return m_width;
+			return i_width;
 		}
 
 		public int GetHeight()
 		{
-			return m_height;
+			return i_height;
 		}
 	}
 }

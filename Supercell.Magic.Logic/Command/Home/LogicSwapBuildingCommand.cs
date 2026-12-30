@@ -8,8 +8,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapBuildingCommand : LogicCommand
 	{
-		private int m_gameObject2;
-		private int m_gameObject1;
+		private int i_gameObject2;
+		private int i_gameObject1;
 
 		public LogicSwapBuildingCommand()
 		{
@@ -19,15 +19,15 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gameObject2 = stream.ReadVInt();
-			m_gameObject1 = stream.ReadVInt();
+			i_gameObject2 = stream.ReadVInt();
+			i_gameObject1 = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_gameObject2);
-			encoder.WriteVInt(m_gameObject1);
+			encoder.WriteVInt(i_gameObject2);
+			encoder.WriteVInt(i_gameObject1);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -43,13 +43,13 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -99;
 			}
 
-			if (m_gameObject1 == m_gameObject2)
+			if (i_gameObject1 == i_gameObject2)
 			{
 				return -98;
 			}
 
-			LogicGameObject gameObject1 = level.GetGameObjectManager().GetGameObjectByID(m_gameObject1);
-			LogicGameObject gameObject2 = level.GetGameObjectManager().GetGameObjectByID(m_gameObject2);
+			LogicGameObject gameObject1 = level.GetGameObjectManager().GetGameObjectByID(i_gameObject1);
+			LogicGameObject gameObject2 = level.GetGameObjectManager().GetGameObjectByID(i_gameObject2);
 
 			if (gameObject1 == null)
 			{

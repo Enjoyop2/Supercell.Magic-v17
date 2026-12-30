@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicUpdateLastEventBattlePassSeasonType : LogicServerCommand
 	{
-		private int m_seasonType;
+		private int i_seasonType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_seasonType = stream.ReadVInt();
+			i_seasonType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_seasonType);
+			encoder.WriteVInt(i_seasonType);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -3;
 			}
 
-			if ((uint)m_seasonType > 2)
+			if ((uint)i_seasonType > 2)
 			{
 				return -4;
 			}
 
-			level.GetBattlePassManager().SetActiveSeasonType(m_seasonType);
+			level.GetBattlePassManager().SetActiveSeasonType(i_seasonType);
 			return 0;
 		}
 

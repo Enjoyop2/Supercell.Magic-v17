@@ -7,47 +7,47 @@ namespace Supercell.Magic.Logic.Util
 {
 	public class LogicCompressibleString
 	{
-		private string m_stringValue;
+		private string s_stringValue;
 		private byte[] m_compressedData;
-		private int m_compressedLength;
+		private int i_compressedLength;
 
 		public void Destruct()
 		{
-			m_stringValue = null;
+			s_stringValue = null;
 			m_compressedData = null;
-			m_compressedLength = 0;
+			i_compressedLength = 0;
 		}
 
 		public void Decode(ByteStream stream)
 		{
 			if (stream.ReadBoolean())
 			{
-				m_compressedLength = stream.ReadBytesLength();
-				m_compressedData = stream.ReadBytes(m_compressedLength, 900000);
+				i_compressedLength = stream.ReadBytesLength();
+				m_compressedData = stream.ReadBytes(i_compressedLength, 900000);
 			}
 			else
 			{
-				m_stringValue = stream.ReadString(900000);
+				s_stringValue = stream.ReadString(900000);
 			}
 		}
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			if (m_compressedLength > 0)
+			if (i_compressedLength > 0)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteBytes(m_compressedData, m_compressedLength);
+				encoder.WriteBytes(m_compressedData, i_compressedLength);
 			}
 			else
 			{
 				encoder.WriteBoolean(false);
-				encoder.WriteString(m_stringValue);
+				encoder.WriteString(s_stringValue);
 			}
 		}
 
 		public string Get()
 		{
-			return m_stringValue;
+			return s_stringValue;
 		}
 
 		public void Set(string value)
@@ -62,25 +62,25 @@ namespace Supercell.Magic.Logic.Util
 
 		public void Set(string value, byte[] compressedBytes)
 		{
-			m_stringValue = value;
+			s_stringValue = value;
 			m_compressedData = null;
-			m_compressedLength = compressedBytes?.Length ?? 0;
+			i_compressedLength = compressedBytes?.Length ?? 0;
 
-			if (m_compressedLength > 0)
+			if (i_compressedLength > 0)
 			{
-				m_compressedData = new byte[m_compressedLength];
-				Buffer.BlockCopy(compressedBytes, 0, m_compressedData, 0, m_compressedLength);
+				m_compressedData = new byte[i_compressedLength];
+				Buffer.BlockCopy(compressedBytes, 0, m_compressedData, 0, i_compressedLength);
 			}
 		}
 
 		public int GetCompressedLength()
 		{
-			return m_compressedLength;
+			return i_compressedLength;
 		}
 
 		public bool IsCompressed()
 		{
-			return m_stringValue == null && m_compressedLength > 0;
+			return s_stringValue == null && i_compressedLength > 0;
 		}
 
 		public byte[] GetCompressed()
@@ -92,7 +92,7 @@ namespace Supercell.Magic.Logic.Util
 		{
 			byte[] tmp = m_compressedData;
 			m_compressedData = null;
-			m_compressedLength = 0;
+			i_compressedLength = 0;
 			return tmp;
 		}
 
@@ -100,14 +100,14 @@ namespace Supercell.Magic.Logic.Util
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			if (m_stringValue != null)
+			if (s_stringValue != null)
 			{
-				jsonObject.Put("s", new LogicJSONString(m_stringValue));
+				jsonObject.Put("s", new LogicJSONString(s_stringValue));
 			}
 
 			if (m_compressedData != null)
 			{
-				jsonObject.Put("c", new LogicJSONString(Convert.ToBase64String(m_compressedData, 0, m_compressedLength)));
+				jsonObject.Put("c", new LogicJSONString(Convert.ToBase64String(m_compressedData, 0, i_compressedLength)));
 			}
 
 			return jsonObject;
@@ -119,7 +119,7 @@ namespace Supercell.Magic.Logic.Util
 
 			if (sString != null)
 			{
-				m_stringValue = sString.GetStringValue();
+				s_stringValue = sString.GetStringValue();
 			}
 
 			LogicJSONString cString = jsonObject.GetJSONString("c");
@@ -127,7 +127,7 @@ namespace Supercell.Magic.Logic.Util
 			if (cString != null)
 			{
 				m_compressedData = Convert.FromBase64String(cString.GetStringValue());
-				m_compressedLength = m_compressedData.Length;
+				i_compressedLength = m_compressedData.Length;
 			}
 		}
 	}

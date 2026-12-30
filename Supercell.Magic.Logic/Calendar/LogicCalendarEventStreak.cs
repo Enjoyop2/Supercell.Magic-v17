@@ -18,11 +18,11 @@ namespace Supercell.Magic.Logic.Calendar
 		private readonly LogicArrayList<int> m_streakTierParameters = new LogicArrayList<int>();
 		private readonly LogicArrayList<int> m_streakTierLeagueBonusMultiplier = new LogicArrayList<int>();
 
-		private int m_minTownHallLevel;
-		private int m_streakType;
-		private int m_streakCycleDurationMinutes;
-		private int m_rushGemCostPercent;
-		private int m_continueStreakGemCostPerCycle;
+		private int i_minTownHallLevel;
+		private int i_streakType;
+		private int i_streakCycleDurationMinutes;
+		private int i_rushGemCostPercent;
+		private int i_continueStreakGemCostPerCycle;
 
 		public override void Destruct()
 		{
@@ -37,11 +37,11 @@ namespace Supercell.Magic.Logic.Calendar
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_tierScores"), m_tierScores, 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_streakTierParameters"), m_streakTierParameters, 0);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("m_streakTierLeagueBonusMultiplier"), m_streakTierLeagueBonusMultiplier, 0);
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
-			m_streakType = LogicJSONHelper.GetInt(jsonObject, "m_streakType", 0);
-			m_streakCycleDurationMinutes = LogicJSONHelper.GetInt(jsonObject, "streakCycleDurationMinutes", 0);
-			m_rushGemCostPercent = LogicJSONHelper.GetInt(jsonObject, "rushGemCostPercent", 0);
-			m_continueStreakGemCostPerCycle = LogicJSONHelper.GetInt(jsonObject, "continueStreakGemCostPerCycle", 0);
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
+			i_streakType = LogicJSONHelper.GetInt(jsonObject, "m_streakType", 0);
+			i_streakCycleDurationMinutes = LogicJSONHelper.GetInt(jsonObject, "streakCycleDurationMinutes", 0);
+			i_rushGemCostPercent = LogicJSONHelper.GetInt(jsonObject, "rushGemCostPercent", 0);
+			i_continueStreakGemCostPerCycle = LogicJSONHelper.GetInt(jsonObject, "continueStreakGemCostPerCycle", 0);
 
 			// Native adds the tiers to the lists above, so an event that was saved before has each parameter twice.
 			LogicJSONArray tierArray = jsonObject.GetJSONArray("streakTiers");
@@ -108,11 +108,11 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("m_streakTierLeagueBonusMultiplier", LogicJSONHelper.CreateJSONArray(m_streakTierLeagueBonusMultiplier));
 			}
 
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel));
-			jsonObject.Put("m_streakType", new LogicJSONNumber(m_streakType));
-			jsonObject.Put("streakCycleDurationMinutes", new LogicJSONNumber(m_streakCycleDurationMinutes));
-			jsonObject.Put("rushGemCostPercent", new LogicJSONNumber(m_rushGemCostPercent));
-			jsonObject.Put("continueStreakGemCostPerCycle", new LogicJSONNumber(m_continueStreakGemCostPerCycle));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel));
+			jsonObject.Put("m_streakType", new LogicJSONNumber(i_streakType));
+			jsonObject.Put("streakCycleDurationMinutes", new LogicJSONNumber(i_streakCycleDurationMinutes));
+			jsonObject.Put("rushGemCostPercent", new LogicJSONNumber(i_rushGemCostPercent));
+			jsonObject.Put("continueStreakGemCostPerCycle", new LogicJSONNumber(i_continueStreakGemCostPerCycle));
 
 			LogicJSONArray tierArray = new LogicJSONArray(m_freeRewards.Size());
 
@@ -158,22 +158,22 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetMinTownHallLevel()
 		{
-			return m_minTownHallLevel;
+			return i_minTownHallLevel;
 		}
 
 		public int GetStreakCycleDurationMinutes()
 		{
-			return m_streakCycleDurationMinutes;
+			return i_streakCycleDurationMinutes;
 		}
 
 		public int GetRushGemCostPercent()
 		{
-			return m_rushGemCostPercent;
+			return i_rushGemCostPercent;
 		}
 
 		public int GetContinueStreakGemCostPerCycle()
 		{
-			return m_continueStreakGemCostPerCycle;
+			return i_continueStreakGemCostPerCycle;
 		}
 	}
 }

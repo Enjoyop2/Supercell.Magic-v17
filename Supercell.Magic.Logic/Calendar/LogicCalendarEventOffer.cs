@@ -17,26 +17,26 @@ namespace Supercell.Magic.Logic.Calendar
 		private LogicBillingPackageData m_billingPackage;
 		private LogicBillingPackageData m_replaceBillingPackage;
 
-		private int m_amountCanBePurchased;
-		private int m_priority;
-		private int m_villageType;
-		private int m_value;
-		private int m_linkedPackageId;
-		private int m_diamondCountOverride;
+		private int i_amountCanBePurchased;
+		private int i_priority;
+		private int i_villageType;
+		private int i_value;
+		private int i_linkedPackageId;
+		private int i_diamondCountOverride;
 		private int m_shopItemBGTheme = -1;
 		private int m_shopItemBGColor = -1;
 		private int m_shopItemValueSticker = -1;
 
-		private bool m_availableTreasurePage;
-		private bool m_availableFrontPage;
-		private bool m_availableCosmeticsPage;
-		private bool m_gemShopOffer;
-		private bool m_scidEnabled;
-		private bool m_scidExclusive;
-		private bool m_useGoldShopButton;
-		private bool m_showSpecialShopNotification;
-		private bool m_useRibbon;
-		private bool m_personallyTargeted;
+		private bool b_availableTreasurePage;
+		private bool b_availableFrontPage;
+		private bool b_availableCosmeticsPage;
+		private bool b_gemShopOffer;
+		private bool b_scidEnabled;
+		private bool b_scidExclusive;
+		private bool b_useGoldShopButton;
+		private bool b_showSpecialShopNotification;
+		private bool b_useRibbon;
+		private bool b_personallyTargeted;
 
 		private string m_tid = string.Empty;
 		private string m_infoTid = string.Empty;
@@ -81,22 +81,22 @@ namespace Supercell.Magic.Logic.Calendar
 			DoFieldAssert(m_billingPackage != null || m_replaceBillingPackage == null, "replaceBillingPackage",
 							   "ReplaceBillingPackage cannot be set when BillingPackage is empty");
 
-			m_amountCanBePurchased = LogicJSONHelper.GetInt(jsonObject, "amountCanBePurchased", 0);
-			DoFieldAssert(m_amountCanBePurchased > 0, "amountCanBePurchased", "Must set a limit on amountCanBePurchased");
+			i_amountCanBePurchased = LogicJSONHelper.GetInt(jsonObject, "amountCanBePurchased", 0);
+			DoFieldAssert(i_amountCanBePurchased > 0, "amountCanBePurchased", "Must set a limit on amountCanBePurchased");
 
-			m_priority = LogicJSONHelper.GetInt(jsonObject, "priority", 0);
+			i_priority = LogicJSONHelper.GetInt(jsonObject, "priority", 0);
 			LoadVillageType(jsonObject);
 
-			m_availableTreasurePage = LogicJSONHelper.GetBool(jsonObject, "availableTreasurePage");
-			m_availableFrontPage = LogicJSONHelper.GetBool(jsonObject, "availableFrontPage");
-			m_availableCosmeticsPage = LogicJSONHelper.GetBool(jsonObject, "availableCosmeticsPage");
-			m_gemShopOffer = LogicJSONHelper.GetBool(jsonObject, "isGemShopOffer");
-			m_diamondCountOverride = LogicJSONHelper.GetInt(jsonObject, "diamondCountOverride", 0);
+			b_availableTreasurePage = LogicJSONHelper.GetBool(jsonObject, "availableTreasurePage");
+			b_availableFrontPage = LogicJSONHelper.GetBool(jsonObject, "availableFrontPage");
+			b_availableCosmeticsPage = LogicJSONHelper.GetBool(jsonObject, "availableCosmeticsPage");
+			b_gemShopOffer = LogicJSONHelper.GetBool(jsonObject, "isGemShopOffer");
+			i_diamondCountOverride = LogicJSONHelper.GetInt(jsonObject, "diamondCountOverride", 0);
 
 			LogicJSONObject scidObject = jsonObject.GetJSONObject("SupercellStore")?.GetJSONObject("Enabled");
 
-			m_scidEnabled = scidObject != null;
-			m_scidExclusive = scidObject != null && LogicJSONHelper.GetBool(scidObject, "Exclusive");
+			b_scidEnabled = scidObject != null;
+			b_scidExclusive = scidObject != null && LogicJSONHelper.GetBool(scidObject, "Exclusive");
 
 			m_tid = LogicJSONHelper.GetString(jsonObject, "tid", string.Empty, false);
 			m_infoTid = LogicJSONHelper.GetString(jsonObject, "infoTid", string.Empty, false);
@@ -104,17 +104,17 @@ namespace Supercell.Magic.Logic.Calendar
 			m_animatedTid = LogicJSONHelper.GetString(jsonObject, "animatedTid", string.Empty, false);
 			m_shopItemExportName = LogicJSONHelper.GetString(jsonObject, "shopItemExportName", string.Empty, false);
 			m_shopInfoItemExportName = LogicJSONHelper.GetString(jsonObject, "shopInfoItemExportName", string.Empty, false);
-			m_value = LogicJSONHelper.GetInt(jsonObject, "value", 0);
-			m_useGoldShopButton = LogicJSONHelper.GetBool(jsonObject, "useGoldShopButton");
-			m_showSpecialShopNotification = LogicJSONHelper.GetBool(jsonObject, "showSpecialShopNotification");
-			m_useRibbon = LogicJSONHelper.GetBool(jsonObject, "useRibbon");
-			m_personallyTargeted = LogicJSONHelper.GetBool(jsonObject, "personallyTargeted");
+			i_value = LogicJSONHelper.GetInt(jsonObject, "value", 0);
+			b_useGoldShopButton = LogicJSONHelper.GetBool(jsonObject, "useGoldShopButton");
+			b_showSpecialShopNotification = LogicJSONHelper.GetBool(jsonObject, "showSpecialShopNotification");
+			b_useRibbon = LogicJSONHelper.GetBool(jsonObject, "useRibbon");
+			b_personallyTargeted = LogicJSONHelper.GetBool(jsonObject, "personallyTargeted");
 			m_shopItemBGTheme = LogicJSONHelper.GetInt(jsonObject, "shopItemBGTheme", -1);
 			m_shopItemBGColor = LogicJSONHelper.GetInt(jsonObject, "shopItemBGColor", -1);
 			m_shopItemValueSticker = LogicJSONHelper.GetInt(jsonObject, "shopItemValueSticker", -1);
-			m_linkedPackageId = LogicJSONHelper.GetInt(jsonObject, "linkedPackageId", 0);
+			i_linkedPackageId = LogicJSONHelper.GetInt(jsonObject, "linkedPackageId", 0);
 
-			if (m_availableCosmeticsPage)
+			if (b_availableCosmeticsPage)
 			{
 				LogicDeliverable cosmetic = m_deliverableBundle.GetFirstDeliverableWithType(9) ?? m_deliverableBundle.GetFirstDeliverableWithType(12);
 
@@ -127,7 +127,7 @@ namespace Supercell.Magic.Logic.Calendar
 				}
 			}
 
-			if (m_scidEnabled)
+			if (b_scidEnabled)
 			{
 				CheckWebStoreDeliverables();
 			}
@@ -168,11 +168,11 @@ namespace Supercell.Magic.Logic.Calendar
 
 			if (availableInVillage && availableInBuilderBase)
 			{
-				m_villageType = LogicCalendarEventOffer.VILLAGE_TYPE_BOTH;
+				i_villageType = LogicCalendarEventOffer.VILLAGE_TYPE_BOTH;
 			}
 			else
 			{
-				m_villageType = availableInBuilderBase ? 1 : 0;
+				i_villageType = availableInBuilderBase ? 1 : 0;
 			}
 		}
 
@@ -206,15 +206,15 @@ namespace Supercell.Magic.Logic.Calendar
 			LogicCalendarEventOffer.SaveData(jsonObject, "replaceBillingPackage", m_replaceBillingPackage);
 			LogicCalendarEventOffer.SaveData(jsonObject, "pricePoint", m_pricePoint);
 			LogicCalendarEventOffer.SaveData(jsonObject, "replacePricePoint", m_replacePricePoint);
-			LogicCalendarEventOffer.SaveInt(jsonObject, "amountCanBePurchased", m_amountCanBePurchased, m_amountCanBePurchased != 0);
-			LogicCalendarEventOffer.SaveInt(jsonObject, "priority", m_priority, m_priority != 0);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableInVillage", m_villageType != 1);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableInBuilderBase", m_villageType != 0);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableTreasurePage", m_availableTreasurePage);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableFrontPage", m_availableFrontPage);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableCosmeticsPage", m_availableCosmeticsPage);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "isGemShopOffer", m_gemShopOffer);
-			LogicCalendarEventOffer.SaveInt(jsonObject, "diamondCountOverride", m_diamondCountOverride, m_diamondCountOverride >= 1);
+			LogicCalendarEventOffer.SaveInt(jsonObject, "amountCanBePurchased", i_amountCanBePurchased, i_amountCanBePurchased != 0);
+			LogicCalendarEventOffer.SaveInt(jsonObject, "priority", i_priority, i_priority != 0);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableInVillage", i_villageType != 1);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableInBuilderBase", i_villageType != 0);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableTreasurePage", b_availableTreasurePage);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableFrontPage", b_availableFrontPage);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "availableCosmeticsPage", b_availableCosmeticsPage);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "isGemShopOffer", b_gemShopOffer);
+			LogicCalendarEventOffer.SaveInt(jsonObject, "diamondCountOverride", i_diamondCountOverride, i_diamondCountOverride >= 1);
 			LogicCalendarEventOffer.SaveText(jsonObject, "tid", m_tid);
 			LogicCalendarEventOffer.SaveText(jsonObject, "infoTid", m_infoTid);
 			LogicCalendarEventOffer.SaveText(jsonObject, "animatedTid", m_animatedTid);
@@ -224,19 +224,19 @@ namespace Supercell.Magic.Logic.Calendar
 			LogicCalendarEventOffer.SaveText(jsonObject, "shopItemBGTheme", m_shopItemBGTheme >= 0 ? m_shopItemBGTheme.ToString() : string.Empty);
 			LogicCalendarEventOffer.SaveText(jsonObject, "shopItemBGColor", m_shopItemBGColor >= 0 ? m_shopItemBGColor.ToString() : string.Empty);
 			LogicCalendarEventOffer.SaveText(jsonObject, "shopItemValueSticker", m_shopItemValueSticker >= 0 ? m_shopItemValueSticker.ToString() : string.Empty);
-			LogicCalendarEventOffer.SaveInt(jsonObject, "value", m_value, m_value >= 1);
-			LogicCalendarEventOffer.SaveInt(jsonObject, "linkedPackageId", m_linkedPackageId, m_linkedPackageId >= 1);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "useGoldShopButton", m_useGoldShopButton);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "showSpecialShopNotification", m_showSpecialShopNotification);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "useRibbon", m_useRibbon);
-			LogicCalendarEventOffer.SaveFlag(jsonObject, "personallyTargeted", m_personallyTargeted);
+			LogicCalendarEventOffer.SaveInt(jsonObject, "value", i_value, i_value >= 1);
+			LogicCalendarEventOffer.SaveInt(jsonObject, "linkedPackageId", i_linkedPackageId, i_linkedPackageId >= 1);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "useGoldShopButton", b_useGoldShopButton);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "showSpecialShopNotification", b_showSpecialShopNotification);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "useRibbon", b_useRibbon);
+			LogicCalendarEventOffer.SaveFlag(jsonObject, "personallyTargeted", b_personallyTargeted);
 
-			if (m_scidEnabled)
+			if (b_scidEnabled)
 			{
 				LogicJSONObject storeObject = new LogicJSONObject(1);
 				LogicJSONObject enabledObject = new LogicJSONObject(1);
 
-				LogicCalendarEventOffer.SaveFlag(enabledObject, "Exclusive", m_scidExclusive);
+				LogicCalendarEventOffer.SaveFlag(enabledObject, "Exclusive", b_scidExclusive);
 				storeObject.Put("Enabled", enabledObject);
 				jsonObject.Put("SupercellStore", storeObject);
 			}
@@ -324,23 +324,23 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetAmountCanBePurchased()
 		{
-			return m_amountCanBePurchased;
+			return i_amountCanBePurchased;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		public int GetLinkedPackageId()
 		{
-			return m_linkedPackageId;
+			return i_linkedPackageId;
 		}
 
-		public bool IsAvailableFrontPage() => m_availableFrontPage;
-		public bool IsAvailableTreasurePage() => m_availableTreasurePage;
-		public bool IsAvailableCosmeticsPage() => m_availableCosmeticsPage;
-		public bool IsPersonallyTargeted() => m_personallyTargeted;
+		public bool IsAvailableFrontPage() => b_availableFrontPage;
+		public bool IsAvailableTreasurePage() => b_availableTreasurePage;
+		public bool IsAvailableCosmeticsPage() => b_availableCosmeticsPage;
+		public bool IsPersonallyTargeted() => b_personallyTargeted;
 
 		public LogicBillingPackageData GetReplaceBillingPackage(int storeGroup)
 		{
@@ -349,12 +349,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsGemShopOffer()
 		{
-			return m_gemShopOffer;
+			return b_gemShopOffer;
 		}
 
 		public bool IsScidExclusive()
 		{
-			return m_scidExclusive;
+			return b_scidExclusive;
 		}
 	}
 }

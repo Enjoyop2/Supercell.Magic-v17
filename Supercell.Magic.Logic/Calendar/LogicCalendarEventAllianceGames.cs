@@ -21,28 +21,28 @@ namespace Supercell.Magic.Logic.Calendar
 		private readonly LogicArrayList<LogicData> m_boostedTasks = new LogicArrayList<LogicData>();
 
 		private LogicCalendarFile m_bannerImage;
-		private string m_bannerTitleTid;
+		private string s_bannerTitleTid;
 
-		private int m_pointsPerPlayer;
-		private int m_maxVisibleTasks;
-		private int m_personalRewardPoints;
-		private int m_boostedTaskExtraScorePercentage;
-		private int m_boostedTaskExtraProbabilityPercentage;
-		private bool m_adjustBoostedTaskProbabilitiesAutomatically;
+		private int i_pointsPerPlayer;
+		private int i_maxVisibleTasks;
+		private int i_personalRewardPoints;
+		private int i_boostedTaskExtraScorePercentage;
+		private int i_boostedTaskExtraProbabilityPercentage;
+		private bool b_adjustBoostedTaskProbabilitiesAutomatically;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_pointsPerPlayer = LogicJSONHelper.GetInt(jsonObject, "pointsPerPlayer", 0);
-			m_maxVisibleTasks = LogicJSONHelper.GetInt(jsonObject, "maxVisibleTasks", 12);
-			m_personalRewardPoints = LogicJSONHelper.GetInt(jsonObject, "personalRewardPoints", 0);
+			i_pointsPerPlayer = LogicJSONHelper.GetInt(jsonObject, "pointsPerPlayer", 0);
+			i_maxVisibleTasks = LogicJSONHelper.GetInt(jsonObject, "maxVisibleTasks", 12);
+			i_personalRewardPoints = LogicJSONHelper.GetInt(jsonObject, "personalRewardPoints", 0);
 			LoadThresholds(jsonObject.GetJSONArray("thresholds"));
 			LogicCalendarEventAllianceGames.LoadTaskValues(jsonObject.GetJSONArray("overriddenTaskProbabilities"), "probability", m_overriddenTaskProbabilities);
 			LogicCalendarEventAllianceGames.LoadTaskValues(jsonObject.GetJSONArray("overriddenTaskScores"), "score", m_overriddenTaskScores);
-			m_boostedTaskExtraScorePercentage = LogicJSONHelper.GetInt(jsonObject, "boostedTaskExtraScorePercentage", 0);
-			m_boostedTaskExtraProbabilityPercentage = LogicJSONHelper.GetInt(jsonObject, "boostedTaskExtraProbabilityPercentage", 0);
-			m_adjustBoostedTaskProbabilitiesAutomatically = LogicJSONHelper.GetBool(jsonObject, "adjustBoostedTaskProbabilitiesAutomatically");
+			i_boostedTaskExtraScorePercentage = LogicJSONHelper.GetInt(jsonObject, "boostedTaskExtraScorePercentage", 0);
+			i_boostedTaskExtraProbabilityPercentage = LogicJSONHelper.GetInt(jsonObject, "boostedTaskExtraProbabilityPercentage", 0);
+			b_adjustBoostedTaskProbabilitiesAutomatically = LogicJSONHelper.GetBool(jsonObject, "adjustBoostedTaskProbabilitiesAutomatically");
 
 			LogicJSONArray boostedTaskArray = jsonObject.GetJSONArray("boostedTasks");
 
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Calendar
 				m_boostedTasks.Add(LogicJSONHelper.GetDataFromArray(boostedTaskArray, i));
 			}
 
-			m_bannerTitleTid = LogicJSONHelper.GetString(jsonObject, "bannerTitleTid", string.Empty, false);
+			s_bannerTitleTid = LogicJSONHelper.GetString(jsonObject, "bannerTitleTid", string.Empty, false);
 			m_bannerImage = ParseFile(jsonObject, "bannerImage", "png", "ktx");
 			CheckFields();
 		}
@@ -101,12 +101,12 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			int lastThresholdScore = m_thresholdScores.Size() != 0 ? m_thresholdScores[m_thresholdScores.Size() - 1] : 0;
 
-			DoFieldAssert(m_maxVisibleTasks > 0, "maxVisibleTasks", "maxVisibleTasks must be more than 0");
-			DoFieldAssert(m_maxVisibleTasks < 33, "maxVisibleTasks", "Can't have this many tasks.");
-			DoFieldAssert(m_pointsPerPlayer > 0, "pointsPerPlayer", "pointsPerPlayer must be more than 0");
-			DoFieldAssert(25 * m_pointsPerPlayer > lastThresholdScore, "pointsPerPlayer",
+			DoFieldAssert(i_maxVisibleTasks > 0, "maxVisibleTasks", "maxVisibleTasks must be more than 0");
+			DoFieldAssert(i_maxVisibleTasks < 33, "maxVisibleTasks", "Can't have this many tasks.");
+			DoFieldAssert(i_pointsPerPlayer > 0, "pointsPerPlayer", "pointsPerPlayer must be more than 0");
+			DoFieldAssert(25 * i_pointsPerPlayer > lastThresholdScore, "pointsPerPlayer",
 							   "pointsPerPlayer is too low for average alliance to achieve the maximum rewards");
-			DoFieldAssert(3 * m_pointsPerPlayer <= lastThresholdScore, "pointsPerPlayer",
+			DoFieldAssert(3 * i_pointsPerPlayer <= lastThresholdScore, "pointsPerPlayer",
 							   "pointsPerPlayer is too high compared to the points to achieve all rewards");
 			DoFieldAssert(m_thresholdScores.Size() > 0, "thresholds", "Thresholds can't be empty");
 			DoFieldAssert(m_thresholdScores.Size() < 11, "thresholds", "Can't be more than 10 thresholds.");
@@ -118,12 +118,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 			CheckTasks("overriddenTaskProbabilities", m_overriddenTaskProbabilities);
 			CheckTasks("overriddenTaskScores", m_overriddenTaskScores);
-			DoFieldAssert(m_boostedTaskExtraScorePercentage >= 0, "boostedTaskExtraScorePercentage", "boostedTaskExtraScorePercentage must be 0 or more.");
-			DoFieldAssert(m_boostedTaskExtraProbabilityPercentage >= 0, "boostedTaskExtraProbabilityPercentage",
+			DoFieldAssert(i_boostedTaskExtraScorePercentage >= 0, "boostedTaskExtraScorePercentage", "boostedTaskExtraScorePercentage must be 0 or more.");
+			DoFieldAssert(i_boostedTaskExtraProbabilityPercentage >= 0, "boostedTaskExtraProbabilityPercentage",
 							   "boostedTaskExtraProbabilityPercentage must be 0 or more.");
-			DoFieldAssert(m_boostedTaskExtraScorePercentage == 0 || m_boostedTasks.Size() != 0, "boostedTasks",
+			DoFieldAssert(i_boostedTaskExtraScorePercentage == 0 || m_boostedTasks.Size() != 0, "boostedTasks",
 							   "boostedTasks can't be empty if boostedTaskExtraScorePercentage has been set");
-			DoFieldAssert(m_boostedTaskExtraProbabilityPercentage == 0 || m_boostedTasks.Size() != 0, "boostedTasks",
+			DoFieldAssert(i_boostedTaskExtraProbabilityPercentage == 0 || m_boostedTasks.Size() != 0, "boostedTasks",
 							   "boostedTasks can't be empty if boostedTaskExtraProbabilityPercentage has been set");
 
 			for (int i = 0; i < m_boostedTasks.Size(); i++)
@@ -207,17 +207,17 @@ namespace Supercell.Magic.Logic.Calendar
 				LogicJSONHelper.AddDataToArray(boostedTaskArray, m_boostedTasks[i]);
 			}
 
-			jsonObject.Put("pointsPerPlayer", new LogicJSONNumber(m_pointsPerPlayer));
-			jsonObject.Put("maxVisibleTasks", new LogicJSONNumber(m_maxVisibleTasks));
-			jsonObject.Put("personalRewardPoints", new LogicJSONNumber(m_personalRewardPoints));
+			jsonObject.Put("pointsPerPlayer", new LogicJSONNumber(i_pointsPerPlayer));
+			jsonObject.Put("maxVisibleTasks", new LogicJSONNumber(i_maxVisibleTasks));
+			jsonObject.Put("personalRewardPoints", new LogicJSONNumber(i_personalRewardPoints));
 			jsonObject.Put("thresholds", thresholdArray);
 			jsonObject.Put("overriddenTaskProbabilities", LogicCalendarEventAllianceGames.SaveTaskValues(m_overriddenTaskProbabilities, "probability"));
 			jsonObject.Put("overriddenTaskScores", LogicCalendarEventAllianceGames.SaveTaskValues(m_overriddenTaskScores, "score"));
 			jsonObject.Put("boostedTasks", boostedTaskArray);
-			jsonObject.Put("boostedTaskExtraScorePercentage", new LogicJSONNumber(m_boostedTaskExtraScorePercentage));
-			jsonObject.Put("boostedTaskExtraProbabilityPercentage", new LogicJSONNumber(m_boostedTaskExtraProbabilityPercentage));
-			jsonObject.Put("adjustBoostedTaskProbabilitiesAutomatically", new LogicJSONBoolean(m_adjustBoostedTaskProbabilitiesAutomatically));
-			jsonObject.Put("bannerTitleTid", new LogicJSONString(m_bannerTitleTid));
+			jsonObject.Put("boostedTaskExtraScorePercentage", new LogicJSONNumber(i_boostedTaskExtraScorePercentage));
+			jsonObject.Put("boostedTaskExtraProbabilityPercentage", new LogicJSONNumber(i_boostedTaskExtraProbabilityPercentage));
+			jsonObject.Put("adjustBoostedTaskProbabilitiesAutomatically", new LogicJSONBoolean(b_adjustBoostedTaskProbabilitiesAutomatically));
+			jsonObject.Put("bannerTitleTid", new LogicJSONString(s_bannerTitleTid));
 			LogicCalendarEvent.SaveFile(jsonObject, "bannerImage", m_bannerImage);
 
 			return jsonObject;
@@ -274,12 +274,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetPointsPerPlayer()
 		{
-			return m_pointsPerPlayer;
+			return i_pointsPerPlayer;
 		}
 
 		public int GetPersonalRewardPoints()
 		{
-			return m_personalRewardPoints;
+			return i_personalRewardPoints;
 		}
 
 		public int GetNumRewardThresholds()

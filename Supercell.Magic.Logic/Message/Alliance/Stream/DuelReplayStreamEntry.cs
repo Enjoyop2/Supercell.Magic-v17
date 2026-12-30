@@ -8,42 +8,42 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class DuelReplayStreamEntry : StreamEntry
 	{
-		private int m_stars;
-		private int m_destructionPercentage;
-		private int m_starsEnemy;
-		private int m_destructionPercentageEnemy;
-		private int m_timeLeftSecs;
-		private int m_timeLeftSecsEnemy;
-		private int m_value136;
-		private string m_enemyName;
-		private string m_playerAllianceName;
-		private int m_playerAllianceBadge;
-		private int m_playerAllianceExpLevel;
-		private string m_enemyAllianceName;
-		private int m_enemyAllianceBadge;
-		private int m_value280;
+		private int i_stars;
+		private int i_destructionPercentage;
+		private int i_starsEnemy;
+		private int i_destructionPercentageEnemy;
+		private int i_timeLeftSecs;
+		private int i_timeLeftSecsEnemy;
+		private int i_value136;
+		private string s_enemyName;
+		private string s_playerAllianceName;
+		private int i_playerAllianceBadge;
+		private int i_playerAllianceExpLevel;
+		private string s_enemyAllianceName;
+		private int i_enemyAllianceBadge;
+		private int i_value280;
 		private LogicLong m_value284;
 		private LogicLong m_replayId;
-		private int m_replayShardId;
-		private int m_majorVersion;
-		private int m_minorVersion;
-		private int m_contentVersion;
+		private int i_replayShardId;
+		private int i_majorVersion;
+		private int i_minorVersion;
+		private int i_contentVersion;
 		private LogicLong m_replayIdEnemy;
-		private int m_replayShardIdEnemy;
-		private int m_majorVersionEnemy;
-		private int m_minorVersionEnemy;
-		private int m_contentVersionEnemy;
+		private int i_replayShardIdEnemy;
+		private int i_majorVersionEnemy;
+		private int i_minorVersionEnemy;
+		private int i_contentVersionEnemy;
 		private LogicLong m_homeIdEnemy;
 		private LogicLong m_avatarIdEnemy;
 
 		public DuelReplayStreamEntry()
 		{
-			m_value136 = -1;
-			m_enemyName = string.Empty;
-			m_playerAllianceName = string.Empty;
-			m_playerAllianceExpLevel = -1;
-			m_enemyAllianceName = string.Empty;
-			m_value280 = -1;
+			i_value136 = -1;
+			s_enemyName = string.Empty;
+			s_playerAllianceName = string.Empty;
+			i_playerAllianceExpLevel = -1;
+			s_enemyAllianceName = string.Empty;
+			i_value280 = -1;
 			m_value284 = new LogicLong();
 		}
 
@@ -51,46 +51,46 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Decode(stream);
 
-			m_stars = stream.ReadInt();
-			m_destructionPercentage = stream.ReadInt();
-			m_starsEnemy = stream.ReadInt();
-			m_destructionPercentageEnemy = stream.ReadInt();
-			m_timeLeftSecs = stream.ReadInt();
-			m_timeLeftSecsEnemy = stream.ReadInt();
-			m_value136 = stream.ReadInt();
-			m_enemyName = stream.ReadStringReference(900000);
+			i_stars = stream.ReadInt();
+			i_destructionPercentage = stream.ReadInt();
+			i_starsEnemy = stream.ReadInt();
+			i_destructionPercentageEnemy = stream.ReadInt();
+			i_timeLeftSecs = stream.ReadInt();
+			i_timeLeftSecsEnemy = stream.ReadInt();
+			i_value136 = stream.ReadInt();
+			s_enemyName = stream.ReadStringReference(900000);
 
 			if (stream.ReadBoolean())
 			{
-				m_playerAllianceName = stream.ReadStringReference(900000);
-				m_playerAllianceBadge = stream.ReadInt();
-				m_playerAllianceExpLevel = stream.ReadInt();
+				s_playerAllianceName = stream.ReadStringReference(900000);
+				i_playerAllianceBadge = stream.ReadInt();
+				i_playerAllianceExpLevel = stream.ReadInt();
 			}
 
 			if (stream.ReadBoolean())
 			{
-				m_enemyAllianceName = stream.ReadStringReference(900000);
-				m_enemyAllianceBadge = stream.ReadInt();
-				m_value280 = stream.ReadInt();
+				s_enemyAllianceName = stream.ReadStringReference(900000);
+				i_enemyAllianceBadge = stream.ReadInt();
+				i_value280 = stream.ReadInt();
 				m_value284 = stream.ReadLong();
 			}
 
 			if (stream.ReadBoolean())
 			{
 				m_replayId = stream.ReadLong();
-				m_replayShardId = stream.ReadInt();
-				m_majorVersion = stream.ReadInt();
-				m_minorVersion = stream.ReadInt();
-				m_contentVersion = stream.ReadInt();
+				i_replayShardId = stream.ReadInt();
+				i_majorVersion = stream.ReadInt();
+				i_minorVersion = stream.ReadInt();
+				i_contentVersion = stream.ReadInt();
 			}
 
 			if (stream.ReadBoolean())
 			{
 				m_replayIdEnemy = stream.ReadLong();
-				m_replayShardIdEnemy = stream.ReadInt();
-				m_majorVersionEnemy = stream.ReadInt();
-				m_minorVersionEnemy = stream.ReadInt();
-				m_contentVersionEnemy = stream.ReadInt();
+				i_replayShardIdEnemy = stream.ReadInt();
+				i_majorVersionEnemy = stream.ReadInt();
+				i_minorVersionEnemy = stream.ReadInt();
+				i_contentVersionEnemy = stream.ReadInt();
 
 				if (stream.ReadBoolean())
 				{
@@ -108,33 +108,33 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_stars);
-			encoder.WriteInt(m_destructionPercentage);
-			encoder.WriteInt(m_starsEnemy);
-			encoder.WriteInt(m_destructionPercentageEnemy);
-			encoder.WriteInt(m_timeLeftSecs);
-			encoder.WriteInt(m_timeLeftSecsEnemy);
-			encoder.WriteInt(m_value136);
-			encoder.WriteStringReference(m_enemyName);
+			encoder.WriteInt(i_stars);
+			encoder.WriteInt(i_destructionPercentage);
+			encoder.WriteInt(i_starsEnemy);
+			encoder.WriteInt(i_destructionPercentageEnemy);
+			encoder.WriteInt(i_timeLeftSecs);
+			encoder.WriteInt(i_timeLeftSecsEnemy);
+			encoder.WriteInt(i_value136);
+			encoder.WriteStringReference(s_enemyName);
 
-			if (m_playerAllianceName.Length != 0)
+			if (s_playerAllianceName.Length != 0)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteStringReference(m_playerAllianceName);
-				encoder.WriteInt(m_playerAllianceBadge);
-				encoder.WriteInt(m_playerAllianceExpLevel);
+				encoder.WriteStringReference(s_playerAllianceName);
+				encoder.WriteInt(i_playerAllianceBadge);
+				encoder.WriteInt(i_playerAllianceExpLevel);
 			}
 			else
 			{
 				encoder.WriteBoolean(false);
 			}
 
-			if (m_enemyAllianceName.Length != 0)
+			if (s_enemyAllianceName.Length != 0)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteStringReference(m_enemyAllianceName);
-				encoder.WriteInt(m_enemyAllianceBadge);
-				encoder.WriteInt(m_value280);
+				encoder.WriteStringReference(s_enemyAllianceName);
+				encoder.WriteInt(i_enemyAllianceBadge);
+				encoder.WriteInt(i_value280);
 				encoder.WriteLong(m_value284);
 			}
 			else
@@ -146,10 +146,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_replayId);
-				encoder.WriteInt(m_replayShardId);
-				encoder.WriteInt(m_majorVersion);
-				encoder.WriteInt(m_minorVersion);
-				encoder.WriteInt(m_contentVersion);
+				encoder.WriteInt(i_replayShardId);
+				encoder.WriteInt(i_majorVersion);
+				encoder.WriteInt(i_minorVersion);
+				encoder.WriteInt(i_contentVersion);
 			}
 			else
 			{
@@ -160,10 +160,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_replayIdEnemy);
-				encoder.WriteInt(m_replayShardIdEnemy);
-				encoder.WriteInt(m_majorVersionEnemy);
-				encoder.WriteInt(m_minorVersionEnemy);
-				encoder.WriteInt(m_contentVersionEnemy);
+				encoder.WriteInt(i_replayShardIdEnemy);
+				encoder.WriteInt(i_majorVersionEnemy);
+				encoder.WriteInt(i_minorVersionEnemy);
+				encoder.WriteInt(i_contentVersionEnemy);
 
 				if (m_homeIdEnemy != null)
 				{
@@ -195,173 +195,173 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_stars = 0;
-			m_destructionPercentage = 0;
-			m_starsEnemy = 0;
-			m_destructionPercentageEnemy = 0;
-			m_timeLeftSecs = 0;
-			m_timeLeftSecsEnemy = 0;
-			m_value136 = -1;
-			m_enemyName = string.Empty;
-			m_playerAllianceName = string.Empty;
-			m_playerAllianceBadge = 0;
-			m_playerAllianceExpLevel = -1;
-			m_enemyAllianceName = string.Empty;
-			m_enemyAllianceBadge = 0;
-			m_value280 = -1;
+			i_stars = 0;
+			i_destructionPercentage = 0;
+			i_starsEnemy = 0;
+			i_destructionPercentageEnemy = 0;
+			i_timeLeftSecs = 0;
+			i_timeLeftSecsEnemy = 0;
+			i_value136 = -1;
+			s_enemyName = string.Empty;
+			s_playerAllianceName = string.Empty;
+			i_playerAllianceBadge = 0;
+			i_playerAllianceExpLevel = -1;
+			s_enemyAllianceName = string.Empty;
+			i_enemyAllianceBadge = 0;
+			i_value280 = -1;
 			m_value284 = new LogicLong();
 			m_replayId = null;
-			m_replayShardId = 0;
-			m_majorVersion = 0;
-			m_minorVersion = 0;
-			m_contentVersion = 0;
+			i_replayShardId = 0;
+			i_majorVersion = 0;
+			i_minorVersion = 0;
+			i_contentVersion = 0;
 			m_replayIdEnemy = null;
-			m_replayShardIdEnemy = 0;
-			m_majorVersionEnemy = 0;
-			m_minorVersionEnemy = 0;
-			m_contentVersionEnemy = 0;
+			i_replayShardIdEnemy = 0;
+			i_majorVersionEnemy = 0;
+			i_minorVersionEnemy = 0;
+			i_contentVersionEnemy = 0;
 			m_homeIdEnemy = null;
 			m_avatarIdEnemy = null;
 		}
 
 		public int GetStars()
 		{
-			return m_stars;
+			return i_stars;
 		}
 
 		public void SetStars(int value)
 		{
-			m_stars = value;
+			i_stars = value;
 		}
 
 		public int GetDestructionPercentage()
 		{
-			return m_destructionPercentage;
+			return i_destructionPercentage;
 		}
 
 		public void SetDestructionPercentage(int value)
 		{
-			m_destructionPercentage = value;
+			i_destructionPercentage = value;
 		}
 
 		public int GetStarsEnemy()
 		{
-			return m_starsEnemy;
+			return i_starsEnemy;
 		}
 
 		public void SetStarsEnemy(int value)
 		{
-			m_starsEnemy = value;
+			i_starsEnemy = value;
 		}
 
 		public int GetDestructionPercentageEnemy()
 		{
-			return m_destructionPercentageEnemy;
+			return i_destructionPercentageEnemy;
 		}
 
 		public void SetDestructionPercentageEnemy(int value)
 		{
-			m_destructionPercentageEnemy = value;
+			i_destructionPercentageEnemy = value;
 		}
 
 		public int GetTimeLeftSecs()
 		{
-			return m_timeLeftSecs;
+			return i_timeLeftSecs;
 		}
 
 		public void SetTimeLeftSecs(int value)
 		{
-			m_timeLeftSecs = value;
+			i_timeLeftSecs = value;
 		}
 
 		public int GetTimeLeftSecsEnemy()
 		{
-			return m_timeLeftSecsEnemy;
+			return i_timeLeftSecsEnemy;
 		}
 
 		public void SetTimeLeftSecsEnemy(int value)
 		{
-			m_timeLeftSecsEnemy = value;
+			i_timeLeftSecsEnemy = value;
 		}
 
 		public int GetValue136()
 		{
-			return m_value136;
+			return i_value136;
 		}
 
 		public void SetValue136(int value)
 		{
-			m_value136 = value;
+			i_value136 = value;
 		}
 
 		public string GetEnemyName()
 		{
-			return m_enemyName;
+			return s_enemyName;
 		}
 
 		public void SetEnemyName(string value)
 		{
-			m_enemyName = value;
+			s_enemyName = value;
 		}
 
 		public string GetPlayerAllianceName()
 		{
-			return m_playerAllianceName;
+			return s_playerAllianceName;
 		}
 
 		public void SetPlayerAllianceName(string value)
 		{
-			m_playerAllianceName = value;
+			s_playerAllianceName = value;
 		}
 
 		public int GetPlayerAllianceBadge()
 		{
-			return m_playerAllianceBadge;
+			return i_playerAllianceBadge;
 		}
 
 		public void SetPlayerAllianceBadge(int value)
 		{
-			m_playerAllianceBadge = value;
+			i_playerAllianceBadge = value;
 		}
 
 		public int GetPlayerAllianceExpLevel()
 		{
-			return m_playerAllianceExpLevel;
+			return i_playerAllianceExpLevel;
 		}
 
 		public void SetPlayerAllianceExpLevel(int value)
 		{
-			m_playerAllianceExpLevel = value;
+			i_playerAllianceExpLevel = value;
 		}
 
 		public string GetEnemyAllianceName()
 		{
-			return m_enemyAllianceName;
+			return s_enemyAllianceName;
 		}
 
 		public void SetEnemyAllianceName(string value)
 		{
-			m_enemyAllianceName = value;
+			s_enemyAllianceName = value;
 		}
 
 		public int GetEnemyAllianceBadge()
 		{
-			return m_enemyAllianceBadge;
+			return i_enemyAllianceBadge;
 		}
 
 		public void SetEnemyAllianceBadge(int value)
 		{
-			m_enemyAllianceBadge = value;
+			i_enemyAllianceBadge = value;
 		}
 
 		public int GetValue280()
 		{
-			return m_value280;
+			return i_value280;
 		}
 
 		public void SetValue280(int value)
 		{
-			m_value280 = value;
+			i_value280 = value;
 		}
 
 		public LogicLong GetValue284()
@@ -386,42 +386,42 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public int GetReplayShardId()
 		{
-			return m_replayShardId;
+			return i_replayShardId;
 		}
 
 		public void SetReplayShardId(int value)
 		{
-			m_replayShardId = value;
+			i_replayShardId = value;
 		}
 
 		public int GetMajorVersion()
 		{
-			return m_majorVersion;
+			return i_majorVersion;
 		}
 
 		public void SetMajorVersion(int value)
 		{
-			m_majorVersion = value;
+			i_majorVersion = value;
 		}
 
 		public int GetMinorVersion()
 		{
-			return m_minorVersion;
+			return i_minorVersion;
 		}
 
 		public void SetMinorVersion(int value)
 		{
-			m_minorVersion = value;
+			i_minorVersion = value;
 		}
 
 		public int GetContentVersion()
 		{
-			return m_contentVersion;
+			return i_contentVersion;
 		}
 
 		public void SetContentVersion(int value)
 		{
-			m_contentVersion = value;
+			i_contentVersion = value;
 		}
 
 		public LogicLong GetReplayIdEnemy()
@@ -436,42 +436,42 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public int GetReplayShardIdEnemy()
 		{
-			return m_replayShardIdEnemy;
+			return i_replayShardIdEnemy;
 		}
 
 		public void SetReplayShardIdEnemy(int value)
 		{
-			m_replayShardIdEnemy = value;
+			i_replayShardIdEnemy = value;
 		}
 
 		public int GetMajorVersionEnemy()
 		{
-			return m_majorVersionEnemy;
+			return i_majorVersionEnemy;
 		}
 
 		public void SetMajorVersionEnemy(int value)
 		{
-			m_majorVersionEnemy = value;
+			i_majorVersionEnemy = value;
 		}
 
 		public int GetMinorVersionEnemy()
 		{
-			return m_minorVersionEnemy;
+			return i_minorVersionEnemy;
 		}
 
 		public void SetMinorVersionEnemy(int value)
 		{
-			m_minorVersionEnemy = value;
+			i_minorVersionEnemy = value;
 		}
 
 		public int GetContentVersionEnemy()
 		{
-			return m_contentVersionEnemy;
+			return i_contentVersionEnemy;
 		}
 
 		public void SetContentVersionEnemy(int value)
 		{
-			m_contentVersionEnemy = value;
+			i_contentVersionEnemy = value;
 		}
 
 		public LogicLong GetHomeIdEnemy()
@@ -515,22 +515,22 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			base.Load(baseObject);
 
-			m_stars = jsonObject.GetJSONNumber("attacker_stars").GetIntValue();
-			m_destructionPercentage = jsonObject.GetJSONNumber("attacker_destruction_percentage").GetIntValue();
-			m_starsEnemy = jsonObject.GetJSONNumber("opponent_stars").GetIntValue();
-			m_destructionPercentageEnemy = jsonObject.GetJSONNumber("opponent_destruction_percentage").GetIntValue();
-			m_enemyName = jsonObject.GetJSONString("opponent_name").GetStringValue();
-			m_timeLeftSecs = LogicJSONHelper.GetInt(jsonObject, "attacker_time_left_secs", 0, false);
-			m_timeLeftSecsEnemy = LogicJSONHelper.GetInt(jsonObject, "opponent_time_left_secs", 0, false);
-			m_value136 = LogicJSONHelper.GetInt(jsonObject, "value136", -1, false);
+			i_stars = jsonObject.GetJSONNumber("attacker_stars").GetIntValue();
+			i_destructionPercentage = jsonObject.GetJSONNumber("attacker_destruction_percentage").GetIntValue();
+			i_starsEnemy = jsonObject.GetJSONNumber("opponent_stars").GetIntValue();
+			i_destructionPercentageEnemy = jsonObject.GetJSONNumber("opponent_destruction_percentage").GetIntValue();
+			s_enemyName = jsonObject.GetJSONString("opponent_name").GetStringValue();
+			i_timeLeftSecs = LogicJSONHelper.GetInt(jsonObject, "attacker_time_left_secs", 0, false);
+			i_timeLeftSecsEnemy = LogicJSONHelper.GetInt(jsonObject, "opponent_time_left_secs", 0, false);
+			i_value136 = LogicJSONHelper.GetInt(jsonObject, "value136", -1, false);
 
 			LogicJSONObject attackerAllianceObject = jsonObject.GetJSONObject("attacker_alliance");
 
 			if (attackerAllianceObject != null)
 			{
-				m_playerAllianceName = attackerAllianceObject.GetJSONString("name").GetStringValue();
-				m_playerAllianceExpLevel = attackerAllianceObject.GetJSONNumber("level").GetIntValue();
-				m_playerAllianceBadge = attackerAllianceObject.GetJSONNumber("badge_id").GetIntValue();
+				s_playerAllianceName = attackerAllianceObject.GetJSONString("name").GetStringValue();
+				i_playerAllianceExpLevel = attackerAllianceObject.GetJSONNumber("level").GetIntValue();
+				i_playerAllianceBadge = attackerAllianceObject.GetJSONNumber("badge_id").GetIntValue();
 			}
 
 			LogicJSONObject opponentAllianceObject = jsonObject.GetJSONObject("opponent_alliance");
@@ -538,9 +538,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			if (opponentAllianceObject != null)
 			{
 				m_value284 = new LogicLong(opponentAllianceObject.GetJSONNumber("id_hi").GetIntValue(), opponentAllianceObject.GetJSONNumber("id_lo").GetIntValue());
-				m_enemyAllianceName = opponentAllianceObject.GetJSONString("name").GetStringValue();
-				m_value280 = opponentAllianceObject.GetJSONNumber("level").GetIntValue();
-				m_enemyAllianceBadge = opponentAllianceObject.GetJSONNumber("badge_id").GetIntValue();
+				s_enemyAllianceName = opponentAllianceObject.GetJSONString("name").GetStringValue();
+				i_value280 = opponentAllianceObject.GetJSONNumber("level").GetIntValue();
+				i_enemyAllianceBadge = opponentAllianceObject.GetJSONNumber("badge_id").GetIntValue();
 			}
 
 			LogicJSONNumber attackerReplayIdHighNumber = jsonObject.GetJSONNumber("attacker_replay_id_hi");
@@ -548,10 +548,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			if (attackerReplayIdHighNumber != null)
 			{
 				m_replayId = new LogicLong(attackerReplayIdHighNumber.GetIntValue(), jsonObject.GetJSONNumber("attacker_replay_id_lo").GetIntValue());
-				m_replayShardId = jsonObject.GetJSONNumber("attacker_replay_shard_id").GetIntValue();
-				m_majorVersion = jsonObject.GetJSONNumber("attacker_replay_major_v").GetIntValue();
-				m_minorVersion = jsonObject.GetJSONNumber("attacker_replay_build_v").GetIntValue();
-				m_contentVersion = jsonObject.GetJSONNumber("attacker_replay_content_v").GetIntValue();
+				i_replayShardId = jsonObject.GetJSONNumber("attacker_replay_shard_id").GetIntValue();
+				i_majorVersion = jsonObject.GetJSONNumber("attacker_replay_major_v").GetIntValue();
+				i_minorVersion = jsonObject.GetJSONNumber("attacker_replay_build_v").GetIntValue();
+				i_contentVersion = jsonObject.GetJSONNumber("attacker_replay_content_v").GetIntValue();
 			}
 
 			LogicJSONNumber opponentReplayIdHighNumber = jsonObject.GetJSONNumber("opponent_replay_id_hi");
@@ -559,10 +559,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			if (opponentReplayIdHighNumber != null)
 			{
 				m_replayIdEnemy = new LogicLong(opponentReplayIdHighNumber.GetIntValue(), jsonObject.GetJSONNumber("opponent_replay_id_lo").GetIntValue());
-				m_replayShardIdEnemy = jsonObject.GetJSONNumber("opponent_replay_shard_id").GetIntValue();
-				m_majorVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_major_v").GetIntValue();
-				m_minorVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_build_v").GetIntValue();
-				m_contentVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_content_v").GetIntValue();
+				i_replayShardIdEnemy = jsonObject.GetJSONNumber("opponent_replay_shard_id").GetIntValue();
+				i_majorVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_major_v").GetIntValue();
+				i_minorVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_build_v").GetIntValue();
+				i_contentVersionEnemy = jsonObject.GetJSONNumber("opponent_replay_content_v").GetIntValue();
 
 				LogicJSONNumber opponentHomeIdHighNumber = jsonObject.GetJSONNumber("opponent_home_id_high");
 
@@ -587,22 +587,22 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("attacker_stars", new LogicJSONNumber(m_stars));
-			jsonObject.Put("attacker_destruction_percentage", new LogicJSONNumber(m_destructionPercentage));
-			jsonObject.Put("opponent_stars", new LogicJSONNumber(m_starsEnemy));
-			jsonObject.Put("opponent_destruction_percentage", new LogicJSONNumber(m_destructionPercentageEnemy));
-			jsonObject.Put("opponent_name", new LogicJSONString(m_enemyName));
-			jsonObject.Put("attacker_time_left_secs", new LogicJSONNumber(m_timeLeftSecs));
-			jsonObject.Put("opponent_time_left_secs", new LogicJSONNumber(m_timeLeftSecsEnemy));
-			jsonObject.Put("value136", new LogicJSONNumber(m_value136));
+			jsonObject.Put("attacker_stars", new LogicJSONNumber(i_stars));
+			jsonObject.Put("attacker_destruction_percentage", new LogicJSONNumber(i_destructionPercentage));
+			jsonObject.Put("opponent_stars", new LogicJSONNumber(i_starsEnemy));
+			jsonObject.Put("opponent_destruction_percentage", new LogicJSONNumber(i_destructionPercentageEnemy));
+			jsonObject.Put("opponent_name", new LogicJSONString(s_enemyName));
+			jsonObject.Put("attacker_time_left_secs", new LogicJSONNumber(i_timeLeftSecs));
+			jsonObject.Put("opponent_time_left_secs", new LogicJSONNumber(i_timeLeftSecsEnemy));
+			jsonObject.Put("value136", new LogicJSONNumber(i_value136));
 
-			if (m_playerAllianceName != null)
+			if (s_playerAllianceName != null)
 			{
 				LogicJSONObject obj = new LogicJSONObject(3);
 
-				obj.Put("name", new LogicJSONString(m_playerAllianceName));
-				obj.Put("level", new LogicJSONNumber(m_playerAllianceExpLevel));
-				obj.Put("badge_id", new LogicJSONNumber(m_playerAllianceBadge));
+				obj.Put("name", new LogicJSONString(s_playerAllianceName));
+				obj.Put("level", new LogicJSONNumber(i_playerAllianceExpLevel));
+				obj.Put("badge_id", new LogicJSONNumber(i_playerAllianceBadge));
 
 				jsonObject.Put("attacker_alliance", obj);
 			}
@@ -613,9 +613,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 				obj.Put("id_hi", new LogicJSONNumber(m_value284.GetHigherInt()));
 				obj.Put("id_lo", new LogicJSONNumber(m_value284.GetLowerInt()));
-				obj.Put("name", new LogicJSONString(m_enemyAllianceName));
-				obj.Put("level", new LogicJSONNumber(m_value280));
-				obj.Put("badge_id", new LogicJSONNumber(m_enemyAllianceBadge));
+				obj.Put("name", new LogicJSONString(s_enemyAllianceName));
+				obj.Put("level", new LogicJSONNumber(i_value280));
+				obj.Put("badge_id", new LogicJSONNumber(i_enemyAllianceBadge));
 
 				jsonObject.Put("opponent_alliance", obj);
 			}
@@ -624,20 +624,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				jsonObject.Put("attacker_replay_id_hi", new LogicJSONNumber(m_replayId.GetHigherInt()));
 				jsonObject.Put("attacker_replay_id_lo", new LogicJSONNumber(m_replayId.GetLowerInt()));
-				jsonObject.Put("attacker_replay_shard_id", new LogicJSONNumber(m_replayShardId));
-				jsonObject.Put("attacker_replay_major_v", new LogicJSONNumber(m_majorVersion));
-				jsonObject.Put("attacker_replay_build_v", new LogicJSONNumber(m_minorVersion));
-				jsonObject.Put("attacker_replay_content_v", new LogicJSONNumber(m_contentVersion));
+				jsonObject.Put("attacker_replay_shard_id", new LogicJSONNumber(i_replayShardId));
+				jsonObject.Put("attacker_replay_major_v", new LogicJSONNumber(i_majorVersion));
+				jsonObject.Put("attacker_replay_build_v", new LogicJSONNumber(i_minorVersion));
+				jsonObject.Put("attacker_replay_content_v", new LogicJSONNumber(i_contentVersion));
 			}
 
 			if (m_replayIdEnemy != null)
 			{
 				jsonObject.Put("opponent_replay_id_hi", new LogicJSONNumber(m_replayIdEnemy.GetHigherInt()));
 				jsonObject.Put("opponent_replay_id_lo", new LogicJSONNumber(m_replayIdEnemy.GetLowerInt()));
-				jsonObject.Put("opponent_replay_shard_id", new LogicJSONNumber(m_replayShardIdEnemy));
-				jsonObject.Put("opponent_replay_major_v", new LogicJSONNumber(m_majorVersionEnemy));
-				jsonObject.Put("opponent_replay_build_v", new LogicJSONNumber(m_minorVersionEnemy));
-				jsonObject.Put("opponent_replay_content_v", new LogicJSONNumber(m_contentVersionEnemy));
+				jsonObject.Put("opponent_replay_shard_id", new LogicJSONNumber(i_replayShardIdEnemy));
+				jsonObject.Put("opponent_replay_major_v", new LogicJSONNumber(i_majorVersionEnemy));
+				jsonObject.Put("opponent_replay_build_v", new LogicJSONNumber(i_minorVersionEnemy));
+				jsonObject.Put("opponent_replay_content_v", new LogicJSONNumber(i_contentVersionEnemy));
 
 				if (m_homeIdEnemy != null)
 				{

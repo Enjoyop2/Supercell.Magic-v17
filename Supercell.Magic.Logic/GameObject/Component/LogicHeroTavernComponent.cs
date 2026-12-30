@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private readonly LogicArrayList<LogicHeroData> m_attackingHeroes;
 		private readonly LogicHeroTickDataHelper m_tickDataHelper;
 
-		private int m_numHeroSlots;
+		private int i_numHeroSlots;
 
 		public LogicHeroTavernComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -93,7 +93,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				LoadHeroUpgrade(jsonObject.GetJSONObject("hero_upg" + i), m_heroes.Size() - 1);
 			}
 
-			m_numHeroSlots = LogicJSONHelper.GetInt(jsonObject, "m_numHeroSlots", 0);
+			i_numHeroSlots = LogicJSONHelper.GetInt(jsonObject, "m_numHeroSlots", 0);
 
 			int attackingHeroCount = LogicJSONHelper.GetInt(jsonObject, "numAttackingHeroes", 0);
 
@@ -194,7 +194,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				LogicHeroTavernComponent.SaveNumber(jsonObject, "heroLevel" + i, "hero_level", m_targetLevels[i]);
 			}
 
-			jsonObject.Put("m_numHeroSlots", new LogicJSONNumber(m_numHeroSlots));
+			jsonObject.Put("m_numHeroSlots", new LogicJSONNumber(i_numHeroSlots));
 			jsonObject.Put("numAttackingHeroes", new LogicJSONNumber(m_attackingHeroes.Size()));
 
 			for (int i = 0; i < m_attackingHeroes.Size(); i++)
@@ -233,7 +233,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetNumHeroSlots()
 		{
-			return m_numHeroSlots;
+			return i_numHeroSlots;
 		}
 
 		public bool IsMissingPlacedFlags()
@@ -318,7 +318,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			return m_numHeroSlots != LogicDataTables.GetGlobals().GetHeroSlotCount(((LogicBuilding)m_parent).GetUpgradeLevel());
+			return i_numHeroSlots != LogicDataTables.GetGlobals().GetHeroSlotCount(((LogicBuilding)m_parent).GetUpgradeLevel());
 		}
 
 		private bool ShouldHeroBeUnlocked(LogicHeroData hero)
@@ -371,9 +371,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				LogicGamePlayUtil.FinishHeroUpgrade(building, m_workerTargets[index], hero, level);
 			}
 
-			m_numHeroSlots = LogicDataTables.GetGlobals().GetHeroSlotCount(hallLevel);
+			i_numHeroSlots = LogicDataTables.GetGlobals().GetHeroSlotCount(hallLevel);
 
-			for (int i = m_attackingHeroes.Size(); i < m_numHeroSlots; i++)
+			for (int i = m_attackingHeroes.Size(); i < i_numHeroSlots; i++)
 			{
 				LogicHeroData bestHero = null;
 
@@ -394,7 +394,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					LogicArmyLoadout loadout = building.GetLevel().GetActiveArmyLoadout();
 
-					if (building.GetLevel().GetLiveGlobalManager().IsArmyLoadoutsEnabled() && loadout.GetSlotsCount(LogicArmySlotType.HERO) < m_numHeroSlots)
+					if (building.GetLevel().GetLiveGlobalManager().IsArmyLoadoutsEnabled() && loadout.GetSlotsCount(LogicArmySlotType.HERO) < i_numHeroSlots)
 					{
 						LogicArrayList<LogicData> items = new LogicArrayList<LogicData>();
 						homeOwnerAvatar.AddEquippedCharacterItems(bestHero, items);
@@ -430,9 +430,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			m_attackingHeroes.Clear();
 			homeOwnerAvatar.RefreshHeroLineUpFromTavern();
-			m_numHeroSlots = LogicDataTables.GetGlobals().GetHeroSlotCount(((LogicBuilding)m_parent).GetUpgradeLevel());
+			i_numHeroSlots = LogicDataTables.GetGlobals().GetHeroSlotCount(((LogicBuilding)m_parent).GetUpgradeLevel());
 
-			for (int i = 0; i < m_numHeroSlots; i++)
+			for (int i = 0; i < i_numHeroSlots; i++)
 			{
 				LogicHeroData firstHero = null;
 
@@ -478,13 +478,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (m_numHeroSlots <= 0)
+			if (i_numHeroSlots <= 0)
 			{
 				Debugger.Error("Trying to set offensive hero when no slots unlocked!");
 				return;
 			}
 
-			if (index != -1 && (uint)index >= (uint)m_numHeroSlots)
+			if (index != -1 && (uint)index >= (uint)i_numHeroSlots)
 			{
 				Debugger.Warning("Trying to set offensive hero with an out of bound index of " + index);
 				return;
@@ -498,7 +498,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (index == -1 || m_attackingHeroes.Size() <= index)
 			{
-				if (m_attackingHeroes.Size() >= m_numHeroSlots)
+				if (m_attackingHeroes.Size() >= i_numHeroSlots)
 				{
 					Debugger.Warning("Trying to set offensive hero at free space index, but there are no slots available!");
 					return;
@@ -517,7 +517,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			homeOwnerAvatar.RefreshHeroLineUpFromTavern();
 			m_parent.GetLevel().GetGameListener().OnHeroSelectionChanged(hero, index);
 
-			if (activeArmyLoadout.GetSlotsCount(LogicArmySlotType.HERO) < m_numHeroSlots)
+			if (activeArmyLoadout.GetSlotsCount(LogicArmySlotType.HERO) < i_numHeroSlots)
 			{
 				LogicArrayList<LogicData> items = new LogicArrayList<LogicData>();
 
@@ -545,13 +545,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (m_numHeroSlots <= 0)
+			if (i_numHeroSlots <= 0)
 			{
 				Debugger.Error("Trying to set offensive hero when no slots unlocked!");
 				return;
 			}
 
-			if (heroes.Size() > m_numHeroSlots)
+			if (heroes.Size() > i_numHeroSlots)
 			{
 				Debugger.Warning("Trying to set offensive hero with an out of bound index of " + heroes.Size());
 				return;

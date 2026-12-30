@@ -14,18 +14,18 @@ namespace Supercell.Magic.Logic.Util
 	{
 		public const int SAVED_PATHS = 30;
 
-		private bool m_costStrategyMode;
-		private bool m_lineOfSightClear;
-		private bool m_value18; // the line of sight starts and ends at the exact positions, not at the sub tiles
+		private bool b_costStrategyMode;
+		private bool b_lineOfSightClear;
+		private bool b_value18; // the line of sight starts and ends at the exact positions, not at the sub tiles
 
 		private readonly int m_mapWidth;
 		private readonly int m_mapHeight;
-		private int m_costStrategy;
-		private int m_pathLength;
-		private int m_pathStartX;
-		private int m_pathStartY;
-		private int m_heapLength;
-		private int m_savingPathIndex;
+		private int i_costStrategy;
+		private int i_pathLength;
+		private int i_pathStartX;
+		private int i_pathStartY;
+		private int i_heapLength;
+		private int i_savingPathIndex;
 
 		private readonly int[] m_pathState;
 		private readonly int[] m_parentBuffer;
@@ -40,8 +40,8 @@ namespace Supercell.Magic.Logic.Util
 		public LogicPathFinder(LogicTileMap tileMap)
 		{
 			m_tileMap = tileMap;
-			m_pathStartX = -1;
-			m_pathStartY = -1;
+			i_pathStartX = -1;
+			i_pathStartY = -1;
 
 			if (tileMap != null)
 			{
@@ -100,14 +100,14 @@ namespace Supercell.Magic.Logic.Util
 
 			if (savedPath != null)
 			{
-				m_pathLength = savedPath.GetLength();
+				i_pathLength = savedPath.GetLength();
 				savedPath.ExtractPath(m_pathBuffer);
 				return;
 			}
 
-			m_pathStartX = endTile % m_mapWidth;
-			m_pathStartY = endTile / m_mapWidth;
-			m_heapLength = 0;
+			i_pathStartX = endTile % m_mapWidth;
+			i_pathStartY = endTile / m_mapWidth;
+			i_heapLength = 0;
 
 			int mapSize = 4 * m_mapHeight * m_mapWidth;
 
@@ -123,26 +123,26 @@ namespace Supercell.Magic.Logic.Util
 				}
 			}
 
-			m_pathLength = 0;
-			m_pathBuffer[m_pathLength++] = startTile;
+			i_pathLength = 0;
+			m_pathBuffer[i_pathLength++] = startTile;
 			m_parentBuffer[startTile] = -1;
 			m_parentBuffer[endTile] = -1;
 
 			AStarAddTile(startTile);
 
-			m_pathBuffer[0] = m_pathBuffer[m_pathLength-- - 1];
+			m_pathBuffer[0] = m_pathBuffer[i_pathLength-- - 1];
 			m_pathState[startTile] = 2;
 
-			if (m_heapLength != 0 && m_pathLength != 0)
+			if (i_heapLength != 0 && i_pathLength != 0)
 			{
 				do
 				{
 					int removeSmallest = RemoveSmallest();
 					m_pathState[removeSmallest] = 2;
 					AStarAddTile(removeSmallest);
-				} while (m_pathState[endTile] != 2 && m_heapLength > 0);
+				} while (m_pathState[endTile] != 2 && i_heapLength > 0);
 
-				m_pathLength = 0;
+				i_pathLength = 0;
 
 				if (endTile != -1)
 				{
@@ -150,21 +150,21 @@ namespace Supercell.Magic.Logic.Util
 
 					if (parent != -1)
 					{
-						m_pathBuffer[m_pathLength++] = endTile;
+						m_pathBuffer[i_pathLength++] = endTile;
 
 						for (int i = m_parentBuffer[parent]; i != -1; parent = i, i = m_parentBuffer[i])
 						{
-							m_pathBuffer[m_pathLength++] = parent;
+							m_pathBuffer[i_pathLength++] = parent;
 						}
 					}
 				}
 
-				m_savingPathIndex += 1;
+				i_savingPathIndex += 1;
 
-				if (m_savingPathIndex >= LogicPathFinder.SAVED_PATHS)
-					m_savingPathIndex = 0;
+				if (i_savingPathIndex >= LogicPathFinder.SAVED_PATHS)
+					i_savingPathIndex = 0;
 
-				m_savedPaths[m_savingPathIndex].StorePath(m_pathBuffer, m_pathLength, startTile, endTile, m_costStrategy);
+				m_savedPaths[i_savingPathIndex].StorePath(m_pathBuffer, i_pathLength, startTile, endTile, i_costStrategy);
 			}
 		}
 
@@ -236,9 +236,9 @@ namespace Supercell.Magic.Logic.Util
 					int pathFinderCost = m_tileMap.GetPathFinderCostTile(tileX, tileY);
 					int additionalCost;
 
-					if (pathFinderCost < (m_costStrategyMode && m_costStrategy != 18 ? 0x7FFFFFFF : 1))
+					if (pathFinderCost < (b_costStrategyMode && i_costStrategy != 18 ? 0x7FFFFFFF : 1))
 					{
-						additionalCost = (m_costStrategy * pathFinderCost) >> 8;
+						additionalCost = (i_costStrategy * pathFinderCost) >> 8;
 					}
 					else
 					{
@@ -249,14 +249,14 @@ namespace Supercell.Magic.Logic.Util
 							return false;
 						}
 
-						if (m_costStrategy == 18)
+						if (i_costStrategy == 18)
 						{
 							if (!tile.HasGate())
 							{
 								return false;
 							}
 						}
-						else if (!tile.IsJumpable() || m_costStrategy != 16 && !tile.IsJumpSpellActive())
+						else if (!tile.IsJumpable() || i_costStrategy != 16 && !tile.IsJumpSpellActive())
 						{
 							return false;
 						}
@@ -266,17 +266,17 @@ namespace Supercell.Magic.Logic.Util
 
 					int tileCost = m_pathCost[tileIndex] + cost + additionalCost;
 
-					int tileDistanceX = tileX - m_pathStartX;
-					int tileDistanceY = tileY - m_pathStartY;
+					int tileDistanceX = tileX - i_pathStartX;
+					int tileDistanceY = tileY - i_pathStartY;
 
 					if (tileDistanceX < 1)
 					{
-						tileDistanceX = m_pathStartX - tileX;
+						tileDistanceX = i_pathStartX - tileX;
 					}
 
 					if (tileDistanceY < 1)
 					{
-						tileDistanceY = m_pathStartY - tileY;
+						tileDistanceY = i_pathStartY - tileY;
 					}
 
 					int pathCost = tileCost + 10 * (tileDistanceX + tileDistanceY);
@@ -292,7 +292,7 @@ namespace Supercell.Magic.Logic.Util
 					else if (state == 0)
 					{
 						m_pathState[pathIdx] = 1;
-						m_pathBuffer[m_pathLength++] = pathIdx;
+						m_pathBuffer[i_pathLength++] = pathIdx;
 						m_parentBuffer[pathIdx] = tileIndex;
 						m_pathCost[pathIdx] = pathCost;
 
@@ -321,11 +321,11 @@ namespace Supercell.Magic.Logic.Util
 
 		public void Add(int tileIdx)
 		{
-			m_heapBuffer[m_heapLength++] = tileIdx;
+			m_heapBuffer[i_heapLength++] = tileIdx;
 
-			if (m_heapLength > 1)
+			if (i_heapLength > 1)
 			{
-				int idx = m_heapLength - 1;
+				int idx = i_heapLength - 1;
 
 				do
 				{
@@ -347,11 +347,11 @@ namespace Supercell.Magic.Logic.Util
 
 		public int RemoveSmallest()
 		{
-			if (m_heapLength == 0)
+			if (i_heapLength == 0)
 				return -1;
 
 			int result = m_heapBuffer[0];
-			int prevHeap = m_heapBuffer[--m_heapLength];
+			int prevHeap = m_heapBuffer[--i_heapLength];
 
 			m_heapBuffer[0] = prevHeap;
 
@@ -363,14 +363,14 @@ namespace Supercell.Magic.Logic.Util
 				int idx1 = 2 * idx + 1;
 				int idx2 = 2 * idx + 2;
 
-				if (idx2 < m_heapLength)
+				if (idx2 < i_heapLength)
 				{
 					if (m_pathCost[prevHeap] <= m_pathCost[m_heapBuffer[idx2]])
 						idx2 = idx;
 					nextIdx = idx2;
 				}
 
-				if (idx1 < m_heapLength)
+				if (idx1 < i_heapLength)
 				{
 					if (m_pathCost[m_heapBuffer[nextIdx]] > m_pathCost[m_heapBuffer[idx1]])
 						nextIdx = idx1;
@@ -400,12 +400,12 @@ namespace Supercell.Magic.Logic.Util
 
 		public int GetPathLength()
 		{
-			return m_pathLength;
+			return i_pathLength;
 		}
 
 		public void GetPathPoint(LogicVector2 position, int idx)
 		{
-			if ((uint)idx >= m_pathLength)
+			if ((uint)idx >= i_pathLength)
 			{
 				Debugger.Error("illegal path index");
 			}
@@ -416,7 +416,7 @@ namespace Supercell.Magic.Logic.Util
 
 		public void GetPathPointSubTile(LogicVector2 position, int idx)
 		{
-			if ((uint)idx >= m_pathLength)
+			if ((uint)idx >= i_pathLength)
 			{
 				Debugger.Error("illegal path index");
 			}
@@ -442,7 +442,7 @@ namespace Supercell.Magic.Logic.Util
 
 		public void PostProcPath(LogicVector2 startPosition)
 		{
-			int pathLength = m_pathLength;
+			int pathLength = i_pathLength;
 			int tileMapSubWidth = m_mapWidth * 2;
 			int mapSize = 4 * m_mapWidth * m_mapHeight;
 
@@ -462,7 +462,7 @@ namespace Supercell.Magic.Logic.Util
 
 				int pathPointIdx = 4 * m_mapWidth * m_pathPointOutput.m_y + 2 * m_pathPointOutput.m_x;
 
-				if ((m_costStrategy == 16 || m_costStrategy != 17 && tile.IsJumpSpellActive()) && tile.IsJumpable())
+				if ((i_costStrategy == 16 || i_costStrategy != 17 && tile.IsJumpSpellActive()) && tile.IsJumpable())
 				{
 					pathPoints += 4;
 					m_pathCost[pathPointIdx] = 0x7FFFFFFF;
@@ -618,7 +618,7 @@ namespace Supercell.Magic.Logic.Util
 		public void FindPath(LogicVector2 startPosition, LogicVector2 endPosition, int startOffsetX, int startOffsetY, int endOffsetX, int endOffsetY,
 							 bool clampPathFinderCost)
 		{
-			m_lineOfSightClear = false;
+			b_lineOfSightClear = false;
 
 			if (m_tileMap.IsPassablePathFinder(startPosition.m_x, startPosition.m_y))
 			{
@@ -660,7 +660,7 @@ namespace Supercell.Magic.Logic.Util
 
 					if (minX == -1)
 					{
-						m_pathLength = 0;
+						i_pathLength = 0;
 						return;
 					}
 
@@ -679,18 +679,18 @@ namespace Supercell.Magic.Logic.Util
 						IsLineOfSightClear(startPosition.m_x, startPosition.m_y, endPosition.m_x, endPosition.m_y,
 												startOffsetX, startOffsetY, endOffsetX, endOffsetY))
 					{
-						m_pathLength = 0;
-						m_pathBuffer[m_pathLength++] = endTileIndex;
-						m_pathBuffer[m_pathLength++] = startTileIndex;
-						m_lineOfSightClear = true;
+						i_pathLength = 0;
+						m_pathBuffer[i_pathLength++] = endTileIndex;
+						m_pathBuffer[i_pathLength++] = startTileIndex;
+						b_lineOfSightClear = true;
 					}
 					else
 					{
 						AStar(startTileIndex, endTileIndex);
 
-						if (m_pathLength > 0)
+						if (i_pathLength > 0)
 						{
-							m_pathBuffer[m_pathLength++] = startTileIndex;
+							m_pathBuffer[i_pathLength++] = startTileIndex;
 						}
 
 						PostProcPath(startPosition);
@@ -698,12 +698,12 @@ namespace Supercell.Magic.Logic.Util
 				}
 				else
 				{
-					m_pathLength = 0;
+					i_pathLength = 0;
 				}
 			}
 			else
 			{
-				m_pathLength = 0;
+				i_pathLength = 0;
 			}
 		}
 
@@ -712,7 +712,7 @@ namespace Supercell.Magic.Logic.Util
 		/// </summary>
 		public bool IsLineOfSightClear(int xA, int yA, int xB, int yB, int offsetXA, int offsetYA, int offsetXB, int offsetYB)
 		{
-			if (m_value18)
+			if (b_value18)
 			{
 				return IsLineOfSightClearAccurate((xA << 8) + offsetXA, (yA << 8) + offsetYA, (xB << 8) + offsetXB, (yB << 8) + offsetYB);
 			}
@@ -765,19 +765,19 @@ namespace Supercell.Magic.Logic.Util
 
 		public void SetCostStrategy(bool enabled, int quality)
 		{
-			m_costStrategyMode = enabled;
-			m_costStrategy = quality;
+			b_costStrategyMode = enabled;
+			i_costStrategy = quality;
 		}
 
 		public void SetValue18(bool value)
 		{
-			m_value18 = value;
+			b_value18 = value;
 		}
 
 		public void ResetCostStrategyToDefault()
 		{
-			m_costStrategyMode = true;
-			m_costStrategy = 256;
+			b_costStrategyMode = true;
+			i_costStrategy = 256;
 		}
 
 		public void InvalidateCache()
@@ -790,12 +790,12 @@ namespace Supercell.Magic.Logic.Util
 
 		public bool IsLineOfSightClear()
 		{
-			return m_lineOfSightClear;
+			return b_lineOfSightClear;
 		}
 
 		public bool IsReachable(int x, int y)
 		{
-			return m_tileMap.GetPathFinderCost(x, y) < (m_costStrategyMode ? 0x7FFFFFFF : 1);
+			return m_tileMap.GetPathFinderCost(x, y) < (b_costStrategyMode ? 0x7FFFFFFF : 1);
 		}
 
 		public int Sign(int value)
@@ -807,7 +807,7 @@ namespace Supercell.Magic.Logic.Util
 		{
 			for (int i = 0; i < LogicPathFinder.SAVED_PATHS; i++)
 			{
-				if (m_savedPaths[i].IsEqual(startTile, endTile, m_costStrategy))
+				if (m_savedPaths[i].IsEqual(startTile, endTile, i_costStrategy))
 				{
 					return m_savedPaths[i];
 				}

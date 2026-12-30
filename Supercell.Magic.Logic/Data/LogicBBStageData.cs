@@ -8,8 +8,8 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicBBStageData : LogicData
 	{
 		private LogicVillageBackgroundData m_defaultScenery;
-		private int[] m_maxTrapCount;
-		private int[] m_maxDefenseCount;
+		private int[] ai_maxTrapCount;
+		private int[] ai_maxDefenseCount;
 		private LogicArrayList<LogicBuildingData> m_buildings;
 		private LogicArrayList<int[]> m_maxBuildingCounts;
 
@@ -28,8 +28,8 @@ namespace Supercell.Magic.Logic.Data
 			int levelCount = m_row.GetArraySize("BuilderHallLevel");
 			int firstLevel = GetIntegerValue("BuilderHallLevel", 0) - 1;
 
-			m_maxDefenseCount = FillArray("Defenses", levelCount, firstLevel);
-			m_maxTrapCount = FillArray("Traps", levelCount, firstLevel);
+			ai_maxDefenseCount = FillArray("Defenses", levelCount, firstLevel);
+			ai_maxTrapCount = FillArray("Traps", levelCount, firstLevel);
 
 			LogicDataTable buildingTable = LogicDataTables.GetTable(LogicDataType.BUILDING);
 
@@ -77,12 +77,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetMaxTrapCount(int builderHallLevel)
 		{
-			return m_maxTrapCount[builderHallLevel];
+			return ai_maxTrapCount[builderHallLevel];
 		}
 
 		public int GetMaxDefenseCount(int builderHallLevel)
 		{
-			return m_maxDefenseCount[builderHallLevel];
+			return ai_maxDefenseCount[builderHallLevel];
 		}
 
 		/// <summary>All traps share one limit, and so do all defenses.</summary>

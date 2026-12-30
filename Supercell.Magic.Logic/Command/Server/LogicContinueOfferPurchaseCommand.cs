@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicContinueOfferPurchaseCommand : LogicServerCommand
 	{
-		private int m_offerId;
+		private int i_offerId;
 
-		public void SetOfferId(int value) => m_offerId = value;
+		public void SetOfferId(int value) => i_offerId = value;
 
 		public override void Destruct()
 		{
@@ -18,20 +18,20 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_offerId = stream.ReadVInt();
+			i_offerId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_offerId);
+			encoder.WriteVInt(i_offerId);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
 			if (level.GetState() == 1)
 			{
-				LogicOffer offer = level.GetOfferManager().GetOffer(m_offerId);
+				LogicOffer offer = level.GetOfferManager().GetOffer(i_offerId);
 
 				if (offer == null)
 				{

@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 17782;
 
-		private bool m_value144;
+		private bool b_value144;
 		private LogicReengagementReducedDifficulty m_value152;
 
 		public AttackMatchedHomeMessage() : this(0)
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Decode();
 
-			m_value144 = m_stream.ReadBoolean();
+			b_value144 = m_stream.ReadBoolean();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteBoolean(m_value144);
+			m_stream.WriteBoolean(b_value144);
 
 			if (m_value152 != null)
 			{
@@ -64,18 +64,18 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_value144 = false;
+			b_value144 = false;
 			m_value152 = null;
 		}
 
 		public bool GetValue144()
 		{
-			return m_value144;
+			return b_value144;
 		}
 
 		public void SetValue144(bool value)
 		{
-			m_value144 = value;
+			b_value144 = value;
 		}
 
 		public LogicReengagementReducedDifficulty GetValue152()

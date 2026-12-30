@@ -11,30 +11,30 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		private LogicLong m_allianceIdA;
 		private LogicLong m_allianceIdB;
-		private int m_warDay;
-		private int m_value20;
-		private int m_allianceAStars;
-		private int m_allianceADestructionPercentage;
-		private int m_allianceAAttacks;
-		private int m_allianceBStars;
-		private int m_allianceBDestructionPercentage;
-		private int m_allianceBAttacks;
-		private int m_prepDayStartTime;
+		private int i_warDay;
+		private int i_value20;
+		private int i_allianceAStars;
+		private int i_allianceADestructionPercentage;
+		private int i_allianceAAttacks;
+		private int i_allianceBStars;
+		private int i_allianceBDestructionPercentage;
+		private int i_allianceBAttacks;
+		private int i_prepDayStartTime;
 		private LogicArrayList<LogicWarStats> m_warStats;
 
 		public void Decode(ByteStream stream)
 		{
 			m_allianceIdA = stream.ReadLong();
 			m_allianceIdB = stream.ReadLong();
-			m_warDay = stream.ReadInt();
-			m_value20 = stream.ReadInt();
-			m_allianceAStars = stream.ReadVInt();
-			m_allianceADestructionPercentage = stream.ReadVInt();
-			m_allianceAAttacks = stream.ReadVInt();
-			m_allianceBStars = stream.ReadVInt();
-			m_allianceBDestructionPercentage = stream.ReadVInt();
-			m_allianceBAttacks = stream.ReadVInt();
-			m_prepDayStartTime = stream.ReadInt();
+			i_warDay = stream.ReadInt();
+			i_value20 = stream.ReadInt();
+			i_allianceAStars = stream.ReadVInt();
+			i_allianceADestructionPercentage = stream.ReadVInt();
+			i_allianceAAttacks = stream.ReadVInt();
+			i_allianceBStars = stream.ReadVInt();
+			i_allianceBDestructionPercentage = stream.ReadVInt();
+			i_allianceBAttacks = stream.ReadVInt();
+			i_prepDayStartTime = stream.ReadInt();
 			int warStatsCount = stream.ReadInt();
 			if (warStatsCount >= 500)
 				Debugger.Error("Too many war stat entries");
@@ -51,15 +51,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			encoder.WriteLong(m_allianceIdA);
 			encoder.WriteLong(m_allianceIdB);
-			encoder.WriteInt(m_warDay);
-			encoder.WriteInt(m_value20);
-			encoder.WriteVInt(m_allianceAStars);
-			encoder.WriteVInt(m_allianceADestructionPercentage);
-			encoder.WriteVInt(m_allianceAAttacks);
-			encoder.WriteVInt(m_allianceBStars);
-			encoder.WriteVInt(m_allianceBDestructionPercentage);
-			encoder.WriteVInt(m_allianceBAttacks);
-			encoder.WriteInt(m_prepDayStartTime);
+			encoder.WriteInt(i_warDay);
+			encoder.WriteInt(i_value20);
+			encoder.WriteVInt(i_allianceAStars);
+			encoder.WriteVInt(i_allianceADestructionPercentage);
+			encoder.WriteVInt(i_allianceAAttacks);
+			encoder.WriteVInt(i_allianceBStars);
+			encoder.WriteVInt(i_allianceBDestructionPercentage);
+			encoder.WriteVInt(i_allianceBAttacks);
+			encoder.WriteInt(i_prepDayStartTime);
 			int warStatsCount = m_warStats?.Size() ?? -1;
 			encoder.WriteInt(warStatsCount);
 			for (int i = 0; i < warStatsCount; i++)
@@ -70,15 +70,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			m_allianceIdA = null;
 			m_allianceIdB = null;
-			m_warDay = 0;
-			m_value20 = 0;
-			m_allianceAStars = 0;
-			m_allianceADestructionPercentage = 0;
-			m_allianceAAttacks = 0;
-			m_allianceBStars = 0;
-			m_allianceBDestructionPercentage = 0;
-			m_allianceBAttacks = 0;
-			m_prepDayStartTime = 0;
+			i_warDay = 0;
+			i_value20 = 0;
+			i_allianceAStars = 0;
+			i_allianceADestructionPercentage = 0;
+			i_allianceAAttacks = 0;
+			i_allianceBStars = 0;
+			i_allianceBDestructionPercentage = 0;
+			i_allianceBAttacks = 0;
+			i_prepDayStartTime = 0;
 			m_warStats = null;
 		}
 
@@ -90,41 +90,41 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetAllianceIdB(LogicLong value) => m_allianceIdB = value;
 
-		public int GetWarDay() => m_warDay;
+		public int GetWarDay() => i_warDay;
 
-		public void SetWarDay(int value) => m_warDay = value;
+		public void SetWarDay(int value) => i_warDay = value;
 
-		public int GetValue20() => m_value20;
+		public int GetValue20() => i_value20;
 
-		public void SetValue20(int value) => m_value20 = value;
+		public void SetValue20(int value) => i_value20 = value;
 
-		public int GetAllianceAStars() => m_allianceAStars;
+		public int GetAllianceAStars() => i_allianceAStars;
 
-		public void SetAllianceAStars(int value) => m_allianceAStars = value;
+		public void SetAllianceAStars(int value) => i_allianceAStars = value;
 
-		public int GetAllianceADestructionPercentage() => m_allianceADestructionPercentage;
+		public int GetAllianceADestructionPercentage() => i_allianceADestructionPercentage;
 
-		public void SetAllianceADestructionPercentage(int value) => m_allianceADestructionPercentage = value;
+		public void SetAllianceADestructionPercentage(int value) => i_allianceADestructionPercentage = value;
 
-		public int GetAllianceAAttacks() => m_allianceAAttacks;
+		public int GetAllianceAAttacks() => i_allianceAAttacks;
 
-		public void SetAllianceAAttacks(int value) => m_allianceAAttacks = value;
+		public void SetAllianceAAttacks(int value) => i_allianceAAttacks = value;
 
-		public int GetAllianceBStars() => m_allianceBStars;
+		public int GetAllianceBStars() => i_allianceBStars;
 
-		public void SetAllianceBStars(int value) => m_allianceBStars = value;
+		public void SetAllianceBStars(int value) => i_allianceBStars = value;
 
-		public int GetAllianceBDestructionPercentage() => m_allianceBDestructionPercentage;
+		public int GetAllianceBDestructionPercentage() => i_allianceBDestructionPercentage;
 
-		public void SetAllianceBDestructionPercentage(int value) => m_allianceBDestructionPercentage = value;
+		public void SetAllianceBDestructionPercentage(int value) => i_allianceBDestructionPercentage = value;
 
-		public int GetAllianceBAttacks() => m_allianceBAttacks;
+		public int GetAllianceBAttacks() => i_allianceBAttacks;
 
-		public void SetAllianceBAttacks(int value) => m_allianceBAttacks = value;
+		public void SetAllianceBAttacks(int value) => i_allianceBAttacks = value;
 
-		public int GetPrepDayStartTime() => m_prepDayStartTime;
+		public int GetPrepDayStartTime() => i_prepDayStartTime;
 
-		public void SetPrepDayStartTime(int value) => m_prepDayStartTime = value;
+		public void SetPrepDayStartTime(int value) => i_prepDayStartTime = value;
 
 		public LogicArrayList<LogicWarStats> GetWarStats() => m_warStats;
 
@@ -140,11 +140,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public int GetResult()
 		{
-			if (m_value20 != 2)
+			if (i_value20 != 2)
 				return 0;
-			if (WarLeagueResultUtil.IsWinner(m_allianceAStars, m_allianceADestructionPercentage, m_allianceBStars, m_allianceBDestructionPercentage))
+			if (WarLeagueResultUtil.IsWinner(i_allianceAStars, i_allianceADestructionPercentage, i_allianceBStars, i_allianceBDestructionPercentage))
 				return 1;
-			return WarLeagueResultUtil.IsWinner(m_allianceBStars, m_allianceBDestructionPercentage, m_allianceAStars, m_allianceADestructionPercentage) ? 2 : 3;
+			return WarLeagueResultUtil.IsWinner(i_allianceBStars, i_allianceBDestructionPercentage, i_allianceAStars, i_allianceADestructionPercentage) ? 2 : 3;
 		}
 
 		public bool DidAllianceWin(LogicLong id)

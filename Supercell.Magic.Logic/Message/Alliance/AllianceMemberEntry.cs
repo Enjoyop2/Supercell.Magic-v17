@@ -11,93 +11,93 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceMemberEntry
 	{
 		private LogicLong m_avatarId;
-		private string m_name;
+		private string s_name;
 		private LogicAvatarAllianceRole m_role;
-		private int m_expLevel;
-		private int m_leagueType;
-		private int m_score;
-		private int m_duelScore;
-		private int m_donations;
-		private int m_donationsReceived;
-		private int m_order;
-		private int m_previousOrder;
-		private int m_duelOrder;
-		private int m_previousDuelOrder;
-		private int m_townHallLevel;
-		private int m_memberAgeInSeconds;
-		private int m_warCooldownSecondsLeft;
-		private int m_warLeagueCooldownSecondsLeft;
-		private int m_warPreference;
-		private int m_value140;
-		private int m_capitalReputation;
-		private int m_capitalReputationLevel;
-		private int m_value176;
+		private int i_expLevel;
+		private int i_leagueType;
+		private int i_score;
+		private int i_duelScore;
+		private int i_donations;
+		private int i_donationsReceived;
+		private int i_order;
+		private int i_previousOrder;
+		private int i_duelOrder;
+		private int i_previousDuelOrder;
+		private int i_townHallLevel;
+		private int i_memberAgeInSeconds;
+		private int i_warCooldownSecondsLeft;
+		private int i_warLeagueCooldownSecondsLeft;
+		private int i_warPreference;
+		private int i_value140;
+		private int i_capitalReputation;
+		private int i_capitalReputationLevel;
+		private int i_value176;
 		private LogicLong m_homeId;
-		private int m_friendlyWarCooldownSecondsLeft;
+		private int i_friendlyWarCooldownSecondsLeft;
 		private long m_lastSeen;
 
 		public AllianceMemberEntry()
 		{
-			m_value176 = -1;
+			i_value176 = -1;
 		}
 
 		public void Decode(ByteStream stream)
 		{
 			m_avatarId = stream.ReadLong();
-			m_name = stream.ReadString(900000);
+			s_name = stream.ReadString(900000);
 			m_role = (LogicAvatarAllianceRole)stream.ReadInt();
-			m_expLevel = stream.ReadInt();
-			m_leagueType = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_duelScore = stream.ReadInt();
-			m_donations = stream.ReadInt();
-			m_donationsReceived = stream.ReadInt();
-			m_order = stream.ReadInt();
-			m_previousOrder = stream.ReadInt();
-			m_duelOrder = stream.ReadInt();
-			m_previousDuelOrder = stream.ReadInt();
-			m_townHallLevel = stream.ReadInt();
-			m_memberAgeInSeconds = stream.ReadInt();
-			m_warCooldownSecondsLeft = stream.ReadInt();
-			m_warLeagueCooldownSecondsLeft = stream.ReadInt();
-			m_warPreference = stream.ReadInt();
-			m_value140 = stream.ReadInt();
-			m_capitalReputation = stream.ReadInt();
-			m_capitalReputationLevel = stream.ReadInt();
-			m_value176 = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_duelScore = stream.ReadInt();
+			i_donations = stream.ReadInt();
+			i_donationsReceived = stream.ReadInt();
+			i_order = stream.ReadInt();
+			i_previousOrder = stream.ReadInt();
+			i_duelOrder = stream.ReadInt();
+			i_previousDuelOrder = stream.ReadInt();
+			i_townHallLevel = stream.ReadInt();
+			i_memberAgeInSeconds = stream.ReadInt();
+			i_warCooldownSecondsLeft = stream.ReadInt();
+			i_warLeagueCooldownSecondsLeft = stream.ReadInt();
+			i_warPreference = stream.ReadInt();
+			i_value140 = stream.ReadInt();
+			i_capitalReputation = stream.ReadInt();
+			i_capitalReputationLevel = stream.ReadInt();
+			i_value176 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_homeId = stream.ReadLong();
 			}
 
-			m_friendlyWarCooldownSecondsLeft = stream.ReadInt();
+			i_friendlyWarCooldownSecondsLeft = stream.ReadInt();
 		}
 
 		public void Encode(ByteStream stream)
 		{
 			stream.WriteLong(m_avatarId);
-			stream.WriteString(m_name);
+			stream.WriteString(s_name);
 			stream.WriteInt((int)m_role);
-			stream.WriteInt(m_expLevel);
-			stream.WriteInt(m_leagueType);
-			stream.WriteInt(m_score);
-			stream.WriteInt(m_duelScore);
-			stream.WriteInt(m_donations);
-			stream.WriteInt(m_donationsReceived);
-			stream.WriteInt(m_order);
-			stream.WriteInt(m_previousOrder);
-			stream.WriteInt(m_duelOrder);
-			stream.WriteInt(m_previousDuelOrder);
-			stream.WriteInt(m_townHallLevel);
-			stream.WriteInt(m_memberAgeInSeconds);
-			stream.WriteInt(m_warCooldownSecondsLeft);
-			stream.WriteInt(m_warLeagueCooldownSecondsLeft);
-			stream.WriteInt(m_warPreference);
-			stream.WriteInt(m_value140);
-			stream.WriteInt(m_capitalReputation);
-			stream.WriteInt(m_capitalReputationLevel);
-			stream.WriteInt(m_value176);
+			stream.WriteInt(i_expLevel);
+			stream.WriteInt(i_leagueType);
+			stream.WriteInt(i_score);
+			stream.WriteInt(i_duelScore);
+			stream.WriteInt(i_donations);
+			stream.WriteInt(i_donationsReceived);
+			stream.WriteInt(i_order);
+			stream.WriteInt(i_previousOrder);
+			stream.WriteInt(i_duelOrder);
+			stream.WriteInt(i_previousDuelOrder);
+			stream.WriteInt(i_townHallLevel);
+			stream.WriteInt(i_memberAgeInSeconds);
+			stream.WriteInt(i_warCooldownSecondsLeft);
+			stream.WriteInt(i_warLeagueCooldownSecondsLeft);
+			stream.WriteInt(i_warPreference);
+			stream.WriteInt(i_value140);
+			stream.WriteInt(i_capitalReputation);
+			stream.WriteInt(i_capitalReputationLevel);
+			stream.WriteInt(i_value176);
 
 			if (m_homeId != null)
 			{
@@ -109,35 +109,35 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				stream.WriteBoolean(false);
 			}
 
-			stream.WriteInt(m_friendlyWarCooldownSecondsLeft);
+			stream.WriteInt(i_friendlyWarCooldownSecondsLeft);
 		}
 
 		public void Destruct()
 		{
 			m_avatarId = null;
-			m_name = null;
+			s_name = null;
 			m_role = 0;
-			m_expLevel = 0;
-			m_leagueType = 0;
-			m_score = 0;
-			m_duelScore = 0;
-			m_donations = 0;
-			m_donationsReceived = 0;
-			m_order = 0;
-			m_previousOrder = 0;
-			m_duelOrder = 0;
-			m_previousDuelOrder = 0;
-			m_townHallLevel = 0;
-			m_memberAgeInSeconds = 0;
-			m_warCooldownSecondsLeft = 0;
-			m_warLeagueCooldownSecondsLeft = 0;
-			m_warPreference = 0;
-			m_value140 = 0;
-			m_capitalReputation = 0;
-			m_capitalReputationLevel = 0;
-			m_value176 = -1;
+			i_expLevel = 0;
+			i_leagueType = 0;
+			i_score = 0;
+			i_duelScore = 0;
+			i_donations = 0;
+			i_donationsReceived = 0;
+			i_order = 0;
+			i_previousOrder = 0;
+			i_duelOrder = 0;
+			i_previousDuelOrder = 0;
+			i_townHallLevel = 0;
+			i_memberAgeInSeconds = 0;
+			i_warCooldownSecondsLeft = 0;
+			i_warLeagueCooldownSecondsLeft = 0;
+			i_warPreference = 0;
+			i_value140 = 0;
+			i_capitalReputation = 0;
+			i_capitalReputationLevel = 0;
+			i_value176 = -1;
 			m_homeId = null;
-			m_friendlyWarCooldownSecondsLeft = 0;
+			i_friendlyWarCooldownSecondsLeft = 0;
 			m_lastSeen = 0;
 		}
 
@@ -153,12 +153,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 
 		public LogicAvatarAllianceRole GetRole()
@@ -173,172 +173,172 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetLeagueType()
 		{
-			return m_leagueType;
+			return i_leagueType;
 		}
 
 		public void SetLeagueType(int value)
 		{
-			m_leagueType = value;
+			i_leagueType = value;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetDuelScore()
 		{
-			return m_duelScore;
+			return i_duelScore;
 		}
 
 		public void SetDuelScore(int value)
 		{
-			m_duelScore = value;
+			i_duelScore = value;
 		}
 
 		public int GetDonations()
 		{
-			return m_donations;
+			return i_donations;
 		}
 
 		public void SetDonations(int value)
 		{
-			m_donations = value;
+			i_donations = value;
 		}
 
 		public int GetDonationsReceived()
 		{
-			return m_donationsReceived;
+			return i_donationsReceived;
 		}
 
 		public void SetDonationsReceived(int value)
 		{
-			m_donationsReceived = value;
+			i_donationsReceived = value;
 		}
 
 		public int GetOrder()
 		{
-			return m_order;
+			return i_order;
 		}
 
 		public void SetOrder(int value)
 		{
-			m_order = value;
+			i_order = value;
 		}
 
 		public int GetPreviousOrder()
 		{
-			return m_previousOrder;
+			return i_previousOrder;
 		}
 
 		public void SetPreviousOrder(int value)
 		{
-			m_previousOrder = value;
+			i_previousOrder = value;
 		}
 
 		public int GetDuelOrder()
 		{
-			return m_duelOrder;
+			return i_duelOrder;
 		}
 
 		public void SetDuelOrder(int value)
 		{
-			m_duelOrder = value;
+			i_duelOrder = value;
 		}
 
 		public int GetPreviousDuelOrder()
 		{
-			return m_previousDuelOrder;
+			return i_previousDuelOrder;
 		}
 
 		public void SetPreviousDuelOrder(int value)
 		{
-			m_previousDuelOrder = value;
+			i_previousDuelOrder = value;
 		}
 
 		public int GetTownHallLevel()
 		{
-			return m_townHallLevel;
+			return i_townHallLevel;
 		}
 
 		public void SetTownHallLevel(int value)
 		{
-			m_townHallLevel = value;
+			i_townHallLevel = value;
 		}
 
 		public int GetMemberAgeInSeconds()
 		{
-			return m_memberAgeInSeconds;
+			return i_memberAgeInSeconds;
 		}
 
 		public void SetMemberAgeInSeconds(int value)
 		{
-			m_memberAgeInSeconds = value;
+			i_memberAgeInSeconds = value;
 		}
 
 		public int GetWarCooldownSecondsLeft()
 		{
-			return m_warCooldownSecondsLeft;
+			return i_warCooldownSecondsLeft;
 		}
 
 		public void SetWarCooldownSecondsLeft(int value)
 		{
-			m_warCooldownSecondsLeft = value;
+			i_warCooldownSecondsLeft = value;
 		}
 
 		public int GetWarLeagueCooldownSecondsLeft()
 		{
-			return m_warLeagueCooldownSecondsLeft;
+			return i_warLeagueCooldownSecondsLeft;
 		}
 
 		public void SetWarLeagueCooldownSecondsLeft(int value)
 		{
-			m_warLeagueCooldownSecondsLeft = value;
+			i_warLeagueCooldownSecondsLeft = value;
 		}
 
 		public int GetWarPreference()
 		{
-			return m_warPreference;
+			return i_warPreference;
 		}
 
 		public void SetWarPreference(int value)
 		{
-			m_warPreference = value;
+			i_warPreference = value;
 		}
 
 		public int GetCapitalReputation()
 		{
-			return m_capitalReputation;
+			return i_capitalReputation;
 		}
 
 		public void SetCapitalReputation(int value)
 		{
-			m_capitalReputation = value;
+			i_capitalReputation = value;
 		}
 
 		public int GetCapitalReputationLevel()
 		{
-			return m_capitalReputationLevel;
+			return i_capitalReputationLevel;
 		}
 
 		public void SetCapitalReputationLevel(int value)
 		{
-			m_capitalReputationLevel = value;
+			i_capitalReputationLevel = value;
 		}
 
 		public LogicLong GetHomeId()
@@ -353,12 +353,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetFriendlyWarCooldownSecondsLeft()
 		{
-			return m_friendlyWarCooldownSecondsLeft;
+			return i_friendlyWarCooldownSecondsLeft;
 		}
 
 		public void SetFriendlyWarCooldownSecondsLeft(int value)
 		{
-			m_friendlyWarCooldownSecondsLeft = value;
+			i_friendlyWarCooldownSecondsLeft = value;
 		}
 
 		public long GetLastSeen()
@@ -375,32 +375,32 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.LEAGUE);
 
-			if (m_leagueType < 0 || m_leagueType >= table.GetItemCount())
+			if (i_leagueType < 0 || i_leagueType >= table.GetItemCount())
 			{
 				Debugger.Error("Player league ranking out of bounds");
 			}
 
-			return (LogicLeagueData)table.GetItemAt(m_leagueType);
+			return (LogicLeagueData)table.GetItemAt(i_leagueType);
 		}
 
 		public bool IsNewMember()
 		{
-			return m_memberAgeInSeconds < 259200;
+			return i_memberAgeInSeconds < 259200;
 		}
 
 		public bool HasWarCooldown()
 		{
-			return m_warCooldownSecondsLeft > 0;
+			return i_warCooldownSecondsLeft > 0;
 		}
 
 		public bool HasFriendlyWarCooldown()
 		{
-			return m_friendlyWarCooldownSecondsLeft > 0;
+			return i_friendlyWarCooldownSecondsLeft > 0;
 		}
 
 		public bool HasWarLeagueCooldown()
 		{
-			return m_warLeagueCooldownSecondsLeft > 0;
+			return i_warLeagueCooldownSecondsLeft > 0;
 		}
 
 		public bool HasLowerRoleThan(LogicAvatarAllianceRole role)
@@ -442,25 +442,25 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_homeId = new LogicLong(homeIdHighObject.GetIntValue(), homeIdLowObject.GetIntValue());
 			}
 
-			m_name = LogicJSONHelper.GetString(jsonObject, "name");
+			s_name = LogicJSONHelper.GetString(jsonObject, "name");
 			m_role = (LogicAvatarAllianceRole)LogicJSONHelper.GetInt(jsonObject, "alliance_role");
-			m_expLevel = LogicJSONHelper.GetInt(jsonObject, "xp_level");
-			m_leagueType = LogicJSONHelper.GetInt(jsonObject, "league_type");
-			m_score = LogicJSONHelper.GetInt(jsonObject, "score");
-			m_duelScore = LogicJSONHelper.GetInt(jsonObject, "duel_score");
-			m_donations = LogicJSONHelper.GetInt(jsonObject, "donations");
-			m_donationsReceived = LogicJSONHelper.GetInt(jsonObject, "received_donations");
-			m_order = LogicJSONHelper.GetInt(jsonObject, "order");
-			m_previousOrder = LogicJSONHelper.GetInt(jsonObject, "prev_order");
-			m_duelOrder = LogicJSONHelper.GetInt(jsonObject, "order_v2");
-			m_previousDuelOrder = LogicJSONHelper.GetInt(jsonObject, "prev_order_v2");
-			m_warCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "war_cooldown");
-			m_warPreference = LogicJSONHelper.GetInt(jsonObject, "war_preference");
-			m_townHallLevel = LogicJSONHelper.GetInt(jsonObject, "town_hall_level", 0, false);
-			m_warLeagueCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "war_league_cooldown", 0, false);
-			m_friendlyWarCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "friendly_war_cooldown", 0, false);
-			m_capitalReputation = LogicJSONHelper.GetInt(jsonObject, "capital_reputation", 0, false);
-			m_capitalReputationLevel = LogicJSONHelper.GetInt(jsonObject, "capital_reputation_level", 0, false);
+			i_expLevel = LogicJSONHelper.GetInt(jsonObject, "xp_level");
+			i_leagueType = LogicJSONHelper.GetInt(jsonObject, "league_type");
+			i_score = LogicJSONHelper.GetInt(jsonObject, "score");
+			i_duelScore = LogicJSONHelper.GetInt(jsonObject, "duel_score");
+			i_donations = LogicJSONHelper.GetInt(jsonObject, "donations");
+			i_donationsReceived = LogicJSONHelper.GetInt(jsonObject, "received_donations");
+			i_order = LogicJSONHelper.GetInt(jsonObject, "order");
+			i_previousOrder = LogicJSONHelper.GetInt(jsonObject, "prev_order");
+			i_duelOrder = LogicJSONHelper.GetInt(jsonObject, "order_v2");
+			i_previousDuelOrder = LogicJSONHelper.GetInt(jsonObject, "prev_order_v2");
+			i_warCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "war_cooldown");
+			i_warPreference = LogicJSONHelper.GetInt(jsonObject, "war_preference");
+			i_townHallLevel = LogicJSONHelper.GetInt(jsonObject, "town_hall_level", 0, false);
+			i_warLeagueCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "war_league_cooldown", 0, false);
+			i_friendlyWarCooldownSecondsLeft = LogicJSONHelper.GetInt(jsonObject, "friendly_war_cooldown", 0, false);
+			i_capitalReputation = LogicJSONHelper.GetInt(jsonObject, "capital_reputation", 0, false);
+			i_capitalReputationLevel = LogicJSONHelper.GetInt(jsonObject, "capital_reputation_level", 0, false);
 			m_lastSeen = LogicJSONHelper.GetLong(jsonObject, "last_seen", 0);
 		}
 
@@ -477,25 +477,25 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				jsonObject.Put("home_id_low", new LogicJSONNumber(m_homeId.GetLowerInt()));
 			}
 
-			jsonObject.Put("name", new LogicJSONString(m_name));
+			jsonObject.Put("name", new LogicJSONString(s_name));
 			jsonObject.Put("alliance_role", new LogicJSONNumber((int)m_role));
-			jsonObject.Put("xp_level", new LogicJSONNumber(m_expLevel));
-			jsonObject.Put("league_type", new LogicJSONNumber(m_leagueType));
-			jsonObject.Put("score", new LogicJSONNumber(m_score));
-			jsonObject.Put("duel_score", new LogicJSONNumber(m_duelScore));
-			jsonObject.Put("donations", new LogicJSONNumber(m_donations));
-			jsonObject.Put("received_donations", new LogicJSONNumber(m_donationsReceived));
-			jsonObject.Put("order", new LogicJSONNumber(m_order));
-			jsonObject.Put("prev_order", new LogicJSONNumber(m_previousOrder));
-			jsonObject.Put("order_v2", new LogicJSONNumber(m_duelOrder));
-			jsonObject.Put("prev_order_v2", new LogicJSONNumber(m_previousDuelOrder));
-			jsonObject.Put("war_cooldown", new LogicJSONNumber(m_warCooldownSecondsLeft));
-			jsonObject.Put("war_preference", new LogicJSONNumber(m_warPreference));
-			jsonObject.Put("town_hall_level", new LogicJSONNumber(m_townHallLevel));
-			jsonObject.Put("war_league_cooldown", new LogicJSONNumber(m_warLeagueCooldownSecondsLeft));
-			jsonObject.Put("friendly_war_cooldown", new LogicJSONNumber(m_friendlyWarCooldownSecondsLeft));
-			jsonObject.Put("capital_reputation", new LogicJSONNumber(m_capitalReputation));
-			jsonObject.Put("capital_reputation_level", new LogicJSONNumber(m_capitalReputationLevel));
+			jsonObject.Put("xp_level", new LogicJSONNumber(i_expLevel));
+			jsonObject.Put("league_type", new LogicJSONNumber(i_leagueType));
+			jsonObject.Put("score", new LogicJSONNumber(i_score));
+			jsonObject.Put("duel_score", new LogicJSONNumber(i_duelScore));
+			jsonObject.Put("donations", new LogicJSONNumber(i_donations));
+			jsonObject.Put("received_donations", new LogicJSONNumber(i_donationsReceived));
+			jsonObject.Put("order", new LogicJSONNumber(i_order));
+			jsonObject.Put("prev_order", new LogicJSONNumber(i_previousOrder));
+			jsonObject.Put("order_v2", new LogicJSONNumber(i_duelOrder));
+			jsonObject.Put("prev_order_v2", new LogicJSONNumber(i_previousDuelOrder));
+			jsonObject.Put("war_cooldown", new LogicJSONNumber(i_warCooldownSecondsLeft));
+			jsonObject.Put("war_preference", new LogicJSONNumber(i_warPreference));
+			jsonObject.Put("town_hall_level", new LogicJSONNumber(i_townHallLevel));
+			jsonObject.Put("war_league_cooldown", new LogicJSONNumber(i_warLeagueCooldownSecondsLeft));
+			jsonObject.Put("friendly_war_cooldown", new LogicJSONNumber(i_friendlyWarCooldownSecondsLeft));
+			jsonObject.Put("capital_reputation", new LogicJSONNumber(i_capitalReputation));
+			jsonObject.Put("capital_reputation_level", new LogicJSONNumber(i_capitalReputationLevel));
 			LogicJSONHelper.SetLong(jsonObject, "last_seen", m_lastSeen);
 
 			return jsonObject;

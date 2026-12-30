@@ -33,130 +33,130 @@ namespace Supercell.Magic.Logic.Data
 		private LogicEffectData[] m_dieDamageEffect;
 		private LogicEffectData[] m_value736;
 		private LogicEffectData[] m_value744;
-		private string[] m_value208;
-		private int[] m_value1144;
-		private int[] m_value1288;
+		private string[] as_value208;
+		private int[] ai_value1144;
+		private int[] ai_value1288;
 		private LogicData[] m_value1224;
 		private LogicData[] m_value1240;
 		private readonly LogicArrayList<int> m_value1400 = new LogicArrayList<int>();
-		private bool m_value308;
-		private int m_value288;
+		private bool b_value308;
+		private int i_value288;
 		private LogicCharacterData[] m_defenceTroopCharacter;
 		private LogicCharacterData[] m_defenceTroopCharacter2;
 
-		private int[] m_buildCost;
-		private int[] m_constructionTimes;
-		private int[] m_townHallLevel;
-		private int[] m_gearUpTime;
-		private int[] m_gearUpCost;
-		private int[] m_boostCost;
-		private int[] m_ammoCost;
-		private int[] m_housingSpace;
-		private int[] m_housingSpaceAlt;
-		private int[] m_housingSpaceSiege;
-		private int[] m_resourcePer100Hours;
-		private int[] m_resourceMax;
-		private int[] m_resourceIconLimit;
-		private int[] m_hitpoints;
-		private int[] m_regenTime;
-		private int[] m_amountCanBeUpgraded;
-		private int[] m_unitProduction;
-		private int[] m_strengthWeight;
-		private int[] m_destructionXP;
-		private int[] m_defenceTroopLevel;
-		private int[] m_defenceTroopCount;
-		private int[] m_dieDamage;
+		private int[] ai_buildCost;
+		private int[] ai_constructionTimes;
+		private int[] ai_townHallLevel;
+		private int[] ai_gearUpTime;
+		private int[] ai_gearUpCost;
+		private int[] ai_boostCost;
+		private int[] ai_ammoCost;
+		private int[] ai_housingSpace;
+		private int[] ai_housingSpaceAlt;
+		private int[] ai_housingSpaceSiege;
+		private int[] ai_resourcePer100Hours;
+		private int[] ai_resourceMax;
+		private int[] ai_resourceIconLimit;
+		private int[] ai_hitpoints;
+		private int[] ai_regenTime;
+		private int[] ai_amountCanBeUpgraded;
+		private int[] ai_unitProduction;
+		private int[] ai_strengthWeight;
+		private int[] ai_destructionXP;
+		private int[] ai_defenceTroopLevel;
+		private int[] ai_defenceTroopCount;
+		private int[] ai_dieDamage;
 
-		private int m_width;
-		private int m_height;
+		private int i_width;
+		private int i_height;
 		private LogicArmySlotType m_armySlotType;
-		private int m_producesUnitsOfType;
-		private int m_chainAttackDistance;
-		private int m_buildingW;
-		private int m_buildingH;
-		private int m_baseGfx;
-		private int m_startingHomeCount;
-		private int m_triggerRadius;
-		private int m_aimRotateStep;
-		private int m_turnSpeed;
-		private int m_dieDamageRadius;
-		private int m_dieDamageDelay;
-		private int m_redMul;
-		private int m_greenMul;
-		private int m_blueMul;
-		private int m_newTargetAttackDelay;
-		private int m_gearUpLevelRequirement;
-		private int m_upgradeLevelCount;
-		private int m_targetingConeAngle;
+		private int i_producesUnitsOfType;
+		private int i_chainAttackDistance;
+		private int i_buildingW;
+		private int i_buildingH;
+		private int i_baseGfx;
+		private int i_startingHomeCount;
+		private int i_triggerRadius;
+		private int i_aimRotateStep;
+		private int i_turnSpeed;
+		private int i_dieDamageRadius;
+		private int i_dieDamageDelay;
+		private int i_redMul;
+		private int i_greenMul;
+		private int i_blueMul;
+		private int i_newTargetAttackDelay;
+		private int i_gearUpLevelRequirement;
+		private int i_upgradeLevelCount;
+		private int i_targetingConeAngle;
 
-		private bool m_lootOnDestruction;
-		private bool m_bunker;
-		private bool m_upgradesUnits;
-		private bool m_upgradesPets;
-		private bool m_heroTavern;
-		private bool m_seasonalDefense;
+		private bool b_lootOnDestruction;
+		private bool b_bunker;
+		private bool b_upgradesUnits;
+		private bool b_upgradesPets;
+		private bool b_heroTavern;
+		private bool b_seasonalDefense;
 		private LogicBuildingPartLayoutData m_partsLayout;
 		private LogicBuildingPartLayoutData m_unoccupiedPartsLayout;
-		private bool m_upgradeTasks;
-		private int[] m_upgradeTasksRequired;
-		private int[] m_startUpgradeBoosterCost;
+		private bool b_upgradeTasks;
+		private int[] ai_upgradeTasksRequired;
+		private int[] ai_startUpgradeBoosterCost;
 		private LogicArrayList<LogicMergeRequirement> m_mergeRequirements;
 		private LogicMiniLevelData m_miniLevelData;
 		private LogicWeaponData[] m_weaponData;
 		private LogicWeaponData[] m_unlockWeaponMode;
-		private bool m_freeBoost;
-		private bool m_locked;
-		private bool m_hidden;
-		private bool m_forgesSpells;
-		private bool m_blacksmith;
-		private bool m_forgesMiniSpells;
-		private bool m_isHeroBarrack;
-		private bool m_needsAim;
-		private bool m_shareHeroCombatData;
-		private bool m_isRed;
-		private bool m_selfAsAoeCenter;
-		private bool m_isClockTower;
-		private bool m_isFlamer;
-		private bool m_isBarrackVillage2;
+		private bool b_freeBoost;
+		private bool b_locked;
+		private bool b_hidden;
+		private bool b_forgesSpells;
+		private bool b_blacksmith;
+		private bool b_forgesMiniSpells;
+		private bool b_isHeroBarrack;
+		private bool b_needsAim;
+		private bool b_shareHeroCombatData;
+		private bool b_isRed;
+		private bool b_selfAsAoeCenter;
+		private bool b_isClockTower;
+		private bool b_isFlamer;
+		private bool b_isBarrackVillage2;
 
-		private string m_value392;
-		private string m_value424;
-		private string m_value440;
-		private string m_value456;
-		private string m_value472;
-		private string m_value488;
-		private string[] m_value512;
-		private string[] m_exportName;
-		private string[] m_alternateExportName;
-		private string[] m_exportNameNpc;
-		private string[] m_exportNameTriggered;
-		private string[] m_exportNameBuildAnim;
-		private string[] m_exportNameDamaged;
-		private string[] m_exportNameUpgrading;
-		private string[] m_alternateUpgradeExportName;
-		private int[] m_wallCornerType;
-		private bool[] m_value1312;
-		private bool[] m_value1328;
-		private bool[] m_value1344;
-		private string m_exportNameConstruction;
-		private string m_exportNameLocked;
-		private string m_exportNameBeamStart;
-		private string m_exportNameBeamEnd;
+		private string s_value392;
+		private string s_value424;
+		private string s_value440;
+		private string s_value456;
+		private string s_value472;
+		private string s_value488;
+		private string[] as_value512;
+		private string[] as_exportName;
+		private string[] as_alternateExportName;
+		private string[] as_exportNameNpc;
+		private string[] as_exportNameTriggered;
+		private string[] as_exportNameBuildAnim;
+		private string[] as_exportNameDamaged;
+		private string[] as_exportNameUpgrading;
+		private string[] as_alternateUpgradeExportName;
+		private int[] ai_wallCornerType;
+		private bool[] ab_value1312;
+		private bool[] ab_value1328;
+		private bool[] ab_value1344;
+		private string s_exportNameConstruction;
+		private string s_exportNameLocked;
+		private string s_exportNameBeamStart;
+		private string s_exportNameBeamEnd;
 
 		private LogicBuildingClassData m_activatedCombatAddBuildingClassData;
 		private LogicSpellData m_spellOnNearbyDamageData;
-		private bool m_defenceTroopDynamic;
-		private int[] m_defenderCount;
-		private int[] m_defenderZ;
-		private int[] m_altDefenderZ;
-		private int[] m_secondaryTroopCnt;
-		private int[] m_secondaryTroopLvl;
-		private int[] m_loot;
-		private int[] m_reward;
+		private bool b_defenceTroopDynamic;
+		private int[] ai_defenderCount;
+		private int[] ai_defenderZ;
+		private int[] ai_altDefenderZ;
+		private int[] ai_secondaryTroopCnt;
+		private int[] ai_secondaryTroopLvl;
+		private int[] ai_loot;
+		private int[] ai_reward;
 		private LogicCharacterData m_secondaryTroopData;
-		private int m_spawnTimer;
-		private int m_secondaryTroopAttacker;
-		private bool m_dieSpellAttacker;
+		private int i_spawnTimer;
+		private int i_secondaryTroopAttacker;
+		private bool b_dieSpellAttacker;
 		private LogicArrayList<LogicSpecialAbilityData>[] m_specialAbilities;
 		private LogicArrayList<int>[] m_specialAbilitiesLevel;
 
@@ -169,7 +169,7 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_upgradeLevelCount = m_row.GetBiggestArraySize();
+			i_upgradeLevelCount = m_row.GetBiggestArraySize();
 			m_buildingClass = LogicDataTables.GetBuildingClassByName(GetValue("BuildingClass", 0), this);
 
 			if (m_buildingClass == null)
@@ -186,25 +186,25 @@ namespace Supercell.Magic.Logic.Data
 			}
 
 			// LogicBuildingData::createReferences (0x1009D25F4).
-			m_value308 = GetBooleanValue("AnimateTurret", 0);
-			m_value288 = GetIntegerValue("HintPriority", 0);
-			m_value392 = GetValue("SWF", 0);
-			m_value424 = GetValue("ExportNameDamagedSWF", 0);
-			if (m_value424.Length == 0)
+			b_value308 = GetBooleanValue("AnimateTurret", 0);
+			i_value288 = GetIntegerValue("HintPriority", 0);
+			s_value392 = GetValue("SWF", 0);
+			s_value424 = GetValue("ExportNameDamagedSWF", 0);
+			if (s_value424.Length == 0)
 			{
-				m_value424 = "sc/buildings.sc";
+				s_value424 = "sc/buildings.sc";
 			}
 
-			m_value440 = GetValue("GearUpTID", 0);
-			m_value456 = GetValue("NormalModeTID", 0);
-			m_value472 = GetValue("AlternateModeTID", 0);
-			m_value488 = GetValue("LevelRequirementTID", 0);
-			m_exportNameConstruction = GetValue("ExportNameConstruction", 0);
-			m_exportNameLocked = GetValue("ExportNameLocked", 0);
-			m_width = GetIntegerValue("Width", 0);
-			m_height = GetIntegerValue("Height", 0);
-			m_lootOnDestruction = GetBooleanValue("LootOnDestruction", 0);
-			m_bunker = GetBooleanValue("Bunker", 0);
+			s_value440 = GetValue("GearUpTID", 0);
+			s_value456 = GetValue("NormalModeTID", 0);
+			s_value472 = GetValue("AlternateModeTID", 0);
+			s_value488 = GetValue("LevelRequirementTID", 0);
+			s_exportNameConstruction = GetValue("ExportNameConstruction", 0);
+			s_exportNameLocked = GetValue("ExportNameLocked", 0);
+			i_width = GetIntegerValue("Width", 0);
+			i_height = GetIntegerValue("Height", 0);
+			b_lootOnDestruction = GetBooleanValue("LootOnDestruction", 0);
+			b_bunker = GetBooleanValue("Bunker", 0);
 			m_armySlotType = GetValue("ArmySlotType", 0) switch
 			{
 				"Normal" => LogicArmySlotType.NORMAL,
@@ -219,85 +219,85 @@ namespace Supercell.Magic.Logic.Data
 				m_unoccupiedPartsLayout = LogicDataTables.GetBuildingPartLayoutByName(GetValue("UnoccupiedPartsLayout", 0), this);
 			}
 
-			m_seasonalDefense = GetBooleanValue("SeasonalDefense", 0);
-			m_blacksmith = GetBooleanValue("Blacksmith", 0);
-			m_heroTavern = GetBooleanValue("HeroTavern", 0);
-			m_upgradeTasks = !string.IsNullOrEmpty(GetValue("UpgradeTasks", 0));
+			b_seasonalDefense = GetBooleanValue("SeasonalDefense", 0);
+			b_blacksmith = GetBooleanValue("Blacksmith", 0);
+			b_heroTavern = GetBooleanValue("HeroTavern", 0);
+			b_upgradeTasks = !string.IsNullOrEmpty(GetValue("UpgradeTasks", 0));
 
-			if (m_upgradeTasks)
+			if (b_upgradeTasks)
 			{
-				m_upgradeTasksRequired = new int[m_upgradeLevelCount];
+				ai_upgradeTasksRequired = new int[i_upgradeLevelCount];
 
-				for (int i = 0; i < m_upgradeLevelCount; i++)
+				for (int i = 0; i < i_upgradeLevelCount; i++)
 				{
-					m_upgradeTasksRequired[i] = GetIntegerValue("UpgradeTasksRequired", i);
+					ai_upgradeTasksRequired[i] = GetIntegerValue("UpgradeTasksRequired", i);
 				}
 			}
 
 			m_mergeRequirements = new LogicArrayList<LogicMergeRequirement>();
 			string upgradesUnitType = GetValue("UpgradesUnitType", 0);
 
-			m_upgradesUnits = upgradesUnitType == "UNIT";
-			m_upgradesPets = upgradesUnitType == "PET";
-			m_producesUnitsOfType = GetIntegerValue("ProducesUnitsOfType", 0);
-			m_freeBoost = GetBooleanValue("FreeBoost", 0);
-			m_chainAttackDistance = GetIntegerValue("ChainAttackDistance", 0);
-			m_buildingW = GetIntegerValue("BuildingW", 0);
-			m_buildingH = GetIntegerValue("BuildingH", 0);
+			b_upgradesUnits = upgradesUnitType == "UNIT";
+			b_upgradesPets = upgradesUnitType == "PET";
+			i_producesUnitsOfType = GetIntegerValue("ProducesUnitsOfType", 0);
+			b_freeBoost = GetBooleanValue("FreeBoost", 0);
+			i_chainAttackDistance = GetIntegerValue("ChainAttackDistance", 0);
+			i_buildingW = GetIntegerValue("BuildingW", 0);
+			i_buildingH = GetIntegerValue("BuildingH", 0);
 
-			if (m_buildingW == 0)
+			if (i_buildingW == 0)
 			{
-				m_buildingW = m_width;
+				i_buildingW = i_width;
 			}
 
-			if (m_buildingH == 0)
+			if (i_buildingH == 0)
 			{
-				m_buildingH = m_height;
+				i_buildingH = i_height;
 			}
 
-			m_baseGfx = GetIntegerValue("BaseGfx", 0);
+			i_baseGfx = GetIntegerValue("BaseGfx", 0);
 			m_loadAmmoEffect = LogicDataTables.GetEffectByName(GetValue("LoadAmmoEffect", 0), this);
 			m_noAmmoEffect = LogicDataTables.GetEffectByName(GetValue("NoAmmoEffect", 0), this);
 			m_toggleAttackModeEffect = LogicDataTables.GetEffectByName(GetValue("ToggleAttackModeEffect", 0), this);
 			m_pickUpEffect = LogicDataTables.GetEffectByName(GetValue("PickUpEffect", 0), this);
 			m_placingEffect = LogicDataTables.GetEffectByName(GetValue("PlacingEffect", 0), this);
-			m_locked = GetBooleanValue("Locked", 0);
-			m_startingHomeCount = GetIntegerValue("StartingHomeCount", 0);
-			m_hidden = GetBooleanValue("Hidden", 0);
-			m_triggerRadius = (GetIntegerValue("TriggerRadius", 0) << 9) / 100;
-			m_forgesSpells = GetBooleanValue("ForgesSpells", 0);
-			m_forgesMiniSpells = GetBooleanValue("ForgesMiniSpells", 0);
-			m_isHeroBarrack = GetBooleanValue("IsHeroBarrack", 0);
-			m_aimRotateStep = GetIntegerValue("AimRotateStep", 0);
-			m_turnSpeed = GetIntegerValue("TurnSpeed", 0);
+			b_locked = GetBooleanValue("Locked", 0);
+			i_startingHomeCount = GetIntegerValue("StartingHomeCount", 0);
+			b_hidden = GetBooleanValue("Hidden", 0);
+			i_triggerRadius = (GetIntegerValue("TriggerRadius", 0) << 9) / 100;
+			b_forgesSpells = GetBooleanValue("ForgesSpells", 0);
+			b_forgesMiniSpells = GetBooleanValue("ForgesMiniSpells", 0);
+			b_isHeroBarrack = GetBooleanValue("IsHeroBarrack", 0);
+			i_aimRotateStep = GetIntegerValue("AimRotateStep", 0);
+			i_turnSpeed = GetIntegerValue("TurnSpeed", 0);
 
-			if (m_turnSpeed == 0)
+			if (i_turnSpeed == 0)
 			{
-				m_turnSpeed = 500;
+				i_turnSpeed = 500;
 			}
 
-			m_needsAim = GetBooleanValue("NeedsAim", 0);
-			m_exportNameBeamStart = GetValue("ExportNameBeamStart", 0);
-			m_exportNameBeamEnd = GetValue("ExportNameBeamEnd", 0);
-			m_shareHeroCombatData = GetBooleanValue("ShareHeroCombatData", 0);
-			m_dieDamageRadius = (GetIntegerValue("DieDamageRadius", 0) << 9) / 100;
-			m_dieDamageDelay = GetIntegerValue("DieDamageDelay", 0);
+			b_needsAim = GetBooleanValue("NeedsAim", 0);
+			s_exportNameBeamStart = GetValue("ExportNameBeamStart", 0);
+			s_exportNameBeamEnd = GetValue("ExportNameBeamEnd", 0);
+			b_shareHeroCombatData = GetBooleanValue("ShareHeroCombatData", 0);
+			i_dieDamageRadius = (GetIntegerValue("DieDamageRadius", 0) << 9) / 100;
+			i_dieDamageDelay = GetIntegerValue("DieDamageDelay", 0);
 
-			if (m_dieDamageDelay > 4000)
+			if (i_dieDamageDelay > 4000)
 			{
 				Debugger.Warning("m_dieDamageDelay too big");
-				m_dieDamageDelay = 4000;
+				i_dieDamageDelay = 4000;
 			}
 
-			m_isRed = GetBooleanValue("IsRed", 0);
-			m_redMul = GetIntegerValue("RedMul", 0);
-			m_greenMul = GetIntegerValue("GreenMul", 0);
-			m_blueMul = GetIntegerValue("BlueMul", 0);
+			b_isRed = GetBooleanValue("IsRed", 0);
+			i_redMul = GetIntegerValue("RedMul", 0);
+			i_greenMul = GetIntegerValue("GreenMul", 0);
+			i_blueMul = GetIntegerValue("BlueMul", 0);
 
-			m_selfAsAoeCenter = GetBooleanValue("SelfAsAoeCenter", 0);
-			m_newTargetAttackDelay = GetIntegerValue("NewTargetAttackDelay", 0);
-			m_gearUpLevelRequirement = GetIntegerValue("GearUpLevelRequirement", 0);
-			m_bunker = GetBooleanValue("Bunker", 0);
+			b_selfAsAoeCenter = GetBooleanValue("SelfAsAoeCenter", 0);
+			i_newTargetAttackDelay = GetIntegerValue("NewTargetAttackDelay", 0);
+			i_gearUpLevelRequirement = GetIntegerValue("GearUpLevelRequirement", 0);
+			b_bunker = GetBooleanValue("Bunker", 0);
 
 			int longestArraySize = m_row.GetBiggestArraySize();
 
@@ -312,58 +312,58 @@ namespace Supercell.Magic.Logic.Data
 			m_unlockWeaponMode = new LogicWeaponData[longestArraySize];
 			m_defenceTroopCharacter2 = new LogicCharacterData[longestArraySize];
 
-			m_buildCost = new int[longestArraySize];
-			m_ammoCost = new int[longestArraySize];
-			m_townHallLevel = new int[longestArraySize];
-			m_startUpgradeBoosterCost = new int[longestArraySize];
-			m_constructionTimes = new int[longestArraySize];
-			m_gearUpTime = new int[longestArraySize];
-			m_gearUpCost = new int[longestArraySize];
-			m_boostCost = new int[longestArraySize];
-			m_housingSpace = new int[longestArraySize];
-			m_housingSpaceAlt = new int[longestArraySize];
-			m_housingSpaceSiege = new int[longestArraySize];
-			m_resourcePer100Hours = new int[longestArraySize];
-			m_resourceMax = new int[longestArraySize];
-			m_resourceIconLimit = new int[longestArraySize];
-			m_hitpoints = new int[longestArraySize];
-			m_regenTime = new int[longestArraySize];
-			m_amountCanBeUpgraded = new int[longestArraySize];
-			m_unitProduction = new int[longestArraySize];
-			m_strengthWeight = new int[longestArraySize];
-			m_destructionXP = new int[longestArraySize];
-			m_defenceTroopCount = new int[longestArraySize];
-			m_defenceTroopLevel = new int[longestArraySize];
-			m_dieDamage = new int[longestArraySize];
+			ai_buildCost = new int[longestArraySize];
+			ai_ammoCost = new int[longestArraySize];
+			ai_townHallLevel = new int[longestArraySize];
+			ai_startUpgradeBoosterCost = new int[longestArraySize];
+			ai_constructionTimes = new int[longestArraySize];
+			ai_gearUpTime = new int[longestArraySize];
+			ai_gearUpCost = new int[longestArraySize];
+			ai_boostCost = new int[longestArraySize];
+			ai_housingSpace = new int[longestArraySize];
+			ai_housingSpaceAlt = new int[longestArraySize];
+			ai_housingSpaceSiege = new int[longestArraySize];
+			ai_resourcePer100Hours = new int[longestArraySize];
+			ai_resourceMax = new int[longestArraySize];
+			ai_resourceIconLimit = new int[longestArraySize];
+			ai_hitpoints = new int[longestArraySize];
+			ai_regenTime = new int[longestArraySize];
+			ai_amountCanBeUpgraded = new int[longestArraySize];
+			ai_unitProduction = new int[longestArraySize];
+			ai_strengthWeight = new int[longestArraySize];
+			ai_destructionXP = new int[longestArraySize];
+			ai_defenceTroopCount = new int[longestArraySize];
+			ai_defenceTroopLevel = new int[longestArraySize];
+			ai_dieDamage = new int[longestArraySize];
 			m_dieDamageEffect = new LogicEffectData[longestArraySize];
 			m_value736 = new LogicEffectData[longestArraySize];
 			m_value744 = new LogicEffectData[longestArraySize];
 			m_appearEffect = new LogicEffectData[longestArraySize];
-			m_value208 = new string[longestArraySize];
-			m_value1144 = new int[longestArraySize];
-			m_value1288 = GetName() == "Recovery Building" ? new int[longestArraySize] : null;
+			as_value208 = new string[longestArraySize];
+			ai_value1144 = new int[longestArraySize];
+			ai_value1288 = GetName() == "Recovery Building" ? new int[longestArraySize] : null;
 			m_value1224 = new LogicData[longestArraySize];
 			m_value1240 = new LogicData[longestArraySize];
-			m_value512 = new string[longestArraySize];
-			m_exportName = new string[longestArraySize];
-			m_alternateExportName = new string[longestArraySize];
-			m_exportNameNpc = new string[longestArraySize];
-			m_exportNameTriggered = new string[longestArraySize];
-			m_exportNameBuildAnim = new string[longestArraySize];
-			m_exportNameDamaged = new string[longestArraySize];
-			m_exportNameUpgrading = new string[longestArraySize];
-			m_alternateUpgradeExportName = new string[longestArraySize];
-			m_wallCornerType = new int[longestArraySize];
-			m_value1312 = new bool[longestArraySize];
-			m_value1328 = new bool[longestArraySize];
-			m_value1344 = new bool[longestArraySize];
-			m_defenderCount = new int[m_upgradeLevelCount];
-			m_defenderZ = new int[m_upgradeLevelCount];
-			m_altDefenderZ = new int[m_upgradeLevelCount];
-			m_secondaryTroopCnt = new int[m_upgradeLevelCount];
-			m_secondaryTroopLvl = new int[m_upgradeLevelCount];
-			m_loot = new int[m_upgradeLevelCount];
-			m_reward = new int[m_upgradeLevelCount];
+			as_value512 = new string[longestArraySize];
+			as_exportName = new string[longestArraySize];
+			as_alternateExportName = new string[longestArraySize];
+			as_exportNameNpc = new string[longestArraySize];
+			as_exportNameTriggered = new string[longestArraySize];
+			as_exportNameBuildAnim = new string[longestArraySize];
+			as_exportNameDamaged = new string[longestArraySize];
+			as_exportNameUpgrading = new string[longestArraySize];
+			as_alternateUpgradeExportName = new string[longestArraySize];
+			ai_wallCornerType = new int[longestArraySize];
+			ab_value1312 = new bool[longestArraySize];
+			ab_value1328 = new bool[longestArraySize];
+			ab_value1344 = new bool[longestArraySize];
+			ai_defenderCount = new int[i_upgradeLevelCount];
+			ai_defenderZ = new int[i_upgradeLevelCount];
+			ai_altDefenderZ = new int[i_upgradeLevelCount];
+			ai_secondaryTroopCnt = new int[i_upgradeLevelCount];
+			ai_secondaryTroopLvl = new int[i_upgradeLevelCount];
+			ai_loot = new int[i_upgradeLevelCount];
+			ai_reward = new int[i_upgradeLevelCount];
 
 			int scenarioCount = GetArraySize("PreviewScenario");
 			int altScenarioCount = GetArraySize("AltPreviewScenario");
@@ -383,54 +383,54 @@ namespace Supercell.Magic.Logic.Data
 					m_mergeRequirements.Add(new LogicMergeRequirement(i, mergeRequirement, this));
 				}
 
-				m_dieDamage[i] = GetClampedIntegerValue("DieDamage", i);
+				ai_dieDamage[i] = GetClampedIntegerValue("DieDamage", i);
 				m_dieDamageEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("DieDamageEffect", i), this);
 				m_value736[i] = LogicDataTables.GetEffectByName(GetClampedValue("DestroyEffect", i), this);
 				m_value744[i] = LogicDataTables.GetEffectByName(GetClampedValue("DestroyDamageEffect", i), this);
 				m_appearEffect[i] = LogicDataTables.GetEffectByName(GetClampedValue("AppearEffect", i), this);
 
 				// DefenderCharacter names an animation table, independent of the defending troop.
-				m_value208[i] = GetClampedValue("DefenderCharacter", i);
-				m_value1144[i] = GetClampedIntegerValue("AnimationActionFrame", i);
+				as_value208[i] = GetClampedValue("DefenderCharacter", i);
+				ai_value1144[i] = GetClampedIntegerValue("AnimationActionFrame", i);
 
-				if (m_value1288 != null)
+				if (ai_value1288 != null)
 				{
-					m_value1288[i] = GetClampedIntegerValue("HealthRecoveryPercent", i);
+					ai_value1288[i] = GetClampedIntegerValue("HealthRecoveryPercent", i);
 				}
 
-				m_value512[i] = GetClampedValue("ExportNameBase", i);
-				m_exportName[i] = GetClampedValue("ExportName", i);
-				m_exportNameTriggered[i] = GetClampedValue("ExportNameTriggered", i);
-				m_exportNameBuildAnim[i] = GetClampedValue("ExportNameBuildAnim", i);
-				m_exportNameDamaged[i] = GetClampedValue("ExportNameDamaged", i);
+				as_value512[i] = GetClampedValue("ExportNameBase", i);
+				as_exportName[i] = GetClampedValue("ExportName", i);
+				as_exportNameTriggered[i] = GetClampedValue("ExportNameTriggered", i);
+				as_exportNameBuildAnim[i] = GetClampedValue("ExportNameBuildAnim", i);
+				as_exportNameDamaged[i] = GetClampedValue("ExportNameDamaged", i);
 
 				string alternate = GetClampedValue("AlternateExportName", i);
 				string npc = GetClampedValue("ExportNameNpc", i);
 				string upgrading = GetClampedValue("ExportNameUpgradeAnim", i);
 				string alternateUpgrade = upgrading.Length > 0 ? GetClampedValue("AlternateUpgradeExportName", i) : string.Empty;
-				m_alternateExportName[i] = alternate.Length > 0 ? alternate : m_exportName[i];
-				m_exportNameNpc[i] = npc.Length > 0 ? npc : m_exportName[i];
-				m_exportNameUpgrading[i] = upgrading.Length > 0 ? upgrading : m_exportName[i];
-				m_alternateUpgradeExportName[i] = alternateUpgrade.Length > 0 ? alternateUpgrade : m_exportNameUpgrading[i];
+				as_alternateExportName[i] = alternate.Length > 0 ? alternate : as_exportName[i];
+				as_exportNameNpc[i] = npc.Length > 0 ? npc : as_exportName[i];
+				as_exportNameUpgrading[i] = upgrading.Length > 0 ? upgrading : as_exportName[i];
+				as_alternateUpgradeExportName[i] = alternateUpgrade.Length > 0 ? alternateUpgrade : as_exportNameUpgrading[i];
 
 				string wallCorner = GetClampedValue("WallCornerPieces", i);
 
 				if (string.Equals(wallCorner, "Looping", System.StringComparison.OrdinalIgnoreCase))
 				{
-					m_wallCornerType[i] = 1;
+					ai_wallCornerType[i] = 1;
 				}
 				else if (string.Equals(wallCorner, "Synced", System.StringComparison.OrdinalIgnoreCase))
 				{
-					m_wallCornerType[i] = 2;
+					ai_wallCornerType[i] = 2;
 				}
 				else if (wallCorner.Length > 0 && !string.Equals(wallCorner, "None", System.StringComparison.OrdinalIgnoreCase))
 				{
 					Debugger.Error("Unknown wall corner type " + wallCorner);
 				}
 
-				m_value1312[i] = GetBooleanValue("UseCustomCornerPiecesInEnds", i);
-				m_value1328[i] = GetBooleanValue("UseCustomCornerPiecesInTurns", i);
-				m_value1344[i] = GetBooleanValue("UseCustomCornerPiecesInTJunctions", i);
+				ab_value1312[i] = GetBooleanValue("UseCustomCornerPiecesInEnds", i);
+				ab_value1328[i] = GetBooleanValue("UseCustomCornerPiecesInTurns", i);
+				ab_value1344[i] = GetBooleanValue("UseCustomCornerPiecesInTJunctions", i);
 
 				string preview = i < scenarioCount ? GetValue("PreviewScenario", i) : string.Empty;
 				string altPreview = i < altScenarioCount ? GetValue("AltPreviewScenario", i) : string.Empty;
@@ -446,23 +446,23 @@ namespace Supercell.Magic.Logic.Data
 				m_value1224[i] = scenario;
 				m_value1240[i] = altScenario;
 
-				m_buildCost[i] = GetClampedIntegerValue("BuildCost", i);
-				m_housingSpace[i] = GetClampedIntegerValue("HousingSpace", i);
-				m_housingSpaceAlt[i] = GetClampedIntegerValue("HousingSpaceAlt", i);
-				m_housingSpaceSiege[i] = GetClampedIntegerValue("HousingSpaceSiege", i);
-				m_unitProduction[i] = GetClampedIntegerValue("UnitProduction", i);
-				m_gearUpCost[i] = GetClampedIntegerValue("GearUpCost", i);
-				m_boostCost[i] = GetClampedIntegerValue("BoostCost", i);
-				m_resourcePer100Hours[i] = GetClampedIntegerValue("ResourcePer100Hours", i);
-				m_resourceMax[i] = GetClampedIntegerValue("ResourceMax", i);
-				m_resourceIconLimit[i] = GetClampedIntegerValue("ResourceIconLimit", i);
-				m_hitpoints[i] = GetClampedIntegerValue("Hitpoints", i);
-				m_regenTime[i] = GetClampedIntegerValue("RegenTime", i);
-				m_amountCanBeUpgraded[i] = GetClampedIntegerValue("AmountCanBeUpgraded", i);
+				ai_buildCost[i] = GetClampedIntegerValue("BuildCost", i);
+				ai_housingSpace[i] = GetClampedIntegerValue("HousingSpace", i);
+				ai_housingSpaceAlt[i] = GetClampedIntegerValue("HousingSpaceAlt", i);
+				ai_housingSpaceSiege[i] = GetClampedIntegerValue("HousingSpaceSiege", i);
+				ai_unitProduction[i] = GetClampedIntegerValue("UnitProduction", i);
+				ai_gearUpCost[i] = GetClampedIntegerValue("GearUpCost", i);
+				ai_boostCost[i] = GetClampedIntegerValue("BoostCost", i);
+				ai_resourcePer100Hours[i] = GetClampedIntegerValue("ResourcePer100Hours", i);
+				ai_resourceMax[i] = GetClampedIntegerValue("ResourceMax", i);
+				ai_resourceIconLimit[i] = GetClampedIntegerValue("ResourceIconLimit", i);
+				ai_hitpoints[i] = GetClampedIntegerValue("Hitpoints", i);
+				ai_regenTime[i] = GetClampedIntegerValue("RegenTime", i);
+				ai_amountCanBeUpgraded[i] = GetClampedIntegerValue("AmountCanBeUpgraded", i);
 				m_buildResourceData[i] = LogicDataTables.GetResourceByName(GetClampedValue("BuildResource", i), this);
 				m_altBuildResourceData[i] = LogicDataTables.GetResourceByName(GetClampedValue("AltBuildResource", i), this);
-				m_startUpgradeBoosterCost[i] = LogicMath.Max(GetClampedIntegerValue("StartUpgradeBoosterCost", i), 1);
-				m_townHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("TownHallLevel", i) - 1, 0);
+				ai_startUpgradeBoosterCost[i] = LogicMath.Max(GetClampedIntegerValue("StartUpgradeBoosterCost", i), 1);
+				ai_townHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("TownHallLevel", i) - 1, 0);
 				m_storedResourceCounts[i] = new LogicArrayList<int>();
 				m_percentageStoredResourceCounts[i] = new LogicArrayList<int>();
 
@@ -476,15 +476,15 @@ namespace Supercell.Magic.Logic.Data
 
 				m_weaponData[i] = LogicDataTables.GetWeaponByName(GetClampedValue("Weapon", i), this);
 				m_unlockWeaponMode[i] = LogicDataTables.GetWeaponByName(GetClampedValue("UnlockWeaponMode", i), this);
-				m_gearUpTime[i] = 60 * GetClampedIntegerValue("GearUpTime", i);
-				m_constructionTimes[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
+				ai_gearUpTime[i] = 60 * GetClampedIntegerValue("GearUpTime", i);
+				ai_constructionTimes[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
 											  3600 * GetClampedIntegerValue("BuildTimeH", i) +
 											  60 * GetClampedIntegerValue("BuildTimeM", i) +
 											  GetIntegerValue("BuildTimeS", i);
-				m_destructionXP[i] = GetClampedIntegerValue("DestructionXP", i);
+				ai_destructionXP[i] = GetClampedIntegerValue("DestructionXP", i);
 				m_ammoResourceData[i] = LogicDataTables.GetResourceByName(GetClampedValue("AmmoResource", i), this);
-				m_ammoCost[i] = GetClampedIntegerValue("AmmoCost", i);
-				m_strengthWeight[i] = GetClampedIntegerValue("StrengthWeight", i);
+				ai_ammoCost[i] = GetClampedIntegerValue("AmmoCost", i);
+				ai_strengthWeight[i] = GetClampedIntegerValue("StrengthWeight", i);
 
 				string defenceTroopCharacter = GetClampedValue("DefenceTroopCharacter", i);
 
@@ -500,21 +500,21 @@ namespace Supercell.Magic.Logic.Data
 					m_defenceTroopCharacter2[i] = LogicDataTables.GetCharacterByName(defenceTroopCharacter2, this);
 				}
 
-				m_defenceTroopCount[i] = GetIntegerValue("DefenceTroopCount", i);
-				m_defenceTroopLevel[i] = GetIntegerValue("DefenceTroopLevel", i);
+				ai_defenceTroopCount[i] = GetIntegerValue("DefenceTroopCount", i);
+				ai_defenceTroopLevel[i] = GetIntegerValue("DefenceTroopLevel", i);
 
-				if (i > 0 && m_housingSpace[i] < m_housingSpace[i - 1])
+				if (i > 0 && ai_housingSpace[i] < ai_housingSpace[i - 1])
 					Debugger.Error("Building " + GetName() + " unit storage space decreases by upgrade level!");
-				if (m_gearUpCost[i] > 0 && m_gearUpTime[i] <= 0 || m_gearUpCost[i] <= 0 && m_gearUpTime[i] > 0)
+				if (ai_gearUpCost[i] > 0 && ai_gearUpTime[i] <= 0 || ai_gearUpCost[i] <= 0 && ai_gearUpTime[i] > 0)
 					Debugger.Error("invalid gear up settings. gear up time and cost must be set for levels where available");
 
-				m_defenderCount[i] = GetClampedIntegerValue("DefenderCount", i);
-				m_defenderZ[i] = (GetClampedIntegerValue("DefenderZ", i) << 9) / 100;
-				m_altDefenderZ[i] = (GetClampedIntegerValue("AltDefenderZ", i) << 9) / 100;
-				m_secondaryTroopCnt[i] = GetClampedIntegerValue("SecondaryTroopCnt", i);
-				m_secondaryTroopLvl[i] = GetClampedIntegerValue("SecondaryTroopLvl", i);
-				m_loot[i] = GetClampedIntegerValue("Loot", i);
-				m_reward[i] = GetClampedIntegerValue("Reward", i);
+				ai_defenderCount[i] = GetClampedIntegerValue("DefenderCount", i);
+				ai_defenderZ[i] = (GetClampedIntegerValue("DefenderZ", i) << 9) / 100;
+				ai_altDefenderZ[i] = (GetClampedIntegerValue("AltDefenderZ", i) << 9) / 100;
+				ai_secondaryTroopCnt[i] = GetClampedIntegerValue("SecondaryTroopCnt", i);
+				ai_secondaryTroopLvl[i] = GetClampedIntegerValue("SecondaryTroopLvl", i);
+				ai_loot[i] = GetClampedIntegerValue("Loot", i);
+				ai_reward[i] = GetClampedIntegerValue("Reward", i);
 			}
 
 			m_areaOfEffectSpellData = LogicDataTables.GetSpellByName(GetValue("AOESpell", 0), this);
@@ -537,21 +537,21 @@ namespace Supercell.Magic.Logic.Data
 				m_gearUpBuildingData = LogicDataTables.GetBuildingByName(gearUpBuilding, this);
 			}
 
-			m_isClockTower = GetName().Equals("Clock Tower");
-			m_isFlamer = GetName().Equals("Flamer");
-			m_isBarrackVillage2 = GetName().Equals("Barrack2");
+			b_isClockTower = GetName().Equals("Clock Tower");
+			b_isFlamer = GetName().Equals("Flamer");
+			b_isBarrackVillage2 = GetName().Equals("Barrack2");
 
 			m_activatedCombatAddBuildingClassData = LogicDataTables.GetBuildingClassByName(GetValue("ActivatedCombatAddBuildingClass", 0), this);
 			m_spellOnNearbyDamageData = LogicDataTables.GetSpellByName(GetValue("SpellOnNearbyDamage", 0), this);
-			m_defenceTroopDynamic = GetBooleanValue("DefenceTroopDynamic", 0);
+			b_defenceTroopDynamic = GetBooleanValue("DefenceTroopDynamic", 0);
 			m_secondaryTroopData = LogicDataTables.GetCharacterByName(GetValue("SecondaryTroop", 0), this);
-			m_spawnTimer = GetIntegerValue("SpawnTimer", 0);
-			m_secondaryTroopAttacker = GetIntegerValue("SecondaryTroopAttacker", 0);
-			m_dieSpellAttacker = GetBooleanValue("DieSpellAttacker", 0);
-			m_specialAbilities = new LogicArrayList<LogicSpecialAbilityData>[m_upgradeLevelCount];
-			m_specialAbilitiesLevel = new LogicArrayList<int>[m_upgradeLevelCount];
+			i_spawnTimer = GetIntegerValue("SpawnTimer", 0);
+			i_secondaryTroopAttacker = GetIntegerValue("SecondaryTroopAttacker", 0);
+			b_dieSpellAttacker = GetBooleanValue("DieSpellAttacker", 0);
+			m_specialAbilities = new LogicArrayList<LogicSpecialAbilityData>[i_upgradeLevelCount];
+			m_specialAbilitiesLevel = new LogicArrayList<int>[i_upgradeLevelCount];
 
-			for (int i = 0; i < m_upgradeLevelCount; i++)
+			for (int i = 0; i < i_upgradeLevelCount; i++)
 			{
 				string specialAbilities = GetClampedValue("SpecialAbilities", i);
 
@@ -588,12 +588,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetUpgradeLevelCount()
 		{
-			return m_upgradeLevelCount;
+			return i_upgradeLevelCount;
 		}
 
 		public int GetConstructionTime(int upgLevel, LogicLevel level, int ignoreBuildingCnt)
 		{
-			int time = m_constructionTimes[upgLevel];
+			int time = ai_constructionTimes[upgLevel];
 
 			if (m_armySlotType != LogicArmySlotType.NONE)
 			{
@@ -647,12 +647,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsAllianceCastle()
 		{
-			return m_bunker;
+			return b_bunker;
 		}
 
 		public bool IsLaboratory()
 		{
-			return m_upgradesUnits;
+			return b_upgradesUnits;
 		}
 
 		public LogicArrayList<LogicMergeRequirement> GetMergeRequirements()
@@ -681,18 +681,18 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetStartUpgradeBoosterCost(int index)
 		{
-			return m_startUpgradeBoosterCost[index];
+			return ai_startUpgradeBoosterCost[index];
 		}
 
 		/// <summary>Levels up by completing tasks instead of an ordinary upgrade.</summary>
 		public bool HasUpgradeTasks()
 		{
-			return m_upgradeTasks;
+			return b_upgradeTasks;
 		}
 
 		public int GetRequiredTasksForLevel(int upgLevel)
 		{
-			return m_upgradeTasks && upgLevel >= 0 && upgLevel < m_upgradeLevelCount ? m_upgradeTasksRequired[upgLevel] : 0;
+			return b_upgradeTasks && upgLevel >= 0 && upgLevel < i_upgradeLevelCount ? ai_upgradeTasksRequired[upgLevel] : 0;
 		}
 
 		public LogicMiniLevelData GetMiniLevelData()
@@ -703,32 +703,32 @@ namespace Supercell.Magic.Logic.Data
 		// The access to offset 1288 is inlined in LogicGameObjectManager::setNextStageAttack (0x100B0DBDC).
 		public int GetHealthRecoveryPercent(int upgLevel)
 		{
-			return m_value1288 != null && upgLevel >= 0 ? m_value1288[LogicMath.Min(upgLevel, m_upgradeLevelCount - 1)] : 0;
+			return ai_value1288 != null && upgLevel >= 0 ? ai_value1288[LogicMath.Min(upgLevel, i_upgradeLevelCount - 1)] : 0;
 		}
 
 		public string GetExportName(int upgLevel, bool npc, bool alternate)
 		{
-			return (alternate ? m_alternateExportName : npc ? m_exportNameNpc : m_exportName)[upgLevel];
+			return (alternate ? as_alternateExportName : npc ? as_exportNameNpc : as_exportName)[upgLevel];
 		}
 
 		public string GetExportNameUpgrading(int upgLevel, bool alternate)
 		{
-			return (alternate ? m_alternateUpgradeExportName : m_exportNameUpgrading)[upgLevel];
+			return (alternate ? as_alternateUpgradeExportName : as_exportNameUpgrading)[upgLevel];
 		}
 
 		public string GetExportNameBuildAnim(int upgLevel)
 		{
-			return m_exportNameBuildAnim[upgLevel].Length > 0 ? m_exportNameBuildAnim[upgLevel] : m_exportNameBuildAnim[0];
+			return as_exportNameBuildAnim[upgLevel].Length > 0 ? as_exportNameBuildAnim[upgLevel] : as_exportNameBuildAnim[0];
 		}
 
 		public string GetExportNameTriggered(int upgLevel)
 		{
-			return m_exportNameTriggered[upgLevel];
+			return as_exportNameTriggered[upgLevel];
 		}
 
 		public string GetExportNameDamaged(int upgLevel)
 		{
-			return m_exportNameDamaged[upgLevel];
+			return as_exportNameDamaged[upgLevel];
 		}
 
 		public bool HasWallCornerPieces(int upgLevel)
@@ -738,7 +738,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetWallCornerType(int upgLevel)
 		{
-			return upgLevel >= 0 && upgLevel < m_wallCornerType.Length ? m_wallCornerType[upgLevel] : 0;
+			return upgLevel >= 0 && upgLevel < ai_wallCornerType.Length ? ai_wallCornerType[upgLevel] : 0;
 		}
 
 		public LogicWeaponData GetWeaponData(int upgLevel)
@@ -771,22 +771,22 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsSeasonalDefense()
 		{
-			return m_seasonalDefense;
+			return b_seasonalDefense;
 		}
 
 		public bool IsBlacksmith()
 		{
-			return m_blacksmith;
+			return b_blacksmith;
 		}
 
 		public bool IsHeroTavern()
 		{
-			return m_heroTavern;
+			return b_heroTavern;
 		}
 
 		public bool IsPetShop()
 		{
-			return m_upgradesPets;
+			return b_upgradesPets;
 		}
 
 		/// <summary>0 no builder, 1 builder's hut, 2 the master builder of the Builder Hall, 3 the outpost of the second stage, 4 the hut of the sixth builder.</summary>
@@ -807,32 +807,32 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsLocked()
 		{
-			return m_locked;
+			return b_locked;
 		}
 
 		public bool IsClockTower()
 		{
-			return m_isClockTower;
+			return b_isClockTower;
 		}
 
 		public bool IsFlamer()
 		{
-			return m_isFlamer;
+			return b_isFlamer;
 		}
 
 		public bool IsBarrackVillage2()
 		{
-			return m_isBarrackVillage2;
+			return b_isBarrackVillage2;
 		}
 
 		public int GetUnitStorageCapacity(int level)
 		{
-			return m_housingSpace[level];
+			return ai_housingSpace[level];
 		}
 
 		public bool HasCombatStorageCapacity(int level)
 		{
-			return m_housingSpace[level] > 0 || m_housingSpaceAlt[level] > 0 || m_housingSpaceSiege[level] > 0;
+			return ai_housingSpace[level] > 0 || ai_housingSpaceAlt[level] > 0 || ai_housingSpaceSiege[level] > 0;
 		}
 
 		/// <summary>Housing for one combat item type: 0 troops, 1 spells, 3 siege machines.</summary>
@@ -841,17 +841,17 @@ namespace Supercell.Magic.Logic.Data
 			switch (combatItemType)
 			{
 				case 1:
-					return m_housingSpaceAlt[level];
+					return ai_housingSpaceAlt[level];
 				case 3:
-					return m_housingSpaceSiege[level];
+					return ai_housingSpaceSiege[level];
 				default:
-					return m_housingSpace[level];
+					return ai_housingSpace[level];
 			}
 		}
 
 		public int GetAltUnitStorageCapacity(int level)
 		{
-			return m_housingSpaceAlt[level];
+			return ai_housingSpaceAlt[level];
 		}
 
 		public LogicResourceData GetGearUpResource()
@@ -905,7 +905,7 @@ namespace Supercell.Magic.Logic.Data
 			if (IsCapitalObject())
 			{
 				LogicCapitalDistrictData districtData = level?.GetValue1296();
-				return districtData != null && m_buildingClass.IsWall() ? m_buildCost[index] * districtData.GetWallCostMultiplier() : m_buildCost[index];
+				return districtData != null && m_buildingClass.IsWall() ? ai_buildCost[index] * districtData.GetWallCostMultiplier() : ai_buildCost[index];
 			}
 
 			if (m_armySlotType == LogicArmySlotType.NONE)
@@ -915,7 +915,7 @@ namespace Supercell.Magic.Logic.Data
 					return LogicDataTables.GetGlobals().GetWorkerCost(level);
 				}
 
-				return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(m_buildCost[index], level, this, index);
+				return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(ai_buildCost[index], level, this, index);
 			}
 
 			int campCount = level.GetGameObjectManagerAt(1).GetGameObjectCountByData(this);
@@ -934,7 +934,7 @@ namespace Supercell.Magic.Logic.Data
 
 			if (index != 0 || LogicDataTables.GetTownHallLevelCount() < 1)
 			{
-				return m_townHallLevel[index];
+				return ai_townHallLevel[index];
 			}
 
 			for (int i = 0; i < LogicDataTables.GetTownHallLevelCount(); i++)
@@ -947,17 +947,17 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-			return m_townHallLevel[index];
+			return ai_townHallLevel[index];
 		}
 
 		public int GetWidth()
 		{
-			return m_width;
+			return i_width;
 		}
 
 		public int GetHeight()
 		{
-			return m_height;
+			return i_height;
 		}
 
 		public override int GetImmunityType()
@@ -967,7 +967,7 @@ namespace Supercell.Magic.Logic.Data
 				return 16;
 			}
 
-			if (m_bunker || m_buildingClass.IsTownHall() || m_buildingClass.IsTownHall2() && GetStage() >= 0)
+			if (b_bunker || m_buildingClass.IsTownHall() || m_buildingClass.IsTownHall2() && GetStage() >= 0)
 			{
 				return 4;
 			}
@@ -1007,7 +1007,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetMaxUpgradeLevelForTownHallLevel(int townHallLevel)
 		{
-			int count = m_upgradeLevelCount;
+			int count = i_upgradeLevelCount;
 
 			while (count > 0)
 			{
@@ -1022,11 +1022,11 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetMinUpgradeLevelForGearUp()
 		{
-			int count = m_upgradeLevelCount;
+			int count = i_upgradeLevelCount;
 
 			for (int i = 0; i < count; i++)
 			{
-				if (m_gearUpCost[i] > 0)
+				if (ai_gearUpCost[i] > 0)
 				{
 					return i;
 				}
@@ -1047,32 +1047,32 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetResourcePer100Hours(int index)
 		{
-			return m_resourcePer100Hours[index];
+			return ai_resourcePer100Hours[index];
 		}
 
 		public int GetResourceMax(int index)
 		{
-			return m_resourceMax[index];
+			return ai_resourceMax[index];
 		}
 
 		public int GetResourceIconLimit(int index)
 		{
-			return m_resourceIconLimit[index];
+			return ai_resourceIconLimit[index];
 		}
 
 		public int GetBoostCost(int index)
 		{
-			return m_boostCost[index];
+			return ai_boostCost[index];
 		}
 
 		public int GetHitpoints(int index)
 		{
-			return m_hitpoints[index];
+			return ai_hitpoints[index];
 		}
 
 		public int GetRegenerationTime(int index)
 		{
-			return m_regenTime[index];
+			return ai_regenTime[index];
 		}
 
 		public int GetAmmoCost(int index, int count)
@@ -1082,7 +1082,7 @@ namespace Supercell.Magic.Logic.Data
 				return 0;
 			}
 
-			return LogicMath.Max(m_ammoCost[index] * count / m_attackItemData[index].GetAmmoCount(), 1);
+			return LogicMath.Max(ai_ammoCost[index] * count / m_attackItemData[index].GetAmmoCount(), 1);
 		}
 
 		public LogicResourceData GetAmmoResourceData(int idx)
@@ -1092,37 +1092,37 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetAmountCanBeUpgraded(int index)
 		{
-			return m_amountCanBeUpgraded[index];
+			return ai_amountCanBeUpgraded[index];
 		}
 
 		public int GetGearUpCost(int index, LogicLevel level)
 		{
-			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(m_gearUpCost[index], level, null, 0);
+			return LogicGamePlayUtil.CalcBuildingCostWithDiscounts(ai_gearUpCost[index], level, null, 0);
 		}
 
 		public int GetGearUpTime(int index, LogicLevel level)
 		{
-			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(m_gearUpTime[index], level, null, 0);
+			return LogicGamePlayUtil.CalcBuildingTimeWithDiscounts(ai_gearUpTime[index], level, null, 0);
 		}
 
 		public string GetExportNameNpc()
 		{
-			return m_exportNameNpc[0];
+			return as_exportNameNpc[0];
 		}
 
 		public string GetExportNameConstruction()
 		{
-			return m_exportNameConstruction;
+			return s_exportNameConstruction;
 		}
 
 		public string GetExportNameLocked()
 		{
-			return m_exportNameLocked;
+			return s_exportNameLocked;
 		}
 
 		public bool IsLootOnDestruction()
 		{
-			return m_lootOnDestruction;
+			return b_lootOnDestruction;
 		}
 
 		public LogicArmySlotType GetArmySlotType()
@@ -1132,27 +1132,27 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsFreeBoost()
 		{
-			return m_freeBoost;
+			return b_freeBoost;
 		}
 
 		public int GetChainAttackDistance()
 		{
-			return m_chainAttackDistance;
+			return i_chainAttackDistance;
 		}
 
 		public int GetBuildingW()
 		{
-			return m_buildingW;
+			return i_buildingW;
 		}
 
 		public int GetBuildingH()
 		{
-			return m_buildingH;
+			return i_buildingH;
 		}
 
 		public int GetBaseGfx()
 		{
-			return m_baseGfx;
+			return i_baseGfx;
 		}
 
 		public LogicEffectData GetLoadAmmoEffect()
@@ -1182,17 +1182,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetStartingHomeCount()
 		{
-			return m_startingHomeCount;
+			return i_startingHomeCount;
 		}
 
 		public bool IsHidden()
 		{
-			return m_hidden;
+			return b_hidden;
 		}
 
 		public int GetTriggerRadius()
 		{
-			return m_triggerRadius;
+			return i_triggerRadius;
 		}
 
 		public LogicEffectData GetAppearEffect()
@@ -1202,47 +1202,47 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsForgesSpells()
 		{
-			return m_forgesSpells;
+			return b_forgesSpells;
 		}
 
 		public bool IsForgesMiniSpells()
 		{
-			return m_forgesMiniSpells;
+			return b_forgesMiniSpells;
 		}
 
 		public int GetAimRotateStep()
 		{
-			return m_aimRotateStep;
+			return i_aimRotateStep;
 		}
 
 		public int GetTurnSpeed()
 		{
-			return m_turnSpeed;
+			return i_turnSpeed;
 		}
 
 		public bool IsNeedsAim()
 		{
-			return m_needsAim;
+			return b_needsAim;
 		}
 
 		public string GetExportNameBeamStart()
 		{
-			return m_exportNameBeamStart;
+			return s_exportNameBeamStart;
 		}
 
 		public string GetExportNameBeamEnd()
 		{
-			return m_exportNameBeamEnd;
+			return s_exportNameBeamEnd;
 		}
 
 		public bool GetShareHeroCombatData()
 		{
-			return m_shareHeroCombatData;
+			return b_shareHeroCombatData;
 		}
 
 		public int GetDieDamageRadius()
 		{
-			return m_dieDamageRadius;
+			return i_dieDamageRadius;
 		}
 
 		public LogicEffectData GetDieDamageEffect(int upgLevel = 0)
@@ -1252,27 +1252,27 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetDieDamage(int upgLevel)
 		{
-			return LogicGamePlayUtil.DPSToSingleHit(m_dieDamage[upgLevel], 1000);
+			return LogicGamePlayUtil.DPSToSingleHit(ai_dieDamage[upgLevel], 1000);
 		}
 
 		public int GetDieDamageDelay()
 		{
-			return m_dieDamageDelay;
+			return i_dieDamageDelay;
 		}
 
 		public int GetRedMul()
 		{
-			return m_redMul;
+			return i_redMul;
 		}
 
 		public int GetGreenMul()
 		{
-			return m_greenMul;
+			return i_greenMul;
 		}
 
 		public int GetBlueMul()
 		{
-			return m_blueMul;
+			return i_blueMul;
 		}
 
 		public LogicCharacterData GetDefenceTroopCharacter(int upgLevel)
@@ -1287,43 +1287,43 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetDefenceTroopCount(int upgLevel)
 		{
-			return m_defenceTroopCount[upgLevel];
+			return ai_defenceTroopCount[upgLevel];
 		}
 
 		public int GetDefenceTroopLevel(int upgLevel)
 		{
-			return m_defenceTroopLevel[upgLevel];
+			return ai_defenceTroopLevel[upgLevel];
 		}
 
 		public bool IsSelfAsAoeCenter()
 		{
-			return m_selfAsAoeCenter;
+			return b_selfAsAoeCenter;
 		}
 
 		public int GetNewTargetAttackDelay()
 		{
-			return m_newTargetAttackDelay;
+			return i_newTargetAttackDelay;
 		}
 
 		public int GetGearUpLevelRequirement()
 		{
-			return m_gearUpLevelRequirement;
+			return i_gearUpLevelRequirement;
 		}
 
 		public int GetProducesUnitsOfType()
 		{
-			return m_producesUnitsOfType;
+			return i_producesUnitsOfType;
 		}
 
 		/// <summary>The combat item type that the building trains, or -1.</summary>
 		public int GetUnitProductionType()
 		{
 			// v17.360.13 LogicBuildingData +140
-			switch (m_producesUnitsOfType)
+			switch (i_producesUnitsOfType)
 			{
 				case 1:
 				case 2:
-					return m_forgesSpells ? LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL : LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER;
+					return b_forgesSpells ? LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL : LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER;
 				case 3:
 					return LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE;
 				default:
@@ -1333,27 +1333,27 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsHeroBarrack()
 		{
-			return m_isHeroBarrack;
+			return b_isHeroBarrack;
 		}
 
 		public bool IsRed()
 		{
-			return m_isRed;
+			return b_isRed;
 		}
 
 		public int GetUnitProduction(int index)
 		{
-			return m_unitProduction[index];
+			return ai_unitProduction[index];
 		}
 
 		public int GetStrengthWeight(int index)
 		{
-			return m_strengthWeight[index];
+			return ai_strengthWeight[index];
 		}
 
 		public int GetDestructionXP(int index)
 		{
-			return m_destructionXP[index];
+			return ai_destructionXP[index];
 		}
 
 		public LogicBuildingClassData GetSecondaryTargetingClass()
@@ -1378,42 +1378,42 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool GetDefenceTroopDynamic()
 		{
-			return m_defenceTroopDynamic;
+			return b_defenceTroopDynamic;
 		}
 
 		public int GetDefenderCount(int upgLevel)
 		{
-			return m_defenderCount[upgLevel];
+			return ai_defenderCount[upgLevel];
 		}
 
 		public int GetDefenderZ(int upgLevel)
 		{
-			return m_defenderZ[upgLevel];
+			return ai_defenderZ[upgLevel];
 		}
 
 		public int GetAltDefenderZ(int upgLevel)
 		{
-			return m_altDefenderZ[upgLevel];
+			return ai_altDefenderZ[upgLevel];
 		}
 
 		public int GetSecondaryTroopCnt(int upgLevel)
 		{
-			return m_secondaryTroopCnt[upgLevel];
+			return ai_secondaryTroopCnt[upgLevel];
 		}
 
 		public int GetSecondaryTroopLvl(int upgLevel)
 		{
-			return m_secondaryTroopLvl[upgLevel];
+			return ai_secondaryTroopLvl[upgLevel];
 		}
 
 		public int GetLoot(int upgLevel)
 		{
-			return m_loot[upgLevel];
+			return ai_loot[upgLevel];
 		}
 
 		public int GetReward(int upgLevel)
 		{
-			return m_reward[upgLevel];
+			return ai_reward[upgLevel];
 		}
 
 		public LogicCharacterData GetSecondaryTroop()
@@ -1423,17 +1423,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetSpawnTimer()
 		{
-			return m_spawnTimer;
+			return i_spawnTimer;
 		}
 
 		public int GetSecondaryTroopAttacker()
 		{
-			return m_secondaryTroopAttacker;
+			return i_secondaryTroopAttacker;
 		}
 
 		public bool GetDieSpellAttacker()
 		{
-			return m_dieSpellAttacker;
+			return b_dieSpellAttacker;
 		}
 
 		public LogicArrayList<LogicSpecialAbilityData> GetSpecialAbilities(int upgLevel)

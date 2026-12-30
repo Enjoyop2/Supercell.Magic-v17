@@ -10,15 +10,15 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 19;
 
-		private int m_discountedCostPercent;
+		private int i_discountedCostPercent;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_discountedCostPercent = LogicJSONHelper.GetInt(jsonObject, "discountedCostPercent");
-			DoFieldAssert(m_discountedCostPercent > 0, "discountedCostPercent", "Cannot give for free");
-			DoFieldAssert(m_discountedCostPercent < 100, "discountedCostPercent", "Must provide some discount");
+			i_discountedCostPercent = LogicJSONHelper.GetInt(jsonObject, "discountedCostPercent");
+			DoFieldAssert(i_discountedCostPercent > 0, "discountedCostPercent", "Cannot give for free");
+			DoFieldAssert(i_discountedCostPercent < 100, "discountedCostPercent", "Must provide some discount");
 
 			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.SUPER_LICENCE);
 			int minDuration = int.MaxValue;
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
-			jsonObject.Put("discountedCostPercent", new LogicJSONNumber(m_discountedCostPercent));
+			jsonObject.Put("discountedCostPercent", new LogicJSONNumber(i_discountedCostPercent));
 			return jsonObject;
 		}
 
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetDiscountedCostPercent()
 		{
-			return m_discountedCostPercent;
+			return i_discountedCostPercent;
 		}
 	}
 }

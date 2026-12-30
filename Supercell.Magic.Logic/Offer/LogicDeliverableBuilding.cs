@@ -12,32 +12,32 @@ namespace Supercell.Magic.Logic.Offer
 	{
 		private LogicBuildingData m_buildingData;
 
-		private int m_buildingLevel;
-		private int m_buildingCount;
+		private int i_buildingLevel;
+		private int i_buildingCount;
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
 			m_buildingData = null;
-			m_buildingCount = 0;
-			m_buildingLevel = 0;
+			i_buildingCount = 0;
+			i_buildingLevel = 0;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_buildingLevel = stream.ReadVInt();
+			i_buildingLevel = stream.ReadVInt();
 			m_buildingData = (LogicBuildingData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BUILDING);
-			m_buildingCount = stream.ReadVInt();
+			i_buildingCount = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_buildingLevel);
+			encoder.WriteVInt(i_buildingLevel);
 			ByteStreamHelper.WriteDataReference(encoder, m_buildingData);
-			encoder.WriteVInt(m_buildingCount);
+			encoder.WriteVInt(i_buildingCount);
 		}
 
 		public override void WriteToJSON(LogicJSONObject jsonObject)
@@ -46,8 +46,8 @@ namespace Supercell.Magic.Logic.Offer
 
 			LogicJSONHelper.SetLogicData(jsonObject, "building", m_buildingData);
 
-			jsonObject.Put("buildingNumber", new LogicJSONNumber(m_buildingCount));
-			jsonObject.Put("buildingLevel", new LogicJSONNumber(m_buildingLevel));
+			jsonObject.Put("buildingNumber", new LogicJSONNumber(i_buildingCount));
+			jsonObject.Put("buildingLevel", new LogicJSONNumber(i_buildingLevel));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -55,17 +55,17 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_buildingData = (LogicBuildingData)LogicJSONHelper.GetLogicData(jsonObject, "building");
-			m_buildingCount = LogicJSONHelper.GetInt(jsonObject, "buildingNumber", 0);
-			m_buildingLevel = LogicJSONHelper.GetInt(jsonObject, "buildingLevel", 0);
+			i_buildingCount = LogicJSONHelper.GetInt(jsonObject, "buildingNumber", 0);
+			i_buildingLevel = LogicJSONHelper.GetInt(jsonObject, "buildingLevel", 0);
 
 			if (m_buildingData.IsHeroBarrack())
 			{
-				m_buildingLevel = LogicMath.Clamp(m_buildingLevel, 0, m_buildingData.GetHeroData().GetUpgradeLevelCount() - 1);
-				m_buildingCount = m_buildingLevel > 0 ? 1 : 0;
+				i_buildingLevel = LogicMath.Clamp(i_buildingLevel, 0, m_buildingData.GetHeroData().GetUpgradeLevelCount() - 1);
+				i_buildingCount = i_buildingLevel > 0 ? 1 : 0;
 			}
 			else
 			{
-				m_buildingLevel = LogicMath.Clamp(m_buildingLevel, 0, m_buildingData.GetUpgradeLevelCount() - 1);
+				i_buildingLevel = LogicMath.Clamp(i_buildingLevel, 0, m_buildingData.GetUpgradeLevelCount() - 1);
 			}
 		}
 
@@ -78,12 +78,12 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			if (IsRevoke())
 			{
-				return LogicRevokeHelper.RevokeBuilding(level, m_buildingData, m_buildingLevel);
+				return LogicRevokeHelper.RevokeBuilding(level, m_buildingData, i_buildingLevel);
 			}
 
 			if (IsAvailable(level, 0))
 			{
-				level.AddUnplacedBuilding(new LogicDataSlot(m_buildingData, m_buildingLevel));
+				level.AddUnplacedBuilding(new LogicDataSlot(m_buildingData, i_buildingLevel));
 				return true;
 			}
 
@@ -108,13 +108,13 @@ namespace Supercell.Magic.Logic.Offer
 				: level.GetHomeOwnerAvatar().GetTownHallLevel();
 			int unlockedBuildingCount = LogicDataTables.GetTownHallLevel(townHallLevel).GetUnlockedBuildingCount(m_buildingData);
 
-			if ((placedBuildingCount >= unlockedBuildingCount || m_buildingCount != 0) &&
-				(m_buildingCount != placedBuildingCount + 1 || m_buildingCount > unlockedBuildingCount))
+			if ((placedBuildingCount >= unlockedBuildingCount || i_buildingCount != 0) &&
+				(i_buildingCount != placedBuildingCount + 1 || i_buildingCount > unlockedBuildingCount))
 			{
 				return false;
 			}
 
-			return m_buildingLevel <= (m_buildingData.IsHeroBarrack()
+			return i_buildingLevel <= (m_buildingData.IsHeroBarrack()
 				? m_buildingData.GetHeroData().GetMaxUpgradeLevelForTownHallLevel(townHallLevel)
 				: m_buildingData.GetMaxUpgradeLevelForTownHallLevel(townHallLevel));
 		}
@@ -126,7 +126,7 @@ namespace Supercell.Magic.Logic.Offer
 			if (m_buildingData.IsWorkerBuilding())
 			{
 				LogicDeliverableBuilding.AddCost(logicDeliverableBundle, m_buildingData.GetBuildResource(0),
-												 LogicDataTables.GetGlobals().GetWorkerCostForWorkerCount(m_buildingCount - 1));
+												 LogicDataTables.GetGlobals().GetWorkerCostForWorkerCount(i_buildingCount - 1));
 			}
 			else if (m_buildingData.IsHeroBarrack())
 			{
@@ -134,14 +134,14 @@ namespace Supercell.Magic.Logic.Offer
 
 				LogicDeliverableBuilding.AddCost(logicDeliverableBundle, m_buildingData.GetBuildResource(0), m_buildingData.GetBuildCost(0, level));
 
-				for (int i = 1; heroData != null && i <= m_buildingLevel; i++)
+				for (int i = 1; heroData != null && i <= i_buildingLevel; i++)
 				{
 					LogicDeliverableBuilding.AddCost(logicDeliverableBundle, heroData.GetUpgradeResource(i), heroData.GetUpgradeCost(i, level));
 				}
 			}
 			else
 			{
-				for (int i = 0; i <= m_buildingLevel; i++)
+				for (int i = 0; i <= i_buildingLevel; i++)
 				{
 					LogicDeliverableBuilding.AddCost(logicDeliverableBundle, m_buildingData.GetBuildResource(i), m_buildingData.GetBuildCost(i, level));
 				}
@@ -184,22 +184,22 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetBuildingLevel()
 		{
-			return m_buildingLevel;
+			return i_buildingLevel;
 		}
 
 		public void SetBuildingLevel(int value)
 		{
-			m_buildingLevel = value;
+			i_buildingLevel = value;
 		}
 
 		public int GetBuildingCount()
 		{
-			return m_buildingCount;
+			return i_buildingCount;
 		}
 
 		public void SetBuildingCount(int value)
 		{
-			m_buildingCount = value;
+			i_buildingCount = value;
 		}
 	}
 }

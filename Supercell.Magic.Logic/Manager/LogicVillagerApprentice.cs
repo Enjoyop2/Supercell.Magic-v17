@@ -20,8 +20,8 @@ namespace Supercell.Magic.Logic.Manager
 		protected int m_state;
 		protected int m_level;
 
-		private bool m_recurrentUsage;
-		private bool m_seen;
+		private bool b_recurrentUsage;
+		private bool b_seen;
 
 		public LogicVillagerApprentice(LogicVillagerApprenticeData data)
 		{
@@ -56,12 +56,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool IsSeen()
 		{
-			return m_seen;
+			return b_seen;
 		}
 
 		public void SetSeen(bool seen)
 		{
-			m_seen = seen;
+			b_seen = seen;
 		}
 
 		public int GetJobTimeRemaining(LogicLevel level)
@@ -82,8 +82,8 @@ namespace Supercell.Magic.Logic.Manager
 				StartJobTimer(remainingSeconds, level);
 			}
 
-			m_recurrentUsage = LogicJSONHelper.GetBool(jsonObject, "recurrentUsage");
-			m_seen = LogicJSONHelper.GetBool(jsonObject, "seen");
+			b_recurrentUsage = LogicJSONHelper.GetBool(jsonObject, "recurrentUsage");
+			b_seen = LogicJSONHelper.GetBool(jsonObject, "seen");
 		}
 
 		public virtual void Save(LogicJSONObject jsonObject, LogicLevel level)
@@ -96,18 +96,18 @@ namespace Supercell.Magic.Logic.Manager
 			jsonObject.Put("dataId", new LogicJSONNumber(m_data.GetGlobalID()));
 			jsonObject.Put("level", new LogicJSONNumber(m_level));
 			jsonObject.Put("state", new LogicJSONNumber(m_state));
-			jsonObject.Put("recurrentUsage", new LogicJSONBoolean(m_recurrentUsage));
-			jsonObject.Put("seen", new LogicJSONBoolean(m_seen));
+			jsonObject.Put("recurrentUsage", new LogicJSONBoolean(b_recurrentUsage));
+			jsonObject.Put("seen", new LogicJSONBoolean(b_seen));
 		}
 
 		public bool IsRecurrentUsage()
 		{
-			return m_recurrentUsage;
+			return b_recurrentUsage;
 		}
 
 		public void SetRecurrentUsage(bool recurrentUsage)
 		{
-			m_recurrentUsage = recurrentUsage;
+			b_recurrentUsage = recurrentUsage;
 		}
 
 		public virtual void Tick(LogicLevel level)

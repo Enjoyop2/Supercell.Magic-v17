@@ -9,9 +9,9 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 28320;
 
-		private int m_streamEndSubtick;
-		private int m_attackerSpectatorCount;
-		private int m_defenderSpectatorCount;
+		private int i_streamEndSubtick;
+		private int i_attackerSpectatorCount;
+		private int i_defenderSpectatorCount;
 		private LogicArrayList<LogicCommand> m_commands;
 
 		public LiveReplayDataMessage() : this(0)
@@ -28,9 +28,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Decode();
 
-			m_streamEndSubtick = m_stream.ReadVInt();
-			m_attackerSpectatorCount = m_stream.ReadVInt();
-			m_defenderSpectatorCount = m_stream.ReadVInt();
+			i_streamEndSubtick = m_stream.ReadVInt();
+			i_attackerSpectatorCount = m_stream.ReadVInt();
+			i_defenderSpectatorCount = m_stream.ReadVInt();
 
 			m_commands = null;
 
@@ -61,9 +61,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteVInt(m_streamEndSubtick);
-			m_stream.WriteVInt(m_attackerSpectatorCount);
-			m_stream.WriteVInt(m_defenderSpectatorCount);
+			m_stream.WriteVInt(i_streamEndSubtick);
+			m_stream.WriteVInt(i_attackerSpectatorCount);
+			m_stream.WriteVInt(i_defenderSpectatorCount);
 
 			if (m_commands != null)
 			{
@@ -94,40 +94,40 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_streamEndSubtick = 0;
-			m_attackerSpectatorCount = 0;
-			m_defenderSpectatorCount = 0;
+			i_streamEndSubtick = 0;
+			i_attackerSpectatorCount = 0;
+			i_defenderSpectatorCount = 0;
 			m_commands = null;
 		}
 
 		public int GetStreamEndSubtick()
 		{
-			return m_streamEndSubtick;
+			return i_streamEndSubtick;
 		}
 
 		public void SetStreamEndSubtick(int value)
 		{
-			m_streamEndSubtick = value;
+			i_streamEndSubtick = value;
 		}
 
 		public int GetAttackerSpectatorCount()
 		{
-			return m_attackerSpectatorCount;
+			return i_attackerSpectatorCount;
 		}
 
 		public void SetAttackerSpectatorCount(int value)
 		{
-			m_attackerSpectatorCount = value;
+			i_attackerSpectatorCount = value;
 		}
 
 		public int GetDefenderSpectatorCount()
 		{
-			return m_defenderSpectatorCount;
+			return i_defenderSpectatorCount;
 		}
 
 		public void SetDefenderSpectatorCount(int value)
 		{
-			m_defenderSpectatorCount = value;
+			i_defenderSpectatorCount = value;
 		}
 
 		public LogicArrayList<LogicCommand> RemoveCommands()

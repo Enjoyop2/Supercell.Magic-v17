@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicAllianceGamesFinaliseAllianceScoreCommand : LogicCommand
 	{
-		private int m_gamesId;
+		private int i_gamesId;
 		private LogicLong m_allianceId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gamesId = stream.ReadInt();
+			i_gamesId = stream.ReadInt();
 			m_allianceId = stream.ReadLong();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_gamesId);
+			encoder.WriteInt(i_gamesId);
 			encoder.WriteLong(m_allianceId);
 		}
 
@@ -28,7 +28,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			LogicAllianceGamesManager allianceGamesManager = level.GetAllianceGamesManager();
 
-			if (allianceGamesManager.GetLastParticipatedGamesId() != m_gamesId)
+			if (allianceGamesManager.GetLastParticipatedGamesId() != i_gamesId)
 			{
 				return -1;
 			}
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			level.GetGameListener().FinaliseAllianceGamesScore(m_allianceId, m_gamesId);
+			level.GetGameListener().FinaliseAllianceGamesScore(m_allianceId, i_gamesId);
 			return 0;
 		}
 

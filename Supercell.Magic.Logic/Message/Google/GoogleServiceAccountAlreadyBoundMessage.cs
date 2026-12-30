@@ -8,10 +8,10 @@ namespace Supercell.Magic.Logic.Message.Google
 	{
 		public const int MESSAGE_TYPE = 23494;
 
-		private string m_googleServiceId;
+		private string s_googleServiceId;
 		private LogicLong m_accountId;
-		private string m_passToken;
-		private bool m_value176;
+		private string s_passToken;
+		private bool b_value176;
 		private LogicClientAvatar m_avatar;
 
 		public GoogleServiceAccountAlreadyBoundMessage() : this(0)
@@ -28,15 +28,15 @@ namespace Supercell.Magic.Logic.Message.Google
 		{
 			base.Decode();
 
-			m_googleServiceId = m_stream.ReadString(900000);
+			s_googleServiceId = m_stream.ReadString(900000);
 
 			if (m_stream.ReadBoolean())
 			{
 				m_accountId = m_stream.ReadLong();
 			}
 
-			m_passToken = m_stream.ReadString(900000);
-			m_value176 = m_stream.ReadBoolean();
+			s_passToken = m_stream.ReadString(900000);
+			b_value176 = m_stream.ReadBoolean();
 
 			m_avatar = new LogicClientAvatar();
 			m_avatar.Decode(m_stream);
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Message.Google
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_googleServiceId);
+			m_stream.WriteString(s_googleServiceId);
 
 			if (m_accountId != null)
 			{
@@ -58,8 +58,8 @@ namespace Supercell.Magic.Logic.Message.Google
 				m_stream.WriteBoolean(false);
 			}
 
-			m_stream.WriteString(m_passToken);
-			m_stream.WriteBoolean(m_value176);
+			m_stream.WriteString(s_passToken);
+			m_stream.WriteBoolean(b_value176);
 			m_avatar.Encode(m_stream);
 		}
 
@@ -77,23 +77,23 @@ namespace Supercell.Magic.Logic.Message.Google
 		{
 			base.Destruct();
 
-			m_googleServiceId = null;
+			s_googleServiceId = null;
 			m_accountId = null;
-			m_passToken = null;
-			m_value176 = false;
+			s_passToken = null;
+			b_value176 = false;
 			m_avatar = null;
 		}
 
 		public string RemoveGoogleServiceId()
 		{
-			string tmp = m_googleServiceId;
-			m_googleServiceId = null;
+			string tmp = s_googleServiceId;
+			s_googleServiceId = null;
 			return tmp;
 		}
 
 		public void SetGoogleServiceId(string value)
 		{
-			m_googleServiceId = value;
+			s_googleServiceId = value;
 		}
 
 		public LogicLong RemoveAccountId()
@@ -110,14 +110,14 @@ namespace Supercell.Magic.Logic.Message.Google
 
 		public string RemovePassToken()
 		{
-			string tmp = m_passToken;
-			m_passToken = null;
+			string tmp = s_passToken;
+			s_passToken = null;
 			return tmp;
 		}
 
 		public void SetPassToken(string value)
 		{
-			m_passToken = value;
+			s_passToken = value;
 		}
 
 		public LogicClientAvatar RemoveLogicClientAvatar()

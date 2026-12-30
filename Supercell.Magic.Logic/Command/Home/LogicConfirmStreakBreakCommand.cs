@@ -7,18 +7,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicConfirmStreakBreakCommand : LogicCommand
 	{
-		private bool m_continueStreak;
+		private bool b_continueStreak;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_continueStreak = stream.ReadBoolean();
+			b_continueStreak = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_continueStreak);
+			encoder.WriteBoolean(b_continueStreak);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_continueStreak)
+			if (b_continueStreak)
 			{
 				LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 				int cost = streakEventManager.GetContinueStreakGemCost();
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.GetChangeListener().DiamondPurchaseMade(30, streakEventManager.GetEvent().GetId(), streakEventManager.GetCurrentStreakTier(), cost, level.GetVillageType());
 			}
 
-			streakEventManager.StreakBreakSeen(m_continueStreak);
+			streakEventManager.StreakBreakSeen(b_continueStreak);
 			return 0;
 		}
 

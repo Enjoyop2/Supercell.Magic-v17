@@ -6,16 +6,16 @@ namespace Supercell.Magic.Logic.Message.Battle
 	{
 		public const int MESSAGE_TYPE = 28342;
 
-		private int m_value144;
+		private int i_value144;
 
 		public override void Decode()
 		{
-			m_value144 = m_stream.ReadVInt();
+			i_value144 = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
-			m_stream.WriteVInt(m_value144);
+			m_stream.WriteVInt(i_value144);
 		}
 
 		public BuilderBaseBattleMatchmakeFailedMessage() : base(0)

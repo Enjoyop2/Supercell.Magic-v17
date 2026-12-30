@@ -58,17 +58,17 @@ namespace Supercell.Magic.Logic.Data
 		public const int PARAMETER_TYPE_RESOURCE = 12;
 		public const int PARAMETER_TYPE_SUPER_LICENCE = 13;
 
-		private bool m_targetingSupported;
+		private bool b_targetingSupported;
 
-		private int[] m_parameterType;
-		private string[] m_parameterName;
-		private string[] m_description;
+		private int[] ai_parameterType;
+		private string[] as_parameterName;
+		private string[] as_description;
 
-		private int[] m_minValue;
-		private int[] m_maxValue;
+		private int[] ai_minValue;
+		private int[] ai_maxValue;
 
-		private int m_category;
-		private int m_functionType;
+		private int i_category;
+		private int i_functionType;
 
 		public LogicCalendarEventFunctionData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -81,34 +81,34 @@ namespace Supercell.Magic.Logic.Data
 
 			int size = GetArraySize("ParameterType");
 
-			m_parameterType = new int[size];
-			m_parameterName = new string[size];
-			m_description = new string[size];
-			m_minValue = new int[size];
-			m_maxValue = new int[size];
+			ai_parameterType = new int[size];
+			as_parameterName = new string[size];
+			as_description = new string[size];
+			ai_minValue = new int[size];
+			ai_maxValue = new int[size];
 
 			for (int i = 0; i < size; i++)
 			{
-				m_parameterType[i] = GetParameterTypeByName(GetValue("ParameterType", i));
-				m_parameterName[i] = GetValue("ParameterName", i);
-				m_description[i] = GetValue("Description", i);
-				m_minValue[i] = GetValue("MinValue", i).Length > 0 ? GetIntegerValue("MinValue", i) : int.MinValue;
-				m_maxValue[i] = GetValue("MaxValue", i).Length > 0 ? GetIntegerValue("MaxValue", i) : int.MaxValue;
+				ai_parameterType[i] = GetParameterTypeByName(GetValue("ParameterType", i));
+				as_parameterName[i] = GetValue("ParameterName", i);
+				as_description[i] = GetValue("Description", i);
+				ai_minValue[i] = GetValue("MinValue", i).Length > 0 ? GetIntegerValue("MinValue", i) : int.MinValue;
+				ai_maxValue[i] = GetValue("MaxValue", i).Length > 0 ? GetIntegerValue("MaxValue", i) : int.MaxValue;
 			}
 
-			m_category = GetCategoryByName(GetValue("Category", 0));
-			m_functionType = GetFunctionByName(GetName());
+			i_category = GetCategoryByName(GetValue("Category", 0));
+			i_functionType = GetFunctionByName(GetName());
 
-			m_targetingSupported = GetBooleanValue("TargetingSupported", 0);
+			b_targetingSupported = GetBooleanValue("TargetingSupported", 0);
 
 			for (int i = 0; i < size; i++)
 			{
-				if (m_parameterType[i] == null)
+				if (ai_parameterType[i] == null)
 				{
 					break;
 				}
 
-				Debugger.DoAssert(m_parameterName[i] != null, "Parameter index " + i + " name missing!");
+				Debugger.DoAssert(as_parameterName[i] != null, "Parameter index " + i + " name missing!");
 			}
 		}
 
@@ -247,43 +247,43 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetParameterType(int index)
 		{
-			if (index >= m_parameterType.Length)
+			if (index >= ai_parameterType.Length)
 			{
-				Debugger.Warning(string.Format("Functions can only takes {0} parameters. index={1}", m_parameterType.Length, index));
+				Debugger.Warning(string.Format("Functions can only takes {0} parameters. index={1}", ai_parameterType.Length, index));
 				return -1;
 			}
 
-			return m_parameterType[index];
+			return ai_parameterType[index];
 		}
 
 		public string GetParameterName(int index)
 		{
-			return index < m_parameterName.Length ? m_parameterName[index] : string.Empty;
+			return index < as_parameterName.Length ? as_parameterName[index] : string.Empty;
 		}
 
 		public string GetDescription(int index)
 		{
-			return m_description[index];
+			return as_description[index];
 		}
 
 		public int GetMinValue(int index)
 		{
-			return m_minValue[index];
+			return ai_minValue[index];
 		}
 
 		public int GetMaxValue(int index)
 		{
-			return m_maxValue[index];
+			return ai_maxValue[index];
 		}
 
 		public int GetFunctionType()
 		{
-			return m_functionType;
+			return i_functionType;
 		}
 
 		public int GetParameterCount()
 		{
-			return m_parameterType.Length;
+			return ai_parameterType.Length;
 		}
 	}
 }

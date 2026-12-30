@@ -11,10 +11,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicMoveBuildingCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private int m_stage;
-		private int m_gameObjectId;
+		private int i_x;
+		private int i_y;
+		private int i_stage;
+		private int i_gameObjectId;
 
 		public LogicMoveBuildingCommand()
 		{
@@ -23,29 +23,29 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicMoveBuildingCommand(int gameObjectId, int x, int y, int stage = 0)
 		{
-			m_x = x;
-			m_y = y;
-			m_stage = stage;
-			m_gameObjectId = gameObjectId;
+			i_x = x;
+			i_y = y;
+			i_stage = stage;
+			i_gameObjectId = gameObjectId;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicMoveBuildingCommand::decode (0x10088c6e4)
 			base.Decode(stream);
-			m_x = stream.ReadVInt();
-			m_stage = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
-			m_y = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_stage);
-			encoder.WriteVInt(m_gameObjectId);
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_stage);
+			encoder.WriteVInt(i_gameObjectId);
+			encoder.WriteVInt(i_y);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicMoveBuildingCommand::execute
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -83,19 +83,19 @@ namespace Supercell.Magic.Logic.Command.Home
 				((LogicHeroFlag)gameObject).SetInitialHero(false, level.GetActiveLayout(villageType));
 			}
 
-			if (gameObject.GetTileX() == m_x && gameObject.GetTileY() == m_y && gameObject.GetStage() == m_stage)
+			if (gameObject.GetTileX() == i_x && gameObject.GetTileY() == i_y && gameObject.GetStage() == i_stage)
 			{
 				return -10;
 			}
 
 			LogicGameObjectData data = gameObject.GetData();
 
-			if (!data.IsEnabledInVillageType(villageType) || !data.IsEnabledOnStage(m_stage))
+			if (!data.IsEnabledInVillageType(villageType) || !data.IsEnabledOnStage(i_stage))
 			{
 				return -5;
 			}
 
-			if (!level.IsStageUnlocked(villageType, m_stage))
+			if (!level.IsStageUnlocked(villageType, i_stage))
 			{
 				return -6;
 			}
@@ -111,15 +111,15 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -4;
 				}
 
-				validPlace = level.IsValidPlaceForDecoration(m_x, m_y, m_stage, width, height, gameObject);
+				validPlace = level.IsValidPlaceForDecoration(i_x, i_y, i_stage, width, height, gameObject);
 			}
 			else if (gameObjectType == LogicGameObjectType.DECO)
 			{
-				validPlace = level.IsValidPlaceForDecoration(m_x, m_y, m_stage, width, height, gameObject);
+				validPlace = level.IsValidPlaceForDecoration(i_x, i_y, i_stage, width, height, gameObject);
 			}
 			else
 			{
-				validPlace = level.IsValidPlaceForBuilding(m_x, m_y, m_stage, width, height, gameObject);
+				validPlace = level.IsValidPlaceForBuilding(i_x, i_y, i_stage, width, height, gameObject);
 			}
 
 			if (!validPlace)
@@ -127,8 +127,8 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (villageType == 1 && (gameObject.GetStage() != m_stage || gameObject.GetTileX() < 0 || gameObject.GetTileY() < 0) &&
-				!LogicGamePlayUtil.CanAddToBuilderBaseStage(data, 1, level, m_stage, level.GetActiveLayout(1), false, gameObject))
+			if (villageType == 1 && (gameObject.GetStage() != i_stage || gameObject.GetTileX() < 0 || gameObject.GetTileY() < 0) &&
+				!LogicGamePlayUtil.CanAddToBuilderBaseStage(data, 1, level, i_stage, level.GetActiveLayout(1), false, gameObject))
 			{
 				return -33;
 			}
@@ -137,7 +137,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				for (int j = 0; j < height; j++)
 				{
-					LogicObstacle tallGrass = level.GetTileMap(m_stage).GetTile(m_x + i, m_y + j)?.GetTallGrass();
+					LogicObstacle tallGrass = level.GetTileMap(i_stage).GetTile(i_x + i, i_y + j)?.GetTallGrass();
 
 					if (tallGrass != null)
 					{
@@ -149,7 +149,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			int previousX = gameObject.GetTileX();
 			int previousY = gameObject.GetTileY();
 
-			gameObject.SetPositionXY(m_x << 9, m_y << 9, m_stage);
+			gameObject.SetPositionXY(i_x << 9, i_y << 9, i_stage);
 
 			if (gameObject.IsWall() && level.GetValue1296() != null)
 			{
@@ -164,7 +164,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					{
 						LogicVector2 position = other.GetPositionLayout(layoutId, false);
 
-						if (position.GetDistanceSquaredTo(m_x, m_y) < 2 || position.GetDistanceSquaredTo(previousX, previousY) < 2)
+						if (position.GetDistanceSquaredTo(i_x, i_y) < 2 || position.GetDistanceSquaredTo(previousX, previousY) < 2)
 						{
 							other.SetGate(layoutId, false, false);
 							other.GetListener()?.RefreshState();

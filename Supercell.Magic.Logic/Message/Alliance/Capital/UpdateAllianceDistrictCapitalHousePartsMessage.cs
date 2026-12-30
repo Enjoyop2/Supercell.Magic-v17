@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public const int MESSAGE_TYPE = 20389;
 
 		private AllianceDistrictCapitalHouseData m_value144;
-		private int m_value152;
+		private int i_value152;
 
 		public UpdateAllianceDistrictCapitalHousePartsMessage() : base(0) { }
 
@@ -20,23 +20,23 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public void SetValue144(AllianceDistrictCapitalHouseData value) => m_value144 = value;
 
-		public int GetValue152() => m_value152;
+		public int GetValue152() => i_value152;
 
-		public void SetValue152(int value) => m_value152 = value;
+		public void SetValue152(int value) => i_value152 = value;
 
 		public override void Decode()
 		{
 			base.Decode();
 			m_value144 = new AllianceDistrictCapitalHouseData();
 			m_value144.Decode(m_stream);
-			m_value152 = m_stream.ReadVInt();
+			i_value152 = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 			m_value144.Encode(m_stream);
-			m_stream.WriteVInt(m_value152);
+			m_stream.WriteVInt(i_value152);
 		}
 	}
 }

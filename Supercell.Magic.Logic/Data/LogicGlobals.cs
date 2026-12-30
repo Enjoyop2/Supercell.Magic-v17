@@ -11,435 +11,435 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicGlobals : LogicDataTable
 	{
-		private int m_speedUpDiamondCostPerMin;
-		private int m_speedUpDiamondCostPerHour;
-		private int m_speedUpDiamondCostPerDay;
-		private int m_speedUpDiamondCostPerWeek;
-		private int m_speedUpDiamondCostPerMinVillage2;
-		private int m_speedUpDiamondCostPerHourVillage2;
-		private int m_speedUpDiamondCostPerDayVillage2;
-		private int m_speedUpDiamondCostPerWeekVillage2;
+		private int
+			i_speedUpDiamondCostPerMin,
+			i_speedUpDiamondCostPerHour,
+			i_speedUpDiamondCostPerDay,
+			i_speedUpDiamondCostPerWeek,
+			i_speedUpDiamondCostPerMinVillage2,
+			i_speedUpDiamondCostPerHourVillage2,
+			i_speedUpDiamondCostPerDayVillage2,
+			i_speedUpDiamondCostPerWeekVillage2,
+			i_resourceDiamondCost100,
+			i_resourceDiamondCost1000,
+			i_resourceDiamondCost10000,
+			i_resourceDiamondCost100000,
+			i_resourceDiamondCost1000000,
+			i_resourceDiamondCost10000000,
+			i_village2ResourceDiamondCost100,
+			i_village2ResourceDiamondCost1000,
+			i_village2ResourceDiamondCost10000,
+			i_village2resourceDiamondCost100000,
+			i_village2resourceDiamondCost1000000,
+			i_village2ResourceDiamondCost10000000,
+			i_darkElixirDiamondCost1,
+			i_darkElixirDiamondCost10,
+			i_darkElixirDiamondCost100,
+			i_darkElixirDiamondCost1000,
+			i_darkElixirDiamondCost10000,
+			i_darkElixirDiamondCost100000;
 
-		private int m_resourceDiamondCost100;
-		private int m_resourceDiamondCost1000;
-		private int m_resourceDiamondCost10000;
-		private int m_resourceDiamondCost100000;
-		private int m_resourceDiamondCost1000000;
-		private int m_resourceDiamondCost10000000;
-		private int m_village2ResourceDiamondCost100;
-		private int m_village2ResourceDiamondCost1000;
-		private int m_village2ResourceDiamondCost10000;
-		private int m_village2resourceDiamondCost100000;
-		private int m_village2resourceDiamondCost1000000;
-		private int m_village2ResourceDiamondCost10000000;
-		private int m_darkElixirDiamondCost1;
-		private int m_darkElixirDiamondCost10;
-		private int m_darkElixirDiamondCost100;
-		private int m_darkElixirDiamondCost1000;
-		private int m_darkElixirDiamondCost10000;
-		private int m_darkElixirDiamondCost100000;
+		private int i_freeUnitHousingCapPercentage;
+		private int i_freeHeroHealthCap;
+		private int i_startingDiamonds;
+		private int i_startingElixir;
+		private int i_startingElixir2;
+		private int i_startingGold;
+		private int i_startingGold2;
+		private int i_liveReplayFrequencySecs;
+		private int i_challengeBaseSaveCooldown;
+		private int i_allianceTroopRequestCooldown;
+		private int i_pauseBoostsThresholdSeconds;
+		private int i_thUpgradeStarBonusBoostMultiplier;
+		private int i_minTownHallLevelForTraderGemOffers;
+		private int i_minTownHallLevelForTrader;
+		private int i_minBuildingsForValidLegendLayout;
+		private int i_shoveledObstacleMaxCount;
+		private int i_nameChangeCooldownSeconds;
+		private int[] ai_nameChangeGemCost;
+		private int i_townHallUpgradeEasyAttackCount;
+		private int i_supportCreatorValidSeconds;
+		private int i_clanTagCount;
+		private int i_recruitRecommenderOptInSeconds;
+		private int i_arrangeWarCooldown;
+		private int i_clanMailCooldown;
+		private int i_replayShareCooldown;
+		private int i_elderKickCooldown;
+		private int i_challengeCooldown;
+		private int i_allianceCreateCost;
+		private int i_clockTowerBoostCooldownSecs;
+		private int i_clampLongTimeStampsToDays;
+		private int i_workerCostSecondBuildCost;
+		private int i_workerCostThirdBuildCost;
+		private int i_workerCostFourthBuildCost;
+		private int i_workerCostFifthBuildCost;
+		private int i_challengeBaseCooldownEnabledOnTh;
+		private int i_obstacleRespawnSecs;
+		private int i_builderBaseObstacleRespawnSecs;
+		private int i_tallGrassRespawnSecs;
+		private int i_obstacleMaxCount;
+		private int i_resourceProductionLootPercentage;
+		private int i_darkElixirProductionLootPercentage;
+		private int i_village2MinTownHallLevelForDestructObstacle;
+		private int i_attackVillage2PreparationLengthSecs;
+		private int i_attackPreparationLengthSecs;
+		private int i_attackLengthSecs;
+		private int i_attackVillage2LengthSecs;
+		private int i_village2StartUnitLevel;
+		private int i_resourceProductionBoostSecs;
+		private int i_barracksBoostSecs;
+		private int i_spellFactoryBoostSecs;
+		private int i_heroRestBoostSecs;
+		private int i_boosterDiamondDivider;
+		private int i_upgradingProductionBuildingSlowdownPercentage;
+		private int i_maxArmyBoosterCost;
+		private int i_maxArmyBoosterSecs;
+		private int i_buildersBoosterSecs;
+		private int i_buildersBoosterSpeedUp;
+		private int i_clockTowerBoosterSecs;
+		private int i_heroPotionBoosterSecs;
+		private int i_laboratoryBoosterSecs;
+		private int i_laboratoryBoosterSpeedUp;
+		private int i_petShopBoosterSecs;
+		private int i_petShopBoosterSpeedUp;
+		private int i_troopTrainingSpeedUpCostTutorial;
+		private int i_newTrainingBoostBarracksCost;
+		private int i_newTrainingBoostLaboratoryCost;
+		private int i_personalBreakLimitSeconds;
+		private int i_enablePresetsTownHallLevel;
+		private int i_maxAllianceFeedbackMessageLength;
+		private int i_maxAllianceMailLength;
+		private int i_maxMessageLength;
+		private int i_newbieProtectionLevel;
+		private int i_allianceLevelCapitalUnlocks;
+		private int i_minTownHallLevelForCapital;
+		private int i_maxMedals;
+		private int i_progressTrackEventTokenMaxAmount;
+		private int i_progressTrackEventResourceMaxAmount;
+		private int i_darkElixirToElixirValueMultiplier;
+		private int i_medalGemConversionPct;
+		private int i_maxCapitalReward;
+		private int i_defensiveCapitalRewardDenominator;
+		private int i_oldCapitalScoreWeightPercentage;
+		private int i_maxCapitalOffensiveRewardPerAttack;
+		private int i_maxCapitalAverageLootPerAttack;
+		private int i_capitalAttackBonusMultiplier;
+		private bool b_capitalAttackBonusScaleByRemainingHitpoints;
+		private int i_capitalRewardGemConversionPct;
+		private bool b_useSiegeInPresets;
+		private bool b_cleanUpPresetArmiesFromCalendarUnits;
+		private bool b_cleanUpCalendarUnits;
+		private bool b_cleanUpAllianceUnits;
+		private int i_maxActiveSuperLicences;
+		private int i_minTownHallLevelForSuperLicences;
+		private int i_villagersCooldownTime;
+		private bool b_npcChallengeTestEnabled;
+		private bool b_useStarBonus;
+		private int i_maxTroopDonationCount;
+		private int i_maxSpellDonationCount;
+		private int i_maxSiegeDonationCount;
+		private int i_allianceWarNumAttacks;
+		private int i_allianceWarPreparationDuration;
+		private int i_allianceWarAttackDuration;
+		private int i_allianceWarAttackWinExpMultiplier;
+		private int i_allianceWarLootBonusPercentWin;
+		private int i_allianceWarLootBonusPercentLose;
+		private int i_allianceWarLootBonusPercentDraw;
+		private int[] ai_allianceWarStarsBonusPercent;
+		private int[] ai_allianceWarStarsBonusExp;
+		private int i_allianceWarWinBonusExp;
+		private bool b_allowWarPracticeAttacks;
+		private int i_warTieBreakingMode;
+		private bool b_warExpAvailable;
+		private bool b_warBasesLockedDuringPreparation;
+		private bool b_endWarIfNoAttacksLeft;
+		private bool b_publishWarLogByDefault;
+		private bool b_fixWarPrepBuildingVisibility;
+		private bool b_useArrangedWars;
+		private int i_arrangedWarItemsFirstXItemsNotInProduction;
+		private int[] ai_arrangedWarDurationsMinutes;
+		private int[] ai_arrangedWarPreparationDurationsMinutes;
+		private bool b_useAllianceWarsXpByStrength;
+		private int i_maxFriendlyWarOpenChallengesAtSameTime;
+		private int i_maxWarCallsForPlayer;
+		private int i_maxWarCallsForTarget;
+		private bool b_enableWarDonationXp;
+		private int i_darkSpellDonationXP;
+		private int i_enableNameChangeTownHallLevel;
+		private int i_starBonusCooldownMinutes;
+		private int i_bunkerSearchTime;
+		private int i_airWardenTargetedEffectOffset;
+		private int i_maxSpawnDistance;
+		private int i_maxSpawnDistanceCapital;
+		private int i_tornadoSiegeForceTier;
+		private bool b_applyActiveSpellsForDeployedTroops;
+		private int i_forceNewTargetJumpMaxNoise;
+		private int i_reviveMaxHitpoints;
+		private int i_petSpawnDelay;
+		private int i_clanCastleRadius;
+		private int i_clanDefenderSearchRadius;
+		private int i_lootCartReengagementMinSecs;
+		private int i_lootCartReengagementMaxSecs;
+		private int i_battlePassMinTownHall;
+		private int i_progressTrackEventEndNotificationPeriodHours;
+		private int i_progressTrackEventTokenGoldConversionMultiplier;
+		private int i_clanGamesMinTownHall;
+		private int i_clanGamesTrashCooldownSkipCostPercentage;
+		private int i_clanGamesMaxTrashCooldown;
+		private int i_clanGamesTrashCooldownIncrement;
+		private int i_clanGamesInitialTrashCooldown;
+		private int i_clanGamesTimeBeforeEndLastTask;
+		private int i_clanGamesDelayAfterEndForScore;
+		private bool b_clanGamesAutoExpireRewardsOnTimeLimit;
+		private bool b_clanGamesAutoExpireRewardsOnNewGames;
+		private int i_clanGamesMaxTimeAfterEventForRewards;
+		private int i_battlePassTierSkipCost;
+		private int i_battlePassStartingSeasonBankSize;
+		private int i_battlePassStartingBuilderSeasonBankSize;
+		private int i_battlePassRepurchaseRewardMaxDaysAfterLast;
+		private int i_battlePassRepurchaseRewardExtraPoints;
+		private bool b_battlePassAutoProgressImpossibleTasks;
+		private int i_battlePassResourceRewardAltGems;
+		private int i_battlePassStartBonusMinDaysLeft;
+		private int i_battlePassStartBonusMaxDaysLeft;
+		private int i_battlePassStartBonusMinPercentage;
+		private int i_battlePassStartBonusMaxPercentage;
+		private int i_minAbsenceTriggerReengagementSeconds;
+		private int i_maxAbsenceReengagementScalingSeconds;
+		private int i_minTimeTriggerReengagementSeconds;
+		private int i_minReengagementScaling;
+		private int i_minReengagementTownHall;
+		private int i_reengagementTrainingBoostSeconds;
+		private int i_reengagementStarBonusBoostSeconds;
+		private int i_reengagementVillageGuardSeconds;
+		private int i_reengagementTrophyDecayPercentage;
+		private int i_reengagementPvpVeryEasyAttackCount;
+		private int i_reengagementPvpEasyAttackCount;
+		private int i_reengagementReinforcementCountdown;
+		private int i_reengagementReinforcementMaxHousingFilled;
+		private int i_autoReturnMainVillageSeconds;
+		private bool b_useReengagementEvent;
+		private bool b_useFallbackReengagement;
+		private bool b_revokeAllowNegativeResources;
+		private bool b_revokeAllowNegativeBoosters;
+		private bool b_eventRewardOverflowAllowed;
+		private bool b_canMemberEditWarToolsNotes;
+		private bool b_canElderEditWarToolsNotes;
+		private bool b_useWarTools;
+		private bool b_enableTrader;
+		private bool b_supportCreatorEnabled;
+		private bool b_enableChatTagging;
+		private int i_warMaxExcludeMembers;
+		private int i_minerTargetRandPercentage;
+		private int i_minerSpeedRandPercentage;
+		private int i_minerHideTime;
+		private int i_minerHideTimeRandom;
+		private int i_townHallLootPercentage;
+		private int i_charVsCharRandomDistanceLimit;
+		private int i_charVsCharRadiusForAttacker;
+		private int i_targetListSize;
+		private int i_heroStopTime;
+		private int i_delayBetweenStages;
+		private int i_armyReadyCapacityLeft;
+		private int i_minimumChangeForRealBattle;
+		private int i_boosterHeroPotionAddLevels;
+		private bool b_useOldReload;
+		private bool b_saveSpellState;
+		private bool b_useEffectForDefendingHeroIndicator;
+		private bool b_liveReplayOnOwnBaseUnderAttack;
+		private bool b_battlelogStoresClanCastleTroopsSeparately;
+		private bool b_replayRemoveUntriggered;
+		private bool b_builderBaseSnapshotSaveHome;
+		private bool b_cleanUpBuilderBaseUnits;
 
-		private int m_freeUnitHousingCapPercentage;
-		private int m_freeHeroHealthCap;
-		private int m_startingDiamonds;
-		private int m_startingElixir;
-		private int m_startingElixir2;
-		private int m_startingGold;
-		private int m_startingGold2;
-		private int m_liveReplayFrequencySecs;
-		private int m_challengeBaseSaveCooldown;
-		private int m_allianceTroopRequestCooldown;
-		private int m_pauseBoostsThresholdSeconds;
-		private int m_thUpgradeStarBonusBoostMultiplier;
-		private int m_minTownHallLevelForTraderGemOffers;
-		private int m_minTownHallLevelForTrader;
-		private int m_minBuildingsForValidLegendLayout;
-		private int m_shoveledObstacleMaxCount;
-		private int m_nameChangeCooldownSeconds;
-		private int[] m_nameChangeGemCost;
-		private int m_townHallUpgradeEasyAttackCount;
-		private int m_supportCreatorValidSeconds;
-		private int m_clanTagCount;
-		private int m_recruitRecommenderOptInSeconds;
-		private int m_arrangeWarCooldown;
-		private int m_clanMailCooldown;
-		private int m_replayShareCooldown;
-		private int m_elderKickCooldown;
-		private int m_challengeCooldown;
-		private int m_allianceCreateCost;
-		private int m_clockTowerBoostCooldownSecs;
-		private int m_clampLongTimeStampsToDays;
-		private int m_workerCostSecondBuildCost;
-		private int m_workerCostThirdBuildCost;
-		private int m_workerCostFourthBuildCost;
-		private int m_workerCostFifthBuildCost;
-		private int m_challengeBaseCooldownEnabledOnTh;
-		private int m_obstacleRespawnSecs;
-		private int m_builderBaseObstacleRespawnSecs;
-		private int m_tallGrassRespawnSecs;
-		private int m_obstacleMaxCount;
-		private int m_resourceProductionLootPercentage;
-		private int m_darkElixirProductionLootPercentage;
-		private int m_village2MinTownHallLevelForDestructObstacle;
-		private int m_attackVillage2PreparationLengthSecs;
-		private int m_attackPreparationLengthSecs;
-		private int m_attackLengthSecs;
-		private int m_attackVillage2LengthSecs;
-		private int m_village2StartUnitLevel;
-		private int m_resourceProductionBoostSecs;
-		private int m_barracksBoostSecs;
-		private int m_spellFactoryBoostSecs;
-		private int m_heroRestBoostSecs;
-		private int m_boosterDiamondDivider;
-		private int m_upgradingProductionBuildingSlowdownPercentage;
-		private int m_maxArmyBoosterCost;
-		private int m_maxArmyBoosterSecs;
-		private int m_buildersBoosterSecs;
-		private int m_buildersBoosterSpeedUp;
-		private int m_clockTowerBoosterSecs;
-		private int m_heroPotionBoosterSecs;
-		private int m_laboratoryBoosterSecs;
-		private int m_laboratoryBoosterSpeedUp;
-		private int m_petShopBoosterSecs;
-		private int m_petShopBoosterSpeedUp;
-		private int m_troopTrainingSpeedUpCostTutorial;
-		private int m_newTrainingBoostBarracksCost;
-		private int m_newTrainingBoostLaboratoryCost;
-		private int m_personalBreakLimitSeconds;
-		private int m_enablePresetsTownHallLevel;
-		private int m_maxAllianceFeedbackMessageLength;
-		private int m_maxAllianceMailLength;
-		private int m_maxMessageLength;
-		private int m_newbieProtectionLevel;
-		private int m_allianceLevelCapitalUnlocks;
-		private int m_minTownHallLevelForCapital;
-		private int m_maxMedals;
-		private int m_progressTrackEventTokenMaxAmount;
-		private int m_progressTrackEventResourceMaxAmount;
-		private int m_darkElixirToElixirValueMultiplier;
-		private int m_medalGemConversionPct;
-		private int m_maxCapitalReward;
-		private int m_defensiveCapitalRewardDenominator;
-		private int m_oldCapitalScoreWeightPercentage;
-		private int m_maxCapitalOffensiveRewardPerAttack;
-		private int m_maxCapitalAverageLootPerAttack;
-		private int m_capitalAttackBonusMultiplier;
-		private bool m_capitalAttackBonusScaleByRemainingHitpoints;
-		private int m_capitalRewardGemConversionPct;
-		private bool m_useSiegeInPresets;
-		private bool m_cleanUpPresetArmiesFromCalendarUnits;
-		private bool m_cleanUpCalendarUnits;
-		private bool m_cleanUpAllianceUnits;
-		private int m_maxActiveSuperLicences;
-		private int m_minTownHallLevelForSuperLicences;
-		private int m_villagersCooldownTime;
-		private bool m_npcChallengeTestEnabled;
-		private bool m_useStarBonus;
-		private int m_maxTroopDonationCount;
-		private int m_maxSpellDonationCount;
-		private int m_maxSiegeDonationCount;
-		private int m_allianceWarNumAttacks;
-		private int m_allianceWarPreparationDuration;
-		private int m_allianceWarAttackDuration;
-		private int m_allianceWarAttackWinExpMultiplier;
-		private int m_allianceWarLootBonusPercentWin;
-		private int m_allianceWarLootBonusPercentLose;
-		private int m_allianceWarLootBonusPercentDraw;
-		private int[] m_allianceWarStarsBonusPercent;
-		private int[] m_allianceWarStarsBonusExp;
-		private int m_allianceWarWinBonusExp;
-		private bool m_allowWarPracticeAttacks;
-		private int m_warTieBreakingMode;
-		private bool m_warExpAvailable;
-		private bool m_warBasesLockedDuringPreparation;
-		private bool m_endWarIfNoAttacksLeft;
-		private bool m_publishWarLogByDefault;
-		private bool m_fixWarPrepBuildingVisibility;
-		private bool m_useArrangedWars;
-		private int m_arrangedWarItemsFirstXItemsNotInProduction;
-		private int[] m_arrangedWarDurationsMinutes;
-		private int[] m_arrangedWarPreparationDurationsMinutes;
-		private bool m_useAllianceWarsXpByStrength;
-		private int m_maxFriendlyWarOpenChallengesAtSameTime;
-		private int m_maxWarCallsForPlayer;
-		private int m_maxWarCallsForTarget;
-		private bool m_enableWarDonationXp;
-		private int m_darkSpellDonationXP;
-		private int m_enableNameChangeTownHallLevel;
-		private int m_starBonusCooldownMinutes;
-		private int m_bunkerSearchTime;
-		private int m_airWardenTargetedEffectOffset;
-		private int m_maxSpawnDistance;
-		private int m_maxSpawnDistanceCapital;
-		private int m_tornadoSiegeForceTier;
-		private bool m_applyActiveSpellsForDeployedTroops;
-		private int m_forceNewTargetJumpMaxNoise;
-		private int m_reviveMaxHitpoints;
-		private int m_petSpawnDelay;
-		private int m_clanCastleRadius;
-		private int m_clanDefenderSearchRadius;
-		private int m_lootCartReengagementMinSecs;
-		private int m_lootCartReengagementMaxSecs;
-		private int m_battlePassMinTownHall;
-		private int m_progressTrackEventEndNotificationPeriodHours;
-		private int m_progressTrackEventTokenGoldConversionMultiplier;
-		private int m_clanGamesMinTownHall;
-		private int m_clanGamesTrashCooldownSkipCostPercentage;
-		private int m_clanGamesMaxTrashCooldown;
-		private int m_clanGamesTrashCooldownIncrement;
-		private int m_clanGamesInitialTrashCooldown;
-		private int m_clanGamesTimeBeforeEndLastTask;
-		private int m_clanGamesDelayAfterEndForScore;
-		private bool m_clanGamesAutoExpireRewardsOnTimeLimit;
-		private bool m_clanGamesAutoExpireRewardsOnNewGames;
-		private int m_clanGamesMaxTimeAfterEventForRewards;
-		private int m_battlePassTierSkipCost;
-		private int m_battlePassStartingSeasonBankSize;
-		private int m_battlePassStartingBuilderSeasonBankSize;
-		private int m_battlePassRepurchaseRewardMaxDaysAfterLast;
-		private int m_battlePassRepurchaseRewardExtraPoints;
-		private bool m_battlePassAutoProgressImpossibleTasks;
-		private int m_battlePassResourceRewardAltGems;
-		private int m_battlePassStartBonusMinDaysLeft;
-		private int m_battlePassStartBonusMaxDaysLeft;
-		private int m_battlePassStartBonusMinPercentage;
-		private int m_battlePassStartBonusMaxPercentage;
-		private int m_minAbsenceTriggerReengagementSeconds;
-		private int m_maxAbsenceReengagementScalingSeconds;
-		private int m_minTimeTriggerReengagementSeconds;
-		private int m_minReengagementScaling;
-		private int m_minReengagementTownHall;
-		private int m_reengagementTrainingBoostSeconds;
-		private int m_reengagementStarBonusBoostSeconds;
-		private int m_reengagementVillageGuardSeconds;
-		private int m_reengagementTrophyDecayPercentage;
-		private int m_reengagementPvpVeryEasyAttackCount;
-		private int m_reengagementPvpEasyAttackCount;
-		private int m_reengagementReinforcementCountdown;
-		private int m_reengagementReinforcementMaxHousingFilled;
-		private int m_autoReturnMainVillageSeconds;
-		private bool m_useReengagementEvent;
-		private bool m_useFallbackReengagement;
-		private bool m_revokeAllowNegativeResources;
-		private bool m_revokeAllowNegativeBoosters;
-		private bool m_eventRewardOverflowAllowed;
-		private bool m_canMemberEditWarToolsNotes;
-		private bool m_canElderEditWarToolsNotes;
-		private bool m_useWarTools;
-		private bool m_enableTrader;
-		private bool m_supportCreatorEnabled;
-		private bool m_enableChatTagging;
-		private int m_warMaxExcludeMembers;
-		private int m_minerTargetRandPercentage;
-		private int m_minerSpeedRandPercentage;
-		private int m_minerHideTime;
-		private int m_minerHideTimeRandom;
-		private int m_townHallLootPercentage;
-		private int m_charVsCharRandomDistanceLimit;
-		private int m_charVsCharRadiusForAttacker;
-		private int m_targetListSize;
-		private int m_heroStopTime;
-		private int m_delayBetweenStages;
-		private int m_armyReadyCapacityLeft;
-		private int m_minimumChangeForRealBattle;
-		private int m_boosterHeroPotionAddLevels;
-		private bool m_useOldReload;
-		private bool m_saveSpellState;
-		private bool m_useEffectForDefendingHeroIndicator;
-		private bool m_liveReplayOnOwnBaseUnderAttack;
-		private bool m_battlelogStoresClanCastleTroopsSeparately;
-		private bool m_replayRemoveUntriggered;
-		private bool m_builderBaseSnapshotSaveHome;
-		private bool m_cleanUpBuilderBaseUnits;
+		private int i_maxTargetListSize;
+		private int i_extraTargetPathCostPenalty;
+		private int i_infernoDragonBeamCooldownTime;
+		private int i_allowRepairAfterDamageTicks;
+		private int i_forceNewTargetDefaultMaxNoise;
+		private int i_forceNewTargetTeslaMaxNoise;
+		private int i_cloneHealerWeightPercent;
+		private int i_movementOverrideCooldownMS;
+		private bool b_constantHitBoxRadiusForFlyingUnits;
+		private bool b_stickToTargetedBuildingWhenForcingRetarget;
+		private bool b_wardenWaitsForGroupRetargeting;
 
-		private int m_maxTargetListSize;
-		private int m_extraTargetPathCostPenalty;
-		private int m_infernoDragonBeamCooldownTime;
-		private int m_allowRepairAfterDamageTicks;
-		private int m_forceNewTargetDefaultMaxNoise;
-		private int m_forceNewTargetTeslaMaxNoise;
-		private int m_cloneHealerWeightPercent;
-		private int m_movementOverrideCooldownMS;
-		private bool m_constantHitBoxRadiusForFlyingUnits;
-		private bool m_stickToTargetedBuildingWhenForcingRetarget;
-		private bool m_wardenWaitsForGroupRetargeting;
+		private int i_clockTowerBoostMultiplier;
+		private int i_resourceProductionBoostMultiplier;
+		private int i_spellTrainingCostMultiplier;
+		private int i_spellSpeedUpCostMultiplier;
+		private int i_heroHealthSpeedUpCostMultipler;
+		private int i_troopRequestSpeedUpCostMultiplier;
+		private int i_troopTrainingCostMultiplier;
+		private int i_speedUpBoostCooldownCostMultiplier;
+		private int i_spellHousingCostMultiplier;
+		private int i_unitHousingCostMultiplier;
+		private int i_heroHousingCostMultiplier;
+		private int i_unitHousingCostMultiplierForTotal;
+		private int i_spellHousingCostMultiplierForTotal;
+		private int i_heroHousingCostMultiplierForTotal;
+		private int i_allianceUnitHousingCostMultiplierForTotal;
+		private int i_barracksBoostNewMultiplier;
+		private int i_barracksBoostMultiplier;
+		private int i_spellFactoryBoostNewMultiplier;
+		private int i_spellFactoryBoostMultiplier;
+		private int i_clockTowerSpeedUpMultiplier;
+		private int i_heroRestBoostMultiplier;
+		private int i_buildCancelMultiplier;
+		private int i_heroUpgradeCancelMultiplier;
+		private int i_village2FirstVictoryTrophies;
+		private int i_village2FirstVictoryGold;
+		private int i_village2FirstVictoryElixir;
+		private int i_duelLootLimitFreeSpeedUps;
+		private int i_newbieShieldHours;
+		private int i_bookmarksMaxAlliances;
+		private int i_layoutSlot2THLevel;
+		private int i_layoutSlot3THLevel;
+		private int i_layoutSlot2THLevelVillage2;
+		private int i_layoutSlot3THLevelVillage2;
+		private int i_scoreMultiplierOnAttackLose;
+		private int i_eloOffsetDampeningFactor;
+		private int i_eloOffsetDampeningLimit;
+		private int i_eloOffsetDampeningScoreLimit;
+		private int i_starBonusStarCount;
+		private int i_lootCartEnabledForTH;
+		private int i_lootCartDefensePercentage;
+		private int i_shieldTriggerPercentageHousingSpace;
+		private int i_defaultDefenseVillageGuard;
+		private int i_wallCostBase;
+		private int i_hiddenBuildingAppearDestructionPercentage;
+		private int i_heroRageMultiplier;
+		private int i_heroRageSpeedMultiplier;
+		private int i_warLootPercentage;
+		private int i_blockedAttackPositionPenalty;
+		private int i_capitalBuildingNoDeployMargin;
+		private int i_maybeBlockedAttackPositionPenalty;
+		private int i_temperatureMapVisionMultiplier;
+		private int i_temperatureMapVisionOffset;
+		private int i_maxAttackPositionCircleRadius;
+		private int i_undergroundUnitGroundSpeedPercentage;
+		private int i_wallBreakerSmartCountLimit;
+		private int i_wallBreakerSmartRadius;
+		private int i_wallBreakerSmartRetargetLimit;
+		private int i_selectedWallTime;
+		private int i_forgetTargetTime;
+		private int i_allianceAlertRadius;
+		private int i_shrinkSpellDurationSeconds;
 
-		private int m_clockTowerBoostMultiplier;
-		private int m_resourceProductionBoostMultiplier;
-		private int m_spellTrainingCostMultiplier;
-		private int m_spellSpeedUpCostMultiplier;
-		private int m_heroHealthSpeedUpCostMultipler;
-		private int m_troopRequestSpeedUpCostMultiplier;
-		private int m_troopTrainingCostMultiplier;
-		private int m_speedUpBoostCooldownCostMultiplier;
-		private int m_spellHousingCostMultiplier;
-		private int m_unitHousingCostMultiplier;
-		private int m_heroHousingCostMultiplier;
-		private int m_unitHousingCostMultiplierForTotal;
-		private int m_spellHousingCostMultiplierForTotal;
-		private int m_heroHousingCostMultiplierForTotal;
-		private int m_allianceUnitHousingCostMultiplierForTotal;
-		private int m_barracksBoostNewMultiplier;
-		private int m_barracksBoostMultiplier;
-		private int m_spellFactoryBoostNewMultiplier;
-		private int m_spellFactoryBoostMultiplier;
-		private int m_clockTowerSpeedUpMultiplier;
-		private int m_heroRestBoostMultiplier;
-		private int m_buildCancelMultiplier;
-		private int m_heroUpgradeCancelMultiplier;
-		private int m_village2FirstVictoryTrophies;
-		private int m_village2FirstVictoryGold;
-		private int m_village2FirstVictoryElixir;
-		private int m_duelLootLimitFreeSpeedUps;
-		private int m_newbieShieldHours;
-		private int m_bookmarksMaxAlliances;
-		private int m_layoutSlot2THLevel;
-		private int m_layoutSlot3THLevel;
-		private int m_layoutSlot2THLevelVillage2;
-		private int m_layoutSlot3THLevelVillage2;
-		private int m_scoreMultiplierOnAttackLose;
-		private int m_eloOffsetDampeningFactor;
-		private int m_eloOffsetDampeningLimit;
-		private int m_eloOffsetDampeningScoreLimit;
-		private int m_starBonusStarCount;
-		private int m_lootCartEnabledForTH;
-		private int m_lootCartDefensePercentage;
-		private int m_shieldTriggerPercentageHousingSpace;
-		private int m_defaultDefenseVillageGuard;
-		private int m_wallCostBase;
-		private int m_hiddenBuildingAppearDestructionPercentage;
-		private int m_heroRageMultiplier;
-		private int m_heroRageSpeedMultiplier;
-		private int m_warLootPercentage;
-		private int m_blockedAttackPositionPenalty;
-		private int m_capitalBuildingNoDeployMargin;
-		private int m_maybeBlockedAttackPositionPenalty;
-		private int m_temperatureMapVisionMultiplier;
-		private int m_temperatureMapVisionOffset;
-		private int m_maxAttackPositionCircleRadius;
-		private int m_undergroundUnitGroundSpeedPercentage;
-		private int m_wallBreakerSmartCountLimit;
-		private int m_wallBreakerSmartRadius;
-		private int m_wallBreakerSmartRetargetLimit;
-		private int m_selectedWallTime;
-		private int m_forgetTargetTime;
-		private int m_allianceAlertRadius;
-		private int m_shrinkSpellDurationSeconds;
+		private bool b_alertOnlyWhenCloseEnough;
+		private bool b_useTroopWalksOutFromTraining;
+		private bool b_doMigrationFromOldTrainingToNew;
+		private bool b_commandRateLimiterSupport;
+		private bool b_useVillageObjects;
+		private bool b_useVersusBattle;
+		private bool b_dragInTraining;
+		private bool b_liveReplayEnabled;
+		private bool b_revertBrokenWarLayouts;
+		private bool b_removeRevengeWhenBattleIsLoaded;
+		private bool b_completeConstructionOnlyHome;
+		private bool b_useNewSpeedUpCalculation;
+		private bool b_clampBuildingTimes;
+		private bool b_clampUpgradesTimes;
+		private bool b_clampAvatarTimersToMax;
+		private bool b_stopBoostPauseWhenBoostTimeZeroOnLoad;
+		private bool b_fixClanPortalBattleNotEnding;
+		private bool b_fixMergeOldBarrackBoostPausing;
+		private bool b_saveVillageObjects;
+		private bool b_startInLastUsedVillage;
+		private bool b_workerForZeroBuildingTime;
+		private bool b_requireAllBuildingsPlacedForTownHallUpgrade;
+		private bool b_adjustEndSubtickUseCurrentTime;
+		private bool b_collectAllResourcesAtOnce;
+		private bool b_useSwapBuildings;
+		private bool b_treasurySizeBasedOnTawnHall;
+		private bool b_validateTroopUpgradeLevels;
+		private bool b_allowCancelBuildingConstruction;
+		private bool b_enableTroopDeletion;
+		private bool b_enablePresets;
+		private bool b_enableNameChange;
+		private bool b_enableQuickDonate;
+		private bool b_enableQuickDonateWar;
+		private bool b_useTownHallLootPenaltyInWar;
+		private bool b_allowClanCastleDeployOnObstacles;
+		private bool b_boosterMaxOutHeroes;
+		private bool b_siegeMachineUseDoubleTapDeployFix;
+		private bool b_useDeployStep3StarsWarningPopup;
+		private bool b_skeletonOpenClanCastle;
+		private int i_elixirDonationPerGemMultiplier;
+		private int i_darkElixirDonationPerGemMultiplier;
+		private bool b_enableRequiredTroopRequest;
+		private bool b_useTroopRequestSpeedUp;
+		private bool b_eloOffsetDampeningEnabled;
+		private bool b_enableLeagues;
+		private bool b_revengeGiveLeagueBonus;
+		private bool b_revengeGiveStarBonus;
+		private bool b_allowStarsOverflowInStarBonus;
+		private bool b_readyForWarAttackCheck;
+		private bool b_useMoreAccurateLootCap;
+		private bool b_showNpcLootInStorages;
+		private bool b_showLegendLootInStorages;
+		private bool b_useGoblinPracticeStarBugWorkaround;
+		private bool b_enableDefendingAllianceTroopJump;
+		private bool b_useWallWeightsForJumpSpell;
+		private bool b_jumpWhenHitJumpable;
+		private bool b_slideAlongObstacles;
+		private bool b_siegeMachineSelfDestructOnReachingTarget;
+		private bool b_pruneAttackPositionEvaluationPaths;
+		private bool b_pruneMovementPaths;
+		private bool b_retargetWhenExitingJumpSpell;
+		private bool b_useHeatMapInAttackPositionSelection;
+		private bool b_useAccurateRoundingForMovement;
+		private bool b_useMoreAttackPositionsOnArcs;
+		private bool b_useBlockedSegmentHandling;
+		private bool b_guardPostNotFunctionalUnderUpgrade;
+		private bool b_repathDuringFly;
+		private bool b_useAttackPosRandomOn1stTarget;
+		private bool b_valkyriePrefers4Buildings;
+		private bool b_tighterAttackPosition;
+		private bool b_allianceTroopsPatrol;
+		private bool b_wallBreakerUseRooms;
+		private bool b_rememberOriginalTarget;
+		private bool b_ignoreAllianceAlertForNonValidTargets;
+		private bool b_restartAttackTimerOnAreaDamageTurrets;
+		private bool b_clearAlertStateIfNoTargetFound;
+		private bool b_movingUnitsUseSimpleSelect;
+		private bool b_morePreciseTargetSelection;
+		private bool b_useSmarterHealer;
+		private bool b_usePoisonAvoidance;
+		private bool b_removeUntriggeredTesla;
 
-		private bool m_alertOnlyWhenCloseEnough;
-		private bool m_useTroopWalksOutFromTraining;
-		private bool m_doMigrationFromOldTrainingToNew;
-		private bool m_commandRateLimiterSupport;
-		private bool m_useVillageObjects;
-		private bool m_useVersusBattle;
-		private bool m_dragInTraining;
-		private bool m_liveReplayEnabled;
-		private bool m_revertBrokenWarLayouts;
-		private bool m_removeRevengeWhenBattleIsLoaded;
-		private bool m_completeConstructionOnlyHome;
-		private bool m_useNewSpeedUpCalculation;
-		private bool m_clampBuildingTimes;
-		private bool m_clampUpgradesTimes;
-		private bool m_clampAvatarTimersToMax;
-		private bool m_stopBoostPauseWhenBoostTimeZeroOnLoad;
-		private bool m_fixClanPortalBattleNotEnding;
-		private bool m_fixMergeOldBarrackBoostPausing;
-		private bool m_saveVillageObjects;
-		private bool m_startInLastUsedVillage;
-		private bool m_workerForZeroBuildingTime;
-		private bool m_requireAllBuildingsPlacedForTownHallUpgrade;
-		private bool m_adjustEndSubtickUseCurrentTime;
-		private bool m_collectAllResourcesAtOnce;
-		private bool m_useSwapBuildings;
-		private bool m_treasurySizeBasedOnTawnHall;
-		private bool m_validateTroopUpgradeLevels;
-		private bool m_allowCancelBuildingConstruction;
-		private bool m_enableTroopDeletion;
-		private bool m_enablePresets;
-		private bool m_enableNameChange;
-		private bool m_enableQuickDonate;
-		private bool m_enableQuickDonateWar;
-		private bool m_useTownHallLootPenaltyInWar;
-		private bool m_allowClanCastleDeployOnObstacles;
-		private bool m_boosterMaxOutHeroes;
-		private bool m_siegeMachineUseDoubleTapDeployFix;
-		private bool m_useDeployStep3StarsWarningPopup;
-		private bool m_skeletonOpenClanCastle;
-		private int m_elixirDonationPerGemMultiplier;
-		private int m_darkElixirDonationPerGemMultiplier;
-		private bool m_enableRequiredTroopRequest;
-		private bool m_useTroopRequestSpeedUp;
-		private bool m_eloOffsetDampeningEnabled;
-		private bool m_enableLeagues;
-		private bool m_revengeGiveLeagueBonus;
-		private bool m_revengeGiveStarBonus;
-		private bool m_allowStarsOverflowInStarBonus;
-		private bool m_readyForWarAttackCheck;
-		private bool m_useMoreAccurateLootCap;
-		private bool m_showNpcLootInStorages;
-		private bool m_showLegendLootInStorages;
-		private bool m_useGoblinPracticeStarBugWorkaround;
-		private bool m_enableDefendingAllianceTroopJump;
-		private bool m_useWallWeightsForJumpSpell;
-		private bool m_jumpWhenHitJumpable;
-		private bool m_slideAlongObstacles;
-		private bool m_siegeMachineSelfDestructOnReachingTarget;
-		private bool m_pruneAttackPositionEvaluationPaths;
-		private bool m_pruneMovementPaths;
-		private bool m_retargetWhenExitingJumpSpell;
-		private bool m_useHeatMapInAttackPositionSelection;
-		private bool m_useAccurateRoundingForMovement;
-		private bool m_useMoreAttackPositionsOnArcs;
-		private bool m_useBlockedSegmentHandling;
-		private bool m_guardPostNotFunctionalUnderUpgrade;
-		private bool m_repathDuringFly;
-		private bool m_useAttackPosRandomOn1stTarget;
-		private bool m_valkyriePrefers4Buildings;
-		private bool m_tighterAttackPosition;
-		private bool m_allianceTroopsPatrol;
-		private bool m_wallBreakerUseRooms;
-		private bool m_rememberOriginalTarget;
-		private bool m_ignoreAllianceAlertForNonValidTargets;
-		private bool m_restartAttackTimerOnAreaDamageTurrets;
-		private bool m_clearAlertStateIfNoTargetFound;
-		private bool m_movingUnitsUseSimpleSelect;
-		private bool m_morePreciseTargetSelection;
-		private bool m_useSmarterHealer;
-		private bool m_usePoisonAvoidance;
-		private bool m_removeUntriggeredTesla;
+		private int[] ai_village2TroopHousingBuildCost;
+		private int[] ai_village2TroopHousingBuildTimeSecs;
+		private int[] ai_reinforcementCampCost;
+		private int[] ai_reinforcementCampBuildTimeSecs;
+		private int[] ai_lootMultiplierByTownHallDifference;
+		private int[] ai_clockTowerBoostSecs;
+		private int[] ai_layoutGemPrices;
+		private int[] ai_allianceScoreLimit;
+		private int[] ai_leagueBonusPercentages;
+		private int[] ai_leagueBonusAltPercentages;
+		private int[] ai_forgeSlotsRequiredTownHall;
+		private int[] ai_capitalResourceCaps;
+		private int[] ai_capitalRewardCaps;
 
-		private int[] m_village2TroopHousingBuildCost;
-		private int[] m_village2TroopHousingBuildTimeSecs;
-		private int[] m_reinforcementCampCost;
-		private int[] m_reinforcementCampBuildTimeSecs;
-		private int[] m_lootMultiplierByTownHallDifference;
-		private int[] m_clockTowerBoostSecs;
-		private int[] m_layoutGemPrices;
-		private int[] m_allianceScoreLimit;
-		private int[] m_leagueBonusPercentages;
-		private int[] m_leagueBonusAltPercentages;
-		private int[] m_forgeSlotsRequiredTownHall;
-		private int[] m_capitalResourceCaps;
-		private int[] m_capitalRewardCaps;
-
-		private int m_battlePassAutoForgeSlotDiscountPercentage;
+		private int i_battlePassAutoForgeSlotDiscountPercentage;
 
 		private LogicGlobalData m_heroSlotCountData;
-		private bool m_heroDefenceAutoHeal;
-		private bool m_retargetAfterDestroyingWall;
-		private bool m_useSmartSpringTraps;
-		private int[] m_destructionToShield;
-		private int[] m_shieldHours;
-		private int[] m_attackShieldReduceHours;
-		private int[] m_healStackPercent;
-		private int[] m_seasonalDefenseStrengthWeights;
-		private int[] m_attackerScaledKFactors;
-		private int[] m_defenderScaledKFactors;
-		private int m_unscaledKFactor;
-		private bool m_limitTrophiesOutsideLegends;
-		private bool m_enableAutomaticTraining;
-		private int m_allianceUnitHousingCostMultiplier;
-		private int m_petHousingCostMultiplier;
+		private bool b_heroDefenceAutoHeal;
+		private bool b_retargetAfterDestroyingWall;
+		private bool b_useSmartSpringTraps;
+		private int[] ai_destructionToShield;
+		private int[] ai_shieldHours;
+		private int[] ai_attackShieldReduceHours;
+		private int[] ai_healStackPercent;
+		private int[] ai_seasonalDefenseStrengthWeights;
+		private int[] ai_attackerScaledKFactors;
+		private int[] ai_defenderScaledKFactors;
+		private int i_unscaledKFactor;
+		private bool b_limitTrophiesOutsideLegends;
+		private bool b_enableAutomaticTraining;
+		private int i_allianceUnitHousingCostMultiplier;
+		private int i_petHousingCostMultiplier;
 
 		private LogicResourceData m_allianceCreateResourceData;
 		private LogicCharacterData m_village2StartUnit;
@@ -452,531 +452,531 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_freeUnitHousingCapPercentage = GetIntValue("FREE_UNIT_HOUSING_CAP_PERCENTAGE");
-			m_freeHeroHealthCap = GetIntValue("FREE_HERO_HEALTH_CAP");
+			i_freeUnitHousingCapPercentage = GetIntValue("FREE_UNIT_HOUSING_CAP_PERCENTAGE");
+			i_freeHeroHealthCap = GetIntValue("FREE_HERO_HEALTH_CAP");
 
-			m_speedUpDiamondCostPerMin = GetIntValue("SPEED_UP_DIAMOND_COST_1_MIN");
-			m_speedUpDiamondCostPerHour = GetIntValue("SPEED_UP_DIAMOND_COST_1_HOUR");
-			m_speedUpDiamondCostPerDay = GetIntValue("SPEED_UP_DIAMOND_COST_24_HOURS");
-			m_speedUpDiamondCostPerWeek = GetIntValue("SPEED_UP_DIAMOND_COST_1_WEEK");
-			m_speedUpDiamondCostPerMinVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_MIN");
-			m_speedUpDiamondCostPerHourVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_HOUR");
-			m_speedUpDiamondCostPerDayVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_24_HOURS");
-			m_speedUpDiamondCostPerWeekVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_WEEK");
+			i_speedUpDiamondCostPerMin = GetIntValue("SPEED_UP_DIAMOND_COST_1_MIN");
+			i_speedUpDiamondCostPerHour = GetIntValue("SPEED_UP_DIAMOND_COST_1_HOUR");
+			i_speedUpDiamondCostPerDay = GetIntValue("SPEED_UP_DIAMOND_COST_24_HOURS");
+			i_speedUpDiamondCostPerWeek = GetIntValue("SPEED_UP_DIAMOND_COST_1_WEEK");
+			i_speedUpDiamondCostPerMinVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_MIN");
+			i_speedUpDiamondCostPerHourVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_HOUR");
+			i_speedUpDiamondCostPerDayVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_24_HOURS");
+			i_speedUpDiamondCostPerWeekVillage2 = GetIntValue("VILLAGE2_SPEED_UP_DIAMOND_COST_1_WEEK");
 
-			m_resourceDiamondCost100 = GetIntValue("RESOURCE_DIAMOND_COST_100");
-			m_resourceDiamondCost1000 = GetIntValue("RESOURCE_DIAMOND_COST_1000");
-			m_resourceDiamondCost10000 = GetIntValue("RESOURCE_DIAMOND_COST_10000");
-			m_resourceDiamondCost100000 = GetIntValue("RESOURCE_DIAMOND_COST_100000");
-			m_resourceDiamondCost1000000 = GetIntValue("RESOURCE_DIAMOND_COST_1000000");
-			m_resourceDiamondCost10000000 = GetIntValue("RESOURCE_DIAMOND_COST_10000000");
-			m_village2ResourceDiamondCost100 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_100");
-			m_village2ResourceDiamondCost1000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_1000");
-			m_village2ResourceDiamondCost10000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_10000");
-			m_village2resourceDiamondCost100000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_100000");
-			m_village2resourceDiamondCost1000000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_1000000");
-			m_village2ResourceDiamondCost10000000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_10000000");
-			m_darkElixirDiamondCost1 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_1");
-			m_darkElixirDiamondCost10 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_10");
-			m_darkElixirDiamondCost100 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_100");
-			m_darkElixirDiamondCost1000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_1000");
-			m_darkElixirDiamondCost10000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_10000");
-			m_darkElixirDiamondCost100000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_100000");
+			i_resourceDiamondCost100 = GetIntValue("RESOURCE_DIAMOND_COST_100");
+			i_resourceDiamondCost1000 = GetIntValue("RESOURCE_DIAMOND_COST_1000");
+			i_resourceDiamondCost10000 = GetIntValue("RESOURCE_DIAMOND_COST_10000");
+			i_resourceDiamondCost100000 = GetIntValue("RESOURCE_DIAMOND_COST_100000");
+			i_resourceDiamondCost1000000 = GetIntValue("RESOURCE_DIAMOND_COST_1000000");
+			i_resourceDiamondCost10000000 = GetIntValue("RESOURCE_DIAMOND_COST_10000000");
+			i_village2ResourceDiamondCost100 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_100");
+			i_village2ResourceDiamondCost1000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_1000");
+			i_village2ResourceDiamondCost10000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_10000");
+			i_village2resourceDiamondCost100000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_100000");
+			i_village2resourceDiamondCost1000000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_1000000");
+			i_village2ResourceDiamondCost10000000 = GetIntValue("VILLAGE2_RESOURCE_DIAMOND_COST_10000000");
+			i_darkElixirDiamondCost1 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_1");
+			i_darkElixirDiamondCost10 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_10");
+			i_darkElixirDiamondCost100 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_100");
+			i_darkElixirDiamondCost1000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_1000");
+			i_darkElixirDiamondCost10000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_10000");
+			i_darkElixirDiamondCost100000 = GetIntValue("DARK_ELIXIR_DIAMOND_COST_100000");
 
-			m_startingDiamonds = GetIntValue("STARTING_DIAMONDS");
-			m_startingGold = GetIntValue("STARTING_GOLD");
-			m_startingElixir = GetIntValue("STARTING_ELIXIR");
-			m_startingGold2 = GetIntValue("STARTING_GOLD2");
-			m_startingElixir2 = GetIntValue("STARTING_ELIXIR2");
-			m_liveReplayFrequencySecs = GetIntValue("LIVE_REPLAY_UPDATE_FREQUENCY_SECONDS");
-			m_challengeBaseSaveCooldown = GetIntValue("CHALLENGE_BASE_SAVE_COOLDOWN");
-			m_allianceCreateCost = GetIntValue("ALLIANCE_CREATE_COST");
-			m_clockTowerBoostCooldownSecs = 60 * GetIntValue("CLOCK_TOWER_BOOST_COOLDOWN_MINS");
-			m_clampLongTimeStampsToDays = GetIntValue("CLAMP_LONG_TIME_STAMPS_TO_DAYS");
-			m_workerCostSecondBuildCost = GetIntValue("WORKER_COST_2ND");
-			m_workerCostThirdBuildCost = GetIntValue("WORKER_COST_3RD");
-			m_workerCostFourthBuildCost = GetIntValue("WORKER_COST_4TH");
-			m_workerCostFifthBuildCost = GetIntValue("WORKER_COST_5TH");
-			m_challengeBaseCooldownEnabledOnTh = GetIntValue("CHALLENGE_BASE_COOLDOWN_ENABLED_ON_TH");
-			m_obstacleRespawnSecs = GetIntValue("OBSTACLE_RESPAWN_SECONDS");
+			i_startingDiamonds = GetIntValue("STARTING_DIAMONDS");
+			i_startingGold = GetIntValue("STARTING_GOLD");
+			i_startingElixir = GetIntValue("STARTING_ELIXIR");
+			i_startingGold2 = GetIntValue("STARTING_GOLD2");
+			i_startingElixir2 = GetIntValue("STARTING_ELIXIR2");
+			i_liveReplayFrequencySecs = GetIntValue("LIVE_REPLAY_UPDATE_FREQUENCY_SECONDS");
+			i_challengeBaseSaveCooldown = GetIntValue("CHALLENGE_BASE_SAVE_COOLDOWN");
+			i_allianceCreateCost = GetIntValue("ALLIANCE_CREATE_COST");
+			i_clockTowerBoostCooldownSecs = 60 * GetIntValue("CLOCK_TOWER_BOOST_COOLDOWN_MINS");
+			i_clampLongTimeStampsToDays = GetIntValue("CLAMP_LONG_TIME_STAMPS_TO_DAYS");
+			i_workerCostSecondBuildCost = GetIntValue("WORKER_COST_2ND");
+			i_workerCostThirdBuildCost = GetIntValue("WORKER_COST_3RD");
+			i_workerCostFourthBuildCost = GetIntValue("WORKER_COST_4TH");
+			i_workerCostFifthBuildCost = GetIntValue("WORKER_COST_5TH");
+			i_challengeBaseCooldownEnabledOnTh = GetIntValue("CHALLENGE_BASE_COOLDOWN_ENABLED_ON_TH");
+			i_obstacleRespawnSecs = GetIntValue("OBSTACLE_RESPAWN_SECONDS");
 
-			if (m_obstacleRespawnSecs < 3600)
+			if (i_obstacleRespawnSecs < 3600)
 			{
 				Debugger.Error("Globals.csv - OBSTACLE_RESPAWN_SECONDS is smaller than 3600");
 			}
 
-			m_builderBaseObstacleRespawnSecs = GetIntValue("BUILDER_BASE_OBSTACLE_RESPAWN_SECONDS");
+			i_builderBaseObstacleRespawnSecs = GetIntValue("BUILDER_BASE_OBSTACLE_RESPAWN_SECONDS");
 
-			if (m_builderBaseObstacleRespawnSecs < 3600)
+			if (i_builderBaseObstacleRespawnSecs < 3600)
 			{
 				Debugger.Error("Globals.csv - BUILDER_BASE_OBSTACLE_RESPAWN_SECONDS is smaller than 3600");
 			}
 
-			m_obstacleMaxCount = GetIntValue("OBSTACLE_COUNT_MAX");
-			m_resourceProductionLootPercentage = GetIntValue("RESOURCE_PRODUCTION_LOOT_PERCENTAGE");
-			m_darkElixirProductionLootPercentage = GetIntValue("RESOURCE_PRODUCTION_LOOT_PERCENTAGE_DARK_ELIXIR");
-			m_village2MinTownHallLevelForDestructObstacle = GetIntValue("VILLAGE2_DO_NOT_ALLOW_CLEAR_OBSTACLE_TH");
-			m_attackVillage2PreparationLengthSecs = GetIntValue("ATTACK_PREPARATION_LENGTH_VILLAGE2_SEC");
-			m_attackPreparationLengthSecs = GetIntValue("ATTACK_PREPARATION_LENGTH_SEC");
-			m_attackLengthSecs = GetIntValue("ATTACK_LENGTH_SEC");
-			m_attackVillage2LengthSecs = GetIntValue("ATTACK_LENGTH_VILLAGE2_SEC");
-			m_village2StartUnitLevel = GetIntValue("VILLAGE2_START_UNIT_LEVEL");
-			m_resourceProductionBoostSecs = 60 * GetIntValue("RESOURCE_PRODUCTION_BOOST_MINS");
-			m_barracksBoostSecs = 60 * GetIntValue("BARRACKS_BOOST_MINS");
-			m_spellFactoryBoostSecs = 60 * GetIntValue("SPELL_FACTORY_BOOST_MINS");
-			m_heroRestBoostSecs = 60 * GetIntValue("HERO_REST_BOOST_MINS");
-			m_boosterDiamondDivider = GetIntValue("BOOSTER_DIAMOND_DIVIDER");
-			m_upgradingProductionBuildingSlowdownPercentage = GetIntValue("UPGRADING_PRODUCTION_BUILDING_SLOWDOWN_PERCENTAGE");
-			m_maxArmyBoosterCost = GetIntValue("BOOSTER_MAX_OUT_ARMY_COST");
-			m_maxArmyBoosterSecs = GetIntValue("BOOSTER_MAX_OUT_ARMY_DURATION");
-			m_buildersBoosterSecs = GetIntValue("BOOSTER_BUILDERS_DURATION");
-			m_buildersBoosterSpeedUp = GetIntValue("BOOSTER_BUILDERS_SPEEDUP");
-			m_clockTowerBoosterSecs = GetIntValue("BOOSTER_CLOCKTOWER_DURATION");
-			m_heroPotionBoosterSecs = GetIntValue("BOOSTER_HERO_POTION_DURATION");
-			m_laboratoryBoosterSecs = GetIntValue("BOOSTER_LABORATORY_DURATION");
-			m_laboratoryBoosterSpeedUp = GetIntValue("BOOSTER_LABORATORY_SPEEDUP");
-			m_petShopBoosterSecs = GetIntValue("BOOSTER_PET_SHOP_DURATION");
-			m_petShopBoosterSpeedUp = GetIntValue("BOOSTER_PET_SHOP_SPEEDUP");
-			m_troopTrainingSpeedUpCostTutorial = GetIntValue("TROOP_TRAINING_SPEED_UP_COST_TUTORIAL");
-			m_newTrainingBoostBarracksCost = GetIntValue("NEW_TRAINING_BOOST_BARRACKS_COST");
-			m_newTrainingBoostLaboratoryCost = GetIntValue("NEW_TRAINING_BOOST_LABORATORY_COST");
-			m_personalBreakLimitSeconds = GetIntValue("PERSONAL_BREAK_LIMIT_SECONDS");
-			m_allianceTroopRequestCooldown = GetIntValue("ALLIANCE_TROOP_REQUEST_COOLDOWN");
-			m_pauseBoostsThresholdSeconds = GetIntValue("PAUSE_BOOSTS_THRESHOLD_SECONDS");
-			m_thUpgradeStarBonusBoostMultiplier = GetIntValue("TH_UPGRADE_STAR_BONUS_BOOST_MULTIPLIER");
-			m_minTownHallLevelForTraderGemOffers = GetIntValue("MIN_TH_LEVEL_FOR_TRADER_GEM_OFERS");
-			m_minTownHallLevelForTrader = GetIntValue("MIN_TH_LEVEL_FOR_TRADER");
-			m_minBuildingsForValidLegendLayout = GetIntValue("MIN_BUILDINGS_FOR_VALID_LEGEND_LAYOUT");
-			m_shoveledObstacleMaxCount = GetIntValue("SHOVELED_OBSTACLE_MAX_COUNT");
-			m_nameChangeCooldownSeconds = 3600 * GetIntValue("NAME_CHANGE_COOLDOWN_HOURS");
-			m_nameChangeGemCost = GetIntArray("NAME_CHANGE_GEM_COST");
-			m_townHallUpgradeEasyAttackCount = GetIntValue("TH_UPGRADE_EASY_ATTACK_COUNT");
-			m_supportCreatorValidSeconds = 86400 * GetIntValue("SUPPORT_CREATOR_VALID_DAYS");
-			m_clanTagCount = GetIntValue("CLAN_TAG_COUNT");
-			m_recruitRecommenderOptInSeconds = 3600 * GetIntValue("RECRUIT_RECOMMENDER_OPT_IN_HOURS");
-			m_arrangeWarCooldown = GetIntValue("ARRANGE_WAR_COOLDOWN");
-			m_clanMailCooldown = GetIntValue("CLAN_MAIL_COOLDOWN");
-			m_replayShareCooldown = GetIntValue("REPLAY_SHARE_COOLDOWN");
-			m_elderKickCooldown = GetIntValue("ELDER_KICK_COOLDOWN");
-			m_challengeCooldown = GetIntValue("CHALLENGE_COOLDOWN");
-			m_enablePresetsTownHallLevel = GetIntValue("ENABLE_PRESETS_TH_LEVEL") - 1;
-			m_maxAllianceFeedbackMessageLength = GetIntValue("MAX_ALLIANCE_FEEDBACK_MESSAGE_LENGTH");
-			m_maxAllianceMailLength = GetIntValue("MAX_ALLIANCE_MAIL_LENGTH");
-			m_maxMessageLength = GetIntValue("MAX_MESSAGE_LENGTH");
-			m_tallGrassRespawnSecs = GetIntValue("TALLGRASS_RESPAWN_SECONDS");
-			m_enableNameChangeTownHallLevel = GetIntValue("ENABLE_NAME_CHANGE_TH_LEVEL") - 1;
-			m_village2FirstVictoryTrophies = GetIntValue("VILLAGE2_FIRST_VICTORY_TROPHIES");
-			m_village2FirstVictoryGold = GetIntValue("VILLAGE2_FIRST_VICTORY_GOLD");
-			m_village2FirstVictoryElixir = GetIntValue("VILLAGE2_FIRST_VICTORY_ELIXIR");
-			m_duelLootLimitFreeSpeedUps = GetIntValue("DUEL_LOOT_LIMIT_FREE_SPEEDUPS");
-			m_newbieProtectionLevel = GetIntValue("NEWBIE_PROTECTION_LEVEL");
-			m_allianceLevelCapitalUnlocks = GetIntValue("ALLIANCE_LEVEL_CAPITAL_UNLOCKS");
-			m_minTownHallLevelForCapital = GetIntValue("MIN_TH_LEVEL_FOR_CAPITAL");
-			m_maxMedals = GetIntValue("MAX_MEDALS");
-			m_progressTrackEventTokenMaxAmount = GetIntValue("PROGRESS_TRACK_EVENT_TOKEN_MAX_AMOUNT");
-			m_progressTrackEventResourceMaxAmount = GetIntValue("PROGRESS_TRACK_EVENT_RESOURCE_MAX_AMOUNT");
-			m_darkElixirToElixirValueMultiplier = GetIntValue("DARK_ELIXIR_TO_ELIXIR_VALUE_MULTIPLIER");
-			m_medalGemConversionPct = GetIntValue("MEDAL_GEM_CONVERSION_PCT");
-			m_maxCapitalReward = GetIntValue("MAX_CAPITAL_REWARD");
-			m_defensiveCapitalRewardDenominator = GetIntValue("DEFENSIVE_CAPITAL_REWARD_DENOMINATOR");
-			m_oldCapitalScoreWeightPercentage = GetIntValue("OLD_CAPITAL_SCORE_WEIGHT_PERCENTAGE");
-			m_maxCapitalOffensiveRewardPerAttack = GetIntValue("MAX_CAPITAL_OFFENSIVE_REWARD_PER_ATTACK");
-			m_maxCapitalAverageLootPerAttack = GetIntValue("MAX_CAPITAL_AVERAGE_LOOT_PER_ATTACK");
-			m_capitalAttackBonusMultiplier = GetIntValue("CAPITAL_ATTACK_BONUS_MULTIPLIER");
-			m_capitalAttackBonusScaleByRemainingHitpoints = GetBoolValue("CAPITAL_ATTACK_BONUS_SCALE_BY_REMAINING_HITPOINTS");
-			m_capitalRewardGemConversionPct = GetIntValue("CAPITAL_REWARD_GEM_CONVERSION_PCT");
-			m_useSiegeInPresets = GetBoolValue("USE_SIEGE_IN_PRESETS");
-			m_cleanUpPresetArmiesFromCalendarUnits = GetBoolValue("CLEAN_UP_PRESET_ARMIES_FROM_CALENDAR_UNITS");
-			m_cleanUpCalendarUnits = GetBoolValue("CLEAN_UP_CALENDAR_UNITS");
-			m_cleanUpAllianceUnits = GetBoolValue("CLEAN_UP_ALLIANCE_UNITS");
-			m_maxActiveSuperLicences = GetIntValue("MAX_ACTIVE_SUPER_LICENCES");
-			m_minTownHallLevelForSuperLicences = GetIntValue("MIN_TH_LEVEL_FOR_SUPER_LICENCES");
-			m_villagersCooldownTime = GetIntValue("VILLAGERS_COOLDOWN_TIME");
-			m_npcChallengeTestEnabled = GetBoolValue("NPC_CHALLENGE_TEST_ENABLED");
-			m_useStarBonus = GetBoolValue("USE_STAR_BONUS");
-			m_maxTroopDonationCount = GetIntValue("MAX_TROOP_DONATION_COUNT");
-			m_maxSpellDonationCount = GetIntValue("MAX_SPELL_DONATION_COUNT");
-			m_maxSiegeDonationCount = GetIntValue("MAX_SIEGE_DONATION_COUNT");
+			i_obstacleMaxCount = GetIntValue("OBSTACLE_COUNT_MAX");
+			i_resourceProductionLootPercentage = GetIntValue("RESOURCE_PRODUCTION_LOOT_PERCENTAGE");
+			i_darkElixirProductionLootPercentage = GetIntValue("RESOURCE_PRODUCTION_LOOT_PERCENTAGE_DARK_ELIXIR");
+			i_village2MinTownHallLevelForDestructObstacle = GetIntValue("VILLAGE2_DO_NOT_ALLOW_CLEAR_OBSTACLE_TH");
+			i_attackVillage2PreparationLengthSecs = GetIntValue("ATTACK_PREPARATION_LENGTH_VILLAGE2_SEC");
+			i_attackPreparationLengthSecs = GetIntValue("ATTACK_PREPARATION_LENGTH_SEC");
+			i_attackLengthSecs = GetIntValue("ATTACK_LENGTH_SEC");
+			i_attackVillage2LengthSecs = GetIntValue("ATTACK_LENGTH_VILLAGE2_SEC");
+			i_village2StartUnitLevel = GetIntValue("VILLAGE2_START_UNIT_LEVEL");
+			i_resourceProductionBoostSecs = 60 * GetIntValue("RESOURCE_PRODUCTION_BOOST_MINS");
+			i_barracksBoostSecs = 60 * GetIntValue("BARRACKS_BOOST_MINS");
+			i_spellFactoryBoostSecs = 60 * GetIntValue("SPELL_FACTORY_BOOST_MINS");
+			i_heroRestBoostSecs = 60 * GetIntValue("HERO_REST_BOOST_MINS");
+			i_boosterDiamondDivider = GetIntValue("BOOSTER_DIAMOND_DIVIDER");
+			i_upgradingProductionBuildingSlowdownPercentage = GetIntValue("UPGRADING_PRODUCTION_BUILDING_SLOWDOWN_PERCENTAGE");
+			i_maxArmyBoosterCost = GetIntValue("BOOSTER_MAX_OUT_ARMY_COST");
+			i_maxArmyBoosterSecs = GetIntValue("BOOSTER_MAX_OUT_ARMY_DURATION");
+			i_buildersBoosterSecs = GetIntValue("BOOSTER_BUILDERS_DURATION");
+			i_buildersBoosterSpeedUp = GetIntValue("BOOSTER_BUILDERS_SPEEDUP");
+			i_clockTowerBoosterSecs = GetIntValue("BOOSTER_CLOCKTOWER_DURATION");
+			i_heroPotionBoosterSecs = GetIntValue("BOOSTER_HERO_POTION_DURATION");
+			i_laboratoryBoosterSecs = GetIntValue("BOOSTER_LABORATORY_DURATION");
+			i_laboratoryBoosterSpeedUp = GetIntValue("BOOSTER_LABORATORY_SPEEDUP");
+			i_petShopBoosterSecs = GetIntValue("BOOSTER_PET_SHOP_DURATION");
+			i_petShopBoosterSpeedUp = GetIntValue("BOOSTER_PET_SHOP_SPEEDUP");
+			i_troopTrainingSpeedUpCostTutorial = GetIntValue("TROOP_TRAINING_SPEED_UP_COST_TUTORIAL");
+			i_newTrainingBoostBarracksCost = GetIntValue("NEW_TRAINING_BOOST_BARRACKS_COST");
+			i_newTrainingBoostLaboratoryCost = GetIntValue("NEW_TRAINING_BOOST_LABORATORY_COST");
+			i_personalBreakLimitSeconds = GetIntValue("PERSONAL_BREAK_LIMIT_SECONDS");
+			i_allianceTroopRequestCooldown = GetIntValue("ALLIANCE_TROOP_REQUEST_COOLDOWN");
+			i_pauseBoostsThresholdSeconds = GetIntValue("PAUSE_BOOSTS_THRESHOLD_SECONDS");
+			i_thUpgradeStarBonusBoostMultiplier = GetIntValue("TH_UPGRADE_STAR_BONUS_BOOST_MULTIPLIER");
+			i_minTownHallLevelForTraderGemOffers = GetIntValue("MIN_TH_LEVEL_FOR_TRADER_GEM_OFERS");
+			i_minTownHallLevelForTrader = GetIntValue("MIN_TH_LEVEL_FOR_TRADER");
+			i_minBuildingsForValidLegendLayout = GetIntValue("MIN_BUILDINGS_FOR_VALID_LEGEND_LAYOUT");
+			i_shoveledObstacleMaxCount = GetIntValue("SHOVELED_OBSTACLE_MAX_COUNT");
+			i_nameChangeCooldownSeconds = 3600 * GetIntValue("NAME_CHANGE_COOLDOWN_HOURS");
+			ai_nameChangeGemCost = GetIntArray("NAME_CHANGE_GEM_COST");
+			i_townHallUpgradeEasyAttackCount = GetIntValue("TH_UPGRADE_EASY_ATTACK_COUNT");
+			i_supportCreatorValidSeconds = 86400 * GetIntValue("SUPPORT_CREATOR_VALID_DAYS");
+			i_clanTagCount = GetIntValue("CLAN_TAG_COUNT");
+			i_recruitRecommenderOptInSeconds = 3600 * GetIntValue("RECRUIT_RECOMMENDER_OPT_IN_HOURS");
+			i_arrangeWarCooldown = GetIntValue("ARRANGE_WAR_COOLDOWN");
+			i_clanMailCooldown = GetIntValue("CLAN_MAIL_COOLDOWN");
+			i_replayShareCooldown = GetIntValue("REPLAY_SHARE_COOLDOWN");
+			i_elderKickCooldown = GetIntValue("ELDER_KICK_COOLDOWN");
+			i_challengeCooldown = GetIntValue("CHALLENGE_COOLDOWN");
+			i_enablePresetsTownHallLevel = GetIntValue("ENABLE_PRESETS_TH_LEVEL") - 1;
+			i_maxAllianceFeedbackMessageLength = GetIntValue("MAX_ALLIANCE_FEEDBACK_MESSAGE_LENGTH");
+			i_maxAllianceMailLength = GetIntValue("MAX_ALLIANCE_MAIL_LENGTH");
+			i_maxMessageLength = GetIntValue("MAX_MESSAGE_LENGTH");
+			i_tallGrassRespawnSecs = GetIntValue("TALLGRASS_RESPAWN_SECONDS");
+			i_enableNameChangeTownHallLevel = GetIntValue("ENABLE_NAME_CHANGE_TH_LEVEL") - 1;
+			i_village2FirstVictoryTrophies = GetIntValue("VILLAGE2_FIRST_VICTORY_TROPHIES");
+			i_village2FirstVictoryGold = GetIntValue("VILLAGE2_FIRST_VICTORY_GOLD");
+			i_village2FirstVictoryElixir = GetIntValue("VILLAGE2_FIRST_VICTORY_ELIXIR");
+			i_duelLootLimitFreeSpeedUps = GetIntValue("DUEL_LOOT_LIMIT_FREE_SPEEDUPS");
+			i_newbieProtectionLevel = GetIntValue("NEWBIE_PROTECTION_LEVEL");
+			i_allianceLevelCapitalUnlocks = GetIntValue("ALLIANCE_LEVEL_CAPITAL_UNLOCKS");
+			i_minTownHallLevelForCapital = GetIntValue("MIN_TH_LEVEL_FOR_CAPITAL");
+			i_maxMedals = GetIntValue("MAX_MEDALS");
+			i_progressTrackEventTokenMaxAmount = GetIntValue("PROGRESS_TRACK_EVENT_TOKEN_MAX_AMOUNT");
+			i_progressTrackEventResourceMaxAmount = GetIntValue("PROGRESS_TRACK_EVENT_RESOURCE_MAX_AMOUNT");
+			i_darkElixirToElixirValueMultiplier = GetIntValue("DARK_ELIXIR_TO_ELIXIR_VALUE_MULTIPLIER");
+			i_medalGemConversionPct = GetIntValue("MEDAL_GEM_CONVERSION_PCT");
+			i_maxCapitalReward = GetIntValue("MAX_CAPITAL_REWARD");
+			i_defensiveCapitalRewardDenominator = GetIntValue("DEFENSIVE_CAPITAL_REWARD_DENOMINATOR");
+			i_oldCapitalScoreWeightPercentage = GetIntValue("OLD_CAPITAL_SCORE_WEIGHT_PERCENTAGE");
+			i_maxCapitalOffensiveRewardPerAttack = GetIntValue("MAX_CAPITAL_OFFENSIVE_REWARD_PER_ATTACK");
+			i_maxCapitalAverageLootPerAttack = GetIntValue("MAX_CAPITAL_AVERAGE_LOOT_PER_ATTACK");
+			i_capitalAttackBonusMultiplier = GetIntValue("CAPITAL_ATTACK_BONUS_MULTIPLIER");
+			b_capitalAttackBonusScaleByRemainingHitpoints = GetBoolValue("CAPITAL_ATTACK_BONUS_SCALE_BY_REMAINING_HITPOINTS");
+			i_capitalRewardGemConversionPct = GetIntValue("CAPITAL_REWARD_GEM_CONVERSION_PCT");
+			b_useSiegeInPresets = GetBoolValue("USE_SIEGE_IN_PRESETS");
+			b_cleanUpPresetArmiesFromCalendarUnits = GetBoolValue("CLEAN_UP_PRESET_ARMIES_FROM_CALENDAR_UNITS");
+			b_cleanUpCalendarUnits = GetBoolValue("CLEAN_UP_CALENDAR_UNITS");
+			b_cleanUpAllianceUnits = GetBoolValue("CLEAN_UP_ALLIANCE_UNITS");
+			i_maxActiveSuperLicences = GetIntValue("MAX_ACTIVE_SUPER_LICENCES");
+			i_minTownHallLevelForSuperLicences = GetIntValue("MIN_TH_LEVEL_FOR_SUPER_LICENCES");
+			i_villagersCooldownTime = GetIntValue("VILLAGERS_COOLDOWN_TIME");
+			b_npcChallengeTestEnabled = GetBoolValue("NPC_CHALLENGE_TEST_ENABLED");
+			b_useStarBonus = GetBoolValue("USE_STAR_BONUS");
+			i_maxTroopDonationCount = GetIntValue("MAX_TROOP_DONATION_COUNT");
+			i_maxSpellDonationCount = GetIntValue("MAX_SPELL_DONATION_COUNT");
+			i_maxSiegeDonationCount = GetIntValue("MAX_SIEGE_DONATION_COUNT");
 			// LogicGlobals::createReferencesCustom (0x100A39044). The duration tables are in minutes.
-			m_allianceWarNumAttacks = GetIntValue("ALLIANCE_WAR_NUM_ATTACKS");
-			m_allianceWarPreparationDuration = GetIntValue("ALLIANCE_WAR_PREPARATION_DURATION");
-			m_allianceWarAttackDuration = GetIntValue("ALLIANCE_WAR_ATTACK_DURATION");
-			m_allianceWarAttackWinExpMultiplier = GetIntValue("ALLIANCE_WAR_ATTACK_WIN_EXP_MULTIPLIER");
-			m_allianceWarLootBonusPercentWin = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_WIN");
-			m_allianceWarLootBonusPercentLose = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_LOSE");
-			m_allianceWarLootBonusPercentDraw = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_DRAW");
-			m_allianceWarStarsBonusPercent = GetIntArray("ALLIANCE_WAR_STARS_BONUS_PERCENT");
-			m_allianceWarStarsBonusExp = GetIntArray("ALLIANCE_WAR_STARS_BONUS_EXP");
-			m_allianceWarWinBonusExp = GetIntValue("ALLIANCE_WAR_WIN_BONUS_EXP");
-			m_allowWarPracticeAttacks = GetBoolValue("ALLOW_WAR_PRACTICE_ATTACKS");
-			m_warTieBreakingMode = GetIntValue("WAR_TIE_BREAKING_MODE");
-			m_warExpAvailable = GetBoolValue("WAR_EXP_AVAILABLE");
-			m_warBasesLockedDuringPreparation = GetBoolValue("WAR_BASES_LOCKED_DURING_PREPARATION");
-			m_endWarIfNoAttacksLeft = GetBoolValue("END_WAR_IF_NO_ATTACKS_LEFT");
-			m_publishWarLogByDefault = GetBoolValue("PUBLISH_WAR_LOG_BY_DEFAULT");
-			m_fixWarPrepBuildingVisibility = GetBoolValue("FIX_WAR_PREP_BUILDING_VISIBILITY");
-			m_useArrangedWars = GetBoolValue("USE_ARRANGED_WARS");
-			m_arrangedWarItemsFirstXItemsNotInProduction = GetIntValue("ARRANGED_WAR_ITEMS_FIRST_X_ITEMS_NOT_IN_PRODUCTION");
-			m_arrangedWarDurationsMinutes = GetIntArray("ARRANGED_WAR_DURATIONS_MINUTES");
-			m_arrangedWarPreparationDurationsMinutes = GetIntArray("ARRANGED_WAR_PREPARATION_DURATIONS_MINUTES");
-			m_useAllianceWarsXpByStrength = GetBoolValue("USE_ALLIANCE_WARS_XP_BY_STRENGTH");
-			m_maxFriendlyWarOpenChallengesAtSameTime = GetIntValue("MAX_FRIENDLY_WAR_OPEN_CHALLENGES_AT_SAME_TIME");
-			m_maxWarCallsForPlayer = GetIntValue("MAX_WAR_CALLS_FOR_PLAYER");
-			m_maxWarCallsForTarget = GetIntValue("MAX_WAR_CALLS_FOR_TARGET");
-			m_enableWarDonationXp = GetBoolValue("ENABLE_WAR_DONATION_XP");
+			i_allianceWarNumAttacks = GetIntValue("ALLIANCE_WAR_NUM_ATTACKS");
+			i_allianceWarPreparationDuration = GetIntValue("ALLIANCE_WAR_PREPARATION_DURATION");
+			i_allianceWarAttackDuration = GetIntValue("ALLIANCE_WAR_ATTACK_DURATION");
+			i_allianceWarAttackWinExpMultiplier = GetIntValue("ALLIANCE_WAR_ATTACK_WIN_EXP_MULTIPLIER");
+			i_allianceWarLootBonusPercentWin = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_WIN");
+			i_allianceWarLootBonusPercentLose = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_LOSE");
+			i_allianceWarLootBonusPercentDraw = GetIntValue("ALLIANCE_WAR_LOOT_BONUS_PERCENT_DRAW");
+			ai_allianceWarStarsBonusPercent = GetIntArray("ALLIANCE_WAR_STARS_BONUS_PERCENT");
+			ai_allianceWarStarsBonusExp = GetIntArray("ALLIANCE_WAR_STARS_BONUS_EXP");
+			i_allianceWarWinBonusExp = GetIntValue("ALLIANCE_WAR_WIN_BONUS_EXP");
+			b_allowWarPracticeAttacks = GetBoolValue("ALLOW_WAR_PRACTICE_ATTACKS");
+			i_warTieBreakingMode = GetIntValue("WAR_TIE_BREAKING_MODE");
+			b_warExpAvailable = GetBoolValue("WAR_EXP_AVAILABLE");
+			b_warBasesLockedDuringPreparation = GetBoolValue("WAR_BASES_LOCKED_DURING_PREPARATION");
+			b_endWarIfNoAttacksLeft = GetBoolValue("END_WAR_IF_NO_ATTACKS_LEFT");
+			b_publishWarLogByDefault = GetBoolValue("PUBLISH_WAR_LOG_BY_DEFAULT");
+			b_fixWarPrepBuildingVisibility = GetBoolValue("FIX_WAR_PREP_BUILDING_VISIBILITY");
+			b_useArrangedWars = GetBoolValue("USE_ARRANGED_WARS");
+			i_arrangedWarItemsFirstXItemsNotInProduction = GetIntValue("ARRANGED_WAR_ITEMS_FIRST_X_ITEMS_NOT_IN_PRODUCTION");
+			ai_arrangedWarDurationsMinutes = GetIntArray("ARRANGED_WAR_DURATIONS_MINUTES");
+			ai_arrangedWarPreparationDurationsMinutes = GetIntArray("ARRANGED_WAR_PREPARATION_DURATIONS_MINUTES");
+			b_useAllianceWarsXpByStrength = GetBoolValue("USE_ALLIANCE_WARS_XP_BY_STRENGTH");
+			i_maxFriendlyWarOpenChallengesAtSameTime = GetIntValue("MAX_FRIENDLY_WAR_OPEN_CHALLENGES_AT_SAME_TIME");
+			i_maxWarCallsForPlayer = GetIntValue("MAX_WAR_CALLS_FOR_PLAYER");
+			i_maxWarCallsForTarget = GetIntValue("MAX_WAR_CALLS_FOR_TARGET");
+			b_enableWarDonationXp = GetBoolValue("ENABLE_WAR_DONATION_XP");
 
-			if (m_arrangedWarDurationsMinutes.Length == 0)
+			if (ai_arrangedWarDurationsMinutes.Length == 0)
 				Debugger.Warning("ARRANGED_WAR_DURATIONS_MINUTES is not defined in Globals.csv");
-			if (m_arrangedWarItemsFirstXItemsNotInProduction >= m_arrangedWarDurationsMinutes.Length)
+			if (i_arrangedWarItemsFirstXItemsNotInProduction >= ai_arrangedWarDurationsMinutes.Length)
 				Debugger.Warning("ARRANGED_WAR_DURATIONS_MINUTES smaller than ARRANGED_WAR_ITEMS_FIRST_X_ITEMS_NOT_IN_PRODUCTION in Globals.csv");
-			if (m_arrangedWarItemsFirstXItemsNotInProduction >= m_arrangedWarPreparationDurationsMinutes.Length)
+			if (i_arrangedWarItemsFirstXItemsNotInProduction >= ai_arrangedWarPreparationDurationsMinutes.Length)
 				Debugger.Warning("ARRANGED_WAR_PREPARATION_DURATIONS_MINUTES smaller than ARRANGED_WAR_ITEMS_FIRST_X_ITEMS_NOT_IN_PRODUCTION in Globals.csv");
-			if (m_arrangedWarPreparationDurationsMinutes.Length == 0)
+			if (ai_arrangedWarPreparationDurationsMinutes.Length == 0)
 				Debugger.Warning("ARRANGED_WAR_PREPARATION_DURATIONS_MINUTES is not defined in Globals.csv");
 
-			m_darkSpellDonationXP = GetIntValue("DARK_SPELL_DONATION_XP");
-			m_starBonusCooldownMinutes = GetIntValue("STAR_BONUS_COOLDOWN_MINUTES");
-			m_clanCastleRadius = GetIntValue("CLAN_CASTLE_RADIUS") << 9;
-			m_clanDefenderSearchRadius = GetIntValue("CASTLE_DEFENDER_SEARCH_RADIUS");
-			m_bunkerSearchTime = GetIntValue("BUNKER_SEARCH_TIME");
-			m_airWardenTargetedEffectOffset = (GetIntValue("AIR_WARDEN_TARGETED_EFFECT_OFFSET") << 9) / 100;
-			m_maxSpawnDistance = (GetIntValue("MAX_SPAWN_DISTANCE") << 9) / 100;
-			m_maxSpawnDistanceCapital = (GetIntValue("MAX_SPAWN_DISTANCE_CAPITAL") << 9) / 100;
-			m_tornadoSiegeForceTier = GetIntValue("TORNADO_SIEGE_FORCE_TIER");
-			m_applyActiveSpellsForDeployedTroops = GetBoolValue("APPLY_ACTIVE_SPELLS_FOR_DEPLOYED_TROOPS");
-			m_forceNewTargetJumpMaxNoise = GetIntValue("FORCE_NEW_TARGET_JUMP_MAX_NOISE");
-			m_reviveMaxHitpoints = GetIntValue("REVIVE_MAX_HITPOINTS");
-			m_petSpawnDelay = GetIntValue("PET_SPAWN_DELAY");
-			m_newbieShieldHours = GetIntValue("NEWBIE_SHIELD_HOURS");
-			m_lootCartReengagementMinSecs = 60 * GetIntValue("LOOT_CART_REENGAGEMENT_MINUTES_MIN");
-			m_lootCartReengagementMaxSecs = 60 * GetIntValue("LOOT_CART_REENGAGEMENT_MINUTES_MAX");
-			m_battlePassMinTownHall = GetIntValue("BATTLE_PASS_MIN_TOWN_HALL");
-			m_progressTrackEventEndNotificationPeriodHours = GetIntValue("PROGRESS_TRACK_EVENT_END_NOTIFICATION_PERIOD_HOURS");
-			m_progressTrackEventTokenGoldConversionMultiplier = GetIntValue("PROGRESS_TRACK_EVENT_TOKEN_GOLD_CONVERSION_MULTIPLIER");
-			m_clanGamesMinTownHall = GetIntValue("CLAN_GAMES_MIN_TOWN_HALL");
-			m_clanGamesTrashCooldownSkipCostPercentage = GetIntValue("CLAN_GAMES_TRASH_COOLDOWN_SKIP_COST_PCT");
-			m_clanGamesMaxTrashCooldown = GetIntValue("CLAN_GAMES_MAX_TRASH_COOLDOWN");
-			m_clanGamesTrashCooldownIncrement = GetIntValue("CLAN_GAMES_TRASH_COOLDOWN_INCREMENT");
-			m_clanGamesInitialTrashCooldown = GetIntValue("CLAN_GAMES_INITIAL_TRASH_COOLDOWN");
-			m_clanGamesTimeBeforeEndLastTask = GetIntValue("CLAN_GAMES_TIME_BEFORE_END_LAST_TASK");
-			m_clanGamesDelayAfterEndForScore = GetIntValue("CLAN_GAMES_DELAY_AFTER_END_FOR_SCORE");
-			m_clanGamesAutoExpireRewardsOnTimeLimit = GetBoolValue("CLAN_GAMES_AUTO_EXPIRE_REWARDS_ON_TIME_LIMIT");
-			m_clanGamesAutoExpireRewardsOnNewGames = GetBoolValue("CLAN_GAMES_AUTO_EXPIRE_REWARDS_ON_NEW_GAMES");
-			m_clanGamesMaxTimeAfterEventForRewards = GetIntValue("CLAN_GAMES_MAX_TIME_AFTER_EVENT_FOR_REWARDS");
-			m_battlePassTierSkipCost = GetIntValue("BATTLE_PASS_TIER_SKIP_COST");
-			m_battlePassStartingSeasonBankSize = GetIntValue("BATTLE_PASS_STARTING_SEASON_BANK_SIZE");
-			m_battlePassStartingBuilderSeasonBankSize = GetIntValue("BATTLE_PASS_STARTING_BUILDER_SEASON_BANK_SIZE");
-			m_battlePassRepurchaseRewardMaxDaysAfterLast = GetIntValue("BATTLE_PASS_REPURCHASE_REWARD_MAX_DAYS_AFTER_LAST");
-			m_battlePassRepurchaseRewardExtraPoints = GetIntValue("BATTLE_PASS_REPURCHASE_REWARD_EXTRA_POINTS");
-			m_battlePassAutoProgressImpossibleTasks = GetBoolValue("BATTLE_PASS_AUTO_PROGRESS_IMPOSSIBLE_TASKS");
-			m_battlePassResourceRewardAltGems = GetIntValue("BATTLE_PASS_RESOURCE_REWARD_ALT_GEMS");
-			m_battlePassStartBonusMinDaysLeft = GetIntValue("BP_START_BONUS_MIN_DAYS_LEFT");
-			m_battlePassStartBonusMaxDaysLeft = GetIntValue("BP_START_BONUS_MAX_DAYS_LEFT");
-			m_battlePassStartBonusMinPercentage = GetIntValue("BP_START_BONUS_MIN_PERCENTAGE");
-			m_battlePassStartBonusMaxPercentage = GetIntValue("BP_START_BONUS_MAX_PERCENTAGE");
-			m_minAbsenceTriggerReengagementSeconds = 86400 * GetIntValue("MIN_ABSENCE_TRIGGER_REENGAGEMENT_DAYS");
-			m_maxAbsenceReengagementScalingSeconds = 86400 * GetIntValue("MAX_ABSENCE_REENGAGEMENT_SCALING_DAYS");
-			m_minTimeTriggerReengagementSeconds = 86400 * GetIntValue("MIN_TIME_TRIGGER_REENGAGEMENT_DAYS");
-			m_minReengagementScaling = GetIntValue("MIN_REENGAGEMENT_SCALING");
-			m_minReengagementTownHall = GetIntValue("MIN_REENGAGEMENT_TOWN_HALL");
-			m_reengagementTrainingBoostSeconds = 3600 * GetIntValue("REENGAGEMENT_TRAINING_BOOST_HOURS");
-			m_reengagementStarBonusBoostSeconds = 86400 * GetIntValue("REENGAGEMENT_STAR_BONUS_BOOST_DAYS");
-			m_reengagementVillageGuardSeconds = 3600 * GetIntValue("REENGAGEMENT_VILLAGE_GUARD_HOURS");
-			m_reengagementTrophyDecayPercentage = GetIntValue("REENGAGEMENT_TROPHY_DECAY_PERCENTAGE");
-			m_reengagementPvpVeryEasyAttackCount = GetIntValue("REENGAGEMENT_PVP_VERY_EASY_ATTACK_COUNT");
-			m_reengagementPvpEasyAttackCount = GetIntValue("REENGAGEMENT_PVP_EASY_ATTACK_COUNT");
-			m_reengagementReinforcementCountdown = GetIntValue("REENGAGEMENT_REINFORCEMENT_COUNTDOWN");
-			m_reengagementReinforcementMaxHousingFilled = GetIntValue("REENGAGEMENT_REINFORCEMENT_MAX_HOUSING_FILLED");
-			m_autoReturnMainVillageSeconds = 86400 * GetIntValue("AUTO_RETURN_MAIN_VILLAGE_DAYS");
-			m_useReengagementEvent = GetBoolValue("USE_REENGAGEMENT_EVENT");
-			m_useFallbackReengagement = GetBoolValue("USE_FALLBACK_REENGAGEMENT");
-			m_revokeAllowNegativeResources = GetBoolValue("REVOKE_ALLOW_NEGATIVE_RESOURCES");
-			m_revokeAllowNegativeBoosters = GetBoolValue("REVOKE_ALLOW_NEGATIVE_BOOSTERS");
-			m_eventRewardOverflowAllowed = GetBoolValue("EVENT_REWARD_OVERFLOW_ALLOWED");
-			m_canMemberEditWarToolsNotes = GetBoolValue("CAN_MEMBER_EDIT_WAR_TOOLS_NOTES");
-			m_canElderEditWarToolsNotes = GetBoolValue("CAN_ELDER_EDIT_WAR_TOOLS_NOTES");
-			m_useWarTools = GetBoolValue("USE_WAR_TOOLS");
-			m_enableTrader = GetBoolValue("ENABLE_TRADER");
-			m_supportCreatorEnabled = GetBoolValue("SUPPORT_CREATOR_ENABLED");
-			m_enableChatTagging = GetBoolValue("ENABLE_CHAT_TAGGING");
-			m_warMaxExcludeMembers = GetIntValue("WAR_MAX_EXCLUDE_MEMBERS");
-			m_shieldTriggerPercentageHousingSpace = GetIntValue("SHIELD_TRIGGER_PERCENTAGE_HOUSING_SPACE");
-			m_defaultDefenseVillageGuard = GetIntValue("DEFAULT_DEFENSE_VILLAGE_GUARD");
-			m_minerTargetRandPercentage = GetIntValue("MINER_TARGET_RAND_P");
-			m_minerSpeedRandPercentage = GetIntValue("MINER_SPEED_RAND_P");
-			m_minerHideTime = GetIntValue("MINER_HIDE_TIME");
-			m_minerHideTimeRandom = GetIntValue("MINER_HIDE_TIME_RANDOM");
+			i_darkSpellDonationXP = GetIntValue("DARK_SPELL_DONATION_XP");
+			i_starBonusCooldownMinutes = GetIntValue("STAR_BONUS_COOLDOWN_MINUTES");
+			i_clanCastleRadius = GetIntValue("CLAN_CASTLE_RADIUS") << 9;
+			i_clanDefenderSearchRadius = GetIntValue("CASTLE_DEFENDER_SEARCH_RADIUS");
+			i_bunkerSearchTime = GetIntValue("BUNKER_SEARCH_TIME");
+			i_airWardenTargetedEffectOffset = (GetIntValue("AIR_WARDEN_TARGETED_EFFECT_OFFSET") << 9) / 100;
+			i_maxSpawnDistance = (GetIntValue("MAX_SPAWN_DISTANCE") << 9) / 100;
+			i_maxSpawnDistanceCapital = (GetIntValue("MAX_SPAWN_DISTANCE_CAPITAL") << 9) / 100;
+			i_tornadoSiegeForceTier = GetIntValue("TORNADO_SIEGE_FORCE_TIER");
+			b_applyActiveSpellsForDeployedTroops = GetBoolValue("APPLY_ACTIVE_SPELLS_FOR_DEPLOYED_TROOPS");
+			i_forceNewTargetJumpMaxNoise = GetIntValue("FORCE_NEW_TARGET_JUMP_MAX_NOISE");
+			i_reviveMaxHitpoints = GetIntValue("REVIVE_MAX_HITPOINTS");
+			i_petSpawnDelay = GetIntValue("PET_SPAWN_DELAY");
+			i_newbieShieldHours = GetIntValue("NEWBIE_SHIELD_HOURS");
+			i_lootCartReengagementMinSecs = 60 * GetIntValue("LOOT_CART_REENGAGEMENT_MINUTES_MIN");
+			i_lootCartReengagementMaxSecs = 60 * GetIntValue("LOOT_CART_REENGAGEMENT_MINUTES_MAX");
+			i_battlePassMinTownHall = GetIntValue("BATTLE_PASS_MIN_TOWN_HALL");
+			i_progressTrackEventEndNotificationPeriodHours = GetIntValue("PROGRESS_TRACK_EVENT_END_NOTIFICATION_PERIOD_HOURS");
+			i_progressTrackEventTokenGoldConversionMultiplier = GetIntValue("PROGRESS_TRACK_EVENT_TOKEN_GOLD_CONVERSION_MULTIPLIER");
+			i_clanGamesMinTownHall = GetIntValue("CLAN_GAMES_MIN_TOWN_HALL");
+			i_clanGamesTrashCooldownSkipCostPercentage = GetIntValue("CLAN_GAMES_TRASH_COOLDOWN_SKIP_COST_PCT");
+			i_clanGamesMaxTrashCooldown = GetIntValue("CLAN_GAMES_MAX_TRASH_COOLDOWN");
+			i_clanGamesTrashCooldownIncrement = GetIntValue("CLAN_GAMES_TRASH_COOLDOWN_INCREMENT");
+			i_clanGamesInitialTrashCooldown = GetIntValue("CLAN_GAMES_INITIAL_TRASH_COOLDOWN");
+			i_clanGamesTimeBeforeEndLastTask = GetIntValue("CLAN_GAMES_TIME_BEFORE_END_LAST_TASK");
+			i_clanGamesDelayAfterEndForScore = GetIntValue("CLAN_GAMES_DELAY_AFTER_END_FOR_SCORE");
+			b_clanGamesAutoExpireRewardsOnTimeLimit = GetBoolValue("CLAN_GAMES_AUTO_EXPIRE_REWARDS_ON_TIME_LIMIT");
+			b_clanGamesAutoExpireRewardsOnNewGames = GetBoolValue("CLAN_GAMES_AUTO_EXPIRE_REWARDS_ON_NEW_GAMES");
+			i_clanGamesMaxTimeAfterEventForRewards = GetIntValue("CLAN_GAMES_MAX_TIME_AFTER_EVENT_FOR_REWARDS");
+			i_battlePassTierSkipCost = GetIntValue("BATTLE_PASS_TIER_SKIP_COST");
+			i_battlePassStartingSeasonBankSize = GetIntValue("BATTLE_PASS_STARTING_SEASON_BANK_SIZE");
+			i_battlePassStartingBuilderSeasonBankSize = GetIntValue("BATTLE_PASS_STARTING_BUILDER_SEASON_BANK_SIZE");
+			i_battlePassRepurchaseRewardMaxDaysAfterLast = GetIntValue("BATTLE_PASS_REPURCHASE_REWARD_MAX_DAYS_AFTER_LAST");
+			i_battlePassRepurchaseRewardExtraPoints = GetIntValue("BATTLE_PASS_REPURCHASE_REWARD_EXTRA_POINTS");
+			b_battlePassAutoProgressImpossibleTasks = GetBoolValue("BATTLE_PASS_AUTO_PROGRESS_IMPOSSIBLE_TASKS");
+			i_battlePassResourceRewardAltGems = GetIntValue("BATTLE_PASS_RESOURCE_REWARD_ALT_GEMS");
+			i_battlePassStartBonusMinDaysLeft = GetIntValue("BP_START_BONUS_MIN_DAYS_LEFT");
+			i_battlePassStartBonusMaxDaysLeft = GetIntValue("BP_START_BONUS_MAX_DAYS_LEFT");
+			i_battlePassStartBonusMinPercentage = GetIntValue("BP_START_BONUS_MIN_PERCENTAGE");
+			i_battlePassStartBonusMaxPercentage = GetIntValue("BP_START_BONUS_MAX_PERCENTAGE");
+			i_minAbsenceTriggerReengagementSeconds = 86400 * GetIntValue("MIN_ABSENCE_TRIGGER_REENGAGEMENT_DAYS");
+			i_maxAbsenceReengagementScalingSeconds = 86400 * GetIntValue("MAX_ABSENCE_REENGAGEMENT_SCALING_DAYS");
+			i_minTimeTriggerReengagementSeconds = 86400 * GetIntValue("MIN_TIME_TRIGGER_REENGAGEMENT_DAYS");
+			i_minReengagementScaling = GetIntValue("MIN_REENGAGEMENT_SCALING");
+			i_minReengagementTownHall = GetIntValue("MIN_REENGAGEMENT_TOWN_HALL");
+			i_reengagementTrainingBoostSeconds = 3600 * GetIntValue("REENGAGEMENT_TRAINING_BOOST_HOURS");
+			i_reengagementStarBonusBoostSeconds = 86400 * GetIntValue("REENGAGEMENT_STAR_BONUS_BOOST_DAYS");
+			i_reengagementVillageGuardSeconds = 3600 * GetIntValue("REENGAGEMENT_VILLAGE_GUARD_HOURS");
+			i_reengagementTrophyDecayPercentage = GetIntValue("REENGAGEMENT_TROPHY_DECAY_PERCENTAGE");
+			i_reengagementPvpVeryEasyAttackCount = GetIntValue("REENGAGEMENT_PVP_VERY_EASY_ATTACK_COUNT");
+			i_reengagementPvpEasyAttackCount = GetIntValue("REENGAGEMENT_PVP_EASY_ATTACK_COUNT");
+			i_reengagementReinforcementCountdown = GetIntValue("REENGAGEMENT_REINFORCEMENT_COUNTDOWN");
+			i_reengagementReinforcementMaxHousingFilled = GetIntValue("REENGAGEMENT_REINFORCEMENT_MAX_HOUSING_FILLED");
+			i_autoReturnMainVillageSeconds = 86400 * GetIntValue("AUTO_RETURN_MAIN_VILLAGE_DAYS");
+			b_useReengagementEvent = GetBoolValue("USE_REENGAGEMENT_EVENT");
+			b_useFallbackReengagement = GetBoolValue("USE_FALLBACK_REENGAGEMENT");
+			b_revokeAllowNegativeResources = GetBoolValue("REVOKE_ALLOW_NEGATIVE_RESOURCES");
+			b_revokeAllowNegativeBoosters = GetBoolValue("REVOKE_ALLOW_NEGATIVE_BOOSTERS");
+			b_eventRewardOverflowAllowed = GetBoolValue("EVENT_REWARD_OVERFLOW_ALLOWED");
+			b_canMemberEditWarToolsNotes = GetBoolValue("CAN_MEMBER_EDIT_WAR_TOOLS_NOTES");
+			b_canElderEditWarToolsNotes = GetBoolValue("CAN_ELDER_EDIT_WAR_TOOLS_NOTES");
+			b_useWarTools = GetBoolValue("USE_WAR_TOOLS");
+			b_enableTrader = GetBoolValue("ENABLE_TRADER");
+			b_supportCreatorEnabled = GetBoolValue("SUPPORT_CREATOR_ENABLED");
+			b_enableChatTagging = GetBoolValue("ENABLE_CHAT_TAGGING");
+			i_warMaxExcludeMembers = GetIntValue("WAR_MAX_EXCLUDE_MEMBERS");
+			i_shieldTriggerPercentageHousingSpace = GetIntValue("SHIELD_TRIGGER_PERCENTAGE_HOUSING_SPACE");
+			i_defaultDefenseVillageGuard = GetIntValue("DEFAULT_DEFENSE_VILLAGE_GUARD");
+			i_minerTargetRandPercentage = GetIntValue("MINER_TARGET_RAND_P");
+			i_minerSpeedRandPercentage = GetIntValue("MINER_SPEED_RAND_P");
+			i_minerHideTime = GetIntValue("MINER_HIDE_TIME");
+			i_minerHideTimeRandom = GetIntValue("MINER_HIDE_TIME_RANDOM");
 
-			if (m_minerHideTimeRandom <= 0)
+			if (i_minerHideTimeRandom <= 0)
 			{
-				m_minerHideTimeRandom = 1;
+				i_minerHideTimeRandom = 1;
 			}
 
-			m_townHallLootPercentage = GetIntValue("TOWN_HALL_LOOT_PERCENTAGE");
-			m_charVsCharRandomDistanceLimit = (GetIntValue("CHAR_VS_CHAR_RANDOM_DIST_LIMIT") << 9) / 100;
-			m_charVsCharRadiusForAttacker = GetIntValue("CHAR_VS_CHAR_RADIUS_FOR_ATTACKER") << 9;
-			m_hiddenBuildingAppearDestructionPercentage = GetIntValue("HIDDEN_BUILDING_APPEAR_DESTRUCTION_PERCENTAGE");
-			m_heroRageMultiplier = GetIntValue("HERO_RAGE_MULTIPLIER");
-			m_heroRageSpeedMultiplier = GetIntValue("HERO_RAGE_SPEED_MULTIPLIER");
-			m_wallCostBase = GetIntValue("WALL_COST_BASE");
+			i_townHallLootPercentage = GetIntValue("TOWN_HALL_LOOT_PERCENTAGE");
+			i_charVsCharRandomDistanceLimit = (GetIntValue("CHAR_VS_CHAR_RANDOM_DIST_LIMIT") << 9) / 100;
+			i_charVsCharRadiusForAttacker = GetIntValue("CHAR_VS_CHAR_RADIUS_FOR_ATTACKER") << 9;
+			i_hiddenBuildingAppearDestructionPercentage = GetIntValue("HIDDEN_BUILDING_APPEAR_DESTRUCTION_PERCENTAGE");
+			i_heroRageMultiplier = GetIntValue("HERO_RAGE_MULTIPLIER");
+			i_heroRageSpeedMultiplier = GetIntValue("HERO_RAGE_SPEED_MULTIPLIER");
+			i_wallCostBase = GetIntValue("WALL_COST_BASE");
 
-			if (m_wallCostBase > 1500)
+			if (i_wallCostBase > 1500)
 			{
 				Debugger.Warning("WALL_COST_BASE is too big");
-				m_wallCostBase = 1500;
+				i_wallCostBase = 1500;
 			}
-			else if (m_wallCostBase < 100)
+			else if (i_wallCostBase < 100)
 			{
-				m_wallCostBase = 100;
+				i_wallCostBase = 100;
 			}
 
-			if (m_bunkerSearchTime < 100)
+			if (i_bunkerSearchTime < 100)
 			{
 				Debugger.Warning("m_bunkerSearchTime too small");
 			}
 
-			if (m_townHallLootPercentage != -1 && m_townHallLootPercentage > 100)
+			if (i_townHallLootPercentage != -1 && i_townHallLootPercentage > 100)
 			{
 				Debugger.Error("globals.csv: Invalid loot percentage!");
 			}
 
-			m_clockTowerBoostMultiplier = GetIntValue("CLOCK_TOWER_BOOST_MULTIPLIER");
-			m_resourceProductionBoostMultiplier = GetIntValue("RESOURCE_PRODUCTION_BOOST_MULTIPLIER");
-			m_spellTrainingCostMultiplier = GetIntValue("SPELL_TRAINING_COST_MULTIPLIER");
-			m_spellSpeedUpCostMultiplier = GetIntValue("SPELL_SPEED_UP_COST_MULTIPLIER");
-			m_heroHealthSpeedUpCostMultipler = GetIntValue("HERO_HEALTH_SPEED_UP_COST_MULTIPLIER");
-			m_troopRequestSpeedUpCostMultiplier = GetIntValue("TROOP_REQUEST_SPEED_UP_COST_MULTIPLIER");
-			m_troopTrainingCostMultiplier = GetIntValue("TROOP_TRAINING_COST_MULTIPLIER");
-			m_speedUpBoostCooldownCostMultiplier = GetIntValue("SPEEDUP_BOOST_COOLDOWN_COST_MULTIPLIER");
-			m_clockTowerSpeedUpMultiplier = GetIntValue("CLOCK_TOWER_SPEEDUP_MULTIPLIER");
-			m_barracksBoostMultiplier = GetIntValue("BARRACKS_BOOST_MULTIPLIER");
-			m_barracksBoostNewMultiplier = GetIntValue("BARRACKS_BOOST_MULTIPLIER_NEW");
-			m_spellFactoryBoostNewMultiplier = GetIntValue("SPELL_FACTORY_BOOST_MULTIPLIER_NEW");
-			m_spellFactoryBoostMultiplier = GetIntValue("SPELL_FACTORY_BOOST_MULTIPLIER");
-			m_heroRestBoostMultiplier = GetIntValue("HERO_REST_BOOST_MULTIPLIER");
-			m_buildCancelMultiplier = GetIntValue("BUILD_CANCEL_MULTIPLIER");
-			m_heroUpgradeCancelMultiplier = GetIntValue("HERO_UPGRADE_CANCEL_MULTIPLIER");
-			m_spellHousingCostMultiplier = GetIntValue("SPELL_HOUSING_COST_MULTIPLIER");
-			m_unitHousingCostMultiplier = GetIntValue("UNIT_HOUSING_COST_MULTIPLIER");
-			m_heroHousingCostMultiplier = GetIntValue("HERO_HOUSING_COST_MULTIPLIER");
-			m_allianceUnitHousingCostMultiplier = GetIntValue("ALLIANCE_UNIT_HOUSING_COST_MULTIPLIER");
-			m_petHousingCostMultiplier = GetIntValue("PET_HOUSING_COST_MULTIPLIER");
-			m_unitHousingCostMultiplierForTotal = GetIntValue("UNIT_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
-			m_spellHousingCostMultiplierForTotal = GetIntValue("SPELL_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
-			m_heroHousingCostMultiplierForTotal = GetIntValue("HERO_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
-			m_allianceUnitHousingCostMultiplierForTotal = GetIntValue("ALLIANCE_UNIT_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
-			m_bookmarksMaxAlliances = GetIntValue("BOOKMARKS_MAX_ALLIANCES");
-			m_layoutSlot2THLevel = GetIntValue("LAYOUT_SLOT_2_TH_LEVEL") - 1;
-			m_layoutSlot3THLevel = GetIntValue("LAYOUT_SLOT_3_TH_LEVEL") - 1;
-			m_layoutSlot2THLevelVillage2 = GetIntValue("LAYOUT_SLOT_2_TH_LEVEL_VILLAGE2") - 1;
-			m_layoutSlot3THLevelVillage2 = GetIntValue("LAYOUT_SLOT_3_TH_LEVEL_VILLAGE2") - 1;
-			m_scoreMultiplierOnAttackLose = GetIntValue("SCORE_MULTIPLIER_ON_ATTACK_LOSE");
-			m_eloOffsetDampeningFactor = GetIntValue("ELO_OFFSET_DAMPENING_FACTOR");
-			m_eloOffsetDampeningLimit = GetIntValue("ELO_OFFSET_DAMPENING_LIMIT");
-			m_eloOffsetDampeningScoreLimit = GetIntValue("ELO_OFFSET_DAMPENING_SCORE_LIMIT");
-			m_starBonusStarCount = GetIntValue("STAR_BONUS_STAR_COUNT");
-			m_lootCartEnabledForTH = GetIntValue("LOOT_CART_ENABLED_FOR_TH");
-			m_lootCartDefensePercentage = GetIntValue("LOOT_CART_DEFENSE_PERCENTAGE");
-			m_warLootPercentage = GetIntValue("WAR_LOOT_PERCENTAGE");
-			if ((uint)m_warLootPercentage > 100)
+			i_clockTowerBoostMultiplier = GetIntValue("CLOCK_TOWER_BOOST_MULTIPLIER");
+			i_resourceProductionBoostMultiplier = GetIntValue("RESOURCE_PRODUCTION_BOOST_MULTIPLIER");
+			i_spellTrainingCostMultiplier = GetIntValue("SPELL_TRAINING_COST_MULTIPLIER");
+			i_spellSpeedUpCostMultiplier = GetIntValue("SPELL_SPEED_UP_COST_MULTIPLIER");
+			i_heroHealthSpeedUpCostMultipler = GetIntValue("HERO_HEALTH_SPEED_UP_COST_MULTIPLIER");
+			i_troopRequestSpeedUpCostMultiplier = GetIntValue("TROOP_REQUEST_SPEED_UP_COST_MULTIPLIER");
+			i_troopTrainingCostMultiplier = GetIntValue("TROOP_TRAINING_COST_MULTIPLIER");
+			i_speedUpBoostCooldownCostMultiplier = GetIntValue("SPEEDUP_BOOST_COOLDOWN_COST_MULTIPLIER");
+			i_clockTowerSpeedUpMultiplier = GetIntValue("CLOCK_TOWER_SPEEDUP_MULTIPLIER");
+			i_barracksBoostMultiplier = GetIntValue("BARRACKS_BOOST_MULTIPLIER");
+			i_barracksBoostNewMultiplier = GetIntValue("BARRACKS_BOOST_MULTIPLIER_NEW");
+			i_spellFactoryBoostNewMultiplier = GetIntValue("SPELL_FACTORY_BOOST_MULTIPLIER_NEW");
+			i_spellFactoryBoostMultiplier = GetIntValue("SPELL_FACTORY_BOOST_MULTIPLIER");
+			i_heroRestBoostMultiplier = GetIntValue("HERO_REST_BOOST_MULTIPLIER");
+			i_buildCancelMultiplier = GetIntValue("BUILD_CANCEL_MULTIPLIER");
+			i_heroUpgradeCancelMultiplier = GetIntValue("HERO_UPGRADE_CANCEL_MULTIPLIER");
+			i_spellHousingCostMultiplier = GetIntValue("SPELL_HOUSING_COST_MULTIPLIER");
+			i_unitHousingCostMultiplier = GetIntValue("UNIT_HOUSING_COST_MULTIPLIER");
+			i_heroHousingCostMultiplier = GetIntValue("HERO_HOUSING_COST_MULTIPLIER");
+			i_allianceUnitHousingCostMultiplier = GetIntValue("ALLIANCE_UNIT_HOUSING_COST_MULTIPLIER");
+			i_petHousingCostMultiplier = GetIntValue("PET_HOUSING_COST_MULTIPLIER");
+			i_unitHousingCostMultiplierForTotal = GetIntValue("UNIT_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
+			i_spellHousingCostMultiplierForTotal = GetIntValue("SPELL_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
+			i_heroHousingCostMultiplierForTotal = GetIntValue("HERO_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
+			i_allianceUnitHousingCostMultiplierForTotal = GetIntValue("ALLIANCE_UNIT_HOUSING_COST_MULTIPLIER_FOR_TOTAL");
+			i_bookmarksMaxAlliances = GetIntValue("BOOKMARKS_MAX_ALLIANCES");
+			i_layoutSlot2THLevel = GetIntValue("LAYOUT_SLOT_2_TH_LEVEL") - 1;
+			i_layoutSlot3THLevel = GetIntValue("LAYOUT_SLOT_3_TH_LEVEL") - 1;
+			i_layoutSlot2THLevelVillage2 = GetIntValue("LAYOUT_SLOT_2_TH_LEVEL_VILLAGE2") - 1;
+			i_layoutSlot3THLevelVillage2 = GetIntValue("LAYOUT_SLOT_3_TH_LEVEL_VILLAGE2") - 1;
+			i_scoreMultiplierOnAttackLose = GetIntValue("SCORE_MULTIPLIER_ON_ATTACK_LOSE");
+			i_eloOffsetDampeningFactor = GetIntValue("ELO_OFFSET_DAMPENING_FACTOR");
+			i_eloOffsetDampeningLimit = GetIntValue("ELO_OFFSET_DAMPENING_LIMIT");
+			i_eloOffsetDampeningScoreLimit = GetIntValue("ELO_OFFSET_DAMPENING_SCORE_LIMIT");
+			i_starBonusStarCount = GetIntValue("STAR_BONUS_STAR_COUNT");
+			i_lootCartEnabledForTH = GetIntValue("LOOT_CART_ENABLED_FOR_TH");
+			i_lootCartDefensePercentage = GetIntValue("LOOT_CART_DEFENSE_PERCENTAGE");
+			i_warLootPercentage = GetIntValue("WAR_LOOT_PERCENTAGE");
+			if ((uint)i_warLootPercentage > 100)
 				Debugger.Error("globals.csv: Invalid war loot percentage!");
 
-			m_blockedAttackPositionPenalty = GetIntValue("BLOCKED_ATTACK_POSITION_PENALTY");
-			m_capitalBuildingNoDeployMargin = GetIntValue("CAPITAL_BUILDING_NO_DEPLOY_MARGIN");
-			m_maybeBlockedAttackPositionPenalty = GetIntValue("MAYBE_BLOCKED_ATTACK_POSITION_PENALTY");
-			m_temperatureMapVisionMultiplier = GetIntValue("TEMPERATURE_MAP_VISION_MULTIPLIER");
-			m_temperatureMapVisionOffset = GetIntValue("TEMPERATURE_MAP_VISION_OFFSET");
-			m_maxAttackPositionCircleRadius = GetIntValue("MAX_ATTACK_POSITION_CIRCLE_RADIUS");
-			m_undergroundUnitGroundSpeedPercentage = GetIntValue("UNDERGROUND_UNIT_GROUND_SPEED_PERCENTAGE");
-			m_targetListSize = GetIntValue("TARGET_LIST_SIZE");
+			i_blockedAttackPositionPenalty = GetIntValue("BLOCKED_ATTACK_POSITION_PENALTY");
+			i_capitalBuildingNoDeployMargin = GetIntValue("CAPITAL_BUILDING_NO_DEPLOY_MARGIN");
+			i_maybeBlockedAttackPositionPenalty = GetIntValue("MAYBE_BLOCKED_ATTACK_POSITION_PENALTY");
+			i_temperatureMapVisionMultiplier = GetIntValue("TEMPERATURE_MAP_VISION_MULTIPLIER");
+			i_temperatureMapVisionOffset = GetIntValue("TEMPERATURE_MAP_VISION_OFFSET");
+			i_maxAttackPositionCircleRadius = GetIntValue("MAX_ATTACK_POSITION_CIRCLE_RADIUS");
+			i_undergroundUnitGroundSpeedPercentage = GetIntValue("UNDERGROUND_UNIT_GROUND_SPEED_PERCENTAGE");
+			i_targetListSize = GetIntValue("TARGET_LIST_SIZE");
 
-			if (m_targetListSize <= 2)
+			if (i_targetListSize <= 2)
 			{
 				Debugger.Error("TARGET_LIST_SIZE too small");
 			}
 
-			m_heroStopTime = GetIntValue("HERO_STOP_TIME");
-			m_delayBetweenStages = GetIntValue("DELAY_BETWEEN_STAGES");
-			m_armyReadyCapacityLeft = GetIntValue("ARMY_READY_CAPACITY_LEFT");
-			m_minimumChangeForRealBattle = GetIntValue("MINIMUM_CHANGE_FOR_REAL_BATTLE");
-			m_boosterHeroPotionAddLevels = GetIntValue("BOOSTER_HERO_POTION_ADD_LEVELS");
-			m_useOldReload = GetBoolValue("USE_OLD_RELOAD");
-			m_saveSpellState = GetBoolValue("SAVE_SPELL_STATE");
-			m_useEffectForDefendingHeroIndicator = GetBoolValue("USE_EFFECT_FOR_DEFENDING_HERO_INDICATOR");
-			m_liveReplayOnOwnBaseUnderAttack = GetBoolValue("LIVE_REPLAY_ON_OWN_BASE_UNDER_ATTACK");
-			m_battlelogStoresClanCastleTroopsSeparately = GetBoolValue("BATTLELOG_STORES_CLAN_CASTLE_TROOPS_SEPARATELY");
-			m_replayRemoveUntriggered = GetBoolValue("REPLAY_REMOVE_UNTRIGGERED");
-			m_builderBaseSnapshotSaveHome = GetBoolValue("BUILDER_BASE_SNAPSHOT_SAVE_HOME");
-			m_cleanUpBuilderBaseUnits = GetBoolValue("CLEAN_UP_BUILDER_BASE_UNITS");
+			i_heroStopTime = GetIntValue("HERO_STOP_TIME");
+			i_delayBetweenStages = GetIntValue("DELAY_BETWEEN_STAGES");
+			i_armyReadyCapacityLeft = GetIntValue("ARMY_READY_CAPACITY_LEFT");
+			i_minimumChangeForRealBattle = GetIntValue("MINIMUM_CHANGE_FOR_REAL_BATTLE");
+			i_boosterHeroPotionAddLevels = GetIntValue("BOOSTER_HERO_POTION_ADD_LEVELS");
+			b_useOldReload = GetBoolValue("USE_OLD_RELOAD");
+			b_saveSpellState = GetBoolValue("SAVE_SPELL_STATE");
+			b_useEffectForDefendingHeroIndicator = GetBoolValue("USE_EFFECT_FOR_DEFENDING_HERO_INDICATOR");
+			b_liveReplayOnOwnBaseUnderAttack = GetBoolValue("LIVE_REPLAY_ON_OWN_BASE_UNDER_ATTACK");
+			b_battlelogStoresClanCastleTroopsSeparately = GetBoolValue("BATTLELOG_STORES_CLAN_CASTLE_TROOPS_SEPARATELY");
+			b_replayRemoveUntriggered = GetBoolValue("REPLAY_REMOVE_UNTRIGGERED");
+			b_builderBaseSnapshotSaveHome = GetBoolValue("BUILDER_BASE_SNAPSHOT_SAVE_HOME");
+			b_cleanUpBuilderBaseUnits = GetBoolValue("CLEAN_UP_BUILDER_BASE_UNITS");
 
-			m_maxTargetListSize = GetIntValue("MAX_TARGET_LIST_SIZE");
+			i_maxTargetListSize = GetIntValue("MAX_TARGET_LIST_SIZE");
 
-			if (m_maxTargetListSize < m_targetListSize)
+			if (i_maxTargetListSize < i_targetListSize)
 			{
 				Debugger.Error("MAX_TARGET_LIST_SIZE too small");
 			}
 
-			m_extraTargetPathCostPenalty = GetIntValue("EXTRA_TARGET_PATH_COST_PENALTY") << 9;
-			m_infernoDragonBeamCooldownTime = GetIntValue("INFERNO_DRAGON_BEAM_COOLDOWN_TIME");
-			m_allowRepairAfterDamageTicks = GetIntValue("ALLOW_REPAIR_AFTER_DAMAGE_TICKS");
-			m_forceNewTargetDefaultMaxNoise = GetIntValue("FORCE_NEW_TARGET_DEFAULT_MAX_NOISE");
-			m_forceNewTargetTeslaMaxNoise = GetIntValue("FORCE_NEW_TARGET_TESLA_MAX_NOISE");
-			m_cloneHealerWeightPercent = GetIntValue("CLONE_HEALER_WEIGHT_PERCENT");
-			m_movementOverrideCooldownMS = GetIntValue("MOVEMENT_OVERRIDE_COOLDOWN_MS");
-			m_constantHitBoxRadiusForFlyingUnits = GetBoolValue("CONSTANT_HIT_BOX_RADIUS_FOR_FLYING_UNITS");
-			m_stickToTargetedBuildingWhenForcingRetarget = GetBoolValue("STICK_TO_TARGETED_BUILDING_WHEN_FORCING_RETARGET");
-			m_wardenWaitsForGroupRetargeting = GetBoolValue("WARDEN_WAITS_FOR_GROUP_RETARGETING");
+			i_extraTargetPathCostPenalty = GetIntValue("EXTRA_TARGET_PATH_COST_PENALTY") << 9;
+			i_infernoDragonBeamCooldownTime = GetIntValue("INFERNO_DRAGON_BEAM_COOLDOWN_TIME");
+			i_allowRepairAfterDamageTicks = GetIntValue("ALLOW_REPAIR_AFTER_DAMAGE_TICKS");
+			i_forceNewTargetDefaultMaxNoise = GetIntValue("FORCE_NEW_TARGET_DEFAULT_MAX_NOISE");
+			i_forceNewTargetTeslaMaxNoise = GetIntValue("FORCE_NEW_TARGET_TESLA_MAX_NOISE");
+			i_cloneHealerWeightPercent = GetIntValue("CLONE_HEALER_WEIGHT_PERCENT");
+			i_movementOverrideCooldownMS = GetIntValue("MOVEMENT_OVERRIDE_COOLDOWN_MS");
+			b_constantHitBoxRadiusForFlyingUnits = GetBoolValue("CONSTANT_HIT_BOX_RADIUS_FOR_FLYING_UNITS");
+			b_stickToTargetedBuildingWhenForcingRetarget = GetBoolValue("STICK_TO_TARGETED_BUILDING_WHEN_FORCING_RETARGET");
+			b_wardenWaitsForGroupRetargeting = GetBoolValue("WARDEN_WAITS_FOR_GROUP_RETARGETING");
 
-			m_wallBreakerSmartCountLimit = GetIntValue("WALL_BREAKER_SMART_CNT_LIMIT");
-			m_wallBreakerSmartRadius = (GetIntValue("WALL_BREAKER_SMART_RADIUS") << 9) / 100;
-			m_wallBreakerSmartRetargetLimit = GetIntValue("WALL_BREAKER_SMART_RETARGET_LIMIT");
-			m_selectedWallTime = GetIntValue("SELECTED_WALL_TIME");
-			m_allianceAlertRadius = (GetIntValue("ALLIANCE_ALERT_RADIUS") << 9) / 100;
-			m_alertOnlyWhenCloseEnough = GetBoolValue("ALERT_ONLY_WHEN_CLOSE_ENOUGH");
-			m_forgetTargetTime = GetIntValue("FORGET_TARGET_TIME");
+			i_wallBreakerSmartCountLimit = GetIntValue("WALL_BREAKER_SMART_CNT_LIMIT");
+			i_wallBreakerSmartRadius = (GetIntValue("WALL_BREAKER_SMART_RADIUS") << 9) / 100;
+			i_wallBreakerSmartRetargetLimit = GetIntValue("WALL_BREAKER_SMART_RETARGET_LIMIT");
+			i_selectedWallTime = GetIntValue("SELECTED_WALL_TIME");
+			i_allianceAlertRadius = (GetIntValue("ALLIANCE_ALERT_RADIUS") << 9) / 100;
+			b_alertOnlyWhenCloseEnough = GetBoolValue("ALERT_ONLY_WHEN_CLOSE_ENOUGH");
+			i_forgetTargetTime = GetIntValue("FORGET_TARGET_TIME");
 
-			if (m_forgetTargetTime < 5000)
+			if (i_forgetTargetTime < 5000)
 			{
 				Debugger.Warning("FORGET_TARGET_TIME is too small");
-				m_forgetTargetTime = 5000;
+				i_forgetTargetTime = 5000;
 			}
 
-			m_shrinkSpellDurationSeconds = GetIntValue("SHRINK_SPELL_DURATION_SECONDS");
+			i_shrinkSpellDurationSeconds = GetIntValue("SHRINK_SPELL_DURATION_SECONDS");
 
-			m_useTroopWalksOutFromTraining = GetBoolValue("USE_TROOP_WALKS_OUT_FROM_TRAINING");
-			m_doMigrationFromOldTrainingToNew = GetBoolValue("DO_MIGRATION_FROM_OLD_TRAINING_TO_NEW");
-			m_commandRateLimiterSupport = GetBoolValue("CRL_SUPPORT");
-			m_useVillageObjects = GetBoolValue("USE_VILLAGE_OBJECTS");
-			m_useVersusBattle = GetBoolValue("USE_VERSUS_BATTLE");
-			m_dragInTraining = GetBoolValue("DRAG_IN_TRAINING");
-			m_revertBrokenWarLayouts = GetBoolValue("REVERT_BROKEN_WAR_LAYOUTS");
-			m_liveReplayEnabled = GetBoolValue("LIVE_REPLAY_ENABLED");
-			m_removeRevengeWhenBattleIsLoaded = GetBoolValue("REMOVE_REVENGE_WHEN_BATTLE_IS_LOADED");
-			m_completeConstructionOnlyHome = GetBoolValue("COMPLETE_CONSTRUCTIONS_ONLY_HOME");
-			m_useNewSpeedUpCalculation = GetBoolValue("USE_NEW_SPEEDUP_CALCULATION");
-			m_clampBuildingTimes = GetBoolValue("CLAMP_BUILDING_TIMES");
-			m_clampUpgradesTimes = GetBoolValue("CLAMP_UPGRADE_TIMES");
-			m_clampAvatarTimersToMax = GetBoolValue("CLAMP_AVATAR_TIMERS_TO_MAX");
-			m_stopBoostPauseWhenBoostTimeZeroOnLoad = GetBoolValue("STOP_BOOST_PAUSE_WHEN_BOOST_TIME_ZERO_ON_LOAD");
-			m_fixClanPortalBattleNotEnding = GetBoolValue("FIX_CLAN_PORTAL_BATTLE_NOT_ENDING");
-			m_fixMergeOldBarrackBoostPausing = GetBoolValue("FIX_MERGE_OLD_BARRACK_BOOST_PAUSING");
-			m_saveVillageObjects = GetBoolValue("SAVE_VILLAGE_OBJECTS");
-			m_workerForZeroBuildingTime = GetBoolValue("WORKER_FOR_ZERO_BUILD_TIME");
-			m_requireAllBuildingsPlacedForTownHallUpgrade = GetBoolValue("REQUIRE_ALL_BUILDINGS_PLACED_FOR_TOWN_HALL_UPGRADE");
-			m_adjustEndSubtickUseCurrentTime = GetBoolValue("ADJUST_END_SUBTICK_USE_CURRENT_TIME");
-			m_collectAllResourcesAtOnce = GetBoolValue("COLLECT_ALL_RESOURCES_AT_ONCE");
-			m_useSwapBuildings = GetBoolValue("USE_SWAP_BUILDINGS");
-			m_treasurySizeBasedOnTawnHall = GetBoolValue("TREASURY_SIZE_BASED_ON_TH");
-			m_startInLastUsedVillage = GetBoolValue("START_IN_LAST_USED_VILLAGE");
-			m_validateTroopUpgradeLevels = GetBoolValue("VALIDATE_TROOP_UPGRADE_LEVELS");
-			m_allowCancelBuildingConstruction = GetBoolValue("ALLOW_CANCEL_BUILDING_CONSTRUCTION");
-			m_enableTroopDeletion = GetBoolValue("ENABLE_TROOP_DELETION");
-			m_enablePresets = GetBoolValue("ENABLE_PRESETS");
-			m_useTownHallLootPenaltyInWar = GetBoolValue("USE_TOWNHALL_LOOT_PENALTY_IN_WAR");
-			m_enableNameChange = GetBoolValue("ENABLE_NAME_CHANGE");
-			m_enableQuickDonate = GetBoolValue("ENABLE_QUICK_DONATE");
-			m_enableQuickDonateWar = GetBoolValue("ENABLE_QUICK_DONATE_WAR");
-			m_allowClanCastleDeployOnObstacles = GetBoolValue("ALLOW_CLANCASTLE_DEPLOY_ON_OBSTACLES");
-			m_boosterMaxOutHeroes = GetBoolValue("BOOSTER_MAX_OUT_HEROES");
-			m_siegeMachineUseDoubleTapDeployFix = GetBoolValue("SIEGE_MACHINE_USE_DOUBLE_TAP_DEPLOY_FIX");
-			m_useDeployStep3StarsWarningPopup = GetBoolValue("USE_DEPLOY_STEP_3STARS_WARNING_POPUP");
-			m_skeletonOpenClanCastle = GetBoolValue("SKELETON_OPEN_CC");
-			m_useTroopRequestSpeedUp = GetBoolValue("USE_TROOP_REQUEST_SPEED_UP");
-			m_elixirDonationPerGemMultiplier = GetIntValue("ELIXIR_DONATION_PER_GEM_MULTIPLIER");
-			m_darkElixirDonationPerGemMultiplier = GetIntValue("DARK_ELIXIR_DONATION_PER_GEM_MULTIPLIER");
-			m_enableRequiredTroopRequest = GetBoolValue("ENABLE_REQUIRED_TROOP_REQUEST");
-			m_eloOffsetDampeningEnabled = GetBoolValue("ELO_OFFSET_DAMPENING_ENABLED");
-			m_enableLeagues = GetBoolValue("ENABLE_LEAGUES");
-			m_revengeGiveLeagueBonus = GetBoolValue("REVENGE_GIVE_LEAGUE_BONUS");
-			m_revengeGiveStarBonus = GetBoolValue("REVENGE_GIVE_STAR_BONUS");
-			m_allowStarsOverflowInStarBonus = GetBoolValue("ALLOW_STARS_OVERFLOW_IN_STAR_BONUS");
-			m_readyForWarAttackCheck = GetBoolValue("READY_FOR_WAR_ATTACK_CHECK");
-			m_useMoreAccurateLootCap = GetBoolValue("USE_MORE_ACCURATE_LOOT_CAP");
-			m_showNpcLootInStorages = GetBoolValue("SHOW_NPC_LOOT_IN_STORAGES");
-			m_showLegendLootInStorages = GetBoolValue("SHOW_LEGEND_LOOT_IN_STORAGES");
-			m_useGoblinPracticeStarBugWorkaround = GetBoolValue("USE_GOBLIN_PRACTICE_STAR_BUG_WORKAROUND");
-			m_enableDefendingAllianceTroopJump = GetBoolValue("ENABLE_DEFENDING_ALLIANCE_TROOP_JUMP");
-			m_useWallWeightsForJumpSpell = GetBoolValue("USE_WALL_WEIGHTS_FOR_JUMP_SPELL");
-			m_jumpWhenHitJumpable = GetBoolValue("JUMP_WHEN_HIT_JUMPABLE");
-			m_slideAlongObstacles = GetBoolValue("SLIDE_ALONG_OBSTACLES");
-			m_siegeMachineSelfDestructOnReachingTarget = GetBoolValue("SIEGE_MACHINE_SELF_DESTRUCT_ON_REACHING_TARGET");
-			m_pruneAttackPositionEvaluationPaths = GetBoolValue("PRUNE_ATTACK_POSITION_EVALUATION_PATHS");
-			m_pruneMovementPaths = GetBoolValue("PRUNE_MOVEMENT_PATHS");
-			m_retargetWhenExitingJumpSpell = GetBoolValue("RETARGET_WHEN_EXITING_JUMP_SPELL");
-			m_useHeatMapInAttackPositionSelection = GetBoolValue("USE_HEAT_MAP_IN_ATTACK_POSITION_SELECTION");
-			m_useAccurateRoundingForMovement = GetBoolValue("USE_ACCURATE_ROUNDING_FOR_MOVEMENT");
-			m_useMoreAttackPositionsOnArcs = GetBoolValue("USE_MORE_ATTACK_POSITIONS_ON_ARCS");
-			m_useBlockedSegmentHandling = GetBoolValue("USE_BLOCKED_SEGMENT_HANDLING");
-			m_guardPostNotFunctionalUnderUpgrade = GetBoolValue("GUARD_POST_NOT_FUNCTIONAL_UNDER_UGPRADE");
-			m_repathDuringFly = GetBoolValue("REPATH_DURING_FLY");
-			m_useAttackPosRandomOn1stTarget = GetBoolValue("USE_ATTACK_POS_RANDOM_ON_1ST_TARGET");
-			m_valkyriePrefers4Buildings = GetBoolValue("VALKYRIE_PREFERS_4_BUILDINGS");
-			m_tighterAttackPosition = GetBoolValue("TIGHTER_ATTACK_POSITION");
-			m_allianceTroopsPatrol = GetBoolValue("ALLIANCE_TROOPS_PATROL");
-			m_wallBreakerUseRooms = GetBoolValue("WALL_BREAKER_USE_ROOMS");
-			m_rememberOriginalTarget = GetBoolValue("REMEMBER_ORIGINAL_TARGET");
-			m_ignoreAllianceAlertForNonValidTargets = GetBoolValue("IGNORE_ALLIANCE_ALERT_FOR_NON_VALID_TARGETS");
-			m_restartAttackTimerOnAreaDamageTurrets = GetBoolValue("RESTART_ATTACK_TIMER_ON_AREA_DAMAGE_TURRETS");
-			m_clearAlertStateIfNoTargetFound = GetBoolValue("CLEAR_ALERT_STATE_IF_NO_TARGET_FOUND");
-			m_morePreciseTargetSelection = GetBoolValue("MORE_PRECISE_TARGET_SELECTION");
-			m_movingUnitsUseSimpleSelect = GetBoolValue("MOVING_UNITS_USE_SIMPLE_SELECT");
-			m_useSmarterHealer = GetBoolValue("USE_SMARTER_HEALER");
-			m_usePoisonAvoidance = GetBoolValue("USE_POISON_AVOIDANCE");
-			m_removeUntriggeredTesla = GetBoolValue("REMOVE_UNTRIGGERED_TESLA");
+			b_useTroopWalksOutFromTraining = GetBoolValue("USE_TROOP_WALKS_OUT_FROM_TRAINING");
+			b_doMigrationFromOldTrainingToNew = GetBoolValue("DO_MIGRATION_FROM_OLD_TRAINING_TO_NEW");
+			b_commandRateLimiterSupport = GetBoolValue("CRL_SUPPORT");
+			b_useVillageObjects = GetBoolValue("USE_VILLAGE_OBJECTS");
+			b_useVersusBattle = GetBoolValue("USE_VERSUS_BATTLE");
+			b_dragInTraining = GetBoolValue("DRAG_IN_TRAINING");
+			b_revertBrokenWarLayouts = GetBoolValue("REVERT_BROKEN_WAR_LAYOUTS");
+			b_liveReplayEnabled = GetBoolValue("LIVE_REPLAY_ENABLED");
+			b_removeRevengeWhenBattleIsLoaded = GetBoolValue("REMOVE_REVENGE_WHEN_BATTLE_IS_LOADED");
+			b_completeConstructionOnlyHome = GetBoolValue("COMPLETE_CONSTRUCTIONS_ONLY_HOME");
+			b_useNewSpeedUpCalculation = GetBoolValue("USE_NEW_SPEEDUP_CALCULATION");
+			b_clampBuildingTimes = GetBoolValue("CLAMP_BUILDING_TIMES");
+			b_clampUpgradesTimes = GetBoolValue("CLAMP_UPGRADE_TIMES");
+			b_clampAvatarTimersToMax = GetBoolValue("CLAMP_AVATAR_TIMERS_TO_MAX");
+			b_stopBoostPauseWhenBoostTimeZeroOnLoad = GetBoolValue("STOP_BOOST_PAUSE_WHEN_BOOST_TIME_ZERO_ON_LOAD");
+			b_fixClanPortalBattleNotEnding = GetBoolValue("FIX_CLAN_PORTAL_BATTLE_NOT_ENDING");
+			b_fixMergeOldBarrackBoostPausing = GetBoolValue("FIX_MERGE_OLD_BARRACK_BOOST_PAUSING");
+			b_saveVillageObjects = GetBoolValue("SAVE_VILLAGE_OBJECTS");
+			b_workerForZeroBuildingTime = GetBoolValue("WORKER_FOR_ZERO_BUILD_TIME");
+			b_requireAllBuildingsPlacedForTownHallUpgrade = GetBoolValue("REQUIRE_ALL_BUILDINGS_PLACED_FOR_TOWN_HALL_UPGRADE");
+			b_adjustEndSubtickUseCurrentTime = GetBoolValue("ADJUST_END_SUBTICK_USE_CURRENT_TIME");
+			b_collectAllResourcesAtOnce = GetBoolValue("COLLECT_ALL_RESOURCES_AT_ONCE");
+			b_useSwapBuildings = GetBoolValue("USE_SWAP_BUILDINGS");
+			b_treasurySizeBasedOnTawnHall = GetBoolValue("TREASURY_SIZE_BASED_ON_TH");
+			b_startInLastUsedVillage = GetBoolValue("START_IN_LAST_USED_VILLAGE");
+			b_validateTroopUpgradeLevels = GetBoolValue("VALIDATE_TROOP_UPGRADE_LEVELS");
+			b_allowCancelBuildingConstruction = GetBoolValue("ALLOW_CANCEL_BUILDING_CONSTRUCTION");
+			b_enableTroopDeletion = GetBoolValue("ENABLE_TROOP_DELETION");
+			b_enablePresets = GetBoolValue("ENABLE_PRESETS");
+			b_useTownHallLootPenaltyInWar = GetBoolValue("USE_TOWNHALL_LOOT_PENALTY_IN_WAR");
+			b_enableNameChange = GetBoolValue("ENABLE_NAME_CHANGE");
+			b_enableQuickDonate = GetBoolValue("ENABLE_QUICK_DONATE");
+			b_enableQuickDonateWar = GetBoolValue("ENABLE_QUICK_DONATE_WAR");
+			b_allowClanCastleDeployOnObstacles = GetBoolValue("ALLOW_CLANCASTLE_DEPLOY_ON_OBSTACLES");
+			b_boosterMaxOutHeroes = GetBoolValue("BOOSTER_MAX_OUT_HEROES");
+			b_siegeMachineUseDoubleTapDeployFix = GetBoolValue("SIEGE_MACHINE_USE_DOUBLE_TAP_DEPLOY_FIX");
+			b_useDeployStep3StarsWarningPopup = GetBoolValue("USE_DEPLOY_STEP_3STARS_WARNING_POPUP");
+			b_skeletonOpenClanCastle = GetBoolValue("SKELETON_OPEN_CC");
+			b_useTroopRequestSpeedUp = GetBoolValue("USE_TROOP_REQUEST_SPEED_UP");
+			i_elixirDonationPerGemMultiplier = GetIntValue("ELIXIR_DONATION_PER_GEM_MULTIPLIER");
+			i_darkElixirDonationPerGemMultiplier = GetIntValue("DARK_ELIXIR_DONATION_PER_GEM_MULTIPLIER");
+			b_enableRequiredTroopRequest = GetBoolValue("ENABLE_REQUIRED_TROOP_REQUEST");
+			b_eloOffsetDampeningEnabled = GetBoolValue("ELO_OFFSET_DAMPENING_ENABLED");
+			b_enableLeagues = GetBoolValue("ENABLE_LEAGUES");
+			b_revengeGiveLeagueBonus = GetBoolValue("REVENGE_GIVE_LEAGUE_BONUS");
+			b_revengeGiveStarBonus = GetBoolValue("REVENGE_GIVE_STAR_BONUS");
+			b_allowStarsOverflowInStarBonus = GetBoolValue("ALLOW_STARS_OVERFLOW_IN_STAR_BONUS");
+			b_readyForWarAttackCheck = GetBoolValue("READY_FOR_WAR_ATTACK_CHECK");
+			b_useMoreAccurateLootCap = GetBoolValue("USE_MORE_ACCURATE_LOOT_CAP");
+			b_showNpcLootInStorages = GetBoolValue("SHOW_NPC_LOOT_IN_STORAGES");
+			b_showLegendLootInStorages = GetBoolValue("SHOW_LEGEND_LOOT_IN_STORAGES");
+			b_useGoblinPracticeStarBugWorkaround = GetBoolValue("USE_GOBLIN_PRACTICE_STAR_BUG_WORKAROUND");
+			b_enableDefendingAllianceTroopJump = GetBoolValue("ENABLE_DEFENDING_ALLIANCE_TROOP_JUMP");
+			b_useWallWeightsForJumpSpell = GetBoolValue("USE_WALL_WEIGHTS_FOR_JUMP_SPELL");
+			b_jumpWhenHitJumpable = GetBoolValue("JUMP_WHEN_HIT_JUMPABLE");
+			b_slideAlongObstacles = GetBoolValue("SLIDE_ALONG_OBSTACLES");
+			b_siegeMachineSelfDestructOnReachingTarget = GetBoolValue("SIEGE_MACHINE_SELF_DESTRUCT_ON_REACHING_TARGET");
+			b_pruneAttackPositionEvaluationPaths = GetBoolValue("PRUNE_ATTACK_POSITION_EVALUATION_PATHS");
+			b_pruneMovementPaths = GetBoolValue("PRUNE_MOVEMENT_PATHS");
+			b_retargetWhenExitingJumpSpell = GetBoolValue("RETARGET_WHEN_EXITING_JUMP_SPELL");
+			b_useHeatMapInAttackPositionSelection = GetBoolValue("USE_HEAT_MAP_IN_ATTACK_POSITION_SELECTION");
+			b_useAccurateRoundingForMovement = GetBoolValue("USE_ACCURATE_ROUNDING_FOR_MOVEMENT");
+			b_useMoreAttackPositionsOnArcs = GetBoolValue("USE_MORE_ATTACK_POSITIONS_ON_ARCS");
+			b_useBlockedSegmentHandling = GetBoolValue("USE_BLOCKED_SEGMENT_HANDLING");
+			b_guardPostNotFunctionalUnderUpgrade = GetBoolValue("GUARD_POST_NOT_FUNCTIONAL_UNDER_UGPRADE");
+			b_repathDuringFly = GetBoolValue("REPATH_DURING_FLY");
+			b_useAttackPosRandomOn1stTarget = GetBoolValue("USE_ATTACK_POS_RANDOM_ON_1ST_TARGET");
+			b_valkyriePrefers4Buildings = GetBoolValue("VALKYRIE_PREFERS_4_BUILDINGS");
+			b_tighterAttackPosition = GetBoolValue("TIGHTER_ATTACK_POSITION");
+			b_allianceTroopsPatrol = GetBoolValue("ALLIANCE_TROOPS_PATROL");
+			b_wallBreakerUseRooms = GetBoolValue("WALL_BREAKER_USE_ROOMS");
+			b_rememberOriginalTarget = GetBoolValue("REMEMBER_ORIGINAL_TARGET");
+			b_ignoreAllianceAlertForNonValidTargets = GetBoolValue("IGNORE_ALLIANCE_ALERT_FOR_NON_VALID_TARGETS");
+			b_restartAttackTimerOnAreaDamageTurrets = GetBoolValue("RESTART_ATTACK_TIMER_ON_AREA_DAMAGE_TURRETS");
+			b_clearAlertStateIfNoTargetFound = GetBoolValue("CLEAR_ALERT_STATE_IF_NO_TARGET_FOUND");
+			b_morePreciseTargetSelection = GetBoolValue("MORE_PRECISE_TARGET_SELECTION");
+			b_movingUnitsUseSimpleSelect = GetBoolValue("MOVING_UNITS_USE_SIMPLE_SELECT");
+			b_useSmarterHealer = GetBoolValue("USE_SMARTER_HEALER");
+			b_usePoisonAvoidance = GetBoolValue("USE_POISON_AVOIDANCE");
+			b_removeUntriggeredTesla = GetBoolValue("REMOVE_UNTRIGGERED_TESLA");
 
 			LogicGlobalData allianceCreateRes = GetGlobalData("ALLIANCE_CREATE_RESOURCE");
 			m_allianceCreateResourceData = allianceCreateRes != null ? LogicDataTables.GetResourceByName(allianceCreateRes.GetTextValue(), null) : LogicDataTables.GetGoldData();
 			LogicGlobalData v2StartUnit = GetGlobalData("VILLAGE2_START_UNIT");
 			m_village2StartUnit = v2StartUnit != null ? LogicDataTables.GetCharacterByName(v2StartUnit.GetTextValue(), null) : null;
 
-			m_village2TroopHousingBuildCost = GetIntArray("TROOP_HOUSING_V2_COST");
-			m_village2TroopHousingBuildTimeSecs = GetIntArray("TROOP_HOUSING_V2_BUILD_TIME_SECONDS");
-			m_reinforcementCampCost = GetIntArray("REINFORCEMENT_CAMP_COST");
-			m_attackerScaledKFactors = GetIntArray("ATTACKER_SCALED_K_FACTORS");
-			m_defenderScaledKFactors = GetIntArray("DEFENDER_SCALED_K_FACTORS");
-			m_unscaledKFactor = GetIntValue("UNSCALED_K_FACTOR");
-			m_limitTrophiesOutsideLegends = GetBoolValue("LIMIT_TROPHIES_OUTSIDE_LEGENDS");
-			m_enableAutomaticTraining = GetBoolValue("ENABLE_AUTOMATIC_TRAINING");
-			m_reinforcementCampBuildTimeSecs = GetIntArray("REINFORCEMENT_CAMP_BUILD_TIME_SECONDS");
-			m_lootMultiplierByTownHallDifference = GetIntArray("LOOT_MULTIPLIER_BY_TH_DIFF");
-			m_clockTowerBoostSecs = GetIntArray("CLOCK_TOWER_BOOST_MINS", 60);
-			m_layoutGemPrices = GetIntArray("LAYOUT_GEM_PRICES");
-			m_allianceScoreLimit = GetIntArray("ALLIANCE_SCORE_LIMIT");
-			m_shieldHours = GetIntArray("SHIELD_HOURS");
-			m_destructionToShield = GetIntArray("DESTRUCTION_TO_SHIELD");
+			ai_village2TroopHousingBuildCost = GetIntArray("TROOP_HOUSING_V2_COST");
+			ai_village2TroopHousingBuildTimeSecs = GetIntArray("TROOP_HOUSING_V2_BUILD_TIME_SECONDS");
+			ai_reinforcementCampCost = GetIntArray("REINFORCEMENT_CAMP_COST");
+			ai_attackerScaledKFactors = GetIntArray("ATTACKER_SCALED_K_FACTORS");
+			ai_defenderScaledKFactors = GetIntArray("DEFENDER_SCALED_K_FACTORS");
+			i_unscaledKFactor = GetIntValue("UNSCALED_K_FACTOR");
+			b_limitTrophiesOutsideLegends = GetBoolValue("LIMIT_TROPHIES_OUTSIDE_LEGENDS");
+			b_enableAutomaticTraining = GetBoolValue("ENABLE_AUTOMATIC_TRAINING");
+			ai_reinforcementCampBuildTimeSecs = GetIntArray("REINFORCEMENT_CAMP_BUILD_TIME_SECONDS");
+			ai_lootMultiplierByTownHallDifference = GetIntArray("LOOT_MULTIPLIER_BY_TH_DIFF");
+			ai_clockTowerBoostSecs = GetIntArray("CLOCK_TOWER_BOOST_MINS", 60);
+			ai_layoutGemPrices = GetIntArray("LAYOUT_GEM_PRICES");
+			ai_allianceScoreLimit = GetIntArray("ALLIANCE_SCORE_LIMIT");
+			ai_shieldHours = GetIntArray("SHIELD_HOURS");
+			ai_destructionToShield = GetIntArray("DESTRUCTION_TO_SHIELD");
 
-			Debugger.DoAssert(m_shieldHours.Length == m_destructionToShield.Length, string.Empty);
-			m_attackShieldReduceHours = GetIntArray("ATTACK_SHIELD_REDUCE_HOURS");
-			m_healStackPercent = GetIntArray("HEAL_STACK_PERCENT");
-			m_seasonalDefenseStrengthWeights = GetIntArray("SEASONAL_DEFENSE_STRENGTH_WEIGHTS");
+			Debugger.DoAssert(ai_shieldHours.Length == ai_destructionToShield.Length, string.Empty);
+			ai_attackShieldReduceHours = GetIntArray("ATTACK_SHIELD_REDUCE_HOURS");
+			ai_healStackPercent = GetIntArray("HEAL_STACK_PERCENT");
+			ai_seasonalDefenseStrengthWeights = GetIntArray("SEASONAL_DEFENSE_STRENGTH_WEIGHTS");
 
 			LogicGlobalData leagueBonusPercentageObject = GetGlobalData("LEAGUE_BONUS_PERCENTAGES");
 
 			if (leagueBonusPercentageObject != null)
 			{
-				m_leagueBonusPercentages = new int[leagueBonusPercentageObject.GetNumberArraySize()];
-				m_leagueBonusAltPercentages = new int[leagueBonusPercentageObject.GetNumberArraySize()];
+				ai_leagueBonusPercentages = new int[leagueBonusPercentageObject.GetNumberArraySize()];
+				ai_leagueBonusAltPercentages = new int[leagueBonusPercentageObject.GetNumberArraySize()];
 
-				for (int i = 0; i < m_leagueBonusPercentages.Length; i++)
+				for (int i = 0; i < ai_leagueBonusPercentages.Length; i++)
 				{
-					m_leagueBonusPercentages[i] = leagueBonusPercentageObject.GetNumberArray(i);
-					m_leagueBonusAltPercentages[i] = leagueBonusPercentageObject.GetAltNumberArray(i);
+					ai_leagueBonusPercentages[i] = leagueBonusPercentageObject.GetNumberArray(i);
+					ai_leagueBonusAltPercentages[i] = leagueBonusPercentageObject.GetAltNumberArray(i);
 				}
 			}
 			else
 			{
-				m_leagueBonusPercentages = new int[0];
-				m_leagueBonusAltPercentages = new int[0];
+				ai_leagueBonusPercentages = new int[0];
+				ai_leagueBonusAltPercentages = new int[0];
 			}
 
-			m_forgeSlotsRequiredTownHall = GetIntArray("FORGE_SLOTS_REQUIRED_TH");
-			m_capitalResourceCaps = GetIntArray("CAPITAL_RESOURCE_CAPS");
-			m_capitalRewardCaps = GetIntArray("CAPITAL_REWARD_CAPS");
-			m_battlePassAutoForgeSlotDiscountPercentage = GetIntValue("BATTLE_PASS_AUTO_FORGE_SLOT_DISCOUNT_PERCENTAGE");
+			ai_forgeSlotsRequiredTownHall = GetIntArray("FORGE_SLOTS_REQUIRED_TH");
+			ai_capitalResourceCaps = GetIntArray("CAPITAL_RESOURCE_CAPS");
+			ai_capitalRewardCaps = GetIntArray("CAPITAL_REWARD_CAPS");
+			i_battlePassAutoForgeSlotDiscountPercentage = GetIntValue("BATTLE_PASS_AUTO_FORGE_SLOT_DISCOUNT_PERCENTAGE");
 			m_heroSlotCountData = GetGlobalData("TAVERN_LEVEL_TO_HERO_SLOT_COUNT");
-			m_heroDefenceAutoHeal = GetBoolValue("HERO_DEFENCE_AUTO_HEAL");
-			m_retargetAfterDestroyingWall = GetBoolValue("RETARGET_AFTER_DESTROYING_WALL");
-			m_useSmartSpringTraps = GetBoolValue("USE_SMART_SPRING_TRAPS");
+			b_heroDefenceAutoHeal = GetBoolValue("HERO_DEFENCE_AUTO_HEAL");
+			b_retargetAfterDestroyingWall = GetBoolValue("RETARGET_AFTER_DESTROYING_WALL");
+			b_useSmartSpringTraps = GetBoolValue("USE_SMART_SPRING_TRAPS");
 		}
 
 		private LogicGlobalData GetGlobalData(string name)
@@ -1012,862 +1012,862 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetFreeUnitHousingCapPercentage()
 		{
-			return m_freeUnitHousingCapPercentage;
+			return i_freeUnitHousingCapPercentage;
 		}
 
 		public int GetFreeHeroHealthCap()
 		{
-			return m_freeHeroHealthCap;
+			return i_freeHeroHealthCap;
 		}
 
 		public int GetStartingDiamonds()
 		{
-			return m_startingDiamonds;
+			return i_startingDiamonds;
 		}
 
 		public int GetStartingGold()
 		{
-			return m_startingGold;
+			return i_startingGold;
 		}
 
 		public int GetStartingElixir()
 		{
-			return m_startingElixir;
+			return i_startingElixir;
 		}
 
 		public int GetStartingGold2()
 		{
-			return m_startingGold2;
+			return i_startingGold2;
 		}
 
 		public int GetStartingElixir2()
 		{
-			return m_startingElixir2;
+			return i_startingElixir2;
 		}
 
 		public int GetLiveReplayUpdateFrequencySecs()
 		{
-			return m_liveReplayFrequencySecs;
+			return i_liveReplayFrequencySecs;
 		}
 
 		public int GetChallengeBaseSaveCooldown()
 		{
-			return m_challengeBaseSaveCooldown;
+			return i_challengeBaseSaveCooldown;
 		}
 
 		public int GetPauseBoostsThresholdSeconds()
 		{
-			return m_pauseBoostsThresholdSeconds;
+			return i_pauseBoostsThresholdSeconds;
 		}
 
 		public int GetThUpgradeStarBonusBoostMultiplier()
 		{
-			return m_thUpgradeStarBonusBoostMultiplier;
+			return i_thUpgradeStarBonusBoostMultiplier;
 		}
 
 		public int GetAllianceTroopRequestCooldown()
 		{
-			return m_allianceTroopRequestCooldown;
+			return i_allianceTroopRequestCooldown;
 		}
 
 		public int GetArrangeWarCooldown()
 		{
-			return m_arrangeWarCooldown;
+			return i_arrangeWarCooldown;
 		}
 
 		public int GetClanMailCooldown()
 		{
-			return m_clanMailCooldown;
+			return i_clanMailCooldown;
 		}
 
 		public int GetReplayShareCooldown()
 		{
-			return m_replayShareCooldown;
+			return i_replayShareCooldown;
 		}
 
 		public int GetElderKickCooldown()
 		{
-			return m_elderKickCooldown;
+			return i_elderKickCooldown;
 		}
 
 		public int GetAllianceCreateCost()
 		{
-			return m_allianceCreateCost;
+			return i_allianceCreateCost;
 		}
 
 		public int GetClockTowerBoostMultiplier()
 		{
-			return m_clockTowerBoostMultiplier;
+			return i_clockTowerBoostMultiplier;
 		}
 
 		public int GetResourceProductionBoostMultiplier()
 		{
-			return m_resourceProductionBoostMultiplier;
+			return i_resourceProductionBoostMultiplier;
 		}
 
 		public int GetBoosterDiamondDivider()
 		{
-			return m_boosterDiamondDivider;
+			return i_boosterDiamondDivider;
 		}
 
 		public int GetUpgradingProductionBuildingSlowdownPercentage()
 		{
-			return m_upgradingProductionBuildingSlowdownPercentage;
+			return i_upgradingProductionBuildingSlowdownPercentage;
 		}
 
 		public int GetMaxArmyBoosterCost()
 		{
-			return m_maxArmyBoosterCost;
+			return i_maxArmyBoosterCost;
 		}
 
 		public int GetMaxArmyBoosterSecs()
 		{
-			return m_maxArmyBoosterSecs;
+			return i_maxArmyBoosterSecs;
 		}
 
 		public int GetBuildersBoosterSecs()
 		{
-			return m_buildersBoosterSecs;
+			return i_buildersBoosterSecs;
 		}
 
 		public int GetBuildersBoosterSpeedUp()
 		{
-			return m_buildersBoosterSpeedUp;
+			return i_buildersBoosterSpeedUp;
 		}
 
 		/// <summary>The Town Hall level, counted from 0, that opens each slot of the forge.</summary>
 		public int[] GetForgeSlotsRequiredTownHall()
 		{
-			return m_forgeSlotsRequiredTownHall;
+			return ai_forgeSlotsRequiredTownHall;
 		}
 
 		public int GetBattlePassAutoForgeSlotDiscountPercentage()
 		{
-			return m_battlePassAutoForgeSlotDiscountPercentage;
+			return i_battlePassAutoForgeSlotDiscountPercentage;
 		}
 
 		public int[] GetCapitalResourceCaps()
 		{
-			return m_capitalResourceCaps;
+			return ai_capitalResourceCaps;
 		}
 
 		public int[] GetCapitalRewardCaps()
 		{
-			return m_capitalRewardCaps;
+			return ai_capitalRewardCaps;
 		}
 
 		public int GetClockTowerBoosterSecs()
 		{
-			return m_clockTowerBoosterSecs;
+			return i_clockTowerBoosterSecs;
 		}
 
 		public int GetHeroPotionBoosterSecs()
 		{
-			return m_heroPotionBoosterSecs;
+			return i_heroPotionBoosterSecs;
 		}
 
 		public int GetLaboratoryBoosterSecs()
 		{
-			return m_laboratoryBoosterSecs;
+			return i_laboratoryBoosterSecs;
 		}
 
 		public int GetLaboratoryBoosterSpeedUp()
 		{
-			return m_laboratoryBoosterSpeedUp;
+			return i_laboratoryBoosterSpeedUp;
 		}
 
 		public int GetPetShopBoosterSecs()
 		{
-			return m_petShopBoosterSecs;
+			return i_petShopBoosterSecs;
 		}
 
 		public int GetPetShopBoosterSpeedUp()
 		{
-			return m_petShopBoosterSpeedUp;
+			return i_petShopBoosterSpeedUp;
 		}
 
 		public int GetResourceProductionBoostSecs()
 		{
-			return m_resourceProductionBoostSecs;
+			return i_resourceProductionBoostSecs;
 		}
 
 		public int GetSpellFactoryBoostMultiplier()
 		{
-			return m_spellFactoryBoostMultiplier;
+			return i_spellFactoryBoostMultiplier;
 		}
 
 		public int GetSpellFactoryBoostNewMultiplier()
 		{
-			return m_spellFactoryBoostNewMultiplier;
+			return i_spellFactoryBoostNewMultiplier;
 		}
 
 		public int GetSpellFactoryBoostSecs()
 		{
-			return m_spellFactoryBoostSecs;
+			return i_spellFactoryBoostSecs;
 		}
 
 		public int GetBarracksBoostNewMultiplier()
 		{
-			return m_barracksBoostNewMultiplier;
+			return i_barracksBoostNewMultiplier;
 		}
 
 		public int GetBarracksBoostMultiplier()
 		{
-			return m_barracksBoostMultiplier;
+			return i_barracksBoostMultiplier;
 		}
 
 		public int GetBuildCancelMultiplier()
 		{
-			return m_buildCancelMultiplier;
+			return i_buildCancelMultiplier;
 		}
 
 		public int GetHeroUpgradeCancelMultiplier()
 		{
-			return m_heroUpgradeCancelMultiplier;
+			return i_heroUpgradeCancelMultiplier;
 		}
 
 		public int GetBarracksBoostSecs()
 		{
-			return m_barracksBoostSecs;
+			return i_barracksBoostSecs;
 		}
 
 		public int GetClockTowerBoostCooldownSecs()
 		{
-			return m_clockTowerBoostCooldownSecs;
+			return i_clockTowerBoostCooldownSecs;
 		}
 
 		public int GetHeroRestBoostSecs()
 		{
-			return m_heroRestBoostSecs;
+			return i_heroRestBoostSecs;
 		}
 
 		public int GetClampLongTimeStampsToDays()
 		{
-			return m_clampLongTimeStampsToDays;
+			return i_clampLongTimeStampsToDays;
 		}
 
 		public int GetObstacleRespawnSecs()
 		{
-			return m_obstacleRespawnSecs;
+			return i_obstacleRespawnSecs;
 		}
 
 		public int GetBuilderBaseObstacleRespawnSecs()
 		{
-			return m_builderBaseObstacleRespawnSecs;
+			return i_builderBaseObstacleRespawnSecs;
 		}
 
 		public int GetTallGrassRespawnSecs()
 		{
-			return m_tallGrassRespawnSecs;
+			return i_tallGrassRespawnSecs;
 		}
 
 		public int GetObstacleMaxCount()
 		{
-			return m_obstacleMaxCount;
+			return i_obstacleMaxCount;
 		}
 
 		public int GetNewTrainingBoostBarracksCost()
 		{
-			return m_newTrainingBoostBarracksCost;
+			return i_newTrainingBoostBarracksCost;
 		}
 
 		public int GetNewTrainingBoostLaboratoryCost()
 		{
-			return m_newTrainingBoostLaboratoryCost;
+			return i_newTrainingBoostLaboratoryCost;
 		}
 
 		public int GetUnitHousingCostMultiplierForTotal()
 		{
-			return m_unitHousingCostMultiplierForTotal;
+			return i_unitHousingCostMultiplierForTotal;
 		}
 
 		public int GetSpellHousingCostMultiplierForTotal()
 		{
-			return m_spellHousingCostMultiplierForTotal;
+			return i_spellHousingCostMultiplierForTotal;
 		}
 
 		public int GetHeroHousingCostMultiplierForTotal()
 		{
-			return m_heroHousingCostMultiplierForTotal;
+			return i_heroHousingCostMultiplierForTotal;
 		}
 
 		public int GetAllianceUnitHousingCostMultiplierForTotal()
 		{
-			return m_allianceUnitHousingCostMultiplierForTotal;
+			return i_allianceUnitHousingCostMultiplierForTotal;
 		}
 
 		public int GetPersonalBreakLimitSeconds()
 		{
-			return m_personalBreakLimitSeconds;
+			return i_personalBreakLimitSeconds;
 		}
 
 		public int GetNewbieProtectionLevel()
 		{
-			return m_newbieProtectionLevel;
+			return i_newbieProtectionLevel;
 		}
 
 		public int GetAllianceLevelCapitalUnlocks()
 		{
-			return m_allianceLevelCapitalUnlocks;
+			return i_allianceLevelCapitalUnlocks;
 		}
 
 		public int GetMinTownHallLevelForCapital()
 		{
-			return m_minTownHallLevelForCapital;
+			return i_minTownHallLevelForCapital;
 		}
 
 		public int GetDarkElixirToElixirValueMultiplier()
 		{
-			return m_darkElixirToElixirValueMultiplier;
+			return i_darkElixirToElixirValueMultiplier;
 		}
 
 		public int GetProgressTrackEventTokenMaxAmount()
 		{
-			return m_progressTrackEventTokenMaxAmount;
+			return i_progressTrackEventTokenMaxAmount;
 		}
 
 		public int GetProgressTrackEventResourceMaxAmount()
 		{
-			return m_progressTrackEventResourceMaxAmount;
+			return i_progressTrackEventResourceMaxAmount;
 		}
 
 		public int GetMaxMedals()
 		{
-			return m_maxMedals;
+			return i_maxMedals;
 		}
 
 		public int GetDefensiveCapitalRewardDenominator()
 		{
-			return m_defensiveCapitalRewardDenominator;
+			return i_defensiveCapitalRewardDenominator;
 		}
 
 		public int GetOldCapitalScoreWeightPercentage()
 		{
-			return m_oldCapitalScoreWeightPercentage;
+			return i_oldCapitalScoreWeightPercentage;
 		}
 
 		public int GetMaxCapitalOffensiveRewardPerAttack()
 		{
-			return m_maxCapitalOffensiveRewardPerAttack;
+			return i_maxCapitalOffensiveRewardPerAttack;
 		}
 
 		public int GetMaxCapitalAverageLootPerAttack()
 		{
-			return m_maxCapitalAverageLootPerAttack;
+			return i_maxCapitalAverageLootPerAttack;
 		}
 
 		public int GetCapitalAttackBonusMultiplier()
 		{
-			return m_capitalAttackBonusMultiplier;
+			return i_capitalAttackBonusMultiplier;
 		}
 
 		public bool GetCapitalAttackBonusScaleByRemainingHitpoints()
 		{
-			return m_capitalAttackBonusScaleByRemainingHitpoints;
+			return b_capitalAttackBonusScaleByRemainingHitpoints;
 		}
 
 		public int GetMaxCapitalReward()
 		{
-			return m_maxCapitalReward;
+			return i_maxCapitalReward;
 		}
 
 		public bool CleanUpPresetArmiesFromCalendarUnits()
 		{
-			return m_cleanUpPresetArmiesFromCalendarUnits;
+			return b_cleanUpPresetArmiesFromCalendarUnits;
 		}
 
 		public bool CleanUpCalendarUnits()
 		{
-			return m_cleanUpCalendarUnits;
+			return b_cleanUpCalendarUnits;
 		}
 
 		public bool CleanUpAllianceUnits()
 		{
-			return m_cleanUpAllianceUnits;
+			return b_cleanUpAllianceUnits;
 		}
 
 		public int GetMaxActiveSuperLicences()
 		{
-			return m_maxActiveSuperLicences;
+			return i_maxActiveSuperLicences;
 		}
 
 		public int GetMinTownHallLevelForSuperLicences()
 		{
-			return m_minTownHallLevelForSuperLicences;
+			return i_minTownHallLevelForSuperLicences;
 		}
 
 		public int GetVillagersCooldownTime()
 		{
-			return m_villagersCooldownTime;
+			return i_villagersCooldownTime;
 		}
 
 		public bool UseSiegeInPresets()
 		{
-			return m_useSiegeInPresets;
+			return b_useSiegeInPresets;
 		}
 
 		public bool IsNpcChallengeTestEnabled()
 		{
-			return m_npcChallengeTestEnabled;
+			return b_npcChallengeTestEnabled;
 		}
 
 		public bool UseStarBonus()
 		{
-			return m_useStarBonus;
+			return b_useStarBonus;
 		}
 
 		public int GetMedalsConvertedToGems(int count)
 		{
-			int percentage = m_medalGemConversionPct * count;
+			int percentage = i_medalGemConversionPct * count;
 
 			return count > 0 && percentage > -100 && percentage < 100 ? 1 : percentage / 100;
 		}
 
 		public int GetCapitalRewardConvertedToGems(int count)
 		{
-			int percentage = m_capitalRewardGemConversionPct * count;
+			int percentage = i_capitalRewardGemConversionPct * count;
 
 			return count > 0 && percentage > -100 && percentage < 100 ? 1 : percentage / 100;
 		}
 
 		public int GetMaxTroopDonationCount()
 		{
-			return m_maxTroopDonationCount;
+			return i_maxTroopDonationCount;
 		}
 
 		public int GetMaxSpellDonationCount()
 		{
-			return m_maxSpellDonationCount;
+			return i_maxSpellDonationCount;
 		}
 
 		public int GetMaxSiegeDonationCount()
 		{
-			return m_maxSiegeDonationCount;
+			return i_maxSiegeDonationCount;
 		}
 
 		public int GetAllianceWarPreparationDuration()
 		{
-			return m_allianceWarPreparationDuration;
+			return i_allianceWarPreparationDuration;
 		}
 
 		public int GetAllianceWarAttackDuration()
 		{
-			return m_allianceWarAttackDuration;
+			return i_allianceWarAttackDuration;
 		}
 
 		public int GetAllianceWarAttackWinExpMultiplier()
 		{
-			return m_allianceWarAttackWinExpMultiplier;
+			return i_allianceWarAttackWinExpMultiplier;
 		}
 
 		public int GetAllianceWarLootBonusPercentWin()
 		{
-			return m_allianceWarLootBonusPercentWin;
+			return i_allianceWarLootBonusPercentWin;
 		}
 
 		public int GetAllianceWarLootBonusPercentLose()
 		{
-			return m_allianceWarLootBonusPercentLose;
+			return i_allianceWarLootBonusPercentLose;
 		}
 
 		public int GetAllianceWarLootBonusPercentDraw()
 		{
-			return m_allianceWarLootBonusPercentDraw;
+			return i_allianceWarLootBonusPercentDraw;
 		}
 
 		public IReadOnlyList<int> GetAllianceWarStarsBonusPercent()
 		{
-			return m_allianceWarStarsBonusPercent;
+			return ai_allianceWarStarsBonusPercent;
 		}
 
 		public IReadOnlyList<int> GetAllianceWarStarsBonusExp()
 		{
-			return m_allianceWarStarsBonusExp;
+			return ai_allianceWarStarsBonusExp;
 		}
 
 		public int GetAllianceWarWinBonusExp()
 		{
-			return m_allianceWarWinBonusExp;
+			return i_allianceWarWinBonusExp;
 		}
 
 		public bool GetAllowWarPracticeAttacks()
 		{
-			return m_allowWarPracticeAttacks;
+			return b_allowWarPracticeAttacks;
 		}
 
 		public int GetWarTieBreakingMode()
 		{
-			return m_warTieBreakingMode;
+			return i_warTieBreakingMode;
 		}
 
 		public bool GetWarExpAvailable()
 		{
-			return m_warExpAvailable;
+			return b_warExpAvailable;
 		}
 
 		public bool GetWarBasesLockedDuringPreparation()
 		{
-			return m_warBasesLockedDuringPreparation;
+			return b_warBasesLockedDuringPreparation;
 		}
 
 		public bool GetEndWarIfNoAttacksLeft()
 		{
-			return m_endWarIfNoAttacksLeft;
+			return b_endWarIfNoAttacksLeft;
 		}
 
 		public bool GetPublishWarLogByDefault()
 		{
-			return m_publishWarLogByDefault;
+			return b_publishWarLogByDefault;
 		}
 
 		public bool GetFixWarPrepBuildingVisibility()
 		{
-			return m_fixWarPrepBuildingVisibility;
+			return b_fixWarPrepBuildingVisibility;
 		}
 
 		public bool GetUseArrangedWars()
 		{
-			return m_useArrangedWars;
+			return b_useArrangedWars;
 		}
 
 		public int GetArrangedWarItemsFirstXItemsNotInProduction()
 		{
-			return m_arrangedWarItemsFirstXItemsNotInProduction;
+			return i_arrangedWarItemsFirstXItemsNotInProduction;
 		}
 
 		public IReadOnlyList<int> GetArrangedWarDurationsMinutes()
 		{
-			return m_arrangedWarDurationsMinutes;
+			return ai_arrangedWarDurationsMinutes;
 		}
 
 		public IReadOnlyList<int> GetArrangedWarPreparationDurationsMinutes()
 		{
-			return m_arrangedWarPreparationDurationsMinutes;
+			return ai_arrangedWarPreparationDurationsMinutes;
 		}
 
 		public bool GetUseAllianceWarsXpByStrength()
 		{
-			return m_useAllianceWarsXpByStrength;
+			return b_useAllianceWarsXpByStrength;
 		}
 
 		public int GetMaxFriendlyWarOpenChallengesAtSameTime()
 		{
-			return m_maxFriendlyWarOpenChallengesAtSameTime;
+			return i_maxFriendlyWarOpenChallengesAtSameTime;
 		}
 
 		public int GetMaxWarCallsForPlayer()
 		{
-			return m_maxWarCallsForPlayer;
+			return i_maxWarCallsForPlayer;
 		}
 
 		public int GetMaxWarCallsForTarget()
 		{
-			return m_maxWarCallsForTarget;
+			return i_maxWarCallsForTarget;
 		}
 
 		public bool GetEnableWarDonationXp()
 		{
-			return m_enableWarDonationXp;
+			return b_enableWarDonationXp;
 		}
 
 		public int GetAllianceWarNumAttacks()
 		{
-			return m_allianceWarNumAttacks;
+			return i_allianceWarNumAttacks;
 		}
 
 		public int GetDarkSpellDonationXP()
 		{
-			return m_darkSpellDonationXP;
+			return i_darkSpellDonationXP;
 		}
 
 		public int GetStarBonusCooldownMinutes()
 		{
-			return m_starBonusCooldownMinutes;
+			return i_starBonusCooldownMinutes;
 		}
 
 		public int GetChallengeCooldown()
 		{
-			return m_challengeCooldown;
+			return i_challengeCooldown;
 		}
 
 		public int GetNewbieShieldHours()
 		{
-			return m_newbieShieldHours;
+			return i_newbieShieldHours;
 		}
 
 		public int GetLayoutTownHallLevelSlot2()
 		{
-			return m_layoutSlot2THLevel;
+			return i_layoutSlot2THLevel;
 		}
 
 		public int GetLayoutTownHallLevelSlot3()
 		{
-			return m_layoutSlot3THLevel;
+			return i_layoutSlot3THLevel;
 		}
 
 		public int GetLayoutTownHallLevelVillage2Slot2()
 		{
-			return m_layoutSlot2THLevelVillage2;
+			return i_layoutSlot2THLevelVillage2;
 		}
 
 		public int GetLayoutTownHallLevelVillage2Slot3()
 		{
-			return m_layoutSlot3THLevelVillage2;
+			return i_layoutSlot3THLevelVillage2;
 		}
 
 		public int GetScoreMultiplierOnAttackLose()
 		{
-			return m_scoreMultiplierOnAttackLose;
+			return i_scoreMultiplierOnAttackLose;
 		}
 
 		public int GetEloDampeningFactor()
 		{
-			return m_eloOffsetDampeningFactor;
+			return i_eloOffsetDampeningFactor;
 		}
 
 		public int GetEloDampeningLimit()
 		{
-			return m_eloOffsetDampeningLimit;
+			return i_eloOffsetDampeningLimit;
 		}
 
 		public int GetEloDampeningScoreLimit()
 		{
-			return m_eloOffsetDampeningScoreLimit;
+			return i_eloOffsetDampeningScoreLimit;
 		}
 
 		public int GetShieldTriggerPercentageHousingSpace()
 		{
-			return m_shieldTriggerPercentageHousingSpace;
+			return i_shieldTriggerPercentageHousingSpace;
 		}
 
 		public int GetDefaultDefenseVillageGuard()
 		{
-			return m_defaultDefenseVillageGuard;
+			return i_defaultDefenseVillageGuard;
 		}
 
 		public int GetMinerTargetRandomPercentage()
 		{
-			return m_minerTargetRandPercentage;
+			return i_minerTargetRandPercentage;
 		}
 
 		public int GetMinerSpeedRandomPercentage()
 		{
-			return m_minerSpeedRandPercentage;
+			return i_minerSpeedRandPercentage;
 		}
 
 		public int GetMinerHideTime()
 		{
-			return m_minerHideTime;
+			return i_minerHideTime;
 		}
 
 		public int GetMinerHideTimeRandom()
 		{
-			return m_minerHideTimeRandom;
+			return i_minerHideTimeRandom;
 		}
 
 		public int GetTownHallLootPercentage()
 		{
-			return m_townHallLootPercentage;
+			return i_townHallLootPercentage;
 		}
 
 		public int GetTargetListSize()
 		{
-			return m_targetListSize;
+			return i_targetListSize;
 		}
 
 		public int GetHeroStopTime()
 		{
-			return m_heroStopTime;
+			return i_heroStopTime;
 		}
 
 		public int GetDelayBetweenStages()
 		{
-			return m_delayBetweenStages;
+			return i_delayBetweenStages;
 		}
 
 		public int GetArmyReadyCapacityLeft()
 		{
-			return m_armyReadyCapacityLeft;
+			return i_armyReadyCapacityLeft;
 		}
 
 		public int GetMinimumChangeForRealBattle()
 		{
-			return m_minimumChangeForRealBattle;
+			return i_minimumChangeForRealBattle;
 		}
 
 		public int GetBoosterHeroPotionAddLevels()
 		{
-			return m_boosterHeroPotionAddLevels;
+			return i_boosterHeroPotionAddLevels;
 		}
 
 		public bool GetUseOldReload()
 		{
-			return m_useOldReload;
+			return b_useOldReload;
 		}
 
 		public bool GetSaveSpellState()
 		{
-			return m_saveSpellState;
+			return b_saveSpellState;
 		}
 
 		public bool GetUseEffectForDefendingHeroIndicator()
 		{
-			return m_useEffectForDefendingHeroIndicator;
+			return b_useEffectForDefendingHeroIndicator;
 		}
 
 		public bool GetLiveReplayOnOwnBaseUnderAttack()
 		{
-			return m_liveReplayOnOwnBaseUnderAttack;
+			return b_liveReplayOnOwnBaseUnderAttack;
 		}
 
 		public bool GetBattlelogStoresClanCastleTroopsSeparately()
 		{
-			return m_battlelogStoresClanCastleTroopsSeparately;
+			return b_battlelogStoresClanCastleTroopsSeparately;
 		}
 
 		public bool GetReplayRemoveUntriggered()
 		{
-			return m_replayRemoveUntriggered;
+			return b_replayRemoveUntriggered;
 		}
 
 		public bool GetBuilderBaseSnapshotSaveHome()
 		{
-			return m_builderBaseSnapshotSaveHome;
+			return b_builderBaseSnapshotSaveHome;
 		}
 
 		public bool GetCleanUpBuilderBaseUnits()
 		{
-			return m_cleanUpBuilderBaseUnits;
+			return b_cleanUpBuilderBaseUnits;
 		}
 
 		public int GetMaxTargetListSize()
 		{
-			return m_maxTargetListSize;
+			return i_maxTargetListSize;
 		}
 
 		public int GetExtraTargetPathCostPenalty()
 		{
-			return m_extraTargetPathCostPenalty;
+			return i_extraTargetPathCostPenalty;
 		}
 
 		public int GetInfernoDragonBeamCooldownTime()
 		{
-			return m_infernoDragonBeamCooldownTime;
+			return i_infernoDragonBeamCooldownTime;
 		}
 
 		public int GetAllowRepairAfterDamageTicks()
 		{
-			return m_allowRepairAfterDamageTicks;
+			return i_allowRepairAfterDamageTicks;
 		}
 
 		public int GetForceNewTargetDefaultMaxNoise()
 		{
-			return m_forceNewTargetDefaultMaxNoise;
+			return i_forceNewTargetDefaultMaxNoise;
 		}
 
 		public int GetForceNewTargetTeslaMaxNoise()
 		{
-			return m_forceNewTargetTeslaMaxNoise;
+			return i_forceNewTargetTeslaMaxNoise;
 		}
 
 		public int GetCloneHealerWeightPercent()
 		{
-			return m_cloneHealerWeightPercent;
+			return i_cloneHealerWeightPercent;
 		}
 
 		public int GetMovementOverrideCooldownMS()
 		{
-			return m_movementOverrideCooldownMS;
+			return i_movementOverrideCooldownMS;
 		}
 
 		public bool ConstantHitBoxRadiusForFlyingUnits()
 		{
-			return m_constantHitBoxRadiusForFlyingUnits;
+			return b_constantHitBoxRadiusForFlyingUnits;
 		}
 
 		public bool StickToTargetedBuildingWhenForcingRetarget()
 		{
-			return m_stickToTargetedBuildingWhenForcingRetarget;
+			return b_stickToTargetedBuildingWhenForcingRetarget;
 		}
 
 		public bool WardenWaitsForGroupRetargeting()
 		{
-			return m_wardenWaitsForGroupRetargeting;
+			return b_wardenWaitsForGroupRetargeting;
 		}
 
 		public int GetWallBreakerSmartCountLimit()
 		{
-			return m_wallBreakerSmartCountLimit;
+			return i_wallBreakerSmartCountLimit;
 		}
 
 		public int GetWallBreakerSmartRadius()
 		{
-			return m_wallBreakerSmartRadius;
+			return i_wallBreakerSmartRadius;
 		}
 
 		public int GetWallBreakerSmartRetargetLimit()
 		{
-			return m_wallBreakerSmartRetargetLimit;
+			return i_wallBreakerSmartRetargetLimit;
 		}
 
 		public int GetSelectedWallTime()
 		{
-			return m_selectedWallTime;
+			return i_selectedWallTime;
 		}
 
 		public int GetForgetTargetTime()
 		{
-			return m_forgetTargetTime;
+			return i_forgetTargetTime;
 		}
 
 		public int GetAllianceAlertRadius()
 		{
-			return m_allianceAlertRadius;
+			return i_allianceAlertRadius;
 		}
 
 		public bool AlertOnlyWhenCloseEnough()
 		{
-			return m_alertOnlyWhenCloseEnough;
+			return b_alertOnlyWhenCloseEnough;
 		}
 
 		public int GetHiddenBuildingAppearDestructionPercentage()
 		{
-			return m_hiddenBuildingAppearDestructionPercentage;
+			return i_hiddenBuildingAppearDestructionPercentage;
 		}
 
 		public int GetWallCostBase()
 		{
-			return m_wallCostBase;
+			return i_wallCostBase;
 		}
 
 		public int GetHeroRageMultiplier()
 		{
-			return m_heroRageMultiplier;
+			return i_heroRageMultiplier;
 		}
 
 		public int GetHeroRageSpeedMultiplier()
 		{
-			return m_heroRageSpeedMultiplier;
+			return i_heroRageSpeedMultiplier;
 		}
 
 		public int GetShrinkSpellDurationSeconds()
 		{
-			return m_shrinkSpellDurationSeconds;
+			return i_shrinkSpellDurationSeconds;
 		}
 
 		public int GetResourceProductionLootPercentage(LogicResourceData data)
 		{
 			if (LogicDataTables.GetDarkElixirData() == data)
 			{
-				return m_darkElixirProductionLootPercentage;
+				return i_darkElixirProductionLootPercentage;
 			}
 
-			return m_resourceProductionLootPercentage;
+			return i_resourceProductionLootPercentage;
 		}
 
 		public int GetLootMultiplierByTownHallDiff(int townHallLevel1, int townHallLevel2)
 		{
-			return m_lootMultiplierByTownHallDifference[LogicMath.Clamp(townHallLevel1 + 4 - townHallLevel2, 0, m_lootMultiplierByTownHallDifference.Length - 1)];
+			return ai_lootMultiplierByTownHallDifference[LogicMath.Clamp(townHallLevel1 + 4 - townHallLevel2, 0, ai_lootMultiplierByTownHallDifference.Length - 1)];
 		}
 
 		public int GetWorkerCostForWorkerCount(int count)
@@ -1875,11 +1875,11 @@ namespace Supercell.Magic.Logic.Data
 			switch (count)
 			{
 				case 2:
-					return m_workerCostThirdBuildCost;
+					return i_workerCostThirdBuildCost;
 				case 3:
-					return m_workerCostFourthBuildCost;
+					return i_workerCostFourthBuildCost;
 				default:
-					return count < 2 ? m_workerCostSecondBuildCost : m_workerCostFifthBuildCost;
+					return count < 2 ? i_workerCostSecondBuildCost : i_workerCostFifthBuildCost;
 			}
 		}
 
@@ -1894,302 +1894,302 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetChallengeBaseCooldownEnabledTownHall()
 		{
-			return m_challengeBaseCooldownEnabledOnTh;
+			return i_challengeBaseCooldownEnabledOnTh;
 		}
 
 		public int GetSpellTrainingCostMultiplier()
 		{
-			return m_spellTrainingCostMultiplier;
+			return i_spellTrainingCostMultiplier;
 		}
 
 		public int GetSpellSpeedUpCostMultiplier()
 		{
-			return m_spellSpeedUpCostMultiplier;
+			return i_spellSpeedUpCostMultiplier;
 		}
 
 		public int GetHeroHealthSpeedUpCostMultipler()
 		{
-			return m_heroHealthSpeedUpCostMultipler;
+			return i_heroHealthSpeedUpCostMultipler;
 		}
 
 		public int GetTroopRequestSpeedUpCostMultiplier()
 		{
-			return m_troopRequestSpeedUpCostMultiplier;
+			return i_troopRequestSpeedUpCostMultiplier;
 		}
 
 		public int GetTroopTrainingCostMultiplier()
 		{
-			return m_troopTrainingCostMultiplier;
+			return i_troopTrainingCostMultiplier;
 		}
 
 		public int GetSpeedUpBoostCooldownCostMultiplier()
 		{
-			return m_speedUpBoostCooldownCostMultiplier;
+			return i_speedUpBoostCooldownCostMultiplier;
 		}
 
 		public int GetClockTowerSpeedUpMultiplier()
 		{
-			return m_clockTowerSpeedUpMultiplier;
+			return i_clockTowerSpeedUpMultiplier;
 		}
 
 		public int GetMinVillage2TownHallLevelForDestructObstacle()
 		{
-			return m_village2MinTownHallLevelForDestructObstacle;
+			return i_village2MinTownHallLevelForDestructObstacle;
 		}
 
 		public int GetAttackPreparationLengthForVillage(int villageType)
 		{
-			return villageType == 1 ? m_attackVillage2PreparationLengthSecs : m_attackPreparationLengthSecs;
+			return villageType == 1 ? i_attackVillage2PreparationLengthSecs : i_attackPreparationLengthSecs;
 		}
 
 		public int GetAttackLength(int villageType)
 		{
-			return villageType == 1 ? m_attackVillage2LengthSecs : m_attackLengthSecs;
+			return villageType == 1 ? i_attackVillage2LengthSecs : i_attackLengthSecs;
 		}
 
 		public int GetVillage2StartUnitLevel()
 		{
-			return m_village2StartUnitLevel;
+			return i_village2StartUnitLevel;
 		}
 
 		public int GetHeroRestBoostMultiplier()
 		{
-			return m_heroRestBoostMultiplier;
+			return i_heroRestBoostMultiplier;
 		}
 
 		public int GetEnablePresetsTownHallLevel()
 		{
-			return m_enablePresetsTownHallLevel;
+			return i_enablePresetsTownHallLevel;
 		}
 
 		public int GetMaxAllianceFeedbackMessageLength()
 		{
-			return m_maxAllianceFeedbackMessageLength;
+			return i_maxAllianceFeedbackMessageLength;
 		}
 
 		public int GetMaxMessageLength()
 		{
-			return m_maxMessageLength;
+			return i_maxMessageLength;
 		}
 
 		public int GetAllianceMailLength()
 		{
-			return m_maxAllianceMailLength;
+			return i_maxAllianceMailLength;
 		}
 
 		public int GetUnitHousingCostMultiplier()
 		{
-			return m_unitHousingCostMultiplier;
+			return i_unitHousingCostMultiplier;
 		}
 
 		public int GetHeroHousingCostMultiplier()
 		{
-			return m_heroHousingCostMultiplier;
+			return i_heroHousingCostMultiplier;
 		}
 
 		public int GetAllianceUnitHousingCostMultiplier()
 		{
-			return m_allianceUnitHousingCostMultiplier;
+			return i_allianceUnitHousingCostMultiplier;
 		}
 
 		public int GetPetHousingCostMultiplier()
 		{
-			return m_petHousingCostMultiplier;
+			return i_petHousingCostMultiplier;
 		}
 
 		public int GetSpellHousingCostMultiplier()
 		{
-			return m_spellHousingCostMultiplier;
+			return i_spellHousingCostMultiplier;
 		}
 
 		public int GetEnableNameChangeTownHallLevel()
 		{
-			return m_enableNameChangeTownHallLevel;
+			return i_enableNameChangeTownHallLevel;
 		}
 
 		public int GetDuelLootLimitFreeSpeedUps()
 		{
-			return m_duelLootLimitFreeSpeedUps;
+			return i_duelLootLimitFreeSpeedUps;
 		}
 
 		public int GetBunkerSearchTime()
 		{
-			return m_bunkerSearchTime;
+			return i_bunkerSearchTime;
 		}
 
 		public int GetClanCastleRadius()
 		{
-			return m_clanCastleRadius;
+			return i_clanCastleRadius;
 		}
 
 		public int GetClanDefenderSearchRadius()
 		{
-			return m_clanDefenderSearchRadius;
+			return i_clanDefenderSearchRadius;
 		}
 
 		public int GetLootCartReengagementMinSeconds()
 		{
-			return m_lootCartReengagementMinSecs;
+			return i_lootCartReengagementMinSecs;
 		}
 
 		public int GetLootCartReengagementMaxSeconds()
 		{
-			return m_lootCartReengagementMaxSecs;
+			return i_lootCartReengagementMaxSecs;
 		}
 
 		public int GetBookmarksMaxAlliances()
 		{
-			return m_bookmarksMaxAlliances;
+			return i_bookmarksMaxAlliances;
 		}
 
 		public int GetStarBonusStarCount()
 		{
-			return m_starBonusStarCount;
+			return i_starBonusStarCount;
 		}
 
 		public int GetLootCartEnabledTownHall()
 		{
-			return m_lootCartEnabledForTH;
+			return i_lootCartEnabledForTH;
 		}
 
 		public int GetLootCartDefensePercentage()
 		{
-			return m_lootCartDefensePercentage;
+			return i_lootCartDefensePercentage;
 		}
 
 		public int GetWarMaxExcludeMembers()
 		{
-			return m_warMaxExcludeMembers;
+			return i_warMaxExcludeMembers;
 		}
 
 		public int GetCharVersusCharRandomDistanceLimit()
 		{
-			return m_charVsCharRandomDistanceLimit;
+			return i_charVsCharRandomDistanceLimit;
 		}
 
 		public int GetCharVersusCharRadiusForAttacker()
 		{
-			return m_charVsCharRadiusForAttacker;
+			return i_charVsCharRadiusForAttacker;
 		}
 
 		public int GetWarLootPercentage()
 		{
-			return m_warLootPercentage;
+			return i_warLootPercentage;
 		}
 
 		public int GetBlockedAttackPositionPenalty()
 		{
-			return m_blockedAttackPositionPenalty;
+			return i_blockedAttackPositionPenalty;
 		}
 
 		public int GetCapitalBuildingNoDeployMargin()
 		{
-			return m_capitalBuildingNoDeployMargin;
+			return i_capitalBuildingNoDeployMargin;
 		}
 
 		public int GetMaybeBlockedAttackPositionPenalty()
 		{
-			return m_maybeBlockedAttackPositionPenalty;
+			return i_maybeBlockedAttackPositionPenalty;
 		}
 
 		public int GetTemperatureMapVisionMultiplier()
 		{
-			return m_temperatureMapVisionMultiplier;
+			return i_temperatureMapVisionMultiplier;
 		}
 
 		public int GetTemperatureMapVisionOffset()
 		{
-			return m_temperatureMapVisionOffset;
+			return i_temperatureMapVisionOffset;
 		}
 
 		public int GetMaxAttackPositionCircleRadius()
 		{
-			return m_maxAttackPositionCircleRadius;
+			return i_maxAttackPositionCircleRadius;
 		}
 
 		public int GetForceNewTargetJumpMaxNoise()
 		{
-			return m_forceNewTargetJumpMaxNoise;
+			return i_forceNewTargetJumpMaxNoise;
 		}
 
 		public int GetUndergroundUnitGroundSpeedPercentage()
 		{
-			return m_undergroundUnitGroundSpeedPercentage;
+			return i_undergroundUnitGroundSpeedPercentage;
 		}
 
 		public bool IsCommandRateLimiterSupported()
 		{
-			return m_commandRateLimiterSupport;
+			return b_commandRateLimiterSupport;
 		}
 
 		public bool DoMigrationFromOldTrainingToNew()
 		{
-			return m_doMigrationFromOldTrainingToNew;
+			return b_doMigrationFromOldTrainingToNew;
 		}
 
 		public bool UseTroopWalksOutFromTraining()
 		{
-			return m_useTroopWalksOutFromTraining;
+			return b_useTroopWalksOutFromTraining;
 		}
 
 		public bool UseVillageObjects()
 		{
-			return m_useVillageObjects;
+			return b_useVillageObjects;
 		}
 
 		public bool UseTownHallLootPenaltyInWar()
 		{
-			return m_useTownHallLootPenaltyInWar;
+			return b_useTownHallLootPenaltyInWar;
 		}
 
 		public bool UseDragInTraining()
 		{
-			return m_dragInTraining;
+			return b_dragInTraining;
 		}
 
 		public bool RevertBrokenWarLayouts()
 		{
-			return m_revertBrokenWarLayouts;
+			return b_revertBrokenWarLayouts;
 		}
 
 		public bool LiveReplayEnabled()
 		{
-			return m_liveReplayEnabled;
+			return b_liveReplayEnabled;
 		}
 
 		public bool RemoveRevengeWhenBattleIsLoaded()
 		{
-			return m_removeRevengeWhenBattleIsLoaded;
+			return b_removeRevengeWhenBattleIsLoaded;
 		}
 
 		public bool CompleteConstructionOnlyHome()
 		{
-			return m_completeConstructionOnlyHome;
+			return b_completeConstructionOnlyHome;
 		}
 
 		public bool UseNewSpeedUpCalculation()
 		{
-			return m_useNewSpeedUpCalculation;
+			return b_useNewSpeedUpCalculation;
 		}
 
 		public bool ClampBuildingTimes()
 		{
-			return m_clampBuildingTimes;
+			return b_clampBuildingTimes;
 		}
 
 		public bool HeroDefenceAutoHeal()
 		{
-			return m_heroDefenceAutoHeal;
+			return b_heroDefenceAutoHeal;
 		}
 
 		public bool RetargetAfterDestroyingWall()
 		{
-			return m_retargetAfterDestroyingWall;
+			return b_retargetAfterDestroyingWall;
 		}
 
 		public bool UseSmartSpringTraps()
 		{
-			return m_useSmartSpringTraps;
+			return b_useSmartSpringTraps;
 		}
 
 		public int GetHeroSlotCount(int heroTavernLevel)
@@ -2206,358 +2206,358 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool ClampUpgradeTimes()
 		{
-			return m_clampUpgradesTimes;
+			return b_clampUpgradesTimes;
 		}
 
 		public bool ClampAvatarTimersToMax()
 		{
-			return m_clampAvatarTimersToMax;
+			return b_clampAvatarTimersToMax;
 		}
 
 		public bool StopBoostPauseWhenBoostTimeZeroOnLoad()
 		{
-			return m_stopBoostPauseWhenBoostTimeZeroOnLoad;
+			return b_stopBoostPauseWhenBoostTimeZeroOnLoad;
 		}
 
 		public bool FixClanPortalBattleNotEnding()
 		{
-			return m_fixClanPortalBattleNotEnding;
+			return b_fixClanPortalBattleNotEnding;
 		}
 
 		public bool FixMergeOldBarrackBoostPausing()
 		{
-			return m_fixMergeOldBarrackBoostPausing;
+			return b_fixMergeOldBarrackBoostPausing;
 		}
 
 		public bool SaveSpellState()
 		{
-			return m_saveSpellState;
+			return b_saveSpellState;
 		}
 
 		public bool SaveVillageObjects()
 		{
-			return m_saveVillageObjects;
+			return b_saveVillageObjects;
 		}
 
 		public bool StartInLastUsedVillage()
 		{
-			return m_startInLastUsedVillage;
+			return b_startInLastUsedVillage;
 		}
 
 		public bool RequireAllBuildingsPlacedForTownHallUpgrade()
 		{
-			return m_requireAllBuildingsPlacedForTownHallUpgrade;
+			return b_requireAllBuildingsPlacedForTownHallUpgrade;
 		}
 
 		public bool WorkerForZeroBuilTime()
 		{
-			return m_workerForZeroBuildingTime;
+			return b_workerForZeroBuildingTime;
 		}
 
 		public bool AdjustEndSubtickUseCurrentTime()
 		{
-			return m_adjustEndSubtickUseCurrentTime;
+			return b_adjustEndSubtickUseCurrentTime;
 		}
 
 		public bool CollectAllResourcesAtOnce()
 		{
-			return m_collectAllResourcesAtOnce;
+			return b_collectAllResourcesAtOnce;
 		}
 
 		public bool UseSwapBuildings()
 		{
-			return m_useSwapBuildings;
+			return b_useSwapBuildings;
 		}
 
 		public bool TreasurySizeBasedOnTownHall()
 		{
-			return m_treasurySizeBasedOnTawnHall;
+			return b_treasurySizeBasedOnTawnHall;
 		}
 
 		public bool ValidateTroopUpgradeLevels()
 		{
-			return m_validateTroopUpgradeLevels;
+			return b_validateTroopUpgradeLevels;
 		}
 
 		public bool AllowCancelBuildingConstruction()
 		{
-			return m_allowCancelBuildingConstruction;
+			return b_allowCancelBuildingConstruction;
 		}
 
 		public bool EnableTroopDeletion()
 		{
-			return m_enableTroopDeletion;
+			return b_enableTroopDeletion;
 		}
 
 		public bool EnablePresets()
 		{
-			return m_enablePresets;
+			return b_enablePresets;
 		}
 
 		public bool EnableNameChange()
 		{
-			return m_enableNameChange;
+			return b_enableNameChange;
 		}
 
 		public bool EnableQuickDonate()
 		{
-			return m_enableQuickDonate;
+			return b_enableQuickDonate;
 		}
 
 		public bool EnableQuickDonateWar()
 		{
-			return m_enableQuickDonateWar;
+			return b_enableQuickDonateWar;
 		}
 
 		public bool AllowClanCastleDeployOnObstacles()
 		{
-			return m_allowClanCastleDeployOnObstacles;
+			return b_allowClanCastleDeployOnObstacles;
 		}
 
 		public bool SkeletonOpenClanCastle()
 		{
-			return m_skeletonOpenClanCastle;
+			return b_skeletonOpenClanCastle;
 		}
 
 		public int GetElixirDonationPerGemMultiplier()
 		{
-			return m_elixirDonationPerGemMultiplier;
+			return i_elixirDonationPerGemMultiplier;
 		}
 
 		public int GetDarkElixirDonationPerGemMultiplier()
 		{
-			return m_darkElixirDonationPerGemMultiplier;
+			return i_darkElixirDonationPerGemMultiplier;
 		}
 
 		public bool EnableRequiredTroopRequest()
 		{
-			return m_enableRequiredTroopRequest;
+			return b_enableRequiredTroopRequest;
 		}
 
 		public bool UseTroopRequestSpeedUp()
 		{
-			return m_useTroopRequestSpeedUp;
+			return b_useTroopRequestSpeedUp;
 		}
 
 		public bool UseVersusBattle()
 		{
-			return m_useVersusBattle;
+			return b_useVersusBattle;
 		}
 
 		public bool EloOffsetDampeningEnabled()
 		{
-			return m_eloOffsetDampeningEnabled;
+			return b_eloOffsetDampeningEnabled;
 		}
 
 		/// <summary>How much an attack with one to three stars can change the trophies of the attacker.</summary>
 		public int GetAttackerScaledKFactor(int stars)
 		{
-			return m_attackerScaledKFactors[stars - 1];
+			return ai_attackerScaledKFactors[stars - 1];
 		}
 
 		public int GetDefenderScaledKFactor(int stars)
 		{
-			return m_defenderScaledKFactors[stars - 1];
+			return ai_defenderScaledKFactors[stars - 1];
 		}
 
 		public int GetUnscaledKFactor()
 		{
-			return m_unscaledKFactor;
+			return i_unscaledKFactor;
 		}
 
 		public bool LimitTrophiesOutsideLegends()
 		{
-			return m_limitTrophiesOutsideLegends;
+			return b_limitTrophiesOutsideLegends;
 		}
 
 		public bool EnableAutomaticTraining()
 		{
-			return m_enableAutomaticTraining;
+			return b_enableAutomaticTraining;
 		}
 
 		public bool EnableLeagues()
 		{
-			return m_enableLeagues;
+			return b_enableLeagues;
 		}
 
 		public bool RevengeGiveLeagueBonus()
 		{
-			return m_revengeGiveLeagueBonus;
+			return b_revengeGiveLeagueBonus;
 		}
 
 		public bool RevengeGiveStarBonus()
 		{
-			return m_revengeGiveStarBonus;
+			return b_revengeGiveStarBonus;
 		}
 
 		public bool AllowStarsOverflowInStarBonus()
 		{
-			return m_allowStarsOverflowInStarBonus;
+			return b_allowStarsOverflowInStarBonus;
 		}
 
 		public bool ReadyForWarAttackCheck()
 		{
-			return m_readyForWarAttackCheck;
+			return b_readyForWarAttackCheck;
 		}
 
 		public bool UseGoblinPracticeStarBugWorkaround()
 		{
-			return m_useGoblinPracticeStarBugWorkaround;
+			return b_useGoblinPracticeStarBugWorkaround;
 		}
 
 		public bool ShowNpcLootInStorages()
 		{
-			return m_showNpcLootInStorages;
+			return b_showNpcLootInStorages;
 		}
 
 		public bool ShowLegendLootInStorages()
 		{
-			return m_showLegendLootInStorages;
+			return b_showLegendLootInStorages;
 		}
 
 		public bool UseMoreAccurateLootCap()
 		{
-			return m_useMoreAccurateLootCap;
+			return b_useMoreAccurateLootCap;
 		}
 
 		public bool EnableDefendingAllianceTroopJump()
 		{
-			return m_enableDefendingAllianceTroopJump;
+			return b_enableDefendingAllianceTroopJump;
 		}
 
 		public bool UseWallWeightsForJumpSpell()
 		{
-			return m_useWallWeightsForJumpSpell;
+			return b_useWallWeightsForJumpSpell;
 		}
 
 		public bool JumpWhenHitJumpable()
 		{
-			return m_jumpWhenHitJumpable;
+			return b_jumpWhenHitJumpable;
 		}
 
 		public bool SlideAlongObstacles()
 		{
-			return m_slideAlongObstacles;
+			return b_slideAlongObstacles;
 		}
 
 		public bool SiegeMachineSelfDestructOnReachingTarget()
 		{
-			return m_siegeMachineSelfDestructOnReachingTarget;
+			return b_siegeMachineSelfDestructOnReachingTarget;
 		}
 
 		public bool PruneAttackPositionEvaluationPaths()
 		{
-			return m_pruneAttackPositionEvaluationPaths;
+			return b_pruneAttackPositionEvaluationPaths;
 		}
 
 		public bool PruneMovementPaths()
 		{
-			return m_pruneMovementPaths;
+			return b_pruneMovementPaths;
 		}
 
 		public bool RetargetWhenExitingJumpSpell()
 		{
-			return m_retargetWhenExitingJumpSpell;
+			return b_retargetWhenExitingJumpSpell;
 		}
 
 		public bool UseHeatMapInAttackPositionSelection()
 		{
-			return m_useHeatMapInAttackPositionSelection;
+			return b_useHeatMapInAttackPositionSelection;
 		}
 
 		public bool UseAccurateRoundingForMovement()
 		{
-			return m_useAccurateRoundingForMovement;
+			return b_useAccurateRoundingForMovement;
 		}
 
 		public bool UseMoreAttackPositionsOnArcs()
 		{
-			return m_useMoreAttackPositionsOnArcs;
+			return b_useMoreAttackPositionsOnArcs;
 		}
 
 		public bool UseBlockedSegmentHandling()
 		{
-			return m_useBlockedSegmentHandling;
+			return b_useBlockedSegmentHandling;
 		}
 
 		public bool GuardPostNotFunctionalUnderUpgrade()
 		{
-			return m_guardPostNotFunctionalUnderUpgrade;
+			return b_guardPostNotFunctionalUnderUpgrade;
 		}
 
 		public bool RepathDuringFly()
 		{
-			return m_repathDuringFly;
+			return b_repathDuringFly;
 		}
 
 		public bool UseAttackPosRandomOn1stTarget()
 		{
-			return m_useAttackPosRandomOn1stTarget;
+			return b_useAttackPosRandomOn1stTarget;
 		}
 
 		public bool ValkyriePrefers4Buildings()
 		{
-			return m_valkyriePrefers4Buildings;
+			return b_valkyriePrefers4Buildings;
 		}
 
 		public bool TighterAttackPosition()
 		{
-			return m_tighterAttackPosition;
+			return b_tighterAttackPosition;
 		}
 
 		public bool AllianceTroopsPatrol()
 		{
-			return m_allianceTroopsPatrol;
+			return b_allianceTroopsPatrol;
 		}
 
 		public bool WallBreakerUseRooms()
 		{
-			return m_wallBreakerUseRooms;
+			return b_wallBreakerUseRooms;
 		}
 
 		public bool RememberOriginalTarget()
 		{
-			return m_rememberOriginalTarget;
+			return b_rememberOriginalTarget;
 		}
 
 		public bool IgnoreAllianceAlertForNonValidTargets()
 		{
-			return m_ignoreAllianceAlertForNonValidTargets;
+			return b_ignoreAllianceAlertForNonValidTargets;
 		}
 
 		public bool RestartAttackTimerOnAreaDamageTurrets()
 		{
-			return m_restartAttackTimerOnAreaDamageTurrets;
+			return b_restartAttackTimerOnAreaDamageTurrets;
 		}
 
 		public bool ClearAlertStateIfNoTargetFound()
 		{
-			return m_clearAlertStateIfNoTargetFound;
+			return b_clearAlertStateIfNoTargetFound;
 		}
 
 		public bool MorePreciseTargetSelection()
 		{
-			return m_morePreciseTargetSelection;
+			return b_morePreciseTargetSelection;
 		}
 
 		public bool MovingUnitsUseSimpleSelect()
 		{
-			return m_movingUnitsUseSimpleSelect;
+			return b_movingUnitsUseSimpleSelect;
 		}
 
 		public bool UseSmarterHealer()
 		{
-			return m_useSmarterHealer;
+			return b_useSmarterHealer;
 		}
 
 		public bool UsePoisonAvoidance()
 		{
-			return m_usePoisonAvoidance;
+			return b_usePoisonAvoidance;
 		}
 
 		public bool RemoveUntriggeredTesla()
 		{
-			return m_removeUntriggeredTesla;
+			return b_removeUntriggeredTesla;
 		}
 
 		public LogicResourceData GetAllianceCreateResourceData()
@@ -2577,17 +2577,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetVillage2FirstVictoryTrophies()
 		{
-			return m_village2FirstVictoryTrophies;
+			return i_village2FirstVictoryTrophies;
 		}
 
 		public int GetVillage2FirstVictoryGold()
 		{
-			return m_village2FirstVictoryGold;
+			return i_village2FirstVictoryGold;
 		}
 
 		public int GetVillage2FirstVictoryElixir()
 		{
-			return m_village2FirstVictoryElixir;
+			return i_village2FirstVictoryElixir;
 		}
 
 		public int GetFriendlyBattleCost(int townHallLevel)
@@ -2597,22 +2597,22 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetVillage2HousingCost(int campCount)
 		{
-			return LogicGlobals.ByCampCount(m_village2TroopHousingBuildCost, campCount);
+			return LogicGlobals.ByCampCount(ai_village2TroopHousingBuildCost, campCount);
 		}
 
 		public int GetVillage2HousingBuildingTime(int campCount)
 		{
-			return LogicGlobals.ByCampCount(m_village2TroopHousingBuildTimeSecs, campCount);
+			return LogicGlobals.ByCampCount(ai_village2TroopHousingBuildTimeSecs, campCount);
 		}
 
 		public int GetReinforcementCampCost(int campCount)
 		{
-			return LogicGlobals.ByCampCount(m_reinforcementCampCost, campCount);
+			return LogicGlobals.ByCampCount(ai_reinforcementCampCost, campCount);
 		}
 
 		public int GetReinforcementCampBuildingTime(int campCount)
 		{
-			return LogicGlobals.ByCampCount(m_reinforcementCampBuildTimeSecs, campCount);
+			return LogicGlobals.ByCampCount(ai_reinforcementCampBuildTimeSecs, campCount);
 		}
 
 		private static int ByCampCount(int[] values, int campCount)
@@ -2623,39 +2623,39 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>Layouts 8 and up are sold for gems.</summary>
 		public int GetLayoutUnlockGemPrice(int layoutId)
 		{
-			return layoutId >= 8 ? m_layoutGemPrices[layoutId - 8] : 0;
+			return layoutId >= 8 ? ai_layoutGemPrices[layoutId - 8] : 0;
 		}
 
 		public int GetLayoutCountWithGemPrice()
 		{
-			return m_layoutGemPrices.Length;
+			return ai_layoutGemPrices.Length;
 		}
 
 		public int GetClockTowerBoostSecs(int upgLevel)
 		{
-			if (m_clockTowerBoostSecs.Length > upgLevel)
+			if (ai_clockTowerBoostSecs.Length > upgLevel)
 			{
-				return m_clockTowerBoostSecs[upgLevel];
+				return ai_clockTowerBoostSecs[upgLevel];
 			}
 
-			return m_clockTowerBoostSecs[m_clockTowerBoostSecs.Length - 1];
+			return ai_clockTowerBoostSecs[ai_clockTowerBoostSecs.Length - 1];
 		}
 
 		public int GetTutorialTrainingSpeedUpCost()
 		{
-			return m_troopTrainingSpeedUpCostTutorial;
+			return i_troopTrainingSpeedUpCostTutorial;
 		}
 
 		public int GetHealStackPercent(int idx)
 		{
-			if (m_healStackPercent.Length != 0)
+			if (ai_healStackPercent.Length != 0)
 			{
-				if (idx >= m_healStackPercent.Length)
+				if (idx >= ai_healStackPercent.Length)
 				{
-					idx = m_healStackPercent.Length - 1;
+					idx = ai_healStackPercent.Length - 1;
 				}
 
-				return m_healStackPercent[idx];
+				return ai_healStackPercent[idx];
 			}
 
 			return 100;
@@ -2674,21 +2674,21 @@ namespace Supercell.Magic.Logic.Data
 
 				if (data.GetVillageType() == 1)
 				{
-					resourceDiamondCost100 = m_village2ResourceDiamondCost100;
-					resourceDiamondCost1000 = m_village2ResourceDiamondCost1000;
-					resourceDiamondCost10000 = m_village2ResourceDiamondCost10000;
-					resourceDiamondCost100000 = m_village2resourceDiamondCost100000;
-					resourceDiamondCost1000000 = m_village2resourceDiamondCost1000000;
-					resourceDiamondCost10000000 = m_village2ResourceDiamondCost10000000;
+					resourceDiamondCost100 = i_village2ResourceDiamondCost100;
+					resourceDiamondCost1000 = i_village2ResourceDiamondCost1000;
+					resourceDiamondCost10000 = i_village2ResourceDiamondCost10000;
+					resourceDiamondCost100000 = i_village2resourceDiamondCost100000;
+					resourceDiamondCost1000000 = i_village2resourceDiamondCost1000000;
+					resourceDiamondCost10000000 = i_village2ResourceDiamondCost10000000;
 				}
 				else
 				{
-					resourceDiamondCost100 = m_resourceDiamondCost100;
-					resourceDiamondCost1000 = m_resourceDiamondCost1000;
-					resourceDiamondCost10000 = m_resourceDiamondCost10000;
-					resourceDiamondCost100000 = m_resourceDiamondCost100000;
-					resourceDiamondCost1000000 = m_resourceDiamondCost1000000;
-					resourceDiamondCost10000000 = m_resourceDiamondCost10000000;
+					resourceDiamondCost100 = i_resourceDiamondCost100;
+					resourceDiamondCost1000 = i_resourceDiamondCost1000;
+					resourceDiamondCost10000 = i_resourceDiamondCost10000;
+					resourceDiamondCost100000 = i_resourceDiamondCost100000;
+					resourceDiamondCost1000000 = i_resourceDiamondCost1000000;
+					resourceDiamondCost10000000 = i_resourceDiamondCost10000000;
 				}
 
 				if (count >= 1)
@@ -2739,20 +2739,20 @@ namespace Supercell.Magic.Logic.Data
 						{
 							if (count >= 10000)
 							{
-								return m_darkElixirDiamondCost10000 +
-									   ((m_darkElixirDiamondCost100000 - m_darkElixirDiamondCost10000) * (count - 10000) + 45000) / 90000;
+								return i_darkElixirDiamondCost10000 +
+									   ((i_darkElixirDiamondCost100000 - i_darkElixirDiamondCost10000) * (count - 10000) + 45000) / 90000;
 							}
 
-							return m_darkElixirDiamondCost1000 + ((m_darkElixirDiamondCost10000 - m_darkElixirDiamondCost1000) * (count - 1000) + 4500) / 9000;
+							return i_darkElixirDiamondCost1000 + ((i_darkElixirDiamondCost10000 - i_darkElixirDiamondCost1000) * (count - 1000) + 4500) / 9000;
 						}
 
-						return m_darkElixirDiamondCost100 + ((m_darkElixirDiamondCost1000 - m_darkElixirDiamondCost100) * (count - 100) + 450) / 900;
+						return i_darkElixirDiamondCost100 + ((i_darkElixirDiamondCost1000 - i_darkElixirDiamondCost100) * (count - 100) + 450) / 900;
 					}
 
-					return m_darkElixirDiamondCost10 + ((m_darkElixirDiamondCost100 - m_darkElixirDiamondCost10) * (count - 10) + 45) / 90;
+					return i_darkElixirDiamondCost10 + ((i_darkElixirDiamondCost100 - i_darkElixirDiamondCost10) * (count - 10) + 45) / 90;
 				}
 
-				return m_darkElixirDiamondCost1 + ((m_darkElixirDiamondCost10 - m_darkElixirDiamondCost1) * (count - 1) + 4) / 9;
+				return i_darkElixirDiamondCost1 + ((i_darkElixirDiamondCost10 - i_darkElixirDiamondCost1) * (count - 1) + 4) / 9;
 			}
 
 			return 0;
@@ -2769,23 +2769,23 @@ namespace Supercell.Magic.Logic.Data
 
 				if (villageType == 1)
 				{
-					speedUpDiamondCostPerMin = m_speedUpDiamondCostPerMinVillage2;
-					speedUpDiamondCostPerHour = m_speedUpDiamondCostPerHourVillage2;
-					speedUpDiamondCostPerDay = m_speedUpDiamondCostPerDayVillage2;
-					speedUpDiamondCostPerWeek = m_speedUpDiamondCostPerWeekVillage2;
+					speedUpDiamondCostPerMin = i_speedUpDiamondCostPerMinVillage2;
+					speedUpDiamondCostPerHour = i_speedUpDiamondCostPerHourVillage2;
+					speedUpDiamondCostPerDay = i_speedUpDiamondCostPerDayVillage2;
+					speedUpDiamondCostPerWeek = i_speedUpDiamondCostPerWeekVillage2;
 				}
 				else
 				{
-					speedUpDiamondCostPerMin = m_speedUpDiamondCostPerMin;
-					speedUpDiamondCostPerHour = m_speedUpDiamondCostPerHour;
-					speedUpDiamondCostPerDay = m_speedUpDiamondCostPerDay;
-					speedUpDiamondCostPerWeek = m_speedUpDiamondCostPerWeek;
+					speedUpDiamondCostPerMin = i_speedUpDiamondCostPerMin;
+					speedUpDiamondCostPerHour = i_speedUpDiamondCostPerHour;
+					speedUpDiamondCostPerDay = i_speedUpDiamondCostPerDay;
+					speedUpDiamondCostPerWeek = i_speedUpDiamondCostPerWeek;
 				}
 
 				int multiplier1 = multiplier;
 				int multiplier2 = 100;
 
-				if (m_useNewSpeedUpCalculation)
+				if (b_useNewSpeedUpCalculation)
 				{
 					multiplier1 = 100;
 					multiplier2 = multiplier;
@@ -2819,7 +2819,7 @@ namespace Supercell.Magic.Logic.Data
 						cost = multiplier2 * speedUpDiamondCostPerMin / 100 + (speedUpDiamondCostPerHour - speedUpDiamondCostPerMin) * (time - 60) * multiplier2 / 354000;
 					}
 				}
-				else if (m_useNewSpeedUpCalculation)
+				else if (b_useNewSpeedUpCalculation)
 				{
 					cost = multiplier2 * speedUpDiamondCostPerMin * time / 6000;
 				}
@@ -2832,17 +2832,17 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLeagueBonusPercentage(int destructionPercentage)
 		{
-			if (m_leagueBonusPercentages.Length != 0 && m_leagueBonusAltPercentages.Length != 0)
+			if (ai_leagueBonusPercentages.Length != 0 && ai_leagueBonusAltPercentages.Length != 0)
 			{
-				for (int i = 0, j = 0, k = 0; i < m_leagueBonusPercentages.Length; i++)
+				for (int i = 0, j = 0, k = 0; i < ai_leagueBonusPercentages.Length; i++)
 				{
-					if (m_leagueBonusPercentages[i] >= destructionPercentage)
+					if (ai_leagueBonusPercentages[i] >= destructionPercentage)
 					{
-						return k + (m_leagueBonusAltPercentages[i] - k) * (destructionPercentage - j) / (m_leagueBonusPercentages[i] - j);
+						return k + (ai_leagueBonusAltPercentages[i] - k) * (destructionPercentage - j) / (ai_leagueBonusPercentages[i] - j);
 					}
 
-					j = m_leagueBonusPercentages[i];
-					k = m_leagueBonusAltPercentages[i];
+					j = ai_leagueBonusPercentages[i];
+					k = ai_leagueBonusAltPercentages[i];
 				}
 			}
 
@@ -2851,23 +2851,23 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetAllianceScoreLimit(int idx)
 		{
-			return m_allianceScoreLimit[idx];
+			return ai_allianceScoreLimit[idx];
 		}
 
 		public int GetAllianceScoreLimitCount()
 		{
-			return m_allianceScoreLimit.Length;
+			return ai_allianceScoreLimit.Length;
 		}
 
 		public int GetShieldHours(int destructionPercentage)
 		{
 			int shield = 0;
 
-			for (int i = 0; i < m_destructionToShield.Length; i++)
+			for (int i = 0; i < ai_destructionToShield.Length; i++)
 			{
-				if (m_destructionToShield[i] <= destructionPercentage)
+				if (ai_destructionToShield[i] <= destructionPercentage)
 				{
-					shield = m_shieldHours[i];
+					shield = ai_shieldHours[i];
 				}
 			}
 
@@ -2877,267 +2877,267 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The strength of the platform for the levels that all modules of its best defense have together.</summary>
 		public int GetSeasonalDefenseStrengthWeight(int totalModuleLevel)
 		{
-			return m_seasonalDefenseStrengthWeights[totalModuleLevel];
+			return ai_seasonalDefenseStrengthWeights[totalModuleLevel];
 		}
 
 		public int GetAttackShieldReduceHours(int idx)
 		{
-			if (idx >= m_attackShieldReduceHours.Length)
+			if (idx >= ai_attackShieldReduceHours.Length)
 			{
-				idx = m_attackShieldReduceHours.Length - 1;
+				idx = ai_attackShieldReduceHours.Length - 1;
 			}
 
-			return m_attackShieldReduceHours[idx];
+			return ai_attackShieldReduceHours[idx];
 		}
 
 		public bool BattlePassAutoProgressImpossibleTasks()
 		{
-			return m_battlePassAutoProgressImpossibleTasks;
+			return b_battlePassAutoProgressImpossibleTasks;
 		}
 
 		public int GetBattlePassRepurchaseRewardExtraPoints()
 		{
-			return m_battlePassRepurchaseRewardExtraPoints;
+			return i_battlePassRepurchaseRewardExtraPoints;
 		}
 
 		public int GetBattlePassRepurchaseRewardMaxDaysAfterLast()
 		{
-			return m_battlePassRepurchaseRewardMaxDaysAfterLast;
+			return i_battlePassRepurchaseRewardMaxDaysAfterLast;
 		}
 
 		public int GetBattlePassStartingBuilderSeasonBankSize()
 		{
-			return m_battlePassStartingBuilderSeasonBankSize;
+			return i_battlePassStartingBuilderSeasonBankSize;
 		}
 
 		public int GetBattlePassStartingSeasonBankSize()
 		{
-			return m_battlePassStartingSeasonBankSize;
+			return i_battlePassStartingSeasonBankSize;
 		}
 
 		public int GetBattlePassTierSkipCost()
 		{
-			return m_battlePassTierSkipCost;
+			return i_battlePassTierSkipCost;
 		}
 
 		public int GetClanGamesMaxTimeAfterEventForRewards()
 		{
-			return m_clanGamesMaxTimeAfterEventForRewards;
+			return i_clanGamesMaxTimeAfterEventForRewards;
 		}
 
 		public bool ClanGamesAutoExpireRewardsOnNewGames()
 		{
-			return m_clanGamesAutoExpireRewardsOnNewGames;
+			return b_clanGamesAutoExpireRewardsOnNewGames;
 		}
 
 		public bool ClanGamesAutoExpireRewardsOnTimeLimit()
 		{
-			return m_clanGamesAutoExpireRewardsOnTimeLimit;
+			return b_clanGamesAutoExpireRewardsOnTimeLimit;
 		}
 
 		public int GetClanGamesDelayAfterEndForScore()
 		{
-			return m_clanGamesDelayAfterEndForScore;
+			return i_clanGamesDelayAfterEndForScore;
 		}
 
 		public int GetClanGamesTimeBeforeEndLastTask()
 		{
-			return m_clanGamesTimeBeforeEndLastTask;
+			return i_clanGamesTimeBeforeEndLastTask;
 		}
 
 		public int GetClanGamesInitialTrashCooldown()
 		{
-			return m_clanGamesInitialTrashCooldown;
+			return i_clanGamesInitialTrashCooldown;
 		}
 
 		public int GetClanGamesTrashCooldownIncrement()
 		{
-			return m_clanGamesTrashCooldownIncrement;
+			return i_clanGamesTrashCooldownIncrement;
 		}
 
 		public int GetClanGamesMaxTrashCooldown()
 		{
-			return m_clanGamesMaxTrashCooldown;
+			return i_clanGamesMaxTrashCooldown;
 		}
 
 		public int GetClanGamesTrashCooldownSkipCostPercentage()
 		{
-			return m_clanGamesTrashCooldownSkipCostPercentage;
+			return i_clanGamesTrashCooldownSkipCostPercentage;
 		}
 
 		public int GetClanGamesMinTownHall()
 		{
-			return m_clanGamesMinTownHall;
+			return i_clanGamesMinTownHall;
 		}
 
 		public int GetProgressTrackEventTokenGoldConversionMultiplier()
 		{
-			return m_progressTrackEventTokenGoldConversionMultiplier;
+			return i_progressTrackEventTokenGoldConversionMultiplier;
 		}
 
 		public int GetProgressTrackEventEndNotificationPeriodHours()
 		{
-			return m_progressTrackEventEndNotificationPeriodHours;
+			return i_progressTrackEventEndNotificationPeriodHours;
 		}
 
 		public int GetBattlePassMinTownHall()
 		{
-			return m_battlePassMinTownHall;
+			return i_battlePassMinTownHall;
 		}
 
 		public int GetBattlePassResourceRewardAltGems()
 		{
-			return m_battlePassResourceRewardAltGems;
+			return i_battlePassResourceRewardAltGems;
 		}
 
 		public int GetBattlePassStartBonusMinDaysLeft()
 		{
-			return m_battlePassStartBonusMinDaysLeft;
+			return i_battlePassStartBonusMinDaysLeft;
 		}
 
 		public int GetBattlePassStartBonusMaxDaysLeft()
 		{
-			return m_battlePassStartBonusMaxDaysLeft;
+			return i_battlePassStartBonusMaxDaysLeft;
 		}
 
 		public int GetBattlePassStartBonusMinPercentage()
 		{
-			return m_battlePassStartBonusMinPercentage;
+			return i_battlePassStartBonusMinPercentage;
 		}
 
 		public int GetBattlePassStartBonusMaxPercentage()
 		{
-			return m_battlePassStartBonusMaxPercentage;
+			return i_battlePassStartBonusMaxPercentage;
 		}
 
 		public int GetMinAbsenceTriggerReengagementSeconds()
 		{
-			return m_minAbsenceTriggerReengagementSeconds;
+			return i_minAbsenceTriggerReengagementSeconds;
 		}
 
 		public int GetMaxAbsenceReengagementScalingSeconds()
 		{
-			return m_maxAbsenceReengagementScalingSeconds;
+			return i_maxAbsenceReengagementScalingSeconds;
 		}
 
 		public int GetMinTimeTriggerReengagementSeconds()
 		{
-			return m_minTimeTriggerReengagementSeconds;
+			return i_minTimeTriggerReengagementSeconds;
 		}
 
 		public int GetMinReengagementScaling()
 		{
-			return m_minReengagementScaling;
+			return i_minReengagementScaling;
 		}
 
 		public int GetMinReengagementTownHall()
 		{
-			return m_minReengagementTownHall;
+			return i_minReengagementTownHall;
 		}
 
 		public int GetReengagementTrainingBoostSeconds()
 		{
-			return m_reengagementTrainingBoostSeconds;
+			return i_reengagementTrainingBoostSeconds;
 		}
 
 		public int GetReengagementStarBonusBoostSeconds()
 		{
-			return m_reengagementStarBonusBoostSeconds;
+			return i_reengagementStarBonusBoostSeconds;
 		}
 
 		public int GetReengagementVillageGuardSeconds()
 		{
-			return m_reengagementVillageGuardSeconds;
+			return i_reengagementVillageGuardSeconds;
 		}
 
 		public int GetReengagementTrophyDecayPercentage()
 		{
-			return m_reengagementTrophyDecayPercentage;
+			return i_reengagementTrophyDecayPercentage;
 		}
 
 		public int GetReengagementPvpVeryEasyAttackCount()
 		{
-			return m_reengagementPvpVeryEasyAttackCount;
+			return i_reengagementPvpVeryEasyAttackCount;
 		}
 
 		public int GetReengagementPvpEasyAttackCount()
 		{
-			return m_reengagementPvpEasyAttackCount;
+			return i_reengagementPvpEasyAttackCount;
 		}
 
 		public int GetReengagementReinforcementCountdown()
 		{
-			return m_reengagementReinforcementCountdown;
+			return i_reengagementReinforcementCountdown;
 		}
 
 		public int GetReengagementReinforcementMaxHousingFilled()
 		{
-			return m_reengagementReinforcementMaxHousingFilled;
+			return i_reengagementReinforcementMaxHousingFilled;
 		}
 
 		public int GetAutoReturnMainVillageSeconds()
 		{
-			return m_autoReturnMainVillageSeconds;
+			return i_autoReturnMainVillageSeconds;
 		}
 
 		public bool UseReengagementEvent()
 		{
-			return m_useReengagementEvent;
+			return b_useReengagementEvent;
 		}
 
 		public bool UseFallbackReengagement()
 		{
-			return m_useFallbackReengagement;
+			return b_useFallbackReengagement;
 		}
 
 		public bool RevokeAllowNegativeResources()
 		{
-			return m_revokeAllowNegativeResources;
+			return b_revokeAllowNegativeResources;
 		}
 
 		public bool RevokeAllowNegativeBoosters()
 		{
-			return m_revokeAllowNegativeBoosters;
+			return b_revokeAllowNegativeBoosters;
 		}
 
 		public bool EventRewardOverflowAllowed()
 		{
-			return m_eventRewardOverflowAllowed;
+			return b_eventRewardOverflowAllowed;
 		}
 
 		public int GetRecruitRecommenderOptInSeconds()
 		{
-			return m_recruitRecommenderOptInSeconds;
+			return i_recruitRecommenderOptInSeconds;
 		}
 
 		public int GetClanTagCount()
 		{
-			return m_clanTagCount;
+			return i_clanTagCount;
 		}
 
 		public bool IsChatTaggingEnabled()
 		{
-			return m_enableChatTagging;
+			return b_enableChatTagging;
 		}
 
 		public bool IsSupportCreatorEnabled()
 		{
-			return m_supportCreatorEnabled;
+			return b_supportCreatorEnabled;
 		}
 
 		public int GetSupportCreatorValidSeconds()
 		{
-			return m_supportCreatorValidSeconds;
+			return i_supportCreatorValidSeconds;
 		}
 
 		public int GetTownHallUpgradeEasyAttackCount()
 		{
-			return m_townHallUpgradeEasyAttackCount;
+			return i_townHallUpgradeEasyAttackCount;
 		}
 
 		public int GetNameChangeCooldownSeconds()
 		{
-			return m_nameChangeCooldownSeconds;
+			return i_nameChangeCooldownSeconds;
 		}
 
 		/// <param name="nameChangeState">-1 while the player has the name of a new account.</param>
@@ -3156,17 +3156,17 @@ namespace Supercell.Magic.Logic.Data
 				return -1;
 			}
 
-			return m_nameChangeGemCost.Length != 0 ? m_nameChangeGemCost[LogicMath.Min(nameChangeState, m_nameChangeGemCost.Length - 1)] : -1;
+			return ai_nameChangeGemCost.Length != 0 ? ai_nameChangeGemCost[LogicMath.Min(nameChangeState, ai_nameChangeGemCost.Length - 1)] : -1;
 		}
 
 		public int GetShoveledObstacleMaxCount()
 		{
-			return m_shoveledObstacleMaxCount;
+			return i_shoveledObstacleMaxCount;
 		}
 
 		public int GetMinBuildingsForValidLegendLayout()
 		{
-			return m_minBuildingsForValidLegendLayout;
+			return i_minBuildingsForValidLegendLayout;
 		}
 
 		public bool IsTemporaryResearcherAvailable(LogicLevel level)
@@ -3184,82 +3184,82 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsTraderEnabled()
 		{
-			return m_enableTrader;
+			return b_enableTrader;
 		}
 
 		public int GetMinTownHallLevelForTrader()
 		{
-			return m_minTownHallLevelForTrader;
+			return i_minTownHallLevelForTrader;
 		}
 
 		public int GetMinTownHallLevelForTraderGemOffers()
 		{
-			return m_minTownHallLevelForTraderGemOffers;
+			return i_minTownHallLevelForTraderGemOffers;
 		}
 
 		public bool IsWarToolsEnabled()
 		{
-			return m_useWarTools;
+			return b_useWarTools;
 		}
 
 		public bool CanElderEditWarToolsNotes()
 		{
-			return m_canElderEditWarToolsNotes;
+			return b_canElderEditWarToolsNotes;
 		}
 
 		public bool CanMemberEditWarToolsNotes()
 		{
-			return m_canMemberEditWarToolsNotes;
+			return b_canMemberEditWarToolsNotes;
 		}
 
 		public int GetAirWardenTargetedEffectOffset()
 		{
-			return m_airWardenTargetedEffectOffset;
+			return i_airWardenTargetedEffectOffset;
 		}
 
 		public int GetMaxSpawnDistance()
 		{
-			return m_maxSpawnDistance;
+			return i_maxSpawnDistance;
 		}
 
 		public int GetMaxSpawnDistanceCapital()
 		{
-			return m_maxSpawnDistanceCapital;
+			return i_maxSpawnDistanceCapital;
 		}
 
 		public int GetTornadoSiegeForceTier()
 		{
-			return m_tornadoSiegeForceTier;
+			return i_tornadoSiegeForceTier;
 		}
 
 		public bool ApplyActiveSpellsForDeployedTroops()
 		{
-			return m_applyActiveSpellsForDeployedTroops;
+			return b_applyActiveSpellsForDeployedTroops;
 		}
 
 		public int GetReviveMaxHitpoints()
 		{
-			return m_reviveMaxHitpoints;
+			return i_reviveMaxHitpoints;
 		}
 
 		public int GetPetSpawnDelay()
 		{
-			return m_petSpawnDelay;
+			return i_petSpawnDelay;
 		}
 
 		public bool BoosterMaxOutHeroes()
 		{
-			return m_boosterMaxOutHeroes;
+			return b_boosterMaxOutHeroes;
 		}
 
 		public bool SiegeMachineUseDoubleTapDeployFix()
 		{
-			return m_siegeMachineUseDoubleTapDeployFix;
+			return b_siegeMachineUseDoubleTapDeployFix;
 		}
 
 		public bool UseDeployStep3StarsWarningPopup()
 		{
-			return m_useDeployStep3StarsWarningPopup;
+			return b_useDeployStep3StarsWarningPopup;
 		}
 	}
 }

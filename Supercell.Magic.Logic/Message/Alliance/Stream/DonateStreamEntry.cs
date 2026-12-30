@@ -11,19 +11,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class DonateStreamEntry : StreamEntry
 	{
-		private int m_castleLevel;
-		private int m_castleTotalCapacity;
-		private int m_castleTotalSpellCapacity;
-		private int m_castleUsedCapacity;
-		private int m_castleUsedSpellCapacity;
-		private int m_castleTotalSiegeMachineCapacity;
-		private int m_castleUsedSiegeMachineCapacity;
+		private int i_castleLevel;
+		private int i_castleTotalCapacity;
+		private int i_castleTotalSpellCapacity;
+		private int i_castleUsedCapacity;
+		private int i_castleUsedSpellCapacity;
+		private int i_castleTotalSiegeMachineCapacity;
+		private int i_castleUsedSiegeMachineCapacity;
 		private LogicArrayList<DonationContainer> m_donationContainerList;
-		private string m_message;
+		private string s_message;
 		private LogicArrayList<LogicUnitSlot> m_allianceUnits;
-		private bool m_requiredUnitsMaxLevel;
+		private bool b_requiredUnitsMaxLevel;
 		private LogicArrayList<LogicDataSlot> m_requiredAllianceUnits;
-		private int m_donationPendingRequestCount;
+		private int i_donationPendingRequestCount;
 
 		public DonateStreamEntry()
 		{
@@ -34,13 +34,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Decode(stream);
 
-			m_castleLevel = stream.ReadInt();
-			m_castleTotalCapacity = stream.ReadInt();
-			m_castleTotalSpellCapacity = stream.ReadInt();
-			m_castleUsedCapacity = stream.ReadInt();
-			m_castleUsedSpellCapacity = stream.ReadInt();
-			m_castleTotalSiegeMachineCapacity = stream.ReadInt();
-			m_castleUsedSiegeMachineCapacity = stream.ReadInt();
+			i_castleLevel = stream.ReadInt();
+			i_castleTotalCapacity = stream.ReadInt();
+			i_castleTotalSpellCapacity = stream.ReadInt();
+			i_castleUsedCapacity = stream.ReadInt();
+			i_castleUsedSpellCapacity = stream.ReadInt();
+			i_castleTotalSiegeMachineCapacity = stream.ReadInt();
+			i_castleUsedSiegeMachineCapacity = stream.ReadInt();
 
 			m_donationContainerList.Clear();
 
@@ -53,7 +53,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			if (stream.ReadBoolean())
 			{
-				m_message = stream.ReadString(900000);
+				s_message = stream.ReadString(900000);
 			}
 
 			int allianceUnitCount = stream.ReadInt();
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				}
 			}
 
-			m_requiredUnitsMaxLevel = stream.ReadBoolean();
+			b_requiredUnitsMaxLevel = stream.ReadBoolean();
 
 			int requiredAllianceUnitCount = stream.ReadInt();
 
@@ -91,13 +91,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_castleLevel);
-			encoder.WriteInt(m_castleTotalCapacity);
-			encoder.WriteInt(m_castleTotalSpellCapacity);
-			encoder.WriteInt(m_castleUsedCapacity);
-			encoder.WriteInt(m_castleUsedSpellCapacity);
-			encoder.WriteInt(m_castleTotalSiegeMachineCapacity);
-			encoder.WriteInt(m_castleUsedSiegeMachineCapacity);
+			encoder.WriteInt(i_castleLevel);
+			encoder.WriteInt(i_castleTotalCapacity);
+			encoder.WriteInt(i_castleTotalSpellCapacity);
+			encoder.WriteInt(i_castleUsedCapacity);
+			encoder.WriteInt(i_castleUsedSpellCapacity);
+			encoder.WriteInt(i_castleTotalSiegeMachineCapacity);
+			encoder.WriteInt(i_castleUsedSiegeMachineCapacity);
 
 			encoder.WriteInt(m_donationContainerList.Size());
 
@@ -106,10 +106,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				m_donationContainerList[i].Encode(encoder);
 			}
 
-			if (m_message != null)
+			if (s_message != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteString(m_message);
+				encoder.WriteString(s_message);
 			}
 			else
 			{
@@ -130,7 +130,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				encoder.WriteInt(-1);
 			}
 
-			encoder.WriteBoolean(m_requiredUnitsMaxLevel);
+			encoder.WriteBoolean(b_requiredUnitsMaxLevel);
 
 			if (m_requiredAllianceUnits != null)
 			{
@@ -151,34 +151,34 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_castleLevel = 0;
-			m_castleTotalCapacity = 0;
-			m_castleTotalSpellCapacity = 0;
-			m_castleUsedCapacity = 0;
-			m_castleUsedSpellCapacity = 0;
-			m_castleTotalSiegeMachineCapacity = 0;
-			m_castleUsedSiegeMachineCapacity = 0;
+			i_castleLevel = 0;
+			i_castleTotalCapacity = 0;
+			i_castleTotalSpellCapacity = 0;
+			i_castleUsedCapacity = 0;
+			i_castleUsedSpellCapacity = 0;
+			i_castleTotalSiegeMachineCapacity = 0;
+			i_castleUsedSiegeMachineCapacity = 0;
 			m_donationContainerList = new LogicArrayList<DonationContainer>();
-			m_message = null;
+			s_message = null;
 			m_allianceUnits = null;
-			m_requiredUnitsMaxLevel = false;
+			b_requiredUnitsMaxLevel = false;
 			m_requiredAllianceUnits = null;
-			m_donationPendingRequestCount = 0;
+			i_donationPendingRequestCount = 0;
 		}
 
 		public int GetCastleLevel()
 		{
-			return m_castleLevel;
+			return i_castleLevel;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public void SetAllianceUnits(LogicArrayList<LogicUnitSlot> value)
@@ -188,17 +188,17 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public bool GetRequiredUnitsMaxLevel()
 		{
-			return m_requiredUnitsMaxLevel;
+			return b_requiredUnitsMaxLevel;
 		}
 
 		public int GetDonationPendingRequestCount()
 		{
-			return m_donationPendingRequestCount;
+			return i_donationPendingRequestCount;
 		}
 
 		public void SetDonationPendingRequestCount(int value)
 		{
-			m_donationPendingRequestCount = value;
+			i_donationPendingRequestCount = value;
 		}
 
 		public override bool IsReactable()
@@ -215,19 +215,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		public void SetCastleLevel(int castleLevel, int castleUsedCapacity, int castleTotalCapacity, int castleUsedSpellCapacity, int castleTotalSpellCapacity,
 								   int castleUsedSiegeMachineCapacity, int castleTotalSiegeMachineCapacity)
 		{
-			m_castleLevel = castleLevel;
-			m_castleUsedCapacity = castleUsedCapacity;
-			m_castleTotalCapacity = castleTotalCapacity;
-			m_castleUsedSpellCapacity = castleUsedSpellCapacity;
-			m_castleTotalSpellCapacity = castleTotalSpellCapacity;
-			m_castleUsedSiegeMachineCapacity = castleUsedSiegeMachineCapacity;
-			m_castleTotalSiegeMachineCapacity = castleTotalSiegeMachineCapacity;
+			i_castleLevel = castleLevel;
+			i_castleUsedCapacity = castleUsedCapacity;
+			i_castleTotalCapacity = castleTotalCapacity;
+			i_castleUsedSpellCapacity = castleUsedSpellCapacity;
+			i_castleTotalSpellCapacity = castleTotalSpellCapacity;
+			i_castleUsedSiegeMachineCapacity = castleUsedSiegeMachineCapacity;
+			i_castleTotalSiegeMachineCapacity = castleTotalSiegeMachineCapacity;
 		}
 
 		public void SetRequiredAllianceUnits(LogicArrayList<LogicDataSlot> requiredAllianceUnits, bool maxLevel)
 		{
 			m_requiredAllianceUnits = requiredAllianceUnits;
-			m_requiredUnitsMaxLevel = maxLevel;
+			b_requiredUnitsMaxLevel = maxLevel;
 		}
 
 		public int GetCastleTotalCapacity(int combatItemType)
@@ -235,11 +235,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			switch (combatItemType)
 			{
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER:
-					return m_castleTotalCapacity;
+					return i_castleTotalCapacity;
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE:
-					return m_castleTotalSiegeMachineCapacity;
+					return i_castleTotalSiegeMachineCapacity;
 				default:
-					return m_castleTotalSpellCapacity;
+					return i_castleTotalSpellCapacity;
 			}
 		}
 
@@ -250,13 +250,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			switch (combatItemType)
 			{
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER:
-					usedCapacity = m_castleUsedCapacity;
+					usedCapacity = i_castleUsedCapacity;
 					break;
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE:
-					usedCapacity = m_castleUsedSiegeMachineCapacity;
+					usedCapacity = i_castleUsedSiegeMachineCapacity;
 					break;
 				default:
-					usedCapacity = m_castleUsedSpellCapacity;
+					usedCapacity = i_castleUsedSpellCapacity;
 					break;
 			}
 
@@ -265,9 +265,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public bool IsCastleFull()
 		{
-			return GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= m_castleTotalCapacity &&
-				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) >= m_castleTotalSpellCapacity &&
-				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) >= m_castleTotalSiegeMachineCapacity;
+			return GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER) >= i_castleTotalCapacity &&
+				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL) >= i_castleTotalSpellCapacity &&
+				   GetCastleUsedCapacity(LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE) >= i_castleTotalSiegeMachineCapacity;
 		}
 
 		public int GetTotalDonateCount(LogicLong avatarId, int combatItemType)
@@ -324,7 +324,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				return 4;
 			}
 
-			if (data.DisallowDonation(0, m_castleLevel))
+			if (data.DisallowDonation(0, i_castleLevel))
 			{
 				return 5;
 			}
@@ -361,16 +361,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			for (int i = 0; i < items.Size(); i++)
 			{
-				if (LogicDonationHelper.IsMatchingDonation(items[i].GetGlobalID(), data, upgLevel, m_requiredUnitsMaxLevel, allianceLevel, m_castleLevel) &&
+				if (LogicDonationHelper.IsMatchingDonation(items[i].GetGlobalID(), data, upgLevel, b_requiredUnitsMaxLevel, allianceLevel, i_castleLevel) &&
 					data.GetHousingSpace() * counts[i] >= data.GetHousingSpace() +
-					LogicDonationHelper.GetTotalDonationCapacity(m_donationContainerList, data, m_requiredUnitsMaxLevel, m_castleLevel))
+					LogicDonationHelper.GetTotalDonationCapacity(m_donationContainerList, data, b_requiredUnitsMaxLevel, i_castleLevel))
 				{
 					return true;
 				}
 			}
 
 			int restrictedCapacityUsed = LogicDonationHelper.GetRestrictedUnitDonationCapacityUsed(m_donationContainerList, items, counts,
-																								   m_requiredUnitsMaxLevel, m_castleLevel);
+																								   b_requiredUnitsMaxLevel, i_castleLevel);
 			int freeCapacity = LogicMath.Max(GetCastleTotalCapacity(combatItemType) - housingSpaceLimit, 0) -
 							   LogicMath.Max(GetCastleUsedCapacity(combatItemType) - restrictedCapacityUsed, 0);
 
@@ -400,10 +400,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				for (int j = 0; j < combatItems.Size(); j++)
 				{
-					if (LogicDonationHelper.IsMatchingDonation(combatItems[j].GetGlobalID(), items[i], combatItems[j].GetUpgradeLevelCount() - 1, m_requiredUnitsMaxLevel,
-															   allianceLevel, m_castleLevel) &&
+					if (LogicDonationHelper.IsMatchingDonation(combatItems[j].GetGlobalID(), items[i], combatItems[j].GetUpgradeLevelCount() - 1, b_requiredUnitsMaxLevel,
+															   allianceLevel, i_castleLevel) &&
 						items[i].GetHousingSpace() * counts[i] >= items[i].GetHousingSpace() +
-						LogicDonationHelper.GetTotalDonationCapacity(m_donationContainerList, items[i], m_requiredUnitsMaxLevel, m_castleLevel))
+						LogicDonationHelper.GetTotalDonationCapacity(m_donationContainerList, items[i], b_requiredUnitsMaxLevel, i_castleLevel))
 					{
 						return true;
 					}
@@ -411,7 +411,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 
 			int restrictedCapacityUsed = LogicDonationHelper.GetRestrictedUnitDonationCapacityUsed(m_donationContainerList, items, counts,
-																								   m_requiredUnitsMaxLevel, m_castleLevel);
+																								   b_requiredUnitsMaxLevel, i_castleLevel);
 			int freeCapacity = LogicMath.Max(GetCastleTotalCapacity(combatItemType) - housingSpaceLimit, 0) -
 							   LogicMath.Max(GetCastleUsedCapacity(combatItemType) - restrictedCapacityUsed, 0);
 
@@ -480,9 +480,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				{
 					int count = m_requiredAllianceUnits[i].GetCount();
 
-					if (m_requiredUnitsMaxLevel)
+					if (b_requiredUnitsMaxLevel)
 					{
-						int maxDonationLevel = data.GetMaxDonationLevel(m_castleLevel);
+						int maxDonationLevel = data.GetMaxDonationLevel(i_castleLevel);
 						return maxDonationLevel <= upgLevel && GetDonateCountAllMinLevel(data, maxDonationLevel) < count;
 					}
 
@@ -499,8 +499,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				LogicCombatItemData data = (LogicCombatItemData)m_requiredAllianceUnits[i].GetData();
 
-				int donateCount = m_requiredUnitsMaxLevel
-					? GetDonateCountAllMinLevel(data, data.GetMaxDonationLevel(m_castleLevel))
+				int donateCount = b_requiredUnitsMaxLevel
+					? GetDonateCountAllMinLevel(data, data.GetMaxDonationLevel(i_castleLevel))
 					: GetDonateCountAllAnyLevel(data);
 
 				if (donateCount < m_requiredAllianceUnits[i].GetCount())
@@ -536,19 +536,19 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			base.Load(baseObject);
 
-			m_castleLevel = LogicJSONHelper.GetInt(jsonObject, "castle_level");
-			m_castleUsedCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_used");
-			m_castleUsedSpellCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_sp_used");
-			m_castleUsedSiegeMachineCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_siege_used", 0, false);
-			m_castleTotalCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_total");
-			m_castleTotalSpellCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_sp_total");
-			m_castleTotalSiegeMachineCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_siege_total", 0, false);
+			i_castleLevel = LogicJSONHelper.GetInt(jsonObject, "castle_level");
+			i_castleUsedCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_used");
+			i_castleUsedSpellCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_sp_used");
+			i_castleUsedSiegeMachineCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_siege_used", 0, false);
+			i_castleTotalCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_total");
+			i_castleTotalSpellCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_sp_total");
+			i_castleTotalSiegeMachineCapacity = LogicJSONHelper.GetInt(jsonObject, "castle_siege_total", 0, false);
 
 			LogicJSONString messageObject = jsonObject.GetJSONString("message");
 
 			if (messageObject != null)
 			{
-				m_message = messageObject.GetStringValue();
+				s_message = messageObject.GetStringValue();
 			}
 
 			LogicJSONArray donationArray = jsonObject.GetJSONArray("donators");
@@ -585,7 +585,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				LogicDataSlot.ReadFromJSON(requiredUnitArray, m_requiredAllianceUnits);
 			}
 
-			m_requiredUnitsMaxLevel = LogicJSONHelper.GetBool(jsonObject, "required_units_max_level");
+			b_requiredUnitsMaxLevel = LogicJSONHelper.GetBool(jsonObject, "required_units_max_level");
 		}
 
 		public override void Save(LogicJSONObject jsonObject)
@@ -595,17 +595,17 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("castle_level", new LogicJSONNumber(m_castleLevel));
-			jsonObject.Put("castle_used", new LogicJSONNumber(m_castleUsedCapacity));
-			jsonObject.Put("castle_sp_used", new LogicJSONNumber(m_castleUsedSpellCapacity));
-			jsonObject.Put("castle_siege_used", new LogicJSONNumber(m_castleUsedSiegeMachineCapacity));
-			jsonObject.Put("castle_total", new LogicJSONNumber(m_castleTotalCapacity));
-			jsonObject.Put("castle_sp_total", new LogicJSONNumber(m_castleTotalSpellCapacity));
-			jsonObject.Put("castle_siege_total", new LogicJSONNumber(m_castleTotalSiegeMachineCapacity));
+			jsonObject.Put("castle_level", new LogicJSONNumber(i_castleLevel));
+			jsonObject.Put("castle_used", new LogicJSONNumber(i_castleUsedCapacity));
+			jsonObject.Put("castle_sp_used", new LogicJSONNumber(i_castleUsedSpellCapacity));
+			jsonObject.Put("castle_siege_used", new LogicJSONNumber(i_castleUsedSiegeMachineCapacity));
+			jsonObject.Put("castle_total", new LogicJSONNumber(i_castleTotalCapacity));
+			jsonObject.Put("castle_sp_total", new LogicJSONNumber(i_castleTotalSpellCapacity));
+			jsonObject.Put("castle_siege_total", new LogicJSONNumber(i_castleTotalSiegeMachineCapacity));
 
-			if (m_message != null)
+			if (s_message != null)
 			{
-				jsonObject.Put("message", new LogicJSONString(m_message));
+				jsonObject.Put("message", new LogicJSONString(s_message));
 			}
 
 			LogicJSONArray donationArray = new LogicJSONArray();
@@ -636,7 +636,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				jsonObject.Put("required_units", LogicDataSlot.WriteToJSON(m_requiredAllianceUnits, false));
 			}
 
-			jsonObject.Put("required_units_max_level", new LogicJSONBoolean(m_requiredUnitsMaxLevel));
+			jsonObject.Put("required_units_max_level", new LogicJSONBoolean(b_requiredUnitsMaxLevel));
 		}
 	}
 }

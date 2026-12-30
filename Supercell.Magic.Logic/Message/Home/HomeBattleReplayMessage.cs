@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 13677;
 
-		private int m_replayShardId;
+		private int i_replayShardId;
 		private LogicLong m_replayId;
 
 		public HomeBattleReplayMessage() : this(0)
@@ -17,14 +17,14 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public HomeBattleReplayMessage(short messageVersion) : base(messageVersion)
 		{
-			m_replayShardId = -1;
+			i_replayShardId = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
 
-			m_replayShardId = m_stream.ReadInt();
+			i_replayShardId = m_stream.ReadInt();
 			m_replayId = m_stream.ReadLong();
 		}
 
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_replayShardId);
+			m_stream.WriteInt(i_replayShardId);
 			m_stream.WriteLong(m_replayId);
 		}
 
@@ -50,18 +50,18 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_replayShardId = -1;
+			i_replayShardId = -1;
 			m_replayId = null;
 		}
 
 		public int GetReplayShardId()
 		{
-			return m_replayShardId;
+			return i_replayShardId;
 		}
 
 		public void SetReplayShardId(int value)
 		{
-			m_replayShardId = value;
+			i_replayShardId = value;
 		}
 
 		public LogicLong GetReplayId()

@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleClanCastleSleepCommand : LogicCommand
 	{
-		private bool m_sleep;
-		private int m_gameObjectId;
+		private bool b_sleep;
+		private int i_gameObjectId;
 
 		public LogicToggleClanCastleSleepCommand()
 		{
@@ -18,15 +18,15 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_sleep = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
+			b_sleep = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_sleep);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteBoolean(b_sleep);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			bunkerComponent.SetMode(m_sleep ? 1 : 0);
+			bunkerComponent.SetMode(b_sleep ? 1 : 0);
 			return 0;
 		}
 	}

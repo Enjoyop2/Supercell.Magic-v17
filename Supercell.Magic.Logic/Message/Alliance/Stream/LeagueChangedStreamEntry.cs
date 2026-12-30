@@ -4,35 +4,35 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class LeagueChangedStreamEntry : StreamEntry
 	{
-		private int m_value100;
-		private int m_value96;
-		private int m_value104;
+		private int i_value100;
+		private int i_value96;
+		private int i_value104;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value100 = stream.ReadInt();
-			m_value96 = stream.ReadInt();
-			m_value104 = stream.ReadInt();
+			i_value100 = stream.ReadInt();
+			i_value96 = stream.ReadInt();
+			i_value104 = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_value100);
-			encoder.WriteInt(m_value96);
-			encoder.WriteInt(m_value104);
+			encoder.WriteInt(i_value100);
+			encoder.WriteInt(i_value96);
+			encoder.WriteInt(i_value104);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_value100 = 0;
-			m_value96 = 0;
-			m_value104 = 0;
+			i_value100 = 0;
+			i_value96 = 0;
+			i_value104 = 0;
 		}
 
 		public override bool IsReactable()

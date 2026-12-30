@@ -12,7 +12,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int MAX_SLOTS = 200;
 
-		private int m_presetId;
+		private int i_presetId;
 		private readonly LogicArrayList<LogicDataSlot> m_slots;
 
 		public LogicSaveUnitPresetCommand()
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_presetId = stream.ReadInt();
+			i_presetId = stream.ReadInt();
 
 			for (int i = 0, size = LogicMath.Min(stream.ReadInt(), LogicSaveUnitPresetCommand.MAX_SLOTS); i < size; i++)
 			{
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_presetId);
+			encoder.WriteInt(i_presetId);
 			encoder.WriteInt(m_slots.Size());
 
 			for (int i = 0; i < m_slots.Size(); i++)
@@ -73,7 +73,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_presetId < 0 || m_presetId >= LogicLevel.ARMY_PRESET_COUNT)
+			if (i_presetId < 0 || i_presetId >= LogicLevel.ARMY_PRESET_COUNT)
 			{
 				return -2;
 			}
@@ -82,7 +82,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (result == 0)
 			{
-				level.SetArmyPreset(m_presetId, m_slots);
+				level.SetArmyPreset(i_presetId, m_slots);
 			}
 
 			return result;

@@ -15,10 +15,10 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private LogicCombatItemData m_unitData;
 
-		private int m_unitType;
-		private int m_trainCount;
-		private int m_gameObjectId;
-		private int m_slotId;
+		private int i_unitType;
+		private int i_trainCount;
+		private int i_gameObjectId;
+		private int i_slotId;
 
 		public LogicTrainUnitCommand()
 		{
@@ -27,16 +27,16 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
-			m_unitType = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
+			i_unitType = stream.ReadInt();
 			// v17.360.13 LogicTrainUnitCommand::decode (0x10093ece0): unitType 0 or 3 -> CHARACTER, else SPELL
-			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, (m_unitType == 0 || m_unitType == 3) ? LogicDataType.CHARACTER : LogicDataType.SPELL);
-			m_trainCount = stream.ReadInt();
-			m_slotId = stream.ReadInt();
+			m_unitData = (LogicCombatItemData)ByteStreamHelper.ReadDataReference(stream, (i_unitType == 0 || i_unitType == 3) ? LogicDataType.CHARACTER : LogicDataType.SPELL);
+			i_trainCount = stream.ReadInt();
+			i_slotId = stream.ReadInt();
 
 			if (!LogicDataTables.GetGlobals().UseDragInTraining())
 			{
-				m_slotId = -1;
+				i_slotId = -1;
 			}
 
 			base.Decode(stream);
@@ -44,11 +44,11 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
-			encoder.WriteInt(m_unitType);
+			encoder.WriteInt(i_gameObjectId);
+			encoder.WriteInt(i_unitType);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteInt(m_trainCount);
-			encoder.WriteInt(m_slotId);
+			encoder.WriteInt(i_trainCount);
+			encoder.WriteInt(i_slotId);
 
 			base.Encode(encoder);
 		}
@@ -62,10 +62,10 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_gameObjectId = 0;
-			m_unitType = 0;
-			m_slotId = 0;
-			m_trainCount = 0;
+			i_gameObjectId = 0;
+			i_unitType = 0;
+			i_slotId = 0;
+			i_trainCount = 0;
 			m_unitData = null;
 		}
 
@@ -77,7 +77,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_trainCount < 1 || m_trainCount > 100)
+			if (i_trainCount < 1 || i_trainCount > 100)
 			{
 				return -20;
 			}
@@ -96,14 +96,14 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			// Not in Game.i64: a slot the queue does not have leaves a gap in it, which crashes the server.
-			if (m_slotId < -1 || m_slotId > production.GetSlotCount())
+			if (i_slotId < -1 || i_slotId > production.GetSlotCount())
 			{
 				return -41;
 			}
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			for (int i = 0; i < m_trainCount && production.CanAddUnitToQueue(m_unitData, false); i++)
+			for (int i = 0; i < i_trainCount && production.CanAddUnitToQueue(m_unitData, false); i++)
 			{
 				if (playerAvatar.GetFreeUnitCount(m_unitData) > 0)
 				{
@@ -112,7 +112,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				// The queue gets shorter when the added unit joins two slots of the same troop.
 				int slotCount = production.GetSlotCount();
-				production.AddUnitToQueue(m_unitData, m_slotId == -1 ? slotCount : LogicMath.Min(m_slotId, slotCount), false);
+				production.AddUnitToQueue(m_unitData, i_slotId == -1 ? slotCount : LogicMath.Min(i_slotId, slotCount), false);
 			}
 
 			return 0;

@@ -16,7 +16,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		private readonly LogicArrayList<int> m_yPositions;
 		private readonly LogicArrayList<int> m_stages;
 
-		private int m_layoutId;
+		private int i_layoutId;
 
 		public LogicMoveMultipleBuildingsEditModeCommand()
 		{
@@ -28,7 +28,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_layoutId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 
 			for (int i = LogicMath.Min(stream.ReadVInt(), LogicDataTables.GetMaxMovableObjectCount()); i > 0; i--)
 			{
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			int count = LogicMath.Min(m_gameObjectIds.Size(), LogicDataTables.GetMaxMovableObjectCount());
 
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteVInt(i_layoutId);
 			encoder.WriteVInt(count);
 
 			for (int i = 0; i < count; i++)
@@ -77,12 +77,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicMoveMultipleBuildingsEditModeCommand::execute (0x10089346C)
-			if (m_layoutId < 0 || m_layoutId >= LogicLevel.LAYOUT_COUNT)
+			if (i_layoutId < 0 || i_layoutId >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -10;
 			}
 
-			switch (m_layoutId)
+			switch (i_layoutId)
 			{
 				case 6:
 					return -5;
@@ -119,7 +119,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 						break;
 					case LogicGameObjectType.HERO_FLAG:
-						((LogicHeroFlag)gameObjects[i]).SetInitialHero(true, m_layoutId);
+						((LogicHeroFlag)gameObjects[i]).SetInitialHero(true, i_layoutId);
 						break;
 					default:
 						return -1;
@@ -147,7 +147,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				int x = m_xPositions[i];
 				int y = m_yPositions[i];
 
-				LogicVector2 position = gameObjects[i].GetPositionLayout(m_layoutId, true);
+				LogicVector2 position = gameObjects[i].GetPositionLayout(i_layoutId, true);
 
 				if (gameObjects[i] is LogicBuilding building && building.IsLocked() &&
 					position.m_x != -1 && position.m_y != -1 && position.m_x != x && position.m_y != y)
@@ -155,7 +155,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					continue;
 				}
 
-				gameObjects[i].SetPositionLayoutXY(x, y, m_stages[i], m_layoutId, true);
+				gameObjects[i].SetPositionLayoutXY(x, y, m_stages[i], i_layoutId, true);
 				wallsMoved |= gameObjects[i].IsWall() || gameObjects[i] is LogicDeco deco && deco.GetDecoData().IsPassable();
 			}
 
@@ -167,9 +167,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				{
 					LogicBuilding building = (LogicBuilding)buildings[i];
 
-					if (building.IsWall() && building.IsGate(m_layoutId, true) && !LogicToggleWallGateCommand.IsGateValid(building, m_layoutId, true))
+					if (building.IsWall() && building.IsGate(i_layoutId, true) && !LogicToggleWallGateCommand.IsGateValid(building, i_layoutId, true))
 					{
-						building.SetGate(m_layoutId, true, false);
+						building.SetGate(i_layoutId, true, false);
 					}
 				}
 			}

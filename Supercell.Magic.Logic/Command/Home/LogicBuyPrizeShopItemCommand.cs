@@ -12,20 +12,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int SOURCE_PRIZE_SHOP = 5;
 
-		private int m_itemIndex;
+		private int i_itemIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_itemIndex = stream.ReadVInt();
+			i_itemIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_itemIndex);
+			encoder.WriteVInt(i_itemIndex);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicBuyPrizeShopItemCommand::execute (0x100833340)
-			if (m_itemIndex < 0)
+			if (i_itemIndex < 0)
 			{
 				return -100;
 			}
@@ -48,12 +48,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_itemIndex >= items.Size())
+			if (i_itemIndex >= items.Size())
 			{
 				return -2;
 			}
 
-			LogicPrizeShopItem item = items[m_itemIndex];
+			LogicPrizeShopItem item = items[i_itemIndex];
 			LogicDeliverable deliverable = item.GetDeliverable();
 
 			if (deliverable == null)

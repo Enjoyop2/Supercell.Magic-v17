@@ -8,23 +8,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Lets clans find and invite the player.</summary>
 	public sealed class LogicSetPlayerAvailableForRecruitingCommand : LogicCommand
 	{
-		private bool m_available;
-		private bool m_recommended;
+		private bool b_available;
+		private bool b_recommended;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_available = stream.ReadBoolean();
-			m_recommended = stream.ReadBoolean();
+			b_available = stream.ReadBoolean();
+			b_recommended = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_available);
-			encoder.WriteBoolean(m_recommended);
+			encoder.WriteBoolean(b_available);
+			encoder.WriteBoolean(b_recommended);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -42,23 +42,23 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!m_available && m_recommended)
+			if (!b_available && b_recommended)
 			{
 				return -2;
 			}
 
-			if (m_available != playerAvatar.GetAvailableForRecruitment())
+			if (b_available != playerAvatar.GetAvailableForRecruitment())
 			{
 				playerAvatar.SetRejectedClanInviteCount(0);
-				playerAvatar.SetAvailableForRecruitment(m_available);
+				playerAvatar.SetAvailableForRecruitment(b_available);
 				playerAvatar.GetChangeListener().Slot1000();
 			}
 
-			int endTime = m_recommended ? level.GetGameMode().GetCurrentTime() + LogicDataTables.GetGlobals().GetRecruitRecommenderOptInSeconds() : 0;
+			int endTime = b_recommended ? level.GetGameMode().GetCurrentTime() + LogicDataTables.GetGlobals().GetRecruitRecommenderOptInSeconds() : 0;
 
 			playerAvatar.SetAvailableInRecruitRecommenderEndTime(endTime);
 			playerAvatar.GetChangeListener().Slot1056(endTime);
-			level.GetGameListener()?.AvailableForRecruitChanged(m_available);
+			level.GetGameListener()?.AvailableForRecruitChanged(b_available);
 			return 0;
 		}
 	}

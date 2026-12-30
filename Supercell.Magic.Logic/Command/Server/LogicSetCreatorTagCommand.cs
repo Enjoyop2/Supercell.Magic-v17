@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The creator that the player supports.</summary>
 	public sealed class LogicSetCreatorTagCommand : LogicServerCommand
 	{
-		private string m_creatorTag;
+		private string s_creatorTag;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_creatorTag = stream.ReadStringReference(900000);
+			s_creatorTag = stream.ReadStringReference(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteStringReference(m_creatorTag);
+			encoder.WriteStringReference(s_creatorTag);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,8 +38,8 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			int expirationTime = LogicDataTables.GetGlobals().GetSupportCreatorValidSeconds() + level.GetGameMode().GetCurrentTime();
 
-			level.SetSupportedCreator(m_creatorTag, expirationTime);
-			level.GetGameListener()?.FinishSetCreatorTag(m_creatorTag, expirationTime);
+			level.SetSupportedCreator(s_creatorTag, expirationTime);
+			level.GetGameListener()?.FinishSetCreatorTag(s_creatorTag, expirationTime);
 			return 0;
 		}
 	}

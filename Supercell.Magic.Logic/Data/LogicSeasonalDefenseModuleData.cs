@@ -5,13 +5,13 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicSeasonalDefenseModuleData (seasonal_defense_modules): one part of an archetype with its upgrade levels.</summary>
 	public class LogicSeasonalDefenseModuleData : LogicData
 	{
-		private int m_levelCount;
+		private int i_levelCount;
 
 		private LogicResourceData m_buildResource;
 		private LogicSpecialAbilityData m_specialAbility;
 
-		private int[] m_buildTime;
-		private int[] m_buildCost;
+		private int[] ai_buildTime;
+		private int[] ai_buildCost;
 
 		public LogicSeasonalDefenseModuleData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -22,25 +22,25 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_levelCount = m_row.GetBiggestArraySize();
+			i_levelCount = m_row.GetBiggestArraySize();
 			m_buildResource = LogicDataTables.GetResourceByName(GetValue("BuildResource", 0), this);
 			m_specialAbility = LogicDataTables.GetSpecialAbilityByName(GetValue("SpecialAbility", 0), this);
-			m_buildTime = new int[m_levelCount];
-			m_buildCost = new int[m_levelCount];
+			ai_buildTime = new int[i_levelCount];
+			ai_buildCost = new int[i_levelCount];
 
-			for (int i = 0; i < m_levelCount; i++)
+			for (int i = 0; i < i_levelCount; i++)
 			{
-				m_buildTime[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
+				ai_buildTime[i] = 86400 * GetClampedIntegerValue("BuildTimeD", i) +
 									  3600 * GetClampedIntegerValue("BuildTimeH", i) +
 									  60 * GetClampedIntegerValue("BuildTimeM", i) +
 									  GetClampedIntegerValue("BuildTimeS", i);
-				m_buildCost[i] = GetClampedIntegerValue("BuildCost", i);
+				ai_buildCost[i] = GetClampedIntegerValue("BuildCost", i);
 			}
 		}
 
 		public int GetLevelCount()
 		{
-			return m_levelCount;
+			return i_levelCount;
 		}
 
 		public LogicResourceData GetBuildResource()
@@ -55,12 +55,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetBuildTime(int level)
 		{
-			return m_buildTime[level];
+			return ai_buildTime[level];
 		}
 
 		public int GetBuildCost(int level)
 		{
-			return m_buildCost[level];
+			return ai_buildCost[level];
 		}
 	}
 }

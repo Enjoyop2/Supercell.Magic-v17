@@ -15,7 +15,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		private int m_value164 = -1;
 		private LogicLong m_visitedAvatarId;
 		private LogicClientHome m_visitedClientHome;
-		private int m_visitType;
+		private int i_visitType;
 		private LogicClientAvatar m_visitorAvatar;
 		private LogicData m_value176;
 
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_visitedAvatarId = m_stream.ReadLong();
 			m_visitedClientHome = new LogicClientHome();
 			m_visitedClientHome.Decode(m_stream);
-			m_visitType = m_stream.ReadInt();
+			i_visitType = m_stream.ReadInt();
 			m_visitorAvatar = null;
 
 			if (m_stream.ReadBoolean())
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_stream.WriteInt(m_value164);
 			m_stream.WriteLong(m_visitedAvatarId);
 			m_visitedClientHome.Encode(m_stream);
-			m_stream.WriteInt(m_visitType);
+			m_stream.WriteInt(i_visitType);
 			m_stream.WriteBoolean(m_visitorAvatar != null);
 
 			if (m_visitorAvatar != null)
@@ -72,7 +72,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			m_value164 = -1;
 			m_visitedAvatarId = null;
 			m_visitedClientHome = null;
-			m_visitType = 0;
+			i_visitType = 0;
 			m_visitorAvatar = null;
 			m_value176 = null;
 		}
@@ -99,9 +99,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetVisitedClientHome(LogicClientHome value) => m_visitedClientHome = value;
 
-		public int GetVisitType() => m_visitType;
+		public int GetVisitType() => i_visitType;
 
-		public void SetVisitType(int value) => m_visitType = value;
+		public void SetVisitType(int value) => i_visitType = value;
 
 		public LogicClientAvatar RemoveVisitorAvatar()
 		{

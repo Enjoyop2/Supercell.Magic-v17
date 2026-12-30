@@ -6,26 +6,26 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicChangeAvatarNameCommand : LogicServerCommand
 	{
-		private string m_avatarName;
-		private string m_supercellIdValue;
+		private string s_avatarName;
+		private string s_supercellIdValue;
 
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_avatarName = null;
+			s_avatarName = null;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
-			m_avatarName = stream.ReadString(900000);
-			m_supercellIdValue = stream.ReadString(900000);
+			s_avatarName = stream.ReadString(900000);
+			s_supercellIdValue = stream.ReadString(900000);
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_avatarName);
-			encoder.WriteString(m_supercellIdValue);
+			encoder.WriteString(s_avatarName);
+			encoder.WriteString(s_supercellIdValue);
 			base.Encode(encoder);
 		}
 
@@ -35,10 +35,10 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (playerAvatar != null)
 			{
-				playerAvatar.SetName(m_avatarName);
+				playerAvatar.SetName(s_avatarName);
 				playerAvatar.SetNameSetByUser(true);
 
-				level.GetGameListener().NameChanged(m_avatarName);
+				level.GetGameListener().NameChanged(s_avatarName);
 
 				return 0;
 			}
@@ -53,7 +53,7 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetAvatarName(string avatarName)
 		{
-			m_avatarName = avatarName;
+			s_avatarName = avatarName;
 		}
 	}
 }

@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public const int MESSAGE_TYPE = 14322;
 
 		private LogicLong m_homeId;
-		private int m_visitType;
+		private int i_visitType;
 
 		public VisitHomeMessage() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Decode();
 
 			m_homeId = m_stream.ReadLong();
-			m_visitType = m_stream.ReadInt();
+			i_visitType = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Encode();
 
 			m_stream.WriteLong(m_homeId);
-			m_stream.WriteInt(m_visitType);
+			m_stream.WriteInt(i_visitType);
 		}
 
 		public override short GetMessageType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			base.Destruct();
 
 			m_homeId = null;
-			m_visitType = 0;
+			i_visitType = 0;
 		}
 
 		public LogicLong RemoveHomeId()
@@ -68,12 +68,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetVisitType()
 		{
-			return m_visitType;
+			return i_visitType;
 		}
 
 		public void SetVisitType(int value)
 		{
-			m_visitType = value;
+			i_visitType = value;
 		}
 	}
 }

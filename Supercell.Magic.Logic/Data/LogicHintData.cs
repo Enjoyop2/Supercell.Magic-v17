@@ -5,13 +5,13 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicHintData : LogicData
 	{
-		private int m_townHallLevelMin;
-		private int m_townHallLevelMax;
-		private int m_villageType;
+		private int i_townHallLevelMin;
+		private int i_townHallLevelMax;
+		private int i_villageType;
 
-		private bool m_hiddenYoungPlayer;
+		private bool b_hiddenYoungPlayer;
 
-		private string m_iOSTID;
+		private string s_iOSTID;
 
 		public LogicHintData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -22,31 +22,31 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_townHallLevelMin = GetIntegerValue("TownHallLevelMin", 0) - 1;
-			m_townHallLevelMax = LogicMath.Max(GetIntegerValue("TownHallLevelMax", 0) - 1, m_townHallLevelMin);
-			m_iOSTID = GetValue("iOSTID", 0);
-			m_villageType = GetIntegerValue("VillageType", 0);
-			m_hiddenYoungPlayer = GetBooleanValue("HiddenYoungPlayer", 0);
+			i_townHallLevelMin = GetIntegerValue("TownHallLevelMin", 0) - 1;
+			i_townHallLevelMax = LogicMath.Max(GetIntegerValue("TownHallLevelMax", 0) - 1, i_townHallLevelMin);
+			s_iOSTID = GetValue("iOSTID", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
+			b_hiddenYoungPlayer = GetBooleanValue("HiddenYoungPlayer", 0);
 		}
 
 		public bool IsTownHallLevelOk(int townHallLevel, int townHallVillage2Level, int villageType)
 		{
 			int level = villageType == 1 ? townHallVillage2Level : townHallLevel;
 
-			return level >= m_townHallLevelMin &&
-				   level <= m_townHallLevelMax &&
-				   (m_villageType == -1 || m_villageType == villageType);
+			return level >= i_townHallLevelMin &&
+				   level <= i_townHallLevelMax &&
+				   (i_villageType == -1 || i_villageType == villageType);
 		}
 
 		public override string GetTID()
 		{
 			string tid = base.GetTID();
-			return string.IsNullOrEmpty(tid) ? m_iOSTID : tid;
+			return string.IsNullOrEmpty(tid) ? s_iOSTID : tid;
 		}
 
 		public bool IsHiddenYoungPlayer()
 		{
-			return m_hiddenYoungPlayer;
+			return b_hiddenYoungPlayer;
 		}
 	}
 }

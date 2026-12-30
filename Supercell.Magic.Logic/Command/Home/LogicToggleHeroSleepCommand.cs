@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleHeroSleepCommand : LogicCommand
 	{
-		private bool m_enabled;
-		private int m_gameObjectId;
+		private bool b_enabled;
+		private int i_gameObjectId;
 
 		public LogicToggleHeroSleepCommand()
 		{
@@ -18,15 +18,15 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_enabled = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
+			b_enabled = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_enabled);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteBoolean(b_enabled);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject != null && gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING)
 			{
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				{
 					if (!heroBaseComponent.GetHeroData().HasNoDefence())
 					{
-						return heroBaseComponent.SetSleep(m_enabled) ? 0 : -2;
+						return heroBaseComponent.SetSleep(b_enabled) ? 0 : -2;
 					}
 
 					return -3;

@@ -7,39 +7,39 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicGemBundleData : LogicData
 	{
-		private bool m_enabled;
-		private bool m_existsApple;
-		private bool m_existsAndroid;
-		private bool m_existsKunlun;
-		private bool m_existsBazaar;
-		private bool m_existsTencent;
-		private bool m_existsAmazon;
-		private bool m_existsSCID;
-		private bool m_redPackage;
-		private bool m_premiumPass;
-		private bool m_eventPass;
-		private bool m_offeredByCalendar;
-		private bool m_resourceAmountFromTownHallCSV;
-		private bool m_hideTimer;
-		private bool m_frontPageItem;
-		private bool m_treasureItem;
+		private bool b_enabled;
+		private bool b_existsApple;
+		private bool b_existsAndroid;
+		private bool b_existsKunlun;
+		private bool b_existsBazaar;
+		private bool b_existsTencent;
+		private bool b_existsAmazon;
+		private bool b_existsSCID;
+		private bool b_redPackage;
+		private bool b_premiumPass;
+		private bool b_eventPass;
+		private bool b_offeredByCalendar;
+		private bool b_resourceAmountFromTownHallCSV;
+		private bool b_hideTimer;
+		private bool b_frontPageItem;
+		private bool b_treasureItem;
 
-		private string m_shopItemExportName;
-		private string m_shopItemInfoExportName;
-		private string m_shopItemBG;
+		private string s_shopItemExportName;
+		private string s_shopItemInfoExportName;
+		private string s_shopItemBG;
 
-		private int m_townHallLimitMin;
-		private int m_townHallLimitMax;
-		private int m_priority;
-		private int m_valueForUI;
-		private int m_valueStarsForUI;
-		private int m_timesCanBePurchased;
-		private int m_availableSeconds;
-		private int m_linkedPackageId;
-		private int m_giftGems;
-		private int m_giftUsers;
-		private int m_townHallResourceMultiplier;
-		private int m_villageType;
+		private int i_townHallLimitMin;
+		private int i_townHallLimitMax;
+		private int i_priority;
+		private int i_valueForUI;
+		private int i_valueStarsForUI;
+		private int i_timesCanBePurchased;
+		private int i_availableSeconds;
+		private int i_linkedPackageId;
+		private int i_giftGems;
+		private int i_giftUsers;
+		private int i_townHallResourceMultiplier;
+		private int i_villageType;
 
 		private LogicDeliverableBundle m_deliverableBundle;
 		private LogicBillingPackageData m_billingPackageData;
@@ -64,24 +64,24 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_enabled = GetBooleanValue("Disabled", 0) ^ true;
-			m_existsApple = GetBooleanValue("ExistsApple", 0);
-			m_existsAndroid = GetBooleanValue("ExistsAndroid", 0);
-			m_existsKunlun = GetBooleanValue("ExistsKunlun", 0);
-			m_existsBazaar = GetBooleanValue("ExistsBazaar", 0);
-			m_existsTencent = GetBooleanValue("ExistsTencent", 0);
-			m_existsAmazon = GetBooleanValue("ExistsAmazon", 0);
-			m_existsSCID = GetBooleanValue("ExistsSCID", 0);
-			m_shopItemExportName = GetValue("ShopItemExportName", 0);
-			m_shopItemInfoExportName = GetValue("ShopInfoItemExportName", 0);
-			m_shopItemBG = GetValue("ShopItemBG", 0);
-			m_redPackage = GetBooleanValue("RED", 0);
-			m_premiumPass = GetBooleanValue("PremiumPass", 0);
-			m_eventPass = GetBooleanValue("EventPass", 0);
-			m_offeredByCalendar = GetBooleanValue("OfferedByCalendar", 0);
-			m_townHallLimitMin = GetIntegerValue("TownhallLimitMin", 0);
-			m_townHallLimitMax = GetIntegerValue("TownhallLimitMax", 0);
-			m_resourceAmountFromTownHallCSV = GetBooleanValue("ResourceAmountFromThCSV", 0);
+			b_enabled = GetBooleanValue("Disabled", 0) ^ true;
+			b_existsApple = GetBooleanValue("ExistsApple", 0);
+			b_existsAndroid = GetBooleanValue("ExistsAndroid", 0);
+			b_existsKunlun = GetBooleanValue("ExistsKunlun", 0);
+			b_existsBazaar = GetBooleanValue("ExistsBazaar", 0);
+			b_existsTencent = GetBooleanValue("ExistsTencent", 0);
+			b_existsAmazon = GetBooleanValue("ExistsAmazon", 0);
+			b_existsSCID = GetBooleanValue("ExistsSCID", 0);
+			s_shopItemExportName = GetValue("ShopItemExportName", 0);
+			s_shopItemInfoExportName = GetValue("ShopInfoItemExportName", 0);
+			s_shopItemBG = GetValue("ShopItemBG", 0);
+			b_redPackage = GetBooleanValue("RED", 0);
+			b_premiumPass = GetBooleanValue("PremiumPass", 0);
+			b_eventPass = GetBooleanValue("EventPass", 0);
+			b_offeredByCalendar = GetBooleanValue("OfferedByCalendar", 0);
+			i_townHallLimitMin = GetIntegerValue("TownhallLimitMin", 0);
+			i_townHallLimitMax = GetIntegerValue("TownhallLimitMax", 0);
+			b_resourceAmountFromTownHallCSV = GetBooleanValue("ResourceAmountFromThCSV", 0);
 
 			int arraySize = GetArraySize("Resources");
 
@@ -205,17 +205,17 @@ namespace Supercell.Magic.Logic.Data
 				Debugger.Warning("No billing package set for gem bundle: " + GetName());
 			}
 
-			m_priority = GetIntegerValue("Priority", 0);
-			m_frontPageItem = GetBooleanValue("FrontPageItem", 0);
-			m_treasureItem = GetBooleanValue("TreasureItem", 0);
-			m_valueForUI = GetIntegerValue("ValueForUI", 0);
-			m_valueStarsForUI = GetIntegerValue("ValueStarsForUI", 0);
-			m_timesCanBePurchased = GetIntegerValue("TimesCanBePurchased", 0);
-			m_availableSeconds = 86400 * GetIntegerValue("DurationDays", 0);
-			m_hideTimer = GetBooleanValue("HideTimer", 0);
-			m_linkedPackageId = GetIntegerValue("LinkedPackageID", 0);
-			m_giftGems = GetIntegerValue("GiftGems", 0);
-			m_giftUsers = GetIntegerValue("GiftUsers", 0);
+			i_priority = GetIntegerValue("Priority", 0);
+			b_frontPageItem = GetBooleanValue("FrontPageItem", 0);
+			b_treasureItem = GetBooleanValue("TreasureItem", 0);
+			i_valueForUI = GetIntegerValue("ValueForUI", 0);
+			i_valueStarsForUI = GetIntegerValue("ValueStarsForUI", 0);
+			i_timesCanBePurchased = GetIntegerValue("TimesCanBePurchased", 0);
+			i_availableSeconds = 86400 * GetIntegerValue("DurationDays", 0);
+			b_hideTimer = GetBooleanValue("HideTimer", 0);
+			i_linkedPackageId = GetIntegerValue("LinkedPackageID", 0);
+			i_giftGems = GetIntegerValue("GiftGems", 0);
+			i_giftUsers = GetIntegerValue("GiftUsers", 0);
 
 			string replacesBillingPackageName = GetValue("ReplacesBillingPackage", 0);
 
@@ -224,29 +224,29 @@ namespace Supercell.Magic.Logic.Data
 				m_replaceBillingPackageData = LogicDataTables.GetBillingPackageByName(replacesBillingPackageName, this);
 			}
 
-			if (m_giftGems > 0 != m_giftUsers > 0)
+			if (i_giftGems > 0 != i_giftUsers > 0)
 			{
 				Debugger.Error("Gift values should both be ZERO or both be NON-ZERO");
 			}
 
-			m_villageType = GetIntegerValue("VillageType", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
 
-			if (m_villageType < -1 || m_villageType > 1)
+			if (i_villageType < -1 || i_villageType > 1)
 			{
 				Debugger.Error("invalid VillageType");
 			}
 
-			if (m_offeredByCalendar)
+			if (b_offeredByCalendar)
 			{
 				Debugger.Warning("We no longer support enabling/disabling gem bundles thru chronos. Use chronos offers instead.");
-				m_enabled = false;
+				b_enabled = false;
 			}
 
-			m_townHallResourceMultiplier = GetIntegerValue("THResourceMultiplier", 0);
+			i_townHallResourceMultiplier = GetIntegerValue("THResourceMultiplier", 0);
 
-			if (m_townHallResourceMultiplier <= 0)
+			if (i_townHallResourceMultiplier <= 0)
 			{
-				m_townHallResourceMultiplier = 100;
+				i_townHallResourceMultiplier = 100;
 			}
 
 			m_deliverableBundle = CreateBundle();
@@ -289,12 +289,12 @@ namespace Supercell.Magic.Logic.Data
 
 			for (int i = 0; i < m_resourceData.Size(); i++)
 			{
-				if (m_resourceAmountFromTownHallCSV)
+				if (b_resourceAmountFromTownHallCSV)
 				{
 					LogicDeliverableScaledResource deliverableScaledMultiplier = new LogicDeliverableScaledResource();
 
 					deliverableScaledMultiplier.SetScaledResourceData(m_resourceData[i]);
-					deliverableScaledMultiplier.SetScaledResourceMultiplier(m_townHallResourceMultiplier);
+					deliverableScaledMultiplier.SetScaledResourceMultiplier(i_townHallResourceMultiplier);
 
 					bundle.AddDeliverable(deliverableScaledMultiplier);
 				}
@@ -319,29 +319,29 @@ namespace Supercell.Magic.Logic.Data
 				bundle.AddDeliverable(deliverableBooster);
 			}
 
-			if (m_redPackage)
+			if (b_redPackage)
 			{
 				LogicDeliverableSpecial deliverableSpecial = new LogicDeliverableSpecial();
 				deliverableSpecial.SetId(0);
 				bundle.AddDeliverable(deliverableSpecial);
 			}
 
-			if (m_giftGems > 0)
+			if (i_giftGems > 0)
 			{
 				LogicDeliverableClanGift deliverableGift = new LogicDeliverableClanGift();
 
-				deliverableGift.AddResources(LogicDataTables.GetDiamondsData(), m_giftGems);
-				deliverableGift.SetGiftLimit(m_giftUsers);
+				deliverableGift.AddResources(LogicDataTables.GetDiamondsData(), i_giftGems);
+				deliverableGift.SetGiftLimit(i_giftUsers);
 
 				bundle.AddDeliverable(deliverableGift);
 			}
 
-			if (m_premiumPass)
+			if (b_premiumPass)
 			{
 				bundle.AddDeliverable(new LogicDeliverablePremiumPass());
 			}
 
-			if (m_eventPass)
+			if (b_eventPass)
 			{
 				// The name decides which pass it is.
 				bundle.AddDeliverable(GetName().EndsWith("Mini") ? new LogicDeliverableEventPassMini() : new LogicDeliverableEventPass());
@@ -357,7 +357,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetLinkedPackageId()
 		{
-			return m_linkedPackageId;
+			return i_linkedPackageId;
 		}
 
 		public LogicDeliverableBundle GetDeliverableBundle()
@@ -367,42 +367,42 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsEnabled()
 		{
-			return m_enabled && (m_existsApple || m_existsSCID);
+			return b_enabled && (b_existsApple || b_existsSCID);
 		}
 
 		public bool ExistsSCID()
 		{
-			return m_existsSCID;
+			return b_existsSCID;
 		}
 
 		/// <summary>How long the package stays after the player first could buy it; 0 for one without an end.</summary>
-		public bool IsFrontPageItem() => m_frontPageItem;
-		public bool IsTreasureItem() => m_treasureItem;
+		public bool IsFrontPageItem() => b_frontPageItem;
+		public bool IsTreasureItem() => b_treasureItem;
 		public LogicBillingPackageData GetReplaceBillingPackage() => m_replaceBillingPackageData;
 
 		public int GetAvailableSeconds()
 		{
-			return m_availableSeconds;
+			return i_availableSeconds;
 		}
 
 		public int GetTownHallLimitMin()
 		{
-			return m_townHallLimitMin;
+			return i_townHallLimitMin;
 		}
 
 		public int GetTownHallLimitMax()
 		{
-			return m_townHallLimitMax;
+			return i_townHallLimitMax;
 		}
 
 		public int GetTimesCanBePurchased()
 		{
-			return m_timesCanBePurchased;
+			return i_timesCanBePurchased;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 	}
 }

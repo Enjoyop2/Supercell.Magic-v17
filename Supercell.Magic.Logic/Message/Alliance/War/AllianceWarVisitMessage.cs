@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 19269;
 
 		private LogicLong m_targetAvatarId;
-		private int m_visitType;
+		private int i_visitType;
 		private LogicLong m_warId;
 
 		public AllianceWarVisitMessage() : base(0)
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Decode();
 
 			m_targetAvatarId = m_stream.ReadLong();
-			m_visitType = m_stream.ReadInt();
+			i_visitType = m_stream.ReadInt();
 			m_warId = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
 		}
 
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Encode();
 
 			m_stream.WriteLong(m_targetAvatarId);
-			m_stream.WriteInt(m_visitType);
+			m_stream.WriteInt(i_visitType);
 			m_stream.WriteBoolean(m_warId != null);
 
 			if (m_warId != null)
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Destruct();
 
 			m_targetAvatarId = null;
-			m_visitType = 0;
+			i_visitType = 0;
 			m_warId = null;
 		}
 
@@ -56,9 +56,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetTargetAvatarId(LogicLong value) => m_targetAvatarId = value;
 
-		public int GetVisitType() => m_visitType;
+		public int GetVisitType() => i_visitType;
 
-		public void SetVisitType(int value) => m_visitType = value;
+		public void SetVisitType(int value) => i_visitType = value;
 
 		public LogicLong GetWarId() => m_warId;
 

@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Offer
 {
 	public class LogicDeliverableClanGift : LogicDeliverableBundle
 	{
-		private int m_giftLimit;
+		private int i_giftLimit;
 
 		public override void Destruct()
 		{
@@ -18,25 +18,25 @@ namespace Supercell.Magic.Logic.Offer
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_giftLimit = stream.ReadVInt();
+			i_giftLimit = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_giftLimit);
+			encoder.WriteVInt(i_giftLimit);
 		}
 
 		public override void WriteToJSON(LogicJSONObject jsonObject)
 		{
 			base.WriteToJSON(jsonObject);
-			jsonObject.Put("giftLimit", new LogicJSONNumber(m_giftLimit));
+			jsonObject.Put("giftLimit", new LogicJSONNumber(i_giftLimit));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
 		{
 			base.ReadFromJSON(jsonObject);
-			m_giftLimit = LogicJSONHelper.GetInt(jsonObject, "giftLimit");
+			i_giftLimit = LogicJSONHelper.GetInt(jsonObject, "giftLimit");
 		}
 
 		public override int GetDeliverableType()
@@ -62,25 +62,25 @@ namespace Supercell.Magic.Logic.Offer
 		public override LogicDeliverable Clone()
 		{
 			LogicDeliverableClanGift clanGift = (LogicDeliverableClanGift)base.Clone();
-			clanGift.m_giftLimit = m_giftLimit;
+			clanGift.i_giftLimit = i_giftLimit;
 			return clanGift;
 		}
 
 		public override LogicDeliverable CloneFinal(LogicClientAvatar avatar)
 		{
 			LogicDeliverableClanGift clanGift = (LogicDeliverableClanGift)base.CloneFinal(avatar);
-			clanGift.m_giftLimit = m_giftLimit;
+			clanGift.i_giftLimit = i_giftLimit;
 			return clanGift;
 		}
 
 		public int GetGiftLimit()
 		{
-			return m_giftLimit;
+			return i_giftLimit;
 		}
 
 		public void SetGiftLimit(int value)
 		{
-			m_giftLimit = value;
+			i_giftLimit = value;
 		}
 	}
 }

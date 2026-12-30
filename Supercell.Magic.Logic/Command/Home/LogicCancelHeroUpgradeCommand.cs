@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicCancelHeroUpgradeCommand : LogicCommand
 	{
 		private LogicHeroData m_heroData;
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicCancelHeroUpgradeCommand()
 		{
@@ -21,14 +21,14 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return 0;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{

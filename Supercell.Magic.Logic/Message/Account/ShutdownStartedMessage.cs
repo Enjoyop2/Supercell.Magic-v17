@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 23644;
 
-		private int m_secondsUntilShutdown;
+		private int i_secondsUntilShutdown;
 
 		public ShutdownStartedMessage() : this(0)
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Message.Account
 		public override void Decode()
 		{
 			base.Decode();
-			m_secondsUntilShutdown = m_stream.ReadInt();
+			i_secondsUntilShutdown = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_secondsUntilShutdown);
+			m_stream.WriteInt(i_secondsUntilShutdown);
 		}
 
 		public override short GetMessageType()
@@ -47,12 +47,12 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public int GetSecondsUntilShutdown()
 		{
-			return m_secondsUntilShutdown;
+			return i_secondsUntilShutdown;
 		}
 
 		public void SetSecondsUntilShutdown(int value)
 		{
-			m_secondsUntilShutdown = value;
+			i_secondsUntilShutdown = value;
 		}
 	}
 }

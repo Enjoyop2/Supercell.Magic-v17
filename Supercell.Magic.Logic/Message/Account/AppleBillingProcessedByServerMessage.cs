@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 21111;
 
-		private string m_tid;
-		private string m_prodId;
-		private int m_value176;
+		private string s_tid;
+		private string s_prodId;
+		private int i_value176;
 
 		public AppleBillingProcessedByServerMessage() : this(0)
 		{
@@ -17,27 +17,27 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public AppleBillingProcessedByServerMessage(short messageVersion) : base(messageVersion)
 		{
-			m_tid = string.Empty;
-			m_prodId = string.Empty;
-			m_value176 = -1;
+			s_tid = string.Empty;
+			s_prodId = string.Empty;
+			i_value176 = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
 
-			m_tid = m_stream.ReadString(900000) ?? string.Empty;
-			m_prodId = m_stream.ReadString(900000) ?? string.Empty;
-			m_value176 = m_stream.ReadInt();
+			s_tid = m_stream.ReadString(900000) ?? string.Empty;
+			s_prodId = m_stream.ReadString(900000) ?? string.Empty;
+			i_value176 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_tid);
-			m_stream.WriteString(m_prodId);
-			m_stream.WriteInt(m_value176);
+			m_stream.WriteString(s_tid);
+			m_stream.WriteString(s_prodId);
+			m_stream.WriteInt(i_value176);
 		}
 
 		public override short GetMessageType()
@@ -54,32 +54,32 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Destruct();
 
-			m_tid = string.Empty;
-			m_prodId = string.Empty;
-			m_value176 = -1;
+			s_tid = string.Empty;
+			s_prodId = string.Empty;
+			i_value176 = -1;
 		}
 
-		public int GetValue176() => m_value176;
-		public void SetValue176(int value) => m_value176 = value;
+		public int GetValue176() => i_value176;
+		public void SetValue176(int value) => i_value176 = value;
 
 		public string GetTID()
 		{
-			return m_tid;
+			return s_tid;
 		}
 
 		public void SetTID(string value)
 		{
-			m_tid = value;
+			s_tid = value;
 		}
 
 		public string GetProdId()
 		{
-			return m_prodId;
+			return s_prodId;
 		}
 
 		public void SetProdId(string value)
 		{
-			m_prodId = value;
+			s_prodId = value;
 		}
 	}
 }

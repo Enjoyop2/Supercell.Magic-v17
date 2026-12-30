@@ -4,7 +4,7 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicClientGlobals : LogicDataTable
 	{
-		private bool m_powerSaveModeLessEndTurnMessages;
+		private bool b_powerSaveModeLessEndTurnMessages;
 
 		public LogicClientGlobals(CSVTable table, LogicDataType index) : base(table, index)
 		{
@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_powerSaveModeLessEndTurnMessages = GetBoolValue("POWER_SAVE_MODE_LESS_ENDTURN_MESSAGES");
+			b_powerSaveModeLessEndTurnMessages = GetBoolValue("POWER_SAVE_MODE_LESS_ENDTURN_MESSAGES");
 		}
 
 		private LogicGlobalData GetGlobalData(string name)
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool PowerSaveModeLessEndTurnMessages()
 		{
-			return m_powerSaveModeLessEndTurnMessages;
+			return b_powerSaveModeLessEndTurnMessages;
 		}
 	}
 }

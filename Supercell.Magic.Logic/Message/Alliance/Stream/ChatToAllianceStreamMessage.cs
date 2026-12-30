@@ -8,8 +8,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		public const int MESSAGE_TYPE = 14466;
 
-		private string m_message;
-		private bool m_pinned;
+		private string s_message;
+		private bool b_pinned;
 		private LogicArrayList<ChatTagMeta> m_chatTags;
 
 		public ChatToAllianceStreamMessage() : this(0)
@@ -26,8 +26,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Decode();
 
-			m_message = m_stream.ReadString(900000);
-			m_pinned = m_stream.ReadBoolean();
+			s_message = m_stream.ReadString(900000);
+			b_pinned = m_stream.ReadBoolean();
 
 			int count = m_stream.ReadVInt();
 
@@ -53,8 +53,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_message);
-			m_stream.WriteBoolean(m_pinned);
+			m_stream.WriteString(s_message);
+			m_stream.WriteBoolean(b_pinned);
 
 			if (m_chatTags != null)
 			{
@@ -85,31 +85,31 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_message = null;
-			m_pinned = false;
+			s_message = null;
+			b_pinned = false;
 			m_chatTags = null;
 		}
 
 		public string RemoveMessage()
 		{
-			string tmp = m_message;
-			m_message = null;
+			string tmp = s_message;
+			s_message = null;
 			return tmp;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public bool IsPinned()
 		{
-			return m_pinned;
+			return b_pinned;
 		}
 
 		public void SetPinned(bool value)
 		{
-			m_pinned = value;
+			b_pinned = value;
 		}
 
 		public LogicArrayList<ChatTagMeta> RemoveChatTags()

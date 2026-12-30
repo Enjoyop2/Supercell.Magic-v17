@@ -9,9 +9,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSwapBuildingEditModeCommand : LogicCommand
 	{
-		private int m_gameObject1;
-		private int m_gameObject2;
-		private int m_layoutId;
+		private int i_gameObject1;
+		private int i_gameObject2;
+		private int i_layoutId;
 
 		public LogicSwapBuildingEditModeCommand()
 		{
@@ -20,27 +20,27 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicSwapBuildingEditModeCommand(int layoutId, int gameObject1, int gameObject2)
 		{
-			m_layoutId = layoutId;
-			m_gameObject1 = gameObject1;
-			m_gameObject2 = gameObject2;
+			i_layoutId = layoutId;
+			i_gameObject1 = gameObject1;
+			i_gameObject2 = gameObject2;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_gameObject1 = stream.ReadVInt();
-			m_gameObject2 = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
+			i_gameObject1 = stream.ReadVInt();
+			i_gameObject2 = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_gameObject1);
-			encoder.WriteVInt(m_gameObject2);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteVInt(i_gameObject1);
+			encoder.WriteVInt(i_gameObject2);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -61,12 +61,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -99;
 			}
 
-			if (m_layoutId < 0 || m_layoutId >= LogicLevel.LAYOUT_COUNT)
+			if (i_layoutId < 0 || i_layoutId >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -20;
 			}
 
-			switch (m_layoutId)
+			switch (i_layoutId)
 			{
 				case 6:
 					return -21;
@@ -76,13 +76,13 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -23;
 			}
 
-			if (m_gameObject1 == m_gameObject2)
+			if (i_gameObject1 == i_gameObject2)
 			{
 				return -98;
 			}
 
-			LogicGameObject gameObject1 = level.GetGameObjectManager().GetGameObjectByID(m_gameObject1);
-			LogicGameObject gameObject2 = level.GetGameObjectManager().GetGameObjectByID(m_gameObject2);
+			LogicGameObject gameObject1 = level.GetGameObjectManager().GetGameObjectByID(i_gameObject1);
+			LogicGameObject gameObject2 = level.GetGameObjectManager().GetGameObjectByID(i_gameObject2);
 
 			if (gameObject1 == null)
 			{
@@ -148,19 +148,19 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -8;
 			}
 
-			LogicVector2 position1 = gameObject1.GetPositionLayout(m_layoutId, true);
-			LogicVector2 position2 = gameObject2.GetPositionLayout(m_layoutId, true);
+			LogicVector2 position1 = gameObject1.GetPositionLayout(i_layoutId, true);
+			LogicVector2 position2 = gameObject2.GetPositionLayout(i_layoutId, true);
 
 			int x1 = position1.m_x;
 			int y1 = position1.m_y;
 			int x2 = position2.m_x;
 			int y2 = position2.m_y;
-			int stage1 = gameObject1.GetStageLayout(m_layoutId, true);
-			int stage2 = gameObject2.GetStageLayout(m_layoutId, true);
+			int stage1 = gameObject1.GetStageLayout(i_layoutId, true);
+			int stage2 = gameObject2.GetStageLayout(i_layoutId, true);
 
 			if (stage1 != stage2 &&
-				(!LogicGamePlayUtil.CanAddToBuilderBaseStage(gameObject1.GetData(), 1, level, stage2, m_layoutId, true, gameObject2) ||
-				 !LogicGamePlayUtil.CanAddToBuilderBaseStage(gameObject2.GetData(), 1, level, stage1, m_layoutId, true, gameObject1)))
+				(!LogicGamePlayUtil.CanAddToBuilderBaseStage(gameObject1.GetData(), 1, level, stage2, i_layoutId, true, gameObject2) ||
+				 !LogicGamePlayUtil.CanAddToBuilderBaseStage(gameObject2.GetData(), 1, level, stage1, i_layoutId, true, gameObject1)))
 			{
 				return -13;
 			}
@@ -180,18 +180,18 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -12;
 			}
 
-			gameObject1.SetPositionLayoutXY(x2, y2, stage2, m_layoutId, true);
-			gameObject2.SetPositionLayoutXY(x1, y1, stage1, m_layoutId, true);
+			gameObject1.SetPositionLayoutXY(x2, y2, stage2, i_layoutId, true);
+			gameObject2.SetPositionLayoutXY(x1, y1, stage1, i_layoutId, true);
 
 			if (building1 != null && building1.IsWall() && level.GetValue1296() != null)
 			{
 				// Only one of the walls was a gate, and it does not stand between two walls any more.
-				LogicBuilding gate = building1.IsGate(m_layoutId, true) ? building1 : building2;
+				LogicBuilding gate = building1.IsGate(i_layoutId, true) ? building1 : building2;
 				LogicBuilding other = gate == building1 ? building2 : building1;
 
-				if (gate.IsGate(m_layoutId, true) && !other.IsGate(m_layoutId, true) && !LogicToggleWallGateCommand.IsGateValid(gate, m_layoutId, true))
+				if (gate.IsGate(i_layoutId, true) && !other.IsGate(i_layoutId, true) && !LogicToggleWallGateCommand.IsGateValid(gate, i_layoutId, true))
 				{
-					gate.SetGate(m_layoutId, true, false);
+					gate.SetGate(i_layoutId, true, false);
 				}
 			}
 

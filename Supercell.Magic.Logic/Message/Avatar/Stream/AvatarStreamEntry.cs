@@ -8,16 +8,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	{
 		private LogicLong m_id;
 		private LogicLong m_senderAvatarId;
-		private string m_senderName;
-		private int m_senderLevel;
-		private int m_senderLeagueType;
-		private int m_ageSeconds;
-		private bool m_removed;
-		private bool m_isNew;
+		private string s_senderName;
+		private int i_senderLevel;
+		private int i_senderLeagueType;
+		private int i_ageSeconds;
+		private bool b_removed;
+		private bool b_isNew;
 
 		protected AvatarStreamEntry()
 		{
-			m_isNew = true;
+			b_isNew = true;
 		}
 
 		public virtual void Decode(ByteStream stream)
@@ -29,12 +29,12 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				m_senderAvatarId = stream.ReadLong();
 			}
 
-			m_senderName = stream.ReadString(900000);
-			m_senderLevel = stream.ReadInt();
-			m_senderLeagueType = stream.ReadInt();
-			m_ageSeconds = stream.ReadInt();
-			m_removed = stream.ReadBoolean();
-			m_isNew = stream.ReadBoolean();
+			s_senderName = stream.ReadString(900000);
+			i_senderLevel = stream.ReadInt();
+			i_senderLeagueType = stream.ReadInt();
+			i_ageSeconds = stream.ReadInt();
+			b_removed = stream.ReadBoolean();
+			b_isNew = stream.ReadBoolean();
 		}
 
 		public virtual void Encode(ChecksumEncoder encoder)
@@ -51,24 +51,24 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteString(m_senderName);
-			encoder.WriteInt(m_senderLevel);
-			encoder.WriteInt(m_senderLeagueType);
-			encoder.WriteInt(m_ageSeconds);
-			encoder.WriteBoolean(m_removed);
-			encoder.WriteBoolean(m_isNew);
+			encoder.WriteString(s_senderName);
+			encoder.WriteInt(i_senderLevel);
+			encoder.WriteInt(i_senderLeagueType);
+			encoder.WriteInt(i_ageSeconds);
+			encoder.WriteBoolean(b_removed);
+			encoder.WriteBoolean(b_isNew);
 		}
 
 		public virtual void Destruct()
 		{
 			m_id = null;
 			m_senderAvatarId = null;
-			m_senderName = null;
-			m_senderLevel = 0;
-			m_senderLeagueType = 0;
-			m_ageSeconds = 0;
-			m_removed = false;
-			m_isNew = true;
+			s_senderName = null;
+			i_senderLevel = 0;
+			i_senderLeagueType = 0;
+			i_ageSeconds = 0;
+			b_removed = false;
+			b_isNew = true;
 		}
 
 		public LogicLong GetId()
@@ -93,62 +93,62 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public string GetSenderName()
 		{
-			return m_senderName;
+			return s_senderName;
 		}
 
 		public void SetSenderName(string value)
 		{
-			m_senderName = value;
+			s_senderName = value;
 		}
 
 		public int GetSenderLevel()
 		{
-			return m_senderLevel;
+			return i_senderLevel;
 		}
 
 		public void SetSenderLevel(int value)
 		{
-			m_senderLevel = value;
+			i_senderLevel = value;
 		}
 
 		public int GetSenderLeagueType()
 		{
-			return m_senderLeagueType;
+			return i_senderLeagueType;
 		}
 
 		public void SetSenderLeagueType(int value)
 		{
-			m_senderLeagueType = value;
+			i_senderLeagueType = value;
 		}
 
 		public int GetAgeSeconds()
 		{
-			return m_ageSeconds;
+			return i_ageSeconds;
 		}
 
 		public void SetAgeSeconds(int value)
 		{
-			m_ageSeconds = value;
+			i_ageSeconds = value;
 		}
 
 		public void SetRemoved()
 		{
-			m_removed = true;
+			b_removed = true;
 		}
 
 		public bool IsRemoved()
 		{
-			return m_removed;
+			return b_removed;
 		}
 
 		public virtual void SetIsNew(bool value)
 		{
-			m_isNew = value;
+			b_isNew = value;
 		}
 
 		public bool IsNew()
 		{
-			return m_isNew;
+			return b_isNew;
 		}
 
 		public virtual void Dismiss()
@@ -179,22 +179,22 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 					m_senderAvatarId = new LogicLong(avatarIdHighNumber.GetIntValue(), senderObject.GetJSONNumber("avatar_id_lo").GetIntValue());
 				}
 
-				m_senderName = senderObject.GetJSONString("name").GetStringValue();
-				m_senderLevel = senderObject.GetJSONNumber("exp_lvl").GetIntValue();
-				m_senderLeagueType = senderObject.GetJSONNumber("league_type").GetIntValue();
+				s_senderName = senderObject.GetJSONString("name").GetStringValue();
+				i_senderLevel = senderObject.GetJSONNumber("exp_lvl").GetIntValue();
+				i_senderLeagueType = senderObject.GetJSONNumber("league_type").GetIntValue();
 
 				LogicJSONBoolean isDismissedObject = senderObject.GetJSONBoolean("is_dismissed");
 
 				if (isDismissedObject != null)
 				{
-					m_removed = isDismissedObject.IsTrue();
+					b_removed = isDismissedObject.IsTrue();
 				}
 
 				LogicJSONBoolean isNewObject = senderObject.GetJSONBoolean("is_new");
 
 				if (isNewObject != null)
 				{
-					m_isNew = isNewObject.IsTrue();
+					b_isNew = isNewObject.IsTrue();
 				}
 			}
 		}
@@ -209,11 +209,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				senderObject.Put("avatar_id_lo", new LogicJSONNumber(m_senderAvatarId.GetLowerInt()));
 			}
 
-			senderObject.Put("name", new LogicJSONString(m_senderName));
-			senderObject.Put("exp_lvl", new LogicJSONNumber(m_senderLevel));
-			senderObject.Put("league_type", new LogicJSONNumber(m_senderLeagueType));
-			senderObject.Put("is_dismissed", new LogicJSONBoolean(m_removed));
-			senderObject.Put("is_new", new LogicJSONBoolean(m_isNew));
+			senderObject.Put("name", new LogicJSONString(s_senderName));
+			senderObject.Put("exp_lvl", new LogicJSONNumber(i_senderLevel));
+			senderObject.Put("league_type", new LogicJSONNumber(i_senderLeagueType));
+			senderObject.Put("is_dismissed", new LogicJSONBoolean(b_removed));
+			senderObject.Put("is_new", new LogicJSONBoolean(b_isNew));
 
 			jsonObject.Put("sender", senderObject);
 		}

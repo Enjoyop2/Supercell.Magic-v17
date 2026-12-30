@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The player may use a part of the game again.</summary>
 	public sealed class LogicRevokeAvatarBanInfoCommand : LogicServerCommand
 	{
-		private int m_id;
+		private int i_id;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_id = stream.ReadInt();
+			i_id = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_id);
+			encoder.WriteInt(i_id);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -1;
 			}
 
-			playerAvatar.RevokeBan(m_id);
+			playerAvatar.RevokeBan(i_id);
 			return 0;
 		}
 	}

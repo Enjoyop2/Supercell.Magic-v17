@@ -5,44 +5,44 @@ namespace Supercell.Magic.Logic.Message.Scoring
 {
 	public class AvatarDuelRankingEntry : RankingEntry
 	{
-		private int m_expLevel;
-		private int m_duelWinCount;
-		private int m_duelDrawCount;
-		private int m_duelLoseCount;
-		private int m_allianceBadgeData;
-		private int m_value92;
-		private int m_value96;
+		private int i_expLevel;
+		private int i_duelWinCount;
+		private int i_duelDrawCount;
+		private int i_duelLoseCount;
+		private int i_allianceBadgeData;
+		private int i_value92;
+		private int i_value96;
 
-		private string m_country;
-		private string m_allianceName;
+		private string s_country;
+		private string s_allianceName;
 
 		private LogicLong m_homeId;
 		private LogicLong m_allianceId;
 
 		public AvatarDuelRankingEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_expLevel);
-			encoder.WriteInt(m_duelWinCount);
-			encoder.WriteInt(m_duelDrawCount);
-			encoder.WriteInt(m_duelLoseCount);
-			encoder.WriteString(m_country);
+			encoder.WriteInt(i_expLevel);
+			encoder.WriteInt(i_duelWinCount);
+			encoder.WriteInt(i_duelDrawCount);
+			encoder.WriteInt(i_duelLoseCount);
+			encoder.WriteString(s_country);
 			encoder.WriteLong(m_homeId);
-			encoder.WriteInt(m_value92);
-			encoder.WriteInt(m_value96);
+			encoder.WriteInt(i_value92);
+			encoder.WriteInt(i_value96);
 
 			if (m_allianceId != null)
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_allianceId);
-				encoder.WriteString(m_allianceName);
-				encoder.WriteInt(m_allianceBadgeData);
+				encoder.WriteString(s_allianceName);
+				encoder.WriteInt(i_allianceBadgeData);
 			}
 			else
 			{
@@ -54,20 +54,20 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Decode(stream);
 
-			m_expLevel = stream.ReadInt();
-			m_duelWinCount = stream.ReadInt();
-			m_duelDrawCount = stream.ReadInt();
-			m_duelLoseCount = stream.ReadInt();
-			m_country = stream.ReadString(900000);
+			i_expLevel = stream.ReadInt();
+			i_duelWinCount = stream.ReadInt();
+			i_duelDrawCount = stream.ReadInt();
+			i_duelLoseCount = stream.ReadInt();
+			s_country = stream.ReadString(900000);
 			m_homeId = stream.ReadLong();
-			m_value92 = stream.ReadInt();
-			m_value96 = stream.ReadInt();
+			i_value92 = stream.ReadInt();
+			i_value96 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceBadgeData = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceBadgeData = stream.ReadInt();
 			}
 		}
 
@@ -81,15 +81,15 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			clone.SetScore(GetScore());
 			clone.SetPreviousOrder(GetPreviousOrder());
 
-			clone.m_expLevel = m_expLevel;
-			clone.m_duelWinCount = m_duelWinCount;
-			clone.m_duelDrawCount = m_duelDrawCount;
-			clone.m_duelLoseCount = m_duelLoseCount;
-			clone.m_value92 = m_value92;
-			clone.m_value96 = m_value96;
-			clone.m_country = m_country;
-			clone.m_allianceName = m_allianceName;
-			clone.m_allianceBadgeData = m_allianceBadgeData;
+			clone.i_expLevel = i_expLevel;
+			clone.i_duelWinCount = i_duelWinCount;
+			clone.i_duelDrawCount = i_duelDrawCount;
+			clone.i_duelLoseCount = i_duelLoseCount;
+			clone.i_value92 = i_value92;
+			clone.i_value96 = i_value96;
+			clone.s_country = s_country;
+			clone.s_allianceName = s_allianceName;
+			clone.i_allianceBadgeData = i_allianceBadgeData;
 			clone.m_homeId = m_homeId.Clone();
 			clone.m_allianceId = m_allianceId?.Clone();
 
@@ -100,87 +100,87 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Destruct();
 
-			m_expLevel = 0;
-			m_duelWinCount = 0;
-			m_duelDrawCount = 0;
-			m_duelLoseCount = 0;
-			m_country = null;
+			i_expLevel = 0;
+			i_duelWinCount = 0;
+			i_duelDrawCount = 0;
+			i_duelLoseCount = 0;
+			s_country = null;
 			m_homeId = null;
-			m_value92 = 0;
-			m_value96 = 0;
+			i_value92 = 0;
+			i_value96 = 0;
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetDuelWinCount()
 		{
-			return m_duelWinCount;
+			return i_duelWinCount;
 		}
 
 		public void SetDuelWinCount(int value)
 		{
-			m_duelWinCount = value;
+			i_duelWinCount = value;
 		}
 
 		public int GetDuelLoseCount()
 		{
-			return m_duelLoseCount;
+			return i_duelLoseCount;
 		}
 
 		public void SetDuelLoseCount(int value)
 		{
-			m_duelLoseCount = value;
+			i_duelLoseCount = value;
 		}
 
 		public int GetDuelDrawCount()
 		{
-			return m_duelDrawCount;
+			return i_duelDrawCount;
 		}
 
 		public void SetDuelDrawCount(int value)
 		{
-			m_duelDrawCount = value;
+			i_duelDrawCount = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public string GetCountry()
 		{
-			return m_country;
+			return s_country;
 		}
 
 		public void SetCountry(string value)
 		{
-			m_country = value;
+			s_country = value;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public LogicLong GetHomeId()

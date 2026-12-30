@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Data
 		protected short m_iconExportNameIndex;
 		protected short m_iconSWFIndex;
 
-		private bool m_deprecated;
+		private bool b_deprecated;
 		private readonly LogicArrayList<int> m_statBars = new LogicArrayList<int>();
 
 		protected CSVRow m_row;
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Data
 			m_iconExportNameIndex = (short)m_row.GetColumnIndexByName("IconExportName");
 			m_tidIndex = (short)m_row.GetColumnIndexByName("TID");
 			m_infoTidIndex = (short)m_row.GetColumnIndexByName("InfoTID");
-			m_deprecated = GetBooleanValue("Deprecated", 0);
+			b_deprecated = GetBooleanValue("Deprecated", 0);
 		}
 
 		// LogicData::parseStatBars (0x100a143c4, 0x100a1444c).
@@ -197,7 +197,7 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>v17.360.13 LogicData::createReferences (0x100A142D0) reads it for the rows of every table.</summary>
 		public bool IsDeprecated()
 		{
-			return m_deprecated;
+			return b_deprecated;
 		}
 
 		public virtual bool IsEnableByCalendar()

@@ -9,12 +9,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 	{
 		private AllianceEventStreamEntryType m_eventType;
 		private LogicLong m_eventAvatarId;
-		private string m_eventAvatarName;
+		private string s_eventAvatarName;
 
 		public AllianceEventStreamEntry()
 		{
 			m_eventAvatarId = new LogicLong();
-			m_eventAvatarName = string.Empty;
+			s_eventAvatarName = string.Empty;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			m_eventType = (AllianceEventStreamEntryType)stream.ReadInt();
 			m_eventAvatarId = stream.ReadLong();
-			m_eventAvatarName = stream.ReadStringReference(900000);
+			s_eventAvatarName = stream.ReadStringReference(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			encoder.WriteInt((int)m_eventType);
 			encoder.WriteLong(m_eventAvatarId);
-			encoder.WriteStringReference(m_eventAvatarName);
+			encoder.WriteStringReference(s_eventAvatarName);
 		}
 
 		public override void Destruct()
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			m_eventType = 0;
 			m_eventAvatarId = new LogicLong();
-			m_eventAvatarName = string.Empty;
+			s_eventAvatarName = string.Empty;
 		}
 
 		public AllianceEventStreamEntryType GetEventType()
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public string GetEventAvatarName()
 		{
-			return m_eventAvatarName;
+			return s_eventAvatarName;
 		}
 
 		public void SetEventAvatarName(string value)
 		{
-			m_eventAvatarName = value;
+			s_eventAvatarName = value;
 		}
 
 		public override bool IsReactable()
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 				if (eventAvatarNameObject != null)
 				{
-					m_eventAvatarName = eventAvatarNameObject.GetStringValue();
+					s_eventAvatarName = eventAvatarNameObject.GetStringValue();
 				}
 			}
 		}
@@ -125,7 +125,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			{
 				jsonObject.Put("event_avatar_id_high", new LogicJSONNumber(m_eventAvatarId.GetHigherInt()));
 				jsonObject.Put("event_avatar_id_low", new LogicJSONNumber(m_eventAvatarId.GetLowerInt()));
-				jsonObject.Put("event_avatar_name", new LogicJSONString(m_eventAvatarName));
+				jsonObject.Put("event_avatar_name", new LogicJSONString(s_eventAvatarName));
 			}
 		}
 	}

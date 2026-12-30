@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicDeeplinkData : LogicData
 	{
-		private string[] m_parameterType;
-		private string[] m_parameterName;
-		private string[] m_description;
+		private string[] as_parameterType;
+		private string[] as_parameterName;
+		private string[] as_description;
 
 		public LogicDeeplinkData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -21,31 +21,31 @@ namespace Supercell.Magic.Logic.Data
 
 			int size = GetArraySize("ParameterType");
 
-			m_parameterType = new string[size];
-			m_parameterName = new string[size];
-			m_description = new string[size];
+			as_parameterType = new string[size];
+			as_parameterName = new string[size];
+			as_description = new string[size];
 
 			for (int i = 0; i < size; i++)
 			{
-				m_parameterType[i] = GetValue("ParameterType", i);
-				m_parameterName[i] = GetValue("ParameterName", i);
-				m_description[i] = GetValue("Description", i);
+				as_parameterType[i] = GetValue("ParameterType", i);
+				as_parameterName[i] = GetValue("ParameterName", i);
+				as_description[i] = GetValue("Description", i);
 			}
 		}
 
 		public string GetParameterType(int index)
 		{
-			return m_parameterType[index];
+			return as_parameterType[index];
 		}
 
 		public string GetParameterName(int index)
 		{
-			return m_parameterName[index];
+			return as_parameterName[index];
 		}
 
 		public string GetDescription(int index)
 		{
-			return m_description[index];
+			return as_description[index];
 		}
 
 		public static LogicDeeplinkData GetDeeplinkDataByName(string name)

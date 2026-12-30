@@ -5,44 +5,44 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class LegendBattleStreamEntry : AvatarStreamEntry
 	{
-		private int m_state;
-		private int m_tournamentId;
-		private int m_dayNumber;
-		private string m_battleLogJSON;
-		private string m_replayJSON;
-		private int m_majorVersion;
-		private int m_minorVersion;
-		private int m_contentVersion;
-		private string m_allianceName;
-		private int m_replayShardId;
+		private int i_state;
+		private int i_tournamentId;
+		private int i_dayNumber;
+		private string s_battleLogJSON;
+		private string s_replayJSON;
+		private int i_majorVersion;
+		private int i_minorVersion;
+		private int i_contentVersion;
+		private string s_allianceName;
+		private int i_replayShardId;
 		private LogicLong m_replayId;
 		private readonly AvatarStreamEntryType m_streamEntryType;
 
 		public LegendBattleStreamEntry(AvatarStreamEntryType streamEntryType)
 		{
 			m_streamEntryType = streamEntryType;
-			m_tournamentId = -1;
-			m_dayNumber = -1;
-			m_allianceName = string.Empty;
-			m_replayShardId = -1;
+			i_tournamentId = -1;
+			i_dayNumber = -1;
+			s_allianceName = string.Empty;
+			i_replayShardId = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_state = stream.ReadInt();
-			m_tournamentId = stream.ReadInt();
-			m_dayNumber = stream.ReadInt();
-			m_battleLogJSON = stream.ReadString(900000);
-			m_majorVersion = stream.ReadInt();
-			m_minorVersion = stream.ReadInt();
-			m_contentVersion = stream.ReadInt();
-			m_allianceName = stream.ReadStringReference(900000);
+			i_state = stream.ReadInt();
+			i_tournamentId = stream.ReadInt();
+			i_dayNumber = stream.ReadInt();
+			s_battleLogJSON = stream.ReadString(900000);
+			i_majorVersion = stream.ReadInt();
+			i_minorVersion = stream.ReadInt();
+			i_contentVersion = stream.ReadInt();
+			s_allianceName = stream.ReadStringReference(900000);
 
 			if (stream.ReadBoolean())
 			{
-				m_replayShardId = stream.ReadInt();
+				i_replayShardId = stream.ReadInt();
 				m_replayId = stream.ReadLong();
 			}
 		}
@@ -51,19 +51,19 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_state);
-			encoder.WriteInt(m_tournamentId);
-			encoder.WriteInt(m_dayNumber);
-			encoder.WriteString(m_battleLogJSON);
-			encoder.WriteInt(m_majorVersion);
-			encoder.WriteInt(m_minorVersion);
-			encoder.WriteInt(m_contentVersion);
-			encoder.WriteStringReference(m_allianceName);
+			encoder.WriteInt(i_state);
+			encoder.WriteInt(i_tournamentId);
+			encoder.WriteInt(i_dayNumber);
+			encoder.WriteString(s_battleLogJSON);
+			encoder.WriteInt(i_majorVersion);
+			encoder.WriteInt(i_minorVersion);
+			encoder.WriteInt(i_contentVersion);
+			encoder.WriteStringReference(s_allianceName);
 
 			if (m_replayId != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteInt(m_replayShardId);
+				encoder.WriteInt(i_replayShardId);
 				encoder.WriteLong(m_replayId);
 			}
 			else
@@ -76,67 +76,67 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 		{
 			base.Destruct();
 
-			m_state = 0;
-			m_tournamentId = -1;
-			m_dayNumber = -1;
-			m_battleLogJSON = null;
-			m_replayJSON = null;
-			m_majorVersion = 0;
-			m_minorVersion = 0;
-			m_contentVersion = 0;
-			m_allianceName = string.Empty;
-			m_replayShardId = -1;
+			i_state = 0;
+			i_tournamentId = -1;
+			i_dayNumber = -1;
+			s_battleLogJSON = null;
+			s_replayJSON = null;
+			i_majorVersion = 0;
+			i_minorVersion = 0;
+			i_contentVersion = 0;
+			s_allianceName = string.Empty;
+			i_replayShardId = -1;
 			m_replayId = null;
 		}
 
 		public int GetState()
 		{
-			return m_state;
+			return i_state;
 		}
 
 		public int GetTournamentId()
 		{
-			return m_tournamentId;
+			return i_tournamentId;
 		}
 
 		public int GetDayNumber()
 		{
-			return m_dayNumber;
+			return i_dayNumber;
 		}
 
 		public string GetBattleLogJSON()
 		{
-			return m_battleLogJSON;
+			return s_battleLogJSON;
 		}
 
 		public string GetReplayJSON()
 		{
-			return m_replayJSON;
+			return s_replayJSON;
 		}
 
 		public int GetMajorVersion()
 		{
-			return m_majorVersion;
+			return i_majorVersion;
 		}
 
 		public int GetMinorVersion()
 		{
-			return m_minorVersion;
+			return i_minorVersion;
 		}
 
 		public int GetContentVersion()
 		{
-			return m_contentVersion;
+			return i_contentVersion;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public int GetReplayShardId()
 		{
-			return m_replayShardId;
+			return i_replayShardId;
 		}
 
 		public LogicLong GetReplayId()
@@ -155,13 +155,13 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			{
 				LegendBattleStreamEntry legendBattleEntry = (LegendBattleStreamEntry)entry;
 
-				m_state = legendBattleEntry.m_state;
-				m_replayShardId = legendBattleEntry.m_replayId != null ? legendBattleEntry.m_replayShardId : -1;
+				i_state = legendBattleEntry.i_state;
+				i_replayShardId = legendBattleEntry.m_replayId != null ? legendBattleEntry.i_replayShardId : -1;
 				m_replayId = legendBattleEntry.m_replayId?.Clone();
-				m_battleLogJSON = legendBattleEntry.m_battleLogJSON;
-				m_majorVersion = legendBattleEntry.m_majorVersion;
-				m_minorVersion = legendBattleEntry.m_minorVersion;
-				m_contentVersion = legendBattleEntry.m_contentVersion;
+				s_battleLogJSON = legendBattleEntry.s_battleLogJSON;
+				i_majorVersion = legendBattleEntry.i_majorVersion;
+				i_minorVersion = legendBattleEntry.i_minorVersion;
+				i_contentVersion = legendBattleEntry.i_contentVersion;
 			}
 		}
 	}

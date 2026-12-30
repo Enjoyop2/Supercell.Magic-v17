@@ -17,11 +17,11 @@ namespace Supercell.Magic.Logic.Command.Home
 		private LogicLong m_enemyClanId;
 		private LogicData m_battleModifier;
 
-		private string m_message;
+		private string s_message;
 
-		private int m_timeId1;
-		private int m_timeId2;
-		private int m_value56;
+		private int i_timeId1;
+		private int i_timeId2;
+		private int i_value56;
 
 		public LogicSendArrangedWarRequestCommand()
 		{
@@ -36,10 +36,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			m_excludedPlayerIds = LogicStartAllianceWarCommand.DecodePlayerIds(stream, "Number of excluded players ({0}) is too high.");
 			m_includedPlayerIds = LogicStartAllianceWarCommand.DecodePlayerIds(stream, "Number of included players ({0}) is too high.");
 			m_enemyClanId = stream.ReadLong();
-			m_timeId1 = stream.ReadInt();
-			m_timeId2 = stream.ReadInt();
-			m_value56 = stream.ReadInt();
-			m_message = stream.ReadString(900000);
+			i_timeId1 = stream.ReadInt();
+			i_timeId2 = stream.ReadInt();
+			i_value56 = stream.ReadInt();
+			s_message = stream.ReadString(900000);
 			m_battleModifier = ByteStreamHelper.ReadDataReference(stream, LogicDataType.BATTLE_MODIFIER);
 		}
 
@@ -50,10 +50,10 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicStartAllianceWarCommand.EncodePlayerIds(encoder, m_excludedPlayerIds);
 			LogicStartAllianceWarCommand.EncodePlayerIds(encoder, m_includedPlayerIds);
 			encoder.WriteLong(m_enemyClanId);
-			encoder.WriteInt(m_timeId1);
-			encoder.WriteInt(m_timeId2);
-			encoder.WriteInt(m_value56);
-			encoder.WriteString(m_message);
+			encoder.WriteInt(i_timeId1);
+			encoder.WriteInt(i_timeId2);
+			encoder.WriteInt(i_value56);
+			encoder.WriteString(s_message);
 			ByteStreamHelper.WriteDataReference(encoder, m_battleModifier);
 		}
 
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			m_includedPlayerIds = null;
 			m_enemyClanId = null;
 			m_battleModifier = null;
-			m_message = null;
+			s_message = null;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -85,7 +85,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (m_value56 != 1 && m_value56 != 2)
+			if (i_value56 != 1 && i_value56 != 2)
 			{
 				return -5;
 			}
@@ -122,8 +122,8 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			bunkerComponent.StartArrangedWarCooldownTime();
-			homeOwnerAvatar.GetChangeListener().StartArrangedWar(m_excludedPlayerIds, m_includedPlayerIds, m_enemyClanId, m_message,
-																 m_timeId1, m_timeId2, m_value56, m_battleModifier);
+			homeOwnerAvatar.GetChangeListener().StartArrangedWar(m_excludedPlayerIds, m_includedPlayerIds, m_enemyClanId, s_message,
+																 i_timeId1, i_timeId2, i_value56, m_battleModifier);
 			return 0;
 		}
 	}

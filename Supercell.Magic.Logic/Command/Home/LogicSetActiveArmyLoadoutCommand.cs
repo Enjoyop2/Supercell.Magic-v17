@@ -16,29 +16,29 @@ namespace Supercell.Magic.Logic.Command.Home
 		private const int SOURCE_COOKBOOK = 1;
 		private const int SOURCE_CALENDAR_EVENT = 2;
 
-		private int m_loadoutIndex;
-		private int m_calendarEventId;
-		private bool m_keepClanCastle;
-		private int m_source;
+		private int i_loadoutIndex;
+		private int i_calendarEventId;
+		private bool b_keepClanCastle;
+		private int i_source;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutIndex = stream.ReadVInt();
-			m_calendarEventId = stream.ReadVInt();
-			m_keepClanCastle = stream.ReadBoolean();
-			m_source = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_calendarEventId = stream.ReadVInt();
+			b_keepClanCastle = stream.ReadBoolean();
+			i_source = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_calendarEventId);
-			encoder.WriteBoolean(m_keepClanCastle);
-			encoder.WriteVInt(m_source);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_calendarEventId);
+			encoder.WriteBoolean(b_keepClanCastle);
+			encoder.WriteVInt(i_source);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -54,7 +54,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_loadoutIndex < 0)
+			if (i_loadoutIndex < 0)
 			{
 				return -3;
 			}
@@ -62,25 +62,25 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicCalendar calendar = level.GetCalendar();
 			LogicArmyLoadout loadout;
 
-			switch (m_source)
+			switch (i_source)
 			{
 				case LogicSetActiveArmyLoadoutCommand.SOURCE_SAVED:
-					if (m_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
+					if (i_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
 					{
 						return -4;
 					}
 
-					loadout = new LogicArmyLoadout(level.GetSavedArmyLoadouts()[m_loadoutIndex]);
+					loadout = new LogicArmyLoadout(level.GetSavedArmyLoadouts()[i_loadoutIndex]);
 					break;
 				case LogicSetActiveArmyLoadoutCommand.SOURCE_COOKBOOK:
 					LogicDataTable table = LogicDataTables.GetTable(LogicDataType.COOKBOOK_ARMY);
 
-					if (m_loadoutIndex >= table.GetItemCount())
+					if (i_loadoutIndex >= table.GetItemCount())
 					{
 						return -8;
 					}
 
-					LogicCookbookArmyData cookbookData = (LogicCookbookArmyData)table.GetItemAt(m_loadoutIndex);
+					LogicCookbookArmyData cookbookData = (LogicCookbookArmyData)table.GetItemAt(i_loadoutIndex);
 
 					if (cookbookData.IsEnableByCalendar())
 					{
@@ -103,7 +103,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					loadout = LogicArmyLoadout.CreateFrom(cookbookData);
 					break;
 				case LogicSetActiveArmyLoadoutCommand.SOURCE_CALENDAR_EVENT:
-					LogicCalendarEvent calendarEvent = calendar.GetCalendarEventById(m_calendarEventId);
+					LogicCalendarEvent calendarEvent = calendar.GetCalendarEventById(i_calendarEventId);
 
 					if (calendarEvent == null)
 					{
@@ -154,7 +154,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return result;
 			}
 
-			level.SetActiveArmyLoadout(loadout, m_keepClanCastle);
+			level.SetActiveArmyLoadout(loadout, b_keepClanCastle);
 			level.ApplyActiveArmyLoadout(false);
 			level.GetHomeOwnerAvatar().SetActiveArmyLoadoutType(loadout.GetLoadoutType());
 

@@ -9,23 +9,23 @@ namespace Supercell.Magic.Logic.Command.Server
 	{
 		private const int REENGAGEMENT_BATTLE_FAILED = 130;
 
-		private int m_errorCode;
-		private int m_failedCommandType;
+		private int i_errorCode;
+		private int i_failedCommandType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_errorCode = stream.ReadVInt();
-			m_failedCommandType = stream.ReadVInt();
+			i_errorCode = stream.ReadVInt();
+			i_failedCommandType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_errorCode);
-			encoder.WriteVInt(m_failedCommandType);
+			encoder.WriteVInt(i_errorCode);
+			encoder.WriteVInt(i_failedCommandType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -36,10 +36,10 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicCommandFailedCommand::execute (0x10098D510)
-			switch ((LogicCommandType)m_failedCommandType)
+			switch ((LogicCommandType)i_failedCommandType)
 			{
 				case LogicCommandType.SET_CREATOR_TAG:
-					level.GetGameListener().SetCreatorTagFailed(m_errorCode);
+					level.GetGameListener().SetCreatorTagFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.SHARE_REPLAY:
 					LogicBuilding allianceCastle = level.GetGameObjectManagerAt(0).GetAllianceCastle();
@@ -50,36 +50,36 @@ namespace Supercell.Magic.Logic.Command.Server
 					}
 
 					allianceCastle.GetBunkerComponent().StopReplayShareCooldownTime();
-					level.GetGameListener().ShareReplayFailed(m_errorCode);
+					level.GetGameListener().ShareReplayFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.START_ALLIANCE_WAR:
 				case LogicCommandType.ACCEPT_ARRANGED_WAR:
 				case LogicCommandType.SEND_ARRANGED_WAR_REQUEST:
-					level.GetGameListener().StartAllianceWarFailed(m_errorCode);
+					level.GetGameListener().StartAllianceWarFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.TAKE_ALLIANCE_WAR_SNAP_SHOT:
-					level.GetGameListener().AllianceWarSnapShotFailed(m_errorCode);
+					level.GetGameListener().AllianceWarSnapShotFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.CHALLENGE:
-					level.GetGameListener().ChallengeFailed(m_errorCode);
+					level.GetGameListener().ChallengeFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.ALLIANCE_GAMES_START_TASK_RESERVATION:
 				case LogicCommandType.ALLIANCE_GAMES_COMPLETE_TASK:
 				case LogicCommandType.ALLIANCE_GAMES_DISCARD_TASK:
-					level.GetGameListener().AllianceGameOperationFailed(m_errorCode);
+					level.GetGameListener().AllianceGameOperationFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.SEND_WAR_LEAGUE_BONUSES:
-					level.GetGameListener().SendWarLeagueBonusesFailed(m_errorCode);
+					level.GetGameListener().SendWarLeagueBonusesFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.SIGN_UP_LEGENDARY_MATCHMAKING:
-					level.GetGameListener().LegendLeagueSignUpFailed(m_errorCode);
+					level.GetGameListener().LegendLeagueSignUpFailed(i_errorCode);
 					return 0;
 				case LogicCommandType.BUY_SHIELD:
 					level.GetGameListener().BuyLegendShieldFinished(null, false);
 					return 0;
 			}
 
-			if (m_errorCode == LogicCommandFailedCommand.REENGAGEMENT_BATTLE_FAILED)
+			if (i_errorCode == LogicCommandFailedCommand.REENGAGEMENT_BATTLE_FAILED)
 			{
 				level.GetGameListener().ReengagementBattleVesusOwnVillageFailed(LogicCommandFailedCommand.REENGAGEMENT_BATTLE_FAILED);
 				return 0;

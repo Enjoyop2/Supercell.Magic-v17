@@ -5,63 +5,63 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AutomatedAllianceMailAvatarStreamEntry : AvatarStreamEntry
 	{
-		private string m_message;
+		private string s_message;
 		private LogicLong m_allianceId;
-		private string m_value56;
-		private int m_value64;
-		private string m_newLeaderCandidateName;
-		private int m_leaderInactiveDays;
-		private int m_daysToRotation;
+		private string s_value56;
+		private int i_value64;
+		private string s_newLeaderCandidateName;
+		private int i_leaderInactiveDays;
+		private int i_daysToRotation;
 
 		public AutomatedAllianceMailAvatarStreamEntry()
 		{
-			m_value64 = -1;
-			m_leaderInactiveDays = -1;
-			m_daysToRotation = -1;
+			i_value64 = -1;
+			i_leaderInactiveDays = -1;
+			i_daysToRotation = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_message = stream.ReadString(900000);
+			s_message = stream.ReadString(900000);
 			m_allianceId = stream.ReadLong();
-			m_value56 = stream.ReadString(900000);
-			m_value64 = stream.ReadInt();
-			m_newLeaderCandidateName = stream.ReadString(900000);
-			m_leaderInactiveDays = stream.ReadInt();
-			m_daysToRotation = stream.ReadInt();
+			s_value56 = stream.ReadString(900000);
+			i_value64 = stream.ReadInt();
+			s_newLeaderCandidateName = stream.ReadString(900000);
+			i_leaderInactiveDays = stream.ReadInt();
+			i_daysToRotation = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteString(m_message);
+			encoder.WriteString(s_message);
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteString(m_value56);
-			encoder.WriteInt(m_value64);
-			encoder.WriteString(m_newLeaderCandidateName);
-			encoder.WriteInt(m_leaderInactiveDays);
-			encoder.WriteInt(m_daysToRotation);
+			encoder.WriteString(s_value56);
+			encoder.WriteInt(i_value64);
+			encoder.WriteString(s_newLeaderCandidateName);
+			encoder.WriteInt(i_leaderInactiveDays);
+			encoder.WriteInt(i_daysToRotation);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_message = null;
+			s_message = null;
 			m_allianceId = null;
-			m_value56 = null;
-			m_value64 = -1;
-			m_newLeaderCandidateName = null;
-			m_leaderInactiveDays = -1;
-			m_daysToRotation = -1;
+			s_value56 = null;
+			i_value64 = -1;
+			s_newLeaderCandidateName = null;
+			i_leaderInactiveDays = -1;
+			i_daysToRotation = -1;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public LogicLong GetAllianceId()
@@ -71,17 +71,17 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public string GetNewLeaderCandidateName()
 		{
-			return m_newLeaderCandidateName;
+			return s_newLeaderCandidateName;
 		}
 
 		public int GetLeaderInactiveDays()
 		{
-			return m_leaderInactiveDays;
+			return i_leaderInactiveDays;
 		}
 
 		public int GetDaysToRotation()
 		{
-			return m_daysToRotation;
+			return i_daysToRotation;
 		}
 
 		public override AvatarStreamEntryType GetStreamEntryType()
@@ -95,10 +95,10 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			{
 				AutomatedAllianceMailAvatarStreamEntry mailEntry = (AutomatedAllianceMailAvatarStreamEntry)entry;
 
-				m_message = mailEntry.m_message;
-				m_newLeaderCandidateName = mailEntry.m_newLeaderCandidateName;
-				m_leaderInactiveDays = mailEntry.m_leaderInactiveDays;
-				m_daysToRotation = mailEntry.m_daysToRotation;
+				s_message = mailEntry.s_message;
+				s_newLeaderCandidateName = mailEntry.s_newLeaderCandidateName;
+				i_leaderInactiveDays = mailEntry.i_leaderInactiveDays;
+				i_daysToRotation = mailEntry.i_daysToRotation;
 			}
 		}
 	}

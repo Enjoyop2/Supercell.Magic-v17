@@ -11,29 +11,29 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>Moves the player into the Legend League (1) or back to the other battles (0).</summary>
 	public sealed class LogicSetMatchmakingTypeCommand : LogicServerCommand
 	{
-		private int m_matchmakingType;
-		private int m_shieldEndTime;
-		private int m_value32;
-		private int m_value36;
+		private int i_matchmakingType;
+		private int i_shieldEndTime;
+		private int i_value32;
+		private int i_value36;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_matchmakingType = stream.ReadInt();
-			m_shieldEndTime = stream.ReadInt();
-			m_value32 = stream.ReadInt();
-			m_value36 = stream.ReadInt();
+			i_matchmakingType = stream.ReadInt();
+			i_shieldEndTime = stream.ReadInt();
+			i_value32 = stream.ReadInt();
+			i_value36 = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_matchmakingType);
-			encoder.WriteInt(m_shieldEndTime);
-			encoder.WriteInt(m_value32);
-			encoder.WriteInt(m_value36);
+			encoder.WriteInt(i_matchmakingType);
+			encoder.WriteInt(i_shieldEndTime);
+			encoder.WriteInt(i_value32);
+			encoder.WriteInt(i_value36);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -2;
 			}
 
-			if (playerAvatar.GetMatchmakingType() == m_matchmakingType)
+			if (playerAvatar.GetMatchmakingType() == i_matchmakingType)
 			{
 				return -3;
 			}
@@ -81,7 +81,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -7;
 			}
 
-			switch (m_matchmakingType)
+			switch (i_matchmakingType)
 			{
 				case 0:
 					{
@@ -89,7 +89,7 @@ namespace Supercell.Magic.Logic.Command.Server
 						playerAvatar.GetChangeListener().Slot992(0);
 
 						int guardSeconds = 60 * playerAvatar.GetLeagueTypeData().GetVillageGuardInMins();
-						int shieldSeconds = LogicMath.Max(m_shieldEndTime - level.GetGameMode().GetCurrentTime(), 0);
+						int shieldSeconds = LogicMath.Max(i_shieldEndTime - level.GetGameMode().GetCurrentTime(), 0);
 
 						level.GetGameMode().SetShieldRemainingSeconds(shieldSeconds);
 						level.GetGameMode().SetVillageGuardRemainingSeconds(guardSeconds);

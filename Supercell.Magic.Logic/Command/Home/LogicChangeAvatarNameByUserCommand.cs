@@ -11,18 +11,18 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player takes another name. The first one is free, the next ones cost gems.</summary>
 	public sealed class LogicChangeAvatarNameByUserCommand : LogicCommand
 	{
-		private string m_avatarName;
+		private string s_avatarName;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_avatarName = stream.ReadString(900000);
+			s_avatarName = stream.ReadString(900000);
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_avatarName);
+			encoder.WriteString(s_avatarName);
 
 			base.Encode(encoder);
 		}
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_avatarName == null)
+			if (s_avatarName == null)
 			{
 				return -10;
 			}
@@ -63,13 +63,13 @@ namespace Supercell.Magic.Logic.Command.Home
 			int nameChangeState = playerAvatar.GetNameChangeState();
 			string oldName = playerAvatar.GetName();
 
-			if (nameChangeState != -1 && oldName == m_avatarName)
+			if (nameChangeState != -1 && oldName == s_avatarName)
 			{
 				level.GetGameListener().AvatarNameChangeFailed(11);
 				return -6;
 			}
 
-			if (!playerAvatar.GetChangeListener().Slot40(m_avatarName))
+			if (!playerAvatar.GetChangeListener().Slot40(s_avatarName))
 			{
 				level.GetGameListener().AvatarNameChangeFailed(8);
 				return -11;
@@ -92,12 +92,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.UseDiamonds(cost);
 			}
 
-			playerAvatar.SetName(m_avatarName);
+			playerAvatar.SetName(s_avatarName);
 			playerAvatar.SetNameSetByUser(true);
 			playerAvatar.SetNameChangeState(nameChangeState + 1);
 			level.GetGameListener().AvatarNameChanged(nameChangeState + 1, null);
 			level.SetLastNameChange(level.GetGameMode().GetCurrentTime());
-			playerAvatar.GetChangeListener().Slot32(nameChangeState + 1, oldName, m_avatarName, cost, level.GetVillageType());
+			playerAvatar.GetChangeListener().Slot32(nameChangeState + 1, oldName, s_avatarName, cost, level.GetVillageType());
 			return 0;
 		}
 

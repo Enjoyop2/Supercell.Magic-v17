@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBoostUnitProduction : LogicCommand
 	{
-		private int m_productionType;
-		private int m_boostResource;
+		private int i_productionType;
+		private int i_boostResource;
 
 		public LogicBoostUnitProduction()
 		{
@@ -20,15 +20,15 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_productionType = stream.ReadInt();
-			m_boostResource = stream.ReadInt();
+			i_productionType = stream.ReadInt();
+			i_boostResource = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_productionType);
-			encoder.WriteInt(m_boostResource);
+			encoder.WriteInt(i_productionType);
+			encoder.WriteInt(i_boostResource);
 			base.Encode(encoder);
 		}
 
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			if (m_boostResource == 1)
+			if (i_boostResource == 1)
 			{
 				LogicBoosterData boosterData = LogicDataTables.GetTrainingBoosterData();
 
@@ -74,12 +74,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return 0;
 			}
 
-			if (m_boostResource != 0)
+			if (i_boostResource != 0)
 			{
 				return -63;
 			}
 
-			LogicUnitProduction production = level.GetGameObjectManagerAt(0).GetUnitProduction(m_productionType);
+			LogicUnitProduction production = level.GetGameObjectManagerAt(0).GetUnitProduction(i_productionType);
 
 			if (production == null)
 			{
@@ -99,7 +99,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			playerAvatar.UseDiamonds(cost);
-			playerAvatar.GetChangeListener().DiamondPurchaseMade(m_productionType != 0 ? 15 : 14, 0, 0, cost, level.GetVillageType());
+			playerAvatar.GetChangeListener().DiamondPurchaseMade(i_productionType != 0 ? 15 : 14, 0, 0, cost, level.GetVillageType());
 			production.Boost(production.GetMaxBoostTimeSecs(), false);
 			LogicGamePlayUtil.RefreshProductionBuildings(level);
 			return 0;

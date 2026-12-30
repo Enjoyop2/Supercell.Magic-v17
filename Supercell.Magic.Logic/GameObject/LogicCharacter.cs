@@ -12,47 +12,47 @@ namespace Supercell.Magic.Logic.GameObject
 {
 	public sealed class LogicCharacter : LogicGameObject
 	{
-		private int m_dieTime; // 280
-		private int m_value284;
-		private int m_value288;
-		private int m_value292;
-		private int m_upgradeLevel; // 296
-		private int m_spawnDelay; // 300
-		private int m_spawnTimer; // 304
-		private int m_noClipping; // 308
-		private int m_abilityTriggerTime; // 336
-		private int m_abilityTime; // 340
-		private int m_value344;
-		private int m_abilityCooldown; // 348
-		private int m_summonSpawnCount; // 352
-		private int m_abilityAttackCount; // 356
-		private int m_value360;
-		private int m_value364;
-		private int m_autoMergeSize; // 368
-		private int m_autoMergeTime; // 372
-		private int m_value396;
-		private int m_duplicateLifeTime; // 440
-		private int m_rageAloneTime; // 444
-		private int m_activationTimeState; // 448
-		private int m_activationTime; // 452
-		private int m_loseHpTime; // 456
-		private int m_value460;
-		private int m_value516;
-		private int m_value520;
+		private int i_dieTime; // 280
+		private int i_value284;
+		private int i_value288;
+		private int i_value292;
+		private int i_upgradeLevel; // 296
+		private int i_spawnDelay; // 300
+		private int i_spawnTimer; // 304
+		private int i_noClipping; // 308
+		private int i_abilityTriggerTime; // 336
+		private int i_abilityTime; // 340
+		private int i_value344;
+		private int i_abilityCooldown; // 348
+		private int i_summonSpawnCount; // 352
+		private int i_abilityAttackCount; // 356
+		private int i_value360;
+		private int i_value364;
+		private int i_autoMergeSize; // 368
+		private int i_autoMergeTime; // 372
+		private int i_value396;
+		private int i_duplicateLifeTime; // 440
+		private int i_rageAloneTime; // 444
+		private int i_activationTimeState; // 448
+		private int i_activationTime; // 452
+		private int i_loseHpTime; // 456
+		private int i_value460;
+		private int i_value516;
+		private int i_value520;
 
-		private bool m_ejected; // 384
-		private bool m_hasSpawnDelay; // 385
-		private bool m_retributionSpellCreated; // 387
-		private bool m_isClonedUnit; // 388
-		private bool m_flying; // 389
-		private bool m_spawnedFromAllianceCastle; // 390
-		private bool m_value391;
-		private bool m_value392;
-		private bool m_recalled; // 393
-		private bool m_value394;
-		private bool m_value395;
-		private bool m_value512;
-		private bool m_value536;
+		private bool b_ejected; // 384
+		private bool b_hasSpawnDelay; // 385
+		private bool b_retributionSpellCreated; // 387
+		private bool b_isClonedUnit; // 388
+		private bool b_flying; // 389
+		private bool b_spawnedFromAllianceCastle; // 390
+		private bool b_value391;
+		private bool b_value392;
+		private bool b_recalled; // 393
+		private bool b_value394;
+		private bool b_value395;
+		private bool b_value512;
+		private bool b_value536;
 
 		private LogicSpell m_auraSpell; // 400
 		private LogicSpell m_abilitySpell; // 424
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicCharacterData characterData = (LogicCharacterData)data;
 
-			m_flying = characterData.IsFlying();
+			b_flying = characterData.IsFlying();
 
 			AddComponent(new LogicHitpointComponent(this, characterData.GetHitpoints(0), 0));
 
@@ -88,7 +88,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			AddComponent(combatComponent);
 
-			AddComponent(new LogicMovementComponent(this, characterData.GetSpeed(), m_flying, characterData.IsUnderground(),
+			AddComponent(new LogicMovementComponent(this, characterData.GetSpeed(), b_flying, characterData.IsUnderground(),
 														 characterData.GetAvoidNoiseInAttackPositionSelection()));
 			SetUpgradeLevel(0);
 
@@ -167,8 +167,8 @@ namespace Supercell.Magic.Logic.GameObject
 			m_value464 = null;
 			m_value472 = null;
 			m_value528 = null;
-			m_value520 = 0;
-			m_value536 = false;
+			i_value520 = 0;
+			b_value536 = false;
 			m_spawnedTroops.Clear();
 			m_value408.Clear();
 		}
@@ -185,7 +185,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public LogicAttackerItemData GetCombatComponentData()
 		{
-			return GetCharacterData().GetAttackerItemData(m_upgradeLevel);
+			return GetCharacterData().GetAttackerItemData(i_upgradeLevel);
 		}
 
 		public override LogicGameObjectType GetGameObjectType()
@@ -200,7 +200,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool IsFlying()
 		{
-			return m_flying;
+			return b_flying;
 		}
 
 		public override bool IsSiegeMachine()
@@ -210,37 +210,37 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool IsValidTarget272()
 		{
-			return m_spawnDelay <= 0 && m_spawnTimer < 1;
+			return i_spawnDelay <= 0 && i_spawnTimer < 1;
 		}
 
 		public int GetUpgradeLevel()
 		{
-			return m_upgradeLevel;
+			return i_upgradeLevel;
 		}
 
 		public int GetSpawnDelay()
 		{
-			return m_spawnDelay;
+			return i_spawnDelay;
 		}
 
 		public void SetSpawnDelay(int ms)
 		{
-			m_spawnDelay = ms;
+			i_spawnDelay = ms;
 
 			if (ms >= 1)
 			{
-				m_hasSpawnDelay = true;
+				b_hasSpawnDelay = true;
 			}
 		}
 
 		public int GetSpawnIdleTime()
 		{
-			return m_spawnTimer;
+			return i_spawnTimer;
 		}
 
 		public void SetSpawnTimer(int ms)
 		{
-			m_spawnTimer = ms;
+			i_spawnTimer = ms;
 		}
 
 		public int GetSummonTroopCount()
@@ -255,24 +255,24 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetAbilityTime()
 		{
-			return m_abilityTime;
+			return i_abilityTime;
 		}
 
 		/// <summary>The level of the extra power with which the hero uses its ability.</summary>
 		public int GetValue344()
 		{
-			return m_value344;
+			return i_value344;
 		}
 
 		public bool GetIsClonedUnit()
 		{
-			return m_isClonedUnit;
+			return b_isClonedUnit;
 		}
 
 		public void SetIsClonedUnit(bool clonedUnit, int lifeTime)
 		{
-			m_isClonedUnit = clonedUnit;
-			m_duplicateLifeTime = lifeTime;
+			b_isClonedUnit = clonedUnit;
+			i_duplicateLifeTime = lifeTime;
 
 			LogicMovementComponent movementComponent = GetMovementComponent();
 
@@ -284,7 +284,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetDuplicateLifeTime()
 		{
-			return m_duplicateLifeTime;
+			return i_duplicateLifeTime;
 		}
 
 		public void SetValue464(LogicCharacterData value)
@@ -301,12 +301,12 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>The hitpoints in percent that the unit had when it killed itself.</summary>
 		public int GetValue516()
 		{
-			return m_value516;
+			return i_value516;
 		}
 
 		public void SetSpawnedFromAllianceCastle()
 		{
-			m_spawnedFromAllianceCastle = true;
+			b_spawnedFromAllianceCastle = true;
 		}
 
 		public int GetMaxHitpoints()
@@ -317,39 +317,39 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool GetValue391()
 		{
-			return m_value391;
+			return b_value391;
 		}
 
 		public bool GetRecalled()
 		{
-			return m_recalled;
+			return b_recalled;
 		}
 
 		/// <summary>Whether the recalled unit has been deployed again.</summary>
 		public bool GetValue394()
 		{
-			return m_value394;
+			return b_value394;
 		}
 
 		public bool GetValue395()
 		{
-			return m_value395;
+			return b_value395;
 		}
 
 		public void SetValue395(bool value)
 		{
-			m_value395 = value;
+			b_value395 = value;
 		}
 
 		public bool GetValue512()
 		{
-			return m_value512;
+			return b_value512;
 		}
 
 		/// <summary>Whether another unit is attached to this one.</summary>
 		public void SetValue512(bool value)
 		{
-			m_value512 = value;
+			b_value512 = value;
 		}
 
 		/// <summary>The equipment of the hero.</summary>
@@ -368,7 +368,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicCharacterData data = GetCharacterData();
 
-			m_upgradeLevel = LogicMath.Clamp(upgLevel, 0, data.GetUpgradeLevelCount() - 1);
+			i_upgradeLevel = LogicMath.Clamp(upgLevel, 0, data.GetUpgradeLevelCount() - 1);
 
 			LogicCombatComponent combatComponent = GetCombatComponent();
 			LogicHitpointComponent hitpointComponent = GetHitpointComponent();
@@ -397,7 +397,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			int hitpoints = data.GetHitpoints(m_upgradeLevel);
+			int hitpoints = data.GetHitpoints(i_upgradeLevel);
 			int damagePercentage = 100;
 
 			if (data.GetScaleByTH())
@@ -416,14 +416,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 			hitpointComponent.SetMaxHitpoints(hitpoints);
 			hitpointComponent.SetHitpoints(hitpoints);
-			hitpointComponent.SetDieEffect(data.GetDieEffect(m_upgradeLevel), data.GetDieEffect2(m_upgradeLevel));
+			hitpointComponent.SetDieEffect(data.GetDieEffect(i_upgradeLevel), data.GetDieEffect2(i_upgradeLevel));
 
 			if (combatComponent != null)
 			{
-				combatComponent.SetData(data.GetAttackerItemData(m_upgradeLevel), damagePercentage);
+				combatComponent.SetData(data.GetAttackerItemData(i_upgradeLevel), damagePercentage);
 			}
 
-			if (data.HasSpecialAbilities(m_upgradeLevel))
+			if (data.HasSpecialAbilities(i_upgradeLevel))
 			{
 				bool create = specialAbilityComponent == null;
 
@@ -432,7 +432,7 @@ namespace Supercell.Magic.Logic.GameObject
 					specialAbilityComponent = new LogicSpecialAbilityComponent(this);
 				}
 
-				specialAbilityComponent.SetData(data.GetSpecialAbilities(m_upgradeLevel), data.GetSpecialAbilitiesLevel(m_upgradeLevel));
+				specialAbilityComponent.SetData(data.GetSpecialAbilities(i_upgradeLevel), data.GetSpecialAbilitiesLevel(i_upgradeLevel));
 
 				if (create)
 				{
@@ -452,7 +452,7 @@ namespace Supercell.Magic.Logic.GameObject
 					flying = heroData.IsFlying();
 				}
 
-				m_flying = flying;
+				b_flying = flying;
 
 				if (movementComponent != null)
 				{
@@ -500,7 +500,7 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						if (specialAbilityComponent != null)
 						{
-							if (!data.HasSpecialAbilities(m_upgradeLevel))
+							if (!data.HasSpecialAbilities(i_upgradeLevel))
 							{
 								specialAbilityComponent.SetData(new LogicArrayList<LogicSpecialAbilityData>(), new LogicArrayList<int>());
 							}
@@ -523,7 +523,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (data.GetAutoMergeDistance() >= 1)
 			{
-				m_autoMergeTime = 2000;
+				i_autoMergeTime = 2000;
 			}
 
 			if (movementComponent != null)
@@ -559,12 +559,12 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						LogicCharacterData unitData = data.GetBunkerTroopType(i);
 
-						int unitCount = data.GetBunkerTroopCount(i, m_upgradeLevel);
+						int unitCount = data.GetBunkerTroopCount(i, i_upgradeLevel);
 						int unitLevel;
 
 						if (unitData.IsSecondaryTroop())
 						{
-							unitLevel = LogicMath.Min(m_upgradeLevel, unitData.GetUpgradeLevelCount() - 1);
+							unitLevel = LogicMath.Min(i_upgradeLevel, unitData.GetUpgradeLevelCount() - 1);
 						}
 						else if (trainerAvatar != null)
 						{
@@ -618,28 +618,28 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (IsHero())
 				{
-					m_level.GetBattleLog().IncrementDefendingHeroKilled((LogicHeroData)data, m_upgradeLevel);
+					m_level.GetBattleLog().IncrementDefendingHeroKilled((LogicHeroData)data, i_upgradeLevel);
 				}
-				else if (!data.IsSecondaryTroop() && m_level.GetVillageType() == 0 && m_spawnedFromAllianceCastle)
+				else if (!data.IsSecondaryTroop() && m_level.GetVillageType() == 0 && b_spawnedFromAllianceCastle)
 				{
 					LogicAvatar homeOwnerAvatar = m_level.GetHomeOwnerAvatar();
 
 					LogicCharacterData allianceUnitData = m_value464 ?? data;
 
-					homeOwnerAvatar.RemoveAllianceUnit(allianceUnitData, m_upgradeLevel);
-					homeOwnerAvatar.GetChangeListener().AllianceUnitRemoved(allianceUnitData, m_upgradeLevel);
+					homeOwnerAvatar.RemoveAllianceUnit(allianceUnitData, i_upgradeLevel);
+					homeOwnerAvatar.GetChangeListener().AllianceUnitRemoved(allianceUnitData, i_upgradeLevel);
 				}
 			}
 
 			LogicCharacterData secondaryTroop = data.GetSecondaryTroop();
 
-			if (secondaryTroop != null && !(m_ejected && data.GetDontSpawnSecondaryWhenEjected()))
+			if (secondaryTroop != null && !(b_ejected && data.GetDontSpawnSecondaryWhenEjected()))
 			{
-				if (data.GetEvolveToCharacter(m_upgradeLevel) != null)
+				if (data.GetEvolveToCharacter(i_upgradeLevel) != null)
 				{
 					Evolve();
 				}
-				else if (!secondaryTroop.IsMeteoriteGolemSmall() || m_value516 >= 1)
+				else if (!secondaryTroop.IsMeteoriteGolemSmall() || i_value516 >= 1)
 				{
 					SpawnEventParams spawnEventParams = new SpawnEventParams(null, 0, 0);
 
@@ -651,7 +651,7 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						LogicHitpointComponent spawnedHitpointComponent = spawnedCharacter.GetHitpointComponent();
 
-						spawnedHitpointComponent.SetHitpoints(LogicMath.Max(spawnedHitpointComponent.GetMaxHitpoints() * m_value516 / 10000, 1));
+						spawnedHitpointComponent.SetHitpoints(LogicMath.Max(spawnedHitpointComponent.GetMaxHitpoints() * i_value516 / 10000, 1));
 					}
 				}
 			}
@@ -667,7 +667,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				LogicCharacter master = (LogicCharacter)GetCombatComponent().GetMaster();
 
-				if (master != null && !master.IsValidTarget272() && (!master.m_recalled || master.m_value394))
+				if (master != null && !master.IsValidTarget272() && (!master.b_recalled || master.b_value394))
 				{
 					LogicVector2 position = new LogicVector2();
 
@@ -676,13 +676,13 @@ namespace Supercell.Magic.Logic.GameObject
 						master.SetInitialPosition(position.m_x, position.m_y);
 					}
 
-					master.m_spawnDelay = 0;
+					master.i_spawnDelay = 0;
 				}
 			}
 
-			if (data.GetDefenseBonus(m_upgradeLevel) >= 1 && GetHitpointComponent().GetTeam() == 0)
+			if (data.GetDefenseBonus(i_upgradeLevel) >= 1 && GetHitpointComponent().GetTeam() == 0)
 			{
-				m_level.GetBattleLog().IncrementDefenseBonus(data.GetDefenseBonus(m_upgradeLevel));
+				m_level.GetBattleLog().IncrementDefenseBonus(data.GetDefenseBonus(i_upgradeLevel));
 			}
 
 			AddTombstoneIfNeeded();
@@ -772,7 +772,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (IsHero())
 			{
-				if (m_isClonedUnit)
+				if (b_isClonedUnit)
 				{
 					SetShouldDestruct();
 				}
@@ -797,7 +797,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (respawn)
 					{
-						m_value292 = (int)(1000L * m_level.GetLiveGlobalManager().GetAutoRespawnHeroesSeconds() / 64);
+						i_value292 = (int)(1000L * m_level.GetLiveGlobalManager().GetAutoRespawnHeroesSeconds() / 64);
 					}
 				}
 			}
@@ -822,7 +822,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			int count;
-			int upgLevel = LogicMath.Min(m_upgradeLevel, spawnData.GetUpgradeLevelCount() - 1);
+			int upgLevel = LogicMath.Min(i_upgradeLevel, spawnData.GetUpgradeLevelCount() - 1);
 
 			if (IsHero() || GetCombatComponent().GetAttackerItemData().IsMeteoriteGolemSmall())
 			{
@@ -831,7 +831,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				count = data.GetSecondaryTroopCount(m_upgradeLevel);
+				count = data.GetSecondaryTroopCount(i_upgradeLevel);
 
 				if (data.GetSpawnWhenDamaged() < 1)
 				{
@@ -884,7 +884,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			for (int i = 0; i < count; i++)
 			{
-				int angle = IsHero() ? 360 / LogicMath.Max((i + m_summonSpawnCount + 1) % 12, 1) : 360 * i / count;
+				int angle = IsHero() ? 360 / LogicMath.Max((i + i_summonSpawnCount + 1) % 12, 1) : 360 * i / count;
 
 				switch (spawnEventParams.GetValue44())
 				{
@@ -970,10 +970,10 @@ namespace Supercell.Magic.Logic.GameObject
 					specialAbilityComponent.AddSpecialAbility(specialAbilityData, spawnEventParams.GetSpecialAbilityLevel());
 				}
 
-				if (m_isClonedUnit)
+				if (b_isClonedUnit)
 				{
-					spawnedCharacter.m_isClonedUnit = true;
-					spawnedCharacter.m_duplicateLifeTime = m_duplicateLifeTime;
+					spawnedCharacter.b_isClonedUnit = true;
+					spawnedCharacter.i_duplicateLifeTime = i_duplicateLifeTime;
 
 					LogicMovementComponent movementComponent = spawnedCharacter.GetMovementComponent();
 
@@ -1036,7 +1036,7 @@ namespace Supercell.Magic.Logic.GameObject
 				SetupSpawnedCharacter(spawnedCharacter, team);
 				GetGameObjectManager().AddGameObject(spawnedCharacter, -1);
 
-				if (!m_isClonedUnit)
+				if (!b_isClonedUnit)
 				{
 					spawnedCharacter.ActivateSpecialAbility(false, false);
 				}
@@ -1050,7 +1050,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (IsHero())
 				{
-					m_summonSpawnCount += 1;
+					i_summonSpawnCount += 1;
 				}
 			}
 
@@ -1090,15 +1090,15 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void Evolve()
 		{
-			if (!m_value392)
+			if (!b_value392)
 			{
 				LogicCharacterData data = GetCharacterData();
-				LogicCharacterData evolveToCharacter = data.GetEvolveToCharacter(m_upgradeLevel);
+				LogicCharacterData evolveToCharacter = data.GetEvolveToCharacter(i_upgradeLevel);
 
 				GetTileMap().RemoveGameObject(this);
 
 				SpawnEventParams spawnEventParams =
-					new SpawnEventParams(evolveToCharacter, 0, LogicMath.Min(m_upgradeLevel, evolveToCharacter.GetUpgradeLevelCount() - 1));
+					new SpawnEventParams(evolveToCharacter, 0, LogicMath.Min(i_upgradeLevel, evolveToCharacter.GetUpgradeLevelCount() - 1));
 
 				spawnEventParams.SetPosition(GetX(), GetY());
 
@@ -1106,10 +1106,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (m_listener != null)
 				{
-					m_listener.PlayEffect(data.GetEvolveEffect(m_upgradeLevel));
+					m_listener.PlayEffect(data.GetEvolveEffect(i_upgradeLevel));
 				}
 
-				m_value392 = true;
+				b_value392 = true;
 
 				if (evolvedCharacter != null)
 				{
@@ -1148,7 +1148,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicObstacleData tombstoneData = GetCharacterData().GetTombstone();
 
-			if (!m_ejected && tombstoneData != null)
+			if (!b_ejected && tombstoneData != null)
 			{
 				LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
@@ -1263,12 +1263,12 @@ namespace Supercell.Magic.Logic.GameObject
 		public void SetShouldDestruct()
 		{
 			GetHitpointComponent().SetHitpoints(0);
-			m_dieTime = GetCharacterData().GetDeathShowTimeMS() + 1;
+			i_dieTime = GetCharacterData().GetDeathShowTimeMS() + 1;
 		}
 
 		public void OtherCharacterDied(LogicCharacter character)
 		{
-			if (!m_recalled || m_value394)
+			if (!b_recalled || b_value394)
 			{
 				GetSpecialAbilityComponent()?.ProcessOtherCharDeathEvent(character);
 			}
@@ -1340,23 +1340,23 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (!IsHero() && !IsPet())
 				{
-					int prevDieTime = m_dieTime;
+					int prevDieTime = i_dieTime;
 
-					m_dieTime += 64;
+					i_dieTime += 64;
 
 					bool noDieDamage = data.GetNoDieDamageForSuicide() &&
-									   data.GetAttackCount(m_upgradeLevel) <= GetCombatComponent().GetHitCount();
+									   data.GetAttackCount(i_upgradeLevel) <= GetCombatComponent().GetHitCount();
 
-					if (data.GetDieDamageDelay() >= prevDieTime && data.GetDieDamageDelay() < m_dieTime && !noDieDamage &&
-						(!m_isClonedUnit || m_duplicateLifeTime >= 0))
+					if (data.GetDieDamageDelay() >= prevDieTime && data.GetDieDamageDelay() < i_dieTime && !noDieDamage &&
+						(!b_isClonedUnit || i_duplicateLifeTime >= 0))
 					{
-						CheckDieDamage(data.GetDieDamage(m_upgradeLevel), data.GetDieDamageRadius());
+						CheckDieDamage(data.GetDieDamage(i_upgradeLevel), data.GetDieDamageRadius());
 						updateBattleStatus = true;
 					}
 				}
 
-				m_spawnDelay = 0;
-				m_spawnTimer = 0;
+				i_spawnDelay = 0;
+				i_spawnTimer = 0;
 
 				if (m_auraSpell != null)
 				{
@@ -1401,7 +1401,7 @@ namespace Supercell.Magic.Logic.GameObject
 					m_retributionSpell = null;
 				}
 
-				if (m_value292 >= 1 && --m_value292 == 0 && Respawn(100))
+				if (i_value292 >= 1 && --i_value292 == 0 && Respawn(100))
 				{
 					updateBattleStatus = false;
 				}
@@ -1413,7 +1413,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				m_value284 += 64;
+				i_value284 += 64;
 
 				LogicHitpointComponent hitpointComponent = GetHitpointComponent();
 
@@ -1427,45 +1427,45 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (data.GetLoseHpEffect() != null && m_listener != null)
 					{
-						m_loseHpTime += 64;
+						i_loseHpTime += 64;
 
-						if (m_loseHpTime > data.GetLoseHpInterval())
+						if (i_loseHpTime > data.GetLoseHpInterval())
 						{
 							m_listener.PlayEffect(data.GetLoseHpEffect());
-							m_loseHpTime = 0;
+							i_loseHpTime = 0;
 						}
 					}
 				}
 
-				if (data.GetAttackCount(m_upgradeLevel) >= 1 && GetCombatComponent() != null && hitpointComponent != null &&
-					GetCombatComponent().GetHitCount() >= data.GetAttackCount(m_upgradeLevel))
+				if (data.GetAttackCount(i_upgradeLevel) >= 1 && GetCombatComponent() != null && hitpointComponent != null &&
+					GetCombatComponent().GetHitCount() >= data.GetAttackCount(i_upgradeLevel))
 				{
-					m_value516 = 100 * hitpointComponent.GetHitpoints() / hitpointComponent.GetMaxHitpoints();
+					i_value516 = 100 * hitpointComponent.GetHitpoints() / hitpointComponent.GetMaxHitpoints();
 					hitpointComponent.ForceKill();
 				}
 
-				m_spawnDelay = LogicMath.Max(m_spawnDelay - 64, 0);
-				m_spawnTimer = LogicMath.Max(m_spawnTimer - 64, 0);
+				i_spawnDelay = LogicMath.Max(i_spawnDelay - 64, 0);
+				i_spawnTimer = LogicMath.Max(i_spawnTimer - 64, 0);
 
-				if (m_spawnDelay == 0 && m_hasSpawnDelay)
+				if (i_spawnDelay == 0 && b_hasSpawnDelay)
 				{
-					if (!m_recalled)
+					if (!b_recalled)
 					{
-						m_spawnTimer = LogicMath.Max(data.GetSpawnIdle(), 10);
+						i_spawnTimer = LogicMath.Max(data.GetSpawnIdle(), 10);
 					}
 
-					m_recalled = false;
-					m_value394 = false;
-					m_hasSpawnDelay = false;
+					b_recalled = false;
+					b_value394 = false;
+					b_hasSpawnDelay = false;
 					m_listener?.OnDeploy();
 				}
 
 				if (data.GetBoostedIfAlone() || data.GetSpecialAbilityType() == LogicCharacterData.SPECIAL_ABILITY_TYPE_RAGE_ALONE && GetIsOldSpecialAbilityActive())
 				{
-					if (++m_rageAloneTime >= 5)
+					if (++i_rageAloneTime >= 5)
 					{
 						m_level.CheckIfAloneAndBoost(this, 6);
-						m_rageAloneTime = 0;
+						i_rageAloneTime = 0;
 					}
 				}
 
@@ -1474,54 +1474,54 @@ namespace Supercell.Magic.Logic.GameObject
 					LogicHeroData heroData = (LogicHeroData)data;
 					LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
-					if (!m_recalled && !(specialAbilityComponent != null && specialAbilityComponent.AreAllSpecialAbilitiesInCooldown()) &&
-						heroData.GetAbilityExtraPowerMaxLevel(m_upgradeLevel) >= 1)
+					if (!b_recalled && !(specialAbilityComponent != null && specialAbilityComponent.AreAllSpecialAbilitiesInCooldown()) &&
+						heroData.GetAbilityExtraPowerMaxLevel(i_upgradeLevel) >= 1)
 					{
-						m_value364 += 1;
+						i_value364 += 1;
 					}
 
-					if (m_abilityTime >= 1)
+					if (i_abilityTime >= 1)
 					{
-						if (data.GetAbilityAttackCount(m_upgradeLevel) >= 1 && GetCombatComponent().GetHitCount() >= m_abilityAttackCount)
+						if (data.GetAbilityAttackCount(i_upgradeLevel) >= 1 && GetCombatComponent().GetHitCount() >= i_abilityAttackCount)
 						{
-							m_activationTime = 0;
-							m_abilityTriggerTime = 0;
-							m_abilityTime = 0;
-							m_value344 = 0;
+							i_activationTime = 0;
+							i_abilityTriggerTime = 0;
+							i_abilityTime = 0;
+							i_value344 = 0;
 						}
-						else if (++m_abilityTriggerTime >= 5)
+						else if (++i_abilityTriggerTime >= 5)
 						{
-							m_abilityTriggerTime = 0;
-							m_abilityTime -= 1;
+							i_abilityTriggerTime = 0;
+							i_abilityTime -= 1;
 							m_level.AreaAbility(this, 5);
 
-							if (m_abilityTime == 0)
+							if (i_abilityTime == 0)
 							{
-								m_value344 = 0;
+								i_value344 = 0;
 							}
 						}
 
-						if (m_value391)
+						if (b_value391)
 						{
-							if (heroData.GetAbilityProjectileCount() >= 1 && GetCombatComponent().GetHitCount() >= m_value360)
+							if (heroData.GetAbilityProjectileCount() >= 1 && GetCombatComponent().GetHitCount() >= i_value360)
 							{
-								m_value391 = false;
+								b_value391 = false;
 
 								if (heroData.GetRefreshTargetAfterAbilityProjectile())
 								{
 									GetCombatComponent().SetRefreshTargetDelay(0, 0);
 								}
 							}
-							else if (m_abilityTime == 0)
+							else if (i_abilityTime == 0)
 							{
-								m_abilityTime = 1;
+								i_abilityTime = 1;
 							}
 						}
 					}
 
-					if (m_abilityCooldown >= 1)
+					if (i_abilityCooldown >= 1)
 					{
-						m_abilityCooldown -= 1;
+						i_abilityCooldown -= 1;
 					}
 
 					if (m_abilitySpell != null && m_abilitySpell.GetHitsCompleted())
@@ -1530,12 +1530,12 @@ namespace Supercell.Magic.Logic.GameObject
 						m_abilitySpell = null;
 					}
 				}
-				else if (data.GetSpecialAbilityType() != -1 && m_abilityCooldown >= 1)
+				else if (data.GetSpecialAbilityType() != -1 && i_abilityCooldown >= 1)
 				{
-					m_abilityCooldown -= 1;
+					i_abilityCooldown -= 1;
 				}
 
-				bool spawned = m_spawnDelay <= 0 && m_spawnTimer < 1;
+				bool spawned = i_spawnDelay <= 0 && i_spawnTimer < 1;
 
 				if (m_auraSpell != null && (m_auraSpell.GetHitsCompleted() || !spawned))
 				{
@@ -1543,10 +1543,10 @@ namespace Supercell.Magic.Logic.GameObject
 					m_auraSpell = null;
 				}
 
-				if (m_auraSpell == null && data.GetAuraSpell(m_upgradeLevel) != null && GetHitpointComponent() != null && spawned)
+				if (m_auraSpell == null && data.GetAuraSpell(i_upgradeLevel) != null && GetHitpointComponent() != null && spawned)
 				{
-					m_auraSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(data.GetAuraSpell(m_upgradeLevel), m_level, m_villageType, m_stage);
-					m_auraSpell.SetUpgradeLevel(data.GetAuraSpellLevel(m_upgradeLevel));
+					m_auraSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(data.GetAuraSpell(i_upgradeLevel), m_level, m_villageType, m_stage);
+					m_auraSpell.SetUpgradeLevel(data.GetAuraSpellLevel(i_upgradeLevel));
 					m_auraSpell.SetInitialPosition(GetX(), GetY());
 					m_auraSpell.AllowDestruction(false);
 					m_auraSpell.SetTeam(GetHitpointComponent().GetTeam());
@@ -1555,16 +1555,16 @@ namespace Supercell.Magic.Logic.GameObject
 					GetGameObjectManager().AddGameObject(m_auraSpell, -1);
 				}
 
-				if (!m_retributionSpellCreated && data.GetRetributionSpell(m_upgradeLevel) != null)
+				if (!b_retributionSpellCreated && data.GetRetributionSpell(i_upgradeLevel) != null)
 				{
-					int triggerHitpoints = data.GetRetributionSpellTriggerHealth(m_upgradeLevel) * GetHitpointComponent().GetMaxHitpoints() / 100;
+					int triggerHitpoints = data.GetRetributionSpellTriggerHealth(i_upgradeLevel) * GetHitpointComponent().GetMaxHitpoints() / 100;
 
 					if (GetHitpointComponent().GetHitpoints() <= triggerHitpoints)
 					{
-						m_retributionSpellCreated = true;
-						m_retributionSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(data.GetRetributionSpell(m_upgradeLevel), m_level, m_villageType,
+						b_retributionSpellCreated = true;
+						m_retributionSpell = (LogicSpell)LogicGameObjectFactory.CreateGameObject(data.GetRetributionSpell(i_upgradeLevel), m_level, m_villageType,
 																									   m_stage);
-						m_retributionSpell.SetUpgradeLevel(data.GetRetributionSpellLevel(m_upgradeLevel));
+						m_retributionSpell.SetUpgradeLevel(data.GetRetributionSpellLevel(i_upgradeLevel));
 						m_retributionSpell.SetInitialPosition(GetX(), GetY());
 						m_retributionSpell.AllowDestruction(false);
 						m_retributionSpell.SetTeam(GetHitpointComponent().GetTeam());
@@ -1573,24 +1573,24 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				if (m_activationTimeState == 2)
+				if (i_activationTimeState == 2)
 				{
-					m_activationTime -= 64;
+					i_activationTime -= 64;
 
-					if (m_activationTime < 0)
+					if (i_activationTime < 0)
 					{
-						m_activationTimeState = 0;
-						m_activationTime = 0;
+						i_activationTimeState = 0;
+						i_activationTime = 0;
 					}
 				}
-				else if (m_activationTimeState == 1)
+				else if (i_activationTimeState == 1)
 				{
-					m_activationTime -= 64;
+					i_activationTime -= 64;
 
-					if (m_activationTime < 0)
+					if (i_activationTime < 0)
 					{
-						m_activationTimeState = 2;
-						m_activationTime = ((LogicHeroData)data).GetActiveDuration();
+						i_activationTimeState = 2;
+						i_activationTime = ((LogicHeroData)data).GetActiveDuration();
 					}
 				}
 			}
@@ -1601,7 +1601,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (data.GetAutoMergeDistance() >= 1)
 				{
-					m_autoMergeTime = LogicMath.Max(m_autoMergeTime - 64, 0);
+					i_autoMergeTime = LogicMath.Max(i_autoMergeTime - 64, 0);
 				}
 
 				if (data.GetInvisibilityRadius() >= 1)
@@ -1614,32 +1614,32 @@ namespace Supercell.Magic.Logic.GameObject
 					GetHitpointComponent().CauseDamage(100 * data.GetHealthReductionPerSecond() / 15, 0, this);
 				}
 
-				if (data.GetBunkerUnitTypeCount() > 0 && data.GetBunkerDegenerationTime() >= 1 && m_spawnDelay <= 0 && m_spawnTimer <= 0 &&
+				if (data.GetBunkerUnitTypeCount() > 0 && data.GetBunkerDegenerationTime() >= 1 && i_spawnDelay <= 0 && i_spawnTimer <= 0 &&
 					GetHitpointComponent() != null && GetHitpointComponent().GetValue272() <= 0)
 				{
 					GetHitpointComponent().StartDegeneration(data.GetBunkerDegenerationTime());
 				}
 
-				if (!m_recalled && data.GetEvolveToCharacter(m_upgradeLevel) != null)
+				if (!b_recalled && data.GetEvolveToCharacter(i_upgradeLevel) != null)
 				{
-					m_value288 += 64;
+					i_value288 += 64;
 
-					int evolveOnDamageDealt = data.GetEvolveOnDamageDealt(m_upgradeLevel);
-					int evolveTime = data.GetEvolveTime(m_upgradeLevel);
+					int evolveOnDamageDealt = data.GetEvolveOnDamageDealt(i_upgradeLevel);
+					int evolveTime = data.GetEvolveTime(i_upgradeLevel);
 
-					if (evolveOnDamageDealt > 0 ? m_value460 >= evolveOnDamageDealt : evolveTime >= 1 && m_value288 >= evolveTime)
+					if (evolveOnDamageDealt > 0 ? i_value460 >= evolveOnDamageDealt : evolveTime >= 1 && i_value288 >= evolveTime)
 					{
 						Evolve();
 					}
 				}
 
-				if (m_value396 >= 1)
+				if (i_value396 >= 1)
 				{
-					m_value396 -= 64;
+					i_value396 -= 64;
 
-					if (m_value396 <= 0)
+					if (i_value396 <= 0)
 					{
-						m_value396 = 0;
+						i_value396 = 0;
 
 						LogicMovementComponent movementComponent = GetMovementComponent();
 
@@ -1653,7 +1653,7 @@ namespace Supercell.Magic.Logic.GameObject
 								int x = stageGate.GetX();
 								int y = stageGate.GetY();
 
-								if (m_flying)
+								if (b_flying)
 								{
 									x += 1536;
 								}
@@ -1670,20 +1670,20 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_isClonedUnit && (!m_recalled || m_value394))
+			if (b_isClonedUnit && (!b_recalled || b_value394))
 			{
-				if (m_duplicateLifeTime-- <= 0 && GetHitpointComponent() != null)
+				if (i_duplicateLifeTime-- <= 0 && GetHitpointComponent() != null)
 				{
 					SetShouldDestruct();
 					m_level.UpdateBattleStatus();
 				}
 			}
 
-			if (m_noClipping >= 1)
+			if (i_noClipping >= 1)
 			{
-				m_noClipping -= 1;
+				i_noClipping -= 1;
 
-				if (m_noClipping == 0)
+				if (i_noClipping == 0)
 				{
 					if (GetTileMap().IsPassablePathFinder(GetX() >> 8, GetY() >> 8))
 					{
@@ -1698,7 +1698,7 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 					else
 					{
-						m_noClipping += 1;
+						i_noClipping += 1;
 					}
 				}
 			}
@@ -1728,7 +1728,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
-			if (specialAbilityComponent != null && !m_recalled)
+			if (specialAbilityComponent != null && !b_recalled)
 			{
 				specialAbilityComponent.SubTick();
 			}
@@ -1761,12 +1761,12 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicCharacterData data = GetCharacterData();
 
-			if (data.GetSpecialAbilityType() == LogicCharacterData.SPECIAL_ABILITY_TYPE_SHOOT_PROJECTILES_ON_DEATH && data.GetSpecialAbilityLevel(m_upgradeLevel) >= 1)
+			if (data.GetSpecialAbilityType() == LogicCharacterData.SPECIAL_ABILITY_TYPE_SHOOT_PROJECTILES_ON_DEATH && data.GetSpecialAbilityLevel(i_upgradeLevel) >= 1)
 			{
-				int projectileCount = data.GetSpecialAbilityAttribute(m_upgradeLevel);
+				int projectileCount = data.GetSpecialAbilityAttribute(i_upgradeLevel);
 				int projectileDistance = data.GetSecondarySpawnDistance();
-				int projectileDamage = data.GetSpecialAbilityAttribute2(m_upgradeLevel);
-				int projectileDamageRadius = data.GetSpecialAbilityAttribute3(m_upgradeLevel);
+				int projectileDamage = data.GetSpecialAbilityAttribute2(i_upgradeLevel);
+				int projectileDamageRadius = data.GetSpecialAbilityAttribute3(i_upgradeLevel);
 
 				LogicAttackerItemData combatComponentData = GetCombatComponentData();
 
@@ -1825,7 +1825,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (m_listener != null)
 				{
-					m_listener.PlayEffect(data.GetDieDamageEffect(m_upgradeLevel));
+					m_listener.PlayEffect(data.GetDieDamageEffect(i_upgradeLevel));
 				}
 			}
 		}
@@ -1864,27 +1864,27 @@ namespace Supercell.Magic.Logic.GameObject
 
 			GetHitpointComponent().SetHitpoints(hitpoints);
 			GetHitpointComponent().ClearPoison();
-			m_value512 = false;
+			b_value512 = false;
 			GetCombatComponent().SetTargetOverride(null, 1);
 			m_listener?.OnDeploy();
-			m_value395 = false;
-			m_dieTime = 0;
+			b_value395 = false;
+			i_dieTime = 0;
 
 			return true;
 		}
 
 		public bool GetIsOldSpecialAbilityUnlocked()
 		{
-			return GetCharacterData().GetSpecialAbilityLevel(m_upgradeLevel) > 0;
+			return GetCharacterData().GetSpecialAbilityLevel(i_upgradeLevel) > 0;
 		}
 
 		public bool GetIsOldSpecialAbilityActive()
 		{
 			LogicCharacterData data = GetCharacterData();
 
-			return data.GetSpecialAbilityLevel(m_upgradeLevel) >= 1 && GetCombatComponent() != null &&
+			return data.GetSpecialAbilityLevel(i_upgradeLevel) >= 1 && GetCombatComponent() != null &&
 				   (data.GetSpecialAbilityType() != LogicCharacterData.SPECIAL_ABILITY_TYPE_SPECIAL_PROJECTILE ||
-					GetCombatComponent().GetHitCount() < data.GetSpecialAbilityAttribute(m_upgradeLevel));
+					GetCombatComponent().GetHitCount() < data.GetSpecialAbilityAttribute(i_upgradeLevel));
 		}
 
 		public void CleanupSpawnedTroops()
@@ -1899,10 +1899,10 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					m_spawnedTroops.Remove(idx);
 				}
-				else if (spawnedTroop.m_spawnDelay >= 500 && !IsAlive() && !spawnedTroop.m_recalled && !spawnedTroop.m_value394)
+				else if (spawnedTroop.i_spawnDelay >= 500 && !IsAlive() && !spawnedTroop.b_recalled && !spawnedTroop.b_value394)
 				{
 					m_spawnedTroops.Remove(idx);
-					m_hasSpawnDelay = false;
+					b_hasSpawnDelay = false;
 
 					if (spawnedTroop.GetHitpointComponent() != null)
 					{
@@ -1920,14 +1920,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool ShouldDestruct()
 		{
-			if (m_value392 || !m_level.IsInCombatState())
+			if (b_value392 || !m_level.IsInCombatState())
 			{
 				return true;
 			}
 
-			if (m_isClonedUnit && m_duplicateLifeTime < 0)
+			if (b_isClonedUnit && i_duplicateLifeTime < 0)
 			{
-				return m_dieTime > 1;
+				return i_dieTime > 1;
 			}
 
 			if (GetWaitingForHeal())
@@ -1935,7 +1935,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return false;
 			}
 
-			return m_dieTime > GetCharacterData().GetDeathShowTimeMS();
+			return i_dieTime > GetCharacterData().GetDeathShowTimeMS();
 		}
 
 		public bool GetWaitingForHeal()
@@ -1946,12 +1946,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool GetWaitingForDieDamage()
 		{
-			return GetCharacterData().GetDieDamageDelay() > m_dieTime;
+			return GetCharacterData().GetDieDamageDelay() > i_dieTime;
 		}
 
 		public void Eject(LogicVector2 position)
 		{
-			if (!m_flying && !IsSiegeMachine())
+			if (!b_flying && !IsSiegeMachine())
 			{
 				if (position != null)
 				{
@@ -1962,25 +1962,25 @@ namespace Supercell.Magic.Logic.GameObject
 					m_ejectPosition.Set(0, 0);
 				}
 
-				m_ejected = true;
+				b_ejected = true;
 				GetHitpointComponent().ForceKill();
 			}
 		}
 
 		public int GetEjectTime()
 		{
-			return m_ejected ? m_dieTime + 1 : 0;
+			return b_ejected ? i_dieTime + 1 : 0;
 		}
 
 		public void ResourcesStolen(int damage, int hp)
 		{
-			if (damage >= 1 && hp >= 1 && m_value520 >= 1 && m_value528 != null && (damage >= hp || !m_value536))
+			if (damage >= 1 && hp >= 1 && i_value520 >= 1 && m_value528 != null && (damage >= hp || !b_value536))
 			{
-				int resourceCount = m_value520 * damage;
+				int resourceCount = i_value520 * damage;
 
 				if (resourceCount >= hp)
 				{
-					resourceCount = LogicMath.Min(resourceCount / hp, m_value520);
+					resourceCount = LogicMath.Min(resourceCount / hp, i_value520);
 
 					m_level.GetBattleLog().IncreaseStolenResourceCount(m_value528, resourceCount, 0);
 
@@ -1992,7 +1992,7 @@ namespace Supercell.Magic.Logic.GameObject
 					LogicAvatar visitorAvatar = m_level.GetVisitorAvatar();
 
 					visitorAvatar.CommodityCountChangeHelper(0, m_value528, resourceCount);
-					m_value520 -= resourceCount;
+					i_value520 -= resourceCount;
 
 					if (visitorAvatar.IsClientAvatar() && !m_level.GetHomeOwnerAvatar().IsNpcAvatar())
 					{
@@ -2040,7 +2040,7 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						LogicCombatComponent combatComponent = GetCombatComponent();
 
-						if (specialAbilityComponent.HasOverrideUnused(36) && (combatComponent == null || combatComponent.GetTarget(0) == null) && m_value284 < 128)
+						if (specialAbilityComponent.HasOverrideUnused(36) && (combatComponent == null || combatComponent.GetTarget(0) == null) && i_value284 < 128)
 						{
 							return false;
 						}
@@ -2069,37 +2069,37 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			if (IsHero())
 			{
-				int maxLevel = ((LogicHeroData)m_data).GetAbilityExtraPowerMaxLevel(m_upgradeLevel);
+				int maxLevel = ((LogicHeroData)m_data).GetAbilityExtraPowerMaxLevel(i_upgradeLevel);
 
 				if (maxLevel != 0)
 				{
 					// An integer division by zero is 0 on the client's CPU.
-					m_value344 = LogicMath.Min(interval != 0 ? m_value364 / interval : 0, maxLevel);
+					i_value344 = LogicMath.Min(interval != 0 ? i_value364 / interval : 0, maxLevel);
 				}
 			}
 		}
 
 		public void ResetHeroAbilityExtraPower()
 		{
-			m_value344 = 0;
-			m_value364 = 0;
+			i_value344 = 0;
+			i_value364 = 0;
 		}
 
 		public override int GetTargetedEffectOffset()
 		{
-			return IsHero() && m_flying ? LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() : GetCharacterData().GetTargetedEffectOffset();
+			return IsHero() && b_flying ? LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() : GetCharacterData().GetTargetedEffectOffset();
 		}
 
 		public override int GetHitEffectOffset()
 		{
-			return IsHero() && m_flying ? -1414 * LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() / 1000 : GetCharacterData().GetHitEffectOffset();
+			return IsHero() && b_flying ? -1414 * LogicDataTables.GetGlobals().GetAirWardenTargetedEffectOffset() / 1000 : GetCharacterData().GetHitEffectOffset();
 		}
 
 		public void DoAutoMergeForAttacker()
 		{
 			LogicCharacterData data = GetCharacterData();
 
-			if (m_autoMergeTime >= 1 && data.GetAutoMergeGroupSize() >= 1)
+			if (i_autoMergeTime >= 1 && data.GetAutoMergeGroupSize() >= 1)
 			{
 				LogicArrayList<LogicGameObject> characters = GetGameObjectManager().GetGameObjects(LogicGameObjectType.CHARACTER);
 				LogicCharacter mergeCharacter = null;
@@ -2110,8 +2110,8 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					LogicCharacter character = (LogicCharacter)characters[i];
 
-					if (character != this && character.GetData() == data && m_autoMergeSize == 0 && character.m_autoMergeSize < data.GetAutoMergeGroupSize() &&
-						character.GetHitpointComponent().GetTeam() == GetHitpointComponent().GetTeam() && character.IsAlive() && character.m_autoMergeTime >= 1 &&
+					if (character != this && character.GetData() == data && i_autoMergeSize == 0 && character.i_autoMergeSize < data.GetAutoMergeGroupSize() &&
+						character.GetHitpointComponent().GetTeam() == GetHitpointComponent().GetTeam() && character.IsAlive() && character.i_autoMergeTime >= 1 &&
 						m_position.GetDistanceSquared(character.GetPosition()) <= maxDistance)
 					{
 						mergeCharacter = character;
@@ -2120,10 +2120,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (mergeCharacter != null)
 				{
-					mergeCharacter.m_autoMergeSize += 1;
-					mergeCharacter.GetCombatComponent(false).SetDamageBoostPercentage(90 * mergeCharacter.m_autoMergeSize);
+					mergeCharacter.i_autoMergeSize += 1;
+					mergeCharacter.GetCombatComponent(false).SetDamageBoostPercentage(90 * mergeCharacter.i_autoMergeSize);
 
-					int hitpoints = data.GetHitpoints(m_upgradeLevel) * (1 + mergeCharacter.m_autoMergeSize);
+					int hitpoints = data.GetHitpoints(i_upgradeLevel) * (1 + mergeCharacter.i_autoMergeSize);
 
 					mergeCharacter.GetHitpointComponent().SetMaxHitpoints(hitpoints);
 					mergeCharacter.GetHitpointComponent().SetHitpoints(hitpoints);
@@ -2137,7 +2137,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicCharacterData data = GetCharacterData();
 
-			bool hasSpecialAbilities = data.GetUnitOfType() == 3 && data.HasSpecialAbilities(m_upgradeLevel);
+			bool hasSpecialAbilities = data.GetUnitOfType() == 3 && data.HasSpecialAbilities(i_upgradeLevel);
 
 			return hasSpecialAbilities || (uint)data.GetUnitOfType() <= 1 && data.GetSpecialAbilityType() != -1;
 		}
@@ -2147,7 +2147,7 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicCharacterData data = GetCharacterData();
 			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
-			if (HasUnitAbility() && data.GetSpecialAbilityLevel(m_upgradeLevel) >= 1 && m_abilityCooldown == 0 &&
+			if (HasUnitAbility() && data.GetSpecialAbilityLevel(i_upgradeLevel) >= 1 && i_abilityCooldown == 0 &&
 				data.GetSpecialAbilityType() == LogicCharacterData.SPECIAL_ABILITY_TYPE_PHOENIX_EGG)
 			{
 				GetCombatComponent().SetUntargettable(54000);
@@ -2171,7 +2171,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			if (gameObject != this && damage >= 1)
 			{
-				m_value460 += damage;
+				i_value460 += damage;
 			}
 		}
 
@@ -2179,7 +2179,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicCombatComponent combatComponent = GetCombatComponent();
 
-			if (m_noClipping == 0 && combatComponent != null && combatComponent.GetTarget(0) != null)
+			if (i_noClipping == 0 && combatComponent != null && combatComponent.GetTarget(0) != null)
 			{
 				if (!combatComponent.GetAttackFinished() && combatComponent.GetAttackCooldownOverride(0) < 1 || combatComponent.GetWaitIdleTime() > 0 ||
 					combatComponent.GetTarget(0).IsWall())
@@ -2188,7 +2188,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_noClipping = LogicMath.Max(m_noClipping, time);
+			i_noClipping = LogicMath.Max(i_noClipping, time);
 
 			if (time >= 1)
 			{
@@ -2211,9 +2211,9 @@ namespace Supercell.Magic.Logic.GameObject
 			spell.SetDirection(GetDirection());
 			spell.SetTeam(GetHitpointComponent().GetTeam());
 
-			if (m_isClonedUnit)
+			if (b_isClonedUnit)
 			{
-				spell.SetValue396(LogicMath.Max(m_duplicateLifeTime, 0));
+				spell.SetValue396(LogicMath.Max(i_duplicateLifeTime, 0));
 			}
 
 			GetGameObjectManager().AddGameObject(spell, -1);
@@ -2258,7 +2258,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicHitpointComponent hitpointComponent = GetHitpointComponent();
 
-			return !m_isClonedUnit && GetCharacterData().GetCarryOverToNextStage() && hitpointComponent != null && hitpointComponent.GetHitpoints() >= 1 &&
+			return !b_isClonedUnit && GetCharacterData().GetCarryOverToNextStage() && hitpointComponent != null && hitpointComponent.GetHitpoints() >= 1 &&
 				   hitpointComponent.GetTeam() == 0;
 		}
 
@@ -2278,9 +2278,9 @@ namespace Supercell.Magic.Logic.GameObject
 			combatComponent.SetUntargettable(54000);
 			combatComponent.SetTotalTargets(0);
 
-			m_spawnDelay = 3600000;
-			m_hasSpawnDelay = true;
-			m_recalled = true;
+			i_spawnDelay = 3600000;
+			b_hasSpawnDelay = true;
+			b_recalled = true;
 
 			LogicSpecialAbilityComponent specialAbilityComponent = GetSpecialAbilityComponent();
 
@@ -2310,8 +2310,8 @@ namespace Supercell.Magic.Logic.GameObject
 			GetCombatComponent().SetUntargettable(untargettableTime);
 
 			SetSpawnDelay(spawnDelay);
-			m_value394 = true;
-			m_value396 = 0;
+			b_value394 = true;
+			i_value396 = 0;
 		}
 
 		public void OnStageCompleted()
@@ -2321,7 +2321,7 @@ namespace Supercell.Magic.Logic.GameObject
 				LogicTriggerHeroAbility.TryUseHeroAbility(this, m_level);
 			}
 
-			if (!m_recalled || m_value394)
+			if (!b_recalled || b_value394)
 			{
 				if (CarriesOverToNextStage())
 				{
@@ -2332,11 +2332,11 @@ namespace Supercell.Magic.Logic.GameObject
 						!specialAbilityComponent.AreAllSpecialAbilitiesInCooldown())
 					{
 						ActivateSpecialAbility(true, false);
-						m_value396 = 1000;
+						i_value396 = 1000;
 					}
 					else
 					{
-						m_value396 = 200 * (m_globalId % 4) + 200;
+						i_value396 = 200 * (m_globalId % 4) + 200;
 					}
 
 					LogicCombatComponent combatComponent = GetCombatComponent();
@@ -2373,7 +2373,7 @@ namespace Supercell.Magic.Logic.GameObject
 					: m_level.GetPlayerAvatar().GetAllianceCastleUsedCapacity() > 0;
 			}
 
-			if (GetCharacterData().IsConsideredAttackingUnit(m_upgradeLevel, false))
+			if (GetCharacterData().IsConsideredAttackingUnit(i_upgradeLevel, false))
 			{
 				consideredAttackingUnit = true;
 			}

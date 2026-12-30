@@ -7,11 +7,11 @@ namespace Supercell.Magic.Logic.Command
 {
 	public class LogicCommand
 	{
-		private int m_executeSubTick;
+		private int i_executeSubTick;
 
 		public LogicCommand()
 		{
-			m_executeSubTick = -1;
+			i_executeSubTick = -1;
 		}
 
 		public virtual bool IsServerCommand()
@@ -32,12 +32,12 @@ namespace Supercell.Magic.Logic.Command
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_executeSubTick);
+			encoder.WriteVInt(i_executeSubTick);
 		}
 
 		public virtual void Decode(ByteStream stream)
 		{
-			m_executeSubTick = stream.ReadVInt();
+			i_executeSubTick = stream.ReadVInt();
 		}
 
 		public virtual int Execute(LogicLevel level)
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.Command
 		public virtual LogicJSONObject GetJSONForReplay()
 		{
 			LogicJSONObject jsonRoot = new LogicJSONObject();
-			jsonRoot.Put("t", new LogicJSONNumber(m_executeSubTick));
+			jsonRoot.Put("t", new LogicJSONNumber(i_executeSubTick));
 			return jsonRoot;
 		}
 
@@ -58,7 +58,7 @@ namespace Supercell.Magic.Logic.Command
 
 			if (tickNumber != null)
 			{
-				m_executeSubTick = tickNumber.GetIntValue();
+				i_executeSubTick = tickNumber.GetIntValue();
 			}
 			else
 			{
@@ -68,17 +68,17 @@ namespace Supercell.Magic.Logic.Command
 
 		public virtual void Destruct()
 		{
-			m_executeSubTick = -1;
+			i_executeSubTick = -1;
 		}
 
 		public void SetExecuteSubTick(int tick)
 		{
-			m_executeSubTick = tick;
+			i_executeSubTick = tick;
 		}
 
 		public int GetExecuteSubTick()
 		{
-			return m_executeSubTick;
+			return i_executeSubTick;
 		}
 	}
 

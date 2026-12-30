@@ -8,12 +8,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 	{
 		private LogicClientAvatar m_logicClientAvatar;
 		private byte[] m_compressedHomeJSON;
-		private int m_donations;
-		private int m_donationsReceived;
-		private int m_warCooldownSecondsLeft;
-		private bool m_value32;
-		private int m_avatarTournamentRank;
-		private int m_value40;
+		private int i_donations;
+		private int i_donationsReceived;
+		private int i_warCooldownSecondsLeft;
+		private bool b_value32;
+		private int i_avatarTournamentRank;
+		private int i_value40;
 		private AllianceDistrictCapitalHouseData m_capitalHouseData;
 
 		public void Decode(ByteStream stream)
@@ -22,12 +22,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 			m_logicClientAvatar.Decode(stream);
 
 			m_compressedHomeJSON = stream.ReadBytes(stream.ReadBytesLength(), 900000);
-			m_donations = stream.ReadInt();
-			m_donationsReceived = stream.ReadInt();
-			m_warCooldownSecondsLeft = stream.ReadInt();
-			m_value32 = stream.ReadBoolean();
-			m_avatarTournamentRank = stream.ReadInt();
-			m_value40 = stream.ReadInt();
+			i_donations = stream.ReadInt();
+			i_donationsReceived = stream.ReadInt();
+			i_warCooldownSecondsLeft = stream.ReadInt();
+			b_value32 = stream.ReadBoolean();
+			i_avatarTournamentRank = stream.ReadInt();
+			i_value40 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -40,12 +40,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		{
 			m_logicClientAvatar.Encode(stream);
 			stream.WriteBytes(m_compressedHomeJSON, GetCompressedHomeJSONLength());
-			stream.WriteInt(m_donations);
-			stream.WriteInt(m_donationsReceived);
-			stream.WriteInt(m_warCooldownSecondsLeft);
-			stream.WriteBoolean(m_value32);
-			stream.WriteInt(m_avatarTournamentRank);
-			stream.WriteInt(m_value40);
+			stream.WriteInt(i_donations);
+			stream.WriteInt(i_donationsReceived);
+			stream.WriteInt(i_warCooldownSecondsLeft);
+			stream.WriteBoolean(b_value32);
+			stream.WriteInt(i_avatarTournamentRank);
+			stream.WriteInt(i_value40);
 
 			if (m_capitalHouseData != null)
 			{
@@ -62,12 +62,12 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		{
 			m_logicClientAvatar = null;
 			m_compressedHomeJSON = null;
-			m_donations = 0;
-			m_donationsReceived = 0;
-			m_warCooldownSecondsLeft = 0;
-			m_value32 = false;
-			m_avatarTournamentRank = 0;
-			m_value40 = 0;
+			i_donations = 0;
+			i_donationsReceived = 0;
+			i_warCooldownSecondsLeft = 0;
+			b_value32 = false;
+			i_avatarTournamentRank = 0;
+			i_value40 = 0;
 			m_capitalHouseData = null;
 		}
 
@@ -95,52 +95,52 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		public int GetDonations()
 		{
-			return m_donations;
+			return i_donations;
 		}
 
 		public void SetDonations(int value)
 		{
-			m_donations = value;
+			i_donations = value;
 		}
 
 		public int GetDonationsReceived()
 		{
-			return m_donationsReceived;
+			return i_donationsReceived;
 		}
 
 		public void SetDonationsReceived(int value)
 		{
-			m_donationsReceived = value;
+			i_donationsReceived = value;
 		}
 
 		public int GetWarCooldownSecondsLeft()
 		{
-			return m_warCooldownSecondsLeft;
+			return i_warCooldownSecondsLeft;
 		}
 
 		public void SetWarCooldownSecondsLeft(int value)
 		{
-			m_warCooldownSecondsLeft = value;
+			i_warCooldownSecondsLeft = value;
 		}
 
 		public bool GetValue32()
 		{
-			return m_value32;
+			return b_value32;
 		}
 
 		public void SetValue32(bool value)
 		{
-			m_value32 = value;
+			b_value32 = value;
 		}
 
 		public int GetAvatarTournamentRank()
 		{
-			return m_avatarTournamentRank;
+			return i_avatarTournamentRank;
 		}
 
 		public void SetAvatarTournamentRank(int value)
 		{
-			m_avatarTournamentRank = value;
+			i_avatarTournamentRank = value;
 		}
 
 		public AllianceDistrictCapitalHouseData GetCapitalHouseData()

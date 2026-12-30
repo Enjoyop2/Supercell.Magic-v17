@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.GameObject
 	public sealed class LogicDeco : LogicGameObject
 	{
 		// The look of a decoration that has several.
-		private int m_animationIndex;
+		private int i_animationIndex;
 
 		public LogicDeco(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -29,25 +29,25 @@ namespace Supercell.Magic.Logic.GameObject
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
 			base.Save(jsonObject, villageType);
-			jsonObject.Put("ai", new LogicJSONNumber(m_animationIndex));
+			jsonObject.Put("ai", new LogicJSONNumber(i_animationIndex));
 		}
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
 			base.SaveToSnapshot(jsonObject, layoutId, saveState);
-			jsonObject.Put("ai", new LogicJSONNumber(m_animationIndex));
+			jsonObject.Put("ai", new LogicJSONNumber(i_animationIndex));
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
-			m_animationIndex = LogicJSONHelper.GetInt(jsonObject, "ai", 0);
+			i_animationIndex = LogicJSONHelper.GetInt(jsonObject, "ai", 0);
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
 		{
 			base.LoadFromSnapshot(jsonObject, loadState);
-			m_animationIndex = LogicJSONHelper.GetInt(jsonObject, "ai", 0);
+			i_animationIndex = LogicJSONHelper.GetInt(jsonObject, "ai", 0);
 		}
 
 		public override LogicGameObjectType GetGameObjectType()
@@ -86,12 +86,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetSelectedAnimIndex(int index)
 		{
-			m_animationIndex = index;
+			i_animationIndex = index;
 		}
 
 		public int GetSelectedAnimIndex()
 		{
-			return m_animationIndex;
+			return i_animationIndex;
 		}
 	}
 }

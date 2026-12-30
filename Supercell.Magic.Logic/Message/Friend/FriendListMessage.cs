@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 	{
 		public const int MESSAGE_TYPE = 29808;
 
-		private int m_listType;
+		private int i_listType;
 		private LogicArrayList<FriendEntry> m_friendEntryList;
 
 		public FriendListMessage() : this(0)
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 		{
 			base.Decode();
 
-			m_listType = m_stream.ReadInt();
+			i_listType = m_stream.ReadInt();
 
 			int count = m_stream.ReadInt();
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_listType);
+			m_stream.WriteInt(i_listType);
 
 			if (m_friendEntryList != null)
 			{
@@ -92,12 +92,12 @@ namespace Supercell.Magic.Logic.Message.Friend
 
 		public int GetListType()
 		{
-			return m_listType;
+			return i_listType;
 		}
 
 		public void SetListType(int value)
 		{
-			m_listType = value;
+			i_listType = value;
 		}
 	}
 }

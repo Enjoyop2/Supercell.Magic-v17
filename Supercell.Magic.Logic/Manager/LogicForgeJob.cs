@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Manager
 		private LogicForgeData m_data;
 		private LogicTimer m_timer;
 		private LogicGameObject m_workerTarget;
-		private int m_tier;
+		private int i_tier;
 		private readonly int m_slot;
 
 		public LogicForgeJob(int slot)
@@ -34,12 +34,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetTier()
 		{
-			return m_tier;
+			return i_tier;
 		}
 
 		public void SetTier(int tier)
 		{
-			m_tier = tier;
+			i_tier = tier;
 		}
 
 		public int GetSlot()
@@ -120,9 +120,9 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			m_data = (LogicForgeData)LogicDataTables.GetDataById(jsonArray.GetJSONNumber(0).GetIntValue(), LogicDataType.FORGE);
-			m_tier = LogicMath.Clamp(jsonArray.GetJSONNumber(1).GetIntValue(), 0, m_data.GetTierCount() - 1);
+			i_tier = LogicMath.Clamp(jsonArray.GetJSONNumber(1).GetIntValue(), 0, m_data.GetTierCount() - 1);
 
-			int remainingSeconds = LogicMath.Min(jsonArray.GetJSONNumber(2).GetIntValue(), m_data.GetCraftingTime(m_tier, null));
+			int remainingSeconds = LogicMath.Min(jsonArray.GetJSONNumber(2).GetIntValue(), m_data.GetCraftingTime(i_tier, null));
 
 			StartTimer(remainingSeconds, level);
 
@@ -155,7 +155,7 @@ namespace Supercell.Magic.Logic.Manager
 			if (m_timer != null)
 			{
 				jsonArray.Add(new LogicJSONNumber(m_data.GetGlobalID()));
-				jsonArray.Add(new LogicJSONNumber(m_tier));
+				jsonArray.Add(new LogicJSONNumber(i_tier));
 				jsonArray.Add(new LogicJSONNumber(GetTimeRemaining(level)));
 
 				if (HasWorkerAllocated())

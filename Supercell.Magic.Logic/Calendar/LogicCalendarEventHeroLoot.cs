@@ -11,33 +11,33 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private LogicData m_lootableResource;
 
-		private int m_lootScale;
-		private int m_minTownHallLevel;
+		private int i_lootScale;
+		private int i_minTownHallLevel;
 
-		private bool m_lootOnKill;
+		private bool b_lootOnKill;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_lootScale = LogicJSONHelper.GetInt(jsonObject, "lootScale", 0);
-			m_lootOnKill = LogicJSONHelper.GetBool(jsonObject, "lootOnKill");
+			i_lootScale = LogicJSONHelper.GetInt(jsonObject, "lootScale", 0);
+			b_lootOnKill = LogicJSONHelper.GetBool(jsonObject, "lootOnKill");
 			m_lootableResource = LogicJSONHelper.GetLogicData(jsonObject, "lootableResource", null);
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
 
-			DoFieldAssert(m_lootScale > 0, "lootScale", "Loot scale must be more than zero.");
+			DoFieldAssert(i_lootScale > 0, "lootScale", "Loot scale must be more than zero.");
 			DoFieldAssert(m_lootableResource != null, "lootableResource", "Loot resource must be set.");
-			DoFieldAssert(m_minTownHallLevel >= 0, "minTownHallLevel", "Minimum Town Hall level must be at least 1.");
+			DoFieldAssert(i_minTownHallLevel >= 0, "minTownHallLevel", "Minimum Town Hall level must be at least 1.");
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("lootScale", new LogicJSONNumber(m_lootScale));
-			jsonObject.Put("lootOnKill", new LogicJSONBoolean(m_lootOnKill));
+			jsonObject.Put("lootScale", new LogicJSONNumber(i_lootScale));
+			jsonObject.Put("lootOnKill", new LogicJSONBoolean(b_lootOnKill));
 			LogicJSONHelper.PutDataToObjectAsInt(jsonObject, "lootableResource", m_lootableResource);
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel + 1));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel + 1));
 
 			return jsonObject;
 		}

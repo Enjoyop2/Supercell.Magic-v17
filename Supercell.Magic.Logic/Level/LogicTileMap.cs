@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Level
 	public sealed class LogicTileMap
 	{
 		private LogicDeployArea m_deployArea;
-		private bool m_roomIndicesDirty;
+		private bool b_roomIndicesDirty;
 
 		private readonly int m_sizeX;
 		private readonly int m_sizeY;
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Level
 		private LogicTile[] m_tiles;
 		private LogicPathFinder m_pathFinder;
 
-		private int[] m_openNodes;
+		private int[] ai_openNodes;
 
 		public LogicTileMap(int x, int y)
 		{
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Level
 				m_tiles = null;
 			}
 
-			m_openNodes = null;
+			ai_openNodes = null;
 		}
 
 		public int GetSizeX()
@@ -129,7 +129,7 @@ namespace Supercell.Magic.Logic.Level
 
 					if (!gameObject.IsPassable())
 					{
-						m_roomIndicesDirty = true;
+						b_roomIndicesDirty = true;
 					}
 				}
 			}
@@ -163,7 +163,7 @@ namespace Supercell.Magic.Logic.Level
 
 				if (!gameObject.IsPassable())
 				{
-					m_roomIndicesDirty = true;
+					b_roomIndicesDirty = true;
 				}
 			}
 		}
@@ -191,7 +191,7 @@ namespace Supercell.Magic.Logic.Level
 
 					if (removed && !gameObject.IsPassable())
 					{
-						m_roomIndicesDirty = true;
+						b_roomIndicesDirty = true;
 					}
 				}
 			}
@@ -230,14 +230,14 @@ namespace Supercell.Magic.Logic.Level
 						}
 					}
 
-					m_roomIndicesDirty = true;
+					b_roomIndicesDirty = true;
 				}
 			}
 		}
 
 		public void UpdateRoomIndices()
 		{
-			if (m_roomIndicesDirty)
+			if (b_roomIndicesDirty)
 			{
 				int tileCount = m_tiles.Length;
 
@@ -257,7 +257,7 @@ namespace Supercell.Magic.Logic.Level
 					}
 				}
 
-				m_roomIndicesDirty = false;
+				b_roomIndicesDirty = false;
 			}
 		}
 
@@ -268,16 +268,16 @@ namespace Supercell.Magic.Logic.Level
 				int fillCount = 1;
 				int tileCount = m_sizeX * m_sizeY;
 
-				if (m_openNodes == null)
+				if (ai_openNodes == null)
 				{
-					m_openNodes = new int[tileCount];
+					ai_openNodes = new int[tileCount];
 				}
 
-				m_openNodes[0] = tileIndex;
+				ai_openNodes[0] = tileIndex;
 
 				for (int i = 0; i < fillCount; i++)
 				{
-					int openNode = m_openNodes[i];
+					int openNode = ai_openNodes[i];
 
 					if (m_tiles[openNode].GetRoomIdx() == 0)
 					{
@@ -325,7 +325,7 @@ namespace Supercell.Magic.Logic.Level
 									{
 										if (m_tiles[tileX + openNodeIdx - m_sizeX].GetRoomIdx() == 0)
 										{
-											m_openNodes[fillCount++] = tileX + openNodeIdx - m_sizeX;
+											ai_openNodes[fillCount++] = tileX + openNodeIdx - m_sizeX;
 										}
 									}
 
@@ -333,7 +333,7 @@ namespace Supercell.Magic.Logic.Level
 									{
 										if (m_tiles[tileX + openNodeIdx + m_sizeX].GetRoomIdx() == 0)
 										{
-											m_openNodes[fillCount++] = tileX + openNodeIdx + m_sizeX;
+											ai_openNodes[fillCount++] = tileX + openNodeIdx + m_sizeX;
 										}
 									}
 								}

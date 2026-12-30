@@ -13,48 +13,48 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public sealed class LogicHitpointComponent : LogicComponent
 	{
-		private int m_team;
-		private int m_originalHp;
-		private int m_maxHp;
-		private int m_hp;
-		private int m_maxRegenerationTime;
-		private int m_regenTime;
-		private int m_lastDamageTime;
+		private int i_team;
+		private int i_originalHp;
+		private int i_maxHp;
+		private int i_hp;
+		private int i_maxRegenerationTime;
+		private int i_regenTime;
+		private int i_lastDamageTime;
 
-		private bool m_regenerationEnabled;
-		private bool m_value49;
+		private bool b_regenerationEnabled;
+		private bool b_value49;
 
-		private int m_extraHpTime; // 52
-		private int m_value56;
-		private int m_value60;
-		private int m_value64;
-		private int m_value68;
+		private int i_extraHpTime; // 52
+		private int i_value56;
+		private int i_value60;
+		private int i_value64;
+		private int i_value68;
 
 		private LogicEffectData m_dieEffect;
 		private LogicEffectData m_dieEffect2;
 
-		private int m_damagePermilCount; // 88
-		private int m_poisonTime; // 92
-		private int m_poisonInitTime; // 96
-		private int m_poisonDamage; // 100
+		private int i_damagePermilCount; // 88
+		private int i_poisonTime; // 92
+		private int i_poisonInitTime; // 96
+		private int i_poisonDamage; // 100
 
 		private readonly LogicStatusEffectTimer m_shield; // 104
 
-		private int m_immortality; // 152
+		private int i_immortality; // 152
 
 		private readonly int[] m_healingTime; // 156
 		private readonly int[] m_healingId; // 188
 		private readonly int[] m_healingAmount; // 220
 
-		private int m_value252;
-		private int m_value256;
-		private int m_value260;
-		private int m_value264;
-		private int m_value268;
-		private int m_value272;
-		private int m_value276;
-		private int m_value280;
-		private int m_value284;
+		private int i_value252;
+		private int i_value256;
+		private int i_value260;
+		private int i_value264;
+		private int i_value268;
+		private int i_value272;
+		private int i_value276;
+		private int i_value280;
+		private int i_value284;
 
 		private LogicArrayList<LogicCombatComponent> m_hitByCharacterListeners; // 288
 
@@ -66,13 +66,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			m_healingId = new int[8];
 			m_healingAmount = new int[8];
 
-			m_lastDamageTime = 60;
-			m_value260 = -1;
+			i_lastDamageTime = 60;
+			i_value260 = -1;
 
-			m_maxHp = 100 * hp;
-			m_hp = 100 * hp;
-			m_team = team;
-			m_originalHp = 100 * hp;
+			i_maxHp = 100 * hp;
+			i_hp = 100 * hp;
+			i_team = team;
+			i_originalHp = 100 * hp;
 		}
 
 		public override void Destruct()
@@ -80,27 +80,27 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			base.Destruct();
 
 			m_hitByCharacterListeners = null;
-			m_regenerationEnabled = false;
-			m_team = 0;
-			m_originalHp = 0;
-			m_maxHp = 0;
-			m_hp = 0;
-			m_maxRegenerationTime = 0;
-			m_regenTime = 0;
-			m_lastDamageTime = 60;
+			b_regenerationEnabled = false;
+			i_team = 0;
+			i_originalHp = 0;
+			i_maxHp = 0;
+			i_hp = 0;
+			i_maxRegenerationTime = 0;
+			i_regenTime = 0;
+			i_lastDamageTime = 60;
 			m_dieEffect = null;
 			m_dieEffect2 = null;
-			m_extraHpTime = 0;
-			m_value56 = 0;
-			m_value60 = 0;
-			m_value64 = 0;
-			m_value68 = 0;
-			m_damagePermilCount = 0;
-			m_poisonTime = 0;
-			m_poisonInitTime = 0;
-			m_poisonDamage = 0;
-			m_immortality = 0;
-			m_value49 = false;
+			i_extraHpTime = 0;
+			i_value56 = 0;
+			i_value60 = 0;
+			i_value64 = 0;
+			i_value68 = 0;
+			i_damagePermilCount = 0;
+			i_poisonTime = 0;
+			i_poisonInitTime = 0;
+			i_poisonDamage = 0;
+			i_immortality = 0;
+			b_value49 = false;
 
 			for (int i = 0; i < 8; i++)
 			{
@@ -109,80 +109,80 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				m_healingAmount[i] = 0;
 			}
 
-			m_value252 = 0;
-			m_value256 = 0;
-			m_value260 = -1;
-			m_value264 = 0;
-			m_value268 = 0;
-			m_value272 = 0;
-			m_value276 = 0;
-			m_value280 = 0;
-			m_value284 = 0;
+			i_value252 = 0;
+			i_value256 = 0;
+			i_value260 = -1;
+			i_value264 = 0;
+			i_value268 = 0;
+			i_value272 = 0;
+			i_value276 = 0;
+			i_value280 = 0;
+			i_value284 = 0;
 		}
 
 		public bool GetValue49()
 		{
-			return m_value49;
+			return b_value49;
 		}
 
 		public int GetImmortality()
 		{
-			return m_immortality;
+			return i_immortality;
 		}
 
 		/// <summary>All the hitpoints that the object has lost.</summary>
 		public int GetValue252()
 		{
-			return m_value252;
+			return i_value252;
 		}
 
 		/// <summary>The units that came out of the object because of the damage it took.</summary>
 		public int GetValue256()
 		{
-			return m_value256;
+			return i_value256;
 		}
 
 		/// <summary>The hits that the object has received.</summary>
 		public int GetValue268()
 		{
-			return m_value268;
+			return i_value268;
 		}
 
 		public int GetValue272()
 		{
-			return m_value272;
+			return i_value272;
 		}
 
 		/// <summary>For so many ticks nothing heals the object.</summary>
 		public void SetValue276(int value)
 		{
-			m_value276 = value;
+			i_value276 = value;
 		}
 
 		public int GetValue280()
 		{
-			return m_value280;
+			return i_value280;
 		}
 
 		/// <summary>For so many ticks the object has just been hit by something that it is immune to.</summary>
 		public void SetValue280(int value)
 		{
-			m_value280 = value;
+			i_value280 = value;
 		}
 
 		public void SetMaxRegenerationTime(int time)
 		{
-			m_maxRegenerationTime = time;
+			i_maxRegenerationTime = time;
 		}
 
 		public void EnableRegeneration(bool state)
 		{
-			m_regenerationEnabled = state;
+			b_regenerationEnabled = state;
 		}
 
 		public void StartDegeneration(int ms)
 		{
-			m_value272 = m_hp / LogicMath.Max(ms / 64, 1);
+			i_value272 = i_hp / LogicMath.Max(ms / 64, 1);
 		}
 
 		public int GetShieldTime()
@@ -206,14 +206,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				combatComponent.SetUntargettable(0);
 			}
 
-			CauseDamage(m_maxHp, 0, null);
+			CauseDamage(i_maxHp, 0, null);
 		}
 
 		public void CauseDamage(int damage, int gameObjectId, LogicGameObject gameObject)
 		{
 			LogicLevel level = m_parent.GetLevel();
 
-			if (!level.IsInCombatState() || damage < 0 && m_hp == 0)
+			if (!level.IsInCombatState() || damage < 0 && i_hp == 0)
 			{
 				return;
 			}
@@ -235,7 +235,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (m_value49)
+			if (b_value49)
 			{
 				return;
 			}
@@ -349,34 +349,34 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						damage = LogicMath.Max(specialAbilityComponent.GetExtraDamageTaken() + damage, 0);
 					}
 
-					if (damage >= m_hp)
+					if (damage >= i_hp)
 					{
 						LogicAvatar visitorAvatar = level.GetVisitorAvatar();
 
 						if (visitorAvatar != null &&
 							(visitorAvatar.IsTriggerHeroAbilityOnDeathEnabled() || !character.IsHero() && level.GetVillageType() != 1) &&
-							m_team == 0 &&
+							i_team == 0 &&
 							specialAbilityComponent.ProcessSimulatePlayerInputOnDeathEvent() &&
 							(character.HealOnAbilityActivation() || specialAbilityComponent.HasHealOrShieldInActivation()))
 						{
-							damage = LogicMath.Min(damage, m_hp - 1);
+							damage = LogicMath.Min(damage, i_hp - 1);
 						}
 					}
 
-					if (damage >= 1 && m_team == 0)
+					if (damage >= 1 && i_team == 0)
 					{
 						specialAbilityComponent.ProcessDamageTaken(damage);
 					}
 				}
 			}
 
-			int maxHp = m_maxHp;
-			int prevAccurateHp = m_hp;
+			int maxHp = i_maxHp;
+			int prevAccurateHp = i_hp;
 			int prevHp = (prevAccurateHp + 99) / 100;
 
-			m_hp = LogicMath.Clamp(prevAccurateHp - damage, 0, maxHp);
+			i_hp = LogicMath.Clamp(prevAccurateHp - damage, 0, maxHp);
 
-			int hp = (m_hp + 99) / 100;
+			int hp = (i_hp + 99) / 100;
 
 			if (prevHp > hp)
 			{
@@ -386,7 +386,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 				else if (m_parent.GetGameObjectType() == LogicGameObjectType.BUILDING)
 				{
-					if (!((LogicBuilding)m_parent).GetBuildingData().IsLootOnDestruction() || prevAccurateHp >= 1 && m_hp == 0)
+					if (!((LogicBuilding)m_parent).GetBuildingData().IsLootOnDestruction() || prevAccurateHp >= 1 && i_hp == 0)
 					{
 						LogicResourceStorageComponent resourceStorageComponent =
 							(LogicResourceStorageComponent)m_parent.GetComponent(LogicComponentType.RESOURCE_STORAGE);
@@ -412,11 +412,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 							warResourceStorageComponent.ResourcesStolen(prevHp - hp, prevHp, lootIncreasePercentage);
 						}
 
-						LogicProgressTrackEventUtil.StealLoot(m_parent, m_hp, maxHp);
+						LogicProgressTrackEventUtil.StealLoot(m_parent, i_hp, maxHp);
 					}
 				}
 
-				m_lastDamageTime = 0;
+				i_lastDamageTime = 0;
 			}
 
 			UpdateHeroHealthToAvatar(hp);
@@ -437,8 +437,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					listener.Damaged();
 				}
 
-				m_value252 += damage;
-				m_value268 += 1;
+				i_value252 += damage;
+				i_value268 += 1;
 
 				CheckSpawnsFromDamage();
 
@@ -451,11 +451,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						LogicWeaponComponentData weaponComponentData = weaponComponent.GetWeaponComponentData();
 						int damageToTriggerSpell = weaponComponentData.GetDamageToTriggerSpell();
 
-						if (damageToTriggerSpell >= 1 && m_value252 - m_value284 * damageToTriggerSpell >= damageToTriggerSpell &&
-							m_value284 < weaponComponentData.GetSpellOnDamageCount())
+						if (damageToTriggerSpell >= 1 && i_value252 - i_value284 * damageToTriggerSpell >= damageToTriggerSpell &&
+							i_value284 < weaponComponentData.GetSpellOnDamageCount())
 						{
 							((LogicBuilding)m_parent).CastSpellOnDamageEvent();
-							m_value284 += 1;
+							i_value284 += 1;
 						}
 					}
 				}
@@ -469,16 +469,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			if (prevAccurateHp >= 1 && m_hp == 0)
+			if (prevAccurateHp >= 1 && i_hp == 0)
 			{
-				if (m_immortality < 1)
+				if (i_immortality < 1)
 				{
 					ProcessDeath();
 				}
 				else
 				{
-					m_hp = 1;
-					m_value49 = true;
+					i_hp = 1;
+					b_value49 = true;
 				}
 			}
 
@@ -530,7 +530,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicAvatar avatar;
 
-			if (m_team == 1)
+			if (i_team == 1)
 			{
 				if (LogicDataTables.GetGlobals().HeroDefenceAutoHeal())
 				{
@@ -618,18 +618,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (spawnWhenDamaged >= 1 && spawnCount >= 1)
 			{
-				int spawnedDamage = m_value256 / spawnCount * spawnWhenDamaged;
+				int spawnedDamage = i_value256 / spawnCount * spawnWhenDamaged;
 
-				if (m_value252 - spawnedDamage >= spawnWhenDamaged &&
-					m_value256 + spawnCount <= data.GetSecondaryTroopCount(character.GetUpgradeLevel()))
+				if (i_value252 - spawnedDamage >= spawnWhenDamaged &&
+					i_value256 + spawnCount <= data.GetSecondaryTroopCount(character.GetUpgradeLevel()))
 				{
-					int count = (m_value252 - spawnedDamage) / spawnWhenDamaged * spawnCount;
+					int count = (i_value252 - spawnedDamage) / spawnWhenDamaged * spawnCount;
 
 					SpawnEventParams spawnEventParams = new SpawnEventParams(null, count, 0);
 					spawnEventParams.SetPosition(character.GetMidX(), character.GetMidY());
 					character.SpawnEvent(spawnEventParams);
 
-					m_value256 += count;
+					i_value256 += count;
 
 					if (m_parent.GetListener() != null && data.GetSpawnWhenDamagedEffect() != null)
 					{
@@ -688,41 +688,41 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public void CauseEarthquakeDamage(int damage)
 		{
 			CauseDamage(damage, 0, null);
-			m_damagePermilCount += 1;
+			i_damagePermilCount += 1;
 		}
 
 		public int GetDamagePermilCount()
 		{
-			return m_damagePermilCount;
+			return i_damagePermilCount;
 		}
 
 		public void SetMaxHitpoints(int hp)
 		{
-			m_maxHp = 100 * hp;
+			i_maxHp = 100 * hp;
 
 			LogicBattleModifierData battleModifierData = m_parent.GetLevel().GetGameMode().GetBattleModifierData();
 
 			if (battleModifierData != null)
 			{
-				m_maxHp = battleModifierData.ApplyHitPoints(m_parent, m_maxHp);
+				i_maxHp = battleModifierData.ApplyHitPoints(m_parent, i_maxHp);
 			}
 
-			m_originalHp = m_maxHp;
-			m_hp = LogicMath.Clamp(m_hp, 0, m_maxHp);
+			i_originalHp = i_maxHp;
+			i_hp = LogicMath.Clamp(i_hp, 0, i_maxHp);
 
-			if (m_hp >= 1)
+			if (i_hp >= 1)
 			{
 				int originalHp = GetOriginalMaxHitpoints();
-				int extraHp = LogicMath.Max(m_value56 * originalHp / 1000, m_value68);
+				int extraHp = LogicMath.Max(i_value56 * originalHp / 1000, i_value68);
 
-				if (m_value64 != 0)
+				if (i_value64 != 0)
 				{
-					extraHp = LogicMath.Clamp(m_value56 * originalHp / 1000, m_value68, m_value64);
+					extraHp = LogicMath.Clamp(i_value56 * originalHp / 1000, i_value68, i_value64);
 				}
 
-				m_hp = LogicMath.Max((int)(1000L * m_hp / m_maxHp * (extraHp + originalHp)) / 1000, 1);
-				m_maxHp = extraHp + originalHp;
-				m_value60 = extraHp;
+				i_hp = LogicMath.Max((int)(1000L * i_hp / i_maxHp * (extraHp + originalHp)) / 1000, 1);
+				i_maxHp = extraHp + originalHp;
+				i_value60 = extraHp;
 			}
 		}
 
@@ -735,21 +735,21 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				hp = battleModifierData.ApplyHitPoints(m_parent, hp);
 			}
 
-			m_hp = LogicMath.Clamp(100 * hp, 0, m_maxHp);
+			i_hp = LogicMath.Clamp(100 * hp, 0, i_maxHp);
 		}
 
 		public void AddHitpoints(int hp)
 		{
-			m_hp = LogicMath.Clamp(m_hp + 100 * hp, 0, m_maxHp);
+			i_hp = LogicMath.Clamp(i_hp + 100 * hp, 0, i_maxHp);
 		}
 
 		public bool IsEnemy(LogicGameObject gameObject)
 		{
 			LogicHitpointComponent hitpointComponent = gameObject.GetHitpointComponent();
 
-			if (hitpointComponent != null && hitpointComponent.GetTeam() != m_team)
+			if (hitpointComponent != null && hitpointComponent.GetTeam() != i_team)
 			{
-				return m_hp > 0;
+				return i_hp > 0;
 			}
 
 			return false;
@@ -757,44 +757,44 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsEnemyForTeam(int team)
 		{
-			return m_team != team && m_hp > 0;
+			return i_team != team && i_hp > 0;
 		}
 
 		public override void Tick()
 		{
-			if (m_value276 > 0)
+			if (i_value276 > 0)
 			{
-				m_value276 -= 1;
+				i_value276 -= 1;
 			}
 
-			if (m_value280 > 0)
+			if (i_value280 > 0)
 			{
-				m_value280 -= 1;
+				i_value280 -= 1;
 			}
 
-			if (m_regenerationEnabled && m_hp < m_maxHp)
+			if (b_regenerationEnabled && i_hp < i_maxHp)
 			{
-				int rebuildEffectHp = m_maxHp / 5;
-				int prevHp = m_hp;
+				int rebuildEffectHp = i_maxHp / 5;
+				int prevHp = i_hp;
 
 				LogicGameObjectListener listener = m_parent.GetListener();
 
-				if (m_maxRegenerationTime <= 0)
+				if (i_maxRegenerationTime <= 0)
 				{
-					m_hp = m_maxHp;
-					m_regenTime = 0;
+					i_hp = i_maxHp;
+					i_regenTime = 0;
 				}
 				else
 				{
-					int regenTime = m_regenTime + 64;
-					int hitpointTime = LogicMath.Max(1000 * m_maxRegenerationTime / (m_maxHp / 100), 1);
+					int regenTime = i_regenTime + 64;
+					int hitpointTime = LogicMath.Max(1000 * i_maxRegenerationTime / (i_maxHp / 100), 1);
 
-					m_hp += 100 * (regenTime / hitpointTime);
+					i_hp += 100 * (regenTime / hitpointTime);
 
-					if (m_hp >= m_maxHp)
+					if (i_hp >= i_maxHp)
 					{
-						m_hp = m_maxHp;
-						m_regenTime = 0;
+						i_hp = i_maxHp;
+						i_regenTime = 0;
 
 						if (m_parent.GetGameObjectType() == LogicGameObjectType.BUILDING)
 						{
@@ -808,71 +808,71 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 					else
 					{
-						m_regenTime = regenTime % hitpointTime;
+						i_regenTime = regenTime % hitpointTime;
 					}
 				}
 
-				if (prevHp < rebuildEffectHp && m_hp >= rebuildEffectHp && listener != null)
+				if (prevHp < rebuildEffectHp && i_hp >= rebuildEffectHp && listener != null)
 				{
 					listener.RefreshState();
 					listener.RandomizeStartingFrame();
 				}
 			}
 
-			if (m_extraHpTime >= 1)
+			if (i_extraHpTime >= 1)
 			{
-				m_extraHpTime -= 64;
+				i_extraHpTime -= 64;
 
-				if (m_extraHpTime <= 0)
+				if (i_extraHpTime <= 0)
 				{
-					m_extraHpTime = 0;
+					i_extraHpTime = 0;
 
-					if (m_hp >= 1)
+					if (i_hp >= 1)
 					{
 						int originalHp = GetOriginalMaxHitpoints();
 
-						m_hp = LogicMath.Max((int)(1000L * m_hp / m_maxHp * originalHp) / 1000, 1);
-						m_maxHp = originalHp;
-						m_value56 = 0;
-						m_value60 = 0;
-						m_value64 = 0;
-						m_value68 = 0;
+						i_hp = LogicMath.Max((int)(1000L * i_hp / i_maxHp * originalHp) / 1000, 1);
+						i_maxHp = originalHp;
+						i_value56 = 0;
+						i_value60 = 0;
+						i_value64 = 0;
+						i_value68 = 0;
 					}
 				}
 			}
 
-			if (m_poisonInitTime > 0)
+			if (i_poisonInitTime > 0)
 			{
-				m_poisonInitTime = LogicMath.Max(m_poisonInitTime, 64) - 64;
+				i_poisonInitTime = LogicMath.Max(i_poisonInitTime, 64) - 64;
 			}
-			else if (m_poisonTime >= 1)
+			else if (i_poisonTime >= 1)
 			{
-				m_poisonTime -= 10;
+				i_poisonTime -= 10;
 
-				if (m_poisonTime <= 0)
+				if (i_poisonTime <= 0)
 				{
 					ClearPoison();
 				}
 			}
 
-			if (m_poisonTime >= 1)
+			if (i_poisonTime >= 1)
 			{
-				CauseDamage(64 * (int)((long)m_poisonDamage * m_poisonTime / 1000) / 1000, 0, null);
+				CauseDamage(64 * (int)((long)i_poisonDamage * i_poisonTime / 1000) / 1000, 0, null);
 			}
 
 			m_shield.Tick();
 
 			LogicCharacter character = m_parent.GetGameObjectType() == LogicGameObjectType.CHARACTER ? (LogicCharacter)m_parent : null;
 
-			if (m_immortality >= 1 && (character == null || !character.GetRecalled() || character.GetValue394()))
+			if (i_immortality >= 1 && (character == null || !character.GetRecalled() || character.GetValue394()))
 			{
-				m_immortality -= 64;
+				i_immortality -= 64;
 
-				if (m_immortality <= 0 && m_value49)
+				if (i_immortality <= 0 && b_value49)
 				{
-					m_hp = 0;
+					i_hp = 0;
 					ProcessDeath();
-					m_value49 = false;
+					b_value49 = false;
 				}
 			}
 
@@ -898,36 +898,36 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			m_lastDamageTime += 1;
+			i_lastDamageTime += 1;
 
-			if (m_value264 >= 1)
+			if (i_value264 >= 1)
 			{
-				m_value264 -= 64;
+				i_value264 -= 64;
 
-				if (m_value264 <= 0)
+				if (i_value264 <= 0)
 				{
-					m_value264 = 0;
+					i_value264 = 0;
 
-					if (m_value260 != -1 && m_value260 != m_team)
+					if (i_value260 != -1 && i_value260 != i_team)
 					{
-						SetTeam(m_value260);
-						m_value260 = -1;
+						SetTeam(i_value260);
+						i_value260 = -1;
 					}
 				}
 			}
 
-			if (m_value272 >= 1 && (character == null || !character.GetRecalled() || character.GetValue394()))
+			if (i_value272 >= 1 && (character == null || !character.GetRecalled() || character.GetValue394()))
 			{
-				if (m_hp >= 1)
+				if (i_hp >= 1)
 				{
-					int damage = LogicMath.Min(m_value272, m_hp);
+					int damage = LogicMath.Min(i_value272, i_hp);
 
-					m_hp -= damage;
-					m_value252 += damage;
+					i_hp -= damage;
+					i_value252 += damage;
 
 					CheckSpawnsFromDamage();
 
-					if (m_hp != 0)
+					if (i_hp != 0)
 					{
 						return;
 					}
@@ -935,18 +935,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					ProcessDeath();
 				}
 
-				m_value272 = 0;
+				i_value272 = 0;
 			}
 		}
 
 		public int GetTeam()
 		{
-			return m_team;
+			return i_team;
 		}
 
 		public void SetTeam(int team)
 		{
-			m_team = team;
+			i_team = team;
 
 			if (team != 0 && m_parent.GetGameObjectType() == LogicGameObjectType.CHARACTER)
 			{
@@ -977,13 +977,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>The object fights for another team until the time is over.</summary>
 		public void ChangeTeam(int team, int ms)
 		{
-			m_value264 = ms;
+			i_value264 = ms;
 
-			if (m_team != team)
+			if (i_team != team)
 			{
-				if (m_value260 == -1)
+				if (i_value260 == -1)
 				{
-					m_value260 = m_team;
+					i_value260 = i_team;
 				}
 
 				SetTeam(team);
@@ -992,25 +992,25 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
-			if (m_hp < m_maxHp)
+			if (i_hp < i_maxHp)
 			{
-				jsonObject.Put("hp", new LogicJSONNumber(m_hp));
-				jsonObject.Put("reg", new LogicJSONBoolean(m_regenerationEnabled));
+				jsonObject.Put("hp", new LogicJSONNumber(i_hp));
+				jsonObject.Put("reg", new LogicJSONBoolean(b_regenerationEnabled));
 			}
 		}
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
-			if (saveState && m_hp < m_maxHp)
+			if (saveState && i_hp < i_maxHp)
 			{
-				jsonObject.Put("hp", new LogicJSONNumber(m_hp));
+				jsonObject.Put("hp", new LogicJSONNumber(i_hp));
 			}
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
 		{
-			m_hp = loadState ? LogicMath.Clamp(LogicJSONHelper.GetInt(jsonObject, "hp", m_maxHp), 0, m_maxHp) : m_maxHp;
-			m_regenerationEnabled = false;
+			i_hp = loadState ? LogicMath.Clamp(LogicJSONHelper.GetInt(jsonObject, "hp", i_maxHp), 0, i_maxHp) : i_maxHp;
+			b_regenerationEnabled = false;
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -1018,26 +1018,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicJSONNumber hpNumber = jsonObject.GetJSONNumber("hp");
 			int state = m_parent.GetLevel().GetState();
 
-			m_hp = hpNumber != null && state != 2 ? LogicMath.Clamp(hpNumber.GetIntValue(), 0, m_maxHp) : m_maxHp;
+			i_hp = hpNumber != null && state != 2 ? LogicMath.Clamp(hpNumber.GetIntValue(), 0, i_maxHp) : i_maxHp;
 
 			LogicJSONBoolean regenBoolean = jsonObject.GetJSONBoolean("reg");
 
-			m_regenerationEnabled = regenBoolean != null && state != 2 && regenBoolean.IsTrue();
+			b_regenerationEnabled = regenBoolean != null && state != 2 && regenBoolean.IsTrue();
 		}
 
 		public override void FastForwardTime(int time)
 		{
-			if (m_regenerationEnabled)
+			if (b_regenerationEnabled)
 			{
-				m_regenTime += 64;
+				i_regenTime += 64;
 
-				if (m_maxRegenerationTime <= time)
+				if (i_maxRegenerationTime <= time)
 				{
-					m_hp = m_maxHp;
+					i_hp = i_maxHp;
 				}
 				else
 				{
-					m_hp = LogicMath.Min(m_hp + m_maxHp * time / m_maxRegenerationTime, m_maxHp);
+					i_hp = LogicMath.Min(i_hp + i_maxHp * time / i_maxRegenerationTime, i_maxHp);
 				}
 			}
 		}
@@ -1050,7 +1050,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsDamagedRecently(int ticks)
 		{
-			return m_lastDamageTime < ticks;
+			return i_lastDamageTime < ticks;
 		}
 
 		public int GetOriginalMaxHitpoints()
@@ -1062,13 +1062,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return specialAbilityComponent.GetHealthOverride(0);
 			}
 
-			return m_originalHp;
+			return i_originalHp;
 		}
 
 		/// <summary>Raises the maximum by a part of the original one, within the limits. The object keeps the share of hitpoints that it has.</summary>
 		public void ScaleMaxHealth(int permil, int minHp, int maxHp, int ms)
 		{
-			if (m_hp >= 1)
+			if (i_hp >= 1)
 			{
 				int originalHp = GetOriginalMaxHitpoints();
 				int extraHp = LogicMath.Max(originalHp * permil / 1000, minHp);
@@ -1078,19 +1078,19 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					extraHp = LogicMath.Clamp(originalHp * permil / 1000, minHp, maxHp);
 				}
 
-				if (extraHp == m_value60)
+				if (extraHp == i_value60)
 				{
-					m_extraHpTime = LogicMath.Max(ms, m_extraHpTime);
+					i_extraHpTime = LogicMath.Max(ms, i_extraHpTime);
 				}
-				else if (extraHp > m_value60)
+				else if (extraHp > i_value60)
 				{
-					m_hp = LogicMath.Max((int)(1000L * m_hp / m_maxHp * (extraHp + originalHp)) / 1000, 1);
-					m_maxHp = extraHp + originalHp;
-					m_extraHpTime = ms;
-					m_value56 = permil;
-					m_value60 = extraHp;
-					m_value64 = maxHp;
-					m_value68 = minHp;
+					i_hp = LogicMath.Max((int)(1000L * i_hp / i_maxHp * (extraHp + originalHp)) / 1000, 1);
+					i_maxHp = extraHp + originalHp;
+					i_extraHpTime = ms;
+					i_value56 = permil;
+					i_value60 = extraHp;
+					i_value64 = maxHp;
+					i_value68 = minHp;
 				}
 			}
 		}
@@ -1098,26 +1098,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>An ability that brings its own hitpoints went on or off. The object keeps the share of hitpoints that it has.</summary>
 		public void ToggleHealthOverride()
 		{
-			if (m_hp >= 1)
+			if (i_hp >= 1)
 			{
 				int originalHp = GetOriginalMaxHitpoints();
-				int prevExtraHp = m_value60;
-				int extraHp = prevExtraHp != 0 ? prevExtraHp : LogicMath.Max(m_value56 * originalHp / 1000, 0);
+				int prevExtraHp = i_value60;
+				int extraHp = prevExtraHp != 0 ? prevExtraHp : LogicMath.Max(i_value56 * originalHp / 1000, 0);
 
-				m_hp = LogicMath.Max((int)(1000L * m_hp / m_maxHp * (extraHp + originalHp)) / 1000, 1);
-				m_maxHp = extraHp + originalHp;
-				m_value60 = extraHp;
-				m_value64 = prevExtraHp;
-				m_value68 = prevExtraHp;
+				i_hp = LogicMath.Max((int)(1000L * i_hp / i_maxHp * (extraHp + originalHp)) / 1000, 1);
+				i_maxHp = extraHp + originalHp;
+				i_value60 = extraHp;
+				i_value64 = prevExtraHp;
+				i_value68 = prevExtraHp;
 			}
 		}
 
 		/// <summary>For so long the object does not die: it stays at its last hitpoint and dies when the time is over.</summary>
 		public void SetImmortality(int ms)
 		{
-			if (!m_value49)
+			if (!b_value49)
 			{
-				m_immortality = ms;
+				i_immortality = ms;
 			}
 		}
 
@@ -1125,53 +1125,53 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			int time = 8;
 
-			if (m_poisonTime >= 1000)
+			if (i_poisonTime >= 1000)
 			{
 				time = 0;
 			}
-			else if (m_poisonTime >= 320)
+			else if (i_poisonTime >= 320)
 			{
 				time = 136;
 			}
-			else if (m_poisonTime >= 80)
+			else if (i_poisonTime >= 80)
 			{
 				time = 24;
 			}
 
-			int poisonTime = m_poisonTime;
+			int poisonTime = i_poisonTime;
 
-			if (m_poisonDamage == 0)
+			if (i_poisonDamage == 0)
 			{
-				m_poisonDamage = damage;
+				i_poisonDamage = damage;
 			}
-			else if (m_poisonDamage < damage)
+			else if (i_poisonDamage < damage)
 			{
-				poisonTime = m_poisonDamage * poisonTime / damage;
-				m_poisonDamage = damage;
+				poisonTime = i_poisonDamage * poisonTime / damage;
+				i_poisonDamage = damage;
 			}
-			else if (m_poisonDamage > damage)
+			else if (i_poisonDamage > damage)
 			{
-				time = time * damage / m_poisonDamage;
+				time = time * damage / i_poisonDamage;
 			}
 
-			m_poisonTime = increaseSlowly ? LogicMath.Min(poisonTime + time, 1000) : 1000;
-			m_poisonInitTime = 640;
+			i_poisonTime = increaseSlowly ? LogicMath.Min(poisonTime + time, 1000) : 1000;
+			i_poisonInitTime = 640;
 		}
 
 		public int GetPoisonTimeRemaining()
 		{
-			return (m_poisonTime << 6) / 10 + m_poisonInitTime;
+			return (i_poisonTime << 6) / 10 + i_poisonInitTime;
 		}
 
 		public void ClearPoison()
 		{
-			m_poisonTime = 0;
-			m_poisonDamage = 0;
+			i_poisonTime = 0;
+			i_poisonDamage = 0;
 		}
 
 		public bool IsImmuneToHealing()
 		{
-			if (m_value276 > 0)
+			if (i_value276 > 0)
 			{
 				return true;
 			}
@@ -1198,12 +1198,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetHitpoints()
 		{
-			return m_hp;
+			return i_hp;
 		}
 
 		public int GetMaxHitpoints()
 		{
-			return m_maxHp;
+			return i_maxHp;
 		}
 	}
 }

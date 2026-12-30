@@ -5,23 +5,23 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetPersistentBoolCommand : LogicCommand
 	{
-		private int m_index;
-		private bool m_value;
+		private int i_index;
+		private bool b_value;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value = stream.ReadBoolean();
-			m_index = stream.ReadVInt();
+			b_value = stream.ReadBoolean();
+			i_index = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_value);
-			encoder.WriteVInt(m_index);
+			encoder.WriteBoolean(b_value);
+			encoder.WriteVInt(i_index);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -41,10 +41,10 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			switch (m_index)
+			switch (i_index)
 			{
 				case 0:
-					level.SetPersistentBool(0, m_value);
+					level.SetPersistentBool(0, b_value);
 					return 0;
 				default:
 					return -1;

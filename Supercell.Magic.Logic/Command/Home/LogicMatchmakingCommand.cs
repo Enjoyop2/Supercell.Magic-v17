@@ -10,12 +10,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 	public sealed class LogicMatchmakingCommand : LogicCommand
 	{
 		private LogicResourceData m_buyResourceData;
-		private int m_buyResourceCount;
+		private int i_buyResourceCount;
 
 		public override void Decode(ByteStream stream)
 		{
 			m_buyResourceData = (LogicResourceData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.RESOURCE);
-			m_buyResourceCount = stream.ReadInt();
+			i_buyResourceCount = stream.ReadInt();
 
 			base.Decode(stream);
 		}
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			ByteStreamHelper.WriteDataReference(encoder, m_buyResourceData);
-			encoder.WriteInt(m_buyResourceCount);
+			encoder.WriteInt(i_buyResourceCount);
 
 			base.Encode(encoder);
 		}
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return 142;
 			}
 
-			int buyResourceCount = playerAvatar.GetMatchmakingType() == 1 ? 0 : m_buyResourceCount;
+			int buyResourceCount = playerAvatar.GetMatchmakingType() == 1 ? 0 : i_buyResourceCount;
 
 			if (m_buyResourceData != null && buyResourceCount > 0 && !m_buyResourceData.IsPremiumCurrency())
 			{

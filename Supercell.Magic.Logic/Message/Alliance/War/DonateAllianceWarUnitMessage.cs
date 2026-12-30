@@ -12,7 +12,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		private LogicCharacterData m_allianceWarUnitCharacterData;
 		private LogicLong m_avatarId;
-		private bool m_quickDonate;
+		private bool b_quickDonate;
 
 		public DonateAllianceWarUnitMessage() : base(0)
 		{
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceWarUnitCharacterData = (LogicCharacterData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CHARACTER);
 			m_avatarId = m_stream.ReadLong();
-			m_quickDonate = m_stream.ReadBoolean();
+			b_quickDonate = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			ByteStreamHelper.WriteDataReference(m_stream, m_allianceWarUnitCharacterData);
 			m_stream.WriteLong(m_avatarId);
-			m_stream.WriteBoolean(m_quickDonate);
+			m_stream.WriteBoolean(b_quickDonate);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceWarUnitCharacterData = null;
 			m_avatarId = null;
-			m_quickDonate = false;
+			b_quickDonate = false;
 		}
 
 		public LogicCharacterData GetAllianceWarUnitCharacterData() => m_allianceWarUnitCharacterData;
@@ -57,8 +57,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetAvatarId(LogicLong value) => m_avatarId = value;
 
-		public bool GetQuickDonate() => m_quickDonate;
+		public bool GetQuickDonate() => b_quickDonate;
 
-		public void SetQuickDonate(bool value) => m_quickDonate = value;
+		public void SetQuickDonate(bool value) => b_quickDonate = value;
 	}
 }

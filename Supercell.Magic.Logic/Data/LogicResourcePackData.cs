@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicResourcePackData : LogicData
 	{
 		private LogicResourceData m_resourceData;
-		private int m_capacityPercentage;
-		private int m_villageType;
+		private int i_capacityPercentage;
+		private int i_villageType;
 
 		public LogicResourcePackData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,10 +20,10 @@ namespace Supercell.Magic.Logic.Data
 			base.CreateReferences();
 
 			m_resourceData = LogicDataTables.GetResourceByName(GetValue("Resource", 0), this);
-			m_capacityPercentage = GetIntegerValue("CapacityPercentage", 0);
-			m_villageType = GetIntegerValue("VillageType", 0);
+			i_capacityPercentage = GetIntegerValue("CapacityPercentage", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
 
-			if ((uint)m_villageType >= 2)
+			if ((uint)i_villageType >= 2)
 			{
 				Debugger.Error("invalid VillageType");
 			}
@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetCapacityPercentage()
 		{
-			return m_capacityPercentage;
+			return i_capacityPercentage;
 		}
 
 		public bool GetAvailableFor(int villageType)
 		{
-			return m_villageType == villageType;
+			return i_villageType == villageType;
 		}
 
 		public int GetResourceCount(LogicClientAvatar avatar)
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Data
 			int count = avatar.GetResourceCount(m_resourceData);
 			int cap = avatar.GetResourceCap(m_resourceData);
 
-			return m_capacityPercentage == 100 ? cap - count : m_capacityPercentage * cap / 100;
+			return i_capacityPercentage == 100 ? cap - count : i_capacityPercentage * cap / 100;
 		}
 
 		public bool ShowInShop(LogicClientAvatar avatar)
@@ -69,8 +69,8 @@ namespace Supercell.Magic.Logic.Data
 			int count = avatar.GetResourceCount(m_resourceData);
 			int cap = avatar.GetResourceCap(m_resourceData);
 
-			return (cap > count || m_capacityPercentage != 100) &&
-				   (packCount <= cap - count || cap <= count || m_capacityPercentage > 99);
+			return (cap > count || i_capacityPercentage != 100) &&
+				   (packCount <= cap - count || cap <= count || i_capacityPercentage > 99);
 		}
 	}
 }

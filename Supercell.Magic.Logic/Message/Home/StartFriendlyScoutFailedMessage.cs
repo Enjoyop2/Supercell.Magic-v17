@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 24132;
 
-		private int m_value144;
+		private int i_value144;
 
 		public StartFriendlyScoutFailedMessage() : base(0)
 		{
@@ -20,19 +20,19 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_value144 = m_stream.ReadInt();
+			i_value144 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_value144);
+			m_stream.WriteInt(i_value144);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_value144 = 0;
+			i_value144 = 0;
 		}
 	}
 }

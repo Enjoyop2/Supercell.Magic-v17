@@ -8,16 +8,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	public class AllianceInvitationAvatarStreamEntry : AvatarStreamEntry
 	{
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeData;
+		private string s_allianceName;
+		private int i_allianceBadgeData;
 		private LogicLong m_senderHomeId;
-		private int m_allianceExpLevel;
-		private bool m_friendRequest;
+		private int i_allianceExpLevel;
+		private bool b_friendRequest;
 
 		public AllianceInvitationAvatarStreamEntry()
 		{
-			m_allianceBadgeData = -1;
-			m_allianceExpLevel = 1;
+			i_allianceBadgeData = -1;
+			i_allianceExpLevel = 1;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -25,16 +25,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Decode(stream);
 
 			m_allianceId = stream.ReadLong();
-			m_allianceName = stream.ReadString(900000);
-			m_allianceBadgeData = stream.ReadInt();
+			s_allianceName = stream.ReadString(900000);
+			i_allianceBadgeData = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_senderHomeId = stream.ReadLong();
 			}
 
-			m_allianceExpLevel = stream.ReadInt();
-			m_friendRequest = stream.ReadBoolean();
+			i_allianceExpLevel = stream.ReadInt();
+			b_friendRequest = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -42,8 +42,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Encode(encoder);
 
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteString(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeData);
+			encoder.WriteString(s_allianceName);
+			encoder.WriteInt(i_allianceBadgeData);
 
 			if (m_senderHomeId != null)
 			{
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteInt(m_allianceExpLevel);
-			encoder.WriteBoolean(m_friendRequest);
+			encoder.WriteInt(i_allianceExpLevel);
+			encoder.WriteBoolean(b_friendRequest);
 		}
 
 		public override void Destruct()
@@ -64,11 +64,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Destruct();
 
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
 			m_senderHomeId = null;
-			m_allianceExpLevel = 1;
-			m_friendRequest = false;
+			i_allianceExpLevel = 1;
+			b_friendRequest = false;
 		}
 
 		public LogicLong GetAllianceId()
@@ -83,22 +83,22 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public LogicLong GetSenderHomeId()
@@ -113,22 +113,22 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public int GetAllianceExpLevel()
 		{
-			return m_allianceExpLevel;
+			return i_allianceExpLevel;
 		}
 
 		public void SetAllianceExpLevel(int value)
 		{
-			m_allianceExpLevel = value;
+			i_allianceExpLevel = value;
 		}
 
 		public bool IsFriendRequest()
 		{
-			return m_friendRequest;
+			return b_friendRequest;
 		}
 
 		public void SetFriendRequest(bool value)
 		{
-			m_friendRequest = value;
+			b_friendRequest = value;
 		}
 
 		public override AvatarStreamEntryType GetStreamEntryType()
@@ -155,14 +155,14 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				m_allianceId = new LogicLong(allianceIdHighNumber.GetIntValue(), allianceIdLowNumber.GetIntValue());
 			}
 
-			m_allianceName = jsonObject.GetJSONString("alli_name").GetStringValue();
-			m_allianceBadgeData = jsonObject.GetJSONNumber("alli_badge_id").GetIntValue();
-			m_allianceExpLevel = jsonObject.GetJSONNumber("alli_level").GetIntValue();
+			s_allianceName = jsonObject.GetJSONString("alli_name").GetStringValue();
+			i_allianceBadgeData = jsonObject.GetJSONNumber("alli_badge_id").GetIntValue();
+			i_allianceExpLevel = jsonObject.GetJSONNumber("alli_level").GetIntValue();
 
 			LogicJSONBoolean friendRequestBoolean = jsonObject.GetJSONBoolean("friend_request");
 
 			// Entries saved before the flag was stored were always sent with it set.
-			m_friendRequest = friendRequestBoolean == null || friendRequestBoolean.IsTrue();
+			b_friendRequest = friendRequestBoolean == null || friendRequestBoolean.IsTrue();
 
 			LogicJSONNumber senderIdHighNumber = jsonObject.GetJSONNumber("sender_id_high");
 			LogicJSONNumber senderIdLowNumber = jsonObject.GetJSONNumber("sender_id_low");
@@ -182,10 +182,10 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			jsonObject.Put("base", baseObject);
 			jsonObject.Put("alli_id_high", new LogicJSONNumber(m_allianceId.GetHigherInt()));
 			jsonObject.Put("alli_id_low", new LogicJSONNumber(m_allianceId.GetLowerInt()));
-			jsonObject.Put("alli_name", new LogicJSONString(m_allianceName));
-			jsonObject.Put("alli_badge_id", new LogicJSONNumber(m_allianceBadgeData));
-			jsonObject.Put("alli_level", new LogicJSONNumber(m_allianceExpLevel));
-			jsonObject.Put("friend_request", new LogicJSONBoolean(m_friendRequest));
+			jsonObject.Put("alli_name", new LogicJSONString(s_allianceName));
+			jsonObject.Put("alli_badge_id", new LogicJSONNumber(i_allianceBadgeData));
+			jsonObject.Put("alli_level", new LogicJSONNumber(i_allianceExpLevel));
+			jsonObject.Put("friend_request", new LogicJSONBoolean(b_friendRequest));
 
 			if (m_senderHomeId != null)
 			{

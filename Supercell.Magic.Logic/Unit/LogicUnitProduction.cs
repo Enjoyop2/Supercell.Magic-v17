@@ -23,10 +23,10 @@ namespace Supercell.Magic.Logic.Unit
 
 		private readonly int m_villageType;
 		private readonly int m_unitProductionType;
-		private int m_nextProduction;
+		private int i_nextProduction;
 
-		private bool m_locked;
-		private bool m_boostPause;
+		private bool b_locked;
+		private bool b_boostPause;
 
 		public LogicUnitProduction(LogicLevel level, int unitProductionType, int villageType)
 		{
@@ -68,22 +68,22 @@ namespace Supercell.Magic.Logic.Unit
 
 		public bool IsLocked()
 		{
-			return m_locked;
+			return b_locked;
 		}
 
 		public void SetLocked(bool state)
 		{
-			m_locked = state;
+			b_locked = state;
 		}
 
 		public bool IsBoostPaused()
 		{
-			return m_boostPause;
+			return b_boostPause;
 		}
 
 		public void SetBoostPause(bool state)
 		{
-			m_boostPause = state;
+			b_boostPause = state;
 		}
 
 		public int GetRemainingBoostTimeSecs()
@@ -355,7 +355,7 @@ namespace Supercell.Magic.Logic.Unit
 		{
 			bool success = false;
 
-			if (!m_locked)
+			if (!b_locked)
 			{
 				LogicComponentFilter filter = new LogicComponentFilter();
 
@@ -485,11 +485,11 @@ namespace Supercell.Magic.Logic.Unit
 
 				if (success)
 				{
-					m_nextProduction = 0;
+					i_nextProduction = 0;
 				}
 				else
 				{
-					m_nextProduction = 2000;
+					i_nextProduction = 2000;
 				}
 			}
 
@@ -842,7 +842,7 @@ namespace Supercell.Magic.Logic.Unit
 
 		public bool DragSlot(int slotIdx, int dragIdx)
 		{
-			m_locked = false;
+			b_locked = false;
 
 			if (slotIdx > -1 && slotIdx < m_slots.Size())
 			{
@@ -1065,9 +1065,9 @@ namespace Supercell.Magic.Logic.Unit
 
 		public void StopBoost()
 		{
-			if (m_boostTimer != null && !m_boostPause)
+			if (m_boostTimer != null && !b_boostPause)
 			{
-				m_boostPause = true;
+				b_boostPause = true;
 			}
 		}
 
@@ -1093,7 +1093,7 @@ namespace Supercell.Magic.Logic.Unit
 				return;
 			}
 
-			if (m_boostTimer != null && m_boostPause)
+			if (m_boostTimer != null && b_boostPause)
 			{
 				m_boostTimer.StartTimer(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime()), m_level.GetLogicTime(), false, -1);
 			}
@@ -1142,9 +1142,9 @@ namespace Supercell.Magic.Logic.Unit
 				productionCompleted = m_timer.GetRemainingSeconds(m_level.GetLogicTime()) == 0;
 			}
 
-			if (m_nextProduction > 0)
+			if (i_nextProduction > 0)
 			{
-				m_nextProduction = productionCompleted ? 0 : LogicMath.Max(m_nextProduction - 64, 0);
+				i_nextProduction = productionCompleted ? 0 : LogicMath.Max(i_nextProduction - 64, 0);
 			}
 
 			if (m_boostTimer != null && m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime()) <= 0)
@@ -1153,7 +1153,7 @@ namespace Supercell.Magic.Logic.Unit
 				m_boostTimer = null;
 			}
 
-			if ((productionCompleted || GetWaitingForSpaceUnit() != null) && m_nextProduction == 0)
+			if ((productionCompleted || GetWaitingForSpaceUnit() != null) && i_nextProduction == 0)
 			{
 				ProductionCompleted(false);
 			}
@@ -1161,7 +1161,7 @@ namespace Supercell.Magic.Logic.Unit
 
 		public void FastForwardTime(int secs)
 		{
-			if (m_boostTimer != null && !m_boostPause)
+			if (m_boostTimer != null && !b_boostPause)
 			{
 				int remainingSecs = m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime());
 
@@ -1357,7 +1357,7 @@ namespace Supercell.Magic.Logic.Unit
 
 				if (boostPauseObject != null)
 				{
-					m_boostPause = boostPauseObject.IsTrue();
+					b_boostPause = boostPauseObject.IsTrue();
 				}
 			}
 			else
@@ -1407,7 +1407,7 @@ namespace Supercell.Magic.Logic.Unit
 				jsonObject.Put("boost_t", new LogicJSONNumber(m_boostTimer.GetRemainingSeconds(m_level.GetLogicTime())));
 			}
 
-			if (m_boostPause)
+			if (b_boostPause)
 			{
 				jsonObject.Put("boost_pause", new LogicJSONBoolean(true));
 			}

@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		private LogicLong m_value144;
 		private long m_value152;
-		private int m_value160;
+		private int i_value160;
 
 		public AllianceWarAttackEventNotificationMessage() : base(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_value144 = m_stream.ReadLong();
 			m_value152 = m_stream.ReadLongLong();
-			m_value160 = m_stream.ReadInt();
+			i_value160 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_stream.WriteLong(m_value144);
 			m_stream.WriteLongLong(m_value152);
-			m_stream.WriteInt(m_value160);
+			m_stream.WriteInt(i_value160);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_value144 = null;
 			m_value152 = 0;
-			m_value160 = 0;
+			i_value160 = 0;
 		}
 
 		public LogicLong GetValue144() => m_value144;
@@ -58,8 +58,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue152(long value) => m_value152 = value;
 
-		public int GetValue160() => m_value160;
+		public int GetValue160() => i_value160;
 
-		public void SetValue160(int value) => m_value160 = value;
+		public void SetValue160(int value) => i_value160 = value;
 	}
 }

@@ -8,20 +8,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int DONATE_WITH_GEMS = 158; // row of variables.csv
 
-		private bool m_donateWithGems;
+		private bool b_donateWithGems;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_donateWithGems = stream.ReadBoolean();
+			b_donateWithGems = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_donateWithGems);
+			encoder.WriteBoolean(b_donateWithGems);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSetDonationTypePreferenceCommand::execute (0x1008EC854)
-			level.GetPlayerAvatar().SetVariableById(LogicSetDonationTypePreferenceCommand.DONATE_WITH_GEMS, m_donateWithGems ? 1 : 0);
+			level.GetPlayerAvatar().SetVariableById(LogicSetDonationTypePreferenceCommand.DONATE_WITH_GEMS, b_donateWithGems ? 1 : 0);
 			return 0;
 		}
 	}

@@ -8,15 +8,15 @@ namespace Supercell.Magic.Logic.Data
 		private readonly int m_width;
 		private readonly int m_height;
 
-		private int m_x;
-		private int m_y;
+		private int i_x;
+		private int i_y;
 
 		public LogicCompoundBuildingObject(LogicGameObjectData data, int level, int x, int y)
 		{
 			m_data = data;
 			m_level = level;
-			m_x = x;
-			m_y = y;
+			i_x = x;
+			i_y = y;
 			m_width = data.GetIntegerValue("Width", 0);
 			m_height = data.GetIntegerValue("Height", 0);
 		}
@@ -33,12 +33,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetX()
 		{
-			return m_x;
+			return i_x;
 		}
 
 		public int GetY()
 		{
-			return m_y;
+			return i_y;
 		}
 
 		public int GetWidth()
@@ -53,8 +53,8 @@ namespace Supercell.Magic.Logic.Data
 
 		public void Move(int x, int y)
 		{
-			m_x += x;
-			m_y += y;
+			i_x += x;
+			i_y += y;
 		}
 	}
 }

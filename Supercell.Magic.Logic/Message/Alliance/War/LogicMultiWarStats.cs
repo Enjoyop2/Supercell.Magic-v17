@@ -4,15 +4,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 {
 	public sealed class LogicMultiWarStats : LogicWarStats
 	{
-		private int m_warCount;
-		private int m_warWins;
-		private int m_personalMedalsReward;
+		private int i_warCount;
+		private int i_warWins;
+		private int i_personalMedalsReward;
 
 		public override void Destruct()
 		{
-			m_warCount = 0;
-			m_warWins = 0;
-			m_personalMedalsReward = 0;
+			i_warCount = 0;
+			i_warWins = 0;
+			i_personalMedalsReward = 0;
 			base.Destruct();
 		}
 
@@ -20,39 +20,39 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_warCount);
-			encoder.WriteInt(m_warWins);
-			encoder.WriteInt(m_personalMedalsReward);
+			encoder.WriteInt(i_warCount);
+			encoder.WriteInt(i_warWins);
+			encoder.WriteInt(i_personalMedalsReward);
 		}
 
 		/// <summary>LogicMultiWarStats::decode (0x100CD63AC).</summary>
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_warCount = stream.ReadInt();
-			m_warWins = stream.ReadInt();
-			m_personalMedalsReward = stream.ReadInt();
+			i_warCount = stream.ReadInt();
+			i_warWins = stream.ReadInt();
+			i_personalMedalsReward = stream.ReadInt();
 		}
 
 		public int GetWarCount()
 		{
-			return m_warCount;
+			return i_warCount;
 		}
 
 		public int GetWarWins()
 		{
-			return m_warWins;
+			return i_warWins;
 		}
 
 		public int GetPersonalMedalsReward()
 		{
-			return m_personalMedalsReward;
+			return i_personalMedalsReward;
 		}
 
-		public void SetWarCount(int value) => m_warCount = value;
+		public void SetWarCount(int value) => i_warCount = value;
 
-		public void SetWarWins(int value) => m_warWins = value;
+		public void SetWarWins(int value) => i_warWins = value;
 
-		public void SetPersonalMedalsReward(int value) => m_personalMedalsReward = value;
+		public void SetPersonalMedalsReward(int value) => i_personalMedalsReward = value;
 	}
 }

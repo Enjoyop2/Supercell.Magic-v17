@@ -7,29 +7,29 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimChallengeCampaignRewardCommand : LogicCommand
 	{
-		private bool m_value20;
-		private int m_eventId;
-		private int m_rewardIndex;
+		private bool b_value20;
+		private int i_eventId;
+		private int i_rewardIndex;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_value20 = stream.ReadBoolean();
-			m_eventId = stream.ReadVInt();
-			m_rewardIndex = stream.ReadVInt();
+			b_value20 = stream.ReadBoolean();
+			i_eventId = stream.ReadVInt();
+			i_rewardIndex = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_value20);
-			encoder.WriteVInt(m_eventId);
-			encoder.WriteVInt(m_rewardIndex);
+			encoder.WriteBoolean(b_value20);
+			encoder.WriteVInt(i_eventId);
+			encoder.WriteVInt(i_rewardIndex);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicCalendarEvent calendarEvent = level.GetGameMode().GetCalendar().GetCalendarEventById(m_eventId);
+			LogicCalendarEvent calendarEvent = level.GetGameMode().GetCalendar().GetCalendarEventById(i_eventId);
 
 			if (calendarEvent == null || calendarEvent.GetCalendarEventType() != LogicChallengeCampaignEvent.EVENT_TYPE)
 			{
@@ -38,25 +38,25 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicChallengeCampaignEvent campaignEvent = (LogicChallengeCampaignEvent)calendarEvent;
 
-			if (campaignEvent.HasClaimedReward(m_rewardIndex, level))
+			if (campaignEvent.HasClaimedReward(i_rewardIndex, level))
 			{
 				return -2;
 			}
 
-			if (!campaignEvent.CanClaimReward(m_rewardIndex, level.GetPlayerAvatar()))
+			if (!campaignEvent.CanClaimReward(i_rewardIndex, level.GetPlayerAvatar()))
 			{
 				return -3;
 			}
 
-			Reward reward = new Reward(campaignEvent.GetRewardTypes()[m_rewardIndex], campaignEvent.GetRewardQuantities()[m_rewardIndex], false, m_value20, 9);
+			Reward reward = new Reward(campaignEvent.GetRewardTypes()[i_rewardIndex], campaignEvent.GetRewardQuantities()[i_rewardIndex], false, b_value20, 9);
 
 			if (!RewardHelper.CanTakeReward(level, reward))
 			{
 				return -4;
 			}
 
-			RewardHelper.TakeReward(level, reward, m_eventId, 0, 9);
-			level.TrackClaimedAnniversaryReward(m_rewardIndex);
+			RewardHelper.TakeReward(level, reward, i_eventId, 0, 9);
+			level.TrackClaimedAnniversaryReward(i_rewardIndex);
 
 			return 0;
 		}

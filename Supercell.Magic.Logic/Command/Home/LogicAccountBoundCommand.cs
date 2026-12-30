@@ -5,17 +5,17 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicAccountBoundCommand : LogicCommand
 	{
-		private int m_accountBoundFlags;
+		private int i_accountBoundFlags;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_accountBoundFlags = stream.ReadInt();
+			i_accountBoundFlags = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_accountBoundFlags);
+			encoder.WriteInt(i_accountBoundFlags);
 			base.Encode(encoder);
 		}
 
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			level.GetPlayerAvatar().SetAccountBoundFlags(m_accountBoundFlags);
+			level.GetPlayerAvatar().SetAccountBoundFlags(i_accountBoundFlags);
 			level.GetActionsTracker().RefreshStatus();
 
 			return 0;

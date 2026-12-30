@@ -12,7 +12,7 @@ namespace Supercell.Magic.Logic.Offer
 	{
 		private LogicLevel m_level;
 		private LogicJSONObject m_offerObject;
-		private bool m_enabled;
+		private bool b_enabled;
 		private readonly LogicArrayList<LogicOffer> m_offers;
 		private readonly LogicArrayList<LogicOffer>[] m_offersForShopFrontPage = { new(), new() };
 		private readonly LogicArrayList<LogicOffer>[] m_offersForShopTreasurePage = { new(), new() };
@@ -67,12 +67,12 @@ namespace Supercell.Magic.Logic.Offer
 		/// <summary>No offer is for sale before the server sent the purchase states.</summary>
 		public void SetEnabled(bool enabled)
 		{
-			m_enabled = enabled;
+			b_enabled = enabled;
 		}
 
 		public void RefreshStatus()
 		{
-			if (m_level.GetState() == 1 && m_enabled)
+			if (m_level.GetState() == 1 && b_enabled)
 			{
 				for (int i = 0; i < m_offers.Size(); i++)
 				{
@@ -198,13 +198,13 @@ namespace Supercell.Magic.Logic.Offer
 			return false;
 		}
 
-		public LogicArrayList<LogicOffer> GetOffersForShopFrontPage(int village) => m_enabled ? m_offersForShopFrontPage[village] : null;
-		public LogicArrayList<LogicOffer> GetOffersForShopTreasurePage(int village) => m_enabled ? m_offersForShopTreasurePage[village] : null;
-		public LogicArrayList<LogicOffer> GetOffersForShopCosmeticsPage(int village) => m_enabled ? m_offersForShopCosmeticsPage[village] : null;
+		public LogicArrayList<LogicOffer> GetOffersForShopFrontPage(int village) => b_enabled ? m_offersForShopFrontPage[village] : null;
+		public LogicArrayList<LogicOffer> GetOffersForShopTreasurePage(int village) => b_enabled ? m_offersForShopTreasurePage[village] : null;
+		public LogicArrayList<LogicOffer> GetOffersForShopCosmeticsPage(int village) => b_enabled ? m_offersForShopCosmeticsPage[village] : null;
 
 		public LogicArrayList<LogicOffer> GetActiveOffers()
 		{
-			return m_enabled ? m_offers : null;
+			return b_enabled ? m_offers : null;
 		}
 
 		public LogicArrayList<LogicOffer> GetOffers()

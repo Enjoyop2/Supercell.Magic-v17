@@ -6,8 +6,8 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A trap of the Clan Capital.</summary>
 	public class LogicCapitalTrapData : LogicTrapData
 	{
-		private int m_capitalTriggerCount;
-		private int[] m_capitalHallLevel;
+		private int i_capitalTriggerCount;
+		private int[] ai_capitalHallLevel;
 
 		public LogicCapitalTrapData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -19,24 +19,24 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_capitalTriggerCount = GetIntegerValue("CapitalTriggerCount", 0);
-			m_capitalHallLevel = new int[GetUpgradeLevelCount()];
+			i_capitalTriggerCount = GetIntegerValue("CapitalTriggerCount", 0);
+			ai_capitalHallLevel = new int[GetUpgradeLevelCount()];
 
-			for (int i = 0; i < m_capitalHallLevel.Length; i++)
+			for (int i = 0; i < ai_capitalHallLevel.Length; i++)
 			{
-				m_capitalHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("CapitalHallLevel", i), 1) - 1;
+				ai_capitalHallLevel[i] = LogicMath.Max(GetClampedIntegerValue("CapitalHallLevel", i), 1) - 1;
 			}
 		}
 
 		/// <summary>v17.360.13 LogicCapitalTrapData::getRequiredCapitalHallLevel (0x1009EF2D8).</summary>
 		public int GetRequiredCapitalHallLevel(int upgLevel)
 		{
-			return m_capitalHallLevel[upgLevel];
+			return ai_capitalHallLevel[upgLevel];
 		}
 
 		public override int GetCapitalTriggerCount()
 		{
-			return m_capitalTriggerCount;
+			return i_capitalTriggerCount;
 		}
 	}
 }

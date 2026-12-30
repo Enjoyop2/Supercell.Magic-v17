@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 24462;
 
-		private int m_attackerSpectatorCount;
-		private int m_defenderSpectatorCount;
+		private int i_attackerSpectatorCount;
+		private int i_defenderSpectatorCount;
 
 		public LiveReplaySpectatorCountMessage() : base(0)
 		{
@@ -21,26 +21,26 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_attackerSpectatorCount = m_stream.ReadInt();
-			m_defenderSpectatorCount = m_stream.ReadInt();
+			i_attackerSpectatorCount = m_stream.ReadInt();
+			i_defenderSpectatorCount = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_attackerSpectatorCount);
-			m_stream.WriteInt(m_defenderSpectatorCount);
+			m_stream.WriteInt(i_attackerSpectatorCount);
+			m_stream.WriteInt(i_defenderSpectatorCount);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_attackerSpectatorCount = 0;
-			m_defenderSpectatorCount = 0;
+			i_attackerSpectatorCount = 0;
+			i_defenderSpectatorCount = 0;
 		}
 
-		public int GetAttackerSpectatorCount() => m_attackerSpectatorCount;
+		public int GetAttackerSpectatorCount() => i_attackerSpectatorCount;
 
-		public int GetDefenderSpectatorCount() => m_defenderSpectatorCount;
+		public int GetDefenderSpectatorCount() => i_defenderSpectatorCount;
 	}
 }

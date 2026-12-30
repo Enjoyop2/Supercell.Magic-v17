@@ -8,18 +8,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetAlchemistResourceAmountCommand : LogicCommand
 	{
-		private int m_amount;
+		private int i_amount;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_amount = stream.ReadVInt();
+			i_amount = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_amount);
+			encoder.WriteVInt(i_amount);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -46,8 +46,8 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			m_amount = LogicMath.Clamp(m_amount, 0, 100);
-			apprentice.SetAmountSelected(m_amount);
+			i_amount = LogicMath.Clamp(i_amount, 0, 100);
+			apprentice.SetAmountSelected(i_amount);
 			return 0;
 		}
 	}

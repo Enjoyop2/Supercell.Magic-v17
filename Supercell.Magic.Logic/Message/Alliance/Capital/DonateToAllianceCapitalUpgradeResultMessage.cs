@@ -9,10 +9,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 26756;
 
-		private int m_value172;
+		private int i_value172;
 		private LogicCapitalDistrictData m_value144;
-		private int m_value168;
-		private int m_value152;
+		private int i_value168;
+		private int i_value152;
 		private LogicData m_value160;
 
 		public DonateToAllianceCapitalUpgradeResultMessage() : base(0) { }
@@ -21,21 +21,21 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 9;
 
-		public int GetValue172() => m_value172;
+		public int GetValue172() => i_value172;
 
-		public void SetValue172(int value) => m_value172 = value;
+		public void SetValue172(int value) => i_value172 = value;
 
 		public LogicCapitalDistrictData GetValue144() => m_value144;
 
 		public void SetValue144(LogicCapitalDistrictData value) => m_value144 = value;
 
-		public int GetValue168() => m_value168;
+		public int GetValue168() => i_value168;
 
-		public void SetValue168(int value) => m_value168 = value;
+		public void SetValue168(int value) => i_value168 = value;
 
-		public int GetValue152() => m_value152;
+		public int GetValue152() => i_value152;
 
-		public void SetValue152(int value) => m_value152 = value;
+		public void SetValue152(int value) => i_value152 = value;
 
 		public LogicData GetValue160() => m_value160;
 
@@ -44,20 +44,20 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value172 = m_stream.ReadVInt();
+			i_value172 = m_stream.ReadVInt();
 			m_value144 = (LogicCapitalDistrictData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CAPITAL_DISTRICT);
-			m_value168 = m_stream.ReadVInt();
-			m_value152 = m_stream.ReadVInt();
+			i_value168 = m_stream.ReadVInt();
+			i_value152 = m_stream.ReadVInt();
 			m_value160 = ByteStreamHelper.ReadDataReference(m_stream);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value172);
+			m_stream.WriteVInt(i_value172);
 			ByteStreamHelper.WriteDataReference(m_stream, m_value144);
-			m_stream.WriteVInt(m_value168);
-			m_stream.WriteVInt(m_value152);
+			m_stream.WriteVInt(i_value168);
+			m_stream.WriteVInt(i_value152);
 			ByteStreamHelper.WriteDataReference(m_stream, m_value160);
 		}
 	}

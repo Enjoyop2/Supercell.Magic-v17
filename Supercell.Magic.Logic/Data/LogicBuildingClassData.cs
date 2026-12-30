@@ -4,17 +4,17 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicBuildingClassData : LogicData
 	{
-		private bool m_townHall2Class;
-		private bool m_townHallClass;
-		private bool m_wallClass;
-		private bool m_workerClass;
-		private bool m_canBuy;
-		private bool m_shopCategoryResource;
-		private bool m_shopCategoryArmy;
-		private bool m_shopCategoryDefense;
-		private bool m_npc;
-		private bool m_nonFunctional;
-		private bool m_anyBuilding;
+		private bool b_townHall2Class;
+		private bool b_townHallClass;
+		private bool b_wallClass;
+		private bool b_workerClass;
+		private bool b_canBuy;
+		private bool b_shopCategoryResource;
+		private bool b_shopCategoryArmy;
+		private bool b_shopCategoryDefense;
+		private bool b_npc;
+		private bool b_nonFunctional;
+		private bool b_anyBuilding;
 
 		private LogicBuildingClassData m_parentClass;
 
@@ -27,24 +27,24 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_canBuy = GetBooleanValue("CanBuy", 0);
-			m_shopCategoryResource = GetBooleanValue("ShopCategoryResource", 0);
-			m_shopCategoryArmy = GetBooleanValue("ShopCategoryArmy", 0);
-			m_shopCategoryDefense = GetBooleanValue("ShopCategoryDefense", 0);
+			b_canBuy = GetBooleanValue("CanBuy", 0);
+			b_shopCategoryResource = GetBooleanValue("ShopCategoryResource", 0);
+			b_shopCategoryArmy = GetBooleanValue("ShopCategoryArmy", 0);
+			b_shopCategoryDefense = GetBooleanValue("ShopCategoryDefense", 0);
 
-			m_workerClass = string.Equals("Worker", GetName());
+			b_workerClass = string.Equals("Worker", GetName());
 
-			if (!m_workerClass)
+			if (!b_workerClass)
 			{
-				m_workerClass = string.Equals("Worker2", GetName());
+				b_workerClass = string.Equals("Worker2", GetName());
 			}
 
-			m_townHallClass = string.Equals("Town Hall", GetName());
-			m_townHall2Class = string.Equals("Town Hall2", GetName());
-			m_wallClass = string.Equals("Wall", GetName());
-			m_npc = GetBooleanValue("Npc", 0);
-			m_nonFunctional = string.Equals("NonFunctional", GetName());
-			m_anyBuilding = string.Equals("Any Building", GetName());
+			b_townHallClass = string.Equals("Town Hall", GetName());
+			b_townHall2Class = string.Equals("Town Hall2", GetName());
+			b_wallClass = string.Equals("Wall", GetName());
+			b_npc = GetBooleanValue("Npc", 0);
+			b_nonFunctional = string.Equals("NonFunctional", GetName());
+			b_anyBuilding = string.Equals("Any Building", GetName());
 
 			if (GetValue("ParentClass", 0).Length != 0)
 			{
@@ -57,10 +57,10 @@ namespace Supercell.Magic.Logic.Data
 		{
 			for (LogicBuildingClassData parentClass = m_parentClass; parentClass != null; parentClass = parentClass.m_parentClass)
 			{
-				m_townHallClass |= parentClass.m_townHallClass;
-				m_townHall2Class |= parentClass.m_townHall2Class;
-				m_npc |= parentClass.m_npc;
-				m_wallClass |= parentClass.m_wallClass;
+				b_townHallClass |= parentClass.b_townHallClass;
+				b_townHall2Class |= parentClass.b_townHall2Class;
+				b_npc |= parentClass.b_npc;
+				b_wallClass |= parentClass.b_wallClass;
 			}
 		}
 
@@ -79,57 +79,57 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsNpc()
 		{
-			return m_npc;
+			return b_npc;
 		}
 
 		public bool IsNonFunctional()
 		{
-			return m_nonFunctional;
+			return b_nonFunctional;
 		}
 
 		public bool IsAnyBuilding()
 		{
-			return m_anyBuilding;
+			return b_anyBuilding;
 		}
 
 		public bool IsWorker()
 		{
-			return m_workerClass;
+			return b_workerClass;
 		}
 
 		public bool IsTownHall()
 		{
-			return m_townHallClass;
+			return b_townHallClass;
 		}
 
 		public bool IsTownHall2()
 		{
-			return m_townHall2Class;
+			return b_townHall2Class;
 		}
 
 		public bool IsWall()
 		{
-			return m_wallClass;
+			return b_wallClass;
 		}
 
 		public bool CanBuy()
 		{
-			return m_canBuy;
+			return b_canBuy;
 		}
 
 		public bool IsShopCategoryResource()
 		{
-			return m_shopCategoryResource;
+			return b_shopCategoryResource;
 		}
 
 		public bool IsShopCategoryArmy()
 		{
-			return m_shopCategoryArmy;
+			return b_shopCategoryArmy;
 		}
 
 		public bool IsShopCategoryDefense()
 		{
-			return m_shopCategoryDefense;
+			return b_shopCategoryDefense;
 		}
 	}
 }

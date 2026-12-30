@@ -9,12 +9,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 27660;
 
-		private int m_value172;
+		private int i_value172;
 		private CapitalRaidAllianceEntry m_value144;
-		private int m_value176;
-		private int m_value180;
+		private int i_value176;
+		private int i_value180;
 		private LogicArrayList<CapitalRaidSummaryEntry> m_capitalRaidSummaryEntries;
-		private int m_value168;
+		private int i_value168;
 		private LogicArrayList<CapitalRaidMemberEntry> m_capitalRaidMembersList;
 
 		public CapitalRaidSeasonResultsMessage() : base(0) { }
@@ -23,29 +23,29 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 9;
 
-		public int GetValue172() => m_value172;
+		public int GetValue172() => i_value172;
 
-		public void SetValue172(int value) => m_value172 = value;
+		public void SetValue172(int value) => i_value172 = value;
 
 		public CapitalRaidAllianceEntry GetValue144() => m_value144;
 
 		public void SetValue144(CapitalRaidAllianceEntry value) => m_value144 = value;
 
-		public int GetValue176() => m_value176;
+		public int GetValue176() => i_value176;
 
-		public void SetValue176(int value) => m_value176 = value;
+		public void SetValue176(int value) => i_value176 = value;
 
-		public int GetValue180() => m_value180;
+		public int GetValue180() => i_value180;
 
-		public void SetValue180(int value) => m_value180 = value;
+		public void SetValue180(int value) => i_value180 = value;
 
 		public LogicArrayList<CapitalRaidSummaryEntry> GetCapitalRaidSummaryEntries() => m_capitalRaidSummaryEntries;
 
 		public void SetCapitalRaidSummaryEntries(LogicArrayList<CapitalRaidSummaryEntry> value) => m_capitalRaidSummaryEntries = value;
 
-		public int GetValue168() => m_value168;
+		public int GetValue168() => i_value168;
 
-		public void SetValue168(int value) => m_value168 = value;
+		public void SetValue168(int value) => i_value168 = value;
 
 		public LogicArrayList<CapitalRaidMemberEntry> GetCapitalRaidMembersList() => m_capitalRaidMembersList;
 
@@ -54,11 +54,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value172 = m_stream.ReadVInt();
+			i_value172 = m_stream.ReadVInt();
 			m_value144 = m_stream.ReadBoolean() ? new CapitalRaidAllianceEntry() : null;
 			m_value144?.Decode(m_stream);
-			m_value176 = m_stream.ReadVInt();
-			m_value180 = m_stream.ReadVInt();
+			i_value176 = m_stream.ReadVInt();
+			i_value180 = m_stream.ReadVInt();
 			m_capitalRaidSummaryEntries = null;
 			if (m_stream.ReadBoolean())
 			{
@@ -77,7 +77,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 					m_capitalRaidSummaryEntries.Add(item);
 				}
 			}
-			m_value168 = m_stream.ReadVInt();
+			i_value168 = m_stream.ReadVInt();
 			m_capitalRaidMembersList = null;
 			if (m_stream.ReadBoolean())
 			{
@@ -101,11 +101,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value172);
+			m_stream.WriteVInt(i_value172);
 			m_stream.WriteBoolean(m_value144 != null);
 			m_value144?.Encode(m_stream);
-			m_stream.WriteVInt(m_value176);
-			m_stream.WriteVInt(m_value180);
+			m_stream.WriteVInt(i_value176);
+			m_stream.WriteVInt(i_value180);
 			m_stream.WriteBoolean(m_capitalRaidSummaryEntries != null);
 			if (m_capitalRaidSummaryEntries != null)
 			{
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 					m_capitalRaidSummaryEntries[i]?.Encode(m_stream);
 				}
 			}
-			m_stream.WriteVInt(m_value168);
+			m_stream.WriteVInt(i_value168);
 			m_stream.WriteBoolean(m_capitalRaidMembersList != null);
 			if (m_capitalRaidMembersList != null)
 			{

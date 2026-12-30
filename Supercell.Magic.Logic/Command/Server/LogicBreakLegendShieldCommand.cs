@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The shield of a player of the Legend League ends.</summary>
 	public sealed class LogicBreakLegendShieldCommand : LogicServerCommand
 	{
-		private int m_shieldSeconds;
+		private int i_shieldSeconds;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_shieldSeconds = stream.ReadInt();
+			i_shieldSeconds = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_shieldSeconds);
+			encoder.WriteInt(i_shieldSeconds);
 
 			base.Encode(encoder);
 		}
@@ -50,10 +50,10 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -4;
 			}
 
-			level.GetGameMode().SetShieldRemainingSeconds(m_shieldSeconds);
+			level.GetGameMode().SetShieldRemainingSeconds(i_shieldSeconds);
 			level.GetGameMode().SetVillageGuardRemainingSeconds(0);
 			level.GetGameMode().SetPersonalBreakRemainingSeconds(0);
-			level.GetHome().GetChangeListener().ShieldActivated(m_shieldSeconds, 0);
+			level.GetHome().GetChangeListener().ShieldActivated(i_shieldSeconds, 0);
 			return 0;
 		}
 	}

@@ -7,26 +7,26 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen the new Town Hall level in the Chief's Journey.</summary>
 	public sealed class LogicChiefsJourneySeenNewTownHallCommand : LogicCommand
 	{
-		private bool m_value20;
-		private int m_level;
-		private int m_villageType;
+		private bool b_value20;
+		private int i_level;
+		private int i_villageType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value20 = stream.ReadBoolean();
-			m_level = stream.ReadVInt();
-			m_villageType = stream.ReadVInt();
+			b_value20 = stream.ReadBoolean();
+			i_level = stream.ReadVInt();
+			i_villageType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_value20);
-			encoder.WriteVInt(m_level);
-			encoder.WriteVInt(m_villageType);
+			encoder.WriteBoolean(b_value20);
+			encoder.WriteVInt(i_level);
+			encoder.WriteVInt(i_villageType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -44,8 +44,8 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			playerAvatar.MarkChiefsJourneyTownHallAsSeen(m_villageType, m_level);
-			level.GetGameListener().Slot1320(m_villageType, m_level, m_value20);
+			playerAvatar.MarkChiefsJourneyTownHallAsSeen(i_villageType, i_level);
+			level.GetGameListener().Slot1320(i_villageType, i_level, b_value20);
 			return 0;
 		}
 	}

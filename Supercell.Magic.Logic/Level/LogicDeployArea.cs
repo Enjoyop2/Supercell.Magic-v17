@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Level
 		private int m_value32 = 1; // the next area number
 		private readonly bool m_value37;
 		private LogicCompoundArea m_value40;
-		private bool m_value48; // only the marked tiles, whatever stands on them
+		private bool b_value48; // only the marked tiles, whatever stands on them
 		private readonly LogicArrayList<int> m_value56; // open tiles of a fill: the tile above bit 12, the area number below
 		private readonly bool[] m_value72; // per tile: already in the list of open tiles
 
@@ -46,13 +46,13 @@ namespace Supercell.Magic.Logic.Level
 		public void Init(LogicCompoundArea area, bool value48)
 		{
 			m_value40 = area;
-			m_value48 = value48;
+			b_value48 = value48;
 			Init();
 		}
 
 		public void Init()
 		{
-			if (!m_value48)
+			if (!b_value48)
 			{
 				LogicGameObjectManager gameObjectManager = m_level.GetGameObjectManagerAt(m_level.GetVillageType());
 
@@ -315,7 +315,7 @@ namespace Supercell.Magic.Logic.Level
 
 		public void OnGameObjectDestroyed(LogicGameObject gameObject)
 		{
-			if (gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING || m_value48)
+			if (gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING || b_value48)
 			{
 				return;
 			}

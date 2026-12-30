@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Message.Avatar
 	{
 		public const int MESSAGE_TYPE = 21156;
 
-		private bool m_invalid;
+		private bool b_invalid;
 		private ErrorCode m_errorCode;
-		private string m_filteredName;
+		private string s_filteredName;
 
 		public AvatarNameCheckResponseMessage() : this(0)
 		{
@@ -24,18 +24,18 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		{
 			base.Decode();
 
-			m_invalid = m_stream.ReadBoolean();
+			b_invalid = m_stream.ReadBoolean();
 			m_errorCode = (ErrorCode)m_stream.ReadInt();
-			m_filteredName = m_stream.ReadString(900000);
+			s_filteredName = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteBoolean(m_invalid);
+			m_stream.WriteBoolean(b_invalid);
 			m_stream.WriteInt((int)m_errorCode);
-			m_stream.WriteString(m_filteredName);
+			m_stream.WriteString(s_filteredName);
 		}
 
 		public override short GetMessageType()
@@ -52,19 +52,19 @@ namespace Supercell.Magic.Logic.Message.Avatar
 		{
 			base.Destruct();
 
-			m_invalid = false;
+			b_invalid = false;
 			m_errorCode = 0;
-			m_filteredName = null;
+			s_filteredName = null;
 		}
 
 		public bool IsInvalid()
 		{
-			return m_invalid;
+			return b_invalid;
 		}
 
 		public void SetInvalid(bool value)
 		{
-			m_invalid = value;
+			b_invalid = value;
 		}
 
 		public ErrorCode GetErrorCode()
@@ -79,14 +79,14 @@ namespace Supercell.Magic.Logic.Message.Avatar
 
 		public string RemoveFilteredName()
 		{
-			string tmp = m_filteredName;
-			m_filteredName = null;
+			string tmp = s_filteredName;
+			s_filteredName = null;
 			return tmp;
 		}
 
 		public void SetFilteredName(string value)
 		{
-			m_filteredName = value;
+			s_filteredName = value;
 		}
 
 		public enum ErrorCode

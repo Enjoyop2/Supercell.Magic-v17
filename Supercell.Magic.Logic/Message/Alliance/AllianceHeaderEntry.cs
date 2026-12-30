@@ -11,72 +11,72 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceHeaderEntry
 	{
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeInfo;
+		private string s_allianceName;
+		private int i_allianceBadgeInfo;
 		private AllianceType m_allianceType;
-		private int m_numberOfMembers;
-		private int m_score;
-		private int m_duelScore;
-		private int m_requiredScore;
-		private int m_requiredDuelScore;
-		private int m_requiredTownHallLevel;
-		private int m_warWinCount;
-		private int m_warLostCount;
-		private int m_warTieCount;
+		private int i_numberOfMembers;
+		private int i_score;
+		private int i_duelScore;
+		private int i_requiredScore;
+		private int i_requiredDuelScore;
+		private int i_requiredTownHallLevel;
+		private int i_warWinCount;
+		private int i_warLostCount;
+		private int i_warTieCount;
 		private LogicData m_localeData;
 		private LogicData m_chatLanguage;
-		private int m_allianceWarFrequency;
+		private int i_allianceWarFrequency;
 		private LogicData m_region;
-		private int m_expPoints;
-		private int m_expLevel;
-		private int m_warWinStreak;
-		private bool m_publishWarLog;
-		private int m_warNotAllowedTimer;
-		private bool m_allowWarChallenges;
-		private int m_warLeague;
-		private bool m_districtsEnabled;
-		private int m_capitalScore;
-		private bool m_familyFriendly;
+		private int i_expPoints;
+		private int i_expLevel;
+		private int i_warWinStreak;
+		private bool b_publishWarLog;
+		private int i_warNotAllowedTimer;
+		private bool b_allowWarChallenges;
+		private int i_warLeague;
+		private bool b_districtsEnabled;
+		private int i_capitalScore;
+		private bool b_familyFriendly;
 		private LogicArrayList<LogicData> m_tagList;
 
 		public AllianceHeaderEntry()
 		{
 			m_allianceId = new LogicLong();
-			m_requiredTownHallLevel = 1;
-			m_expLevel = 1;
-			m_allowWarChallenges = true;
+			i_requiredTownHallLevel = 1;
+			i_expLevel = 1;
+			b_allowWarChallenges = true;
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
 		public void Decode(ByteStream stream)
 		{
 			m_allianceId = stream.ReadLong();
-			m_allianceName = stream.ReadString(900000);
-			m_allianceBadgeInfo = stream.ReadInt();
+			s_allianceName = stream.ReadString(900000);
+			i_allianceBadgeInfo = stream.ReadInt();
 			m_allianceType = (AllianceType)stream.ReadInt();
-			m_numberOfMembers = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_duelScore = stream.ReadInt();
-			m_requiredScore = stream.ReadInt();
-			m_requiredDuelScore = stream.ReadInt();
-			m_requiredTownHallLevel = stream.ReadInt();
-			m_warWinCount = stream.ReadInt();
-			m_warLostCount = stream.ReadInt();
-			m_warTieCount = stream.ReadInt();
+			i_numberOfMembers = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_duelScore = stream.ReadInt();
+			i_requiredScore = stream.ReadInt();
+			i_requiredDuelScore = stream.ReadInt();
+			i_requiredTownHallLevel = stream.ReadInt();
+			i_warWinCount = stream.ReadInt();
+			i_warLostCount = stream.ReadInt();
+			i_warTieCount = stream.ReadInt();
 			m_localeData = ByteStreamHelper.ReadDataReference(stream);
 			m_chatLanguage = ByteStreamHelper.ReadDataReference(stream);
-			m_allianceWarFrequency = stream.ReadInt();
+			i_allianceWarFrequency = stream.ReadInt();
 			m_region = ByteStreamHelper.ReadDataReference(stream);
-			m_expPoints = stream.ReadInt();
-			m_expLevel = stream.ReadInt();
-			m_warWinStreak = stream.ReadInt();
-			m_publishWarLog = stream.ReadBoolean();
-			m_warNotAllowedTimer = stream.ReadInt();
-			m_allowWarChallenges = stream.ReadBoolean();
-			m_warLeague = stream.ReadInt();
-			m_districtsEnabled = stream.ReadBoolean();
-			m_capitalScore = stream.ReadInt();
-			m_familyFriendly = stream.ReadBoolean();
+			i_expPoints = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
+			i_warWinStreak = stream.ReadInt();
+			b_publishWarLog = stream.ReadBoolean();
+			i_warNotAllowedTimer = stream.ReadInt();
+			b_allowWarChallenges = stream.ReadBoolean();
+			i_warLeague = stream.ReadInt();
+			b_districtsEnabled = stream.ReadBoolean();
+			i_capitalScore = stream.ReadInt();
+			b_familyFriendly = stream.ReadBoolean();
 
 			m_tagList.Clear();
 
@@ -94,32 +94,32 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteString(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeInfo);
+			encoder.WriteString(s_allianceName);
+			encoder.WriteInt(i_allianceBadgeInfo);
 			encoder.WriteInt((int)m_allianceType);
-			encoder.WriteInt(m_numberOfMembers);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_duelScore);
-			encoder.WriteInt(m_requiredScore);
-			encoder.WriteInt(m_requiredDuelScore);
-			encoder.WriteInt(m_requiredTownHallLevel);
-			encoder.WriteInt(m_warWinCount);
-			encoder.WriteInt(m_warLostCount);
-			encoder.WriteInt(m_warTieCount);
+			encoder.WriteInt(i_numberOfMembers);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_duelScore);
+			encoder.WriteInt(i_requiredScore);
+			encoder.WriteInt(i_requiredDuelScore);
+			encoder.WriteInt(i_requiredTownHallLevel);
+			encoder.WriteInt(i_warWinCount);
+			encoder.WriteInt(i_warLostCount);
+			encoder.WriteInt(i_warTieCount);
 			ByteStreamHelper.WriteDataReference(encoder, m_localeData);
 			ByteStreamHelper.WriteDataReference(encoder, m_chatLanguage);
-			encoder.WriteInt(m_allianceWarFrequency);
+			encoder.WriteInt(i_allianceWarFrequency);
 			ByteStreamHelper.WriteDataReference(encoder, m_region);
-			encoder.WriteInt(m_expPoints);
-			encoder.WriteInt(m_expLevel);
-			encoder.WriteInt(m_warWinStreak);
-			encoder.WriteBoolean(m_publishWarLog);
-			encoder.WriteInt(m_warNotAllowedTimer);
-			encoder.WriteBoolean(m_allowWarChallenges);
-			encoder.WriteInt(m_warLeague);
-			encoder.WriteBoolean(m_districtsEnabled);
-			encoder.WriteInt(m_capitalScore);
-			encoder.WriteBoolean(m_familyFriendly);
+			encoder.WriteInt(i_expPoints);
+			encoder.WriteInt(i_expLevel);
+			encoder.WriteInt(i_warWinStreak);
+			encoder.WriteBoolean(b_publishWarLog);
+			encoder.WriteInt(i_warNotAllowedTimer);
+			encoder.WriteBoolean(b_allowWarChallenges);
+			encoder.WriteInt(i_warLeague);
+			encoder.WriteBoolean(b_districtsEnabled);
+			encoder.WriteInt(i_capitalScore);
+			encoder.WriteBoolean(b_familyFriendly);
 
 			encoder.WriteByte((byte)m_tagList.Size());
 
@@ -132,32 +132,32 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Destruct()
 		{
 			m_allianceId = new LogicLong();
-			m_allianceName = null;
-			m_allianceBadgeInfo = 0;
+			s_allianceName = null;
+			i_allianceBadgeInfo = 0;
 			m_allianceType = 0;
-			m_numberOfMembers = 0;
-			m_score = 0;
-			m_duelScore = 0;
-			m_requiredScore = 0;
-			m_requiredDuelScore = 0;
-			m_requiredTownHallLevel = 1;
-			m_warWinCount = 0;
-			m_warLostCount = 0;
-			m_warTieCount = 0;
+			i_numberOfMembers = 0;
+			i_score = 0;
+			i_duelScore = 0;
+			i_requiredScore = 0;
+			i_requiredDuelScore = 0;
+			i_requiredTownHallLevel = 1;
+			i_warWinCount = 0;
+			i_warLostCount = 0;
+			i_warTieCount = 0;
 			m_localeData = null;
 			m_chatLanguage = null;
-			m_allianceWarFrequency = 0;
+			i_allianceWarFrequency = 0;
 			m_region = null;
-			m_expPoints = 0;
-			m_expLevel = 1;
-			m_warWinStreak = 0;
-			m_publishWarLog = false;
-			m_warNotAllowedTimer = 0;
-			m_allowWarChallenges = true;
-			m_warLeague = 0;
-			m_districtsEnabled = false;
-			m_capitalScore = 0;
-			m_familyFriendly = false;
+			i_expPoints = 0;
+			i_expLevel = 1;
+			i_warWinStreak = 0;
+			b_publishWarLog = false;
+			i_warNotAllowedTimer = 0;
+			b_allowWarChallenges = true;
+			i_warLeague = 0;
+			b_districtsEnabled = false;
+			i_capitalScore = 0;
+			b_familyFriendly = false;
 			m_tagList = new LogicArrayList<LogicData>();
 		}
 
@@ -173,22 +173,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeInfo()
 		{
-			return m_allianceBadgeInfo;
+			return i_allianceBadgeInfo;
 		}
 
 		public void SetAllianceBadgeInfo(int value)
 		{
-			m_allianceBadgeInfo = value;
+			i_allianceBadgeInfo = value;
 		}
 
 		public AllianceType GetAllianceType()
@@ -203,92 +203,92 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetNumberOfMembers()
 		{
-			return m_numberOfMembers;
+			return i_numberOfMembers;
 		}
 
 		public void SetNumberOfMembers(int value)
 		{
-			m_numberOfMembers = value;
+			i_numberOfMembers = value;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetDuelScore()
 		{
-			return m_duelScore;
+			return i_duelScore;
 		}
 
 		public void SetDuelScore(int value)
 		{
-			m_duelScore = value;
+			i_duelScore = value;
 		}
 
 		public int GetRequiredScore()
 		{
-			return m_requiredScore;
+			return i_requiredScore;
 		}
 
 		public void SetRequiredScore(int value)
 		{
-			m_requiredScore = value;
+			i_requiredScore = value;
 		}
 
 		public int GetRequiredDuelScore()
 		{
-			return m_requiredDuelScore;
+			return i_requiredDuelScore;
 		}
 
 		public void SetRequiredDuelScore(int value)
 		{
-			m_requiredDuelScore = value;
+			i_requiredDuelScore = value;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTownHallLevel;
+			return i_requiredTownHallLevel;
 		}
 
 		public void SetRequiredTownHallLevel(int value)
 		{
-			m_requiredTownHallLevel = value;
+			i_requiredTownHallLevel = value;
 		}
 
 		public int GetWarWinCount()
 		{
-			return m_warWinCount;
+			return i_warWinCount;
 		}
 
 		public void SetWarWinCount(int value)
 		{
-			m_warWinCount = value;
+			i_warWinCount = value;
 		}
 
 		public int GetWarLostCount()
 		{
-			return m_warLostCount;
+			return i_warLostCount;
 		}
 
 		public void SetWarLostCount(int value)
 		{
-			m_warLostCount = value;
+			i_warLostCount = value;
 		}
 
 		public int GetWarTieCount()
 		{
-			return m_warTieCount;
+			return i_warTieCount;
 		}
 
 		public void SetWarTieCount(int value)
 		{
-			m_warTieCount = value;
+			i_warTieCount = value;
 		}
 
 		public LogicData GetLocaleData() => m_localeData;
@@ -306,12 +306,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetAllianceWarFrequency()
 		{
-			return m_allianceWarFrequency;
+			return i_allianceWarFrequency;
 		}
 
 		public void SetAllianceWarFrequency(int value)
 		{
-			m_allianceWarFrequency = value;
+			i_allianceWarFrequency = value;
 		}
 
 		public LogicData GetRegion()
@@ -326,92 +326,92 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetExpPoints()
 		{
-			return m_expPoints;
+			return i_expPoints;
 		}
 
 		public void SetExpPoints(int value)
 		{
-			m_expPoints = value;
+			i_expPoints = value;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetWarWinStreak()
 		{
-			return m_warWinStreak;
+			return i_warWinStreak;
 		}
 
 		public void SetWarWinStreak(int value)
 		{
-			m_warWinStreak = value;
+			i_warWinStreak = value;
 		}
 
 		public bool GetPublishWarLog()
 		{
-			return m_publishWarLog;
+			return b_publishWarLog;
 		}
 
 		public void SetPublishWarLog(bool value)
 		{
-			m_publishWarLog = value;
+			b_publishWarLog = value;
 		}
 
 		public int GetWarNotAllowedTimer()
 		{
-			return m_warNotAllowedTimer;
+			return i_warNotAllowedTimer;
 		}
 
 		public void SetWarNotAllowedTimer(int value)
 		{
-			m_warNotAllowedTimer = value;
+			i_warNotAllowedTimer = value;
 		}
 
 		public bool GetAllowWarChallenges()
 		{
-			return m_allowWarChallenges;
+			return b_allowWarChallenges;
 		}
 
 		public void SetAllowWarChallenges(bool value)
 		{
-			m_allowWarChallenges = value;
+			b_allowWarChallenges = value;
 		}
 
 		public bool GetDistrictsEnabled()
 		{
-			return m_districtsEnabled;
+			return b_districtsEnabled;
 		}
 
 		public void SetDistrictsEnabled(bool value)
 		{
-			m_districtsEnabled = value;
+			b_districtsEnabled = value;
 		}
 
 		public int GetCapitalScore()
 		{
-			return m_capitalScore;
+			return i_capitalScore;
 		}
 
 		public void SetCapitalScore(int value)
 		{
-			m_capitalScore = value;
+			i_capitalScore = value;
 		}
 
 		public bool GetFamilyFriendly()
 		{
-			return m_familyFriendly;
+			return b_familyFriendly;
 		}
 
 		public void SetFamilyFriendly(bool value)
 		{
-			m_familyFriendly = value;
+			b_familyFriendly = value;
 		}
 
 		public LogicArrayList<LogicData> GetTagList()
@@ -424,52 +424,52 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_tagList = value;
 		}
 
-		public void SetWarLeague(int value) => m_warLeague = value;
+		public void SetWarLeague(int value) => i_warLeague = value;
 
-		public int GetWarLeague() => m_warLeague;
+		public int GetWarLeague() => i_warLeague;
 
 		public LogicData GetWarLeagueData()
 		{
 			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.WAR_LEAGUE);
 
-			if (m_warLeague < 0 || m_warLeague >= table.GetItemCount())
+			if (i_warLeague < 0 || i_warLeague >= table.GetItemCount())
 			{
 				Debugger.Error("Alliance league ranking out of bounds");
 			}
 
-			return table.GetItemAt(m_warLeague);
+			return table.GetItemAt(i_warLeague);
 		}
 
 		public bool IsDeleted()
 		{
-			return m_numberOfMembers == 0;
+			return i_numberOfMembers == 0;
 		}
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_allianceName = jsonObject.GetJSONString("alliance_name").GetStringValue();
-			m_allianceBadgeInfo = jsonObject.GetJSONNumber("badge_id").GetIntValue();
+			s_allianceName = jsonObject.GetJSONString("alliance_name").GetStringValue();
+			i_allianceBadgeInfo = jsonObject.GetJSONNumber("badge_id").GetIntValue();
 			m_allianceType = (AllianceType)jsonObject.GetJSONNumber("type").GetIntValue();
-			m_numberOfMembers = jsonObject.GetJSONNumber("member_count").GetIntValue();
-			m_score = jsonObject.GetJSONNumber("score").GetIntValue();
-			m_duelScore = jsonObject.GetJSONNumber("duel_score").GetIntValue();
-			m_requiredScore = jsonObject.GetJSONNumber("required_score").GetIntValue();
-			m_requiredDuelScore = jsonObject.GetJSONNumber("required_duel_score").GetIntValue();
-			m_requiredTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "required_town_hall_level", 1, false);
-			m_warWinCount = jsonObject.GetJSONNumber("win_war_count").GetIntValue();
-			m_warLostCount = jsonObject.GetJSONNumber("lost_war_count").GetIntValue();
-			m_warTieCount = jsonObject.GetJSONNumber("draw_war_count").GetIntValue();
-			m_allianceWarFrequency = jsonObject.GetJSONNumber("war_freq").GetIntValue();
-			m_expLevel = jsonObject.GetJSONNumber("xp_level").GetIntValue();
-			m_expPoints = jsonObject.GetJSONNumber("xp_points").GetIntValue();
-			m_warWinStreak = jsonObject.GetJSONNumber("cons_win_war_count").GetIntValue();
-			m_publishWarLog = jsonObject.GetJSONBoolean("public_war_log").IsTrue();
-			m_allowWarChallenges = jsonObject.GetJSONBoolean("amical_war_enabled").IsTrue();
-			m_warNotAllowedTimer = LogicJSONHelper.GetInt(jsonObject, "war_not_allowed_timer", 0, false);
-			m_warLeague = LogicJSONHelper.GetInt(jsonObject, "war_league", 0, false);
-			m_districtsEnabled = LogicJSONHelper.GetBool(jsonObject, "districts_enabled");
-			m_capitalScore = LogicJSONHelper.GetInt(jsonObject, "capital_score", 0, false);
-			m_familyFriendly = LogicJSONHelper.GetBool(jsonObject, "family_friendly");
+			i_numberOfMembers = jsonObject.GetJSONNumber("member_count").GetIntValue();
+			i_score = jsonObject.GetJSONNumber("score").GetIntValue();
+			i_duelScore = jsonObject.GetJSONNumber("duel_score").GetIntValue();
+			i_requiredScore = jsonObject.GetJSONNumber("required_score").GetIntValue();
+			i_requiredDuelScore = jsonObject.GetJSONNumber("required_duel_score").GetIntValue();
+			i_requiredTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "required_town_hall_level", 1, false);
+			i_warWinCount = jsonObject.GetJSONNumber("win_war_count").GetIntValue();
+			i_warLostCount = jsonObject.GetJSONNumber("lost_war_count").GetIntValue();
+			i_warTieCount = jsonObject.GetJSONNumber("draw_war_count").GetIntValue();
+			i_allianceWarFrequency = jsonObject.GetJSONNumber("war_freq").GetIntValue();
+			i_expLevel = jsonObject.GetJSONNumber("xp_level").GetIntValue();
+			i_expPoints = jsonObject.GetJSONNumber("xp_points").GetIntValue();
+			i_warWinStreak = jsonObject.GetJSONNumber("cons_win_war_count").GetIntValue();
+			b_publishWarLog = jsonObject.GetJSONBoolean("public_war_log").IsTrue();
+			b_allowWarChallenges = jsonObject.GetJSONBoolean("amical_war_enabled").IsTrue();
+			i_warNotAllowedTimer = LogicJSONHelper.GetInt(jsonObject, "war_not_allowed_timer", 0, false);
+			i_warLeague = LogicJSONHelper.GetInt(jsonObject, "war_league", 0, false);
+			b_districtsEnabled = LogicJSONHelper.GetBool(jsonObject, "districts_enabled");
+			i_capitalScore = LogicJSONHelper.GetInt(jsonObject, "capital_score", 0, false);
+			b_familyFriendly = LogicJSONHelper.GetBool(jsonObject, "family_friendly");
 
 			LogicJSONNumber localeObject = jsonObject.GetJSONNumber("locale");
 
@@ -512,29 +512,29 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Save(LogicJSONObject jsonObject)
 		{
-			jsonObject.Put("alliance_name", new LogicJSONString(m_allianceName));
-			jsonObject.Put("badge_id", new LogicJSONNumber(m_allianceBadgeInfo));
+			jsonObject.Put("alliance_name", new LogicJSONString(s_allianceName));
+			jsonObject.Put("badge_id", new LogicJSONNumber(i_allianceBadgeInfo));
 			jsonObject.Put("type", new LogicJSONNumber((int)m_allianceType));
-			jsonObject.Put("member_count", new LogicJSONNumber(m_numberOfMembers));
-			jsonObject.Put("score", new LogicJSONNumber(m_score));
-			jsonObject.Put("duel_score", new LogicJSONNumber(m_duelScore));
-			jsonObject.Put("required_score", new LogicJSONNumber(m_requiredScore));
-			jsonObject.Put("required_duel_score", new LogicJSONNumber(m_requiredDuelScore));
-			jsonObject.Put("required_town_hall_level", new LogicJSONNumber(m_requiredTownHallLevel));
-			jsonObject.Put("win_war_count", new LogicJSONNumber(m_warWinCount));
-			jsonObject.Put("lost_war_count", new LogicJSONNumber(m_warLostCount));
-			jsonObject.Put("draw_war_count", new LogicJSONNumber(m_warTieCount));
-			jsonObject.Put("war_freq", new LogicJSONNumber(m_allianceWarFrequency));
-			jsonObject.Put("xp_level", new LogicJSONNumber(m_expLevel));
-			jsonObject.Put("xp_points", new LogicJSONNumber(m_expPoints));
-			jsonObject.Put("cons_win_war_count", new LogicJSONNumber(m_warWinStreak));
-			jsonObject.Put("public_war_log", new LogicJSONBoolean(m_publishWarLog));
-			jsonObject.Put("amical_war_enabled", new LogicJSONBoolean(m_allowWarChallenges));
-			jsonObject.Put("war_not_allowed_timer", new LogicJSONNumber(m_warNotAllowedTimer));
-			jsonObject.Put("war_league", new LogicJSONNumber(m_warLeague));
-			jsonObject.Put("districts_enabled", new LogicJSONBoolean(m_districtsEnabled));
-			jsonObject.Put("capital_score", new LogicJSONNumber(m_capitalScore));
-			jsonObject.Put("family_friendly", new LogicJSONBoolean(m_familyFriendly));
+			jsonObject.Put("member_count", new LogicJSONNumber(i_numberOfMembers));
+			jsonObject.Put("score", new LogicJSONNumber(i_score));
+			jsonObject.Put("duel_score", new LogicJSONNumber(i_duelScore));
+			jsonObject.Put("required_score", new LogicJSONNumber(i_requiredScore));
+			jsonObject.Put("required_duel_score", new LogicJSONNumber(i_requiredDuelScore));
+			jsonObject.Put("required_town_hall_level", new LogicJSONNumber(i_requiredTownHallLevel));
+			jsonObject.Put("win_war_count", new LogicJSONNumber(i_warWinCount));
+			jsonObject.Put("lost_war_count", new LogicJSONNumber(i_warLostCount));
+			jsonObject.Put("draw_war_count", new LogicJSONNumber(i_warTieCount));
+			jsonObject.Put("war_freq", new LogicJSONNumber(i_allianceWarFrequency));
+			jsonObject.Put("xp_level", new LogicJSONNumber(i_expLevel));
+			jsonObject.Put("xp_points", new LogicJSONNumber(i_expPoints));
+			jsonObject.Put("cons_win_war_count", new LogicJSONNumber(i_warWinStreak));
+			jsonObject.Put("public_war_log", new LogicJSONBoolean(b_publishWarLog));
+			jsonObject.Put("amical_war_enabled", new LogicJSONBoolean(b_allowWarChallenges));
+			jsonObject.Put("war_not_allowed_timer", new LogicJSONNumber(i_warNotAllowedTimer));
+			jsonObject.Put("war_league", new LogicJSONNumber(i_warLeague));
+			jsonObject.Put("districts_enabled", new LogicJSONBoolean(b_districtsEnabled));
+			jsonObject.Put("capital_score", new LogicJSONNumber(i_capitalScore));
+			jsonObject.Put("family_friendly", new LogicJSONBoolean(b_familyFriendly));
 
 			if (m_localeData != null)
 			{

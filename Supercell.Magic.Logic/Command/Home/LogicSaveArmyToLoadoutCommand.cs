@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSaveArmyToLoadoutCommand : LogicCommand
 	{
 		private string m_name = string.Empty;
-		private int m_loadoutIndex;
+		private int i_loadoutIndex;
 		private LogicArmyLoadout m_loadout = new LogicArmyLoadout(LogicArmyLoadout.TYPE_SAVED);
 
 		public override void Decode(ByteStream stream)
@@ -16,7 +16,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Decode(stream);
 
 			m_name = stream.ReadStringReference(64);
-			m_loadoutIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
 			m_loadout = new LogicArmyLoadout(LogicArmyLoadout.TYPE_SAVED);
 			m_loadout.Decode(stream);
 		}
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 
 			encoder.WriteStringReference(m_name);
-			encoder.WriteVInt(m_loadoutIndex);
+			encoder.WriteVInt(i_loadoutIndex);
 			m_loadout.Encode(encoder);
 		}
 
@@ -43,12 +43,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_loadoutIndex < 0)
+			if (i_loadoutIndex < 0)
 			{
 				return -3;
 			}
 
-			if (m_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
+			if (i_loadoutIndex >= LogicLevel.SAVED_ARMY_LOADOUT_COUNT)
 			{
 				return -4;
 			}
@@ -59,7 +59,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			level.ValidateArmyLoadout(m_loadout, -1);
-			level.SetSavedArmyLoadout(m_loadout, m_loadoutIndex);
+			level.SetSavedArmyLoadout(m_loadout, i_loadoutIndex);
 			return 0;
 		}
 	}

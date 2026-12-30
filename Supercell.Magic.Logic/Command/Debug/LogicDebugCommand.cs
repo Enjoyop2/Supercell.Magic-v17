@@ -22,16 +22,16 @@ namespace Supercell.Magic.Logic.Command.Debug
 	public sealed partial class LogicDebugCommand : LogicCommand
 	{
 		private LogicDebugActionType m_debugAction;
-		private int m_globalId;
-		private int m_debugInt;
-		private string m_debugString;
+		private int i_globalId;
+		private int i_debugInt;
+		private string s_debugString;
 
 		private LogicArrayList<int> m_globalIds;
 		private LogicArrayList<int> m_intArrayArg2;
 
 		public LogicDebugCommand()
 		{
-			m_debugString = string.Empty;
+			s_debugString = string.Empty;
 			m_globalIds = new LogicArrayList<int>();
 			m_intArrayArg2 = new LogicArrayList<int>();
 		}
@@ -43,7 +43,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 
 		public void SetDebugString(string str)
 		{
-			m_debugString = str;
+			s_debugString = str;
 		}
 
 		/// <summary>Game.i64 0x100963d08. Dispatch on the raw action number, including the troop cases before the jump table.</summary>
@@ -532,11 +532,11 @@ namespace Supercell.Magic.Logic.Command.Debug
 						break;
 					}
 				case LogicDebugActionType.LOAD_LEVEL:
-					if (!string.IsNullOrEmpty(m_debugString))
-						LogicDebugUtil.LoadDebugJSON(level, m_debugString);
+					if (!string.IsNullOrEmpty(s_debugString))
+						LogicDebugUtil.LoadDebugJSON(level, s_debugString);
 					break;
 				case LogicDebugActionType.UPGRADE_BUILDING:
-					LogicDebugUtil.SetBuildingUpgradeLevel(level, m_globalId, m_debugInt, level.GetVillageType());
+					LogicDebugUtil.SetBuildingUpgradeLevel(level, i_globalId, i_debugInt, level.GetVillageType());
 					break;
 				case LogicDebugActionType.UPGRADE_BUILDINGS:
 					for (int i = 0, count = LogicMath.Min(m_globalIds.Size(), m_intArrayArg2.Size()); i < count; i++)
@@ -1171,7 +1171,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					break;
 				case LogicDebugActionType.MOVE_OBSTACLE:
 					{
-						if (!(level.GetGameObjectManager().GetGameObjectByID(m_globalId) is LogicObstacle obstacle) || m_intArrayArg2.Size() != 3)
+						if (!(level.GetGameObjectManager().GetGameObjectByID(i_globalId) is LogicObstacle obstacle) || m_intArrayArg2.Size() != 3)
 							return -3;
 
 						int x = m_intArrayArg2[0];
@@ -1189,7 +1189,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					}
 				case LogicDebugActionType.PLACE_OBJECT:
 					{
-						if (!(LogicDataTables.GetDataById(m_globalId) is LogicGameObjectData data) ||
+						if (!(LogicDataTables.GetDataById(i_globalId) is LogicGameObjectData data) ||
 							m_intArrayArg2.Size() != 3 && m_intArrayArg2.Size() != 6)
 							return -5;
 
@@ -1241,7 +1241,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 								building.Lock();
 							else
 							{
-								building.SetUpgradeLevel(LogicMath.Clamp(m_debugInt, 0, building.GetBuildingData().GetUpgradeLevelCount() - 1));
+								building.SetUpgradeLevel(LogicMath.Clamp(i_debugInt, 0, building.GetBuildingData().GetUpgradeLevelCount() - 1));
 								LogicCombatComponent combat = building.GetCombatComponent();
 								if (combat != null && combat.UsesAmmo())
 									combat.LoadAmmo();
@@ -1254,7 +1254,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 						}
 						else if (gameObject is LogicTrap trap)
 						{
-							trap.SetUpgradeLevel(LogicMath.Clamp(m_debugInt, 0, trap.GetTrapData().GetUpgradeLevelCount() - 1));
+							trap.SetUpgradeLevel(LogicMath.Clamp(i_debugInt, 0, trap.GetTrapData().GetUpgradeLevelCount() - 1));
 						}
 
 						if ((gameObject is LogicBuilding || gameObject is LogicTrap) && (level.GetVillageType() == 1 || level.GetValue1296() != null))
@@ -1357,7 +1357,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					}
 				case LogicDebugActionType.SET_BUILDING_LEVEL:
 					{
-						LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_globalId);
+						LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_globalId);
 						if (gameObject == null)
 							return -13;
 
@@ -1372,7 +1372,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 
 							hero = altar.GetHeroData();
 							current = altar.GetUpgradeLevel();
-							if ((uint)m_debugInt >= hero.GetUpgradeLevelCount() || m_debugInt == current)
+							if ((uint)i_debugInt >= hero.GetUpgradeLevelCount() || i_debugInt == current)
 								break;
 							if (building.IsConstructing())
 								building.CancelConstruction();
@@ -1385,46 +1385,46 @@ namespace Supercell.Magic.Logic.Command.Debug
 							if (hero == null)
 								return -16;
 							current = owner.GetUnitUpgradeLevel(hero);
-							if ((uint)m_debugInt >= hero.GetUpgradeLevelCount() || m_debugInt == current)
+							if ((uint)i_debugInt >= hero.GetUpgradeLevelCount() || i_debugInt == current)
 								break;
 						}
 						else
 							return -15;
 
-						owner.CommodityCountChangeHelper(1, hero, m_debugInt - current);
+						owner.CommodityCountChangeHelper(1, hero, i_debugInt - current);
 						gameObject.GetListener()?.RefreshState();
 						break;
 					}
 				case LogicDebugActionType.SET_WEAPON_LEVEL:
 					{
-						if (!(level.GetGameObjectManager().GetGameObjectByID(m_globalId) is LogicBuilding building) ||
+						if (!(level.GetGameObjectManager().GetGameObjectByID(i_globalId) is LogicBuilding building) ||
 							!(building.GetComponent(LogicComponentType.WEAPON, true) is LogicWeaponComponent weapon))
 							return -13;
 
-						if ((uint)m_debugInt >= weapon.GetWeaponData().GetUpgradeLevelCount() ||
-							weapon.GetWeaponLevel() == m_debugInt || weapon.GetWeaponData().CopyOwnerUpgradeLevel())
+						if ((uint)i_debugInt >= weapon.GetWeaponData().GetUpgradeLevelCount() ||
+							weapon.GetWeaponLevel() == i_debugInt || weapon.GetWeaponData().CopyOwnerUpgradeLevel())
 							break;
 						if (building.IsConstructing())
 							building.CancelConstruction();
 						if (weapon.IsUpgrading())
 							weapon.CancelUpgrade();
-						weapon.SetWeaponLevel(m_debugInt);
+						weapon.SetWeaponLevel(i_debugInt);
 						building.OnWeaponUpgradeFinished();
 						building.GetListener()?.RefreshState();
 						break;
 					}
 				case LogicDebugActionType.SET_MINI_LEVEL:
 					{
-						if (!(level.GetGameObjectManager().GetGameObjectByID(m_globalId) is LogicBuilding building))
+						if (!(level.GetGameObjectManager().GetGameObjectByID(i_globalId) is LogicBuilding building))
 							return -13;
 						if (!building.HasVisibleMiniLevelUpgrades())
 							return -110;
 						LogicMiniLevelData data = building.GetMiniLevelData();
-						if (data == null || m_debugInt < -1 || m_debugInt >= data.GetLevelCount())
+						if (data == null || i_debugInt < -1 || i_debugInt >= data.GetLevelCount())
 							return -111;
 						if (building.IsConstructing())
 							building.FinishConstruction(false, false);
-						building.SetMiniLevel(m_debugInt);
+						building.SetMiniLevel(i_debugInt);
 						building.SetUpgradeLevel(building.GetUpgradeLevel());
 						building.GetListener()?.RefreshState();
 						break;
@@ -1440,11 +1440,11 @@ namespace Supercell.Magic.Logic.Command.Debug
 							return -112;
 						if (!(LogicDataTables.GetDataById(m_globalIds[1]) is LogicSeasonalDefenseModuleData data) || defense.GetLogicModule(data) == null)
 							return -113;
-						if (m_debugInt < 0 || m_debugInt > data.GetLevelCount())
+						if (i_debugInt < 0 || i_debugInt > data.GetLevelCount())
 							return -114;
 						if (defense.IsModuleUpgrading(data))
 							defense.FinishUpgrading(data, false);
-						defense.DebugSetModuleLevel(data, m_debugInt);
+						defense.DebugSetModuleLevel(data, i_debugInt);
 						break;
 					}
 				case LogicDebugActionType.ADD_CAPITAL_REPUTATION:
@@ -1643,7 +1643,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					ChangeAllPetLevels(level, -1);
 					break;
 				case LogicDebugActionType.END_EVENT:
-					level.GetCalendar()?.GetCalendarEventById(LogicStringUtil.ConvertToInt(m_debugString ?? string.Empty))?.SetEndTime(level.GetGameMode().GetCurrentTime());
+					level.GetCalendar()?.GetCalendarEventById(LogicStringUtil.ConvertToInt(s_debugString ?? string.Empty))?.SetEndTime(level.GetGameMode().GetCurrentTime());
 					break;
 				case LogicDebugActionType.ADD_100_SOUR_ELIXIR:
 				case LogicDebugActionType.ADD_1000_SOUR_ELIXIR:
@@ -1801,7 +1801,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					level.GetOfferManager().ReloadOffers(level.GetHomeOwnerStoreGroup());
 					break;
 				case LogicDebugActionType.ADD_TOMBSTONES:
-					if (int.TryParse(m_debugString, out int id) && LogicDataTables.GetDataById(id, LogicDataType.OBSTACLE) is LogicObstacleData tombstone)
+					if (int.TryParse(s_debugString, out int id) && LogicDataTables.GetDataById(id, LogicDataType.OBSTACLE) is LogicObstacleData tombstone)
 						AddTombstones(level, tombstone, 10);
 					break;
 				case LogicDebugActionType.AVATAR_NOTIFICATION_208:
@@ -1916,7 +1916,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					}
 				case LogicDebugActionType.SET_REINFORCEMENTS:
 					{
-						if (!(level.GetGameObjectManager().GetGameObjectByID(m_globalId) is LogicBuilding building))
+						if (!(level.GetGameObjectManager().GetGameObjectByID(i_globalId) is LogicBuilding building))
 							return -1;
 						if (m_intArrayArg2.Size() != 3)
 							return -2;
@@ -1940,7 +1940,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					}
 				case LogicDebugActionType.FILL_RESOURCES_95_PERCENT:
 				case LogicDebugActionType.SET_RESOURCE_PERCENT:
-					AddAllResources(level, m_debugAction == LogicDebugActionType.FILL_RESOURCES_95_PERCENT ? 9500 : m_debugInt);
+					AddAllResources(level, m_debugAction == LogicDebugActionType.FILL_RESOURCES_95_PERCENT ? 9500 : i_debugInt);
 					break;
 				case LogicDebugActionType.RESET_TUTORIAL_11:
 					level.GetMissionManager().DebugResetTutorials(11);
@@ -1956,7 +1956,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					break;
 				case LogicDebugActionType.SET_DEFENDING_HERO:
 					{
-						if (!(level.GetGameObjectManager().GetGameObjectByID(m_globalId) is LogicHeroFlag flag))
+						if (!(level.GetGameObjectManager().GetGameObjectByID(i_globalId) is LogicHeroFlag flag))
 							return -1;
 						if (m_intArrayArg2.Size() != 3)
 							return -2;
@@ -1971,19 +1971,19 @@ namespace Supercell.Magic.Logic.Command.Debug
 					}
 				case LogicDebugActionType.SET_RESOURCE_VALUE:
 					{
-						if (m_debugString == "Gems")
-							playerAvatar.SetDiamonds(m_debugInt);
-						else if (m_debugString == "CapitalResource")
-							playerAvatar.AddCapitalResource(m_debugInt - playerAvatar.GetCapitalResources());
+						if (s_debugString == "Gems")
+							playerAvatar.SetDiamonds(i_debugInt);
+						else if (s_debugString == "CapitalResource")
+							playerAvatar.AddCapitalResource(i_debugInt - playerAvatar.GetCapitalResources());
 						else
 						{
 							LogicDataTable resources = LogicDataTables.GetTable(LogicDataType.RESOURCE);
 							for (int i = 0; i < resources.GetItemCount(); i++)
 							{
 								LogicResourceData data = (LogicResourceData)resources.GetItemAt(i);
-								if (data.GetName() == m_debugString)
+								if (data.GetName() == s_debugString)
 								{
-									SetResourceValue(level, data, m_debugInt);
+									SetResourceValue(level, data, i_debugInt);
 									break;
 								}
 							}
@@ -2033,7 +2033,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 					level.GetMissionManager().DebugResetSeasonalDefenseTutorials();
 					break;
 				case LogicDebugActionType.ADD_CLAN_EVENT_RESOURCES:
-					playerAvatar?.CommodityCountChangeHelper(0, LogicDataTables.GetClanEventResourceData(), m_debugInt);
+					playerAvatar?.CommodityCountChangeHelper(0, LogicDataTables.GetClanEventResourceData(), i_debugInt);
 					break;
 				case LogicDebugActionType.CONTRIBUTE_CLAN_EVENT_RESOURCES:
 				case LogicDebugActionType.ADD_EXACT_CLAN_EVENT_CONTRIBUTION:
@@ -2041,7 +2041,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 						LogicCalendarEventClanProgress progress = LogicClanProgressEventUtil.GetPlayerActiveContributionEvent(level, playerAvatar, level.GetGameMode().GetCurrentTime());
 						if (progress != null && LogicClanProgressEventUtil.CanContributeToEvent(playerAvatar, progress))
 						{
-							int count = m_debugInt;
+							int count = i_debugInt;
 							if (m_debugAction == LogicDebugActionType.CONTRIBUTE_CLAN_EVENT_RESOURCES)
 							{
 								LogicResourceData resource = LogicDataTables.GetClanEventResourceData();
@@ -2114,9 +2114,9 @@ namespace Supercell.Magic.Logic.Command.Debug
 		public override void Decode(ByteStream stream)
 		{
 			m_debugAction = (LogicDebugActionType)stream.ReadInt();
-			m_debugString = stream.ReadStringReference(900000);
-			m_globalId = stream.ReadInt();
-			m_debugInt = stream.ReadInt();
+			s_debugString = stream.ReadStringReference(900000);
+			i_globalId = stream.ReadInt();
+			i_debugInt = stream.ReadInt();
 			m_globalIds = LogicDebugCommand.DecodeIntArray(stream);
 			m_intArrayArg2 = LogicDebugCommand.DecodeIntArray(stream);
 
@@ -2126,9 +2126,9 @@ namespace Supercell.Magic.Logic.Command.Debug
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteInt((int)m_debugAction);
-			encoder.WriteStringReference(m_debugString);
-			encoder.WriteInt(m_globalId);
-			encoder.WriteInt(m_debugInt);
+			encoder.WriteStringReference(s_debugString);
+			encoder.WriteInt(i_globalId);
+			encoder.WriteInt(i_debugInt);
 			LogicDebugCommand.EncodeIntArray(encoder, m_globalIds);
 			LogicDebugCommand.EncodeIntArray(encoder, m_intArrayArg2);
 
@@ -2166,7 +2166,7 @@ namespace Supercell.Magic.Logic.Command.Debug
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_debugString = null;
+			s_debugString = null;
 			m_globalIds = null;
 			m_intArrayArg2 = null;
 		}
@@ -2178,10 +2178,10 @@ namespace Supercell.Magic.Logic.Command.Debug
 
 			jsonObject.Put("base", base.GetJSONForReplay());
 			jsonObject.Put("dA", new LogicJSONNumber((int)m_debugAction));
-			jsonObject.Put("gi", new LogicJSONNumber(m_globalId));
-			jsonObject.Put("int", new LogicJSONNumber(m_debugInt));
+			jsonObject.Put("gi", new LogicJSONNumber(i_globalId));
+			jsonObject.Put("int", new LogicJSONNumber(i_debugInt));
 
-			if (!string.IsNullOrEmpty(m_debugString))
+			if (!string.IsNullOrEmpty(s_debugString))
 			{
 				Debugger.Warning("DebugCommand m_pString not saved for replay");
 			}
@@ -2216,14 +2216,14 @@ namespace Supercell.Magic.Logic.Command.Debug
 
 			if (globalIdNumber != null)
 			{
-				m_globalId = globalIdNumber.GetIntValue();
+				i_globalId = globalIdNumber.GetIntValue();
 			}
 
 			LogicJSONNumber intArgNumber = jsonRoot.GetJSONNumber("int");
 
 			if (intArgNumber != null)
 			{
-				m_debugInt = intArgNumber.GetIntValue();
+				i_debugInt = intArgNumber.GetIntValue();
 			}
 		}
 

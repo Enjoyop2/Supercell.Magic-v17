@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	public class LogicAllianceSettingsChangedCommand : LogicServerCommand
 	{
 		private LogicLong m_allianceId;
-		private int m_allianceBadgeId;
+		private int i_allianceBadgeId;
 
 		public override void Destruct()
 		{
@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			m_allianceId = stream.ReadLong();
-			m_allianceBadgeId = stream.ReadInt();
+			i_allianceBadgeId = stream.ReadInt();
 
 			base.Decode(stream);
 		}
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteInt(m_allianceBadgeId);
+			encoder.WriteInt(i_allianceBadgeId);
 
 			base.Encode(encoder);
 		}
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			{
 				if (LogicLong.Equals(playerAvatar.GetAllianceId(), m_allianceId))
 				{
-					playerAvatar.SetAllianceBadgeInfo(m_allianceBadgeId);
+					playerAvatar.SetAllianceBadgeInfo(i_allianceBadgeId);
 					level.GetGameListener().AllianceSettingsChanged();
 				}
 
@@ -58,7 +58,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public void SetAllianceData(LogicLong allianceId, int allianceBadgeId)
 		{
 			m_allianceId = allianceId;
-			m_allianceBadgeId = allianceBadgeId;
+			i_allianceBadgeId = allianceBadgeId;
 		}
 	}
 }

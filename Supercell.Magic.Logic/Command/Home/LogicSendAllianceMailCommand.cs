@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSendAllianceMailCommand : LogicCommand
 	{
-		private string m_message;
+		private string s_message;
 
 		public LogicSendAllianceMailCommand()
 		{
@@ -17,18 +17,18 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicSendAllianceMailCommand(string message)
 		{
-			m_message = message;
+			s_message = message;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
-			m_message = stream.ReadString(900000);
+			s_message = stream.ReadString(900000);
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_message);
+			encoder.WriteString(s_message);
 			base.Encode(encoder);
 		}
 
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_message = null;
+			s_message = null;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -63,7 +63,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					if (bunkerComponent != null && bunkerComponent.GetClanMailCooldownTime() == 0)
 					{
 						bunkerComponent.StartClanMailCooldownTime();
-						level.GetHomeOwnerAvatar().GetChangeListener().SendClanMail(m_message);
+						level.GetHomeOwnerAvatar().GetChangeListener().SendClanMail(s_message);
 
 						return 0;
 					}

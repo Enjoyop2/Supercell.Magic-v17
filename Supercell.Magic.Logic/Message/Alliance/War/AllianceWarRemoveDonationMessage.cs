@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 16351;
 
 		private LogicCharacterData m_allianceWarUnitCharacterData;
-		private int m_allianceWarUnitLevel;
+		private int i_allianceWarUnitLevel;
 
 		public AllianceWarRemoveDonationMessage() : base(0)
 		{
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Decode();
 
 			m_allianceWarUnitCharacterData = (LogicCharacterData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CHARACTER);
-			m_allianceWarUnitLevel = m_stream.ReadInt();
+			i_allianceWarUnitLevel = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Encode();
 
 			ByteStreamHelper.WriteDataReference(m_stream, m_allianceWarUnitCharacterData);
-			m_stream.WriteInt(m_allianceWarUnitLevel);
+			m_stream.WriteInt(i_allianceWarUnitLevel);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -41,15 +41,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Destruct();
 
 			m_allianceWarUnitCharacterData = null;
-			m_allianceWarUnitLevel = 0;
+			i_allianceWarUnitLevel = 0;
 		}
 
 		public LogicCharacterData GetAllianceWarUnitCharacterData() => m_allianceWarUnitCharacterData;
 
 		public void SetAllianceWarUnitCharacterData(LogicCharacterData value) => m_allianceWarUnitCharacterData = value;
 
-		public int GetAllianceWarUnitLevel() => m_allianceWarUnitLevel;
+		public int GetAllianceWarUnitLevel() => i_allianceWarUnitLevel;
 
-		public void SetAllianceWarUnitLevel(int value) => m_allianceWarUnitLevel = value;
+		public void SetAllianceWarUnitLevel(int value) => i_allianceWarUnitLevel = value;
 	}
 }

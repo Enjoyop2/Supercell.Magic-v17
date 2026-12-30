@@ -5,32 +5,32 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicDuelLootLimitCalendarEvent : LogicCalendarEvent
 	{
-		private int m_duelLootLimitCooldownInMinutes;
-		private int m_duelBonusPercentWin;
-		private int m_duelBonusPercentLose;
-		private int m_duelBonusPercentDraw;
-		private int m_duelBonusMaxDiamondCostPercent;
+		private int i_duelLootLimitCooldownInMinutes;
+		private int i_duelBonusPercentWin;
+		private int i_duelBonusPercentLose;
+		private int i_duelBonusPercentDraw;
+		private int i_duelBonusMaxDiamondCostPercent;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			base.Load(jsonObject);
 
-			m_duelLootLimitCooldownInMinutes = LogicJSONHelper.GetInt(jsonObject, "lootLimitCooldownInMinutes", 1320);
-			m_duelBonusPercentWin = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentWin", 100);
-			m_duelBonusPercentLose = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentLose", 100);
-			m_duelBonusPercentDraw = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentDraw", 100);
-			m_duelBonusMaxDiamondCostPercent = LogicJSONHelper.GetInt(jsonObject, "duelBonusMaxDiamondCostPercent", 100);
+			i_duelLootLimitCooldownInMinutes = LogicJSONHelper.GetInt(jsonObject, "lootLimitCooldownInMinutes", 1320);
+			i_duelBonusPercentWin = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentWin", 100);
+			i_duelBonusPercentLose = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentLose", 100);
+			i_duelBonusPercentDraw = LogicJSONHelper.GetInt(jsonObject, "duelBonusPercentDraw", 100);
+			i_duelBonusMaxDiamondCostPercent = LogicJSONHelper.GetInt(jsonObject, "duelBonusMaxDiamondCostPercent", 100);
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("lootLimitCooldownInMinutes", new LogicJSONNumber(m_duelLootLimitCooldownInMinutes));
-			jsonObject.Put("duelBonusPercentWin", new LogicJSONNumber(m_duelBonusPercentWin));
-			jsonObject.Put("duelBonusPercentLose", new LogicJSONNumber(m_duelBonusPercentLose));
-			jsonObject.Put("duelBonusPercentDraw", new LogicJSONNumber(m_duelBonusPercentDraw));
-			jsonObject.Put("duelBonusMaxDiamondCostPercent", new LogicJSONNumber(m_duelBonusMaxDiamondCostPercent));
+			jsonObject.Put("lootLimitCooldownInMinutes", new LogicJSONNumber(i_duelLootLimitCooldownInMinutes));
+			jsonObject.Put("duelBonusPercentWin", new LogicJSONNumber(i_duelBonusPercentWin));
+			jsonObject.Put("duelBonusPercentLose", new LogicJSONNumber(i_duelBonusPercentLose));
+			jsonObject.Put("duelBonusPercentDraw", new LogicJSONNumber(i_duelBonusPercentDraw));
+			jsonObject.Put("duelBonusMaxDiamondCostPercent", new LogicJSONNumber(i_duelBonusMaxDiamondCostPercent));
 
 			return jsonObject;
 		}
@@ -42,52 +42,52 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetDuelLootLimitCooldownInMinutes()
 		{
-			return m_duelLootLimitCooldownInMinutes;
+			return i_duelLootLimitCooldownInMinutes;
 		}
 
 		public void SetDuelLootLimitCooldownInMinutes(int value)
 		{
-			m_duelLootLimitCooldownInMinutes = value;
+			i_duelLootLimitCooldownInMinutes = value;
 		}
 
 		public int GetDuelBonusPercentWin()
 		{
-			return m_duelBonusPercentWin;
+			return i_duelBonusPercentWin;
 		}
 
 		public void SetDuelBonusPercentWin(int value)
 		{
-			m_duelBonusPercentWin = value;
+			i_duelBonusPercentWin = value;
 		}
 
 		public int GetDuelBonusPercentLose()
 		{
-			return m_duelBonusPercentLose;
+			return i_duelBonusPercentLose;
 		}
 
 		public void SetDuelBonusPercentLose(int value)
 		{
-			m_duelBonusPercentLose = value;
+			i_duelBonusPercentLose = value;
 		}
 
 		public int GetDuelBonusPercentDraw()
 		{
-			return m_duelBonusPercentDraw;
+			return i_duelBonusPercentDraw;
 		}
 
 		public void SetDuelBonusPercentDraw(int value)
 		{
-			m_duelBonusPercentDraw = value;
+			i_duelBonusPercentDraw = value;
 		}
 
 		public int GetDuelBonusMaxDiamondCostPercent()
 		{
-			return m_duelBonusMaxDiamondCostPercent;
+			return i_duelBonusMaxDiamondCostPercent;
 		}
 
 		public void SetDuelBonusMaxDiamondCostPercent(int value)
 		{
-			m_duelBonusMaxDiamondCostPercent = value;
+			i_duelBonusMaxDiamondCostPercent = value;
 		}
 	}
 }

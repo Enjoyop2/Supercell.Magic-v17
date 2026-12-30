@@ -12,32 +12,32 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Changes a piece of equipment of a hero in an army.</summary>
 	public sealed class LogicSelectHeroItemInArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutIndex;
+		private int i_loadoutIndex;
 		private LogicCharacterItemData m_itemData;
-		private int m_heroSlotIndex;
-		private int m_itemSlotIndex;
-		private int m_loadoutType;
+		private int i_heroSlotIndex;
+		private int i_itemSlotIndex;
+		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
 			m_itemData = (LogicCharacterItemData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER_ITEM);
-			m_heroSlotIndex = stream.ReadVInt();
-			m_itemSlotIndex = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
+			i_heroSlotIndex = stream.ReadVInt();
+			i_itemSlotIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutIndex);
+			encoder.WriteVInt(i_loadoutIndex);
 			ByteStreamHelper.WriteDataReference(encoder, m_itemData);
-			encoder.WriteVInt(m_heroSlotIndex);
-			encoder.WriteVInt(m_itemSlotIndex);
-			encoder.WriteVInt(m_loadoutType);
+			encoder.WriteVInt(i_heroSlotIndex);
+			encoder.WriteVInt(i_itemSlotIndex);
+			encoder.WriteVInt(i_loadoutType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -53,20 +53,20 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_heroSlotIndex < 0)
+			if (i_heroSlotIndex < 0)
 			{
 				return -2;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 			int slotsCount = loadout.GetSlotsCount(LogicArmySlotType.HERO);
 
-			if (m_heroSlotIndex >= slotsCount)
+			if (i_heroSlotIndex >= slotsCount)
 			{
 				return -4;
 			}
 
-			LogicHeroArmySlot heroSlot = loadout.GetHeroSlotAt(m_heroSlotIndex);
+			LogicHeroArmySlot heroSlot = loadout.GetHeroSlotAt(i_heroSlotIndex);
 			LogicHeroData heroData = heroSlot.GetHeroData();
 
 			if (heroData == null)
@@ -74,12 +74,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -5;
 			}
 
-			if (m_itemSlotIndex < 0)
+			if (i_itemSlotIndex < 0)
 			{
 				return -6;
 			}
 
-			if (m_itemSlotIndex >= heroData.GetItemSlotCount())
+			if (i_itemSlotIndex >= heroData.GetItemSlotCount())
 			{
 				return -7;
 			}
@@ -113,13 +113,13 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (itemIndex != -1)
 				{
-					return i == m_heroSlotIndex && itemIndex == m_itemSlotIndex ? 0 : -13;
+					return i == i_heroSlotIndex && itemIndex == i_itemSlotIndex ? 0 : -13;
 				}
 			}
 
-			heroSlot.TrySetItemData(m_itemSlotIndex, m_itemData);
+			heroSlot.TrySetItemData(i_itemSlotIndex, m_itemData);
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadoutToHeroes(false);
 			}

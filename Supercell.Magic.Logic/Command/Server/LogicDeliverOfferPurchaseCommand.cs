@@ -9,13 +9,13 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDeliverOfferPurchaseCommand : LogicServerCommand
 	{
-		private int m_offerId;
-		private string m_transactionId;
+		private int i_offerId;
+		private string s_transactionId;
 
 		private LogicDeliverableBundle m_deliverableBundle;
 		private LogicBillingPackageData m_billingPackageData;
 
-		public string GetTransactionId() => m_transactionId;
+		public string GetTransactionId() => s_transactionId;
 
 		public override void Destruct()
 		{
@@ -38,9 +38,9 @@ namespace Supercell.Magic.Logic.Command.Server
 				m_deliverableBundle.Decode(stream);
 			}
 
-			m_offerId = stream.ReadVInt();
+			i_offerId = stream.ReadVInt();
 			m_billingPackageData = (LogicBillingPackageData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BILLING_PACKAGE);
-			m_transactionId = stream.ReadString(1024);
+			s_transactionId = stream.ReadString(1024);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -48,9 +48,9 @@ namespace Supercell.Magic.Logic.Command.Server
 			base.Encode(encoder);
 			encoder.WriteBoolean(m_deliverableBundle != null);
 			m_deliverableBundle?.Encode(encoder);
-			encoder.WriteVInt(m_offerId);
+			encoder.WriteVInt(i_offerId);
 			ByteStreamHelper.WriteDataReference(encoder, m_billingPackageData);
-			encoder.WriteString(m_transactionId);
+			encoder.WriteString(s_transactionId);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -75,7 +75,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				LogicDeliveryHelper.Deliver(level, m_deliverableBundle);
 			}
 
-			LogicOffer offer = level.GetOfferManager().GetOffer(m_offerId);
+			LogicOffer offer = level.GetOfferManager().GetOffer(i_offerId);
 
 			if (offer != null)
 			{
@@ -93,8 +93,8 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetDatas(int offerId, string transactionId, LogicDeliverableBundle deliverableBundle, LogicBillingPackageData billingPackageData)
 		{
-			m_offerId = offerId;
-			m_transactionId = transactionId;
+			i_offerId = offerId;
+			s_transactionId = transactionId;
 			m_deliverableBundle = deliverableBundle;
 			m_billingPackageData = billingPackageData;
 		}

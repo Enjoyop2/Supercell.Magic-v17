@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSeenBattlePassTaskCompletedCommand : LogicCommand
 	{
-		private int m_taskId;
+		private int i_taskId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_taskId = stream.ReadInt();
+			i_taskId = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_taskId);
+			encoder.WriteInt(i_taskId);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			LogicTaskInfo taskInfo = battlePassManager.GetTaskWithId(m_taskId);
+			LogicTaskInfo taskInfo = battlePassManager.GetTaskWithId(i_taskId);
 
 			if (taskInfo == null)
 			{

@@ -27,8 +27,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private readonly int m_height;
 		private readonly bool m_value68; // stop at the first point that can be used
 
-		private int[] m_temperatureMap;
-		private int m_value64; // the temperature from which the target is in range
+		private int[] ai_temperatureMap;
+		private int i_value64; // the temperature from which the target is in range
 		private bool m_value69 = true; // no point can be used so far
 		private readonly bool[] m_value70 = new bool[LogicAttackPositionCalculator.PARTS]; // per part: no open point so far
 		private readonly int[] m_value80 = new int[LogicAttackPositionCalculator.PARTS]; // per part: the result of the last point
@@ -334,14 +334,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetAttackPositionPenalty(int x, int y, int penalty)
 		{
-			if (m_temperatureMap == null)
+			if (ai_temperatureMap == null)
 			{
 				InitTemperatureMap();
 			}
 
-			if (m_value64 >= 1)
+			if (i_value64 >= 1)
 			{
-				return LogicMath.Max(m_value64 - m_temperatureMap[m_value16 * (x >> 8) + (y >> 8)], 0) * penalty / m_value64;
+				return LogicMath.Max(i_value64 - ai_temperatureMap[m_value16 * (x >> 8) + (y >> 8)], 0) * penalty / i_value64;
 			}
 
 			return penalty;
@@ -363,11 +363,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicTileMap tileMap = m_gameObject.GetTileMap();
 			LogicGameObject parent = m_movementComponent.GetParent();
 
-			m_temperatureMap = new int[size * size];
+			ai_temperatureMap = new int[size * size];
 
-			for (int i = 0; i < m_temperatureMap.Length; i++)
+			for (int i = 0; i < ai_temperatureMap.Length; i++)
 			{
-				m_temperatureMap[i] = -1;
+				ai_temperatureMap[i] = -1;
 			}
 
 			LogicGamePlayUtil.GetClosestPointInObject(parent.GetX(), parent.GetY(), m_gameObject, closestPoint);
@@ -378,7 +378,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			int temperature = LogicMath.Max(visionTemperature, -150 * LogicMath.Min(startDistanceX, startDistanceY) + ((startDistanceX + startDistanceY) << 8));
 			int factor = 3;
 
-			m_temperatureMap[startSubTile] = temperature;
+			ai_temperatureMap[startSubTile] = temperature;
 			openSubTiles.Add(startSubTile);
 			visited[startSubTile] = true;
 
@@ -388,17 +388,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				{
 					temperature = 0;
 
-					for (int i = 0; i < m_temperatureMap.Length; i++)
+					for (int i = 0; i < ai_temperatureMap.Length; i++)
 					{
-						if (!visited[i] && m_temperatureMap[i] > 0)
+						if (!visited[i] && ai_temperatureMap[i] > 0)
 						{
-							if (m_temperatureMap[i] > temperature)
+							if (ai_temperatureMap[i] > temperature)
 							{
-								temperature = m_temperatureMap[i];
+								temperature = ai_temperatureMap[i];
 								openSubTiles.Clear();
 							}
 
-							if (m_temperatureMap[i] == temperature)
+							if (ai_temperatureMap[i] == temperature)
 							{
 								openSubTiles.Add(i);
 							}
@@ -427,14 +427,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				int distanceX = LogicMath.Abs(subTileX - (closestPoint.m_x >> 8));
 				int distanceY = LogicMath.Abs(subTileY - (closestPoint.m_y >> 8));
 
-				if (m_value64 == 0)
+				if (i_value64 == 0)
 				{
 					int edgeX = LogicMath.Clamp(closestPoint.m_x, subTileX << 8, (subTileX << 8) | 0xFF) - closestPoint.m_x;
 					int edgeY = LogicMath.Clamp(closestPoint.m_y, subTileY << 8, (subTileY << 8) | 0xFF) - closestPoint.m_y;
 
 					if (edgeX * edgeX + edgeY * edgeY < (uint)(m_attackDistance * m_attackDistance))
 					{
-						m_value64 = temperature;
+						i_value64 = temperature;
 						factor *= 3;
 					}
 				}
@@ -467,10 +467,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						int straightSteps = distanceX + distanceY - neighbourDistanceX - neighbourDistanceY - 2 * diagonalSteps;
 						int stepCost = ((offsetX + offsetY) & 1) != 0 ? 256 : 362;
 
-						m_temperatureMap[neighbour] = LogicMath.Max(m_temperatureMap[neighbour],
-																		 m_temperatureMap[subTile] + (362 * diagonalSteps + 256 * straightSteps - stepCost) * factor);
+						ai_temperatureMap[neighbour] = LogicMath.Max(ai_temperatureMap[neighbour],
+																		 ai_temperatureMap[subTile] + (362 * diagonalSteps + 256 * straightSteps - stepCost) * factor);
 
-						if (m_temperatureMap[neighbour] == temperature)
+						if (ai_temperatureMap[neighbour] == temperature)
 						{
 							openSubTiles.Add(neighbour);
 							visited[neighbour] = true;

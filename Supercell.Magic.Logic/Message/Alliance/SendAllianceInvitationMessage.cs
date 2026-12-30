@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public const int MESSAGE_TYPE = 11720;
 
 		private LogicLong m_avatarId;
-		private string m_inviteSource;
+		private string s_inviteSource;
 
 		public SendAllianceInvitationMessage() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Decode();
 
 			m_avatarId = m_stream.ReadLong();
-			m_inviteSource = m_stream.ReadString(900000);
+			s_inviteSource = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Encode();
 
 			m_stream.WriteLong(m_avatarId);
-			m_stream.WriteString(m_inviteSource);
+			m_stream.WriteString(s_inviteSource);
 		}
 
 		public override short GetMessageType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Destruct();
 
 			m_avatarId = null;
-			m_inviteSource = null;
+			s_inviteSource = null;
 		}
 
 		public LogicLong GetAvatarId()
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetInviteSource()
 		{
-			return m_inviteSource;
+			return s_inviteSource;
 		}
 
 		public void SetInviteSource(string value)
 		{
-			m_inviteSource = value;
+			s_inviteSource = value;
 		}
 	}
 }

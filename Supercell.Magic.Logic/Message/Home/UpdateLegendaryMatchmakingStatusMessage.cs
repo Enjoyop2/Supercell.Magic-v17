@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 26533;
 
-		private int m_value144;
+		private int i_value144;
 		private LegendsMatchmakingInfo m_matchmakingInfo;
 
 		public UpdateLegendaryMatchmakingStatusMessage() : base(0)
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Decode()
 		{
 			base.Decode();
-			m_value144 = m_stream.ReadVInt();
+			i_value144 = m_stream.ReadVInt();
 			if (m_stream.ReadBoolean())
 			{
 				m_matchmakingInfo = new LegendsMatchmakingInfo();
@@ -29,9 +29,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value144);
-			m_stream.WriteBoolean(m_value144 == 1);
-			if (m_value144 == 1)
+			m_stream.WriteVInt(i_value144);
+			m_stream.WriteBoolean(i_value144 == 1);
+			if (i_value144 == 1)
 				m_matchmakingInfo.Encode(m_stream);
 		}
 
@@ -55,7 +55,7 @@ namespace Supercell.Magic.Logic.Message.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_value144 = 0;
+			i_value144 = 0;
 			m_matchmakingInfo = null;
 		}
 	}

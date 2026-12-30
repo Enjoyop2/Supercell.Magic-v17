@@ -14,12 +14,12 @@ namespace Supercell.Magic.Logic.Data
 		public const int HOME_TYPE_NPC = 3;
 		public const int HOME_TYPE_CAPITAL = 4;
 
-		private bool m_enableByCalendar;
-		private bool m_defaultBackground;
-		private bool m_freeBackground;
-		private int m_homeType;
-		private int m_requiredTownHallLevel;
-		private int m_purchasePrice;
+		private bool b_enableByCalendar;
+		private bool b_defaultBackground;
+		private bool b_freeBackground;
+		private int i_homeType;
+		private int i_requiredTownHallLevel;
+		private int i_purchasePrice;
 
 		public LogicVillageBackgroundData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -30,15 +30,15 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_enableByCalendar = GetBooleanValue("EnabledByCalendar", 0);
-			m_defaultBackground = GetBooleanValue("DefaultBackground", 0);
-			m_freeBackground = m_defaultBackground || GetBooleanValue("FreeBackground", 0);
-			m_requiredTownHallLevel = GetIntegerValue("RequiredTHLevel", 0) - 1;
-			m_purchasePrice = GetIntegerValue("PurchasePrice", 0);
+			b_enableByCalendar = GetBooleanValue("EnabledByCalendar", 0);
+			b_defaultBackground = GetBooleanValue("DefaultBackground", 0);
+			b_freeBackground = b_defaultBackground || GetBooleanValue("FreeBackground", 0);
+			i_requiredTownHallLevel = GetIntegerValue("RequiredTHLevel", 0) - 1;
+			i_purchasePrice = GetIntegerValue("PurchasePrice", 0);
 
-			if (!m_enableByCalendar)
+			if (!b_enableByCalendar)
 			{
-				m_homeType = LogicVillageBackgroundData.ToHomeType(GetValue("HomeType", 0));
+				i_homeType = LogicVillageBackgroundData.ToHomeType(GetValue("HomeType", 0));
 			}
 		}
 
@@ -64,32 +64,32 @@ namespace Supercell.Magic.Logic.Data
 
 		public override bool IsEnableByCalendar()
 		{
-			return m_enableByCalendar;
+			return b_enableByCalendar;
 		}
 
 		public bool IsDefaultBackground()
 		{
-			return m_defaultBackground;
+			return b_defaultBackground;
 		}
 
 		public bool IsFreeBackground()
 		{
-			return m_freeBackground;
+			return b_freeBackground;
 		}
 
 		public int GetHomeType()
 		{
-			return m_homeType;
+			return i_homeType;
 		}
 
 		public int GetRequiredTownHallLevel()
 		{
-			return m_requiredTownHallLevel;
+			return i_requiredTownHallLevel;
 		}
 
 		public bool IsPlayerBackground()
 		{
-			return m_homeType < LogicVillageBackgroundData.HOME_TYPE_NPC;
+			return i_homeType < LogicVillageBackgroundData.HOME_TYPE_NPC;
 		}
 
 		/// <summary>The price of the offer of the calendar, or the price that the scenery always has. 0 when it is not for sale.</summary>
@@ -110,7 +110,7 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-			return m_purchasePrice;
+			return i_purchasePrice;
 		}
 	}
 }

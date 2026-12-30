@@ -6,17 +6,17 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicWarTroopRequestMessageCommand : LogicCommand
 	{
-		private string m_message;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_message = stream.ReadStringReference(900000);
+			s_message = stream.ReadStringReference(900000);
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteStringReference(m_message);
+			encoder.WriteStringReference(s_message);
 			base.Encode(encoder);
 		}
 
@@ -28,18 +28,18 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_message = null;
+			s_message = null;
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			level.SetWarTroopRequestMessage(m_message);
+			level.SetWarTroopRequestMessage(s_message);
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
 			if (playerAvatar != null)
 			{
-				playerAvatar.GetChangeListener().WarTroopRequestMessageChanged(m_message);
+				playerAvatar.GetChangeListener().WarTroopRequestMessageChanged(s_message);
 			}
 
 			return 0;

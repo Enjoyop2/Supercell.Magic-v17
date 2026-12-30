@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 54;
 
-		private int m_minTownHallLevel;
+		private int i_minTownHallLevel;
 
 		private readonly LogicArrayList<LogicResourceFestBuildingEntry> m_resourceGeneratorBuildingTypes = new LogicArrayList<LogicResourceFestBuildingEntry>();
 
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
 			m_resourceGeneratorBuildingTypes.Clear();
 
 			LogicJSONArray jsonArray = jsonObject.GetJSONArray("resourceGeneratorBuildingTypes");
@@ -42,7 +42,7 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel));
 
 			if (m_resourceGeneratorBuildingTypes.Size() > 0)
 			{
@@ -89,7 +89,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
 		{
-			return m_minTownHallLevel <= townHallLevel + 1 && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
+			return i_minTownHallLevel <= townHallLevel + 1 && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 		}
 
 		public LogicArrayList<LogicResourceFestBuildingEntry> GetResourceGeneratorBuildingTypes()

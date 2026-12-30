@@ -12,15 +12,15 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicRequestAllianceUnitsCommand : LogicCommand
 	{
-		private string m_message;
+		private string s_message;
 		private readonly LogicArrayList<LogicDataSlot> m_requiredUnits = new LogicArrayList<LogicDataSlot>();
-		private bool m_max;
+		private bool b_max;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_message = stream.ReadStringReference(900000);
+			s_message = stream.ReadStringReference(900000);
 
 			for (int i = stream.ReadVInt(); i > 0; i--)
 			{
@@ -29,14 +29,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				m_requiredUnits.Add(slot);
 			}
 
-			m_max = stream.ReadBoolean();
+			b_max = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteStringReference(m_message);
+			encoder.WriteStringReference(s_message);
 			encoder.WriteVInt(m_requiredUnits.Size());
 
 			for (int i = 0; i < m_requiredUnits.Size(); i++)
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				m_requiredUnits[i].Encode(encoder);
 			}
 
-			encoder.WriteBoolean(m_max);
+			encoder.WriteBoolean(b_max);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -55,7 +55,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_message = null;
+			s_message = null;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -91,12 +91,12 @@ namespace Supercell.Magic.Logic.Command.Home
 																			 homeOwnerAvatar.GetAllianceCastleUsedSiegeMachineCapacity(),
 																			 homeOwnerAvatar.GetAllianceCastleTotalSiegeMachineCapacity(),
 																			 homeOwnerAvatar.GetAllianceUnits(),
-																			 m_message,
+																			 s_message,
 																			 m_requiredUnits,
-																			 m_max);
+																			 b_max);
 
 					bunkerComponent.StartRequestCooldownTime();
-					level.SetTroopRequestMessage(m_message);
+					level.SetTroopRequestMessage(s_message);
 
 					// The requested units and those already in the castle, or nothing when any unit will do.
 					LogicArrayList<LogicDataSlot> reinforcements = new LogicArrayList<LogicDataSlot>();
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Command.Home
 						}
 					}
 
-					level.SetRequiredReinforcements(reinforcements, m_max);
+					level.SetRequiredReinforcements(reinforcements, b_max);
 					level.GetActionsTracker().AllianceDonationsRequested();
 
 					if (level.GetLiveGlobalManager().IsArmyLoadoutsEnabled())

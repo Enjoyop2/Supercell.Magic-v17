@@ -12,9 +12,9 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicUpgradeUnitCommand : LogicCommand
 	{
 		private LogicCombatItemData m_unitData;
-		private int m_costType;
-		private int m_gameObjectId;
-		private bool m_temporaryResearcher;
+		private int i_costType;
+		private int i_gameObjectId;
+		private bool b_temporaryResearcher;
 
 		public LogicUpgradeUnitCommand()
 		{
@@ -25,20 +25,20 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 
-			m_costType = stream.ReadVInt();
-			m_temporaryResearcher = stream.ReadBoolean();
+			i_costType = stream.ReadVInt();
+			b_temporaryResearcher = stream.ReadBoolean();
 			m_unitData = ByteStreamHelper.ReadDataReference(stream) as LogicCombatItemData;
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_costType);
-			encoder.WriteBoolean(m_temporaryResearcher);
+			encoder.WriteVInt(i_costType);
+			encoder.WriteBoolean(b_temporaryResearcher);
 			ByteStreamHelper.WriteDataReference(encoder, m_unitData);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Destruct();
 
-			m_gameObjectId = 0;
+			i_gameObjectId = 0;
 			m_unitData = null;
 		}
 
@@ -62,7 +62,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			LogicBuilding building = level.GetGameObjectManagerAt(m_unitData.GetVillageType()).GetGameObjectByID(m_gameObjectId) as LogicBuilding;
+			LogicBuilding building = level.GetGameObjectManagerAt(m_unitData.GetVillageType()).GetGameObjectByID(i_gameObjectId) as LogicBuilding;
 
 			if (building == null)
 			{
@@ -76,12 +76,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -7;
 			}
 
-			if (m_temporaryResearcher && !LogicDataTables.GetGlobals().IsTemporaryResearcherAvailable(level))
+			if (b_temporaryResearcher && !LogicDataTables.GetGlobals().IsTemporaryResearcherAvailable(level))
 			{
 				return -8;
 			}
 
-			LogicUnitUpgradeSlot upgradeSlot = m_temporaryResearcher ? unitUpgradeComponent.GetTemporaryUpgradeSlot() : unitUpgradeComponent.GetUpgradeSlot();
+			LogicUnitUpgradeSlot upgradeSlot = b_temporaryResearcher ? unitUpgradeComponent.GetTemporaryUpgradeSlot() : unitUpgradeComponent.GetUpgradeSlot();
 
 			if (upgradeSlot == null)
 			{
@@ -96,7 +96,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
 			int upgradeLevel = playerAvatar.GetUnitUpgradeLevel(m_unitData);
-			bool useBooster = m_costType == 2;
+			bool useBooster = i_costType == 2;
 			LogicBoosterData booster = null;
 			LogicResourceData resource = null;
 			int cost = 0;
@@ -117,7 +117,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -16;
 			}
 
-			if (m_temporaryResearcher)
+			if (b_temporaryResearcher)
 			{
 				int price = LogicDataTables.GetGlobals().GetTemporaryResearcherCost(m_unitData, level);
 
@@ -147,7 +147,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (booster.IsStartAndFinishUpgrade())
 				{
-					if (m_temporaryResearcher)
+					if (b_temporaryResearcher)
 						unitUpgradeComponent.FinishTempUpgrading(true);
 					else
 						unitUpgradeComponent.FinishUpgrading(true);

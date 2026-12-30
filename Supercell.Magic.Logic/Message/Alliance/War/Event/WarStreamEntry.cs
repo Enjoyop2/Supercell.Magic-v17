@@ -8,24 +8,24 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 		public const int WAR_STREAM_ENTRY_TYPE_BATTLE_REPORT = 1;
 
 		private LogicLong m_id;
-		private int m_timeUntilWarEndSeconds;
+		private int i_timeUntilWarEndSeconds;
 
 		public virtual void Decode(ByteStream stream)
 		{
 			m_id = stream.ReadLong();
-			m_timeUntilWarEndSeconds = stream.ReadInt();
+			i_timeUntilWarEndSeconds = stream.ReadInt();
 		}
 
 		public virtual void Encode(ByteStream stream)
 		{
 			stream.WriteLong(m_id);
-			stream.WriteInt(m_timeUntilWarEndSeconds);
+			stream.WriteInt(i_timeUntilWarEndSeconds);
 		}
 
 		public virtual void Destruct()
 		{
 			m_id = null;
-			m_timeUntilWarEndSeconds = 0;
+			i_timeUntilWarEndSeconds = 0;
 		}
 
 		public LogicLong GetId()
@@ -40,12 +40,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.War.Event
 
 		public int GetTimeUntilWarEndSeconds()
 		{
-			return m_timeUntilWarEndSeconds;
+			return i_timeUntilWarEndSeconds;
 		}
 
 		public void SetTimeUntilWarEndSeconds(int value)
 		{
-			m_timeUntilWarEndSeconds = value;
+			i_timeUntilWarEndSeconds = value;
 		}
 
 		public abstract int GetWarStreamEntryType();

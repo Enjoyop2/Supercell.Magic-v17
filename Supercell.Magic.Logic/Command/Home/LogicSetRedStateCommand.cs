@@ -7,18 +7,18 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Adds to the state of the red envelopes.</summary>
 	public sealed class LogicSetRedStateCommand : LogicCommand
 	{
-		private int m_state;
+		private int i_state;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_state = stream.ReadInt();
+			i_state = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_state);
+			encoder.WriteInt(i_state);
 
 			base.Encode(encoder);
 		}
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
 			playerAvatar.ClearRedPackageQueryState();
-			playerAvatar.SetRedPackageState((m_state & 3) | playerAvatar.GetRedPackageState());
+			playerAvatar.SetRedPackageState((i_state & 3) | playerAvatar.GetRedPackageState());
 			level.GetGameObjectManager().GetTownHall()?.GetListener().RefreshState();
 			level.GetGameListener().RefreshRedState();
 			return 0;

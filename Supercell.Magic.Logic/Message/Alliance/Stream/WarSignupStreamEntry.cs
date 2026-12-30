@@ -4,12 +4,12 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class WarSignupStreamEntry : StreamEntry
 	{
-		private string m_value104;
+		private string s_value104;
 		private AllianceStreamEntryWarSignupSet m_value96;
 
 		public WarSignupStreamEntry()
 		{
-			m_value104 = string.Empty;
+			s_value104 = string.Empty;
 			m_value96 = new AllianceStreamEntryWarSignupSet();
 		}
 
@@ -17,7 +17,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Decode(stream);
 
-			m_value104 = stream.ReadStringReference(900000);
+			s_value104 = stream.ReadStringReference(900000);
 
 			if (stream.ReadBoolean())
 			{
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteStringReference(m_value104);
+			encoder.WriteStringReference(s_value104);
 
 			if (m_value96 != null)
 			{
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_value104 = string.Empty;
+			s_value104 = string.Empty;
 			m_value96 = new AllianceStreamEntryWarSignupSet();
 		}
 
@@ -55,7 +55,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 		public void SetValue96(AllianceStreamEntryWarSignupSet value) => m_value96 = value;
 
-		public void SetValue104(string value) => m_value104 = value;
+		public void SetValue104(string value) => s_value104 = value;
 
 		public override bool IsReactable()
 		{

@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The trophies of the player in the Builder Base.</summary>
 	public sealed class LogicBuilderBaseScoreChangedCommand : LogicServerCommand
 	{
-		private int m_score;
+		private int i_score;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_score = stream.ReadInt();
+			i_score = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_score);
+			encoder.WriteInt(i_score);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -1;
 			}
 
-			playerAvatar.SetBuilderBaseTrophies(m_score);
+			playerAvatar.SetBuilderBaseTrophies(i_score);
 			playerAvatar.GetChangeListener().Slot1224(1, 1);
 			return 0;
 		}

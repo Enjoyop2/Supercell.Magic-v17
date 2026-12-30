@@ -12,8 +12,8 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private LogicLong m_enemyAllianceId;
 		private LogicArrayList<LogicLong> m_playerIds;
-		private string m_message;
-		private int m_eventId;
+		private string s_message;
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -40,9 +40,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			m_message = stream.ReadStringReference(900000);
+			s_message = stream.ReadStringReference(900000);
 
-			m_eventId = stream.ReadVInt();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -73,9 +73,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			encoder.WriteStringReference(m_message);
+			encoder.WriteStringReference(s_message);
 
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -86,7 +86,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicStartEsportsArrangedWar::execute (0x10091F118)
-			if (!(level.GetCalendar().GetCalendarEventById(m_eventId) is LogicEsportsTournamentEvent calendarEvent))
+			if (!(level.GetCalendar().GetCalendarEventById(i_eventId) is LogicEsportsTournamentEvent calendarEvent))
 			{
 				return -1;
 			}
@@ -101,7 +101,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			level.GetPlayerAvatar().GetChangeListener().Slot472(m_playerIds, m_enemyAllianceId, m_eventId, m_message);
+			level.GetPlayerAvatar().GetChangeListener().Slot472(m_playerIds, m_enemyAllianceId, i_eventId, s_message);
 			return 0;
 		}
 	}

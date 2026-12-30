@@ -11,9 +11,9 @@ namespace Supercell.Magic.Logic.Home
 		private LogicLong m_homeId;
 		private LogicHomeChangeListener m_listener;
 
-		private int m_shieldDurationSeconds;
-		private int m_guardDurationSeconds;
-		private int m_personalBreakSeconds;
+		private int i_shieldDurationSeconds;
+		private int i_guardDurationSeconds;
+		private int i_personalBreakSeconds;
 
 		private LogicCompressibleString m_compressibleHomeJson;
 		private LogicCompressibleString m_compressibleGlobalJson;
@@ -69,9 +69,9 @@ namespace Supercell.Magic.Logic.Home
 		{
 			encoder.WriteLong(m_homeId);
 
-			encoder.WriteInt(m_shieldDurationSeconds);
-			encoder.WriteInt(m_guardDurationSeconds);
-			encoder.WriteInt(m_personalBreakSeconds);
+			encoder.WriteInt(i_shieldDurationSeconds);
+			encoder.WriteInt(i_guardDurationSeconds);
+			encoder.WriteInt(i_personalBreakSeconds);
 
 			m_compressibleHomeJson.Encode(encoder);
 			m_compressibleCalendarJson.Encode(encoder);
@@ -81,9 +81,9 @@ namespace Supercell.Magic.Logic.Home
 		public void Decode(ByteStream stream)
 		{
 			m_homeId = stream.ReadLong();
-			m_shieldDurationSeconds = stream.ReadInt();
-			m_guardDurationSeconds = stream.ReadInt();
-			m_personalBreakSeconds = stream.ReadInt();
+			i_shieldDurationSeconds = stream.ReadInt();
+			i_guardDurationSeconds = stream.ReadInt();
+			i_personalBreakSeconds = stream.ReadInt();
 
 			m_compressibleHomeJson.Decode(stream);
 			m_compressibleCalendarJson.Decode(stream);
@@ -102,17 +102,17 @@ namespace Supercell.Magic.Logic.Home
 
 		public int GetShieldDurationSeconds()
 		{
-			return m_shieldDurationSeconds;
+			return i_shieldDurationSeconds;
 		}
 
 		public int GetGuardDurationSeconds()
 		{
-			return m_guardDurationSeconds;
+			return i_guardDurationSeconds;
 		}
 
 		public int GetPersonalBreakSeconds()
 		{
-			return m_personalBreakSeconds;
+			return i_personalBreakSeconds;
 		}
 
 		public LogicCompressibleString GetEventsJSON()
@@ -173,17 +173,17 @@ namespace Supercell.Magic.Logic.Home
 
 		public void SetShieldDurationSeconds(int secs)
 		{
-			m_shieldDurationSeconds = secs;
+			i_shieldDurationSeconds = secs;
 		}
 
 		public void SetGuardDurationSeconds(int secs)
 		{
-			m_guardDurationSeconds = secs;
+			i_guardDurationSeconds = secs;
 		}
 
 		public void SetPersonalBreakSeconds(int secs)
 		{
-			m_personalBreakSeconds = secs;
+			i_personalBreakSeconds = secs;
 		}
 
 		public LogicHomeChangeListener GetChangeListener()
@@ -201,9 +201,9 @@ namespace Supercell.Magic.Logic.Home
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
 			jsonObject.Put("homeJSON", m_compressibleHomeJson.Save());
-			jsonObject.Put("shield_t", new LogicJSONNumber(m_shieldDurationSeconds));
-			jsonObject.Put("guard_t", new LogicJSONNumber(m_guardDurationSeconds));
-			jsonObject.Put("personal_break_t", new LogicJSONNumber(m_personalBreakSeconds));
+			jsonObject.Put("shield_t", new LogicJSONNumber(i_shieldDurationSeconds));
+			jsonObject.Put("guard_t", new LogicJSONNumber(i_guardDurationSeconds));
+			jsonObject.Put("personal_break_t", new LogicJSONNumber(i_personalBreakSeconds));
 
 			return jsonObject;
 		}
@@ -212,9 +212,9 @@ namespace Supercell.Magic.Logic.Home
 		{
 			m_compressibleHomeJson.Load(jsonObject.GetJSONObject("homeJSON"));
 
-			m_shieldDurationSeconds = jsonObject.GetJSONNumber("shield_t").GetIntValue();
-			m_guardDurationSeconds = jsonObject.GetJSONNumber("guard_t").GetIntValue();
-			m_personalBreakSeconds = jsonObject.GetJSONNumber("personal_break_t").GetIntValue();
+			i_shieldDurationSeconds = jsonObject.GetJSONNumber("shield_t").GetIntValue();
+			i_guardDurationSeconds = jsonObject.GetJSONNumber("guard_t").GetIntValue();
+			i_personalBreakSeconds = jsonObject.GetJSONNumber("personal_break_t").GetIntValue();
 		}
 	}
 }

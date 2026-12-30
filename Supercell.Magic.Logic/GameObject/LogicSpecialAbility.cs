@@ -24,44 +24,44 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicSpell m_value24; // The aura.
 		private LogicGameObject m_value32; // The target at the activation.
 
-		private int m_level; // 80
-		private bool m_value84; // The target was dropped before the first activation.
-		private bool m_value176; // Healed by this activation.
-		private bool m_active; // 177
-		private bool m_value178; // Waits for the activation.
-		private bool m_value179; // Waits for the deactivation.
-		private bool m_value180; // Got the place command.
-		private bool m_value181; // The master died.
-		private bool m_activatedFromGameSystem; // 182
+		private int i_level; // 80
+		private bool b_value84; // The target was dropped before the first activation.
+		private bool b_value176; // Healed by this activation.
+		private bool b_active; // 177
+		private bool b_value178; // Waits for the activation.
+		private bool b_value179; // Waits for the deactivation.
+		private bool b_value180; // Got the place command.
+		private bool b_value181; // The master died.
+		private bool b_activatedFromGameSystem; // 182
 
-		private int m_value184; // Time of the last player input.
-		private int m_value188; // Time of the last reset of the targeting time.
-		private int m_value192; // Time since the ability exists.
-		private int m_value196; // Time that the current activation lasts.
-		private int m_value200; // Time of the last deactivation.
-		private int m_value208; // Time of the last activation.
-		private int m_value212; // Time when the cooldown started.
-		private int m_value216; // Hitpoints at the activation.
-		private int m_value220; // Hits at the activation.
-		private int m_value224; // Received hits at the activation.
-		private int m_value228; // Number of activations.
-		private int m_value232; // Time when the wait for the activation started.
-		private int m_value236; // Time when the wait for the deactivation started.
-		private int m_value240; // Last interval that spawned troops.
-		private int m_value244; // Last interval that regenerated.
-		private int m_value248; // Spawned troops.
-		private int m_value252; // Damage taken.
-		private int m_value256; // Housing space of the friendly troops that died.
-		private int m_value260; // Bit mask of the activation criteria.
-		private int m_value264; // Bit mask of the deactivation criteria.
+		private int i_value184; // Time of the last player input.
+		private int i_value188; // Time of the last reset of the targeting time.
+		private int i_value192; // Time since the ability exists.
+		private int i_value196; // Time that the current activation lasts.
+		private int i_value200; // Time of the last deactivation.
+		private int i_value208; // Time of the last activation.
+		private int i_value212; // Time when the cooldown started.
+		private int i_value216; // Hitpoints at the activation.
+		private int i_value220; // Hits at the activation.
+		private int i_value224; // Received hits at the activation.
+		private int i_value228; // Number of activations.
+		private int i_value232; // Time when the wait for the activation started.
+		private int i_value236; // Time when the wait for the deactivation started.
+		private int i_value240; // Last interval that spawned troops.
+		private int i_value244; // Last interval that regenerated.
+		private int i_value248; // Spawned troops.
+		private int i_value252; // Damage taken.
+		private int i_value256; // Housing space of the friendly troops that died.
+		private int i_value260; // Bit mask of the activation criteria.
+		private int i_value264; // Bit mask of the deactivation criteria.
 
 		public LogicSpecialAbility(LogicSpecialAbilityData data, LogicSpecialAbilityCombatData combatData, LogicSpecialAbilityComponent specialAbilityComponent, int level)
 		{
-			m_value184 = -1;
-			m_value188 = -1;
-			m_value208 = -1;
-			m_value240 = -1;
-			m_value244 = -1;
+			i_value184 = -1;
+			i_value188 = -1;
+			i_value208 = -1;
+			i_value240 = -1;
+			i_value244 = -1;
 
 			m_random = new LogicRandom();
 			m_data = data;
@@ -71,7 +71,7 @@ namespace Supercell.Magic.Logic.GameObject
 			m_movementComponent = m_parent.GetMovementComponent();
 			m_hitpointComponent = m_parent.GetHitpointComponent();
 			m_specialAbilityComponent = specialAbilityComponent;
-			m_level = level;
+			i_level = level;
 
 			InitializeActivationCriteria();
 			InitializeDeactivationCriteria();
@@ -80,127 +80,127 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void InitializeActivationCriteria()
 		{
-			if (m_data.GetActiveAfterTime(m_level) >= 1)
+			if (m_data.GetActiveAfterTime(i_level) >= 1)
 			{
-				m_value260 |= 0x1;
+				i_value260 |= 0x1;
 			}
 
-			if (m_data.GetActiveAfterPlayerInput(m_level))
+			if (m_data.GetActiveAfterPlayerInput(i_level))
 			{
-				m_value260 |= 0x2;
+				i_value260 |= 0x2;
 			}
 
-			if (m_data.GetActiveAfterTakingDamage(m_level) >= 1)
+			if (m_data.GetActiveAfterTakingDamage(i_level) >= 1)
 			{
-				m_value260 |= 0x4;
+				i_value260 |= 0x4;
 			}
 
-			if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+			if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 			{
-				m_value260 |= 0x8;
+				i_value260 |= 0x8;
 			}
 
-			if (m_data.GetActiveAfterNumHits(m_level) >= 1)
+			if (m_data.GetActiveAfterNumHits(i_level) >= 1)
 			{
-				m_value260 |= 0x10;
+				i_value260 |= 0x10;
 			}
 
-			if (m_data.GetActivateAfterNumReceivedHits(m_level) >= 1)
+			if (m_data.GetActivateAfterNumReceivedHits(i_level) >= 1)
 			{
-				m_value260 |= 0x20;
+				i_value260 |= 0x20;
 			}
 
-			if (m_data.GetActiveAfterPlaceCommand(m_level))
+			if (m_data.GetActiveAfterPlaceCommand(i_level))
 			{
-				m_value260 |= 0x40;
+				i_value260 |= 0x40;
 			}
 
-			if (m_data.GetActiveOnDeath(m_level))
+			if (m_data.GetActiveOnDeath(i_level))
 			{
-				m_value260 |= 0x80;
+				i_value260 |= 0x80;
 			}
 
-			if (m_data.GetActiveOnMasterDeath(m_level))
+			if (m_data.GetActiveOnMasterDeath(i_level))
 			{
-				m_value260 |= 0x100;
+				i_value260 |= 0x100;
 			}
 
-			if (m_data.GetActivateFromGameSystem(m_level))
+			if (m_data.GetActivateFromGameSystem(i_level))
 			{
-				m_value260 |= 0x200;
+				i_value260 |= 0x200;
 			}
 
-			if (m_data.GetActiveOnBattleBegin(m_level))
+			if (m_data.GetActiveOnBattleBegin(i_level))
 			{
-				m_value260 |= 0x400;
+				i_value260 |= 0x400;
 			}
 
-			if (m_data.GetActiveAfterFriendlyHousingSpaceDied(m_level) >= 1)
+			if (m_data.GetActiveAfterFriendlyHousingSpaceDied(i_level) >= 1)
 			{
-				m_value260 |= 0x800;
+				i_value260 |= 0x800;
 			}
 
-			if (m_data.GetActiveAfterTimeTargeting(m_level) >= 1)
+			if (m_data.GetActiveAfterTimeTargeting(i_level) >= 1)
 			{
-				m_value260 |= 0x1000;
+				i_value260 |= 0x1000;
 			}
 		}
 
 		public void InitializeDeactivationCriteria()
 		{
-			if (m_data.GetDeactivateAfterTime(m_level) >= 1)
+			if (m_data.GetDeactivateAfterTime(i_level) >= 1)
 			{
-				m_value264 |= 0x1;
+				i_value264 |= 0x1;
 			}
 
-			if (m_data.GetDeactivateAfterTime(m_level) < 0)
+			if (m_data.GetDeactivateAfterTime(i_level) < 0)
 			{
-				m_value264 |= 0x20;
+				i_value264 |= 0x20;
 			}
 
-			if (m_data.GetDeactivateAfterTakingDamage(m_level) >= 1)
+			if (m_data.GetDeactivateAfterTakingDamage(i_level) >= 1)
 			{
-				m_value264 |= 0x4;
+				i_value264 |= 0x4;
 			}
 
-			if (m_data.GetDeactivateAfterNumberOfHits(m_level) >= 1)
+			if (m_data.GetDeactivateAfterNumberOfHits(i_level) >= 1)
 			{
-				m_value264 |= 0x2;
+				i_value264 |= 0x2;
 			}
 
-			if (m_data.GetDeactivateAfterNumReceivedHits(m_level) >= 1)
+			if (m_data.GetDeactivateAfterNumReceivedHits(i_level) >= 1)
 			{
-				m_value264 |= 0x10;
+				i_value264 |= 0x10;
 			}
 
-			if (m_data.GetDeactivateAfterPlayerInput(m_level))
+			if (m_data.GetDeactivateAfterPlayerInput(i_level))
 			{
-				m_value264 |= 0x8;
+				i_value264 |= 0x8;
 			}
 
-			if (m_data.GetDeactivateAfterMasterDies(m_level))
+			if (m_data.GetDeactivateAfterMasterDies(i_level))
 			{
-				m_value264 |= 0x40;
+				i_value264 |= 0x40;
 			}
 
-			if (m_data.GetDeactivateFromGameSystem(m_level))
+			if (m_data.GetDeactivateFromGameSystem(i_level))
 			{
-				m_value264 |= 0x100;
+				i_value264 |= 0x100;
 			}
 
-			if (m_data.GetDeactivateAfterTimeTargeting(m_level) >= 1)
+			if (m_data.GetDeactivateAfterTimeTargeting(i_level) >= 1)
 			{
-				m_value264 |= 0x200;
+				i_value264 |= 0x200;
 			}
 
-			if (m_data.GetDeactivateAfterTargetingTimeReset(m_level))
+			if (m_data.GetDeactivateAfterTargetingTimeReset(i_level))
 			{
-				m_value264 |= 0x400;
+				i_value264 |= 0x400;
 			}
 
-			if (m_data.GetDeactivateWhenAllSpawnsDone(m_level))
+			if (m_data.GetDeactivateWhenAllSpawnsDone(i_level))
 			{
-				m_value264 |= 0x80;
+				i_value264 |= 0x80;
 			}
 		}
 
@@ -216,18 +216,18 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetLevel()
 		{
-			return m_level;
+			return i_level;
 		}
 
 		public void SetLevel(int level)
 		{
-			m_level = level;
+			i_level = level;
 			m_combatData = m_data.GetCombatData(level);
 		}
 
 		public bool IsActive()
 		{
-			return m_active;
+			return b_active;
 		}
 
 		public LogicGameObject GetValue16()
@@ -242,54 +242,54 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool GetValue176()
 		{
-			return m_value176;
+			return b_value176;
 		}
 
 		public bool GetValue178()
 		{
-			return m_value178;
+			return b_value178;
 		}
 
 		public int GetValue192()
 		{
-			return m_value192;
+			return i_value192;
 		}
 
 		public int GetValue208()
 		{
-			return m_value208;
+			return i_value208;
 		}
 
 		public int GetValue212()
 		{
-			return m_value212;
+			return i_value212;
 		}
 
 		public void SetValue212(int value)
 		{
-			m_value212 = value;
+			i_value212 = value;
 		}
 
 		public int GetValue228()
 		{
-			return m_value228;
+			return i_value228;
 		}
 
 		public void SetValue228(int value)
 		{
-			m_value228 = value;
+			i_value228 = value;
 		}
 
 		public bool ShouldBeActive()
 		{
-			if (m_active)
+			if (b_active)
 			{
 				bool allCriteriaMet = true;
 				bool anyCriteriaMet = false;
 
 				for (int i = 0; i <= 10; i++)
 				{
-					if ((m_value264 & (1 << i)) != 0)
+					if ((i_value264 & (1 << i)) != 0)
 					{
 						bool criteriaMet = IsDeactivationCriteriaMet(i);
 
@@ -298,7 +298,7 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				if (m_value264 != 0 && (m_data.GetDeactivateWhenAnyCriteriaMet(m_level) ? anyCriteriaMet : allCriteriaMet))
+				if (i_value264 != 0 && (m_data.GetDeactivateWhenAnyCriteriaMet(i_level) ? anyCriteriaMet : allCriteriaMet))
 				{
 					return false;
 				}
@@ -321,20 +321,20 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			for (int i = 0; i <= 12; i++)
 			{
-				if ((m_value260 & (1 << i)) != 0 && !IsActivationCriteriaMet(i))
+				if ((i_value260 & (1 << i)) != 0 && !IsActivationCriteriaMet(i))
 				{
 					return false;
 				}
 			}
 
-			int maxActivations = m_data.GetMaxActivations(m_level);
+			int maxActivations = m_data.GetMaxActivations(i_level);
 
-			if (m_value228 >= maxActivations && maxActivations != 0)
+			if (i_value228 >= maxActivations && maxActivations != 0)
 			{
 				return false;
 			}
 
-			return m_value228 == 0 || m_data.GetActivationCooldown(m_level) - m_value192 + m_value212 < 1;
+			return i_value228 == 0 || m_data.GetActivationCooldown(i_level) - i_value192 + i_value212 < 1;
 		}
 
 		public bool IsDeactivationCriteriaMet(int criteria)
@@ -342,28 +342,28 @@ namespace Supercell.Magic.Logic.GameObject
 			switch (criteria)
 			{
 				case 0:
-					return m_value192 - m_value208 >= m_data.GetDeactivateAfterTime(m_level);
+					return i_value192 - i_value208 >= m_data.GetDeactivateAfterTime(i_level);
 				case 1:
-					return m_combatComponent.GetHitCount() - m_value220 >= m_data.GetDeactivateAfterNumberOfHits(m_level);
+					return m_combatComponent.GetHitCount() - i_value220 >= m_data.GetDeactivateAfterNumberOfHits(i_level);
 				case 2:
-					return m_value216 - m_hitpointComponent.GetHitpoints() >= m_data.GetDeactivateAfterTakingDamage(m_level);
+					return i_value216 - m_hitpointComponent.GetHitpoints() >= m_data.GetDeactivateAfterTakingDamage(i_level);
 				case 3:
-					return m_value192 == m_value184;
+					return i_value192 == i_value184;
 				case 4:
-					return m_hitpointComponent.GetValue268() - m_value224 >= m_data.GetDeactivateAfterNumReceivedHits(m_level);
+					return m_hitpointComponent.GetValue268() - i_value224 >= m_data.GetDeactivateAfterNumReceivedHits(i_level);
 				case 5:
 					return true;
 				case 6:
 					LogicGameObject master = m_parent.GetCombatComponent().GetMaster();
 					return master == null || !master.IsAlive();
 				case 7:
-					return m_combatData.GetTroopCount() <= m_value248;
+					return m_combatData.GetTroopCount() <= i_value248;
 				case 8:
-					return !m_activatedFromGameSystem;
+					return !b_activatedFromGameSystem;
 				case 9:
-					return m_combatComponent.GetDamageTime() >= m_data.GetDeactivateAfterTimeTargeting(m_level);
+					return m_combatComponent.GetDamageTime() >= m_data.GetDeactivateAfterTimeTargeting(i_level);
 				case 10:
-					return m_value192 == m_value188;
+					return i_value192 == i_value188;
 				default:
 					return false;
 			}
@@ -374,33 +374,33 @@ namespace Supercell.Magic.Logic.GameObject
 			switch (criteria)
 			{
 				case 0:
-					return m_value192 - m_value200 >= m_data.GetActiveAfterTime(m_level);
+					return i_value192 - i_value200 >= m_data.GetActiveAfterTime(i_level);
 				case 1:
-					return m_value192 == m_value184;
+					return i_value192 == i_value184;
 				case 2:
-					int damage = m_data.GetActiveAfterTakingDamage(m_level);
-					return m_value252 >= damage + damage * m_value228;
+					int damage = m_data.GetActiveAfterTakingDamage(i_level);
+					return i_value252 >= damage + damage * i_value228;
 				case 3:
-					return m_parent.IsHero() && ((LogicCharacter)m_parent).GetValue344() == m_data.GetActiveOnExtraPowerLevel(m_level) - 1;
+					return m_parent.IsHero() && ((LogicCharacter)m_parent).GetValue344() == m_data.GetActiveOnExtraPowerLevel(i_level) - 1;
 				case 4:
-					return m_combatComponent.GetHitCount() - m_value220 >= m_data.GetActiveAfterNumHits(m_level) - 1;
+					return m_combatComponent.GetHitCount() - i_value220 >= m_data.GetActiveAfterNumHits(i_level) - 1;
 				case 5:
-					return m_hitpointComponent.GetValue268() - m_value224 >= m_data.GetActivateAfterNumReceivedHits(m_level);
+					return m_hitpointComponent.GetValue268() - i_value224 >= m_data.GetActivateAfterNumReceivedHits(i_level);
 				case 6:
-					return m_value180;
+					return b_value180;
 				case 7:
 					return m_hitpointComponent.GetHitpoints() < 1;
 				case 8:
-					return m_value181;
+					return b_value181;
 				case 9:
-					return m_activatedFromGameSystem;
+					return b_activatedFromGameSystem;
 				case 10:
 					LogicLevel level = m_parent.GetLevel();
 					return level != null && level.GetBattleLog() != null && level.GetBattleLog().HasDeployedUnitsOrSpells();
 				case 11:
-					return m_value256 >= m_data.GetActiveAfterFriendlyHousingSpaceDied(m_level);
+					return i_value256 >= m_data.GetActiveAfterFriendlyHousingSpaceDied(i_level);
 				case 12:
-					return m_combatComponent.GetDamageTime() >= m_data.GetActiveAfterTimeTargeting(m_level) &&
+					return m_combatComponent.GetDamageTime() >= m_data.GetActiveAfterTimeTargeting(i_level) &&
 						   m_value32 != m_combatComponent.GetTarget(0);
 				default:
 					return false;
@@ -410,8 +410,8 @@ namespace Supercell.Magic.Logic.GameObject
 		public void ActivateAbility()
 		{
 			LogicSpecialAbilityComponent specialAbilityComponent = m_parent.GetSpecialAbilityComponent();
-			LogicArrayList<LogicSpecialAbilityData> extraAbilities = m_data.GetExtraAbilities(m_level);
-			LogicArrayList<int> extraAbilityLevels = m_data.GetExtraAbilityLevels(m_level);
+			LogicArrayList<LogicSpecialAbilityData> extraAbilities = m_data.GetExtraAbilities(i_level);
+			LogicArrayList<int> extraAbilityLevels = m_data.GetExtraAbilityLevels(i_level);
 
 			if (extraAbilities != null && extraAbilityLevels != null && specialAbilityComponent != null)
 			{
@@ -473,20 +473,20 @@ namespace Supercell.Magic.Logic.GameObject
 				listener.OnAbilityStart();
 			}
 
-			if (!m_active)
+			if (!b_active)
 			{
-				m_active = true;
-				m_value228++;
-				m_value208 = m_value192;
-				m_value212 = m_value192;
-				m_value196 = 0;
-				m_value216 = m_hitpointComponent.GetHitpoints();
-				m_value220 = m_combatComponent.GetHitCount();
-				m_value224 = m_hitpointComponent.GetValue268();
+				b_active = true;
+				i_value228++;
+				i_value208 = i_value192;
+				i_value212 = i_value192;
+				i_value196 = 0;
+				i_value216 = m_hitpointComponent.GetHitpoints();
+				i_value220 = m_combatComponent.GetHitCount();
+				i_value224 = m_hitpointComponent.GetValue268();
 
-				if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+				if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 				{
-					m_specialAbilityComponent.SyncExtraLevelAbilities(m_value228, m_value212);
+					m_specialAbilityComponent.SyncExtraLevelAbilities(i_value228, i_value212);
 				}
 
 				if (m_parent.IsHero())
@@ -517,7 +517,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_parent.GetListener().OnSpecialAbilityActivated(m_data, m_level);
+			m_parent.GetListener().OnSpecialAbilityActivated(m_data, i_level);
 		}
 
 		public void CastSelfSpell()
@@ -602,7 +602,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void HealOnActivation()
 		{
-			if (!m_value176)
+			if (!b_value176)
 			{
 				if (m_combatData.HasProperty(35))
 				{
@@ -618,7 +618,7 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				m_value176 = true;
+				b_value176 = true;
 			}
 		}
 
@@ -637,10 +637,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void Retarget()
 		{
-			if (m_value208 == -1 && !m_value84)
+			if (i_value208 == -1 && !b_value84)
 			{
 				m_combatComponent.SetTotalTargets(0);
-				m_value84 = true;
+				b_value84 = true;
 			}
 
 			m_combatComponent.ForceNewTarget(1, false);
@@ -744,7 +744,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			m_parent.GetGameObjectManager().AddGameObject(projectile, -1);
 
-			if ((m_value264 & 0x20) != 0)
+			if ((i_value264 & 0x20) != 0)
 			{
 				DeactivateAbility();
 			}
@@ -752,11 +752,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void DeactivateAbility()
 		{
-			m_value176 = false;
-			m_active = false;
+			b_value176 = false;
+			b_active = false;
 
 			LogicSpecialAbilityComponent specialAbilityComponent = m_parent.GetSpecialAbilityComponent();
-			LogicArrayList<LogicSpecialAbilityData> extraAbilities = m_data.GetExtraAbilities(m_level);
+			LogicArrayList<LogicSpecialAbilityData> extraAbilities = m_data.GetExtraAbilities(i_level);
 
 			if (extraAbilities != null && specialAbilityComponent != null)
 			{
@@ -792,18 +792,18 @@ namespace Supercell.Magic.Logic.GameObject
 				m_value24 = null;
 			}
 
-			if (m_data.GetPreDeactivationDelayTime(m_level) < 1 || m_value179 || !m_data.GetTriggerCooldownOnDeactivation(m_level))
+			if (m_data.GetPreDeactivationDelayTime(i_level) < 1 || b_value179 || !m_data.GetTriggerCooldownOnDeactivation(i_level))
 			{
-				m_value200 = m_value192;
+				i_value200 = i_value192;
 
-				if (m_data.GetTriggerCooldownOnDeactivation(m_level))
+				if (m_data.GetTriggerCooldownOnDeactivation(i_level))
 				{
-					m_value212 = m_value192;
+					i_value212 = i_value192;
 				}
 
-				if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+				if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 				{
-					m_specialAbilityComponent.SyncExtraLevelAbilities(m_value228, m_value212);
+					m_specialAbilityComponent.SyncExtraLevelAbilities(i_value228, i_value212);
 				}
 			}
 
@@ -852,17 +852,17 @@ namespace Supercell.Magic.Logic.GameObject
 				m_hitpointComponent.ToggleHealthOverride();
 			}
 
-			int maxActivations = m_data.GetMaxActivations(m_level);
-			m_parent.GetListener().OnSpecialAbilityDeactivated(m_data, m_level, m_value228 < maxActivations || maxActivations == 0);
+			int maxActivations = m_data.GetMaxActivations(i_level);
+			m_parent.GetListener().OnSpecialAbilityDeactivated(m_data, i_level, i_value228 < maxActivations || maxActivations == 0);
 		}
 
 		public void SubTick()
 		{
-			m_value192 += 16;
+			i_value192 += 16;
 
-			if (m_active)
+			if (b_active)
 			{
-				m_value196 += 16;
+				i_value196 += 16;
 			}
 
 			ProcessAbility();
@@ -870,27 +870,27 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ProcessAbility()
 		{
-			if (m_data.GetPreActivationDelayTime(m_level) >= 1)
+			if (m_data.GetPreActivationDelayTime(i_level) >= 1)
 			{
 				ProcessPreActivationDelay();
 
-				if (m_value178)
+				if (b_value178)
 				{
 					return;
 				}
 			}
 
-			if (m_data.GetPreDeactivationDelayTime(m_level) >= 1)
+			if (m_data.GetPreDeactivationDelayTime(i_level) >= 1)
 			{
 				ProcessPreDeactivationDelay();
 
-				if (m_value179)
+				if (b_value179)
 				{
 					return;
 				}
 			}
 
-			if (m_active)
+			if (b_active)
 			{
 				if (!ShouldBeActive())
 				{
@@ -902,43 +902,43 @@ namespace Supercell.Magic.Logic.GameObject
 				ActivateAbility();
 			}
 
-			if (!m_active)
+			if (!b_active)
 			{
 				return;
 			}
 
 			if (!m_combatData.HasProperty(42) && m_combatData.HasProperty(37))
 			{
-				int spawnInterval = m_value196 / LogicMath.Max(m_combatData.GetSpawnDelayBetweenHitsMS(), 1);
+				int spawnInterval = i_value196 / LogicMath.Max(m_combatData.GetSpawnDelayBetweenHitsMS(), 1);
 
-				if (spawnInterval != m_value240)
+				if (spawnInterval != i_value240)
 				{
 					int troopCount = m_combatData.GetTroopCount();
 
-					if (m_value248 < troopCount)
+					if (i_value248 < troopCount)
 					{
-						m_value240 = spawnInterval;
+						i_value240 = spawnInterval;
 
 						if (m_combatData.HasProperty(43))
 						{
 							int damagePerTroop = 100 * m_combatData.GetSpawnnedTroopsPerDamage();
-							troopCount = (m_value252 - damagePerTroop * m_value248) / damagePerTroop;
+							troopCount = (i_value252 - damagePerTroop * i_value248) / damagePerTroop;
 						}
 
-						int troopsLeft = troopCount - m_value248;
+						int troopsLeft = troopCount - i_value248;
 
 						SpawnTroops(troopsLeft > 0 ? LogicMath.Min(troopsLeft, m_combatData.GetSpawnnedTroopsPerHit()) : 0);
 					}
 				}
 			}
 
-			if (m_active && m_combatData.HasProperty(44) && !m_hitpointComponent.GetValue49() && m_hitpointComponent.GetImmortality() <= 0)
+			if (b_active && m_combatData.HasProperty(44) && !m_hitpointComponent.GetValue49() && m_hitpointComponent.GetImmortality() <= 0)
 			{
-				int regenerationInterval = m_value196 / m_combatData.GetRegenerationTimeBetweenHitsMS();
+				int regenerationInterval = i_value196 / m_combatData.GetRegenerationTimeBetweenHitsMS();
 
-				if (regenerationInterval != m_value244)
+				if (regenerationInterval != i_value244)
 				{
-					m_value244 = regenerationInterval;
+					i_value244 = regenerationInterval;
 
 					if (m_hitpointComponent.GetMaxHitpoints() > m_hitpointComponent.GetHitpoints())
 					{
@@ -947,7 +947,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_active && m_combatData.HasProperty(38))
+			if (b_active && m_combatData.HasProperty(38))
 			{
 				m_combatComponent.Boost(m_combatData.GetBoostDamagePercentage(), 0, m_parent.GetLevel().GetLogicTime().IsFullTick() ? 2 : 1, 2);
 			}
@@ -986,36 +986,36 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ProcessPreActivationDelay()
 		{
-			if (!m_active && ShouldBeActive())
+			if (!b_active && ShouldBeActive())
 			{
 				if (m_combatData.GetPreActivationDelayEffect() != null)
 				{
 					m_parent.GetListener().PlayEffect(m_combatData.GetPreActivationDelayEffect());
 				}
 
-				m_value178 = true;
-				m_value232 = m_value192;
+				b_value178 = true;
+				i_value232 = i_value192;
 
 				if (!m_combatData.GetDontHealDuringPreactivateDelay())
 				{
 					HealOnActivation();
-					m_combatComponent.SetRefreshTargetDelay(0, m_data.GetPreActivationDelayTime(m_level));
+					m_combatComponent.SetRefreshTargetDelay(0, m_data.GetPreActivationDelayTime(i_level));
 				}
 
-				if (!m_active)
+				if (!b_active)
 				{
-					m_active = true;
-					m_value228++;
-					m_value208 = m_value192;
-					m_value212 = m_value192;
-					m_value196 = 0;
-					m_value216 = m_hitpointComponent.GetHitpoints();
-					m_value220 = m_combatComponent.GetHitCount();
-					m_value224 = m_hitpointComponent.GetValue268();
+					b_active = true;
+					i_value228++;
+					i_value208 = i_value192;
+					i_value212 = i_value192;
+					i_value196 = 0;
+					i_value216 = m_hitpointComponent.GetHitpoints();
+					i_value220 = m_combatComponent.GetHitCount();
+					i_value224 = m_hitpointComponent.GetValue268();
 
-					if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+					if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 					{
-						m_specialAbilityComponent.SyncExtraLevelAbilities(m_value228, m_value212);
+						m_specialAbilityComponent.SyncExtraLevelAbilities(i_value228, i_value212);
 					}
 
 					if (m_parent.IsHero())
@@ -1024,44 +1024,44 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				m_parent.GetListener().OnSpecialAbilityPreActivated(m_data, m_level);
+				m_parent.GetListener().OnSpecialAbilityPreActivated(m_data, i_level);
 			}
-			else if (m_value178 && m_value192 - m_value232 > m_data.GetPreActivationDelayTime(m_level))
+			else if (b_value178 && i_value192 - i_value232 > m_data.GetPreActivationDelayTime(i_level))
 			{
-				m_value178 = false;
+				b_value178 = false;
 				ActivateAbility();
 			}
 		}
 
 		public void ProcessPreDeactivationDelay()
 		{
-			if (m_active && !ShouldBeActive() && !m_value179)
+			if (b_active && !ShouldBeActive() && !b_value179)
 			{
 				if (m_combatData.GetPreDeactivationDelayEffect() != null)
 				{
 					m_parent.GetListener().PlayEffect(m_combatData.GetPreDeactivationDelayEffect());
 				}
 
-				m_value179 = true;
-				m_value236 = m_value192;
+				b_value179 = true;
+				i_value236 = i_value192;
 
-				if (m_data.GetTriggerCooldownOnDeactivation(m_level))
+				if (m_data.GetTriggerCooldownOnDeactivation(i_level))
 				{
-					m_value200 = m_value192;
-					m_value212 = m_value192;
+					i_value200 = i_value192;
+					i_value212 = i_value192;
 
-					if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+					if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 					{
-						m_specialAbilityComponent.SyncExtraLevelAbilities(m_value228, m_value192);
+						m_specialAbilityComponent.SyncExtraLevelAbilities(i_value228, i_value192);
 					}
 				}
 
-				m_combatComponent.SetWaitIdleTime(m_data.GetPreDeactivationDelayTime(m_level));
-				m_parent.GetListener().OnSpecialAbilityPreDeactivated(m_data, m_level);
+				m_combatComponent.SetWaitIdleTime(m_data.GetPreDeactivationDelayTime(i_level));
+				m_parent.GetListener().OnSpecialAbilityPreDeactivated(m_data, i_level);
 			}
-			else if (m_value179 && m_value192 - m_value236 > m_data.GetPreDeactivationDelayTime(m_level))
+			else if (b_value179 && i_value192 - i_value236 > m_data.GetPreDeactivationDelayTime(i_level))
 			{
-				m_value179 = false;
+				b_value179 = false;
 				DeactivateAbility();
 			}
 		}
@@ -1097,9 +1097,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ReceivedPlaceCommand()
 		{
-			m_value180 = true;
+			b_value180 = true;
 
-			if (m_data.GetActivationCanOverrideActiveAbility(m_level) && IsActivationCriteriaMet() && m_active)
+			if (m_data.GetActivationCanOverrideActiveAbility(i_level) && IsActivationCriteriaMet() && b_active)
 			{
 				DeactivateAbility();
 			}
@@ -1108,7 +1108,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x40) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x40) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
@@ -1116,9 +1116,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ReceivedPlayerInput()
 		{
-			m_value184 = m_value192;
+			i_value184 = i_value192;
 
-			if (m_data.GetActivationCanOverrideActiveAbility(m_level) && IsActivationCriteriaMet() && m_active)
+			if (m_data.GetActivationCanOverrideActiveAbility(i_level) && IsActivationCriteriaMet() && b_active)
 			{
 				DeactivateAbility();
 			}
@@ -1127,7 +1127,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x2) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x2) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
@@ -1135,14 +1135,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetActivatedFromGameSystem(bool activated)
 		{
-			m_activatedFromGameSystem = activated;
+			b_activatedFromGameSystem = activated;
 			ProcessAbility();
 		}
 
 		public void TargetingTimerReset()
 		{
 			m_value32 = null;
-			m_value188 = m_value192;
+			i_value188 = i_value192;
 			ProcessAbility();
 		}
 
@@ -1152,16 +1152,16 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x80) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x80) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
 
-			if (m_data.GetSpawnRemainingTroopsOnDeath(m_level))
+			if (m_data.GetSpawnRemainingTroopsOnDeath(i_level))
 			{
 				int troopCount = m_combatData.GetTroopCount();
 
-				SpawnTroops(LogicMath.Clamp(troopCount - m_value248, 0, troopCount));
+				SpawnTroops(LogicMath.Clamp(troopCount - i_value248, 0, troopCount));
 			}
 		}
 
@@ -1206,18 +1206,18 @@ namespace Supercell.Magic.Logic.GameObject
 					character.SetIsClonedUnit(false, 0);
 				}
 
-				m_value248 += count;
+				i_value248 += count;
 			}
 		}
 
 		public void ProcessOtherCharDeathEvent(LogicCharacter character)
 		{
-			m_value256 += character.GetCharacterData().GetDarkCrownHousing();
+			i_value256 += character.GetCharacterData().GetDarkCrownHousing();
 			ProcessAbility();
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x800) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x800) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
@@ -1225,9 +1225,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ProcessMasterDeath()
 		{
-			m_value181 = true;
+			b_value181 = true;
 
-			if (m_data.GetActivationCanOverrideActiveAbility(m_level) && IsActivationCriteriaMet() && m_active)
+			if (m_data.GetActivationCanOverrideActiveAbility(i_level) && IsActivationCriteriaMet() && b_active)
 			{
 				DeactivateAbility();
 			}
@@ -1236,7 +1236,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x100) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x100) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
@@ -1244,47 +1244,47 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool ProcessSimulatePlayerInputOnDeathEvent()
 		{
-			if (!m_data.GetSimulatePlayerInputOnDeath(m_level) || !m_parent.IsAlive())
+			if (!m_data.GetSimulatePlayerInputOnDeath(i_level) || !m_parent.IsAlive())
 			{
 				return false;
 			}
 
 			if (m_parent.IsHero())
 			{
-				((LogicCharacter)m_parent).UpdateExtraPower(60 * m_data.GetActivationCooldown(m_level) / 4000);
+				((LogicCharacter)m_parent).UpdateExtraPower(60 * m_data.GetActivationCooldown(i_level) / 4000);
 			}
 
-			m_value184 = m_value192;
+			i_value184 = i_value192;
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x2) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x2) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
 
-			if ((m_active || !ShouldBeActive()) && !m_value178)
+			if ((b_active || !ShouldBeActive()) && !b_value178)
 			{
 				return false;
 			}
 
-			m_value178 = false;
+			b_value178 = false;
 			ActivateAbility();
 
-			if (!m_active)
+			if (!b_active)
 			{
-				m_active = true;
-				m_value228++;
-				m_value208 = m_value192;
-				m_value212 = m_value192;
-				m_value196 = 0;
-				m_value216 = m_hitpointComponent.GetHitpoints();
-				m_value220 = m_combatComponent.GetHitCount();
-				m_value224 = m_hitpointComponent.GetValue268();
+				b_active = true;
+				i_value228++;
+				i_value208 = i_value192;
+				i_value212 = i_value192;
+				i_value196 = 0;
+				i_value216 = m_hitpointComponent.GetHitpoints();
+				i_value220 = m_combatComponent.GetHitCount();
+				i_value224 = m_hitpointComponent.GetValue268();
 
-				if (m_data.GetActiveOnExtraPowerLevel(m_level) >= 1)
+				if (m_data.GetActiveOnExtraPowerLevel(i_level) >= 1)
 				{
-					m_specialAbilityComponent.SyncExtraLevelAbilities(m_value228, m_value212);
+					m_specialAbilityComponent.SyncExtraLevelAbilities(i_value228, i_value212);
 				}
 
 				if (m_parent.IsHero())
@@ -1293,7 +1293,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if ((m_value264 & 0x20) != 0)
+			if ((i_value264 & 0x20) != 0)
 			{
 				DeactivateAbility();
 			}
@@ -1305,25 +1305,25 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			if (m_combatData.HasProperty(42))
 			{
-				if (m_random.Rand(100) < m_combatData.GetSpawnnedTroopsChancePercentage() && m_active && m_combatData.HasProperty(37))
+				if (m_random.Rand(100) < m_combatData.GetSpawnnedTroopsChancePercentage() && b_active && m_combatData.HasProperty(37))
 				{
-					int spawnInterval = m_value196 / LogicMath.Max(m_combatData.GetSpawnDelayBetweenHitsMS(), 1);
+					int spawnInterval = i_value196 / LogicMath.Max(m_combatData.GetSpawnDelayBetweenHitsMS(), 1);
 
-					if (spawnInterval != m_value240)
+					if (spawnInterval != i_value240)
 					{
 						int troopCount = m_combatData.GetTroopCount();
 
-						if (m_value248 < troopCount)
+						if (i_value248 < troopCount)
 						{
-							m_value240 = spawnInterval;
+							i_value240 = spawnInterval;
 
 							if (m_combatData.HasProperty(43))
 							{
 								int damagePerTroop = 100 * m_combatData.GetSpawnnedTroopsPerDamage();
-								troopCount = (m_value252 - damagePerTroop * m_value248) / damagePerTroop;
+								troopCount = (i_value252 - damagePerTroop * i_value248) / damagePerTroop;
 							}
 
-							int troopsLeft = troopCount - m_value248;
+							int troopsLeft = troopCount - i_value248;
 
 							SpawnTroops(troopsLeft > 0 ? LogicMath.Min(troopsLeft, m_combatData.GetSpawnnedTroopsPerHit()) : 0);
 						}
@@ -1331,7 +1331,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_value252 += damage;
+			i_value252 += damage;
 
 			if (m_combatData.HasProperty(43))
 			{
@@ -1340,7 +1340,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicEffectData progressEffect = m_combatData.GetActivationCriteriaProgressEffect();
 
-			if (progressEffect != null && (m_value260 & 0x4) != 0 && !m_active)
+			if (progressEffect != null && (i_value260 & 0x4) != 0 && !b_active)
 			{
 				m_parent.GetListener().PlayEffect(progressEffect);
 			}
@@ -1388,7 +1388,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool HasPropertyActive(int property)
 		{
-			return m_active && m_combatData.HasProperty(property);
+			return b_active && m_combatData.HasProperty(property);
 		}
 
 		public bool HasProperty(int property)
@@ -1398,12 +1398,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool IsConsideredAttackingAbility()
 		{
-			return m_data.IsConsideredAttackingAbility(m_level);
+			return m_data.IsConsideredAttackingAbility(i_level);
 		}
 
 		public bool HasTroopsLeftToSpawn()
 		{
-			int troopsLeft = m_combatData.GetTroopCount() - m_value248;
+			int troopsLeft = m_combatData.GetTroopCount() - i_value248;
 
 			return troopsLeft > 0 && LogicMath.Min(troopsLeft, m_combatData.GetSpawnnedTroopsPerHit()) > 0 && m_combatData.HasProperty(37);
 		}
@@ -1415,11 +1415,11 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				case 1:
 				case 4:
-					return m_data.GetCombatData(m_level >= 0 ? LogicMath.Min(m_level + 1, m_data.GetLevelCount() - 1) : 0);
+					return m_data.GetCombatData(i_level >= 0 ? LogicMath.Min(i_level + 1, m_data.GetLevelCount() - 1) : 0);
 				case 2:
 					return m_data.GetCombatData(m_data.GetLevelCount() - 1);
 				default:
-					return m_data.GetCombatData(m_level);
+					return m_data.GetCombatData(i_level);
 			}
 		}
 	}

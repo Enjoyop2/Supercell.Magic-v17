@@ -4,14 +4,14 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicGlobalData : LogicData
 	{
-		private int m_numberValue;
-		private bool m_booleanValue;
-		private string m_textValue;
+		private int i_numberValue;
+		private bool b_booleanValue;
+		private string s_textValue;
 
-		private int[] m_numberArray;
-		private int[] m_altNumberArray;
+		private int[] ai_numberArray;
+		private int[] ai_altNumberArray;
 
-		private string[] m_stringArray;
+		private string[] as_stringArray;
 
 		public LogicGlobalData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -24,50 +24,50 @@ namespace Supercell.Magic.Logic.Data
 
 			int size = m_row.GetBiggestArraySize();
 
-			m_numberArray = new int[size];
-			m_altNumberArray = new int[size];
-			m_stringArray = new string[size];
+			ai_numberArray = new int[size];
+			ai_altNumberArray = new int[size];
+			as_stringArray = new string[size];
 
-			m_numberValue = GetIntegerValue("NumberValue", 0);
-			m_booleanValue = GetBooleanValue("BooleanValue", 0);
-			m_textValue = GetValue("TextValue", 0);
+			i_numberValue = GetIntegerValue("NumberValue", 0);
+			b_booleanValue = GetBooleanValue("BooleanValue", 0);
+			s_textValue = GetValue("TextValue", 0);
 
 			for (int i = 0; i < size; i++)
 			{
-				m_numberArray[i] = GetIntegerValue("NumberArray", i);
-				m_altNumberArray[i] = GetIntegerValue("AltNumberArray", i);
-				m_stringArray[i] = GetValue("StringArray", i);
+				ai_numberArray[i] = GetIntegerValue("NumberArray", i);
+				ai_altNumberArray[i] = GetIntegerValue("AltNumberArray", i);
+				as_stringArray[i] = GetValue("StringArray", i);
 			}
 		}
 
 		public int GetNumberValue()
 		{
-			return m_numberValue;
+			return i_numberValue;
 		}
 
 		public bool GetBooleanValue()
 		{
-			return m_booleanValue;
+			return b_booleanValue;
 		}
 
 		public string GetTextValue()
 		{
-			return m_textValue;
+			return s_textValue;
 		}
 
 		public int GetNumberArraySize()
 		{
-			return m_numberArray.Length;
+			return ai_numberArray.Length;
 		}
 
 		public int GetNumberArray(int index)
 		{
-			return m_numberArray[index];
+			return ai_numberArray[index];
 		}
 
 		public int GetAltNumberArray(int index)
 		{
-			return m_altNumberArray[index];
+			return ai_altNumberArray[index];
 		}
 	}
 }

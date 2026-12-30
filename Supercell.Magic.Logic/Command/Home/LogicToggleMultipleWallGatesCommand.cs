@@ -9,15 +9,15 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Chooses the walls of the Clan Capital that are gates. All others become walls.</summary>
 	public sealed class LogicToggleMultipleWallGatesCommand : LogicCommand
 	{
-		private int m_layoutId;
-		private bool m_draft;
+		private int i_layoutId;
+		private bool b_draft;
 		private LogicArrayList<int> m_gates;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_layoutId = stream.ReadInt();
+			i_layoutId = stream.ReadInt();
 
-			m_draft = stream.ReadBoolean();
+			b_draft = stream.ReadBoolean();
 
 			int count = LogicMath.Min(stream.ReadInt(), 100);
 
@@ -33,9 +33,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_layoutId);
+			encoder.WriteInt(i_layoutId);
 
-			encoder.WriteBoolean(m_draft);
+			encoder.WriteBoolean(b_draft);
 
 			encoder.WriteInt(m_gates.Size());
 
@@ -77,7 +77,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				LogicBuilding building = (LogicBuilding)buildings[i];
 
-				if (building.IsWall() && m_gates.IndexOf(building.GetGlobalID()) != -1 != building.IsGate(m_layoutId, m_draft))
+				if (building.IsWall() && m_gates.IndexOf(building.GetGlobalID()) != -1 != building.IsGate(i_layoutId, b_draft))
 				{
 					changedWalls.Add(building);
 				}
@@ -85,16 +85,16 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			for (int i = 0; i < changedWalls.Size(); i++)
 			{
-				changedWalls[i].SetGate(m_layoutId, m_draft, !changedWalls[i].IsGate(m_layoutId, m_draft));
+				changedWalls[i].SetGate(i_layoutId, b_draft, !changedWalls[i].IsGate(i_layoutId, b_draft));
 			}
 
 			for (int i = 0; i < changedWalls.Size(); i++)
 			{
 				LogicBuilding wall = changedWalls[i];
 
-				if (wall.IsGate(m_layoutId, m_draft) && !LogicToggleWallGateCommand.IsGateValid(wall, m_layoutId, m_draft))
+				if (wall.IsGate(i_layoutId, b_draft) && !LogicToggleWallGateCommand.IsGateValid(wall, i_layoutId, b_draft))
 				{
-					wall.SetGate(m_layoutId, m_draft, false);
+					wall.SetGate(i_layoutId, b_draft, false);
 				}
 
 				wall.GetListener()?.RefreshState();

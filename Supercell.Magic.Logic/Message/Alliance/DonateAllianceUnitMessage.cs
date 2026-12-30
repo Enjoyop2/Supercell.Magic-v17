@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		private LogicCombatItemData m_allianceUnitCharacterData;
 		private LogicLong m_streamId;
-		private bool m_quickDonate;
+		private bool b_quickDonate;
 
 		public DonateAllianceUnitMessage() : this(0)
 		{
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_stream, combatItemType == 0 || combatItemType == 3 ? LogicDataType.CHARACTER : LogicDataType.SPELL);
 
 			m_streamId = m_stream.ReadLong();
-			m_quickDonate = m_stream.ReadBoolean();
+			b_quickDonate = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
@@ -43,7 +43,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			ByteStreamHelper.WriteDataReference(m_stream, m_allianceUnitCharacterData);
 
 			m_stream.WriteLong(m_streamId);
-			m_stream.WriteBoolean(m_quickDonate);
+			m_stream.WriteBoolean(b_quickDonate);
 		}
 
 		public override short GetMessageType()
@@ -62,7 +62,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 			m_allianceUnitCharacterData = null;
 			m_streamId = null;
-			m_quickDonate = false;
+			b_quickDonate = false;
 		}
 
 		public LogicCombatItemData GetAllianceUnitCharacterData()
@@ -87,12 +87,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public bool GetQuickDonate()
 		{
-			return m_quickDonate;
+			return b_quickDonate;
 		}
 
 		public void SetQuickDonate(bool value)
 		{
-			m_quickDonate = value;
+			b_quickDonate = value;
 		}
 	}
 }

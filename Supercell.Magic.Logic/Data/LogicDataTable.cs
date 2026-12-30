@@ -7,9 +7,9 @@ namespace Supercell.Magic.Logic.Data
 	public class LogicDataTable
 	{
 		private LogicDataType m_tableIndex;
-		private string m_tableName;
-		private bool m_loaded;
-		private bool m_loaded2;
+		private string s_tableName;
+		private bool b_loaded;
+		private bool b_loaded2;
 
 		protected CSVTable m_table;
 		protected LogicArrayList<LogicData> m_items;
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Data
 		public void Destruct()
 		{
 			m_items.Destruct();
-			m_tableName = null;
+			s_tableName = null;
 			m_tableIndex = 0;
 		}
 
@@ -587,27 +587,27 @@ namespace Supercell.Magic.Logic.Data
 
 		public virtual void CreateReferences()
 		{
-			if (LogicDataTables.CanReloadTable(this) || !m_loaded)
+			if (LogicDataTables.CanReloadTable(this) || !b_loaded)
 			{
 				for (int i = 0; i < m_items.Size(); i++)
 				{
 					m_items[i].CreateReferences();
 				}
 
-				m_loaded = true;
+				b_loaded = true;
 			}
 		}
 
 		public virtual void CreateReferences2()
 		{
-			if (LogicDataTables.CanReloadTable(this) || !m_loaded2)
+			if (LogicDataTables.CanReloadTable(this) || !b_loaded2)
 			{
 				for (int i = 0; i < m_items.Size(); i++)
 				{
 					m_items[i].CreateReferences2();
 				}
 
-				m_loaded2 = true;
+				b_loaded2 = true;
 			}
 		}
 
@@ -664,12 +664,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetTableName()
 		{
-			return m_tableName;
+			return s_tableName;
 		}
 
 		public void SetName(string name)
 		{
-			m_tableName = name;
+			s_tableName = name;
 		}
 	}
 }

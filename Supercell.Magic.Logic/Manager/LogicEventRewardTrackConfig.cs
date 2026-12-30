@@ -7,13 +7,13 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicEventRewardTrackConfig: the track as its calendar event describes it.</summary>
 	public class LogicEventRewardTrackConfig
 	{
-		private bool m_scaleByTH;
+		private bool b_scaleByTH;
 
 		private readonly LogicArrayList<LogicEventRewardTrackTier> m_tiers = new LogicArrayList<LogicEventRewardTrackTier>();
 
 		public bool IsScaleByTH()
 		{
-			return m_scaleByTH;
+			return b_scaleByTH;
 		}
 
 		public LogicArrayList<LogicEventRewardTrackTier> GetTiers()
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_scaleByTH = LogicJSONHelper.GetBool(jsonObject, "scaleByTH");
+			b_scaleByTH = LogicJSONHelper.GetBool(jsonObject, "scaleByTH");
 			LogicEventRewardTrackTier.Load(jsonObject.GetJSONArray("tiers"), m_tiers);
 		}
 
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("scaleByTH", new LogicJSONBoolean(m_scaleByTH));
+			jsonObject.Put("scaleByTH", new LogicJSONBoolean(b_scaleByTH));
 
 			if (m_tiers.Size() > 0)
 			{

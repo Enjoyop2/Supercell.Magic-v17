@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		public const int MESSAGE_TYPE = 24407;
 
-		private int m_reason;
+		private int i_reason;
 		private LogicLong m_allianceId;
 
 		public AllianceDataFailedForFriendlyWarMessage() : base(0)
@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Decode();
 
-			m_reason = m_stream.ReadInt();
+			i_reason = m_stream.ReadInt();
 			m_allianceId = m_stream.ReadLong();
 		}
 
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_reason);
+			m_stream.WriteInt(i_reason);
 			m_stream.WriteLong(m_allianceId);
 		}
 
@@ -39,13 +39,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			base.Destruct();
 
-			m_reason = 0;
+			i_reason = 0;
 			m_allianceId = null;
 		}
 
-		public int GetReason() => m_reason;
+		public int GetReason() => i_reason;
 
-		public void SetReason(int value) => m_reason = value;
+		public void SetReason(int value) => i_reason = value;
 
 		public LogicLong GetAllianceId() => m_allianceId;
 

@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Avatar
 	{
 		private LogicNpcData m_npcData;
 		private LogicNpcData.LogicCalendarEventNpcData m_value560;
-		private int m_lootMultiplier; // in percent
+		private int i_lootMultiplier; // in percent
 
 		// The army that a trainer gives to the player, null without one.
 		private LogicArrayList<LogicUnitSlot> m_fixedArmyUnits;
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Avatar
 			base.Destruct();
 			m_npcData = null;
 			m_value560 = null;
-			m_lootMultiplier = 0;
+			i_lootMultiplier = 0;
 			m_fixedArmyUnits = null;
 			m_fixedArmyAllianceUnits = null;
 		}
@@ -175,7 +175,7 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_lootMultiplier);
+			encoder.WriteVInt(i_lootMultiplier);
 			encoder.WriteBoolean(m_value560 != null);
 			if (m_value560 != null)
 				m_value560.Encode(encoder);
@@ -540,7 +540,7 @@ namespace Supercell.Magic.Logic.Avatar
 		public void SetNpcData(LogicNpcData data, int lootMultiplier)
 		{
 			m_npcData = data;
-			m_lootMultiplier = lootMultiplier;
+			i_lootMultiplier = lootMultiplier;
 
 			SetResourceCount(LogicDataTables.GetGoldData(), data.GetGold(lootMultiplier));
 			SetResourceCount(LogicDataTables.GetElixirData(), data.GetElixir(lootMultiplier));

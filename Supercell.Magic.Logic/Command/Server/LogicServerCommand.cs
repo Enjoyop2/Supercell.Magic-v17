@@ -4,41 +4,41 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicServerCommand : LogicCommand
 	{
-		private int m_id;
+		private int i_id;
 
 		public LogicServerCommand()
 		{
-			m_id = -1;
+			i_id = -1;
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_id = -1;
+			i_id = -1;
 		}
 
 		public int GetId()
 		{
-			return m_id;
+			return i_id;
 		}
 
 		public void SetId(int id)
 		{
-			m_id = id;
+			i_id = id;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicServerCommand::decode (0x10099f9e8): base first, then VInt id
 			base.Decode(stream);
-			m_id = stream.ReadVInt();
+			i_id = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			// v17.360.13 LogicServerCommand::encode (0x10099f9b4): base first, then VInt id
 			base.Encode(encoder);
-			encoder.WriteVInt(m_id);
+			encoder.WriteVInt(i_id);
 		}
 
 		public sealed override bool IsServerCommand()

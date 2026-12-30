@@ -6,16 +6,16 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceWarHeaderData
 	{
 		private long m_allianceWarStateId;
-		private int m_allianceWarState;
-		private int m_allianceWarType;
+		private int i_allianceWarState;
+		private int i_allianceWarType;
 		private LogicLong m_allianceWarId;
 		private LogicLong m_enemyAllianceId;
 
 		public void Decode(ByteStream stream)
 		{
 			m_allianceWarStateId = stream.ReadLongLong();
-			m_allianceWarState = stream.ReadInt();
-			m_allianceWarType = stream.ReadInt();
+			i_allianceWarState = stream.ReadInt();
+			i_allianceWarType = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -31,8 +31,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Encode(ByteStream stream)
 		{
 			stream.WriteLongLong(m_allianceWarStateId);
-			stream.WriteInt(m_allianceWarState);
-			stream.WriteInt(m_allianceWarType);
+			stream.WriteInt(i_allianceWarState);
+			stream.WriteInt(i_allianceWarType);
 
 			if (m_allianceWarId != null)
 			{
@@ -58,8 +58,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Destruct()
 		{
 			m_allianceWarStateId = 0;
-			m_allianceWarState = 0;
-			m_allianceWarType = 0;
+			i_allianceWarState = 0;
+			i_allianceWarType = 0;
 			m_allianceWarId = null;
 			m_enemyAllianceId = null;
 		}
@@ -76,22 +76,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetAllianceWarState()
 		{
-			return m_allianceWarState;
+			return i_allianceWarState;
 		}
 
 		public void SetAllianceWarState(int value)
 		{
-			m_allianceWarState = value;
+			i_allianceWarState = value;
 		}
 
 		public int GetAllianceWarType()
 		{
-			return m_allianceWarType;
+			return i_allianceWarType;
 		}
 
 		public void SetAllianceWarType(int value)
 		{
-			m_allianceWarType = value;
+			i_allianceWarType = value;
 		}
 
 		public LogicLong GetAllianceWarId()
@@ -124,8 +124,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			AllianceWarHeaderData clone = new AllianceWarHeaderData();
 
 			clone.m_allianceWarStateId = m_allianceWarStateId;
-			clone.m_allianceWarState = m_allianceWarState;
-			clone.m_allianceWarType = m_allianceWarType;
+			clone.i_allianceWarState = i_allianceWarState;
+			clone.i_allianceWarType = i_allianceWarType;
 			clone.m_allianceWarId = m_allianceWarId?.Clone();
 			clone.m_enemyAllianceId = m_enemyAllianceId?.Clone();
 

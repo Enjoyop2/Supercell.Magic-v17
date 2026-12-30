@@ -6,8 +6,8 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 23076;
 
-		private int m_value156;
-		private int m_value152;
+		private int i_value156;
+		private int i_value152;
 		private long m_value144;
 
 		public ChatAccountBanStatusMessage() : this(1)
@@ -24,8 +24,8 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Decode();
 
-			m_value156 = m_stream.ReadInt();
-			m_value152 = m_stream.ReadVInt();
+			i_value156 = m_stream.ReadInt();
+			i_value152 = m_stream.ReadVInt();
 			m_value144 = m_stream.ReadLongLong();
 		}
 
@@ -33,8 +33,8 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_value156);
-			m_stream.WriteVInt(m_value152);
+			m_stream.WriteInt(i_value156);
+			m_stream.WriteVInt(i_value152);
 			m_stream.WriteLongLong(m_value144);
 		}
 
@@ -52,8 +52,8 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Destruct();
 
-			m_value156 = 0;
-			m_value152 = 0;
+			i_value156 = 0;
+			i_value152 = 0;
 			m_value144 = 0;
 		}
 	}

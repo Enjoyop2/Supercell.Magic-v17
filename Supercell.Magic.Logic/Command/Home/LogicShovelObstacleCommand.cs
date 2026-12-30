@@ -10,23 +10,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Uses a shovel. The player can move the obstacle from now on.</summary>
 	public sealed class LogicShovelObstacleCommand : LogicCommand
 	{
-		private int m_layoutId;
-		private int m_gameObjectId;
+		private int i_layoutId;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_layoutId = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_layoutId);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_layoutId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicShovelObstacleCommand::execute (0x10090C424)
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -94,7 +94,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					int tileY = obstacle.GetTileY();
 
 					obstacle.SetPositionLayoutXY(tileX, tileY, level.GetCurrentStage(), i, false);
-					obstacle.SetPositionLayoutXY(m_layoutId == i ? tileX : -1, m_layoutId == i ? tileY : -1, level.GetCurrentStage(), i, true);
+					obstacle.SetPositionLayoutXY(i_layoutId == i ? tileX : -1, i_layoutId == i ? tileY : -1, level.GetCurrentStage(), i, true);
 				}
 			}
 

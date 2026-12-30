@@ -9,26 +9,26 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Turns a wall of the Clan Capital into a gate, or back into a wall.</summary>
 	public sealed class LogicToggleWallGateCommand : LogicCommand
 	{
-		private bool m_draft;
-		private int m_gameObjectId;
-		private int m_layoutId;
+		private bool b_draft;
+		private int i_gameObjectId;
+		private int i_layoutId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_draft = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
+			b_draft = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_draft);
-			encoder.WriteVInt(m_gameObjectId);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteBoolean(b_draft);
+			encoder.WriteVInt(i_gameObjectId);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override bool IsCapitalDistrictEditModeCommand()
 		{
-			return m_draft;
+			return b_draft;
 		}
 
 		public override int Execute(LogicLevel level)
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{
@@ -63,13 +63,13 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (building.IsGate(m_layoutId, m_draft))
+			if (building.IsGate(i_layoutId, b_draft))
 			{
-				building.SetGate(m_layoutId, m_draft, false);
+				building.SetGate(i_layoutId, b_draft, false);
 			}
-			else if (LogicToggleWallGateCommand.IsGateValid(building, m_layoutId, m_draft))
+			else if (LogicToggleWallGateCommand.IsGateValid(building, i_layoutId, b_draft))
 			{
-				building.SetGate(m_layoutId, m_draft, true);
+				building.SetGate(i_layoutId, b_draft, true);
 			}
 			else
 			{

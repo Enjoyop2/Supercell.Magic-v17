@@ -14,16 +14,16 @@ namespace Supercell.Magic.Logic.Command.Battle
 {
 	public sealed class LogicPlaceAlliancePortalCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
+		private int i_x;
+		private int i_y;
 		private LogicAlliancePortalData m_data;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_x = stream.ReadVInt();
-			m_y = stream.ReadVInt();
+			i_x = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 			m_data = (LogicAlliancePortalData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.ALLIANCE_PORTAL);
 		}
 
@@ -31,8 +31,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_x);
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_x);
+			encoder.WriteVInt(i_y);
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
 		}
 
@@ -68,14 +68,14 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			if (LogicDataTables.GetGlobals().AllowClanCastleDeployOnObstacles())
 			{
-				if (!tileMap.IsValidAttackPos(m_x >> 9, m_y >> 9))
+				if (!tileMap.IsValidAttackPos(i_x >> 9, i_y >> 9))
 				{
 					return -2;
 				}
 			}
 			else
 			{
-				LogicTile tile = tileMap.GetTile(m_x >> 9, m_y >> 9);
+				LogicTile tile = tileMap.GetTile(i_x >> 9, i_y >> 9);
 
 				if (tile == null)
 				{
@@ -88,7 +88,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				}
 			}
 
-			return LogicPlaceAlliancePortalCommand.PlaceAlliancePortal(level, m_data, m_x, m_y) ? 0 : -5;
+			return LogicPlaceAlliancePortalCommand.PlaceAlliancePortal(level, m_data, i_x, i_y) ? 0 : -5;
 		}
 
 		public static bool PlaceAlliancePortal(LogicLevel level, LogicAlliancePortalData data, int x, int y)
@@ -213,8 +213,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				Debugger.Error("Replay LogicPlaceAlliancePortalCommand load failed! Data is NULL!");
 			}
 
-			m_x = jsonRoot.GetJSONNumber("x").GetIntValue();
-			m_y = jsonRoot.GetJSONNumber("y").GetIntValue();
+			i_x = jsonRoot.GetJSONNumber("x").GetIntValue();
+			i_y = jsonRoot.GetJSONNumber("y").GetIntValue();
 		}
 
 		public override LogicJSONObject GetJSONForReplay()
@@ -228,8 +228,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				jsonObject.Put("d", new LogicJSONNumber(m_data.GetGlobalID()));
 			}
 
-			jsonObject.Put("x", new LogicJSONNumber(m_x));
-			jsonObject.Put("y", new LogicJSONNumber(m_y));
+			jsonObject.Put("x", new LogicJSONNumber(i_x));
+			jsonObject.Put("y", new LogicJSONNumber(i_y));
 
 			return jsonObject;
 		}

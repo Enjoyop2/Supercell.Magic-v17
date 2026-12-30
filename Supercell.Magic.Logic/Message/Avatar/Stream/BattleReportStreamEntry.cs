@@ -8,63 +8,63 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class BattleReportStreamEntry : AvatarStreamEntry
 	{
-		private string m_battleLogJSON;
-		private string m_replayJSON;
-		private bool m_revengeUsed;
-		private int m_value76;
-		private int m_majorVersion;
-		private int m_minorVersion;
-		private int m_contentVersion;
-		private string m_allianceName;
-		private int m_replayShardId;
+		private string s_battleLogJSON;
+		private string s_replayJSON;
+		private bool b_revengeUsed;
+		private int i_value76;
+		private int i_majorVersion;
+		private int i_minorVersion;
+		private int i_contentVersion;
+		private string s_allianceName;
+		private int i_replayShardId;
 		private LogicLong m_replayId;
-		private bool m_value124;
+		private bool b_value124;
 		private readonly AvatarStreamEntryType m_streamEntryType;
 
 		public BattleReportStreamEntry(AvatarStreamEntryType streamEntryType)
 		{
 			m_streamEntryType = streamEntryType;
-			m_allianceName = string.Empty;
-			m_replayShardId = -1;
+			s_allianceName = string.Empty;
+			i_replayShardId = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_battleLogJSON = stream.ReadString(900000);
-			m_revengeUsed = stream.ReadBoolean();
-			m_value76 = stream.ReadInt();
-			m_majorVersion = stream.ReadInt();
-			m_minorVersion = stream.ReadInt();
-			m_contentVersion = stream.ReadInt();
-			m_allianceName = stream.ReadStringReference(900000);
+			s_battleLogJSON = stream.ReadString(900000);
+			b_revengeUsed = stream.ReadBoolean();
+			i_value76 = stream.ReadInt();
+			i_majorVersion = stream.ReadInt();
+			i_minorVersion = stream.ReadInt();
+			i_contentVersion = stream.ReadInt();
+			s_allianceName = stream.ReadStringReference(900000);
 
 			if (stream.ReadBoolean())
 			{
-				m_replayShardId = stream.ReadInt();
+				i_replayShardId = stream.ReadInt();
 				m_replayId = stream.ReadLong();
 			}
 
-			m_value124 = stream.ReadBoolean();
+			b_value124 = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteString(m_battleLogJSON);
-			encoder.WriteBoolean(m_revengeUsed);
-			encoder.WriteInt(m_value76);
-			encoder.WriteInt(m_majorVersion);
-			encoder.WriteInt(m_minorVersion);
-			encoder.WriteInt(m_contentVersion);
-			encoder.WriteStringReference(m_allianceName);
+			encoder.WriteString(s_battleLogJSON);
+			encoder.WriteBoolean(b_revengeUsed);
+			encoder.WriteInt(i_value76);
+			encoder.WriteInt(i_majorVersion);
+			encoder.WriteInt(i_minorVersion);
+			encoder.WriteInt(i_contentVersion);
+			encoder.WriteStringReference(s_allianceName);
 
 			if (m_replayId != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteInt(m_replayShardId);
+				encoder.WriteInt(i_replayShardId);
 				encoder.WriteLong(m_replayId);
 			}
 			else
@@ -72,99 +72,99 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteBoolean(m_value124);
+			encoder.WriteBoolean(b_value124);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_battleLogJSON = null;
-			m_replayJSON = null;
-			m_revengeUsed = false;
-			m_value76 = 0;
-			m_majorVersion = 0;
-			m_minorVersion = 0;
-			m_contentVersion = 0;
-			m_allianceName = string.Empty;
-			m_replayShardId = -1;
+			s_battleLogJSON = null;
+			s_replayJSON = null;
+			b_revengeUsed = false;
+			i_value76 = 0;
+			i_majorVersion = 0;
+			i_minorVersion = 0;
+			i_contentVersion = 0;
+			s_allianceName = string.Empty;
+			i_replayShardId = -1;
 			m_replayId = null;
-			m_value124 = false;
+			b_value124 = false;
 		}
 
 		public string GetBattleLogJSON()
 		{
-			return m_battleLogJSON;
+			return s_battleLogJSON;
 		}
 
 		public void SetBattleLogJSON(string value)
 		{
-			m_battleLogJSON = value;
+			s_battleLogJSON = value;
 		}
 
 		public string GetReplayJSON()
 		{
-			return m_replayJSON;
+			return s_replayJSON;
 		}
 
 		public bool IsRevengeUsed()
 		{
-			return m_revengeUsed;
+			return b_revengeUsed;
 		}
 
 		public void SetRevengeUsed(bool value)
 		{
-			m_revengeUsed = value;
+			b_revengeUsed = value;
 		}
 
 		public int GetMajorVersion()
 		{
-			return m_majorVersion;
+			return i_majorVersion;
 		}
 
 		public void SetMajorVersion(int value)
 		{
-			m_majorVersion = value;
+			i_majorVersion = value;
 		}
 
 		public int GetMinorVersion()
 		{
-			return m_minorVersion;
+			return i_minorVersion;
 		}
 
 		public void SetMinorVersion(int value)
 		{
-			m_minorVersion = value;
+			i_minorVersion = value;
 		}
 
 		public int GetContentVersion()
 		{
-			return m_contentVersion;
+			return i_contentVersion;
 		}
 
 		public void SetContentVersion(int value)
 		{
-			m_contentVersion = value;
+			i_contentVersion = value;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetReplayShardId()
 		{
-			return m_replayShardId;
+			return i_replayShardId;
 		}
 
 		public void SetReplayShardId(int value)
 		{
-			m_replayShardId = value;
+			i_replayShardId = value;
 		}
 
 		public LogicLong GetReplayId()
@@ -189,8 +189,8 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			{
 				BattleReportStreamEntry battleReportEntry = (BattleReportStreamEntry)entry;
 
-				m_revengeUsed = battleReportEntry.m_revengeUsed;
-				m_replayShardId = battleReportEntry.m_replayId != null ? battleReportEntry.m_replayShardId : -1;
+				b_revengeUsed = battleReportEntry.b_revengeUsed;
+				i_replayShardId = battleReportEntry.m_replayId != null ? battleReportEntry.i_replayShardId : -1;
 				m_replayId = battleReportEntry.m_replayId?.Clone();
 			}
 		}
@@ -206,15 +206,15 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 			base.Load(baseObject);
 
-			m_battleLogJSON = jsonObject.GetJSONString("battle_log").GetStringValue();
-			m_majorVersion = jsonObject.GetJSONNumber("major_v").GetIntValue();
-			m_minorVersion = jsonObject.GetJSONNumber("build_v").GetIntValue();
-			m_contentVersion = jsonObject.GetJSONNumber("content_v").GetIntValue();
-			m_replayShardId = jsonObject.GetJSONNumber("replay_shard_id").GetIntValue();
-			m_revengeUsed = jsonObject.GetJSONBoolean("revenge_used").IsTrue();
-			m_allianceName = LogicJSONHelper.GetString(jsonObject, "alli_name", string.Empty, false);
-			m_value76 = LogicJSONHelper.GetInt(jsonObject, "value76", 0);
-			m_value124 = LogicJSONHelper.GetBool(jsonObject, "value124");
+			s_battleLogJSON = jsonObject.GetJSONString("battle_log").GetStringValue();
+			i_majorVersion = jsonObject.GetJSONNumber("major_v").GetIntValue();
+			i_minorVersion = jsonObject.GetJSONNumber("build_v").GetIntValue();
+			i_contentVersion = jsonObject.GetJSONNumber("content_v").GetIntValue();
+			i_replayShardId = jsonObject.GetJSONNumber("replay_shard_id").GetIntValue();
+			b_revengeUsed = jsonObject.GetJSONBoolean("revenge_used").IsTrue();
+			s_allianceName = LogicJSONHelper.GetString(jsonObject, "alli_name", string.Empty, false);
+			i_value76 = LogicJSONHelper.GetInt(jsonObject, "value76", 0);
+			b_value124 = LogicJSONHelper.GetBool(jsonObject, "value124");
 
 			LogicJSONNumber replayIdHigh = jsonObject.GetJSONNumber("replay_id_hi");
 
@@ -231,15 +231,15 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("battle_log", new LogicJSONString(m_battleLogJSON));
-			jsonObject.Put("major_v", new LogicJSONNumber(m_majorVersion));
-			jsonObject.Put("build_v", new LogicJSONNumber(m_minorVersion));
-			jsonObject.Put("content_v", new LogicJSONNumber(m_contentVersion));
-			jsonObject.Put("replay_shard_id", new LogicJSONNumber(m_replayShardId));
-			jsonObject.Put("revenge_used", new LogicJSONBoolean(m_revengeUsed));
-			jsonObject.Put("alli_name", new LogicJSONString(m_allianceName));
-			jsonObject.Put("value76", new LogicJSONNumber(m_value76));
-			jsonObject.Put("value124", new LogicJSONBoolean(m_value124));
+			jsonObject.Put("battle_log", new LogicJSONString(s_battleLogJSON));
+			jsonObject.Put("major_v", new LogicJSONNumber(i_majorVersion));
+			jsonObject.Put("build_v", new LogicJSONNumber(i_minorVersion));
+			jsonObject.Put("content_v", new LogicJSONNumber(i_contentVersion));
+			jsonObject.Put("replay_shard_id", new LogicJSONNumber(i_replayShardId));
+			jsonObject.Put("revenge_used", new LogicJSONBoolean(b_revengeUsed));
+			jsonObject.Put("alli_name", new LogicJSONString(s_allianceName));
+			jsonObject.Put("value76", new LogicJSONNumber(i_value76));
+			jsonObject.Put("value124", new LogicJSONBoolean(b_value124));
 
 			if (m_replayId != null)
 			{

@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicAllianceLevelSeenCommand : LogicCommand
 	{
-		private int m_allianceLevel;
+		private int i_allianceLevel;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_allianceLevel = stream.ReadVInt();
+			i_allianceLevel = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_allianceLevel);
+			encoder.WriteVInt(i_allianceLevel);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			level.SetLastSeenAllianceLevel(m_allianceLevel);
+			level.SetLastSeenAllianceLevel(i_allianceLevel);
 			return 0;
 		}
 	}

@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		private LogicLong m_allianceId;
 		private LogicLong m_warId;
-		private int m_value160;
+		private int i_value160;
 
 		public AskForAllianceWarDataMessage() : base(0)
 		{
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceId = m_stream.ReadLong();
 			m_warId = m_stream.ReadLong();
-			m_value160 = m_stream.ReadInt();
+			i_value160 = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_stream.WriteLong(m_allianceId);
 			m_stream.WriteLong(m_warId);
-			m_stream.WriteInt(m_value160);
+			m_stream.WriteInt(i_value160);
 		}
 
 		public override short GetMessageType() => MESSAGE_TYPE;
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 			m_allianceId = null;
 			m_warId = null;
-			m_value160 = 0;
+			i_value160 = 0;
 		}
 
 		public LogicLong GetAllianceId() => m_allianceId;
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetWarId(LogicLong value) => m_warId = value;
 
-		public int GetValue160() => m_value160;
+		public int GetValue160() => i_value160;
 
-		public void SetValue160(int value) => m_value160 = value;
+		public void SetValue160(int value) => i_value160 = value;
 	}
 }

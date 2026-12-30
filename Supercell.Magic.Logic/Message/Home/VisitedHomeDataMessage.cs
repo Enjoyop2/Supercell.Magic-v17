@@ -8,11 +8,11 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 25863;
 
-		private int m_secondsSinceLastSave;
-		private int m_currentTimestamp;
+		private int i_secondsSinceLastSave;
+		private int i_currentTimestamp;
 		private LogicClientHome m_logicClientHome;
 		private LogicClientAvatar m_ownerLogicClientAvatar;
-		private int m_visitType;
+		private int i_visitType;
 		private LogicClientAvatar m_visitorLogicClientAvatar;
 
 		public VisitedHomeDataMessage() : this(0)
@@ -22,15 +22,15 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public VisitedHomeDataMessage(short messageVersion) : base(messageVersion)
 		{
-			m_currentTimestamp = -1;
+			i_currentTimestamp = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
 
-			m_secondsSinceLastSave = m_stream.ReadInt();
-			m_currentTimestamp = m_stream.ReadInt();
+			i_secondsSinceLastSave = m_stream.ReadInt();
+			i_currentTimestamp = m_stream.ReadInt();
 
 			m_logicClientHome = new LogicClientHome();
 			m_logicClientHome.Decode(m_stream);
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Message.Home
 			m_ownerLogicClientAvatar = new LogicClientAvatar();
 			m_ownerLogicClientAvatar.Decode(m_stream);
 
-			m_visitType = m_stream.ReadInt();
+			i_visitType = m_stream.ReadInt();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -51,11 +51,11 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_secondsSinceLastSave);
-			m_stream.WriteInt(m_currentTimestamp);
+			m_stream.WriteInt(i_secondsSinceLastSave);
+			m_stream.WriteInt(i_currentTimestamp);
 			m_logicClientHome.Encode(m_stream);
 			m_ownerLogicClientAvatar.Encode(m_stream);
-			m_stream.WriteInt(m_visitType);
+			m_stream.WriteInt(i_visitType);
 
 			if (m_visitorLogicClientAvatar != null)
 			{
@@ -82,32 +82,32 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_secondsSinceLastSave = 0;
-			m_currentTimestamp = -1;
+			i_secondsSinceLastSave = 0;
+			i_currentTimestamp = -1;
 			m_logicClientHome = null;
 			m_ownerLogicClientAvatar = null;
-			m_visitType = 0;
+			i_visitType = 0;
 			m_visitorLogicClientAvatar = null;
 		}
 
 		public int GetSecondsSinceLastSave()
 		{
-			return m_secondsSinceLastSave;
+			return i_secondsSinceLastSave;
 		}
 
 		public void SetSecondsSinceLastSave(int value)
 		{
-			m_secondsSinceLastSave = value;
+			i_secondsSinceLastSave = value;
 		}
 
 		public int GetCurrentTimestamp()
 		{
-			return m_currentTimestamp;
+			return i_currentTimestamp;
 		}
 
 		public void SetCurrentTimestamp(int value)
 		{
-			m_currentTimestamp = value;
+			i_currentTimestamp = value;
 		}
 
 		public LogicClientHome RemoveLogicClientHome()
@@ -136,12 +136,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetVisitType()
 		{
-			return m_visitType;
+			return i_visitType;
 		}
 
 		public void SetVisitType(int value)
 		{
-			m_visitType = value;
+			i_visitType = value;
 		}
 
 		public LogicClientAvatar RemoveVisitorLogicClientAvatar()

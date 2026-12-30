@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicIntermediateStorageItem: a reward that waits until it expires.</summary>
 	public class LogicIntermediateStorageItem
 	{
-		private int m_expirationTimestamp;
+		private int i_expirationTimestamp;
 		private LogicDataSlot m_reward;
 
 		public LogicIntermediateStorageItem()
@@ -16,13 +16,13 @@ namespace Supercell.Magic.Logic.Manager
 
 		public LogicIntermediateStorageItem(int expirationTimestamp, LogicDataSlot reward)
 		{
-			m_expirationTimestamp = expirationTimestamp;
+			i_expirationTimestamp = expirationTimestamp;
 			m_reward = reward;
 		}
 
 		public int GetExpirationTimestamp()
 		{
-			return m_expirationTimestamp;
+			return i_expirationTimestamp;
 		}
 
 		public LogicDataSlot GetReward()
@@ -32,7 +32,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_expirationTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_expirationTimestamp", 0);
+			i_expirationTimestamp = LogicJSONHelper.GetInt(jsonObject, "m_expirationTimestamp", 0);
 
 			LogicJSONObject rewardObject = jsonObject.GetJSONObject("m_reward");
 
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_expirationTimestamp", new LogicJSONNumber(m_expirationTimestamp));
+			jsonObject.Put("m_expirationTimestamp", new LogicJSONNumber(i_expirationTimestamp));
 
 			if (m_reward != null)
 			{

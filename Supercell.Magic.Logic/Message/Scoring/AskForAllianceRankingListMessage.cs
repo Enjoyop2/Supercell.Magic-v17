@@ -8,8 +8,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		public const int MESSAGE_TYPE = 12865;
 
 		private LogicLong m_allianceId;
-		private bool m_localRankings;
-		private int m_villageType;
+		private bool b_localRankings;
+		private int i_villageType;
 
 		public AskForAllianceRankingListMessage() : this(0)
 		{
@@ -30,8 +30,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_allianceId = m_stream.ReadLong();
 			}
 
-			m_localRankings = m_stream.ReadBoolean();
-			m_villageType = m_stream.ReadInt();
+			b_localRankings = m_stream.ReadBoolean();
+			i_villageType = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -48,8 +48,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteBoolean(false);
 			}
 
-			m_stream.WriteBoolean(m_localRankings);
-			m_stream.WriteInt(m_villageType);
+			m_stream.WriteBoolean(b_localRankings);
+			m_stream.WriteInt(i_villageType);
 		}
 
 		public override short GetMessageType()
@@ -67,8 +67,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			base.Destruct();
 
 			m_allianceId = null;
-			m_localRankings = false;
-			m_villageType = 0;
+			b_localRankings = false;
+			i_villageType = 0;
 		}
 
 		public LogicLong RemoveAllianceId()
@@ -85,22 +85,22 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public bool GetLocalRankings()
 		{
-			return m_localRankings;
+			return b_localRankings;
 		}
 
 		public void SetLocalRankings(bool value)
 		{
-			m_localRankings = value;
+			b_localRankings = value;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		public void SetVillageType(int value)
 		{
-			m_villageType = value;
+			i_villageType = value;
 		}
 	}
 }

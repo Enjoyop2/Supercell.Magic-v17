@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Manager
 		private int m_minHoursToCollect = -1;
 		private int m_maxHoursToCollect = -1;
 		internal bool m_value64;
-		private int m_value68;
+		private int i_value68;
 
 		public LogicDailyLoginManager(LogicLevel level)
 		{
@@ -102,7 +102,7 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (m_value68 == 0 && m_activeEventId != -1 && m_startTime != -1)
+			if (i_value68 == 0 && m_activeEventId != -1 && m_startTime != -1)
 			{
 				if (m_lastCollectedRewardIndex + 1 >= m_dailyRewards.Size())
 				{
@@ -160,7 +160,7 @@ namespace Supercell.Magic.Logic.Manager
 			m_lastCollectedRewardIndex = -1;
 			m_minHoursToCollect = newEvent.GetMinHoursToCollect();
 			m_maxHoursToCollect = newEvent.GetMaxHoursToCollect();
-			m_value68 = 0;
+			i_value68 = 0;
 			m_value64 = true;
 
 			return true;
@@ -168,7 +168,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void RemoveOngoingEvent(int reason)
 		{
-			m_value68 = reason;
+			i_value68 = reason;
 			m_value64 = false;
 		}
 

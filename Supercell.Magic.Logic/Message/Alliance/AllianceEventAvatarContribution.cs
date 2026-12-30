@@ -5,13 +5,13 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class AllianceEventAvatarContribution
 	{
-		private string m_value24;
+		private string s_value24;
 		private LogicLong m_value8;
 		private long m_value16;
 
 		public void Decode(ByteStream stream)
 		{
-			m_value24 = stream.ReadString(2048);
+			s_value24 = stream.ReadString(2048);
 
 			if (stream.ReadBoolean())
 			{
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteString(m_value24);
+			encoder.WriteString(s_value24);
 
 			if (m_value8 != null)
 			{
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Destruct()
 		{
-			m_value24 = null;
+			s_value24 = null;
 			m_value8 = null;
 			m_value16 = 0;
 		}

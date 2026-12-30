@@ -5,10 +5,10 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicUpdatePurchaseCountCommand : LogicServerCommand
 	{
-		private int m_offerUid;
-		private int m_count;
+		private int i_offerUid;
+		private int i_count;
 
-		public int GetOfferUid() => m_offerUid;
+		public int GetOfferUid() => i_offerUid;
 
 		public override void Destruct()
 		{
@@ -18,15 +18,15 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_count = stream.ReadVInt();
-			m_offerUid = stream.ReadVInt();
+			i_count = stream.ReadVInt();
+			i_offerUid = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_count);
-			encoder.WriteVInt(m_offerUid);
+			encoder.WriteVInt(i_count);
+			encoder.WriteVInt(i_offerUid);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -2;
 			}
 
-			level.GetOfferManager().GetOffer(m_offerUid)?.Purchase(m_count);
+			level.GetOfferManager().GetOffer(i_offerUid)?.Purchase(i_count);
 			level.GetOfferManager().RefreshStatus();
 			return 0;
 		}
@@ -53,8 +53,8 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetDatas(int offerUid, int count)
 		{
-			m_offerUid = offerUid;
-			m_count = count;
+			i_offerUid = offerUid;
+			i_count = count;
 		}
 	}
 }

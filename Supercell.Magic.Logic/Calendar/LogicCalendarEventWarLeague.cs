@@ -9,10 +9,10 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		public const int EVENT_TYPE = 8;
 
-		private int m_signupDuration;
-		private int m_bracketSize;
-		private int m_warDuration;
-		private int m_warAttacks;
+		private int i_signupDuration;
+		private int i_bracketSize;
+		private int i_warDuration;
+		private int i_warAttacks;
 		private readonly LogicArrayList<int> m_warSizes = new LogicArrayList<int>();
 
 		public override int GetCalendarEventType() => EVENT_TYPE;
@@ -21,16 +21,16 @@ namespace Supercell.Magic.Logic.Calendar
 		public override void Load(LogicJSONObject json)
 		{
 			base.Load(json);
-			m_signupDuration = LogicJSONHelper.GetInt(json, "signupDuration");
-			m_bracketSize = LogicJSONHelper.GetInt(json, "bracketSize");
-			m_warDuration = LogicJSONHelper.GetInt(json, "warDuration");
-			m_warAttacks = LogicJSONHelper.GetInt(json, "warAttacks");
+			i_signupDuration = LogicJSONHelper.GetInt(json, "signupDuration");
+			i_bracketSize = LogicJSONHelper.GetInt(json, "bracketSize");
+			i_warDuration = LogicJSONHelper.GetInt(json, "warDuration");
+			i_warAttacks = LogicJSONHelper.GetInt(json, "warAttacks");
 			LogicJSONHelper.CopyIntArray(json.GetJSONArray("warSizes"), m_warSizes);
 			DoFieldAssert(m_warSizes.Size() > 0, "warSizes", "War sizes cannot be empty");
-			DoFieldAssert(m_bracketSize is >= 2 and <= 8, "bracketSize", "Bracket size must be between 2 + 8");
-			DoFieldAssert(m_bracketSize % 2 == 0, "bracketSize", "Bracket size cannot be odd");
-			DoFieldAssert(m_signupDuration >= 60, "signupDuration", "Signup Duration needs to be longer.");
-			DoFieldAssert(GetEndTime() - GetStartTime() >= m_signupDuration + m_bracketSize * (m_warDuration / 2),
+			DoFieldAssert(i_bracketSize is >= 2 and <= 8, "bracketSize", "Bracket size must be between 2 + 8");
+			DoFieldAssert(i_bracketSize % 2 == 0, "bracketSize", "Bracket size cannot be odd");
+			DoFieldAssert(i_signupDuration >= 60, "signupDuration", "Signup Duration needs to be longer.");
+			DoFieldAssert(GetEndTime() - GetStartTime() >= i_signupDuration + i_bracketSize * (i_warDuration / 2),
 							   "endTime", "End Time not long enough given Signup Duration + (BracketSize x War Duration)");
 
 			int win = LogicJSONHelper.GetInt(json, "warWinLootMultiplier", GetAllianceWarWinLootMultiplier());
@@ -57,11 +57,11 @@ namespace Supercell.Magic.Logic.Calendar
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject json = base.Save();
-			json.Put("signupDuration", new LogicJSONNumber(m_signupDuration));
-			json.Put("bracketSize", new LogicJSONNumber(m_bracketSize));
+			json.Put("signupDuration", new LogicJSONNumber(i_signupDuration));
+			json.Put("bracketSize", new LogicJSONNumber(i_bracketSize));
 			json.Put("warSizes", LogicJSONHelper.CreateJSONArray(m_warSizes));
-			json.Put("warDuration", new LogicJSONNumber(m_warDuration));
-			json.Put("warAttacks", new LogicJSONNumber(m_warAttacks));
+			json.Put("warDuration", new LogicJSONNumber(i_warDuration));
+			json.Put("warAttacks", new LogicJSONNumber(i_warAttacks));
 			json.Put("warWinLootMultiplier", new LogicJSONNumber(GetAllianceWarWinLootMultiplier()));
 			json.Put("warDrawLootMultiplier", new LogicJSONNumber(GetAllianceWarDrawLootMultiplier()));
 			json.Put("warLoseLootMultiplier", new LogicJSONNumber(GetAllianceWarLooseLootMultiplier()));
@@ -85,7 +85,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsSignupPossible(int timestamp)
 		{
-			return GetStartTime() <= timestamp && timestamp <= GetStartTime() + m_signupDuration;
+			return GetStartTime() <= timestamp && timestamp <= GetStartTime() + i_signupDuration;
 		}
 
 		public static LogicCalendarEventWarLeague GetFirstActiveWarLeagueEvent(LogicCalendar calendar)

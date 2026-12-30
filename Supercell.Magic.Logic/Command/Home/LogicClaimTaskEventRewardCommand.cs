@@ -10,27 +10,27 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A claimed task has one step more than its goal.</summary>
 	public class LogicClaimTaskEventRewardCommand : LogicCommand
 	{
-		private int m_eventId;
-		private bool m_alternative;
+		private int i_eventId;
+		private bool b_alternative;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_eventId = stream.ReadInt();
-			m_alternative = stream.ReadBoolean();
+			i_eventId = stream.ReadInt();
+			b_alternative = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_eventId);
-			encoder.WriteBoolean(m_alternative);
+			encoder.WriteInt(i_eventId);
+			encoder.WriteBoolean(b_alternative);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
-			LogicCalendarEventTask calendarEvent = level.GetCalendar().GetCalendarEventById(m_eventId) as LogicCalendarEventTask;
+			LogicCalendarEventTask calendarEvent = level.GetCalendar().GetCalendarEventById(i_eventId) as LogicCalendarEventTask;
 
 			if (calendarEvent == null)
 			{
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicBoosterData boosterData = (LogicBoosterData)calendarEvent.GetRewardBooster();
 
-			if (boosterData != null && !m_alternative &&
+			if (boosterData != null && !b_alternative &&
 				!EventRewardUtil.CanClaimBoosterReward(playerAvatar, boosterData, calendarEvent.GetRewardBoosterAmount()))
 			{
 				return -5;

@@ -10,11 +10,11 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private const int DISTRICT_SIZE_IN_TILES = 50;
 
-		private int m_unlockLevel;
-		private int m_layer;
-		private int m_wallCostMultiplier;
-		private bool m_assignHouseOwners;
-		private string m_json;
+		private int i_unlockLevel;
+		private int i_layer;
+		private int i_wallCostMultiplier;
+		private bool b_assignHouseOwners;
+		private string s_json;
 
 		private LogicVillageBackgroundData m_villageBackground;
 		private LogicVillageBackgroundData m_raidVillageBackground;
@@ -33,13 +33,13 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_unlockLevel = LogicMath.Max(GetIntegerValue("UnlockLevel", 0), 1) - 1;
-			m_layer = GetIntegerValue("Layer", 0);
-			m_json = GetValue("Json", 0);
-			m_wallCostMultiplier = GetIntegerValue("WallCostMultiplier", 0);
+			i_unlockLevel = LogicMath.Max(GetIntegerValue("UnlockLevel", 0), 1) - 1;
+			i_layer = GetIntegerValue("Layer", 0);
+			s_json = GetValue("Json", 0);
+			i_wallCostMultiplier = GetIntegerValue("WallCostMultiplier", 0);
 			m_villageBackground = LogicDataTables.GetVillageBackgroundByName(GetValue("VillageBackground", 0), this);
 			m_raidVillageBackground = LogicDataTables.GetVillageBackgroundByName(GetValue("RaidVillageBackground", 0), this);
-			m_assignHouseOwners = GetBooleanValue("AssignHouseOwners", 0);
+			b_assignHouseOwners = GetBooleanValue("AssignHouseOwners", 0);
 
 			int levelCount = GetArraySize("RequiredCapitalHallLevels");
 			m_requiredCapitalHallLevels = new LogicArrayList<int>(levelCount);
@@ -87,27 +87,27 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetUnlockLevel()
 		{
-			return m_unlockLevel;
+			return i_unlockLevel;
 		}
 
 		public int GetLayer()
 		{
-			return m_layer;
+			return i_layer;
 		}
 
 		public string GetJson()
 		{
-			return m_json;
+			return s_json;
 		}
 
 		public int GetWallCostMultiplier()
 		{
-			return m_wallCostMultiplier;
+			return i_wallCostMultiplier;
 		}
 
 		public bool IsAssignHouseOwners()
 		{
-			return m_assignHouseOwners;
+			return b_assignHouseOwners;
 		}
 
 		public LogicVillageBackgroundData GetVillageBackground()

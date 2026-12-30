@@ -9,11 +9,11 @@ namespace Supercell.Magic.Logic.Data
 		private LogicCombatItemData m_replacement;
 		private LogicResourceData m_resource;
 
-		private int m_minOriginalLevel;
-		private int m_duration;
-		private int m_resourceCost;
+		private int i_minOriginalLevel;
+		private int i_duration;
+		private int i_resourceCost;
 
-		private bool m_enabledByCalendar;
+		private bool b_enabledByCalendar;
 
 		public LogicSuperLicenceData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -26,11 +26,11 @@ namespace Supercell.Magic.Logic.Data
 
 			m_original = LogicDataTables.GetCombatItemByName(GetValue("Original", 0), this);
 			m_replacement = LogicDataTables.GetCombatItemByName(GetValue("Replacement", 0), this);
-			m_minOriginalLevel = GetIntegerValue("MinOriginalLevel", 0);
-			m_duration = 3600 * GetIntegerValue("DurationH", 0);
+			i_minOriginalLevel = GetIntegerValue("MinOriginalLevel", 0);
+			i_duration = 3600 * GetIntegerValue("DurationH", 0);
 			m_resource = LogicDataTables.GetResourceByName(GetValue("Resource", 0), this);
-			m_resourceCost = GetIntegerValue("ResourceCost", 0);
-			m_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
+			i_resourceCost = GetIntegerValue("ResourceCost", 0);
+			b_enabledByCalendar = GetBooleanValue("EnabledByCalendar", 0);
 		}
 
 		public LogicCombatItemData GetOriginal()
@@ -45,13 +45,13 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetMinOriginalLevel()
 		{
-			return m_minOriginalLevel;
+			return i_minOriginalLevel;
 		}
 
 		/// <summary>How long the licence lasts, in seconds.</summary>
 		public int GetDuration()
 		{
-			return m_duration;
+			return i_duration;
 		}
 
 		public LogicResourceData GetResource()
@@ -61,12 +61,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetResourceCost()
 		{
-			return m_resourceCost;
+			return i_resourceCost;
 		}
 
 		public override bool IsEnableByCalendar()
 		{
-			return m_enabledByCalendar;
+			return b_enabledByCalendar;
 		}
 
 		public bool IsEnabled(LogicCalendar calendar)

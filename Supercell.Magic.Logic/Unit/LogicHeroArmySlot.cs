@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Unit
 		private const int MAX_ITEMS = 8;
 
 		private LogicPetData m_petData;
-		private int m_heroMode;
+		private int i_heroMode;
 
 		private readonly LogicArrayList<LogicData> m_itemDatas = new LogicArrayList<LogicData>();
 
@@ -53,7 +53,7 @@ namespace Supercell.Magic.Logic.Unit
 
 		public override LogicArmySlot Clone()
 		{
-			return new LogicHeroArmySlot(GetHeroData(), m_petData, m_itemDatas, m_heroMode);
+			return new LogicHeroArmySlot(GetHeroData(), m_petData, m_itemDatas, i_heroMode);
 		}
 
 		public LogicHeroData GetHeroData()
@@ -73,7 +73,7 @@ namespace Supercell.Magic.Logic.Unit
 
 		public int GetHeroMode()
 		{
-			return m_heroMode;
+			return i_heroMode;
 		}
 
 		public bool TrySetHeroData(LogicHeroData heroData, LogicPetData petData, LogicArrayList<LogicData> itemDatas, int heroMode)
@@ -103,7 +103,7 @@ namespace Supercell.Magic.Logic.Unit
 			m_petData = petData;
 			m_itemDatas.Clear();
 			m_itemDatas.AddAll(itemDatas);
-			m_heroMode = heroMode;
+			i_heroMode = heroMode;
 
 			return true;
 		}
@@ -143,7 +143,7 @@ namespace Supercell.Magic.Logic.Unit
 				return false;
 			}
 
-			m_heroMode = heroMode;
+			i_heroMode = heroMode;
 			return true;
 		}
 
@@ -175,7 +175,7 @@ namespace Supercell.Magic.Logic.Unit
 				ByteStreamHelper.WriteDataReference(encoder, m_itemDatas[i]);
 			}
 
-			encoder.WriteVInt(m_heroMode);
+			encoder.WriteVInt(i_heroMode);
 			ByteStreamHelper.WriteDataReference(encoder, m_petData);
 		}
 
@@ -189,7 +189,7 @@ namespace Supercell.Magic.Logic.Unit
 				m_itemDatas.Add(ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER_ITEM));
 			}
 
-			m_heroMode = stream.ReadVInt();
+			i_heroMode = stream.ReadVInt();
 			m_petData = (LogicPetData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.PET);
 		}
 
@@ -199,7 +199,7 @@ namespace Supercell.Magic.Logic.Unit
 
 			m_petData = (LogicPetData)LogicJSONHelper.GetDataFromObject(jsonObject, "m_pPetData", LogicDataType.PET, null);
 			LogicJSONHelper.CopyDataArray(jsonObject.GetJSONArray("m_itemDatas"), m_itemDatas, LogicDataType.CHARACTER_ITEM);
-			m_heroMode = LogicJSONHelper.GetInt(jsonObject, "m_heroMode", 0);
+			i_heroMode = LogicJSONHelper.GetInt(jsonObject, "m_heroMode", 0);
 		}
 
 		public override LogicJSONObject Save()
@@ -216,7 +216,7 @@ namespace Supercell.Magic.Logic.Unit
 				jsonObject.Put("m_itemDatas", LogicJSONHelper.CreateJSONArray(m_itemDatas));
 			}
 
-			jsonObject.Put("m_heroMode", new LogicJSONNumber(m_heroMode));
+			jsonObject.Put("m_heroMode", new LogicJSONNumber(i_heroMode));
 			return jsonObject;
 		}
 	}

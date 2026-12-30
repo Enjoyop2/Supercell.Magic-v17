@@ -11,11 +11,11 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 23709;
 
-		private string m_replayHeaderJSONUncompressed;
+		private string s_replayHeaderJSONUncompressed;
 		private byte[] m_compressedReplayHeaderJSON;
-		private int m_initialStreamEndSubtick;
+		private int i_initialStreamEndSubtick;
 		private LogicArrayList<LogicCommand> m_initialCommands;
-		private int m_value180;
+		private int i_value180;
 		private CapitalLoadingContext m_capitalContext;
 		private LogicLong m_raidId;
 
@@ -33,9 +33,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Decode();
 
-			m_replayHeaderJSONUncompressed = m_stream.ReadString(900000);
+			s_replayHeaderJSONUncompressed = m_stream.ReadString(900000);
 			m_compressedReplayHeaderJSON = m_stream.ReadBytes(m_stream.ReadBytesLength(), 900000);
-			m_initialStreamEndSubtick = m_stream.ReadInt();
+			i_initialStreamEndSubtick = m_stream.ReadInt();
 
 			m_initialCommands = null;
 
@@ -61,7 +61,7 @@ namespace Supercell.Magic.Logic.Message.Home
 				}
 			}
 
-			m_value180 = m_stream.ReadInt();
+			i_value180 = m_stream.ReadInt();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -79,9 +79,9 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_replayHeaderJSONUncompressed);
+			m_stream.WriteString(s_replayHeaderJSONUncompressed);
 			m_stream.WriteBytes(m_compressedReplayHeaderJSON, GetCompressedReplayHeaderJSONLen());
-			m_stream.WriteInt(m_initialStreamEndSubtick);
+			m_stream.WriteInt(i_initialStreamEndSubtick);
 
 			if (m_initialCommands != null)
 			{
@@ -97,7 +97,7 @@ namespace Supercell.Magic.Logic.Message.Home
 				m_stream.WriteInt(0);
 			}
 
-			m_stream.WriteInt(m_value180);
+			m_stream.WriteInt(i_value180);
 
 			if (m_capitalContext != null)
 			{
@@ -134,25 +134,25 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_replayHeaderJSONUncompressed = null;
+			s_replayHeaderJSONUncompressed = null;
 			m_compressedReplayHeaderJSON = null;
-			m_initialStreamEndSubtick = 0;
+			i_initialStreamEndSubtick = 0;
 			m_initialCommands = null;
-			m_value180 = 0;
+			i_value180 = 0;
 			m_capitalContext = null;
 			m_raidId = null;
 		}
 
 		public string RemoveReplayHeaderJSONUncompressed()
 		{
-			string tmp = m_replayHeaderJSONUncompressed;
-			m_replayHeaderJSONUncompressed = null;
+			string tmp = s_replayHeaderJSONUncompressed;
+			s_replayHeaderJSONUncompressed = null;
 			return tmp;
 		}
 
 		public void SetReplayHeaderJSONUncompressed(string value)
 		{
-			m_replayHeaderJSONUncompressed = value;
+			s_replayHeaderJSONUncompressed = value;
 		}
 
 		public byte[] RemoveCompressedReplayHeaderJSON()
@@ -169,12 +169,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetInitialStreamEndSubtick()
 		{
-			return m_initialStreamEndSubtick;
+			return i_initialStreamEndSubtick;
 		}
 
 		public void SetInitialStreamEndSubtick(int value)
 		{
-			m_initialStreamEndSubtick = value;
+			i_initialStreamEndSubtick = value;
 		}
 
 		public LogicArrayList<LogicCommand> RemoveInitialCommands()
@@ -191,12 +191,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetValue180()
 		{
-			return m_value180;
+			return i_value180;
 		}
 
 		public void SetValue180(int value)
 		{
-			m_value180 = value;
+			i_value180 = value;
 		}
 
 		public CapitalLoadingContext RemoveCapitalContext()

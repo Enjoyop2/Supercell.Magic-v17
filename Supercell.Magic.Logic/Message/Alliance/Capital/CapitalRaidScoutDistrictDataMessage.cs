@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 23717;
 
-		private int m_value176;
+		private int i_value176;
 		private CapitalRaidAllianceEntry m_visitedAllianceEntry;
 		private CapitalLoadingContext m_visitedCapitalContext;
 		private LogicClientHome m_visitedClientHome;
@@ -21,9 +21,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 63;
 
-		public int GetValue176() => m_value176;
+		public int GetValue176() => i_value176;
 
-		public void SetValue176(int value) => m_value176 = value;
+		public void SetValue176(int value) => i_value176 = value;
 
 		public CapitalRaidAllianceEntry GetVisitedAllianceEntry() => m_visitedAllianceEntry;
 
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value176 = m_stream.ReadVInt();
+			i_value176 = m_stream.ReadVInt();
 			m_visitedAllianceEntry = m_stream.ReadBoolean() ? new CapitalRaidAllianceEntry() : null;
 			m_visitedAllianceEntry?.Decode(m_stream);
 			m_visitedCapitalContext = m_stream.ReadBoolean() ? new CapitalLoadingContext() : null;
@@ -58,7 +58,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value176);
+			m_stream.WriteVInt(i_value176);
 			m_stream.WriteBoolean(m_visitedAllianceEntry != null);
 			m_visitedAllianceEntry?.Encode(m_stream);
 			m_stream.WriteBoolean(m_visitedCapitalContext != null);

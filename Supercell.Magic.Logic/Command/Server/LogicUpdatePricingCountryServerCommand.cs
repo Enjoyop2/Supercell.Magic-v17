@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The country that sets the prices for the player.</summary>
 	public sealed class LogicUpdatePricingCountryServerCommand : LogicServerCommand
 	{
-		private string m_pricingCountry;
+		private string s_pricingCountry;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_pricingCountry = stream.ReadString(64);
+			s_pricingCountry = stream.ReadString(64);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteString(m_pricingCountry);
+			encoder.WriteString(s_pricingCountry);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -48,9 +48,9 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -3;
 			}
 
-			if (m_pricingCountry != null)
+			if (s_pricingCountry != null)
 			{
-				playerAvatar.SetPricingCountry(m_pricingCountry);
+				playerAvatar.SetPricingCountry(s_pricingCountry);
 			}
 
 			return 0;

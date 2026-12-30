@@ -12,21 +12,21 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private readonly LogicArrayList<LogicCharacterData> m_allowedCharacters;
 
-		private int m_rarity; // 0 common, 1 epic, 2 legendary
-		private bool m_claimable;
-		private int m_diamondValue;
-		private int m_upgradeLevelCount;
-		private int[] m_requiredBlacksmithLevel;
-		private int[] m_requiredCharacterLevel;
+		private int i_rarity; // 0 common, 1 epic, 2 legendary
+		private bool b_claimable;
+		private int i_diamondValue;
+		private int i_upgradeLevelCount;
+		private int[] ai_requiredBlacksmithLevel;
+		private int[] ai_requiredCharacterLevel;
 		private LogicArrayList<LogicArrayList<LogicResourceData>> m_upgradeResources;
 		private LogicArrayList<LogicArrayList<int>> m_upgradeCosts;
-		private int[] m_speed;
-		private int[] m_hitPoints;
-		private int[] m_attackRange;
-		private int[] m_attackSpeedPercentage;
-		private int[] m_dps;
-		private int[] m_healOnActivation;
-		private int[] m_strengthWeight;
+		private int[] ai_speed;
+		private int[] ai_hitPoints;
+		private int[] ai_attackRange;
+		private int[] ai_attackSpeedPercentage;
+		private int[] ai_dps;
+		private int[] ai_healOnActivation;
+		private int[] ai_strengthWeight;
 		private LogicData[] m_value408;
 
 		private LogicArrayList<LogicArrayList<LogicSpecialAbilityData>> m_mainAbilities;
@@ -56,20 +56,20 @@ namespace Supercell.Magic.Logic.Data
 			}
 
 			string rarity = GetValue("Rarity", 0);
-			m_rarity = string.Equals("LEGENDARY", rarity, StringComparison.OrdinalIgnoreCase) ? 2 :
+			i_rarity = string.Equals("LEGENDARY", rarity, StringComparison.OrdinalIgnoreCase) ? 2 :
 							string.Equals("EPIC", rarity, StringComparison.OrdinalIgnoreCase) ? 1 : 0;
-			m_claimable = GetBooleanValue("Claimable", 0);
-			m_diamondValue = GetIntegerValue("DiamondValue", 0);
-			m_upgradeLevelCount = m_row.GetBiggestArraySize();
-			m_requiredBlacksmithLevel = GetIntegerValues("RequiredBlacksmithLevel");
-			m_requiredCharacterLevel = GetIntegerValues("RequiredCharacterLevel");
-			m_speed = GetIntegerValues("Speed");
-			m_hitPoints = GetIntegerValues("HitPoints");
-			m_attackRange = GetIntegerValues("AttackRange");
-			m_attackSpeedPercentage = GetIntegerValues("AttackSpeedPercentage");
-			m_dps = GetIntegerValues("DPS");
-			m_healOnActivation = GetIntegerValues("HealOnActivation");
-			m_strengthWeight = GetIntegerValues("StrengthWeight");
+			b_claimable = GetBooleanValue("Claimable", 0);
+			i_diamondValue = GetIntegerValue("DiamondValue", 0);
+			i_upgradeLevelCount = m_row.GetBiggestArraySize();
+			ai_requiredBlacksmithLevel = GetIntegerValues("RequiredBlacksmithLevel");
+			ai_requiredCharacterLevel = GetIntegerValues("RequiredCharacterLevel");
+			ai_speed = GetIntegerValues("Speed");
+			ai_hitPoints = GetIntegerValues("HitPoints");
+			ai_attackRange = GetIntegerValues("AttackRange");
+			ai_attackSpeedPercentage = GetIntegerValues("AttackSpeedPercentage");
+			ai_dps = GetIntegerValues("DPS");
+			ai_healOnActivation = GetIntegerValues("HealOnActivation");
+			ai_strengthWeight = GetIntegerValues("StrengthWeight");
 
 			LoadAbilities("MainAbilities", "MainAbilityLevels", out m_mainAbilities, out m_mainAbilityLevels);
 			LoadAbilities("ExtraAbilities", "ExtraAbilityLevels", out m_extraAbilities, out m_extraAbilityLevels);
@@ -119,10 +119,10 @@ namespace Supercell.Magic.Logic.Data
 			if (m_row.GetColumnIndexByName("PreviewScenario") >= 0)
 			{
 				int count = GetArraySize("PreviewScenario");
-				m_value408 = new LogicData[m_upgradeLevelCount];
+				m_value408 = new LogicData[i_upgradeLevelCount];
 				LogicData preview = null;
 
-				for (int i = 0; i < m_upgradeLevelCount; i++)
+				for (int i = 0; i < i_upgradeLevelCount; i++)
 				{
 					if (i < count)
 					{
@@ -217,33 +217,33 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The player has to win the item first. Other items come with a level of the blacksmith.</summary>
 		public bool IsClaimable()
 		{
-			return m_claimable;
+			return b_claimable;
 		}
 
 		public int GetRarity()
 		{
-			return m_rarity;
+			return i_rarity;
 		}
 
 		public int GetDiamondValue()
 		{
-			return m_diamondValue;
+			return i_diamondValue;
 		}
 
 		public int GetUpgradeLevelCount()
 		{
-			return m_upgradeLevelCount;
+			return i_upgradeLevelCount;
 		}
 
 		public int GetRequiredBlacksmithLevel(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_requiredBlacksmithLevel);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredBlacksmithLevel);
 		}
 
 		/// <summary>-1 when the blacksmith cannot even make the first level.</summary>
 		public int GetMaxUpgradeLevelForBlacksmithLevel(int blacksmithLevel)
 		{
-			for (int i = 0; i < m_upgradeLevelCount; i++)
+			for (int i = 0; i < i_upgradeLevelCount; i++)
 			{
 				if (GetRequiredBlacksmithLevel(i) - 1 > blacksmithLevel)
 				{
@@ -251,12 +251,12 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-			return m_upgradeLevelCount - 1;
+			return i_upgradeLevelCount - 1;
 		}
 
 		public int GetRequiredCharacterLevel(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_requiredCharacterLevel);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_requiredCharacterLevel);
 		}
 
 		/// <summary>null when the item cannot be upgraded from this level.</summary>
@@ -273,37 +273,37 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetSpeed(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_speed);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_speed);
 		}
 
 		public int GetHitPoints(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_hitPoints);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_hitPoints);
 		}
 
 		public int GetAttackRange(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_attackRange);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackRange);
 		}
 
 		public int GetAttackSpeedPercentage(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_attackSpeedPercentage);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_attackSpeedPercentage);
 		}
 
 		public int GetDPS(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_dps);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_dps);
 		}
 
 		public int GetHealOnActivation(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_healOnActivation);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_healOnActivation);
 		}
 
 		public int GetStrengthWeight(int upgradeLevel)
 		{
-			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, m_strengthWeight);
+			return LogicCharacterItemData.GetLastFoundValueForIndex(upgradeLevel, ai_strengthWeight);
 		}
 
 		public LogicArrayList<LogicSpecialAbilityData> GetMainAbilities(int upgradeLevel)

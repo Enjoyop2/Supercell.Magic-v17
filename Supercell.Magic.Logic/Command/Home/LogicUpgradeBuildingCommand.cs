@@ -10,9 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeBuildingCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_costType;
-		private int m_mergeTargetId;
+		private int i_gameObjectId;
+		private int i_costType;
+		private int i_mergeTargetId;
 
 		public LogicUpgradeBuildingCommand()
 		{
@@ -21,26 +21,26 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicUpgradeBuildingCommand(int gameObjectId, int costType, int mergeTargetId = 0)
 		{
-			m_gameObjectId = gameObjectId;
-			m_costType = costType;
-			m_mergeTargetId = mergeTargetId;
+			i_gameObjectId = gameObjectId;
+			i_costType = costType;
+			i_mergeTargetId = mergeTargetId;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicUpgradeBuildingCommand::decode (0x100950110)
 			base.Decode(stream);
-			m_costType = stream.ReadVInt();
-			m_mergeTargetId = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_costType = stream.ReadVInt();
+			i_mergeTargetId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_costType);
-			encoder.WriteVInt(m_mergeTargetId);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_costType);
+			encoder.WriteVInt(i_mergeTargetId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicUpgradeBuildingCommand::execute
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -87,9 +87,9 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -77;
 				}
 
-				if (m_mergeTargetId != 0)
+				if (i_mergeTargetId != 0)
 				{
-					int result = LogicUpgradeBuildingCommand.IsBuildingMergeable(level.GetGameObjectManager().GetGameObjectByID(m_mergeTargetId), buildingData, level, nextUpgradeLevel);
+					int result = LogicUpgradeBuildingCommand.IsBuildingMergeable(level.GetGameObjectManager().GetGameObjectByID(i_mergeTargetId), buildingData, level, nextUpgradeLevel);
 
 					if (result < 0)
 					{
@@ -120,7 +120,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				LogicResourceData buildResourceData = null;
 				int cost;
 
-				if (m_costType == 2)
+				if (i_costType == 2)
 				{
 					boosterData = buildingData.GetStartUpgradeBooster();
 					cost = buildingData.GetStartUpgradeBoosterCost(nextUpgradeLevel);
@@ -132,7 +132,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 				else
 				{
-					buildResourceData = m_costType == 1 ? buildingData.GetAltBuildResource(nextUpgradeLevel) : buildingData.GetBuildResource(nextUpgradeLevel);
+					buildResourceData = i_costType == 1 ? buildingData.GetAltBuildResource(nextUpgradeLevel) : buildingData.GetBuildResource(nextUpgradeLevel);
 					cost = buildingData.GetBuildCost(nextUpgradeLevel, level);
 
 					if (buildResourceData == null || !playerAvatar.HasEnoughResources(buildResourceData, cost, true, this, false))
@@ -147,7 +147,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 
 				playerAvatar.CommodityCountChangeHelper(0, (LogicData)boosterData ?? buildResourceData, -cost);
-				building.SetMergeParameters(m_mergeTargetId, 0);
+				building.SetMergeParameters(i_mergeTargetId, 0);
 				building.StartUpgrading(true, false);
 
 				if (boosterData != null && boosterData.IsStartAndFinishUpgrade())
@@ -177,7 +177,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				LogicBoosterData boosterData = null;
 				int cost = 1;
 
-				if (m_costType == 2)
+				if (i_costType == 2)
 				{
 					boosterData = LogicGamePlayUtil.GetUpgradeBoosterData(data);
 
@@ -214,7 +214,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (gameObject.GetGameObjectType() == LogicGameObjectType.VILLAGE_OBJECT)
 			{
-				if (m_costType != 0)
+				if (i_costType != 0)
 				{
 					return -31;
 				}
@@ -397,12 +397,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 
 		public int GetCostType()
 		{
-			return m_costType;
+			return i_costType;
 		}
 	}
 }

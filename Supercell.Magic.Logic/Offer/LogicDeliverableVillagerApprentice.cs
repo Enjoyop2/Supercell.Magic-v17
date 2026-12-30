@@ -12,13 +12,13 @@ namespace Supercell.Magic.Logic.Offer
 	public class LogicDeliverableVillagerApprentice : LogicDeliverable
 	{
 		private LogicVillagerApprenticeData m_villagerApprenticeData;
-		private int m_villagerLevel;
+		private int i_villagerLevel;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_villagerLevel = stream.ReadVInt();
+			i_villagerLevel = stream.ReadVInt();
 			m_villagerApprenticeData = (LogicVillagerApprenticeData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.VILLAGER_APPRENTICE);
 		}
 
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_villagerLevel);
+			encoder.WriteVInt(i_villagerLevel);
 			ByteStreamHelper.WriteDataReference(encoder, m_villagerApprenticeData);
 		}
 
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			LogicJSONHelper.SetLogicData(jsonObject, "villagerApprentice", m_villagerApprenticeData);
-			jsonObject.Put("villagerLevel", new LogicJSONNumber(m_villagerLevel));
+			jsonObject.Put("villagerLevel", new LogicJSONNumber(i_villagerLevel));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -43,7 +43,7 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_villagerApprenticeData = (LogicVillagerApprenticeData)LogicJSONHelper.GetLogicData(jsonObject, "villagerApprentice");
-			m_villagerLevel = LogicMath.Clamp(LogicJSONHelper.GetInt(jsonObject, "villagerLevel", 0), 0, m_villagerApprenticeData.GetLevelCount() - 1);
+			i_villagerLevel = LogicMath.Clamp(LogicJSONHelper.GetInt(jsonObject, "villagerLevel", 0), 0, m_villagerApprenticeData.GetLevelCount() - 1);
 		}
 
 		public override int GetDeliverableType()
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Offer
 			LogicVillagerApprenticeManager apprenticeManager = level.GetVillagerApprenticeManager();
 			LogicVillagerApprentice apprentice = apprenticeManager.GetApprentice(m_villagerApprenticeData.GetApprenticeType());
 
-			apprentice.SetLevel(m_villagerLevel);
+			apprentice.SetLevel(i_villagerLevel);
 			apprentice.SetState(apprenticeManager.IsOnCooldown() ? LogicVillagerApprentice.STATE_COOLDOWN : LogicVillagerApprentice.STATE_READY);
 
 			return true;
@@ -85,7 +85,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetVillagerLevel()
 		{
-			return m_villagerLevel;
+			return i_villagerLevel;
 		}
 	}
 }

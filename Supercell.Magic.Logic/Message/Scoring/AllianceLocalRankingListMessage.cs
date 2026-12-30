@@ -7,7 +7,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 20670;
 
-		private int m_villageType;
+		private int i_villageType;
 		private LogicArrayList<AllianceRankingEntry> m_allianceRankingList;
 
 		public AllianceLocalRankingListMessage() : this(0)
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				}
 			}
 
-			m_villageType = m_stream.ReadInt();
+			i_villageType = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -59,7 +59,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteInt(-1);
 			}
 
-			m_stream.WriteInt(m_villageType);
+			m_stream.WriteInt(i_villageType);
 		}
 
 		public override short GetMessageType()
@@ -93,12 +93,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		public void SetVillageType(int value)
 		{
-			m_villageType = value;
+			i_villageType = value;
 		}
 	}
 }

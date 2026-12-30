@@ -4,12 +4,12 @@ namespace Supercell.Magic.Logic.Message.Account
 {
 	public abstract class BillingRequestMessage : PiranhaMessage
 	{
-		private string m_tid;
-		private string m_prodId;
-		private string m_currencyCode;
-		private string m_price;
-		private string m_creatorTag;
-		private int m_currentVillageType;
+		private string s_tid;
+		private string s_prodId;
+		private string s_currencyCode;
+		private string s_price;
+		private string s_creatorTag;
+		private int i_currentVillageType;
 
 		protected BillingRequestMessage() : this(0)
 		{
@@ -18,36 +18,36 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		protected BillingRequestMessage(short messageVersion) : base(messageVersion)
 		{
-			m_tid = string.Empty;
-			m_prodId = string.Empty;
-			m_currencyCode = string.Empty;
-			m_price = string.Empty;
-			m_creatorTag = string.Empty;
-			m_currentVillageType = -1;
+			s_tid = string.Empty;
+			s_prodId = string.Empty;
+			s_currencyCode = string.Empty;
+			s_price = string.Empty;
+			s_creatorTag = string.Empty;
+			i_currentVillageType = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
 
-			m_tid = m_stream.ReadString(900000) ?? string.Empty;
-			m_prodId = m_stream.ReadString(900000) ?? string.Empty;
-			m_currencyCode = m_stream.ReadString(900000) ?? string.Empty;
-			m_price = m_stream.ReadString(900000) ?? string.Empty;
-			m_creatorTag = m_stream.ReadString(900000) ?? string.Empty;
-			m_currentVillageType = m_stream.ReadVInt();
+			s_tid = m_stream.ReadString(900000) ?? string.Empty;
+			s_prodId = m_stream.ReadString(900000) ?? string.Empty;
+			s_currencyCode = m_stream.ReadString(900000) ?? string.Empty;
+			s_price = m_stream.ReadString(900000) ?? string.Empty;
+			s_creatorTag = m_stream.ReadString(900000) ?? string.Empty;
+			i_currentVillageType = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteString(m_tid);
-			m_stream.WriteString(m_prodId);
-			m_stream.WriteString(m_currencyCode);
-			m_stream.WriteString(m_price);
-			m_stream.WriteString(m_creatorTag);
-			m_stream.WriteVInt(m_currentVillageType);
+			m_stream.WriteString(s_tid);
+			m_stream.WriteString(s_prodId);
+			m_stream.WriteString(s_currencyCode);
+			m_stream.WriteString(s_price);
+			m_stream.WriteString(s_creatorTag);
+			m_stream.WriteVInt(i_currentVillageType);
 		}
 
 		public override int GetServiceNodeType()
@@ -59,72 +59,72 @@ namespace Supercell.Magic.Logic.Message.Account
 		{
 			base.Destruct();
 
-			m_tid = string.Empty;
-			m_prodId = string.Empty;
-			m_currencyCode = string.Empty;
-			m_price = string.Empty;
-			m_creatorTag = string.Empty;
-			m_currentVillageType = -1;
+			s_tid = string.Empty;
+			s_prodId = string.Empty;
+			s_currencyCode = string.Empty;
+			s_price = string.Empty;
+			s_creatorTag = string.Empty;
+			i_currentVillageType = -1;
 		}
 
 		public string GetTID()
 		{
-			return m_tid;
+			return s_tid;
 		}
 
 		public void SetTID(string value)
 		{
-			m_tid = value;
+			s_tid = value;
 		}
 
 		public string GetProdID()
 		{
-			return m_prodId;
+			return s_prodId;
 		}
 
 		public void SetProdID(string value)
 		{
-			m_prodId = value;
+			s_prodId = value;
 		}
 
 		public string GetCurrencyCode()
 		{
-			return m_currencyCode;
+			return s_currencyCode;
 		}
 
 		public void SetCurrencyCode(string value)
 		{
-			m_currencyCode = value;
+			s_currencyCode = value;
 		}
 
 		public string GetPrice()
 		{
-			return m_price;
+			return s_price;
 		}
 
 		public void SetPrice(string value)
 		{
-			m_price = value;
+			s_price = value;
 		}
 
 		public string GetCreatorTag()
 		{
-			return m_creatorTag;
+			return s_creatorTag;
 		}
 
 		public void SetCreatorTag(string value)
 		{
-			m_creatorTag = value;
+			s_creatorTag = value;
 		}
 
 		public int GetCurrentVillageType()
 		{
-			return m_currentVillageType;
+			return i_currentVillageType;
 		}
 
 		public void SetCurrentVillageType(int value)
 		{
-			m_currentVillageType = value;
+			i_currentVillageType = value;
 		}
 	}
 }

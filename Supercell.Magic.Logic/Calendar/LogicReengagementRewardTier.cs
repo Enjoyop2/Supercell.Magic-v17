@@ -7,12 +7,12 @@ namespace Supercell.Magic.Logic.Calendar
 	/// <summary>v17.360.13 LogicReengagementRewardTier: the reward for some points, one for each range of town hall levels.</summary>
 	public class LogicReengagementRewardTier
 	{
-		private int m_points;
+		private int i_points;
 		private readonly LogicArrayList<LogicReengagementRewardType> m_rewards = new LogicArrayList<LogicReengagementRewardType>();
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_points = LogicJSONHelper.GetInt(jsonObject, "points", 0);
+			i_points = LogicJSONHelper.GetInt(jsonObject, "points", 0);
 			m_rewards.Clear();
 
 			LogicJSONArray rewardArray = jsonObject.GetJSONArray("rewards");
@@ -29,7 +29,7 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("points", new LogicJSONNumber(m_points));
+			jsonObject.Put("points", new LogicJSONNumber(i_points));
 
 			if (m_rewards.Size() > 0)
 			{
@@ -66,7 +66,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetPoints()
 		{
-			return m_points;
+			return i_points;
 		}
 
 		public int GetRewardCount()

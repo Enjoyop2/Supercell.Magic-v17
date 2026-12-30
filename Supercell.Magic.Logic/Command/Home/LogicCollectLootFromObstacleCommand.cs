@@ -9,18 +9,18 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Takes a part of the loot of an obstacle.</summary>
 	public sealed class LogicCollectLootFromObstacleCommand : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
+			encoder.WriteInt(i_gameObjectId);
 
 			base.Encode(encoder);
 		}
@@ -38,7 +38,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -6;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.OBSTACLE)
 			{

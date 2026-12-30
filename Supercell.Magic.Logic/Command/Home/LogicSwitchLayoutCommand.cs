@@ -10,8 +10,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSwitchLayoutCommand : LogicCommand
 	{
-		private int m_layoutType;
-		private int m_layoutId;
+		private int i_layoutType;
+		private int i_layoutId;
 
 		public LogicSwitchLayoutCommand()
 		{
@@ -26,50 +26,50 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_layoutType = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
+			i_layoutType = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_layoutType);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteVInt(i_layoutType);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSwitchLayoutCommand::execute
-			if (m_layoutId < 0 || m_layoutId > 11 || m_layoutId == 6 || m_layoutId == 7)
+			if (i_layoutId < 0 || i_layoutId > 11 || i_layoutId == 6 || i_layoutId == 7)
 			{
 				return -10;
 			}
 
-			if (m_layoutType != 0 && m_layoutType != 1)
+			if (i_layoutType != 0 && i_layoutType != 1)
 			{
 				return -20;
 			}
 
 			int villageType = level.GetVillageType();
 
-			if (level.GetTownHallLevel(villageType) < level.GetRequiredTownHallLevelForLayout(m_layoutId, -1))
+			if (level.GetTownHallLevel(villageType) < level.GetRequiredTownHallLevelForLayout(i_layoutId, -1))
 			{
 				return -1;
 			}
 
-			if (level.IsLayoutLocked(m_layoutId))
+			if (level.IsLayoutLocked(i_layoutId))
 			{
 				return -11;
 			}
 
-			bool warLayout = m_layoutType == 1;
+			bool warLayout = i_layoutType == 1;
 
-			if (LogicLayoutComponent.IsWarLayout(m_layoutId) != warLayout)
+			if (LogicLayoutComponent.IsWarLayout(i_layoutId) != warLayout)
 			{
 				return warLayout ? -5 : -4;
 			}
 
-			if (!LogicGamePlayUtil.IsValidLayout(level, villageType, m_layoutId, !warLayout))
+			if (!LogicGamePlayUtil.IsValidLayout(level, villageType, i_layoutId, !warLayout))
 			{
 				return -3;
 			}
@@ -90,39 +90,39 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private void ApplyLayout(LogicLevel level, int villageType)
 		{
-			if (m_layoutType != 0)
+			if (i_layoutType != 0)
 			{
 				if (!level.IsWarBase())
 				{
 					level.SetWarBase(true);
 				}
 
-				level.SetActiveWarLayout(m_layoutId);
+				level.SetActiveWarLayout(i_layoutId);
 				return;
 			}
 
 			if ((villageType == 1 || level.GetValue1296() != null) && level.GetActiveLayout(villageType) == level.GetDefensiveLayout())
 			{
-				level.SetDefensiveLayout(m_layoutId);
+				level.SetDefensiveLayout(i_layoutId);
 			}
 
-			level.SetActiveLayout(m_layoutId, villageType);
+			level.SetActiveLayout(i_layoutId, villageType);
 
 			LogicArrayList<LogicComponent> layoutComponents = level.GetComponentManager().GetComponents(LogicComponentType.LAYOUT);
 
 			for (int i = 0; i < layoutComponents.Size(); i++)
 			{
 				LogicGameObject gameObject = layoutComponents[i].GetParent();
-				LogicVector2 position = gameObject.GetPositionLayout(m_layoutId, false);
+				LogicVector2 position = gameObject.GetPositionLayout(i_layoutId, false);
 
-				gameObject.SetPositionXY(position.m_x << 9, position.m_y << 9, gameObject.GetStageLayout(m_layoutId, false));
+				gameObject.SetPositionXY(position.m_x << 9, position.m_y << 9, gameObject.GetStageLayout(i_layoutId, false));
 			}
 
 			LogicArrayList<LogicComponent> seasonalDefenseComponents = level.GetComponentManager().GetComponents(LogicComponentType.SEASONAL_DEFENSE);
 
 			for (int i = 0; i < seasonalDefenseComponents.Size(); i++)
 			{
-				((LogicSeasonalDefenseComponent)seasonalDefenseComponents[i]).RefreshState(m_layoutId, false);
+				((LogicSeasonalDefenseComponent)seasonalDefenseComponents[i]).RefreshState(i_layoutId, false);
 			}
 		}
 	}

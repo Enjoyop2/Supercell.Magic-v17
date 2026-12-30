@@ -15,12 +15,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicCharacterData[] m_defenceTroopData;
 		private LogicArrayList<int> m_value88; // id, x, y and hitpoints of each unit that an earlier attack on the district left
 
-		private bool m_value104;
+		private bool b_value104;
 		internal int m_value108; // LogicDebugCommand::execute, 0x100969390
-		private int m_defenceTroopUpgradeLevel;
-		private int m_defenceTroopCooldownSecs;
-		private int m_defenceTroopCount;
-		private int m_maxDefenceTroopCount;
+		private int i_defenceTroopUpgradeLevel;
+		private int i_defenceTroopCooldownSecs;
+		private int i_defenceTroopCount;
+		private int i_maxDefenceTroopCount;
 
 		public LogicDefenceUnitProductionComponent(LogicGameObject gameObject) : base(gameObject)
 		{
@@ -83,7 +83,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			jsonObject.Put("unit_spawn_cnt", new LogicJSONNumber(m_defenceTroopCount));
+			jsonObject.Put("unit_spawn_cnt", new LogicJSONNumber(i_defenceTroopCount));
 
 			int respawnTime = m_spawnCooldownTimer?.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) ?? 0;
 
@@ -94,7 +94,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			LogicJSONArray unitArray = new LogicJSONArray();
 
-			if (m_value104)
+			if (b_value104)
 			{
 				for (int i = 0; i + 3 < m_value88.Size(); i += 4)
 				{
@@ -154,7 +154,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			m_defenceTroopCount = LogicJSONHelper.GetInt(jsonObject, "unit_spawn_cnt", m_defenceTroopCount);
+			i_defenceTroopCount = LogicJSONHelper.GetInt(jsonObject, "unit_spawn_cnt", i_defenceTroopCount);
 
 			LogicJSONNumber respawnTimerNumber = jsonObject.GetJSONNumber("unit_respawn_timer");
 
@@ -192,10 +192,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				m_value88.Add(data.GetGlobalID());
 				m_value88.Add(x);
 				m_value88.Add(y);
-				m_value88.Add(LogicJSONHelper.GetInt(unitObject, "hp", data.GetHitpoints(m_defenceTroopUpgradeLevel)));
+				m_value88.Add(LogicJSONHelper.GetInt(unitObject, "hp", data.GetHitpoints(i_defenceTroopUpgradeLevel)));
 			}
 
-			m_value104 = m_value88.Size() != 0;
+			b_value104 = m_value88.Size() != 0;
 		}
 
 		private LogicDataType GetUnitTable()
@@ -211,7 +211,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (m_value104)
+			if (b_value104)
 			{
 				if (m_value88.Size() == 0)
 				{
@@ -221,7 +221,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				for (int i = 0; i < m_value88.Size() / 4; i++)
 				{
 					LogicCharacterData data = (LogicCharacterData)LogicDataTables.GetDataById(m_value88[4 * i], GetUnitTable());
-					LogicCharacter character = AddDefenceUnit(data, m_value88[4 * i + 1], m_value88[4 * i + 2], m_defenceTroopUpgradeLevel, i);
+					LogicCharacter character = AddDefenceUnit(data, m_value88[4 * i + 1], m_value88[4 * i + 2], i_defenceTroopUpgradeLevel, i);
 
 					character?.GetHitpointComponent().SetHitpoints(m_value88[4 * i + 3]);
 				}
@@ -233,13 +233,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			if (m_value108 == 4 && m_defenceTroopData[0] == null)
 				return;
 
-			if (m_parent.IsAlive() && IsActive() && m_maxDefenceTroopCount > m_defenceTroopCount)
+			if (m_parent.IsAlive() && IsActive() && i_maxDefenceTroopCount > i_defenceTroopCount)
 			{
 				if (m_spawnCooldownTimer == null || m_spawnCooldownTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) <= 0)
 				{
 					SpawnDefenceUnit(m_parent.GetX(), m_parent.GetY() + (m_parent.GetHeightInTiles() << 8));
 
-					if (m_maxDefenceTroopCount > m_defenceTroopCount)
+					if (i_maxDefenceTroopCount > i_defenceTroopCount)
 					{
 						StartDefenceUnitRespawnTimer();
 					}
@@ -268,24 +268,24 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (m_spawnCooldownTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) <= 0)
 			{
-				m_spawnCooldownTimer.StartTimer(m_defenceTroopCooldownSecs, m_parent.GetLevel().GetLogicTime(), false, -1);
+				m_spawnCooldownTimer.StartTimer(i_defenceTroopCooldownSecs, m_parent.GetLevel().GetLogicTime(), false, -1);
 			}
 		}
 
 		public LogicCharacter SpawnDefenceUnit(int x, int y)
 		{
-			int idx = m_defenceTroopCount & 1;
+			int idx = i_defenceTroopCount & 1;
 
 			if (m_defenceTroopData[idx] == null)
 			{
 				idx = 0;
 			}
 
-			LogicCharacter character = AddDefenceUnit(m_defenceTroopData[idx], x, y, m_defenceTroopUpgradeLevel, m_defenceTroopCount);
+			LogicCharacter character = AddDefenceUnit(m_defenceTroopData[idx], x, y, i_defenceTroopUpgradeLevel, i_defenceTroopCount);
 
 			if (character != null)
 			{
-				m_defenceTroopCount += 1;
+				i_defenceTroopCount += 1;
 			}
 
 			return character;
@@ -366,9 +366,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			m_defenceTroopData[0] = data;
 			m_defenceTroopData[1] = secondaryData;
-			m_maxDefenceTroopCount = defenceTroopCount;
-			m_defenceTroopUpgradeLevel = defenceTroopLevel - 1;
-			m_defenceTroopCooldownSecs = cooldownSecs;
+			i_maxDefenceTroopCount = defenceTroopCount;
+			i_defenceTroopUpgradeLevel = defenceTroopLevel - 1;
+			i_defenceTroopCooldownSecs = cooldownSecs;
 		}
 
 		public void SetDefenceTroops(LogicCharacterData defenceTroopCharacter1, LogicCharacterData defenceTroopCharacter2, int defenceTroopCount, int defenceTroopLevel,

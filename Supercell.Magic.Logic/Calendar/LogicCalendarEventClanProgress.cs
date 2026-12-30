@@ -17,13 +17,13 @@ namespace Supercell.Magic.Logic.Calendar
 		private const int BOOSTER_SOURCE = 22;
 
 		private LogicData m_sourceResource;
-		private int m_contributionStartTime;
-		private int m_contributionEndTime;
+		private int i_contributionStartTime;
+		private int i_contributionEndTime;
 		private int m_boostStartTime = -1;
 		private int m_boostEndTime = -1;
-		private int m_boostPercentage;
-		private int m_minTownHallLevel;
-		private bool m_hasClanLocking;
+		private int i_boostPercentage;
+		private int i_minTownHallLevel;
+		private bool b_hasClanLocking;
 
 		private LogicEventRewardTrackConfig m_rewardTrack;
 
@@ -31,8 +31,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			base.Load(jsonObject);
 
-			m_boostPercentage = LogicJSONHelper.GetInt(jsonObject, "boostPercentage");
-			m_hasClanLocking = LogicJSONHelper.GetBool(jsonObject, "hasClanLocking");
+			i_boostPercentage = LogicJSONHelper.GetInt(jsonObject, "boostPercentage");
+			b_hasClanLocking = LogicJSONHelper.GetBool(jsonObject, "hasClanLocking");
 
 			LogicJSONObject rewardTrackObject = jsonObject.GetJSONObject("rewardTrack");
 
@@ -42,18 +42,18 @@ namespace Supercell.Magic.Logic.Calendar
 				m_rewardTrack.Load(rewardTrackObject);
 			}
 
-			DoFieldAssert(m_boostPercentage >= 0, "boostPercentage", "Boost percentage can't be negative.");
+			DoFieldAssert(i_boostPercentage >= 0, "boostPercentage", "Boost percentage can't be negative.");
 
 			m_sourceResource = LogicJSONHelper.GetLogicData(jsonObject, "sourceResource", null);
 			DoFieldAssert(m_sourceResource != null, "sourceResource", "Source resource must be set.");
 
-			m_contributionStartTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "contributionStartTime"), true);
-			DoFieldAssert(GetStartTime() <= m_contributionStartTime, "contributionStartTime", "Contribution start time must be after or same as event start time.");
-			DoFieldAssert(m_contributionStartTime < GetEndTime(), "contributionStartTime", "Contribution start time must be before event end time.");
+			i_contributionStartTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "contributionStartTime"), true);
+			DoFieldAssert(GetStartTime() <= i_contributionStartTime, "contributionStartTime", "Contribution start time must be after or same as event start time.");
+			DoFieldAssert(i_contributionStartTime < GetEndTime(), "contributionStartTime", "Contribution start time must be before event end time.");
 
-			m_contributionEndTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "contributionEndTime"), true);
-			DoFieldAssert(m_contributionStartTime < m_contributionEndTime, "contributionEndTime", "Contribution end time must be after contribution start time.");
-			DoFieldAssert(m_contributionEndTime <= GetEndTime(), "contributionEndTime", "Contribution end time must be before or same as event end time.");
+			i_contributionEndTime = LogicCalendarEvent.ConvertStringToTimestamp(LogicJSONHelper.GetString(jsonObject, "contributionEndTime"), true);
+			DoFieldAssert(i_contributionStartTime < i_contributionEndTime, "contributionEndTime", "Contribution end time must be after contribution start time.");
+			DoFieldAssert(i_contributionEndTime <= GetEndTime(), "contributionEndTime", "Contribution end time must be before or same as event end time.");
 
 			string boostStartTime = LogicJSONHelper.GetString(jsonObject, "boostStartTime", string.Empty, false);
 
@@ -73,16 +73,16 @@ namespace Supercell.Magic.Logic.Calendar
 				DoFieldAssert(m_boostEndTime <= GetEndTime(), "boostEndTime", "Boost end time must be before or same as event end time.");
 			}
 
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
-			DoFieldAssert(m_minTownHallLevel >= 0, "minTownHallLevel", "Minimum Town Hall level must be at least 1.");
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 1) - 1;
+			DoFieldAssert(i_minTownHallLevel >= 0, "minTownHallLevel", "Minimum Town Hall level must be at least 1.");
 		}
 
 		public override LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put("boostPercentage", new LogicJSONNumber(m_boostPercentage));
-			jsonObject.Put("hasClanLocking", new LogicJSONBoolean(m_hasClanLocking));
+			jsonObject.Put("boostPercentage", new LogicJSONNumber(i_boostPercentage));
+			jsonObject.Put("hasClanLocking", new LogicJSONBoolean(b_hasClanLocking));
 
 			if (m_rewardTrack != null)
 			{
@@ -90,8 +90,8 @@ namespace Supercell.Magic.Logic.Calendar
 			}
 
 			jsonObject.Put("sourceResource", new LogicJSONNumber(m_sourceResource.GetGlobalID()));
-			jsonObject.Put("contributionStartTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_contributionStartTime)));
-			jsonObject.Put("contributionEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_contributionEndTime)));
+			jsonObject.Put("contributionStartTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_contributionStartTime)));
+			jsonObject.Put("contributionEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(i_contributionEndTime)));
 
 			if (m_boostStartTime != -1)
 			{
@@ -103,7 +103,7 @@ namespace Supercell.Magic.Logic.Calendar
 				jsonObject.Put("boostEndTime", new LogicJSONString(LogicCalendarEvent.ConvertTimestampToString(m_boostEndTime)));
 			}
 
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel + 1));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel + 1));
 			return jsonObject;
 		}
 
@@ -156,12 +156,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsActiveForPlayer(int timestamp, int townHallLevel)
 		{
-			return m_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
+			return i_minTownHallLevel <= townHallLevel && GetStartTime() <= timestamp && GetEndTime() >= timestamp;
 		}
 
 		public bool IsShownForPlayer(int townHallLevel)
 		{
-			return m_minTownHallLevel <= townHallLevel;
+			return i_minTownHallLevel <= townHallLevel;
 		}
 
 		public override long GetMaximumProgress()
@@ -176,12 +176,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetContributionStartTime()
 		{
-			return m_contributionStartTime;
+			return i_contributionStartTime;
 		}
 
 		public int GetContributionEndTime()
 		{
-			return m_contributionEndTime;
+			return i_contributionEndTime;
 		}
 
 		public int GetBoostStartTime()
@@ -196,7 +196,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetBoostPercentage()
 		{
-			return m_boostPercentage;
+			return i_boostPercentage;
 		}
 
 		public LogicEventRewardTrackConfig GetRewardTrack()
@@ -206,7 +206,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool HasClanLocking()
 		{
-			return m_hasClanLocking;
+			return b_hasClanLocking;
 		}
 	}
 }

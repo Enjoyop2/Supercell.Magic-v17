@@ -16,7 +16,7 @@ namespace Supercell.Magic.Logic.Level
 		private readonly byte m_tileY;
 
 		private short m_roomIndex;
-		private int m_pathFinderCost;
+		private int i_pathFinderCost;
 
 		private LogicArrayList<LogicGameObject> m_gameObjects;
 
@@ -164,7 +164,7 @@ namespace Supercell.Magic.Logic.Level
 
 		public int GetPathFinderCost(int x, int y)
 		{
-			if (m_pathFinderCost <= 0)
+			if (i_pathFinderCost <= 0)
 			{
 				if (((uint)x | (uint)y) <= 1)
 				{
@@ -175,44 +175,44 @@ namespace Supercell.Magic.Logic.Level
 				return 0x7FFFFFFF;
 			}
 
-			return m_pathFinderCost;
+			return i_pathFinderCost;
 		}
 
 		public int GetPathFinderCostNoSafetyChecks(int x, int y)
 		{
-			if (m_pathFinderCost <= 0)
+			if (i_pathFinderCost <= 0)
 			{
 				if ((m_passableFlag & (1 << (x + 2 * y))) == 0)
 					return 0;
 				return 0x7FFFFFFF;
 			}
 
-			return m_pathFinderCost;
+			return i_pathFinderCost;
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public int GetPathFinderCost()
 		{
-			if (m_pathFinderCost <= 0)
+			if (i_pathFinderCost <= 0)
 			{
 				if (!IsFullyNotPassable())
 					return 0;
 				return 0x7FFFFFFF;
 			}
 
-			return m_pathFinderCost;
+			return i_pathFinderCost;
 		}
 
 		public void RefreshSubTiles()
 		{
 			m_passableFlag &= 0xF0;
-			m_pathFinderCost = 0;
+			i_pathFinderCost = 0;
 
 			for (int i = 0; i < m_gameObjects.Size(); i++)
 			{
 				LogicGameObject gameObject = m_gameObjects[i];
 
-				m_pathFinderCost = LogicMath.Max(m_pathFinderCost, gameObject.PathFinderCost());
+				i_pathFinderCost = LogicMath.Max(i_pathFinderCost, gameObject.PathFinderCost());
 
 				if (!gameObject.IsPassable(m_tileX - gameObject.GetTileX(), m_tileY - gameObject.GetTileY()))
 				{

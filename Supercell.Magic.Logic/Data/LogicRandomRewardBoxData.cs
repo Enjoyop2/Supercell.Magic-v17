@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Data
 	{
 		private LogicRandomRewardData[] m_rewards;
 		private LogicRandomRewardBoxData[] m_rewardBoxes;
-		private int[] m_weights;
-		private int m_boxRarity;
+		private int[] ai_weights;
+		private int i_boxRarity;
 
 		public LogicRandomRewardBoxData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -21,8 +21,8 @@ namespace Supercell.Magic.Logic.Data
 
 			m_rewards = new LogicRandomRewardData[GetArraySize("Reward")];
 			m_rewardBoxes = new LogicRandomRewardBoxData[GetArraySize("RewardBox")];
-			m_weights = new int[GetArraySize("Weight")];
-			m_boxRarity = GetIntegerValue("BoxRarity", 0);
+			ai_weights = new int[GetArraySize("Weight")];
+			i_boxRarity = GetIntegerValue("BoxRarity", 0);
 
 			for (int i = 0; i < m_rewards.Length; i++)
 			{
@@ -34,9 +34,9 @@ namespace Supercell.Magic.Logic.Data
 				m_rewardBoxes[i] = LogicDataTables.GetRandomRewardBoxByName(GetValue("RewardBox", i), null);
 			}
 
-			for (int i = 0; i < m_weights.Length; i++)
+			for (int i = 0; i < ai_weights.Length; i++)
 			{
-				m_weights[i] = GetIntegerValue("Weight", i);
+				ai_weights[i] = GetIntegerValue("Weight", i);
 			}
 		}
 
@@ -62,12 +62,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetWeight(int index)
 		{
-			return m_weights[index];
+			return ai_weights[index];
 		}
 
 		public int GetBoxRarity()
 		{
-			return m_boxRarity;
+			return i_boxRarity;
 		}
 	}
 }

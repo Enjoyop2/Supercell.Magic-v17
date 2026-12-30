@@ -7,10 +7,10 @@ namespace Supercell.Magic.Logic.Calendar
 {
 	public class LogicCalendarTargeting
 	{
-		private int m_minTownHallLevel;
-		private int m_maxTownHallLevel;
-		private int m_minGemsLevel;
-		private int m_maxGemsLevel;
+		private int i_minTownHallLevel;
+		private int i_maxTownHallLevel;
+		private int i_minGemsLevel;
+		private int i_maxGemsLevel;
 
 		public LogicCalendarTargeting(LogicJSONObject jsonObject)
 		{
@@ -21,20 +21,20 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			Debugger.DoAssert(jsonObject != null, "Unable to load targeting");
 
-			m_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
-			m_maxTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "maxTownHallLevel", 0x7FFFFFFF);
-			m_minGemsLevel = LogicJSONHelper.GetInt(jsonObject, "minGemsPurchased", 0);
-			m_maxGemsLevel = LogicJSONHelper.GetInt(jsonObject, "maxGemsPurchased", 0x7FFFFFFF);
+			i_minTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "minTownHallLevel", 0);
+			i_maxTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "maxTownHallLevel", 0x7FFFFFFF);
+			i_minGemsLevel = LogicJSONHelper.GetInt(jsonObject, "minGemsPurchased", 0);
+			i_maxGemsLevel = LogicJSONHelper.GetInt(jsonObject, "maxGemsPurchased", 0x7FFFFFFF);
 		}
 
 		public void Save(LogicJSONObject jsonObject)
 		{
 			Debugger.DoAssert(jsonObject != null, "Unable to save targeting");
 
-			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(m_minTownHallLevel));
-			jsonObject.Put("maxTownHallLevel", new LogicJSONNumber(m_maxTownHallLevel));
-			jsonObject.Put("minGemsPurchased", new LogicJSONNumber(m_minGemsLevel));
-			jsonObject.Put("maxGemsPurchased", new LogicJSONNumber(m_maxGemsLevel));
+			jsonObject.Put("minTownHallLevel", new LogicJSONNumber(i_minTownHallLevel));
+			jsonObject.Put("maxTownHallLevel", new LogicJSONNumber(i_maxTownHallLevel));
+			jsonObject.Put("minGemsPurchased", new LogicJSONNumber(i_minGemsLevel));
+			jsonObject.Put("maxGemsPurchased", new LogicJSONNumber(i_maxGemsLevel));
 		}
 
 		public bool Test(LogicAvatar avatar)
@@ -47,8 +47,8 @@ namespace Supercell.Magic.Logic.Calendar
 			int townHallLevel = avatar.GetTownHallLevel();
 			int purchasedDiamonds = ((LogicClientAvatar)avatar).GetCumulativePurchasedDiamonds();
 
-			return townHallLevel + 1 >= m_minTownHallLevel && townHallLevel < m_maxTownHallLevel &&
-				   purchasedDiamonds >= m_minGemsLevel && purchasedDiamonds <= m_maxGemsLevel;
+			return townHallLevel + 1 >= i_minTownHallLevel && townHallLevel < i_maxTownHallLevel &&
+				   purchasedDiamonds >= i_minGemsLevel && purchasedDiamonds <= i_maxGemsLevel;
 		}
 	}
 }

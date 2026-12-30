@@ -2,37 +2,37 @@ namespace Supercell.Magic.Logic.Time
 {
 	public class LogicTime
 	{
-		private int m_tick;
-		private int m_fullTick;
+		private int i_tick;
+		private int i_fullTick;
 
 		public void IncreaseTick()
 		{
-			++m_tick;
+			++i_tick;
 
-			if ((m_tick & 3) == 0)
+			if ((i_tick & 3) == 0)
 			{
-				++m_fullTick;
+				++i_fullTick;
 			}
 		}
 
 		public bool IsFullTick()
 		{
-			return ((m_tick + 1) & 3) == 0;
+			return ((i_tick + 1) & 3) == 0;
 		}
 
 		public int GetTick()
 		{
-			return m_tick;
+			return i_tick;
 		}
 
 		public int GetFullTick()
 		{
-			return m_fullTick;
+			return i_fullTick;
 		}
 
 		public int GetTotalMS()
 		{
-			return m_fullTick << 6;
+			return i_fullTick << 6;
 		}
 
 		/// <summary>One tick is 16 ms.</summary>

@@ -8,13 +8,13 @@ namespace Supercell.Magic.Logic.Calendar
 	public class LogicGameObjectResourceTypeDiscountConf : LogicDiscountConf
 	{
 		private LogicData m_resourceData;
-		private int m_discountPercentageTime;
-		private int m_discountPercentageCost;
+		private int i_discountPercentageTime;
+		private int i_discountPercentageCost;
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
-			m_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
+			i_discountPercentageTime = LogicJSONHelper.GetInt(jsonObject, "discountPercentageTime", 0);
+			i_discountPercentageCost = LogicJSONHelper.GetInt(jsonObject, "discountPercentageCost", 0);
 			m_resourceData = LogicJSONHelper.GetLogicData(jsonObject, "resource");
 		}
 
@@ -22,8 +22,8 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(m_discountPercentageTime));
-			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(m_discountPercentageCost));
+			jsonObject.Put("discountPercentageTime", new LogicJSONNumber(i_discountPercentageTime));
+			jsonObject.Put("discountPercentageCost", new LogicJSONNumber(i_discountPercentageCost));
 			LogicJSONHelper.SetLogicData(jsonObject, "resource", m_resourceData);
 
 			return jsonObject;
@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public override int GetDiscountPercentageTime()
 		{
-			return m_discountPercentageTime;
+			return i_discountPercentageTime;
 		}
 
 		public override int GetDiscountPercentageCost()
 		{
-			return m_discountPercentageCost;
+			return i_discountPercentageCost;
 		}
 	}
 }

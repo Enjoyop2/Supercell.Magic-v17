@@ -11,25 +11,25 @@ namespace Supercell.Magic.Logic.Offer
 	public class LogicDeliverableBooster : LogicDeliverable
 	{
 		private LogicBoosterData m_boosterData;
-		private int m_boosterAmount;
-		private int m_source;
+		private int i_boosterAmount;
+		private int i_source;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_source = stream.ReadVInt();
+			i_source = stream.ReadVInt();
 			m_boosterData = (LogicBoosterData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BOOSTER);
-			m_boosterAmount = stream.ReadVInt();
+			i_boosterAmount = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_source);
+			encoder.WriteVInt(i_source);
 			ByteStreamHelper.WriteDataReference(encoder, m_boosterData);
-			encoder.WriteVInt(m_boosterAmount);
+			encoder.WriteVInt(i_boosterAmount);
 		}
 
 		public override void WriteToJSON(LogicJSONObject jsonObject)
@@ -37,8 +37,8 @@ namespace Supercell.Magic.Logic.Offer
 			base.WriteToJSON(jsonObject);
 
 			LogicJSONHelper.SetLogicData(jsonObject, "magicItem", m_boosterData);
-			jsonObject.Put("magicItemAmount", new LogicJSONNumber(m_boosterAmount));
-			jsonObject.Put("source", new LogicJSONNumber(m_source));
+			jsonObject.Put("magicItemAmount", new LogicJSONNumber(i_boosterAmount));
+			jsonObject.Put("source", new LogicJSONNumber(i_source));
 		}
 
 		public override void ReadFromJSON(LogicJSONObject jsonObject)
@@ -46,8 +46,8 @@ namespace Supercell.Magic.Logic.Offer
 			base.ReadFromJSON(jsonObject);
 
 			m_boosterData = (LogicBoosterData)LogicJSONHelper.GetLogicData(jsonObject, "magicItem");
-			m_boosterAmount = LogicJSONHelper.GetInt(jsonObject, "magicItemAmount");
-			m_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
+			i_boosterAmount = LogicJSONHelper.GetInt(jsonObject, "magicItemAmount");
+			i_source = LogicJSONHelper.GetInt(jsonObject, "source", 0);
 		}
 
 		public override int GetDeliverableType()
@@ -59,12 +59,12 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			if (IsRevoke())
 			{
-				LogicRevokeHelper.RevokeBooster(level, m_boosterData, m_boosterAmount);
+				LogicRevokeHelper.RevokeBooster(level, m_boosterData, i_boosterAmount);
 				return true;
 			}
 
 			LogicAvatar playerAvatar = level.GetPlayerAvatar();
-			int count = playerAvatar.GetBoosterCount(m_boosterData) + m_boosterAmount;
+			int count = playerAvatar.GetBoosterCount(m_boosterData) + i_boosterAmount;
 
 			playerAvatar.SetBoosterCount(m_boosterData, count);
 			level.GetHomeOwnerAvatar().GetChangeListener().CommodityCountChanged(0, m_boosterData, count);
@@ -74,7 +74,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public override bool CanBeDeliver(LogicLevel level, bool checkLimits)
 		{
-			return !checkLimits || level.GetPlayerAvatar().GetBoosterCount(m_boosterData) + m_boosterAmount <= m_boosterData.GetMaxItems();
+			return !checkLimits || level.GetPlayerAvatar().GetBoosterCount(m_boosterData) + i_boosterAmount <= m_boosterData.GetMaxItems();
 		}
 
 		public override bool IsRevokable()
@@ -99,22 +99,22 @@ namespace Supercell.Magic.Logic.Offer
 
 		public int GetBoosterAmount()
 		{
-			return m_boosterAmount;
+			return i_boosterAmount;
 		}
 
 		public void SetBoosterAmount(int value)
 		{
-			m_boosterAmount = value;
+			i_boosterAmount = value;
 		}
 
 		public int GetSource()
 		{
-			return m_source;
+			return i_source;
 		}
 
 		public void SetSource(int value)
 		{
-			m_source = value;
+			i_source = value;
 		}
 	}
 }

@@ -10,12 +10,12 @@ namespace Supercell.Magic.Logic.Command.Server
 	public sealed class LogicBuyLegendShieldCommand : LogicServerCommand
 	{
 		private LogicShieldData m_shieldData;
-		private int m_shieldSeconds;
+		private int i_shieldSeconds;
 
 		public override void Decode(ByteStream stream)
 		{
 			m_shieldData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.SHIELD) as LogicShieldData;
-			m_shieldSeconds = stream.ReadInt();
+			i_shieldSeconds = stream.ReadInt();
 
 			base.Decode(stream);
 		}
@@ -23,7 +23,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			ByteStreamHelper.WriteDataReference(encoder, m_shieldData);
-			encoder.WriteInt(m_shieldSeconds);
+			encoder.WriteInt(i_shieldSeconds);
 
 			base.Encode(encoder);
 		}
@@ -77,8 +77,8 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			level.GetGameMode().SetPersonalBreakRemainingSeconds(0);
 			level.GetGameMode().SetVillageGuardRemainingSeconds(0);
-			level.GetGameMode().SetShieldRemainingSeconds(m_shieldSeconds);
-			level.GetHome().GetChangeListener().ShieldActivated(m_shieldSeconds, 0);
+			level.GetGameMode().SetShieldRemainingSeconds(i_shieldSeconds);
+			level.GetHome().GetChangeListener().ShieldActivated(i_shieldSeconds, 0);
 			level.GetGameListener().BuyLegendShieldFinished(m_shieldData, true);
 			return 0;
 		}

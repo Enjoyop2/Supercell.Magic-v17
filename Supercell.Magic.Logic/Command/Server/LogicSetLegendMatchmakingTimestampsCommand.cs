@@ -6,23 +6,23 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>When the matchmaking of the Legend League ends and starts again.</summary>
 	public sealed class LogicSetLegendMatchmakingTimestampsCommand : LogicServerCommand
 	{
-		private int m_secondsUntilEnd;
-		private int m_secondsUntilStart;
+		private int i_secondsUntilEnd;
+		private int i_secondsUntilStart;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_secondsUntilEnd = stream.ReadInt();
-			m_secondsUntilStart = stream.ReadInt();
+			i_secondsUntilEnd = stream.ReadInt();
+			i_secondsUntilStart = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_secondsUntilEnd);
-			encoder.WriteInt(m_secondsUntilStart);
+			encoder.WriteInt(i_secondsUntilEnd);
+			encoder.WriteInt(i_secondsUntilStart);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				return -3;
 			}
 
-			level.GetGameMode().SetLegendMatchmakingTimestamps(m_secondsUntilEnd, m_secondsUntilStart);
+			level.GetGameMode().SetLegendMatchmakingTimestamps(i_secondsUntilEnd, i_secondsUntilStart);
 			return 0;
 		}
 	}

@@ -39,7 +39,7 @@ namespace Supercell.Magic.Logic.Level
 		private readonly LogicArrayList<LogicGameObject> m_obstacles;
 
 		private LogicBuilding m_builderHall;
-		private int m_maxStage;
+		private int i_maxStage;
 		private LogicSimpleTileMap[] m_tileMaps;
 
 		public LogicLayoutMigrator(LogicLevel level)
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Level
 			m_traps = new LogicArrayList<LogicGameObject>();
 			m_decos = new LogicArrayList<LogicGameObject>();
 			m_obstacles = new LogicArrayList<LogicGameObject>();
-			m_maxStage = -1;
+			i_maxStage = -1;
 		}
 
 		public void MigrateLayouts(LogicAvatar avatar)
@@ -89,7 +89,7 @@ namespace Supercell.Magic.Logic.Level
 
 			PlaceObstacles();
 
-			if (m_maxStage > 0)
+			if (i_maxStage > 0)
 			{
 				LogicWorkerManager workerManager = m_level.GetWorkerManagerById(1);
 				LogicGameObject workerTarget = workerManager.GetWorkerTarget(m_builderHall);
@@ -111,10 +111,10 @@ namespace Supercell.Magic.Logic.Level
 			InitObjects(LogicGameObjectType.OBSTACLE, m_obstacles);
 			PlaceUnplacedObjects();
 
-			m_maxStage = LogicGamePlayUtil.GetMaxAllowedStageByBuilderHall(m_builderHall.GetUpgradeLevel());
-			m_tileMaps = new LogicSimpleTileMap[m_maxStage + 1];
+			i_maxStage = LogicGamePlayUtil.GetMaxAllowedStageByBuilderHall(m_builderHall.GetUpgradeLevel());
+			m_tileMaps = new LogicSimpleTileMap[i_maxStage + 1];
 
-			for (int i = 0; i <= m_maxStage; i++)
+			for (int i = 0; i <= i_maxStage; i++)
 			{
 				m_tileMaps[i] = new LogicSimpleTileMap(i, m_builderHall.GetUpgradeLevel(), LogicLevel.VILLAGE2_TILEMAP_SIZE_X, LogicLevel.VILLAGE2_TILEMAP_SIZE_Y, 3);
 			}
@@ -179,7 +179,7 @@ namespace Supercell.Magic.Logic.Level
 
 		private void InitStages()
 		{
-			for (int stage = m_level.GetMaxUnlockedStage(1) + 1; stage <= m_maxStage; stage++)
+			for (int stage = m_level.GetMaxUnlockedStage(1) + 1; stage <= i_maxStage; stage++)
 			{
 				m_level.SetMaxUnlockedStage(stage);
 
@@ -231,7 +231,7 @@ namespace Supercell.Magic.Logic.Level
 		/// <summary>Tries to keep the shape of a base with one stage: first centered as a whole, then centered on the Builder Hall.</summary>
 		private bool TryMovingVillage()
 		{
-			if (m_maxStage != 0)
+			if (i_maxStage != 0)
 			{
 				return false;
 			}
@@ -319,7 +319,7 @@ namespace Supercell.Magic.Logic.Level
 
 		private void ClearTileMaps()
 		{
-			for (int i = 0; i <= m_maxStage; i++)
+			for (int i = 0; i <= i_maxStage; i++)
 			{
 				m_tileMaps[i].Clear();
 			}
@@ -411,16 +411,16 @@ namespace Supercell.Magic.Logic.Level
 
 			if (gameObject.GetGameObjectType() == LogicGameObjectType.OBSTACLE)
 			{
-				stage = LogicMath.Clamp(((LogicObstacle)gameObject).GetObstacleData().GetRespawnStage(), 0, m_maxStage);
+				stage = LogicMath.Clamp(((LogicObstacle)gameObject).GetObstacleData().GetRespawnStage(), 0, i_maxStage);
 			}
 			else
 			{
-				while (stage <= m_maxStage && m_tileMaps[stage].ExceedsBuildingLimits(gameObject))
+				while (stage <= i_maxStage && m_tileMaps[stage].ExceedsBuildingLimits(gameObject))
 				{
 					stage += 1;
 				}
 
-				if (stage > m_maxStage)
+				if (stage > i_maxStage)
 				{
 					Debugger.Warning("Warning: " + gameObject.GetData().GetName() + " does not fit to any stage");
 					return false;

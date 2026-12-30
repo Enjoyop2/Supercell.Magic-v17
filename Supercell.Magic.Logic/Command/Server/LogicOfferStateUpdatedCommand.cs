@@ -7,11 +7,11 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicOfferStateUpdatedCommand : LogicServerCommand
 	{
-		private int m_offerState;
-		private int m_offerId;
+		private int i_offerState;
+		private int i_offerId;
 
-		public void SetOfferId(int value) => m_offerId = value;
-		public void SetOfferState(int value) => m_offerState = value;
+		public void SetOfferId(int value) => i_offerId = value;
+		public void SetOfferState(int value) => i_offerState = value;
 
 		public override void Destruct()
 		{
@@ -21,29 +21,29 @@ namespace Supercell.Magic.Logic.Command.Server
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_offerState = stream.ReadVInt();
-			m_offerId = stream.ReadVInt();
+			i_offerState = stream.ReadVInt();
+			i_offerId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_offerState);
-			encoder.WriteVInt(m_offerId);
+			encoder.WriteVInt(i_offerState);
+			encoder.WriteVInt(i_offerId);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicOffer offer = level.GetOfferManager().GetOffer(m_offerId);
+			LogicOffer offer = level.GetOfferManager().GetOffer(i_offerId);
 
 			if (offer != null)
 			{
-				offer.SetState(m_offerState);
+				offer.SetState(i_offerState);
 				offer.RefreshStatus();
 				return 0;
 			}
 
-			Debugger.Warning(string.Format("Offer not found when updating offer state for id: {0} to state: {1}", m_offerId, m_offerState));
+			Debugger.Warning(string.Format("Offer not found when updating offer state for id: {0} to state: {1}", i_offerId, i_offerState));
 			return -2;
 		}
 

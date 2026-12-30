@@ -8,11 +8,11 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicToggleAttackModeCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_layout;
+		private int i_gameObjectId;
+		private int i_layout;
 
-		private bool m_draftMode;
-		private bool m_updateListener;
+		private bool b_draftMode;
+		private bool b_updateListener;
 
 		public LogicToggleAttackModeCommand()
 		{
@@ -21,30 +21,30 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicToggleAttackModeCommand(int gameObjectId, int layout, bool draftMode, bool updateListener)
 		{
-			m_gameObjectId = gameObjectId;
-			m_layout = layout;
-			m_draftMode = draftMode;
-			m_updateListener = updateListener;
+			i_gameObjectId = gameObjectId;
+			i_layout = layout;
+			b_draftMode = draftMode;
+			b_updateListener = updateListener;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_layout = stream.ReadVInt();
-			m_updateListener = stream.ReadBoolean();
-			m_gameObjectId = stream.ReadVInt();
-			m_draftMode = stream.ReadBoolean();
+			i_layout = stream.ReadVInt();
+			b_updateListener = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadVInt();
+			b_draftMode = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_layout);
-			encoder.WriteBoolean(m_updateListener);
-			encoder.WriteVInt(m_gameObjectId);
-			encoder.WriteBoolean(m_draftMode);
+			encoder.WriteVInt(i_layout);
+			encoder.WriteBoolean(b_updateListener);
+			encoder.WriteVInt(i_gameObjectId);
+			encoder.WriteBoolean(b_draftMode);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -64,12 +64,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_layout < 0 || m_layout >= LogicLevel.LAYOUT_COUNT)
+			if (i_layout < 0 || i_layout >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -2;
 			}
 
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject != null)
 			{
@@ -86,9 +86,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 							if (combatComponent != null)
 							{
-								combatComponent.ToggleAttackMode(m_layout, m_draftMode);
+								combatComponent.ToggleAttackMode(i_layout, b_draftMode);
 
-								if (m_updateListener)
+								if (b_updateListener)
 								{
 								}
 
@@ -108,9 +108,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 					if (trap.HasAirMode())
 					{
-						trap.ToggleAirMode(m_layout, m_draftMode);
+						trap.ToggleAirMode(i_layout, b_draftMode);
 
-						if (m_updateListener)
+						if (b_updateListener)
 						{
 						}
 

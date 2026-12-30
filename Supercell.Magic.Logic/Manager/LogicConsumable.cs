@@ -17,18 +17,18 @@ namespace Supercell.Magic.Logic.Manager
 		private const int DEACTIVATION_CRITERIA_CC_REFILL = 16;
 
 		private LogicConsumableData m_data;
-		private bool m_isActive;
+		private bool b_isActive;
 		private LogicTimer m_timer;
-		private int m_maxBattles;
-		private int m_battleCount;
-		private int m_totalTimeSeconds;
-		private int m_deactivationCriteria;
-		private int m_totalInstantTrainingHouseSpace;
-		private int m_usedInstantTrainingHouseSpace;
-		private int m_totalFreeCCRefillHouseSpace;
-		private int m_usedFreeCCRefillHouseSpace;
-		private int m_maxInstantTraining;
-		private int m_usedInstantTraining;
+		private int i_maxBattles;
+		private int i_battleCount;
+		private int i_totalTimeSeconds;
+		private int i_deactivationCriteria;
+		private int i_totalInstantTrainingHouseSpace;
+		private int i_usedInstantTrainingHouseSpace;
+		private int i_totalFreeCCRefillHouseSpace;
+		private int i_usedFreeCCRefillHouseSpace;
+		private int i_maxInstantTraining;
+		private int i_usedInstantTraining;
 
 		public LogicConsumable()
 		{
@@ -45,14 +45,14 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			if (m_data.GetBattleUsages() >= 1)
 			{
-				m_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_BATTLES;
-				m_maxBattles += m_data.GetBattleUsages();
+				i_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_BATTLES;
+				i_maxBattles += m_data.GetBattleUsages();
 			}
 
 			if (m_data.GetDurationSeconds() >= 1)
 			{
-				m_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_TIME;
-				m_totalTimeSeconds += m_data.GetDurationSeconds();
+				i_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_TIME;
+				i_totalTimeSeconds += m_data.GetDurationSeconds();
 
 				if (m_timer != null)
 				{
@@ -63,24 +63,24 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (m_data.IsInstantTraining() && m_data.GetInstantUsages() >= 1)
 			{
-				m_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_INSTANT_TRAINING;
-				m_maxInstantTraining += m_data.GetInstantUsages();
+				i_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_INSTANT_TRAINING;
+				i_maxInstantTraining += m_data.GetInstantUsages();
 			}
 
 			if (m_data.IsRefillClanCastle() && m_data.GetInstantUsages() >= 1)
 			{
-				m_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_CC_REFILL;
-				m_totalFreeCCRefillHouseSpace += m_data.GetInstantUsages();
+				i_deactivationCriteria |= LogicConsumable.DEACTIVATION_CRITERIA_CC_REFILL;
+				i_totalFreeCCRefillHouseSpace += m_data.GetInstantUsages();
 			}
 		}
 
 		public void Load(LogicJSONObject jsonObject, LogicLevel level)
 		{
 			m_data = (LogicConsumableData)LogicDataTables.GetDataById(LogicJSONHelper.GetInt(jsonObject, "m_pData", 0), LogicDataType.CONSUMABLE);
-			m_totalTimeSeconds = LogicJSONHelper.GetInt(jsonObject, "m_totalTimeSeconds", 0);
-			m_isActive = LogicJSONHelper.GetBool(jsonObject, "m_isActive");
+			i_totalTimeSeconds = LogicJSONHelper.GetInt(jsonObject, "m_totalTimeSeconds", 0);
+			b_isActive = LogicJSONHelper.GetBool(jsonObject, "m_isActive");
 
-			int remainingSeconds = LogicMath.Min(LogicJSONHelper.GetInt(jsonObject, "JSON_KEY_M_TIMER_3", 0), m_totalTimeSeconds);
+			int remainingSeconds = LogicMath.Min(LogicJSONHelper.GetInt(jsonObject, "JSON_KEY_M_TIMER_3", 0), i_totalTimeSeconds);
 
 			if (remainingSeconds > 0)
 			{
@@ -88,15 +88,15 @@ namespace Supercell.Magic.Logic.Manager
 				m_timer.StartTimer(remainingSeconds, level.GetLogicTime(), false, -1);
 			}
 
-			m_maxBattles = LogicJSONHelper.GetInt(jsonObject, "m_maxBattles", 0);
-			m_battleCount = LogicJSONHelper.GetInt(jsonObject, "m_battleCount", 0);
-			m_deactivationCriteria = LogicJSONHelper.GetInt(jsonObject, "m_deactivationCriteria", 0);
-			m_totalInstantTrainingHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_totalInstantTrainingHouseSpace", 0);
-			m_usedInstantTrainingHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_usedInstantTrainingHouseSpace", 0);
-			m_totalFreeCCRefillHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_totalFreeCCRefillHouseSpace", 0);
-			m_usedFreeCCRefillHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_usedFreeCCRefillHouseSpace", 0);
-			m_maxInstantTraining = LogicJSONHelper.GetInt(jsonObject, "m_maxInstantTraining", 0);
-			m_usedInstantTraining = LogicJSONHelper.GetInt(jsonObject, "m_usedInstantTraining", 0);
+			i_maxBattles = LogicJSONHelper.GetInt(jsonObject, "m_maxBattles", 0);
+			i_battleCount = LogicJSONHelper.GetInt(jsonObject, "m_battleCount", 0);
+			i_deactivationCriteria = LogicJSONHelper.GetInt(jsonObject, "m_deactivationCriteria", 0);
+			i_totalInstantTrainingHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_totalInstantTrainingHouseSpace", 0);
+			i_usedInstantTrainingHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_usedInstantTrainingHouseSpace", 0);
+			i_totalFreeCCRefillHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_totalFreeCCRefillHouseSpace", 0);
+			i_usedFreeCCRefillHouseSpace = LogicJSONHelper.GetInt(jsonObject, "m_usedFreeCCRefillHouseSpace", 0);
+			i_maxInstantTraining = LogicJSONHelper.GetInt(jsonObject, "m_maxInstantTraining", 0);
+			i_usedInstantTraining = LogicJSONHelper.GetInt(jsonObject, "m_usedInstantTraining", 0);
 		}
 
 		public LogicJSONObject Save(LogicLevel level)
@@ -108,36 +108,36 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("m_pData", new LogicJSONNumber(m_data.GetGlobalID()));
 			}
 
-			jsonObject.Put("m_isActive", new LogicJSONBoolean(m_isActive));
+			jsonObject.Put("m_isActive", new LogicJSONBoolean(b_isActive));
 
 			if (m_timer != null)
 			{
 				jsonObject.Put("JSON_KEY_M_TIMER_3", new LogicJSONNumber(m_timer.GetRemainingSeconds(level.GetLogicTime())));
 			}
 
-			jsonObject.Put("m_maxBattles", new LogicJSONNumber(m_maxBattles));
-			jsonObject.Put("m_battleCount", new LogicJSONNumber(m_battleCount));
-			jsonObject.Put("m_totalTimeSeconds", new LogicJSONNumber(m_totalTimeSeconds));
-			jsonObject.Put("m_deactivationCriteria", new LogicJSONNumber(m_deactivationCriteria));
-			jsonObject.Put("m_totalInstantTrainingHouseSpace", new LogicJSONNumber(m_totalInstantTrainingHouseSpace));
-			jsonObject.Put("m_usedInstantTrainingHouseSpace", new LogicJSONNumber(m_usedInstantTrainingHouseSpace));
-			jsonObject.Put("m_totalFreeCCRefillHouseSpace", new LogicJSONNumber(m_totalFreeCCRefillHouseSpace));
-			jsonObject.Put("m_usedFreeCCRefillHouseSpace", new LogicJSONNumber(m_usedFreeCCRefillHouseSpace));
-			jsonObject.Put("m_maxInstantTraining", new LogicJSONNumber(m_maxInstantTraining));
-			jsonObject.Put("m_usedInstantTraining", new LogicJSONNumber(m_usedInstantTraining));
+			jsonObject.Put("m_maxBattles", new LogicJSONNumber(i_maxBattles));
+			jsonObject.Put("m_battleCount", new LogicJSONNumber(i_battleCount));
+			jsonObject.Put("m_totalTimeSeconds", new LogicJSONNumber(i_totalTimeSeconds));
+			jsonObject.Put("m_deactivationCriteria", new LogicJSONNumber(i_deactivationCriteria));
+			jsonObject.Put("m_totalInstantTrainingHouseSpace", new LogicJSONNumber(i_totalInstantTrainingHouseSpace));
+			jsonObject.Put("m_usedInstantTrainingHouseSpace", new LogicJSONNumber(i_usedInstantTrainingHouseSpace));
+			jsonObject.Put("m_totalFreeCCRefillHouseSpace", new LogicJSONNumber(i_totalFreeCCRefillHouseSpace));
+			jsonObject.Put("m_usedFreeCCRefillHouseSpace", new LogicJSONNumber(i_usedFreeCCRefillHouseSpace));
+			jsonObject.Put("m_maxInstantTraining", new LogicJSONNumber(i_maxInstantTraining));
+			jsonObject.Put("m_usedInstantTraining", new LogicJSONNumber(i_usedInstantTraining));
 
 			return jsonObject;
 		}
 
 		public bool IsActive()
 		{
-			return m_isActive;
+			return b_isActive;
 		}
 
 		/// <summary>Starts a new consumable, and stops one that reached any of its limits.</summary>
 		public void Tick(LogicLevel level)
 		{
-			if (!m_isActive)
+			if (!b_isActive)
 			{
 				Activate(level);
 			}
@@ -146,22 +146,22 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (HasDeactivationCriteria(LogicConsumable.DEACTIVATION_CRITERIA_TIME))
 			{
-				deactivate = m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) == 0 : m_totalTimeSeconds > 0;
+				deactivate = m_timer != null ? m_timer.GetRemainingSeconds(level.GetLogicTime()) == 0 : i_totalTimeSeconds > 0;
 			}
 
 			if (HasDeactivationCriteria(LogicConsumable.DEACTIVATION_CRITERIA_BATTLES))
 			{
-				deactivate |= m_battleCount >= m_maxBattles;
+				deactivate |= i_battleCount >= i_maxBattles;
 			}
 
 			if (HasDeactivationCriteria(LogicConsumable.DEACTIVATION_CRITERIA_INSTANT_TRAINING))
 			{
-				deactivate |= m_usedInstantTraining >= m_maxInstantTraining;
+				deactivate |= i_usedInstantTraining >= i_maxInstantTraining;
 			}
 
 			if (HasDeactivationCriteria(LogicConsumable.DEACTIVATION_CRITERIA_CC_REFILL))
 			{
-				deactivate |= m_usedFreeCCRefillHouseSpace >= m_totalFreeCCRefillHouseSpace;
+				deactivate |= i_usedFreeCCRefillHouseSpace >= i_totalFreeCCRefillHouseSpace;
 			}
 
 			if (deactivate)
@@ -186,7 +186,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetBattlesRemaining()
 		{
-			return m_maxBattles - m_battleCount;
+			return i_maxBattles - i_battleCount;
 		}
 
 		public int GetTimeRemaining(LogicLevel level)
@@ -201,44 +201,44 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetCCRefillRemaining()
 		{
-			return m_totalFreeCCRefillHouseSpace - m_usedFreeCCRefillHouseSpace;
+			return i_totalFreeCCRefillHouseSpace - i_usedFreeCCRefillHouseSpace;
 		}
 
 		public void IncreaseBattleCount()
 		{
-			m_battleCount += 1;
+			i_battleCount += 1;
 		}
 
 		public void IncreaseHouseSpaceTrained(int count)
 		{
-			m_usedInstantTrainingHouseSpace += count;
+			i_usedInstantTrainingHouseSpace += count;
 		}
 
 		public void IncreaseMaxHouseSpace(int count)
 		{
-			m_totalInstantTrainingHouseSpace += count;
+			i_totalInstantTrainingHouseSpace += count;
 		}
 
 		public void IncreaseUsedInstantTraining(int count)
 		{
-			m_usedInstantTraining += count;
+			i_usedInstantTraining += count;
 		}
 
 		public void IncreaseCCRefilled(int count)
 		{
-			m_usedFreeCCRefillHouseSpace += count;
+			i_usedFreeCCRefillHouseSpace += count;
 		}
 
 		public void Deactivate(LogicLevel level)
 		{
-			m_isActive = false;
+			b_isActive = false;
 			SetActivationData(level, false);
 		}
 
 		/// <summary>The avatar does not save what the consumables raise to the highest level, so a loaded home sets it again.</summary>
 		public void UpdateActivationData(LogicLevel level)
 		{
-			if (m_isActive)
+			if (b_isActive)
 			{
 				SetActivationData(level, true);
 			}
@@ -262,12 +262,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		private void Activate(LogicLevel level)
 		{
-			m_isActive = true;
+			b_isActive = true;
 
-			if (m_totalTimeSeconds > 0)
+			if (i_totalTimeSeconds > 0)
 			{
 				m_timer = new LogicTimer();
-				m_timer.StartTimer(m_totalTimeSeconds, level.GetLogicTime(), false, -1);
+				m_timer.StartTimer(i_totalTimeSeconds, level.GetLogicTime(), false, -1);
 			}
 
 			SetActivationData(level, true);
@@ -275,7 +275,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		private bool HasDeactivationCriteria(int criteria)
 		{
-			return (m_deactivationCriteria & criteria) != 0;
+			return (i_deactivationCriteria & criteria) != 0;
 		}
 	}
 }

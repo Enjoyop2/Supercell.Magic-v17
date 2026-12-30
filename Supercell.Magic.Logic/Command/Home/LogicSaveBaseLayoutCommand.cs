@@ -13,22 +13,22 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSaveBaseLayoutCommand : LogicCommand
 	{
-		private int m_layoutId;
-		private int m_state;
+		private int i_layoutId;
+		private int i_state;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicSaveBaseLayoutCommand::decode (0x1008bf840)
 			base.Decode(stream);
-			m_state = stream.ReadVInt();
-			m_layoutId = stream.ReadVInt();
+			i_state = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_state);
-			encoder.WriteVInt(m_layoutId);
+			encoder.WriteVInt(i_state);
+			encoder.WriteVInt(i_layoutId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -49,12 +49,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSaveBaseLayoutCommand::execute
-			if (m_layoutId < 0 || m_layoutId >= LogicLevel.LAYOUT_COUNT)
+			if (i_layoutId < 0 || i_layoutId >= LogicLevel.LAYOUT_COUNT)
 			{
 				return -13;
 			}
 
-			switch (m_layoutId)
+			switch (i_layoutId)
 			{
 				case 6:
 					return -10;
@@ -64,23 +64,23 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -21;
 			}
 
-			if (level.IsLayoutLocked(m_layoutId))
+			if (level.IsLayoutLocked(i_layoutId))
 			{
 				return -12;
 			}
 
 			LogicArrayList<LogicComponent> layoutComponents = level.GetComponentManager().GetComponents(LogicComponentType.LAYOUT);
 
-			if (m_layoutId == level.GetActiveLayout(level.GetVillageType()))
+			if (i_layoutId == level.GetActiveLayout(level.GetVillageType()))
 			{
 				LogicMoveMultipleBuildingsCommand moveCommand = new LogicMoveMultipleBuildingsCommand();
 
 				for (int i = 0; i < layoutComponents.Size(); i++)
 				{
 					LogicGameObject gameObject = layoutComponents[i].GetParent();
-					LogicVector2 draftPosition = gameObject.GetPositionLayout(m_layoutId, true);
+					LogicVector2 draftPosition = gameObject.GetPositionLayout(i_layoutId, true);
 
-					int draftStage = gameObject.GetStageLayout(m_layoutId, true);
+					int draftStage = gameObject.GetStageLayout(i_layoutId, true);
 
 					if (gameObject.GetTileX() != draftPosition.m_x || gameObject.GetTileY() != draftPosition.m_y || gameObject.GetStage() != draftStage)
 					{
@@ -104,21 +104,21 @@ namespace Supercell.Magic.Logic.Command.Home
 				LogicGameObject gameObject = layoutComponents[i].GetParent();
 
 				// Saved without obstacles, they stay where the layout has them.
-				if (m_state == 1 && gameObject.GetGameObjectType() == LogicGameObjectType.OBSTACLE)
+				if (i_state == 1 && gameObject.GetGameObjectType() == LogicGameObjectType.OBSTACLE)
 				{
 					continue;
 				}
 
-				LogicVector2 position = gameObject.GetPositionLayout(m_layoutId, true);
+				LogicVector2 position = gameObject.GetPositionLayout(i_layoutId, true);
 
 				if (LogicGamePlayUtil.TriggersCooldown(gameObject))
 				{
-					LogicVector2 previousPosition = gameObject.GetPositionLayout(m_layoutId, false);
+					LogicVector2 previousPosition = gameObject.GetPositionLayout(i_layoutId, false);
 
 					if (LogicGamePlayUtil.IsInGameArea(level, gameObject, previousPosition))
 					{
 						int previousTile = previousPosition.m_x + LogicLevel.TILEMAP_SIZE_X * previousPosition.m_y;
-						previousWidths[previousTile + stageSize * gameObject.GetStageLayout(m_layoutId, false)] = gameObject.GetWidthInTiles();
+						previousWidths[previousTile + stageSize * gameObject.GetStageLayout(i_layoutId, false)] = gameObject.GetWidthInTiles();
 					}
 				}
 
@@ -127,7 +127,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					continue;
 				}
 
-				int stage = gameObject.GetStageLayout(m_layoutId, true);
+				int stage = gameObject.GetStageLayout(i_layoutId, true);
 				bool canBePlaced = LogicGamePlayUtil.IsInGameArea(level, gameObject, position);
 
 				if (canBePlaced)
@@ -146,12 +146,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (!canBePlaced)
 				{
-					if (m_layoutId == level.GetWarLayout())
+					if (i_layoutId == level.GetWarLayout())
 					{
 						return -1;
 					}
 
-					gameObject.SetPositionLayoutXY(-1, -1, m_layoutId, true);
+					gameObject.SetPositionLayoutXY(-1, -1, i_layoutId, true);
 				}
 			}
 
@@ -161,31 +161,31 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				LogicGameObject gameObject = layoutComponents[i].GetParent();
 
-				if (m_state == 1 && gameObject.GetGameObjectType() == LogicGameObjectType.OBSTACLE)
+				if (i_state == 1 && gameObject.GetGameObjectType() == LogicGameObjectType.OBSTACLE)
 				{
 					continue;
 				}
 
-				LogicVector2 position = gameObject.GetPositionLayout(m_layoutId, true);
-				int stage = gameObject.GetStageLayout(m_layoutId, true);
+				LogicVector2 position = gameObject.GetPositionLayout(i_layoutId, true);
+				int stage = gameObject.GetStageLayout(i_layoutId, true);
 
 				// A building that takes the place of one of the same size leaves the layout as it was.
 				layoutChanged |= LogicGamePlayUtil.TriggersCooldown(gameObject) && LogicGamePlayUtil.IsInGameArea(level, gameObject, position) &&
 								 previousWidths[position.m_x + LogicLevel.TILEMAP_SIZE_X * position.m_y + stageSize * stage] != gameObject.GetWidthInTiles();
-				gameObject.SetPositionLayoutXY(position.m_x, position.m_y, stage, m_layoutId, false);
+				gameObject.SetPositionLayoutXY(position.m_x, position.m_y, stage, i_layoutId, false);
 			}
 
 			int villageType = level.GetVillageType();
 
-			if ((villageType == 1 || level.GetValue1296() != null) && m_layoutId == level.GetDefensiveLayout() &&
-				!LogicGamePlayUtil.IsValidLayout(level, villageType, m_layoutId, true))
+			if ((villageType == 1 || level.GetValue1296() != null) && i_layoutId == level.GetDefensiveLayout() &&
+				!LogicGamePlayUtil.IsValidLayout(level, villageType, i_layoutId, true))
 			{
 				level.SetDefensiveLayout(level.GetActiveLayout(villageType));
 			}
 
 			if (layoutChanged)
 			{
-				level.SetLayoutCooldown(m_layoutId, m_layoutId);
+				level.SetLayoutCooldown(i_layoutId, i_layoutId);
 			}
 
 			return 0;

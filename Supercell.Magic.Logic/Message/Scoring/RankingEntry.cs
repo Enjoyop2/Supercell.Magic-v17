@@ -14,28 +14,28 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		private LogicLong m_id;
 
-		private string m_name;
+		private string s_name;
 
-		private int m_order;
-		private int m_previousOrder;
-		private int m_score;
+		private int i_order;
+		private int i_previousOrder;
+		private int i_score;
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
 			encoder.WriteLong(m_id);
-			encoder.WriteString(m_name);
-			encoder.WriteInt(m_order);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_previousOrder);
+			encoder.WriteString(s_name);
+			encoder.WriteInt(i_order);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_previousOrder);
 		}
 
 		public virtual void Decode(ByteStream stream)
 		{
 			m_id = stream.ReadLong();
-			m_name = stream.ReadString(900000);
-			m_order = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_previousOrder = stream.ReadInt();
+			s_name = stream.ReadString(900000);
+			i_order = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_previousOrder = stream.ReadInt();
 		}
 
 		public virtual RankingEntry Clone()
@@ -43,20 +43,20 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			return new RankingEntry
 			{
 				m_id = m_id.Clone(),
-				m_name = m_name,
-				m_order = m_order,
-				m_score = m_score,
-				m_previousOrder = m_previousOrder
+				s_name = s_name,
+				i_order = i_order,
+				i_score = i_score,
+				i_previousOrder = i_previousOrder
 			};
 		}
 
 		public virtual void Destruct()
 		{
 			m_id = null;
-			m_name = null;
-			m_order = 0;
-			m_score = 0;
-			m_previousOrder = 0;
+			s_name = null;
+			i_order = 0;
+			i_score = 0;
+			i_previousOrder = 0;
 		}
 
 		public LogicLong GetId()
@@ -71,42 +71,42 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string name)
 		{
-			m_name = name;
+			s_name = name;
 		}
 
 		public int GetOrder()
 		{
-			return m_order;
+			return i_order;
 		}
 
 		public void SetOrder(int order)
 		{
-			m_order = order;
+			i_order = order;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetPreviousOrder()
 		{
-			return m_previousOrder;
+			return i_previousOrder;
 		}
 
 		public void SetPreviousOrder(int order)
 		{
-			m_previousOrder = order;
+			i_previousOrder = order;
 		}
 
 		public virtual LogicJSONObject Save()
@@ -118,10 +118,10 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			idArray.Add(new LogicJSONNumber(m_id.GetLowerInt()));
 
 			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_ID, idArray);
-			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_NAME, new LogicJSONString(m_name));
-			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_ORDER, new LogicJSONNumber(m_order));
-			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_PREVIOUS_ORDER, new LogicJSONNumber(m_previousOrder));
-			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_SCORE, new LogicJSONNumber(m_score));
+			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_NAME, new LogicJSONString(s_name));
+			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_ORDER, new LogicJSONNumber(i_order));
+			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_PREVIOUS_ORDER, new LogicJSONNumber(i_previousOrder));
+			jsonObject.Put(RankingEntry.JSON_ATTRIBUTE_SCORE, new LogicJSONNumber(i_score));
 
 			return jsonObject;
 		}
@@ -131,10 +131,10 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			LogicJSONArray idArray = jsonObject.GetJSONArray(RankingEntry.JSON_ATTRIBUTE_ID);
 
 			m_id = new LogicLong(idArray.GetJSONNumber(0).GetIntValue(), idArray.GetJSONNumber(1).GetIntValue());
-			m_name = jsonObject.GetJSONString(RankingEntry.JSON_ATTRIBUTE_NAME).GetStringValue();
-			m_order = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_ORDER).GetIntValue();
-			m_previousOrder = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_PREVIOUS_ORDER).GetIntValue();
-			m_score = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_SCORE).GetIntValue();
+			s_name = jsonObject.GetJSONString(RankingEntry.JSON_ATTRIBUTE_NAME).GetStringValue();
+			i_order = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_ORDER).GetIntValue();
+			i_previousOrder = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_PREVIOUS_ORDER).GetIntValue();
+			i_score = jsonObject.GetJSONNumber(RankingEntry.JSON_ATTRIBUTE_SCORE).GetIntValue();
 		}
 	}
 }

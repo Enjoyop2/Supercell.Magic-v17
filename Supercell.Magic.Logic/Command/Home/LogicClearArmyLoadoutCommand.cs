@@ -8,23 +8,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Empties an army. A saved one also goes to the end of the list.</summary>
 	public sealed class LogicClearArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutIndex;
-		private int m_loadoutType;
+		private int i_loadoutIndex;
+		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutIndex = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_loadoutType);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_loadoutType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -40,12 +40,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_loadoutType < LogicArmyLoadout.TYPE_ACTIVE || m_loadoutType > LogicArmyLoadout.TYPE_FRIENDLY)
+			if (i_loadoutType < LogicArmyLoadout.TYPE_ACTIVE || i_loadoutType > LogicArmyLoadout.TYPE_FRIENDLY)
 			{
 				return -3;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 
 			for (int i = 0; i < LogicArmySlotType.COUNT; i++)
 			{
@@ -55,11 +55,11 @@ namespace Supercell.Magic.Logic.Command.Home
 			loadout.TryInsertEmptyHeroSlots(level.GetHomeOwnerAvatar().GetNumHeroSlots() - 1);
 			loadout.SetCustomName(string.Empty);
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadout(false);
 			}
-			else if (m_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
+			else if (i_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
 			{
 				level.ApplyFriendlyArmyLoadoutToUnits();
 				level.ApplyFriendlyArmyLoadoutToHeroes();
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				LogicArrayList<LogicArmyLoadout> savedLoadouts = level.GetSavedArmyLoadouts();
 
-				savedLoadouts.Remove(m_loadoutIndex);
+				savedLoadouts.Remove(i_loadoutIndex);
 				savedLoadouts.Add(loadout);
 			}
 

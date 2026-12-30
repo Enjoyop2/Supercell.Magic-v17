@@ -8,23 +8,23 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>The player switches the help of a practice map on or off, and can start it again.</summary>
 	public sealed class LogicToggleDeployStepsCommand : LogicCommand
 	{
-		private bool m_enabled;
-		private bool m_restart;
+		private bool b_enabled;
+		private bool b_restart;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_enabled = stream.ReadBoolean();
-			m_restart = stream.ReadBoolean();
+			b_enabled = stream.ReadBoolean();
+			b_restart = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_enabled);
-			encoder.WriteBoolean(m_restart);
+			encoder.WriteBoolean(b_enabled);
+			encoder.WriteBoolean(b_restart);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 			LogicNpcData npcData = ((LogicNpcAvatar)homeOwnerAvatar).GetNpcData();
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			playerAvatar.SetDeployStepEnable(npcData, m_enabled);
+			playerAvatar.SetDeployStepEnable(npcData, b_enabled);
 
 			if (level.GetValue471())
 			{
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				level.EndBattle(false);
 			}
 
-			if (m_restart)
+			if (b_restart)
 			{
 				playerAvatar.GetChangeListener().Slot984(npcData);
 				level.GetGameListener().AttackNpcCommandExecuted();

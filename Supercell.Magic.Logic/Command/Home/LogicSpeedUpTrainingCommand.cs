@@ -12,7 +12,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpTrainingCommand : LogicCommand
 	{
-		private int m_unitType;
+		private int i_unitType;
 
 		public LogicSpeedUpTrainingCommand()
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_unitType = stream.ReadInt();
+			i_unitType = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_unitType);
+			encoder.WriteInt(i_unitType);
 			base.Encode(encoder);
 		}
 
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -32;
 			}
 
-			LogicUnitProduction production = level.GetGameObjectManagerAt(0).GetUnitProduction(m_unitType);
+			LogicUnitProduction production = level.GetGameObjectManagerAt(0).GetUnitProduction(i_unitType);
 
 			if (production == null)
 			{
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			playerAvatar.UseDiamonds(speedUpCost);
 			production.SpeedUp();
-			playerAvatar.GetChangeListener().DiamondPurchaseMade(m_unitType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? 7 : 2, 0, unitCount, speedUpCost,
+			playerAvatar.GetChangeListener().DiamondPurchaseMade(i_unitType == LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL ? 7 : 2, 0, unitCount, speedUpCost,
 																 level.GetVillageType());
 			return 0;
 		}

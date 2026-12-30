@@ -12,23 +12,23 @@ namespace Supercell.Magic.Logic.Message.Account
 		private LogicLong m_accountId;
 		private LogicLong m_homeId;
 
-		private string m_passToken;
-		private string m_facebookId;
-		private string m_gamecenterId;
-		private string m_serverEnvironment;
-		private string m_facebookAppId;
-		private string m_serverTime;
-		private string m_accountCreatedDate;
-		private string m_googleServiceId;
-		private string m_region;
+		private string s_passToken;
+		private string s_facebookId;
+		private string s_gamecenterId;
+		private string s_serverEnvironment;
+		private string s_facebookAppId;
+		private string s_serverTime;
+		private string s_accountCreatedDate;
+		private string s_googleServiceId;
+		private string s_region;
 
-		private int m_serverMajorVersion;
-		private int m_serverBuildVersion;
-		private int m_contentVersion;
-		private int m_sessionCount;
-		private int m_playTimeSeconds;
-		private int m_daysSinceStartedPlaying;
-		private int m_startupCooldownSeconds;
+		private int i_serverMajorVersion;
+		private int i_serverBuildVersion;
+		private int i_contentVersion;
+		private int i_sessionCount;
+		private int i_playTimeSeconds;
+		private int i_daysSinceStartedPlaying;
+		private int i_startupCooldownSeconds;
 
 		private LogicArrayList<string> m_contentUrlList;
 		private LogicArrayList<string> m_chronosContentUrlList;
@@ -92,31 +92,31 @@ namespace Supercell.Magic.Logic.Message.Account
 
 			m_accountId = m_stream.ReadLong();
 			m_homeId = m_stream.ReadLong();
-			m_passToken = m_stream.ReadString(900000);
-			m_facebookId = m_stream.ReadString(900000);
-			m_gamecenterId = m_stream.ReadString(900000);
-			m_serverMajorVersion = m_stream.ReadInt();
-			m_serverBuildVersion = m_stream.ReadInt();
-			m_contentVersion = m_stream.ReadInt();
-			m_serverEnvironment = m_stream.ReadString(900000);
-			m_sessionCount = m_stream.ReadInt();
-			m_playTimeSeconds = m_stream.ReadInt();
-			m_daysSinceStartedPlaying = m_stream.ReadInt();
-			m_facebookAppId = m_stream.ReadString(900000);
+			s_passToken = m_stream.ReadString(900000);
+			s_facebookId = m_stream.ReadString(900000);
+			s_gamecenterId = m_stream.ReadString(900000);
+			i_serverMajorVersion = m_stream.ReadInt();
+			i_serverBuildVersion = m_stream.ReadInt();
+			i_contentVersion = m_stream.ReadInt();
+			s_serverEnvironment = m_stream.ReadString(900000);
+			i_sessionCount = m_stream.ReadInt();
+			i_playTimeSeconds = m_stream.ReadInt();
+			i_daysSinceStartedPlaying = m_stream.ReadInt();
+			s_facebookAppId = m_stream.ReadString(900000);
 			if (m_stream.IsAtEnd())
 				return;
-			m_serverTime = m_stream.ReadString(50);
-			m_accountCreatedDate = m_stream.ReadString(50);
+			s_serverTime = m_stream.ReadString(50);
+			s_accountCreatedDate = m_stream.ReadString(50);
 
 			if (m_stream.IsAtEnd())
 				return;
-			m_startupCooldownSeconds = m_stream.ReadInt();
+			i_startupCooldownSeconds = m_stream.ReadInt();
 			if (m_stream.IsAtEnd())
 				return;
-			m_googleServiceId = m_stream.ReadString(900000);
+			s_googleServiceId = m_stream.ReadString(900000);
 			if (m_stream.IsAtEnd())
 				return;
-			m_region = m_stream.ReadString(900000);
+			s_region = m_stream.ReadString(900000);
 			if (m_stream.IsAtEnd())
 				return;
 			this.AccountMetadata272 = m_stream.ReadString(900000);
@@ -187,22 +187,22 @@ namespace Supercell.Magic.Logic.Message.Account
 
 			m_stream.WriteLong(m_accountId);
 			m_stream.WriteLong(m_homeId);
-			m_stream.WriteString(m_passToken);
-			m_stream.WriteString(m_facebookId);
-			m_stream.WriteString(m_gamecenterId);
-			m_stream.WriteInt(m_serverMajorVersion);
-			m_stream.WriteInt(m_serverBuildVersion);
-			m_stream.WriteInt(m_contentVersion);
-			m_stream.WriteString(m_serverEnvironment);
-			m_stream.WriteInt(m_sessionCount);
-			m_stream.WriteInt(m_playTimeSeconds);
-			m_stream.WriteInt(m_daysSinceStartedPlaying);
-			m_stream.WriteString(m_facebookAppId);
-			m_stream.WriteString(m_serverTime);
-			m_stream.WriteString(m_accountCreatedDate);
-			m_stream.WriteInt(m_startupCooldownSeconds);
-			m_stream.WriteString(m_googleServiceId);
-			m_stream.WriteString(m_region);
+			m_stream.WriteString(s_passToken);
+			m_stream.WriteString(s_facebookId);
+			m_stream.WriteString(s_gamecenterId);
+			m_stream.WriteInt(i_serverMajorVersion);
+			m_stream.WriteInt(i_serverBuildVersion);
+			m_stream.WriteInt(i_contentVersion);
+			m_stream.WriteString(s_serverEnvironment);
+			m_stream.WriteInt(i_sessionCount);
+			m_stream.WriteInt(i_playTimeSeconds);
+			m_stream.WriteInt(i_daysSinceStartedPlaying);
+			m_stream.WriteString(s_facebookAppId);
+			m_stream.WriteString(s_serverTime);
+			m_stream.WriteString(s_accountCreatedDate);
+			m_stream.WriteInt(i_startupCooldownSeconds);
+			m_stream.WriteString(s_googleServiceId);
+			m_stream.WriteString(s_region);
 			m_stream.WriteString(this.AccountMetadata272);
 			m_stream.WriteInt(this.Tier);
 			// Both reserved strings are null in the v17 writer.
@@ -267,15 +267,15 @@ namespace Supercell.Magic.Logic.Message.Account
 			m_chronosContentUrlList = null;
 			m_contentUrlList = null;
 
-			m_passToken = null;
-			m_facebookId = null;
-			m_gamecenterId = null;
-			m_serverEnvironment = null;
-			m_facebookAppId = null;
-			m_serverTime = null;
-			m_accountCreatedDate = null;
-			m_googleServiceId = null;
-			m_region = null;
+			s_passToken = null;
+			s_facebookId = null;
+			s_gamecenterId = null;
+			s_serverEnvironment = null;
+			s_facebookAppId = null;
+			s_serverTime = null;
+			s_accountCreatedDate = null;
+			s_googleServiceId = null;
+			s_region = null;
 		}
 
 		public LogicLong GetAccountId()
@@ -300,162 +300,162 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public string GetPassToken()
 		{
-			return m_passToken;
+			return s_passToken;
 		}
 
 		public void SetPassToken(string value)
 		{
-			m_passToken = value;
+			s_passToken = value;
 		}
 
 		public string GetFacebookId()
 		{
-			return m_facebookId;
+			return s_facebookId;
 		}
 
 		public void SetFacebookId(string value)
 		{
-			m_facebookId = value;
+			s_facebookId = value;
 		}
 
 		public string GetGamecenterId()
 		{
-			return m_gamecenterId;
+			return s_gamecenterId;
 		}
 
 		public void SetGamecenterId(string value)
 		{
-			m_gamecenterId = value;
+			s_gamecenterId = value;
 		}
 
 		public string GetServerEnvironment()
 		{
-			return m_serverEnvironment;
+			return s_serverEnvironment;
 		}
 
 		public void SetServerEnvironment(string value)
 		{
-			m_serverEnvironment = value;
+			s_serverEnvironment = value;
 		}
 
 		public string GetFacebookAppId()
 		{
-			return m_facebookAppId;
+			return s_facebookAppId;
 		}
 
 		public void SetFacebookAppId(string value)
 		{
-			m_facebookAppId = value;
+			s_facebookAppId = value;
 		}
 
 		public string GetServerTime()
 		{
-			return m_serverTime;
+			return s_serverTime;
 		}
 
 		public void SetServerTime(string value)
 		{
-			m_serverTime = value;
+			s_serverTime = value;
 		}
 
 		public string GetAccountCreatedDate()
 		{
-			return m_accountCreatedDate;
+			return s_accountCreatedDate;
 		}
 
 		public void SetAccountCreatedDate(string value)
 		{
-			m_accountCreatedDate = value;
+			s_accountCreatedDate = value;
 		}
 
 		public string GetGoogleServiceId()
 		{
-			return m_googleServiceId;
+			return s_googleServiceId;
 		}
 
 		public void SetGoogleServiceId(string value)
 		{
-			m_googleServiceId = value;
+			s_googleServiceId = value;
 		}
 
 		public string GetRegion()
 		{
-			return m_region;
+			return s_region;
 		}
 
 		public void SetRegion(string value)
 		{
-			m_region = value;
+			s_region = value;
 		}
 
 		public int GetServerMajorVersion()
 		{
-			return m_serverMajorVersion;
+			return i_serverMajorVersion;
 		}
 
 		public void SetServerMajorVersion(int value)
 		{
-			m_serverMajorVersion = value;
+			i_serverMajorVersion = value;
 		}
 
 		public int GetServerBuildVersion()
 		{
-			return m_serverBuildVersion;
+			return i_serverBuildVersion;
 		}
 
 		public void SetServerBuildVersion(int value)
 		{
-			m_serverBuildVersion = value;
+			i_serverBuildVersion = value;
 		}
 
 		public int GetContentVersion()
 		{
-			return m_contentVersion;
+			return i_contentVersion;
 		}
 
 		public void SetContentVersion(int value)
 		{
-			m_contentVersion = value;
+			i_contentVersion = value;
 		}
 
 		public int GetSessionCount()
 		{
-			return m_sessionCount;
+			return i_sessionCount;
 		}
 
 		public void SetSessionCount(int value)
 		{
-			m_sessionCount = value;
+			i_sessionCount = value;
 		}
 
 		public int GetPlayTimeSeconds()
 		{
-			return m_playTimeSeconds;
+			return i_playTimeSeconds;
 		}
 
 		public void SetPlayTimeSeconds(int value)
 		{
-			m_playTimeSeconds = value;
+			i_playTimeSeconds = value;
 		}
 
 		public int GetDaysSinceStartedPlaying()
 		{
-			return m_daysSinceStartedPlaying;
+			return i_daysSinceStartedPlaying;
 		}
 
 		public void SetDaysSinceStartedPlaying(int value)
 		{
-			m_daysSinceStartedPlaying = value;
+			i_daysSinceStartedPlaying = value;
 		}
 
 		public int GetStartupCooldownSeconds()
 		{
-			return m_startupCooldownSeconds;
+			return i_startupCooldownSeconds;
 		}
 
 		public void SetStartupCooldownSeconds(int value)
 		{
-			m_startupCooldownSeconds = value;
+			i_startupCooldownSeconds = value;
 		}
 
 		public LogicArrayList<string> GetContentUrlList()

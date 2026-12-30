@@ -17,7 +17,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	{
 		private readonly LogicWeaponData m_weaponData;
 		private LogicTimer m_upgradeTimer;
-		private int m_weaponLevel;
+		private int i_weaponLevel;
 		private int m_value36 = -1; // what the clan has paid for the next level in the Clan Capital, -1 for no upgrade
 
 		public LogicWeaponComponent(LogicGameObject gameObject, LogicWeaponData data) : base(gameObject)
@@ -88,7 +88,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetWeaponLevel()
 		{
-			return m_weaponLevel;
+			return i_weaponLevel;
 		}
 
 		public int GetValue36()
@@ -99,12 +99,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		/// <summary>What the clan pays for the next level.</summary>
 		public int GetTotalCapitalUpgradeCost()
 		{
-			return m_weaponData.GetComponentData(m_weaponLevel + 1).GetUpgradeCost(m_parent.GetLevel(), m_weaponData, m_weaponLevel + 1);
+			return m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeCost(m_parent.GetLevel(), m_weaponData, i_weaponLevel + 1);
 		}
 
 		public void SetWeaponLevel(int level)
 		{
-			m_weaponLevel = LogicMath.Clamp(level, 0, m_weaponData.GetUpgradeLevelCount() - 1);
+			i_weaponLevel = LogicMath.Clamp(level, 0, m_weaponData.GetUpgradeLevelCount() - 1);
 		}
 
 		public override void Tick()
@@ -126,7 +126,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public LogicWeaponComponentData GetWeaponComponentData()
 		{
-			return m_weaponData.GetComponentData(m_weaponLevel);
+			return m_weaponData.GetComponentData(i_weaponLevel);
 		}
 
 		public bool IsUpgrading()
@@ -146,7 +146,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsMaxUpgradeLevel()
 		{
-			return m_weaponLevel >= m_weaponData.GetUpgradeLevelCount() - 1;
+			return i_weaponLevel >= m_weaponData.GetUpgradeLevelCount() - 1;
 		}
 
 		public bool CanUpgrade()
@@ -170,7 +170,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			int upgradeTime = m_weaponData.GetComponentData(m_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, m_weaponLevel + 1);
+			int upgradeTime = m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, i_weaponLevel + 1);
 
 			if (upgradeTime < 1)
 			{
@@ -214,13 +214,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			m_value36 = -1;
-			SetWeaponLevel(m_weaponLevel + 1);
+			SetWeaponLevel(i_weaponLevel + 1);
 			m_parent.OnWeaponUpgradeFinished();
 			m_parent.GetListener()?.RefreshState();
 
-			int upgradeTime = GetWeaponComponentData().GetUpgradeTime(level, m_weaponData, m_weaponLevel);
+			int upgradeTime = GetWeaponComponentData().GetUpgradeTime(level, m_weaponData, i_weaponLevel);
 			m_parent.XpGainHelper(LogicGamePlayUtil.TimeToExp(upgradeTime), homeOwnerAvatar, updateListener && !ignoreState);
-			level.UpgradeCompleted(m_weaponData, m_weaponLevel, false);
+			level.UpgradeCompleted(m_weaponData, i_weaponLevel, false);
 		}
 
 		public void CancelUpgrade()
@@ -235,8 +235,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			DestructUpgradeTimer();
 
-			LogicWeaponComponentData componentData = m_weaponData.GetComponentData(m_weaponLevel + 1);
-			int upgradeCost = componentData.GetUpgradeCost(level, m_weaponData, m_weaponLevel + 1);
+			LogicWeaponComponentData componentData = m_weaponData.GetComponentData(i_weaponLevel + 1);
+			int upgradeCost = componentData.GetUpgradeCost(level, m_weaponData, i_weaponLevel + 1);
 
 			homeOwnerAvatar.CommodityCountChangeHelper(0, componentData.GetUpgradeResource(),
 													   LogicMath.Max(upgradeCost * LogicDataTables.GetGlobals().GetBuildCancelMultiplier() / 100, 0));
@@ -277,7 +277,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 
 				playerAvatar.UseDiamonds(speedUpCost);
-				playerAvatar.GetChangeListener().DiamondPurchaseMade(0, m_weaponData.GetGlobalID(), m_weaponLevel + 2, speedUpCost, m_parent.GetVillageType());
+				playerAvatar.GetChangeListener().DiamondPurchaseMade(0, m_weaponData.GetGlobalID(), i_weaponLevel + 2, speedUpCost, m_parent.GetVillageType());
 			}
 
 			FinishUpgrade(false, true);
@@ -343,7 +343,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			else if (LogicDataTables.GetGlobals().ClampBuildingTimes())
 			{
 				LogicLevel level = m_parent.GetLevel();
-				int upgradeTime = m_weaponData.GetComponentData(m_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, m_weaponLevel + 1);
+				int upgradeTime = m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, i_weaponLevel + 1);
 
 				if (m_upgradeTimer.GetRemainingSeconds(level.GetLogicTime()) > upgradeTime)
 				{
@@ -374,7 +374,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
-			jsonObject.Put("wp_lvl", new LogicJSONNumber(m_weaponLevel));
+			jsonObject.Put("wp_lvl", new LogicJSONNumber(i_weaponLevel));
 
 			if (m_parent.IsCapitalObject())
 			{
@@ -415,7 +415,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			LogicLevel level = m_parent.GetLevel();
-			int upgradeTime = m_weaponData.GetComponentData(m_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, m_weaponLevel + 1);
+			int upgradeTime = m_weaponData.GetComponentData(i_weaponLevel + 1).GetUpgradeTime(level, m_weaponData, i_weaponLevel + 1);
 
 			m_upgradeTimer = new LogicTimer();
 			m_upgradeTimer.StartTimer(LogicMath.Clamp(timerObject.GetIntValue(), 0, upgradeTime), level.GetLogicTime(), false, -1);

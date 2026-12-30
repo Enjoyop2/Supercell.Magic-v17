@@ -7,30 +7,30 @@ namespace Supercell.Magic.Logic.Message.Friend
 	{
 		private LogicLong m_avatarId;
 		private LogicLong m_homeId;
-		private string m_name;
-		private string m_facebookId;
-		private string m_gamecenterId;
-		private string m_value40;
-		private string m_supercellId;
-		private int m_protectionDurationSeconds;
-		private int m_expLevel;
-		private int m_leagueType;
-		private int m_score;
-		private int m_duelScore;
-		private int m_friendState;
-		private int m_value84;
+		private string s_name;
+		private string s_facebookId;
+		private string s_gamecenterId;
+		private string s_value40;
+		private string s_supercellId;
+		private int i_protectionDurationSeconds;
+		private int i_expLevel;
+		private int i_leagueType;
+		private int i_score;
+		private int i_duelScore;
+		private int i_friendState;
+		private int i_value84;
 		private LogicLong m_allianceId;
-		private int m_allianceBadgeId;
-		private string m_allianceName;
-		private int m_allianceRole;
-		private int m_allianceLevel;
+		private int i_allianceBadgeId;
+		private string s_allianceName;
+		private int i_allianceRole;
+		private int i_allianceLevel;
 		private LogicLong m_liveReplayId;
-		private int m_value128;
+		private int i_value128;
 
 		public FriendEntry()
 		{
-			m_friendState = -1;
-			m_allianceBadgeId = -1;
+			i_friendState = -1;
+			i_allianceBadgeId = -1;
 		}
 
 		public void Decode(ByteStream stream)
@@ -42,32 +42,32 @@ namespace Supercell.Magic.Logic.Message.Friend
 				m_homeId = stream.ReadLong();
 			}
 
-			m_name = stream.ReadString(900000);
-			m_facebookId = stream.ReadString(900000);
-			m_gamecenterId = stream.ReadString(900000);
-			m_value40 = stream.ReadString(900000);
-			m_supercellId = stream.ReadString(900000);
-			m_protectionDurationSeconds = stream.ReadInt();
-			m_expLevel = stream.ReadInt();
-			m_leagueType = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_duelScore = stream.ReadInt();
-			m_friendState = stream.ReadInt();
-			m_value84 = stream.ReadInt();
+			s_name = stream.ReadString(900000);
+			s_facebookId = stream.ReadString(900000);
+			s_gamecenterId = stream.ReadString(900000);
+			s_value40 = stream.ReadString(900000);
+			s_supercellId = stream.ReadString(900000);
+			i_protectionDurationSeconds = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_duelScore = stream.ReadInt();
+			i_friendState = stream.ReadInt();
+			i_value84 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceBadgeId = stream.ReadInt();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceRole = stream.ReadInt();
-				m_allianceLevel = stream.ReadInt();
+				i_allianceBadgeId = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceRole = stream.ReadInt();
+				i_allianceLevel = stream.ReadInt();
 			}
 
 			if (stream.ReadBoolean())
 			{
 				m_liveReplayId = stream.ReadLong();
-				m_value128 = stream.ReadInt();
+				i_value128 = stream.ReadInt();
 			}
 		}
 
@@ -85,27 +85,27 @@ namespace Supercell.Magic.Logic.Message.Friend
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteString(m_name);
+			encoder.WriteString(s_name);
 			encoder.WriteString(null);
-			encoder.WriteString(m_gamecenterId);
-			encoder.WriteString(m_value40);
-			encoder.WriteString(m_supercellId);
-			encoder.WriteInt(m_protectionDurationSeconds);
-			encoder.WriteInt(m_expLevel);
-			encoder.WriteInt(m_leagueType);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_duelScore);
-			encoder.WriteInt(m_friendState);
-			encoder.WriteInt(m_value84);
+			encoder.WriteString(s_gamecenterId);
+			encoder.WriteString(s_value40);
+			encoder.WriteString(s_supercellId);
+			encoder.WriteInt(i_protectionDurationSeconds);
+			encoder.WriteInt(i_expLevel);
+			encoder.WriteInt(i_leagueType);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_duelScore);
+			encoder.WriteInt(i_friendState);
+			encoder.WriteInt(i_value84);
 
 			if (m_allianceId != null)
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_allianceId);
-				encoder.WriteInt(m_allianceBadgeId);
-				encoder.WriteString(m_allianceName);
-				encoder.WriteInt(m_allianceRole);
-				encoder.WriteInt(m_allianceLevel);
+				encoder.WriteInt(i_allianceBadgeId);
+				encoder.WriteString(s_allianceName);
+				encoder.WriteInt(i_allianceRole);
+				encoder.WriteInt(i_allianceLevel);
 			}
 			else
 			{
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Message.Friend
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_liveReplayId);
-				encoder.WriteInt(m_value128);
+				encoder.WriteInt(i_value128);
 			}
 			else
 			{
@@ -128,25 +128,25 @@ namespace Supercell.Magic.Logic.Message.Friend
 		{
 			m_avatarId = null;
 			m_homeId = null;
-			m_name = null;
-			m_facebookId = null;
-			m_gamecenterId = null;
-			m_value40 = null;
-			m_supercellId = null;
-			m_protectionDurationSeconds = 0;
-			m_expLevel = 0;
-			m_leagueType = 0;
-			m_score = 0;
-			m_duelScore = 0;
-			m_friendState = -1;
-			m_value84 = 0;
+			s_name = null;
+			s_facebookId = null;
+			s_gamecenterId = null;
+			s_value40 = null;
+			s_supercellId = null;
+			i_protectionDurationSeconds = 0;
+			i_expLevel = 0;
+			i_leagueType = 0;
+			i_score = 0;
+			i_duelScore = 0;
+			i_friendState = -1;
+			i_value84 = 0;
 			m_allianceId = null;
-			m_allianceBadgeId = -1;
-			m_allianceName = null;
-			m_allianceRole = 0;
-			m_allianceLevel = 0;
+			i_allianceBadgeId = -1;
+			s_allianceName = null;
+			i_allianceRole = 0;
+			i_allianceLevel = 0;
 			m_liveReplayId = null;
-			m_value128 = 0;
+			i_value128 = 0;
 		}
 
 		public LogicLong GetAvatarId()
@@ -171,97 +171,97 @@ namespace Supercell.Magic.Logic.Message.Friend
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 
 		public string GetFacebookId()
 		{
-			return m_facebookId;
+			return s_facebookId;
 		}
 
 		public string GetGamecenterId()
 		{
-			return m_gamecenterId;
+			return s_gamecenterId;
 		}
 
 		public void SetGamecenterId(string value)
 		{
-			m_gamecenterId = value;
+			s_gamecenterId = value;
 		}
 
 		public string GetSupercellId()
 		{
-			return m_supercellId;
+			return s_supercellId;
 		}
 
 		public void SetSupercellId(string value)
 		{
-			m_supercellId = value;
+			s_supercellId = value;
 		}
 
 		public int GetProtectionDurationSeconds()
 		{
-			return m_protectionDurationSeconds;
+			return i_protectionDurationSeconds;
 		}
 
 		public void SetProtectionDurationSeconds(int value)
 		{
-			m_protectionDurationSeconds = value;
+			i_protectionDurationSeconds = value;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetLeagueType()
 		{
-			return m_leagueType;
+			return i_leagueType;
 		}
 
 		public void SetLeagueType(int value)
 		{
-			m_leagueType = value;
+			i_leagueType = value;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetDuelScore()
 		{
-			return m_duelScore;
+			return i_duelScore;
 		}
 
 		public void SetDuelScore(int value)
 		{
-			m_duelScore = value;
+			i_duelScore = value;
 		}
 
 		public int GetFriendState()
 		{
-			return m_friendState;
+			return i_friendState;
 		}
 
 		public void SetFriendState(int value)
 		{
-			m_friendState = value;
+			i_friendState = value;
 		}
 
 		public LogicLong GetAllianceId()
@@ -276,42 +276,42 @@ namespace Supercell.Magic.Logic.Message.Friend
 
 		public int GetAllianceBadgeId()
 		{
-			return m_allianceBadgeId;
+			return i_allianceBadgeId;
 		}
 
 		public void SetAllianceBadgeId(int value)
 		{
-			m_allianceBadgeId = value;
+			i_allianceBadgeId = value;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceRole()
 		{
-			return m_allianceRole;
+			return i_allianceRole;
 		}
 
 		public void SetAllianceRole(int value)
 		{
-			m_allianceRole = value;
+			i_allianceRole = value;
 		}
 
 		public int GetAllianceLevel()
 		{
-			return m_allianceLevel;
+			return i_allianceLevel;
 		}
 
 		public void SetAllianceLevel(int value)
 		{
-			m_allianceLevel = value;
+			i_allianceLevel = value;
 		}
 
 		public LogicLong GetLiveReplayId()

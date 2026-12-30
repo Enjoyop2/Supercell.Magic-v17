@@ -10,11 +10,11 @@ namespace Supercell.Magic.Logic.Offer
 	{
 		private long m_id;
 		private LogicLong m_avatarId;
-		private int m_source;
+		private int i_source;
 
 		protected LogicDeliveryEntry(int source = 0)
 		{
-			m_source = source;
+			i_source = source;
 		}
 
 		public virtual void Destruct()
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public virtual void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_source);
+			encoder.WriteVInt(i_source);
 			encoder.WriteLongLong(m_id);
 			encoder.WriteBoolean(m_avatarId != null);
 
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Offer
 
 		public virtual void Decode(ByteStream stream)
 		{
-			m_source = stream.ReadVInt();
+			i_source = stream.ReadVInt();
 			m_id = stream.ReadLongLong();
 			m_avatarId = stream.ReadBoolean() ? stream.ReadLong() : null;
 		}

@@ -16,9 +16,9 @@ namespace Supercell.Magic.Logic.GameObject
 	{
 		private LogicTimer m_constructionTimer;
 
-		private bool m_locked;
-		private bool m_upgrading;
-		private int m_upgLevel;
+		private bool b_locked;
+		private bool b_upgrading;
+		private int i_upgLevel;
 
 		public LogicVillageObject(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -93,7 +93,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				LogicVillageObjectData villageObjectData = GetVillageObjectData();
 
-				if (m_upgLevel < villageObjectData.GetUpgradeLevelCount() - 1)
+				if (i_upgLevel < villageObjectData.GetUpgradeLevelCount() - 1)
 				{
 					if (m_level.GetTownHallLevel(m_level.GetVillageType()) >= GetRequiredTownHallLevelForUpgrade())
 					{
@@ -123,7 +123,7 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicVillageObjectData data = GetVillageObjectData();
 			int constructionTime = data.GetBuildTime(GetUpgradeLevel() + 1);
 
-			m_upgrading = true;
+			b_upgrading = true;
 
 			if (constructionTime <= 0)
 			{
@@ -168,13 +168,13 @@ namespace Supercell.Magic.Logic.GameObject
 						m_level.GetWorkerManagerById(data.GetVillageType()).DeallocateWorker(this);
 					}
 
-					m_locked = false;
+					b_locked = false;
 
-					if (m_upgLevel != 0 || m_upgrading)
+					if (i_upgLevel != 0 || b_upgrading)
 					{
-						int nextUpgLevel = m_upgLevel + 1;
+						int nextUpgLevel = i_upgLevel + 1;
 
-						if (m_upgLevel >= data.GetUpgradeLevelCount() - 1)
+						if (i_upgLevel >= data.GetUpgradeLevelCount() - 1)
 						{
 							Debugger.Warning("LogicVillageObject - Trying to upgrade to level that doesn't exist! - " + data.GetName());
 							nextUpgLevel = data.GetUpgradeLevelCount() - 1;
@@ -183,7 +183,7 @@ namespace Supercell.Magic.Logic.GameObject
 						int constructionTime = data.GetBuildTime(nextUpgLevel);
 						int xpGain = LogicMath.Sqrt(constructionTime);
 
-						m_upgLevel = nextUpgLevel;
+						i_upgLevel = nextUpgLevel;
 
 						XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
 					}
@@ -195,7 +195,7 @@ namespace Supercell.Magic.Logic.GameObject
 						XpGainHelper(xpGain, homeOwnerAvatar, ignoreState);
 					}
 
-					m_upgrading = false;
+					b_upgrading = false;
 
 					if (m_listener != null)
 					{
@@ -225,7 +225,7 @@ namespace Supercell.Magic.Logic.GameObject
 				if (playerAvatar.HasEnoughDiamonds(speedUpCost, true, m_level))
 				{
 					playerAvatar.UseDiamonds(speedUpCost);
-					playerAvatar.GetChangeListener().DiamondPurchaseMade(0, m_data.GetGlobalID(), m_upgLevel + (m_upgrading ? 2 : 1), speedUpCost,
+					playerAvatar.GetChangeListener().DiamondPurchaseMade(0, m_data.GetGlobalID(), i_upgLevel + (b_upgrading ? 2 : 1), speedUpCost,
 																		 m_level.GetVillageType());
 
 					FinishConstruction(false, true);
@@ -239,7 +239,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetRequiredTownHallLevelForUpgrade()
 		{
-			return GetVillageObjectData().GetRequiredTownHallLevel(LogicMath.Min(m_upgLevel + 1, GetVillageObjectData().GetUpgradeLevelCount() - 1));
+			return GetVillageObjectData().GetRequiredTownHallLevel(LogicMath.Min(i_upgLevel + 1, GetVillageObjectData().GetUpgradeLevelCount() - 1));
 		}
 
 		public int GetRemainingConstructionTime()
@@ -345,9 +345,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
-			if (m_upgLevel != 0 || m_constructionTimer == null || m_upgrading)
+			if (i_upgLevel != 0 || m_constructionTimer == null || b_upgrading)
 			{
-				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("lvl", new LogicJSONNumber(i_upgLevel));
 			}
 			else
 			{
@@ -369,7 +369,7 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_locked)
+			if (b_locked)
 			{
 				jsonObject.Put("locked", new LogicJSONBoolean(true));
 			}
@@ -382,9 +382,9 @@ namespace Supercell.Magic.Logic.GameObject
 			jsonObject.Put("x", new LogicJSONNumber(GetTileX() & 63));
 			jsonObject.Put("y", new LogicJSONNumber(GetTileY() & 63));
 
-			if (m_upgLevel != 0 || m_constructionTimer == null || m_upgrading)
+			if (i_upgLevel != 0 || m_constructionTimer == null || b_upgrading)
 			{
-				jsonObject.Put("lvl", new LogicJSONNumber(m_upgLevel));
+				jsonObject.Put("lvl", new LogicJSONNumber(i_upgLevel));
 			}
 			else
 			{
@@ -417,9 +417,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (!LogicDataTables.GetGlobals().ClampBuildingTimes())
 				{
-					if (m_upgLevel < GetVillageObjectData().GetUpgradeLevelCount() - 1)
+					if (i_upgLevel < GetVillageObjectData().GetUpgradeLevelCount() - 1)
 					{
-						constTime = LogicMath.Min(constTime, GetVillageObjectData().GetBuildTime(m_upgLevel + 1));
+						constTime = LogicMath.Min(constTime, GetVillageObjectData().GetBuildTime(i_upgLevel + 1));
 					}
 				}
 
@@ -449,10 +449,10 @@ namespace Supercell.Magic.Logic.GameObject
 					m_level.GetWorkerManagerById(m_villageType).AllocateWorker(this);
 				}
 
-				m_upgrading = m_upgLevel != -1;
+				b_upgrading = i_upgLevel != -1;
 			}
 
-			m_upgLevel = LogicMath.Clamp(m_upgLevel, 0, GetVillageObjectData().GetUpgradeLevelCount() - 1);
+			i_upgLevel = LogicMath.Clamp(i_upgLevel, 0, GetVillageObjectData().GetUpgradeLevelCount() - 1);
 
 			base.Load(jsonObject);
 
@@ -475,21 +475,21 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (lvlObject != null)
 			{
-				m_upgLevel = lvlObject.GetIntValue();
+				i_upgLevel = lvlObject.GetIntValue();
 				int maxLvl = GetVillageObjectData().GetUpgradeLevelCount();
 
-				if (m_upgLevel >= maxLvl)
+				if (i_upgLevel >= maxLvl)
 				{
 					Debugger.Warning(string.Format("LogicVillageObject::load() - Loaded upgrade level {0} is over max! (max = {1}) id {2} data id {3}",
 												   lvlObject.GetIntValue(),
 												   maxLvl,
 												   m_globalId,
 												   m_data.GetGlobalID()));
-					m_upgLevel = maxLvl - 1;
+					i_upgLevel = maxLvl - 1;
 				}
 				else
 				{
-					if (m_upgLevel < -1)
+					if (i_upgLevel < -1)
 					{
 						Debugger.Error("LogicVillageObject::load() - Loaded an illegal upgrade level!");
 					}
@@ -509,7 +509,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (lockedObject != null)
 			{
-				m_locked = lockedObject.IsTrue();
+				b_locked = lockedObject.IsTrue();
 			}
 		}
 
@@ -540,12 +540,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetUpgradeLevel()
 		{
-			return m_upgLevel;
+			return i_upgLevel;
 		}
 
 		public void SetUpgradeLevel(int upgLevel)
 		{
-			m_upgLevel = upgLevel;
+			i_upgLevel = upgLevel;
 		}
 
 		public bool IsConstructing()

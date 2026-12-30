@@ -6,22 +6,22 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	public class FriendlyChallengeAvatarStreamEntry : AvatarStreamEntry
 	{
 		private LogicLong m_value56;
-		private string m_allianceName;
-		private int m_allianceBadgeData;
-		private int m_allianceExpLevel;
-		private bool m_builderBase;
-		private string m_message;
+		private string s_allianceName;
+		private int i_allianceBadgeData;
+		private int i_allianceExpLevel;
+		private bool b_builderBase;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
 			m_value56 = stream.ReadLong();
-			m_allianceName = stream.ReadString(900000);
-			m_allianceBadgeData = stream.ReadInt();
-			m_allianceExpLevel = stream.ReadInt();
-			m_builderBase = stream.ReadBoolean();
-			m_message = stream.ReadString(900000);
+			s_allianceName = stream.ReadString(900000);
+			i_allianceBadgeData = stream.ReadInt();
+			i_allianceExpLevel = stream.ReadInt();
+			b_builderBase = stream.ReadBoolean();
+			s_message = stream.ReadString(900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -29,11 +29,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Encode(encoder);
 
 			encoder.WriteLong(m_value56);
-			encoder.WriteString(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeData);
-			encoder.WriteInt(m_allianceExpLevel);
-			encoder.WriteBoolean(m_builderBase);
-			encoder.WriteString(m_message);
+			encoder.WriteString(s_allianceName);
+			encoder.WriteInt(i_allianceBadgeData);
+			encoder.WriteInt(i_allianceExpLevel);
+			encoder.WriteBoolean(b_builderBase);
+			encoder.WriteString(s_message);
 		}
 
 		public override void Destruct()
@@ -41,36 +41,36 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Destruct();
 
 			m_value56 = null;
-			m_allianceName = null;
-			m_allianceBadgeData = 0;
-			m_allianceExpLevel = 0;
-			m_builderBase = false;
-			m_message = null;
+			s_allianceName = null;
+			i_allianceBadgeData = 0;
+			i_allianceExpLevel = 0;
+			b_builderBase = false;
+			s_message = null;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public int GetAllianceExpLevel()
 		{
-			return m_allianceExpLevel;
+			return i_allianceExpLevel;
 		}
 
 		public bool GetBuilderBase()
 		{
-			return m_builderBase;
+			return b_builderBase;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public override AvatarStreamEntryType GetStreamEntryType()
@@ -82,7 +82,7 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 		{
 			if (entry.GetStreamEntryType() == AvatarStreamEntryType.FRIENDLY_CHALLENGE)
 			{
-				m_message = ((FriendlyChallengeAvatarStreamEntry)entry).m_message;
+				s_message = ((FriendlyChallengeAvatarStreamEntry)entry).s_message;
 			}
 		}
 	}

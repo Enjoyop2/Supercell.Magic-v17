@@ -12,11 +12,11 @@ namespace Supercell.Magic.Logic.Message.Home
 	{
 		public const int MESSAGE_TYPE = 26532;
 
-		private int m_currentTimestamp;
+		private int i_currentTimestamp;
 		private LogicLong m_visitedAvatarId;
 		private LogicLong m_accountId;
 		private LogicClientHome m_logicClientHome;
-		private int m_visitType;
+		private int i_visitType;
 		private LogicClientAvatar m_visitorAvatar;
 		private LogicLong m_streamEntryId;
 		private CapitalLoadingContext m_capitalContext;
@@ -29,21 +29,21 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public FriendlyScoutHomeDataMessage(short messageVersion) : base(messageVersion)
 		{
-			m_currentTimestamp = -1;
+			i_currentTimestamp = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
 
-			m_currentTimestamp = m_stream.ReadInt();
+			i_currentTimestamp = m_stream.ReadInt();
 			m_visitedAvatarId = m_stream.ReadLong();
 			m_accountId = m_stream.ReadLong();
 
 			m_logicClientHome = new LogicClientHome();
 			m_logicClientHome.Decode(m_stream);
 
-			m_visitType = m_stream.ReadInt();
+			i_visitType = m_stream.ReadInt();
 
 			if (m_stream.ReadBoolean())
 			{
@@ -66,11 +66,11 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Encode();
 
-			m_stream.WriteInt(m_currentTimestamp);
+			m_stream.WriteInt(i_currentTimestamp);
 			m_stream.WriteLong(m_visitedAvatarId);
 			m_stream.WriteLong(m_accountId);
 			m_logicClientHome.Encode(m_stream);
-			m_stream.WriteInt(m_visitType);
+			m_stream.WriteInt(i_visitType);
 
 			if (m_visitorAvatar != null)
 			{
@@ -111,11 +111,11 @@ namespace Supercell.Magic.Logic.Message.Home
 		{
 			base.Destruct();
 
-			m_currentTimestamp = -1;
+			i_currentTimestamp = -1;
 			m_visitedAvatarId = null;
 			m_accountId = null;
 			m_logicClientHome = null;
-			m_visitType = 0;
+			i_visitType = 0;
 			m_visitorAvatar = null;
 			m_streamEntryId = null;
 			m_capitalContext = null;
@@ -124,12 +124,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetCurrentTimestamp()
 		{
-			return m_currentTimestamp;
+			return i_currentTimestamp;
 		}
 
 		public void SetCurrentTimestamp(int value)
 		{
-			m_currentTimestamp = value;
+			i_currentTimestamp = value;
 		}
 
 		public LogicLong RemoveVisitedAvatarId()
@@ -168,12 +168,12 @@ namespace Supercell.Magic.Logic.Message.Home
 
 		public int GetVisitType()
 		{
-			return m_visitType;
+			return i_visitType;
 		}
 
 		public void SetVisitType(int value)
 		{
-			m_visitType = value;
+			i_visitType = value;
 		}
 
 		public LogicClientAvatar RemoveVisitorAvatar()

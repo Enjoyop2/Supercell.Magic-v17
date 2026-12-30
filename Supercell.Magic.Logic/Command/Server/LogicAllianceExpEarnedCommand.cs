@@ -7,10 +7,10 @@ namespace Supercell.Magic.Logic.Command.Server
 	public class LogicAllianceExpEarnedCommand : LogicServerCommand
 	{
 		// Game.i64 only hands the "unused" fields, named by their offset, to a game listener that ignores them.
-		private int m_unused24;
-		private int m_unused28;
-		private int m_allianceExpLevel;
-		private bool m_callListener;
+		private int i_unused24;
+		private int i_unused28;
+		private int i_allianceExpLevel;
+		private bool b_callListener;
 
 		public LogicAllianceExpEarnedCommand()
 		{
@@ -19,7 +19,7 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public LogicAllianceExpEarnedCommand(int expLevel)
 		{
-			m_allianceExpLevel = expLevel;
+			i_allianceExpLevel = expLevel;
 		}
 
 		public override void Destruct()
@@ -29,19 +29,19 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public override void Decode(ByteStream stream)
 		{
-			m_unused24 = stream.ReadInt();
-			m_unused28 = stream.ReadInt();
-			m_allianceExpLevel = stream.ReadInt();
-			m_callListener = stream.ReadBoolean();
+			i_unused24 = stream.ReadInt();
+			i_unused28 = stream.ReadInt();
+			i_allianceExpLevel = stream.ReadInt();
+			b_callListener = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_unused24);
-			encoder.WriteInt(m_unused28);
-			encoder.WriteInt(m_allianceExpLevel);
-			encoder.WriteBoolean(m_callListener);
+			encoder.WriteInt(i_unused24);
+			encoder.WriteInt(i_unused28);
+			encoder.WriteInt(i_allianceExpLevel);
+			encoder.WriteBoolean(b_callListener);
 			base.Encode(encoder);
 		}
 
@@ -51,11 +51,11 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			if (playerAvatar != null && playerAvatar.IsInAlliance())
 			{
-				playerAvatar.SetAllianceExpLevel(m_allianceExpLevel);
+				playerAvatar.SetAllianceExpLevel(i_allianceExpLevel);
 
-				if (m_callListener)
+				if (b_callListener)
 				{
-					playerAvatar.GetChangeListener().AllianceLevelChanged(m_allianceExpLevel);
+					playerAvatar.GetChangeListener().AllianceLevelChanged(i_allianceExpLevel);
 				}
 
 				return 0;

@@ -11,12 +11,12 @@ namespace Supercell.Magic.Logic.Command.Battle
 	public sealed class LogicSetHeroModeBattleCommand : LogicCommand
 	{
 		private LogicHeroData m_heroData;
-		private int m_mode;
+		private int i_mode;
 
 		public override void Decode(ByteStream stream)
 		{
 			m_heroData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO) as LogicHeroData;
-			m_mode = stream.ReadInt();
+			i_mode = stream.ReadInt();
 
 			base.Decode(stream);
 		}
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteInt(m_mode);
+			encoder.WriteInt(i_mode);
 
 			base.Encode(encoder);
 		}
@@ -42,7 +42,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -1;
 			}
 
-			if (m_heroData == null || !m_heroData.HasHasAltMode() || m_mode < 0 || m_mode > 1)
+			if (m_heroData == null || !m_heroData.HasHasAltMode() || i_mode < 0 || i_mode > 1)
 			{
 				return -1;
 			}
@@ -56,7 +56,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 
 			int previousMode = visitorAvatar.GetHeroMode(m_heroData);
 
-			if (previousMode == m_mode)
+			if (previousMode == i_mode)
 			{
 				return -2;
 			}
@@ -67,8 +67,8 @@ namespace Supercell.Magic.Logic.Command.Battle
 				visitorAvatar.GetChangeListener().CommodityCountChanged(6, m_heroData, previousMode);
 			}
 
-			visitorAvatar.SetHeroMode(m_heroData, m_mode);
-			visitorAvatar.GetChangeListener().CommodityCountChanged(3, m_heroData, m_mode);
+			visitorAvatar.SetHeroMode(m_heroData, i_mode);
+			visitorAvatar.GetChangeListener().CommodityCountChanged(3, m_heroData, i_mode);
 			level.GetGameListener().AttackUnitsChanged(null);
 			return 0;
 		}
@@ -82,7 +82,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				jsonObject.Put("h", new LogicJSONNumber(m_heroData.GetGlobalID()));
 			}
 
-			jsonObject.Put("m", new LogicJSONNumber(m_mode));
+			jsonObject.Put("m", new LogicJSONNumber(i_mode));
 
 			return jsonObject;
 		}
@@ -91,7 +91,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 		{
 			base.LoadFromJSON(jsonRoot);
 			m_heroData = LogicJSONHelper.GetDataFromObject(jsonRoot, "h", LogicDataType.HERO, null) as LogicHeroData;
-			m_mode = LogicJSONHelper.GetInt(jsonRoot, "m", 0);
+			i_mode = LogicJSONHelper.GetInt(jsonRoot, "m", 0);
 		}
 	}
 }

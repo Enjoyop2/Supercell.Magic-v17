@@ -5,47 +5,47 @@ namespace Supercell.Magic.Logic.Message.Scoring
 {
 	public class AvatarTournamentResultEntry : TournamentResultEntry
 	{
-		private int m_value32;
-		private int m_expLevel;
-		private int m_attackWinCount;
-		private int m_attackLoseCount;
-		private int m_defenseWinCount;
-		private int m_defenseLoseCount;
-		private int m_leagueType;
-		private string m_country;
+		private int i_value32;
+		private int i_expLevel;
+		private int i_attackWinCount;
+		private int i_attackLoseCount;
+		private int i_defenseWinCount;
+		private int i_defenseLoseCount;
+		private int i_leagueType;
+		private string s_country;
 		private LogicLong m_homeId;
-		private int m_value100;
-		private int m_value104;
+		private int i_value100;
+		private int i_value104;
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeData;
+		private string s_allianceName;
+		private int i_allianceBadgeData;
 
 		public AvatarTournamentResultEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value32 = stream.ReadInt();
-			m_expLevel = stream.ReadInt();
-			m_attackWinCount = stream.ReadInt();
-			m_attackLoseCount = stream.ReadInt();
-			m_defenseWinCount = stream.ReadInt();
-			m_defenseLoseCount = stream.ReadInt();
-			m_leagueType = stream.ReadInt();
-			m_country = stream.ReadString(900000);
+			i_value32 = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
+			i_attackWinCount = stream.ReadInt();
+			i_attackLoseCount = stream.ReadInt();
+			i_defenseWinCount = stream.ReadInt();
+			i_defenseLoseCount = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
+			s_country = stream.ReadString(900000);
 			m_homeId = stream.ReadLong();
-			m_value100 = stream.ReadInt();
-			m_value104 = stream.ReadInt();
+			i_value100 = stream.ReadInt();
+			i_value104 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceBadgeData = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceBadgeData = stream.ReadInt();
 			}
 		}
 
@@ -53,24 +53,24 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Encode(stream);
 
-			stream.WriteInt(m_value32);
-			stream.WriteInt(m_expLevel);
-			stream.WriteInt(m_attackWinCount);
-			stream.WriteInt(m_attackLoseCount);
-			stream.WriteInt(m_defenseWinCount);
-			stream.WriteInt(m_defenseLoseCount);
-			stream.WriteInt(m_leagueType);
-			stream.WriteString(m_country);
+			stream.WriteInt(i_value32);
+			stream.WriteInt(i_expLevel);
+			stream.WriteInt(i_attackWinCount);
+			stream.WriteInt(i_attackLoseCount);
+			stream.WriteInt(i_defenseWinCount);
+			stream.WriteInt(i_defenseLoseCount);
+			stream.WriteInt(i_leagueType);
+			stream.WriteString(s_country);
 			stream.WriteLong(m_homeId);
-			stream.WriteInt(m_value100);
-			stream.WriteInt(m_value104);
+			stream.WriteInt(i_value100);
+			stream.WriteInt(i_value104);
 
 			if (m_allianceId != null)
 			{
 				stream.WriteBoolean(true);
 				stream.WriteLong(m_allianceId);
-				stream.WriteString(m_allianceName);
-				stream.WriteInt(m_allianceBadgeData);
+				stream.WriteString(s_allianceName);
+				stream.WriteInt(i_allianceBadgeData);
 			}
 			else
 			{
@@ -82,90 +82,90 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Destruct();
 
-			m_value32 = 0;
-			m_expLevel = 0;
-			m_attackWinCount = 0;
-			m_attackLoseCount = 0;
-			m_defenseWinCount = 0;
-			m_defenseLoseCount = 0;
-			m_leagueType = 0;
-			m_country = null;
+			i_value32 = 0;
+			i_expLevel = 0;
+			i_attackWinCount = 0;
+			i_attackLoseCount = 0;
+			i_defenseWinCount = 0;
+			i_defenseLoseCount = 0;
+			i_leagueType = 0;
+			s_country = null;
 			m_homeId = null;
-			m_value100 = 0;
-			m_value104 = 0;
+			i_value100 = 0;
+			i_value104 = 0;
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public int GetAttackWinCount()
 		{
-			return m_attackWinCount;
+			return i_attackWinCount;
 		}
 
 		public void SetAttackWinCount(int value)
 		{
-			m_attackWinCount = value;
+			i_attackWinCount = value;
 		}
 
 		public int GetAttackLoseCount()
 		{
-			return m_attackLoseCount;
+			return i_attackLoseCount;
 		}
 
 		public void SetAttackLoseCount(int value)
 		{
-			m_attackLoseCount = value;
+			i_attackLoseCount = value;
 		}
 
 		public int GetDefenseWinCount()
 		{
-			return m_defenseWinCount;
+			return i_defenseWinCount;
 		}
 
 		public void SetDefenseWinCount(int value)
 		{
-			m_defenseWinCount = value;
+			i_defenseWinCount = value;
 		}
 
 		public int GetDefenseLoseCount()
 		{
-			return m_defenseLoseCount;
+			return i_defenseLoseCount;
 		}
 
 		public void SetDefenseLoseCount(int value)
 		{
-			m_defenseLoseCount = value;
+			i_defenseLoseCount = value;
 		}
 
 		public int GetLeagueType()
 		{
-			return m_leagueType;
+			return i_leagueType;
 		}
 
 		public void SetLeagueType(int value)
 		{
-			m_leagueType = value;
+			i_leagueType = value;
 		}
 
 		public string GetCountry()
 		{
-			return m_country;
+			return s_country;
 		}
 
 		public void SetCountry(string value)
 		{
-			m_country = value;
+			s_country = value;
 		}
 
 		public LogicLong GetHomeId()
@@ -190,22 +190,22 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 	}
 }

@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Command.Server
 	{
 		private const int BANK_MULTIPLIER = 125; // row of variables.csv
 
-		private int m_elixirCount;
+		private int i_elixirCount;
 		private LogicLong m_rewardId;
 
 		public LogicBuilderBaseDefenseLootAwardedCommand()
@@ -24,14 +24,14 @@ namespace Supercell.Magic.Logic.Command.Server
 		internal LogicBuilderBaseDefenseLootAwardedCommand(LogicLong rewardId, int elixirCount)
 		{
 			m_rewardId = rewardId;
-			m_elixirCount = elixirCount;
+			i_elixirCount = elixirCount;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_elixirCount = stream.ReadVInt();
+			i_elixirCount = stream.ReadVInt();
 			m_rewardId = stream.ReadLong();
 		}
 
@@ -39,7 +39,7 @@ namespace Supercell.Magic.Logic.Command.Server
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_elixirCount);
+			encoder.WriteVInt(i_elixirCount);
 			encoder.WriteLong(m_rewardId);
 		}
 
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Server
 
 			LogicResourceData elixirData = LogicDataTables.GetElixir2Data();
 			int prevCount = storageComponent.GetCount(elixirData);
-			int count = LogicMath.Min(prevCount + m_elixirCount, storageComponent.GetMax(elixirData));
+			int count = LogicMath.Min(prevCount + i_elixirCount, storageComponent.GetMax(elixirData));
 
 			storageComponent.SetCount(elixirData, count);
 

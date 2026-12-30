@@ -36,12 +36,12 @@ namespace Supercell.Magic.Logic.GameObject
 		private LogicEffectTimerManager m_effectTimerManager;
 		private LogicArrayList<LogicGameObject> m_slaves;
 
-		private int m_damageTime;
-		private int m_preventsHealingTime;
-		private int m_stealthTime;
-		private int m_stunTime;
-		private int m_spellTimer;
-		private bool m_value269;
+		private int i_damageTime;
+		private int i_preventsHealingTime;
+		private int i_stealthTime;
+		private int i_stunTime;
+		private int i_spellTimer;
+		private bool b_value269;
 
 		public LogicGameObject(LogicGameObjectData data, LogicLevel level, int villageType)
 		{
@@ -61,12 +61,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetStealthTime()
 		{
-			return m_stealthTime;
+			return i_stealthTime;
 		}
 
 		public void SetValue269(bool value)
 		{
-			m_value269 = value;
+			b_value269 = value;
 		}
 
 		public virtual void Destruct()
@@ -377,7 +377,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return true;
 			}
 
-			if (m_stunTime < 1)
+			if (i_stunTime < 1)
 			{
 				return false;
 			}
@@ -403,7 +403,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return (100 - GetFreezePercent()) * value / 100;
 			}
 
-			if (m_stunTime >= 1)
+			if (i_stunTime >= 1)
 			{
 				LogicMovementComponent movementComponent = GetMovementComponent();
 
@@ -418,7 +418,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void Stun(int time)
 		{
-			m_stunTime = LogicMath.Max(m_stunTime, time);
+			i_stunTime = LogicMath.Max(i_stunTime, time);
 		}
 
 		public void ReduceSpeed(int time, int speed)
@@ -440,12 +440,12 @@ namespace Supercell.Magic.Logic.GameObject
 				return true;
 			}
 
-			return m_stealthTime > 0;
+			return i_stealthTime > 0;
 		}
 
 		public bool IsOvergrowthActive()
 		{
-			if (m_stealthTime < 1)
+			if (i_stealthTime < 1)
 			{
 				return false;
 			}
@@ -456,16 +456,16 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetOvergrowthTimeTicks()
 		{
-			return LogicMath.Min(LogicMath.Min(m_stealthTime, GetFreezeTime()), GetHitpointComponent().GetShieldTime());
+			return LogicMath.Min(LogicMath.Min(i_stealthTime, GetFreezeTime()), GetHitpointComponent().GetShieldTime());
 		}
 
 		public void StartSpellTimer(int time)
 		{
 			if (time >= 1 && (IsWall() || IsJumpable()))
 			{
-				bool started = m_spellTimer == 0;
+				bool started = i_spellTimer == 0;
 
-				m_spellTimer = time;
+				i_spellTimer = time;
 
 				if (started)
 				{
@@ -478,7 +478,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetSpellTimer()
 		{
-			return m_spellTimer;
+			return i_spellTimer;
 		}
 
 		public bool IsPet()
@@ -519,7 +519,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetStealthTime(int time)
 		{
-			m_stealthTime = time;
+			i_stealthTime = time;
 		}
 
 		public LogicComponentManager GetComponentManager()
@@ -997,35 +997,35 @@ namespace Supercell.Magic.Logic.GameObject
 				m_effectTimerManager.Tick();
 			}
 
-			if (m_stunTime > 0)
+			if (i_stunTime > 0)
 			{
-				m_stunTime -= 1;
+				i_stunTime -= 1;
 			}
 
-			if (m_preventsHealingTime > 0)
+			if (i_preventsHealingTime > 0)
 			{
-				m_preventsHealingTime -= 1;
+				i_preventsHealingTime -= 1;
 			}
 
-			if (m_stealthTime > 0)
+			if (i_stealthTime > 0)
 			{
-				m_stealthTime -= 1;
+				i_stealthTime -= 1;
 			}
 
-			if (m_spellTimer >= 1)
+			if (i_spellTimer >= 1)
 			{
-				m_spellTimer = LogicMath.Max(m_spellTimer, 64) - 64;
+				i_spellTimer = LogicMath.Max(i_spellTimer, 64) - 64;
 
-				if (m_spellTimer == 0)
+				if (i_spellTimer == 0)
 				{
 					RefreshPassable();
 					m_level.ClearAreaIndices(0);
 				}
 			}
 
-			if (m_damageTime > 0)
+			if (i_damageTime > 0)
 			{
-				m_damageTime -= 1;
+				i_damageTime -= 1;
 			}
 		}
 

@@ -6,8 +6,8 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	{
 		public const int MESSAGE_TYPE = 27349;
 
-		private int m_memberCount;
-		private int m_onlineMemberCount;
+		private int i_memberCount;
+		private int i_onlineMemberCount;
 
 		public AllianceOnlineStatusUpdatedMessage() : this(0)
 		{
@@ -23,16 +23,16 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		{
 			base.Decode();
 
-			m_onlineMemberCount = m_stream.ReadVInt();
-			m_memberCount = m_stream.ReadVInt();
+			i_onlineMemberCount = m_stream.ReadVInt();
+			i_memberCount = m_stream.ReadVInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteVInt(m_onlineMemberCount);
-			m_stream.WriteVInt(m_memberCount);
+			m_stream.WriteVInt(i_onlineMemberCount);
+			m_stream.WriteVInt(i_memberCount);
 		}
 
 		public override short GetMessageType()
@@ -52,22 +52,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetMembersOnline()
 		{
-			return m_onlineMemberCount;
+			return i_onlineMemberCount;
 		}
 
 		public void SetMembersOnline(int value)
 		{
-			m_onlineMemberCount = value;
+			i_onlineMemberCount = value;
 		}
 
 		public int GetMembersCount()
 		{
-			return m_memberCount;
+			return i_memberCount;
 		}
 
 		public void SetMembersCount(int value)
 		{
-			m_memberCount = value;
+			i_memberCount = value;
 		}
 	}
 }

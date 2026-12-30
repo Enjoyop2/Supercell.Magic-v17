@@ -9,14 +9,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Changes the mode of a hero in the village.</summary>
 	public sealed class LogicSetHeroModeHomeCommand : LogicCommand
 	{
-		private int m_mode;
+		private int i_mode;
 		private LogicHeroData m_heroData;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_mode = stream.ReadVInt();
+			i_mode = stream.ReadVInt();
 			m_heroData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO) as LogicHeroData;
 		}
 
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_mode);
+			encoder.WriteVInt(i_mode);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
@@ -46,21 +46,21 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_mode < 0 || m_mode > 1)
+			if (i_mode < 0 || i_mode > 1)
 			{
 				return -3;
 			}
 
 			LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
 
-			if (homeOwnerAvatar.GetHeroMode(m_heroData) == m_mode)
+			if (homeOwnerAvatar.GetHeroMode(m_heroData) == i_mode)
 			{
 				return -4;
 			}
 
-			homeOwnerAvatar.SetHeroMode(m_heroData, m_mode);
-			homeOwnerAvatar.GetChangeListener().CommodityCountChanged(3, m_heroData, m_mode);
-			level.GetGameListener().OnHeroModeChanged(m_heroData, m_mode);
+			homeOwnerAvatar.SetHeroMode(m_heroData, i_mode);
+			homeOwnerAvatar.GetChangeListener().CommodityCountChanged(3, m_heroData, i_mode);
+			level.GetGameListener().OnHeroModeChanged(m_heroData, i_mode);
 			return 0;
 		}
 	}

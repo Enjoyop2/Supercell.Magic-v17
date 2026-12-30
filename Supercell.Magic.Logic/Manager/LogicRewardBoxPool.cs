@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicRewardBoxPool: how many of each chest are left in a pool.</summary>
 	public class LogicRewardBoxPool
 	{
-		private string m_poolId;
+		private string s_poolId;
 
 		private readonly Dictionary<string, int> m_boxes = new Dictionary<string, int>();
 
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public LogicRewardBoxPool(string poolId)
 		{
-			m_poolId = poolId;
+			s_poolId = poolId;
 		}
 
 		public Dictionary<string, int> GetBoxes()
@@ -28,7 +28,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_poolId = LogicJSONHelper.GetString(jsonObject, "m_poolId", string.Empty, false);
+			s_poolId = LogicJSONHelper.GetString(jsonObject, "m_poolId", string.Empty, false);
 
 			LogicJSONArray boxArray = jsonObject.GetJSONArray("boxes");
 
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Manager
 			LogicJSONObject jsonObject = new LogicJSONObject();
 			LogicJSONArray boxArray = new LogicJSONArray(m_boxes.Count);
 
-			jsonObject.Put("m_poolId", new LogicJSONString(m_poolId));
+			jsonObject.Put("m_poolId", new LogicJSONString(s_poolId));
 
 			foreach (KeyValuePair<string, int> box in m_boxes)
 			{

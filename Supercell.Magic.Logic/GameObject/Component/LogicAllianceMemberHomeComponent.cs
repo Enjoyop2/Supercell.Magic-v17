@@ -7,15 +7,15 @@ namespace Supercell.Magic.Logic.GameObject.Component
 	public class LogicAllianceMemberHomeComponent : LogicComponent
 	{
 		private LogicLong m_avatarId;
-		private string m_name;
-		private int m_slot;
-		private bool m_occupied;
+		private string s_name;
+		private int i_slot;
+		private bool b_occupied;
 
 		public LogicAllianceMemberHomeComponent(LogicGameObject gameObject) : base(gameObject)
 		{
 			m_avatarId = new LogicLong();
-			m_name = string.Empty;
-			m_slot = -1;
+			s_name = string.Empty;
+			i_slot = -1;
 		}
 
 		public override LogicComponentType GetComponentType()
@@ -30,30 +30,30 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string value)
 		{
-			m_name = value;
+			s_name = value;
 		}
 
 		public bool IsOccupied()
 		{
-			return m_occupied;
+			return b_occupied;
 		}
 
 		public void Occupy(LogicLong avatarId)
 		{
 			m_avatarId = avatarId.Clone();
-			m_occupied = true;
+			b_occupied = true;
 		}
 
 		public void ClearOut()
 		{
 			m_avatarId = new LogicLong();
-			m_name = string.Empty;
-			m_occupied = false;
+			s_name = string.Empty;
+			b_occupied = false;
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
@@ -71,17 +71,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (nameString != null)
 			{
-				m_name = nameString.GetStringValue();
+				s_name = nameString.GetStringValue();
 			}
 
 			if (slotNumber != null)
 			{
-				m_slot = slotNumber.GetIntValue();
+				i_slot = slotNumber.GetIntValue();
 			}
 
 			if (occupiedBoolean != null)
 			{
-				m_occupied = occupiedBoolean.IsTrue();
+				b_occupied = occupiedBoolean.IsTrue();
 			}
 		}
 
@@ -93,9 +93,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
 			jsonObject.Put("avId", new LogicJSONNumber((long)m_avatarId));
-			jsonObject.Put("name", new LogicJSONString(m_name));
-			jsonObject.Put("slot", new LogicJSONNumber(m_slot));
-			jsonObject.Put("occ", new LogicJSONBoolean(m_occupied));
+			jsonObject.Put("name", new LogicJSONString(s_name));
+			jsonObject.Put("slot", new LogicJSONNumber(i_slot));
+			jsonObject.Put("occ", new LogicJSONBoolean(b_occupied));
 		}
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)

@@ -15,9 +15,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private readonly LogicResourceData m_resourceData;
 		private readonly LogicTimer m_resourceTimer;
 
-		private int m_availableLoot;
-		private int m_maxResources;
-		private int m_productionPer100Hour;
+		private int i_availableLoot;
+		private int i_maxResources;
+		private int i_productionPer100Hour;
 
 		public LogicResourceProductionComponent(LogicGameObject gameObject, LogicResourceData data) : base(gameObject)
 		{
@@ -39,9 +39,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			int totalTime = 0;
 
-			if (m_productionPer100Hour >= 1)
+			if (i_productionPer100Hour >= 1)
 			{
-				totalTime = (int)(360000L * m_maxResources / m_productionPer100Hour);
+				totalTime = (int)(360000L * i_maxResources / i_productionPer100Hour);
 			}
 
 			m_resourceTimer.StartTimer(totalTime, m_parent.GetLevel().GetLogicTime(), false, -1);
@@ -49,8 +49,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetProduction(int productionPer100Hour, int maxResources, bool restartTimer)
 		{
-			m_productionPer100Hour = productionPer100Hour;
-			m_maxResources = maxResources;
+			i_productionPer100Hour = productionPer100Hour;
+			i_maxResources = maxResources;
 
 			if (restartTimer)
 			{
@@ -61,15 +61,15 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public void SetResourceAmount(int amount)
 		{
 			// v17.360.13 LogicResourceProductionComponent::setResourceAmount (0x100B6D540)
-			int resources = LogicMath.Clamp(amount, 0, m_maxResources);
+			int resources = LogicMath.Clamp(amount, 0, i_maxResources);
 
 			if (resources >= 1)
 			{
 				int remainingTime = 0;
 
-				if (m_productionPer100Hour >= 1)
+				if (i_productionPer100Hour >= 1)
 				{
-					remainingTime = (int)(360000L * m_maxResources / m_productionPer100Hour) - (int)(360000L * resources / m_productionPer100Hour);
+					remainingTime = (int)(360000L * i_maxResources / i_productionPer100Hour) - (int)(360000L * resources / i_productionPer100Hour);
 				}
 
 				m_resourceTimer.StartTimer(remainingTime, m_parent.GetLevel().GetLogicTime(), false, -1);
@@ -78,14 +78,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetStealableResourceCount()
 		{
-			return LogicMath.Min(GetResourceCount(), m_availableLoot);
+			return LogicMath.Min(GetResourceCount(), i_availableLoot);
 		}
 
 		public int GetResourceCount()
 		{
-			if (m_productionPer100Hour > 0)
+			if (i_productionPer100Hour > 0)
 			{
-				int totalTime = (int)(360000L * m_maxResources / m_productionPer100Hour);
+				int totalTime = (int)(360000L * i_maxResources / i_productionPer100Hour);
 
 				if (totalTime > 0)
 				{
@@ -93,10 +93,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					if (remainingTime != 0)
 					{
-						return (int)((long)m_productionPer100Hour * (totalTime - remainingTime) / 360000L);
+						return (int)((long)i_productionPer100Hour * (totalTime - remainingTime) / 360000L);
 					}
 
-					return m_maxResources;
+					return i_maxResources;
 				}
 			}
 
@@ -111,18 +111,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (removeCount >= 1)
 			{
-				int totalTime = (int)(360000L * m_maxResources / m_productionPer100Hour);
+				int totalTime = (int)(360000L * i_maxResources / i_productionPer100Hour);
 				int remainingTime;
 
-				if (m_productionPer100Hour <= 180000)
+				if (i_productionPer100Hour <= 180000)
 				{
 					// Two seconds or more for one piece: the part of the next piece that is done stays.
 					remainingTime = LogicMath.Clamp(m_resourceTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()) +
-													(int)(360000L * removeCount / m_productionPer100Hour), 0, totalTime);
+													(int)(360000L * removeCount / i_productionPer100Hour), 0, totalTime);
 				}
 				else
 				{
-					remainingTime = totalTime - (int)(360000L * (resourceCount - removeCount) / m_productionPer100Hour);
+					remainingTime = totalTime - (int)(360000L * (resourceCount - removeCount) / i_productionPer100Hour);
 				}
 
 				m_resourceTimer.StartTimer(remainingTime, m_parent.GetLevel().GetLogicTime(), false, -1);
@@ -210,16 +210,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			checksum.StartObject("LogicResourceProductionComponent");
 			checksum.WriteValue("resourceTimer", m_resourceTimer.GetRemainingSeconds(m_parent.GetLevel().GetLogicTime()));
-			checksum.WriteValue("m_availableLoot", m_availableLoot);
-			checksum.WriteValue("m_maxResources", m_maxResources);
-			checksum.WriteValue("m_productionPer100Hour", m_productionPer100Hour);
+			checksum.WriteValue("m_availableLoot", i_availableLoot);
+			checksum.WriteValue("m_maxResources", i_maxResources);
+			checksum.WriteValue("m_productionPer100Hour", i_productionPer100Hour);
 			checksum.EndObject();
 		}
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
 			LogicJSONNumber resourceTimeObject = jsonObject.GetJSONNumber("res_time");
-			int time = m_productionPer100Hour > 0 ? (int)(360000L * m_maxResources / m_productionPer100Hour) : 0;
+			int time = i_productionPer100Hour > 0 ? (int)(360000L * i_maxResources / i_productionPer100Hour) : 0;
 
 			if (resourceTimeObject != null)
 			{
@@ -243,7 +243,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (homeOwnerAvatar.IsNpcAvatar() || matchType == 3 || matchType == 5 || matchType >= 7 && matchType <= 10 || level.IsNpcReplay() || level.GetGameMode().IsWarScout())
 			{
-				m_availableLoot = 0;
+				i_availableLoot = 0;
 				return;
 			}
 
@@ -261,7 +261,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			m_availableLoot = (int)((long)GetResourceCount() * LogicMath.Min(resourceProductionLootPercentage, 100) / 100L);
+			i_availableLoot = (int)((long)GetResourceCount() * LogicMath.Min(resourceProductionLootPercentage, 100) / 100L);
 		}
 
 		public void ResourcesStolen(int damage, int hp, int lootIncreasePercentage)
@@ -294,7 +294,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						visitorAvatar.CommodityCountChangeHelper(0, bankedResourceData, visitorAvatar.GetVariableByName("PassPerkSavingsMultiplier") * receivedResource);
 					}
 
-					m_availableLoot -= stealableResource;
+					i_availableLoot -= stealableResource;
 				}
 			}
 		}

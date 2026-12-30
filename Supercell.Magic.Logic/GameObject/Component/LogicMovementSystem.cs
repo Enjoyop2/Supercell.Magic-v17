@@ -30,26 +30,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private LogicArrayList<LogicVector2> m_wayPoints;
 		private LogicGameObject m_patrolPost;
 
-		private bool m_ignorePush;
-		private bool m_value77;
-		private bool m_value80;
-		private bool m_value280; // the path leads over a wall that is jumped over
-		private bool m_removeInvalidBlockingObstacles;
-		private bool m_useAccurateRoundingForMovement;
+		private bool b_ignorePush;
+		private bool b_value77;
+		private bool b_value80;
+		private bool b_value280; // the path leads over a wall that is jumped over
+		private bool b_removeInvalidBlockingObstacles;
+		private bool b_useAccurateRoundingForMovement;
 
-		private int m_speed;
-		private int m_abilitySpeedBoost;
-		private int m_direction;
-		private int m_pathLength;
-		private int m_value156; // the length of the current part of the path
-		private int m_value160; // what is walked of the current part of the path
-		private int m_value252; // the length of the path when it was made
-		private int m_value272; // the time in ms that the force lasts
-		private int m_value276; // the percentage of the force
-		private int m_waitIdleTime;
-		private int m_pushTime;
+		private int i_speed;
+		private int i_abilitySpeedBoost;
+		private int i_direction;
+		private int i_pathLength;
+		private int i_value156; // the length of the current part of the path
+		private int i_value160; // what is walked of the current part of the path
+		private int i_value252; // the length of the path when it was made
+		private int i_value272; // the time in ms that the force lasts
+		private int i_value276; // the percentage of the force
+		private int i_waitIdleTime;
+		private int i_pushTime;
 		private int m_pushInitTime = 500;
-		private int m_patrolAreaCounter;
+		private int i_patrolAreaCounter;
 
 		private readonly int[] m_boostTime = new int[LogicMovementSystem.BOOST_SLOTS];
 		private readonly int[] m_boostSpeed = new int[LogicMovementSystem.BOOST_SLOTS];
@@ -58,13 +58,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetValue77(bool value)
 		{
-			m_value77 = value;
+			b_value77 = value;
 		}
 
 		/// <summary>The speed without boosts, slowdowns and frost.</summary>
 		public int GetValue136()
 		{
-			return m_speed;
+			return i_speed;
 		}
 
 		public void Init(int speed, LogicMovementComponent parent, LogicPathFinder pathFinder)
@@ -81,10 +81,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (parent != null && parent.GetParent() != null)
 			{
-				m_removeInvalidBlockingObstacles = parent.GetParent().GetLevel().GetLiveGlobalManager().RemoveInvalidBlockingObstacles();
+				b_removeInvalidBlockingObstacles = parent.GetParent().GetLevel().GetLiveGlobalManager().RemoveInvalidBlockingObstacles();
 			}
 
-			m_useAccurateRoundingForMovement = LogicDataTables.GetGlobals().UseAccurateRoundingForMovement();
+			b_useAccurateRoundingForMovement = LogicDataTables.GetGlobals().UseAccurateRoundingForMovement();
 		}
 
 		public void Destruct()
@@ -111,9 +111,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetSpeed()
 		{
-			int speed = LogicMath.Max(LogicMath.Max(m_boostSpeed[0], m_boostSpeed[1]), LogicMath.Max(m_boostSpeed[2], 0)) + m_speed;
+			int speed = LogicMath.Max(LogicMath.Max(m_boostSpeed[0], m_boostSpeed[1]), LogicMath.Max(m_boostSpeed[2], 0)) + i_speed;
 
-			speed = LogicMath.Max(speed, m_abilitySpeedBoost + m_speed);
+			speed = LogicMath.Max(speed, i_abilitySpeedBoost + i_speed);
 
 			for (int i = LogicMovementSystem.SLOW_SLOTS_START; i < LogicMovementSystem.BOOST_SLOTS; i++)
 			{
@@ -141,27 +141,27 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetSpeed(int speed)
 		{
-			m_speed = 16 * speed / 1000;
+			i_speed = 16 * speed / 1000;
 		}
 
 		public void SetAbilitySpeedBoost(int speed)
 		{
-			m_abilitySpeedBoost = 16 * speed / 1000;
+			i_abilitySpeedBoost = 16 * speed / 1000;
 		}
 
 		public int GetDirection()
 		{
-			return m_direction;
+			return i_direction;
 		}
 
 		public void SetDirection(int angle)
 		{
-			m_direction = angle;
+			i_direction = angle;
 		}
 
 		public bool IgnorePush()
 		{
-			return m_ignorePush;
+			return b_ignorePush;
 		}
 
 		public LogicVector2 GetPosition()
@@ -181,40 +181,40 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetPathLength()
 		{
-			return m_pathLength;
+			return i_pathLength;
 		}
 
 		public int GetValue160()
 		{
-			return m_value160;
+			return i_value160;
 		}
 
 		public bool GetValue80()
 		{
-			return m_value80;
+			return b_value80;
 		}
 
 		public void SetValue80(bool value)
 		{
-			m_value80 = value;
+			b_value80 = value;
 		}
 
 		public bool GetValue280()
 		{
-			return m_value280;
+			return b_value280;
 		}
 
 		public void ClearPath()
 		{
 			m_blockingObstacles.Clear();
 			m_value184.Clear();
-			m_value80 = false;
+			b_value80 = false;
 			m_path.Clear();
-			m_pathLength = 0;
-			m_value252 = 0;
-			m_value156 = 0;
-			m_value160 = 0;
-			m_value280 = false;
+			i_pathLength = 0;
+			i_value252 = 0;
+			i_value156 = 0;
+			i_value160 = 0;
+			b_value280 = false;
 		}
 
 		public bool NotMoving()
@@ -229,21 +229,21 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		private void CalculatePathLength()
 		{
-			m_pathLength = 0;
-			m_value156 = 0;
-			m_value160 = 0;
+			i_pathLength = 0;
+			i_value156 = 0;
+			i_value160 = 0;
 
 			if (m_path.Size() > 0)
 			{
 				int length = m_position.GetDistance(m_path[m_path.Size() - 1]);
 
-				m_pathLength = length;
-				m_value156 = length;
+				i_pathLength = length;
+				i_value156 = length;
 				m_value148.Set(m_position.m_x, m_position.m_y);
 
 				for (int i = 0; i < m_path.Size() - 1; i++)
 				{
-					m_pathLength += m_path[i].GetDistance(m_path[i + 1]);
+					i_pathLength += m_path[i].GetDistance(m_path[i + 1]);
 				}
 			}
 		}
@@ -256,7 +256,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (m_moveDistance.m_x != 0 || m_moveDistance.m_y != 0)
 			{
-				m_direction = m_moveDistance.GetAngle();
+				i_direction = m_moveDistance.GetAngle();
 			}
 		}
 
@@ -288,7 +288,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				m_path.Add(new LogicVector2(x, y));
 				CalculatePathLength();
-				m_value252 = m_pathLength;
+				i_value252 = i_pathLength;
 				CalculateDirection();
 			}
 		}
@@ -338,17 +338,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			if (m_waitIdleTime >= 1)
+			if (i_waitIdleTime >= 1)
 			{
-				m_waitIdleTime -= 16;
+				i_waitIdleTime -= 16;
 				return;
 			}
 
-			if (m_pushTime >= 1)
+			if (i_pushTime >= 1)
 			{
 				UpdatePushBack();
 			}
-			else if ((m_value272 > 0 || m_value276 >= 1) && !m_parent.IsInNotPassablePosition())
+			else if ((i_value272 > 0 || i_value276 >= 1) && !m_parent.IsInNotPassablePosition())
 			{
 				UpdateForce();
 			}
@@ -360,18 +360,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				{
 					LogicVector2 nextPoint = m_path[m_path.Size() - 1];
 
-					m_value160 += remaining;
-					remaining = m_value160 - m_value156;
+					i_value160 += remaining;
+					remaining = i_value160 - i_value156;
 
 					if (remaining < 0)
 					{
 						m_moveDistance.Set(nextPoint.m_x - m_value148.m_x, nextPoint.m_y - m_value148.m_y);
-						m_moveDistance.Normalize(m_value160);
+						m_moveDistance.Normalize(i_value160);
 
 						int x = m_moveDistance.m_x + m_value148.m_x;
 						int y = m_moveDistance.m_y + m_value148.m_y;
 
-						if (m_useAccurateRoundingForMovement && m_parent == null && (x & 0x1FF) == 0 && (y & 0x1FF) == 0)
+						if (b_useAccurateRoundingForMovement && m_parent == null && (x & 0x1FF) == 0 && (y & 0x1FF) == 0)
 						{
 							x = LogicMath.Clamp(x, m_position.m_x & ~0xFF, m_position.m_x | 0xFF);
 							y = LogicMath.Clamp(y, m_position.m_y & ~0xFF, m_position.m_y | 0xFF);
@@ -382,14 +382,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 
 					SetPosition(nextPoint.m_x, nextPoint.m_y);
-					m_pathLength -= m_value156;
+					i_pathLength -= i_value156;
 					m_path.Remove(m_path.Size() - 1);
-					m_value160 = 0;
+					i_value160 = 0;
 
 					if (m_path.Size() == 0)
 					{
-						m_pathLength = 0;
-						m_value156 = 0;
+						i_pathLength = 0;
+						i_value156 = 0;
 						MoveComplete(level);
 
 						break;
@@ -399,8 +399,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					m_value148.Set(m_position.m_x, m_position.m_y);
 					m_moveDistance.Set(nextPoint.m_x - m_position.m_x, nextPoint.m_y - m_position.m_y);
-					m_direction = m_moveDistance.GetAngle();
-					m_value156 = m_moveDistance.GetLength();
+					i_direction = m_moveDistance.GetAngle();
+					i_value156 = m_moveDistance.GetLength();
 				}
 			}
 
@@ -426,14 +426,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void UpdatePushBack()
 		{
-			int startSpeed = m_pushTime * m_pushTime / m_pushInitTime;
+			int startSpeed = i_pushTime * i_pushTime / m_pushInitTime;
 			int endSpeed = m_pushInitTime - startSpeed;
 			int pushBackX = (startSpeed * m_pushBackStartPosition.m_x + endSpeed * m_pushBackEndPosition.m_x) / m_pushInitTime;
 			int pushBackY = (startSpeed * m_pushBackStartPosition.m_y + endSpeed * m_pushBackEndPosition.m_y) / m_pushInitTime;
 
 			LogicTileMap tileMap = m_pathFinder != null ? m_pathFinder.GetTileMap() : m_parent.GetParent().GetTileMap();
 
-			if (m_parent == null || m_parent.IsFlying() || m_ignorePush || tileMap.IsPassablePathFinder(pushBackX >> 8, pushBackY >> 8))
+			if (m_parent == null || m_parent.IsFlying() || b_ignorePush || tileMap.IsPassablePathFinder(pushBackX >> 8, pushBackY >> 8))
 			{
 				SetPosition(pushBackX, pushBackY);
 			}
@@ -443,7 +443,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				m_pushBackEndPosition.Set(m_position.m_x, m_position.m_y);
 			}
 
-			m_pushTime -= 16;
+			i_pushTime -= 16;
 
 			LogicGameObject parent = m_parent.GetParent();
 			LogicCombatComponent combatComponent = parent.GetCombatComponent();
@@ -453,16 +453,16 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				LogicGameObject target = combatComponent.GetTarget(0);
 				bool targetInRange = target == null || combatComponent.IsInRange(target, 100);
 
-				if (m_pushTime >= 1)
+				if (i_pushTime >= 1)
 				{
 					return;
 				}
 
-				m_pushTime = 0;
+				i_pushTime = 0;
 
 				if (parent.GetGameObjectType() == LogicGameObjectType.CHARACTER)
 				{
-					if (((LogicCharacter)parent).GetCharacterData().GetPickNewTargetAfterPushback() || m_value77 || m_speed <= 0 && !targetInRange)
+					if (((LogicCharacter)parent).GetCharacterData().GetPickNewTargetAfterPushback() || b_value77 || i_speed <= 0 && !targetInRange)
 					{
 						combatComponent.ForceNewTarget(-1, false);
 					}
@@ -470,22 +470,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				m_parent.NewTargetFound();
 				combatComponent.StopAttack();
-				m_ignorePush = false;
-				m_value77 = false;
+				b_ignorePush = false;
+				b_value77 = false;
 			}
-			else if (m_pushTime <= 0)
+			else if (i_pushTime <= 0)
 			{
-				m_pushTime = 0;
+				i_pushTime = 0;
 				m_parent.NewTargetFound();
-				m_ignorePush = false;
-				m_value77 = false;
+				b_ignorePush = false;
+				b_value77 = false;
 			}
 		}
 
 		public void UpdateForce()
 		{
-			m_value272 -= 16;
-			m_moveDistance.Set(m_value276 * m_force.m_x / 100 + m_position.m_x, m_value276 * m_force.m_y / 100 + m_position.m_y);
+			i_value272 -= 16;
+			m_moveDistance.Set(i_value276 * m_force.m_x / 100 + m_position.m_x, i_value276 * m_force.m_y / 100 + m_position.m_y);
 
 			if (!m_parent.IsFlying() && !m_parent.GetValue410())
 			{
@@ -495,14 +495,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			SetPosition(m_moveDistance.m_x, m_moveDistance.m_y);
 
-			if (m_value272 <= 0)
+			if (i_value272 <= 0)
 			{
-				m_value272 = 0;
-				m_value276 -= 5;
+				i_value272 = 0;
+				i_value276 -= 5;
 
-				if (m_value276 <= 0)
+				if (i_value276 <= 0)
 				{
-					m_value276 = 0;
+					i_value276 = 0;
 
 					LogicCombatComponent combatComponent = m_parent.GetParent().GetCombatComponent();
 
@@ -518,7 +518,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetPosition(int x, int y)
 		{
-			if (m_parent == null || m_parent.IsFlying() || m_parent.GetJump() > 0 || m_parent.IsUnderground() || m_ignorePush ||
+			if (m_parent == null || m_parent.IsFlying() || m_parent.GetJump() > 0 || m_parent.IsUnderground() || b_ignorePush ||
 				m_parent.GetValue410() || m_position.m_x >> 8 == x >> 8 && m_position.m_y >> 8 == y >> 8)
 			{
 				m_position.Set(x, y);
@@ -618,18 +618,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsPushed()
 		{
-			return m_pushTime > 0;
+			return i_pushTime > 0;
 		}
 
 		public void MoveComplete(LogicLevel level)
 		{
-			if (m_wayPoints != null && m_wayPoints.Size() >= 1 && m_pathLength == m_value160)
+			if (m_wayPoints != null && m_wayPoints.Size() >= 1 && i_pathLength == i_value160)
 			{
 				for (int i = m_wayPoints.Size(); i > 0; i--)
 				{
-					m_patrolAreaCounter = (m_patrolAreaCounter + 1) % m_wayPoints.Size();
+					i_patrolAreaCounter = (i_patrolAreaCounter + 1) % m_wayPoints.Size();
 
-					LogicVector2 wayPoint = m_wayPoints[m_patrolAreaCounter];
+					LogicVector2 wayPoint = m_wayPoints[i_patrolAreaCounter];
 
 					if (m_parent != null && m_parent.IsFlying())
 					{
@@ -648,14 +648,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				if (m_patrolPost != null && m_patrolPost.GetDefenceUnitProduction() != null)
 				{
 					bool combatState = level.IsInCombatState();
-					m_waitIdleTime = level.GetLogicTime().GetTick() % (combatState ? 200 : 3000) + (combatState ? 100 : 5000);
+					i_waitIdleTime = level.GetLogicTime().GetTick() % (combatState ? 200 : 3000) + (combatState ? 100 : 5000);
 				}
 			}
 		}
 
 		public void SkipPathPoints(int count)
 		{
-			int prevPathLength = m_pathLength;
+			int prevPathLength = i_pathLength;
 			int pathSize = m_path.Size() - count;
 
 			for (int i = 0; i < pathSize; i++)
@@ -672,7 +672,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (LogicDataTables.GetGlobals().PruneMovementPaths())
 			{
-				int distance = prevPathLength - m_pathLength;
+				int distance = prevPathLength - i_pathLength;
 				int obstacleCount = m_value184.Size();
 				int skippedObstacles = 0;
 
@@ -700,7 +700,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			LogicGameObject parent = m_parent?.GetParent();
 
-			if (parent != null && parent.IsFullyFrozen() || m_speed == 0)
+			if (parent != null && parent.IsFullyFrozen() || i_speed == 0)
 			{
 				return false;
 			}
@@ -801,13 +801,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			CalculatePathLength();
-			m_value252 = m_pathLength;
+			i_value252 = i_pathLength;
 
 			if (m_path.Size() >= 1)
 			{
 				CalculateDirection();
 
-				if (m_removeInvalidBlockingObstacles)
+				if (b_removeInvalidBlockingObstacles)
 				{
 					RemoveInvalidBlockingObstacles();
 				}
@@ -837,7 +837,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						{
 							if (canJump && gameObject.GetSpellTimer() > 0)
 							{
-								m_value280 = true;
+								b_value280 = true;
 								continue;
 							}
 
@@ -941,20 +941,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			int pushBackX = (2 * strength * ((parent.Rand(100) & 0x7F) + vector.m_x - 63)) >> 8;
 			int pushBackY = (2 * strength * ((parent.Rand(200) & 0x7F) + vector.m_y - 63)) >> 8;
 
-			if (m_pushTime <= 0)
+			if (i_pushTime <= 0)
 			{
-				m_pushTime = time - 16;
+				i_pushTime = time - 16;
 				m_pushInitTime = time;
 				m_pushBackEndPosition.Set(m_position.m_x + pushBackX, m_position.m_y + pushBackY);
 			}
 			else
 			{
-				m_pushInitTime = m_pushTime + time;
-				m_pushTime = m_pushInitTime - 16;
+				m_pushInitTime = i_pushTime + time;
+				i_pushTime = m_pushInitTime - 16;
 				m_pushBackEndPosition.Set(m_pushBackEndPosition.m_x + pushBackX, m_pushBackEndPosition.m_y + pushBackY);
 			}
 
-			m_ignorePush = false;
+			b_ignorePush = false;
 			m_pushBackStartPosition.Set(m_position.m_x, m_position.m_y);
 
 			return true;
@@ -981,7 +981,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			LogicMovementSystem movementSystem = gameObject.GetMovementComponent().GetMovementSystem();
 
-			if (movementSystem.m_ignorePush || movementSystem.m_pushTime >= 1 && !ignorePrevPush || movementSystem.m_parent == null ||
+			if (movementSystem.b_ignorePush || movementSystem.i_pushTime >= 1 && !ignorePrevPush || movementSystem.m_parent == null ||
 				movementSystem.m_parent.IsInNotPassablePosition() && movementSystem.m_parent.GetJump() > 0 || movementSystem.m_parent.GetParent().IsSiegeMachine())
 			{
 				return false;
@@ -992,26 +992,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				time = distance;
 			}
 
-			movementSystem.m_pushTime = time;
+			movementSystem.i_pushTime = time;
 			movementSystem.m_pushInitTime = time;
 			movementSystem.m_pushBackStartPosition.Set(movementSystem.m_position.m_x, movementSystem.m_position.m_y);
 			movementSystem.m_pushBackEndPosition.Set(movementSystem.m_position.m_x + pushBack.m_x, movementSystem.m_position.m_y + pushBack.m_y);
 
 			int angle = pushBack.GetAngle();
-			movementSystem.m_direction = angle + (angle > 180 ? -180 : 180);
+			movementSystem.i_direction = angle + (angle > 180 ? -180 : 180);
 
 			return true;
 		}
 
 		public bool ManualPushBack(LogicVector2 vector, int time, int id, bool ignorePrevPush, bool verifyPushPosition)
 		{
-			if (m_ignorePush || m_pushTime >= 1 && !ignorePrevPush || m_parent == null ||
+			if (b_ignorePush || i_pushTime >= 1 && !ignorePrevPush || m_parent == null ||
 				m_parent.IsInNotPassablePosition() && m_parent.GetJump() > 0 || m_parent.GetParent().IsSiegeMachine())
 			{
 				return false;
 			}
 
-			m_pushTime = time;
+			i_pushTime = time;
 			m_pushInitTime = time;
 			m_pushBackStartPosition.Set(m_position.m_x, m_position.m_y);
 			m_pushBackEndPosition.Set(m_position.m_x + vector.m_x, m_position.m_y + vector.m_y);
@@ -1048,10 +1048,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				ClearPath();
 			}
 
-			m_ignorePush = verifyPushPosition;
+			b_ignorePush = verifyPushPosition;
 
 			int angle = vector.GetAngle();
-			m_direction = angle + (angle > 180 ? -180 : 180);
+			i_direction = angle + (angle > 180 ? -180 : 180);
 
 			return true;
 		}
@@ -1063,7 +1063,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void ClearPushBack()
 		{
-			m_pushTime = 0;
+			i_pushTime = 0;
 		}
 
 		/// <param name="slot">0 to 2 for a boost, 3 to 5 for a slowdown</param>
@@ -1109,7 +1109,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsBoostedPositively()
 		{
-			return m_abilitySpeedBoost > 0 || m_boostTime[0] > 0 || m_boostTime[1] > 0 || m_boostTime[2] > 0;
+			return i_abilitySpeedBoost > 0 || m_boostTime[0] > 0 || m_boostTime[1] > 0 || m_boostTime[2] > 0;
 		}
 
 		public void PushCharacterOutFromCollision()
@@ -1130,8 +1130,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public void SetForce(LogicVector2 vector, int time, int percentage)
 		{
 			m_force.Set(16 * vector.m_x / 1000, 16 * vector.m_y / 1000);
-			m_value272 = time;
-			m_value276 = LogicMath.Clamp(m_value276 + percentage, 0, 100);
+			i_value272 = time;
+			i_value276 = LogicMath.Clamp(i_value276 + percentage, 0, 100);
 		}
 
 		public LogicGameObject GetPatrolPost()
@@ -1146,12 +1146,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetWaitIdleTime()
 		{
-			return m_waitIdleTime;
+			return i_waitIdleTime;
 		}
 
 		public void SetFreezeTime(int value)
 		{
-			m_waitIdleTime = value;
+			i_waitIdleTime = value;
 		}
 
 		public bool CalculatePatrolArea(LogicBuilding building, LogicLevel level, bool move, int idx)
@@ -1224,7 +1224,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			ClearPatrolPath();
 			m_wayPoints = wayPoints;
-			m_patrolAreaCounter = 0;
+			i_patrolAreaCounter = 0;
 
 			if (!move)
 			{
@@ -1241,12 +1241,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				if (length < closestLength)
 				{
-					m_patrolAreaCounter = i;
+					i_patrolAreaCounter = i;
 					closestLength = length;
 				}
 			}
 
-			LogicVector2 closestPoint = m_wayPoints[m_patrolAreaCounter];
+			LogicVector2 closestPoint = m_wayPoints[i_patrolAreaCounter];
 
 			if (m_parent != null && m_parent.IsFlying())
 			{

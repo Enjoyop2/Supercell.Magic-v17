@@ -8,18 +8,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicStartResearcherApprenticeJobCommand : LogicCommand
 	{
-		private int m_targetId;
+		private int i_targetId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_targetId = stream.ReadVInt();
+			i_targetId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_targetId);
+			encoder.WriteVInt(i_targetId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_targetId == 0)
+			if (i_targetId == 0)
 			{
 				return -1;
 			}
@@ -66,7 +66,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -6;
 			}
 
-			LogicData data = LogicDataTables.GetDataById(m_targetId);
+			LogicData data = LogicDataTables.GetDataById(i_targetId);
 
 			if (data == null)
 			{
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -8;
 			}
 
-			apprentice.StartJob(level, apprentice.GetData().GetBoostTimeSeconds(apprentice.GetLevel()), m_targetId);
+			apprentice.StartJob(level, apprentice.GetData().GetBoostTimeSeconds(apprentice.GetLevel()), i_targetId);
 			level.GetVillagerApprenticeManager().StartCooldown(LogicDataTables.GetGlobals().GetVillagersCooldownTime());
 			return 0;
 		}

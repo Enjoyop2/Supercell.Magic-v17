@@ -5,17 +5,17 @@ namespace Supercell.Magic.Logic.Message.Alliance
 {
 	public class LeftAllianceMemberEntry
 	{
-		private string m_value8;
+		private string s_value8;
 		private LogicLong m_value0;
 
 		public LeftAllianceMemberEntry()
 		{
-			m_value8 = string.Empty;
+			s_value8 = string.Empty;
 		}
 
 		public void Decode(ByteStream stream)
 		{
-			m_value8 = stream.ReadStringReference(1024);
+			s_value8 = stream.ReadStringReference(1024);
 
 			if (stream.ReadBoolean())
 			{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteStringReference(m_value8);
+			encoder.WriteStringReference(s_value8);
 
 			if (m_value0 != null)
 			{
@@ -40,7 +40,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public void Destruct()
 		{
-			m_value8 = string.Empty;
+			s_value8 = string.Empty;
 			m_value0 = null;
 		}
 	}

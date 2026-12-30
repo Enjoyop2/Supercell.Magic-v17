@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicCancelConstructionCommand : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicCancelConstructionCommand()
 		{
@@ -18,18 +18,18 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicCancelConstructionCommand(int gameObjectId)
 		{
-			m_gameObjectId = gameObjectId;
+			i_gameObjectId = gameObjectId;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
+			i_gameObjectId = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
+			encoder.WriteInt(i_gameObjectId);
 			base.Encode(encoder);
 		}
 
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject != null)
 			{

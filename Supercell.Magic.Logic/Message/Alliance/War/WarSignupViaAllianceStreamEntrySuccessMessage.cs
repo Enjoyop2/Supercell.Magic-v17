@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		public const int MESSAGE_TYPE = 22408;
 
 		private LogicLong m_value152;
-		private bool m_value160;
+		private bool b_value160;
 		private LogicLong m_value144;
 
 		public WarSignupViaAllianceStreamEntrySuccessMessage() : base(0)
@@ -21,7 +21,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Decode();
 
 			m_value152 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
-			m_value160 = m_stream.ReadBoolean();
+			b_value160 = m_stream.ReadBoolean();
 			m_value144 = m_stream.ReadBoolean() ? m_stream.ReadLong() : null;
 		}
 
@@ -36,7 +36,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 				m_stream.WriteLong(m_value152);
 			}
 
-			m_stream.WriteBoolean(m_value160);
+			m_stream.WriteBoolean(b_value160);
 			m_stream.WriteBoolean(m_value144 != null);
 
 			if (m_value144 != null)
@@ -54,7 +54,7 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 			base.Destruct();
 
 			m_value152 = null;
-			m_value160 = false;
+			b_value160 = false;
 			m_value144 = null;
 		}
 
@@ -62,9 +62,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetValue152(LogicLong value) => m_value152 = value;
 
-		public bool GetValue160() => m_value160;
+		public bool GetValue160() => b_value160;
 
-		public void SetValue160(bool value) => m_value160 = value;
+		public void SetValue160(bool value) => b_value160 = value;
 
 		public LogicLong GetValue144() => m_value144;
 

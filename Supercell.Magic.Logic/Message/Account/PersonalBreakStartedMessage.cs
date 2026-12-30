@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Account
 	{
 		public const int MESSAGE_TYPE = 22060;
 
-		private int m_secondsUntilBreak;
+		private int i_secondsUntilBreak;
 
 		public PersonalBreakStartedMessage() : this(0)
 		{
@@ -21,13 +21,13 @@ namespace Supercell.Magic.Logic.Message.Account
 		public override void Decode()
 		{
 			base.Decode();
-			m_secondsUntilBreak = m_stream.ReadInt();
+			i_secondsUntilBreak = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_secondsUntilBreak);
+			m_stream.WriteInt(i_secondsUntilBreak);
 		}
 
 		public override short GetMessageType()
@@ -47,12 +47,12 @@ namespace Supercell.Magic.Logic.Message.Account
 
 		public int GetSecondsUntilBreak()
 		{
-			return m_secondsUntilBreak;
+			return i_secondsUntilBreak;
 		}
 
 		public void SetSecondsUntilBreak(int value)
 		{
-			m_secondsUntilBreak = value;
+			i_secondsUntilBreak = value;
 		}
 	}
 }

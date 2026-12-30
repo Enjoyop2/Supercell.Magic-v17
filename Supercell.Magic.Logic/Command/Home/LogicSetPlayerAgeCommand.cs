@@ -10,20 +10,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int SECONDS_PER_DAY = 86400;
 
-		private int m_age;
+		private int i_age;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_age = stream.ReadInt();
+			i_age = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_age);
+			encoder.WriteInt(i_age);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -34,18 +34,18 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSetPlayerAgeCommand::execute (0x1008F8CAC)
-			if (m_age < 0)
+			if (i_age < 0)
 			{
 				return -1;
 			}
 
-			if (m_age > 100)
+			if (i_age > 100)
 			{
 				return -2;
 			}
 
 			LogicGregDate today = new LogicGregDate(level.GetGameMode().GetCurrentTime() / LogicSetPlayerAgeCommand.SECONDS_PER_DAY);
-			LogicGregDate birthDate = new LogicGregDate(today.GetYear() - m_age, today.GetMonth(), today.GetDay());
+			LogicGregDate birthDate = new LogicGregDate(today.GetYear() - i_age, today.GetMonth(), today.GetDay());
 
 			int birthTimestamp = birthDate.GetIndex() != 0 ? LogicSetPlayerAgeCommand.SECONDS_PER_DAY * birthDate.GetIndex() : 1;
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();

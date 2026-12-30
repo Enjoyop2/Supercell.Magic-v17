@@ -55,20 +55,20 @@ namespace Supercell.Magic.Logic.Manager
 
 		private LogicJSONObject m_loadedObject;
 
-		private int m_lastTime;
-		private int m_numTimes;
-		private int m_absence;
-		private int m_trainingBoostTime;
-		private int m_starBonusBoostTime;
-		private int m_value28;
-		private int m_value64; // how often reinforcements came
-		private bool m_value113;
-		private bool m_value114;
-		private bool m_value116;
-		private int m_value120;
-		private int m_value124;
-		private int m_value128;
-		private int m_value132;
+		private int i_lastTime;
+		private int i_numTimes;
+		private int i_absence;
+		private int i_trainingBoostTime;
+		private int i_starBonusBoostTime;
+		private int i_value28;
+		private int i_value64; // how often reinforcements came
+		private bool b_value113;
+		private bool b_value114;
+		private bool b_value116;
+		private int i_value120;
+		private int i_value124;
+		private int i_value128;
+		private int i_value132;
 
 		public LogicReengagementManager(LogicLevel level)
 		{
@@ -77,49 +77,49 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool GetValue113()
 		{
-			return m_value113;
+			return b_value113;
 		}
 
 		public void SetValue113(bool value)
 		{
-			m_value113 = value;
+			b_value113 = value;
 		}
 
 		public void SetValue114(bool value)
 		{
-			m_value114 = value;
+			b_value114 = value;
 		}
 
 		public int GetValue120()
 		{
-			return m_value120;
+			return i_value120;
 		}
 
 		public int GetValue124()
 		{
-			return m_value124;
+			return i_value124;
 		}
 
 		public int GetValue128()
 		{
-			return m_value128;
+			return i_value128;
 		}
 
 		public int GetValue132()
 		{
-			return m_value132;
+			return i_value132;
 		}
 
 		public void Load(LogicJSONObject jsonObject, LogicAvatar avatar)
 		{
-			m_lastTime = LogicJSONHelper.GetInt(jsonObject, "last_time", 0);
-			m_numTimes = LogicJSONHelper.GetInt(jsonObject, "num_times", 0);
-			m_absence = LogicJSONHelper.GetInt(jsonObject, "absence", 0);
+			i_lastTime = LogicJSONHelper.GetInt(jsonObject, "last_time", 0);
+			i_numTimes = LogicJSONHelper.GetInt(jsonObject, "num_times", 0);
+			i_absence = LogicJSONHelper.GetInt(jsonObject, "absence", 0);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("builder_upgrades"), m_builderUpgrades);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("lab_upgrades"), m_labUpgrades);
-			m_trainingBoostTime = LogicJSONHelper.GetInt(jsonObject, "tb", 0);
-			m_starBonusBoostTime = LogicJSONHelper.GetInt(jsonObject, "sb", 0);
-			m_value28 = LogicJSONHelper.GetInt(jsonObject, "tbm", 0);
+			i_trainingBoostTime = LogicJSONHelper.GetInt(jsonObject, "tb", 0);
+			i_starBonusBoostTime = LogicJSONHelper.GetInt(jsonObject, "sb", 0);
+			i_value28 = LogicJSONHelper.GetInt(jsonObject, "tbm", 0);
 
 			if (m_level.GetState() == 1)
 			{
@@ -137,20 +137,20 @@ namespace Supercell.Magic.Logic.Manager
 				m_loadedObject = jsonObject;
 			}
 
-			m_value113 = LogicJSONHelper.GetBool(jsonObject, "bpsb");
-			m_value114 = LogicJSONHelper.GetBool(jsonObject, "bpdsb");
-			m_value120 = LogicJSONHelper.GetInt(jsonObject, "bpmnd", 0);
-			m_value124 = LogicJSONHelper.GetInt(jsonObject, "bpmxd", 0);
-			m_value128 = LogicJSONHelper.GetInt(jsonObject, "bpmnp", 0);
-			m_value132 = LogicJSONHelper.GetInt(jsonObject, "bpmxp", 0);
-			m_value116 = LogicJSONHelper.GetBool(jsonObject, "spl");
+			b_value113 = LogicJSONHelper.GetBool(jsonObject, "bpsb");
+			b_value114 = LogicJSONHelper.GetBool(jsonObject, "bpdsb");
+			i_value120 = LogicJSONHelper.GetInt(jsonObject, "bpmnd", 0);
+			i_value124 = LogicJSONHelper.GetInt(jsonObject, "bpmxd", 0);
+			i_value128 = LogicJSONHelper.GetInt(jsonObject, "bpmnp", 0);
+			i_value132 = LogicJSONHelper.GetInt(jsonObject, "bpmxp", 0);
+			b_value116 = LogicJSONHelper.GetBool(jsonObject, "spl");
 
 			if (m_level.GetState() == 1 && LogicJSONHelper.GetInt(jsonObject, "version", LogicReengagementManager.VERSION) <= 1)
 			{
 				LogicGlobals globals = LogicDataTables.GetGlobals();
 
-				m_trainingBoostTime = globals.GetReengagementTrainingBoostSeconds();
-				m_starBonusBoostTime = globals.GetReengagementStarBonusBoostSeconds();
+				i_trainingBoostTime = globals.GetReengagementTrainingBoostSeconds();
+				i_starBonusBoostTime = globals.GetReengagementStarBonusBoostSeconds();
 
 				// Version 2 put the daily login between the apology and the loot cart.
 				int progress = avatar.GetVariableById(LogicReengagementManager.REENGAGEMENT_PROGRESS);
@@ -167,25 +167,25 @@ namespace Supercell.Magic.Logic.Manager
 
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("last_time", new LogicJSONNumber(m_lastTime));
-			jsonObject.Put("num_times", new LogicJSONNumber(m_numTimes));
-			jsonObject.Put("absence", new LogicJSONNumber(m_absence));
+			jsonObject.Put("last_time", new LogicJSONNumber(i_lastTime));
+			jsonObject.Put("num_times", new LogicJSONNumber(i_numTimes));
+			jsonObject.Put("absence", new LogicJSONNumber(i_absence));
 			jsonObject.Put("builder_upgrades", LogicDataSlot.WriteToJSON(m_builderUpgrades, true));
 			jsonObject.Put("lab_upgrades", LogicDataSlot.WriteToJSON(m_labUpgrades, true));
 
-			if (m_trainingBoostTime != 0)
+			if (i_trainingBoostTime != 0)
 			{
-				jsonObject.Put("tb", new LogicJSONNumber(m_trainingBoostTime));
+				jsonObject.Put("tb", new LogicJSONNumber(i_trainingBoostTime));
 			}
 
-			if (m_starBonusBoostTime != 0)
+			if (i_starBonusBoostTime != 0)
 			{
-				jsonObject.Put("sb", new LogicJSONNumber(m_starBonusBoostTime));
+				jsonObject.Put("sb", new LogicJSONNumber(i_starBonusBoostTime));
 			}
 
-			if (m_value28 != 0)
+			if (i_value28 != 0)
 			{
-				jsonObject.Put("tbm", new LogicJSONNumber(m_value28));
+				jsonObject.Put("tbm", new LogicJSONNumber(i_value28));
 			}
 
 			int labResearchTimeDiscount = m_level.GetCalendar().GetLabResearchTimeDiscount();
@@ -213,37 +213,37 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("season", seasonObject);
 			}
 
-			if (m_value113)
+			if (b_value113)
 			{
 				jsonObject.Put("bpsb", new LogicJSONBoolean(true));
 			}
 
-			if (m_value114)
+			if (b_value114)
 			{
 				jsonObject.Put("bpdsb", new LogicJSONBoolean(true));
 			}
 
-			if (m_value120 != 0)
+			if (i_value120 != 0)
 			{
-				jsonObject.Put("bpmnd", new LogicJSONNumber(m_value120));
+				jsonObject.Put("bpmnd", new LogicJSONNumber(i_value120));
 			}
 
-			if (m_value124 != 0)
+			if (i_value124 != 0)
 			{
-				jsonObject.Put("bpmxd", new LogicJSONNumber(m_value124));
+				jsonObject.Put("bpmxd", new LogicJSONNumber(i_value124));
 			}
 
-			if (m_value128 != 0)
+			if (i_value128 != 0)
 			{
-				jsonObject.Put("bpmnp", new LogicJSONNumber(m_value128));
+				jsonObject.Put("bpmnp", new LogicJSONNumber(i_value128));
 			}
 
-			if (m_value132 != 0)
+			if (i_value132 != 0)
 			{
-				jsonObject.Put("bpmxp", new LogicJSONNumber(m_value132));
+				jsonObject.Put("bpmxp", new LogicJSONNumber(i_value132));
 			}
 
-			jsonObject.Put("spl", new LogicJSONBoolean(m_value116));
+			jsonObject.Put("spl", new LogicJSONBoolean(b_value116));
 
 			return jsonObject;
 		}
@@ -291,12 +291,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetTrainingBoostMultiplier()
 		{
-			return m_value28;
+			return i_value28;
 		}
 
 		public void ResetTrainingBoostMultiplier()
 		{
-			m_value28 = 0;
+			i_value28 = 0;
 		}
 
 		/// <summary>Starts the flow when the player was away long enough and the last time is long ago.</summary>
@@ -313,7 +313,7 @@ namespace Supercell.Magic.Logic.Manager
 			int currentTime = gameMode.GetCurrentTime();
 			int lastPlayed = m_level.GetLastPlayed();
 			int absence = lastPlayed != 0 ? currentTime - lastPlayed : gameMode.GetReengagementSeconds();
-			int secondsSinceLastTime = currentTime - m_lastTime;
+			int secondsSinceLastTime = currentTime - i_lastTime;
 
 			LogicCalendarEventReengagement reengagementEvent = globals.UseReengagementEvent()
 				? (LogicCalendarEventReengagement)m_level.GetCalendar().GetFirstActiveCalendarEventOfType(LogicCalendarEventReengagement.EVENT_TYPE)
@@ -360,21 +360,21 @@ namespace Supercell.Magic.Logic.Manager
 			LogicGameObjectManager gameObjectManager = m_level.GetGameObjectManagerAt(0);
 			int currentTime = gameMode.GetCurrentTime();
 
-			m_numTimes += 1;
-			m_absence = absence;
-			m_lastTime = currentTime;
+			i_numTimes += 1;
+			i_absence = absence;
+			i_lastTime = currentTime;
 			playerAvatar.SetVariableById(LogicReengagementManager.LAST_REENGAGED, currentTime);
 
 			if (reengagementEvent != null)
 			{
-				m_trainingBoostTime = 3600 * reengagementEvent.GetTrainingBoostHours();
-				m_starBonusBoostTime = 3600 * reengagementEvent.GetStarBonusBoostHours();
-				m_value28 = reengagementEvent.GetTrainingBoostMultiplier();
+				i_trainingBoostTime = 3600 * reengagementEvent.GetTrainingBoostHours();
+				i_starBonusBoostTime = 3600 * reengagementEvent.GetStarBonusBoostHours();
+				i_value28 = reengagementEvent.GetTrainingBoostMultiplier();
 			}
 			else
 			{
-				m_trainingBoostTime = gameMode.GetConfiguration().IsArmyLoadoutsEnabled() ? 0 : globals.GetReengagementTrainingBoostSeconds();
-				m_starBonusBoostTime = globals.GetReengagementStarBonusBoostSeconds();
+				i_trainingBoostTime = gameMode.GetConfiguration().IsArmyLoadoutsEnabled() ? 0 : globals.GetReengagementTrainingBoostSeconds();
+				i_starBonusBoostTime = globals.GetReengagementStarBonusBoostSeconds();
 			}
 
 			int skippedParts = 0;
@@ -410,20 +410,20 @@ namespace Supercell.Magic.Logic.Manager
 
 				if (reengagementEvent != null)
 				{
-					m_value120 = reengagementEvent.GetBpMinBonusDaysLeft();
-					m_value124 = reengagementEvent.GetBpMaxBonusDaysLeft();
-					m_value128 = reengagementEvent.GetBpMinBonusPercentage();
-					m_value132 = reengagementEvent.GetBpMaxBonusPercentage();
+					i_value120 = reengagementEvent.GetBpMinBonusDaysLeft();
+					i_value124 = reengagementEvent.GetBpMaxBonusDaysLeft();
+					i_value128 = reengagementEvent.GetBpMinBonusPercentage();
+					i_value132 = reengagementEvent.GetBpMaxBonusPercentage();
 				}
 				else
 				{
-					m_value120 = globals.GetBattlePassStartBonusMinDaysLeft();
-					m_value124 = globals.GetBattlePassStartBonusMaxDaysLeft();
-					m_value128 = globals.GetBattlePassStartBonusMinPercentage();
-					m_value132 = globals.GetBattlePassStartBonusMaxPercentage();
+					i_value120 = globals.GetBattlePassStartBonusMinDaysLeft();
+					i_value124 = globals.GetBattlePassStartBonusMaxDaysLeft();
+					i_value128 = globals.GetBattlePassStartBonusMinPercentage();
+					i_value132 = globals.GetBattlePassStartBonusMaxPercentage();
 				}
 
-				m_value113 = m_value132 > 0 && m_value120 > m_value124 && m_value128 <= m_value132;
+				b_value113 = i_value132 > 0 && i_value120 > i_value124 && i_value128 <= i_value132;
 			}
 
 			if (season == null)
@@ -436,7 +436,7 @@ namespace Supercell.Magic.Logic.Manager
 				skippedParts |= LogicReengagementManager.PART_DAILY_LOGIN;
 			}
 
-			if (!m_value113)
+			if (!b_value113)
 			{
 				skippedParts |= LogicReengagementManager.PART_BATTLE_PASS_BONUS;
 			}
@@ -503,15 +503,15 @@ namespace Supercell.Magic.Logic.Manager
 			}
 			else if (part == LogicReengagementManager.PART_APOLOGY)
 			{
-				if (m_trainingBoostTime >= 1)
+				if (i_trainingBoostTime >= 1)
 				{
-					LogicGamePlayUtil.BoostAllProduction(m_level, m_trainingBoostTime);
-					LogicGamePlayUtil.BoostAllHeroes(m_level, m_trainingBoostTime);
+					LogicGamePlayUtil.BoostAllProduction(m_level, i_trainingBoostTime);
+					LogicGamePlayUtil.BoostAllHeroes(m_level, i_trainingBoostTime);
 				}
 
-				if (m_starBonusBoostTime >= 1)
+				if (i_starBonusBoostTime >= 1)
 				{
-					playerAvatar.StartStarBonusMultiplierTimer(m_starBonusBoostTime);
+					playerAvatar.StartStarBonusMultiplierTimer(i_starBonusBoostTime);
 					playerAvatar.SetStarBonusMultiplier(LogicDataTables.GetGlobals().GetThUpgradeStarBonusBoostMultiplier());
 				}
 
@@ -535,7 +535,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void SetLastTimeReengaged(int timestamp)
 		{
-			m_lastTime = timestamp;
+			i_lastTime = timestamp;
 			m_level.GetPlayerAvatar().SetVariableById(LogicReengagementManager.LAST_REENGAGED, timestamp);
 		}
 
@@ -593,15 +593,15 @@ namespace Supercell.Magic.Logic.Manager
 				battlePassManager.EndSeason();
 			}
 
-			m_value113 = false;
-			m_value114 = false;
-			m_value116 = false;
-			m_trainingBoostTime = 0;
-			m_starBonusBoostTime = 0;
-			m_value120 = 0;
-			m_value124 = 0;
-			m_value128 = 0;
-			m_value132 = 0;
+			b_value113 = false;
+			b_value114 = false;
+			b_value116 = false;
+			i_trainingBoostTime = 0;
+			i_starBonusBoostTime = 0;
+			i_value120 = 0;
+			i_value124 = 0;
+			i_value128 = 0;
+			i_value132 = 0;
 		}
 
 		/// <summary>The challenges of the event, a pass of their own that starts after the apology.</summary>
@@ -873,7 +873,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		private void Shuffle(LogicArrayList<LogicCombatItemData> items)
 		{
-			LogicRandom random = new LogicRandom(m_lastTime);
+			LogicRandom random = new LogicRandom(i_lastTime);
 
 			for (int i = items.Size() - 1; i > 0; i--)
 			{
@@ -1062,14 +1062,14 @@ namespace Supercell.Magic.Logic.Manager
 		private void AddReinforcements(int percentage, LogicArrayList<LogicCharacterData> characters, LogicArrayList<LogicSpellData> spells)
 		{
 			// v17.360.13 LogicReengagementManager::addReinforcements (0x100E15E04)
-			m_value64 += 1;
+			i_value64 += 1;
 
 			LogicClientAvatar playerAvatar = m_level.GetPlayerAvatar();
 			int maxHousing = m_level.GetComponentManager().GetTotalMaxHousing(0);
 			int maxSpellHousing = m_level.GetComponentManager().GetTotalMaxHousing(1);
 			int housing = LogicMath.Min(maxHousing - playerAvatar.GetUnitsTotalCapacity(), maxHousing * percentage / 100);
 			int spellHousing = LogicMath.Min(maxSpellHousing - playerAvatar.GetSpellsTotalCapacity(), maxSpellHousing * percentage / 100);
-			LogicRandom random = new LogicRandom(m_value64 + m_level.GetGameMode().GetStartTime());
+			LogicRandom random = new LogicRandom(i_value64 + m_level.GetGameMode().GetStartTime());
 
 			for (int i = 0; i < 1000 && characters.Size() != 0 && housing >= 5; i++)
 			{
@@ -1109,12 +1109,12 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool GetValue116()
 		{
-			return m_value116;
+			return b_value116;
 		}
 
 		public void SetValue116(bool value)
 		{
-			m_value116 = value;
+			b_value116 = value;
 		}
 	}
 }

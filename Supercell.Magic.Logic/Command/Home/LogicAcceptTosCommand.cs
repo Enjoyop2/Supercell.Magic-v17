@@ -9,20 +9,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int ACCEPTED_TOS_ID = 154; // row of variables.csv
 
-		private int m_version;
+		private int i_version;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_version = stream.ReadVInt();
+			i_version = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_version);
+			encoder.WriteVInt(i_version);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -40,17 +40,17 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_version < 0)
+			if (i_version < 0)
 			{
 				return -2;
 			}
 
-			if (m_version < playerAvatar.GetVariableById(LogicAcceptTosCommand.ACCEPTED_TOS_ID))
+			if (i_version < playerAvatar.GetVariableById(LogicAcceptTosCommand.ACCEPTED_TOS_ID))
 			{
 				return -3;
 			}
 
-			playerAvatar.SetVariableById(LogicAcceptTosCommand.ACCEPTED_TOS_ID, m_version);
+			playerAvatar.SetVariableById(LogicAcceptTosCommand.ACCEPTED_TOS_ID, i_version);
 			return 0;
 		}
 	}

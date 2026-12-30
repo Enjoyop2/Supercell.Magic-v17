@@ -8,27 +8,27 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class JoinRequestAllianceStreamEntry : StreamEntry
 	{
-		private string m_message;
-		private string m_responderName;
-		private int m_state;
-		private int m_value128;
+		private string s_message;
+		private string s_responderName;
+		private int i_state;
+		private int i_value128;
 		private LogicLong m_value136;
 
 		public JoinRequestAllianceStreamEntry()
 		{
-			m_responderName = string.Empty;
-			m_state = 1;
-			m_value128 = -1;
+			s_responderName = string.Empty;
+			i_state = 1;
+			i_value128 = -1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_message = stream.ReadString(900000);
-			m_responderName = stream.ReadStringReference(900000);
-			m_state = stream.ReadInt();
-			m_value128 = stream.ReadInt();
+			s_message = stream.ReadString(900000);
+			s_responderName = stream.ReadStringReference(900000);
+			i_state = stream.ReadInt();
+			i_value128 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -40,10 +40,10 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteString(m_message);
-			encoder.WriteStringReference(m_responderName);
-			encoder.WriteInt(m_state);
-			encoder.WriteInt(m_value128);
+			encoder.WriteString(s_message);
+			encoder.WriteStringReference(s_responderName);
+			encoder.WriteInt(i_state);
+			encoder.WriteInt(i_value128);
 
 			if (m_value136 != null)
 			{
@@ -60,41 +60,41 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_message = null;
-			m_responderName = string.Empty;
-			m_state = 1;
-			m_value128 = -1;
+			s_message = null;
+			s_responderName = string.Empty;
+			i_state = 1;
+			i_value128 = -1;
 			m_value136 = null;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public string GetResponderName()
 		{
-			return m_responderName;
+			return s_responderName;
 		}
 
 		public void SetResponderName(string value)
 		{
-			m_responderName = value;
+			s_responderName = value;
 		}
 
 		public int GetState()
 		{
-			return m_state;
+			return i_state;
 		}
 
 		public void SetState(int value)
 		{
-			m_state = value;
+			i_state = value;
 		}
 
 		public override bool IsReactable()
@@ -118,15 +118,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			base.Load(baseObject);
 
-			m_message = jsonObject.GetJSONString("message").GetStringValue();
-			m_state = jsonObject.GetJSONNumber("state").GetIntValue();
+			s_message = jsonObject.GetJSONString("message").GetStringValue();
+			i_state = jsonObject.GetJSONNumber("state").GetIntValue();
 
-			if (m_state != 1)
+			if (i_state != 1)
 			{
-				m_responderName = jsonObject.GetJSONString("responder_name").GetStringValue();
+				s_responderName = jsonObject.GetJSONString("responder_name").GetStringValue();
 			}
 
-			m_value128 = LogicJSONHelper.GetInt(jsonObject, "value128", -1, false);
+			i_value128 = LogicJSONHelper.GetInt(jsonObject, "value128", -1, false);
 
 			LogicJSONNumber value136HighObject = jsonObject.GetJSONNumber("value136_high");
 
@@ -143,15 +143,15 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("message", new LogicJSONString(m_message));
-			jsonObject.Put("state", new LogicJSONNumber(m_state));
+			jsonObject.Put("message", new LogicJSONString(s_message));
+			jsonObject.Put("state", new LogicJSONNumber(i_state));
 
-			if (m_state != 1)
+			if (i_state != 1)
 			{
-				jsonObject.Put("responder_name", new LogicJSONString(m_responderName));
+				jsonObject.Put("responder_name", new LogicJSONString(s_responderName));
 			}
 
-			jsonObject.Put("value128", new LogicJSONNumber(m_value128));
+			jsonObject.Put("value128", new LogicJSONNumber(i_value128));
 
 			if (m_value136 != null)
 			{

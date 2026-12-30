@@ -14,9 +14,9 @@ namespace Supercell.Magic.Logic.Calendar
 
 		private const int GEM_DONATION_VARIABLE = 40;
 
-		private bool m_personallyTargeted;
-		private int m_offerCount;
-		private int m_specialOfferCount;
+		private bool b_personallyTargeted;
+		private int i_offerCount;
+		private int i_specialOfferCount;
 		private long m_activeFreeItemMask;
 
 		private readonly LogicArrayList<LogicData> m_items = new LogicArrayList<LogicData>();
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			if (offerArray != null)
 			{
-				m_offerCount = offerArray.Size();
+				i_offerCount = offerArray.Size();
 				FillOffers(offerArray);
 			}
 
@@ -65,7 +65,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			if (specialOfferArray != null)
 			{
-				m_specialOfferCount = specialOfferArray.Size();
+				i_specialOfferCount = specialOfferArray.Size();
 				FillOffers(specialOfferArray);
 			}
 
@@ -76,7 +76,7 @@ namespace Supercell.Magic.Logic.Calendar
 				FillOffers(capitalArray);
 			}
 
-			m_personallyTargeted = LogicJSONHelper.GetBool(jsonObject, "personallyTargeted");
+			b_personallyTargeted = LogicJSONHelper.GetBool(jsonObject, "personallyTargeted");
 		}
 
 		private void FillOffers(LogicJSONArray offerArray)
@@ -176,9 +176,9 @@ namespace Supercell.Magic.Logic.Calendar
 				freeArray.Add(itemObject);
 			}
 
-			int capitalIndex = m_offerCount + m_specialOfferCount;
-			LogicJSONArray offerArray = new LogicJSONArray(m_offerCount);
-			LogicJSONArray specialOfferArray = new LogicJSONArray(m_specialOfferCount);
+			int capitalIndex = i_offerCount + i_specialOfferCount;
+			LogicJSONArray offerArray = new LogicJSONArray(i_offerCount);
+			LogicJSONArray specialOfferArray = new LogicJSONArray(i_specialOfferCount);
 			LogicJSONArray capitalArray = new LogicJSONArray(m_items.Size() - capitalIndex);
 
 			jsonObject.Put("offer", offerArray);
@@ -200,10 +200,10 @@ namespace Supercell.Magic.Logic.Calendar
 				offerObject.Put("maxBuys", new LogicJSONNumber(m_maxBuys[i]));
 				offerObject.Put("cost", costArray);
 
-				(i < m_offerCount ? offerArray : i < capitalIndex ? specialOfferArray : capitalArray).Add(offerObject);
+				(i < i_offerCount ? offerArray : i < capitalIndex ? specialOfferArray : capitalArray).Add(offerObject);
 			}
 
-			jsonObject.Put("personallyTargeted", new LogicJSONBoolean(m_personallyTargeted));
+			jsonObject.Put("personallyTargeted", new LogicJSONBoolean(b_personallyTargeted));
 			return jsonObject;
 		}
 
@@ -214,7 +214,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public bool IsPersonallyTargeted()
 		{
-			return m_personallyTargeted;
+			return b_personallyTargeted;
 		}
 
 		public int GetCycleId()
@@ -235,9 +235,9 @@ namespace Supercell.Magic.Logic.Calendar
 				case 0:
 					return 0;
 				case 1:
-					return m_offerCount + m_activeFreeItems.Size();
+					return i_offerCount + m_activeFreeItems.Size();
 				case 2:
-					return m_offerCount + m_activeFreeItems.Size() + m_specialOfferCount;
+					return i_offerCount + m_activeFreeItems.Size() + i_specialOfferCount;
 				default:
 					return m_items.Size() + m_activeFreeItems.Size();
 			}

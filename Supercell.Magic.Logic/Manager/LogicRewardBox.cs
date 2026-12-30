@@ -7,12 +7,12 @@ namespace Supercell.Magic.Logic.Manager
 	/// <summary>v17.360.13 LogicRewardBox: a chest that the player got and did not open yet.</summary>
 	public class LogicRewardBox
 	{
-		private int m_initialRarity;
+		private int i_initialRarity;
 		private LogicRandomRewardBoxData m_box;
-		private int m_calendarEventId;
-		private int m_calendarEventVariantId;
-		private int m_coi;
-		private int m_source;
+		private int i_calendarEventId;
+		private int i_calendarEventVariantId;
+		private int i_coi;
+		private int i_source;
 
 		public LogicRewardBox()
 		{
@@ -21,11 +21,11 @@ namespace Supercell.Magic.Logic.Manager
 		public LogicRewardBox(LogicRandomRewardBoxData box, int initialRarity, int calendarEventId, int calendarEventVariantId, int coi, int source)
 		{
 			m_box = box;
-			m_initialRarity = initialRarity;
-			m_calendarEventId = calendarEventId;
-			m_calendarEventVariantId = calendarEventVariantId;
-			m_coi = coi;
-			m_source = source;
+			i_initialRarity = initialRarity;
+			i_calendarEventId = calendarEventId;
+			i_calendarEventVariantId = calendarEventVariantId;
+			i_coi = coi;
+			i_source = source;
 		}
 
 		public LogicRandomRewardBoxData GetBox()
@@ -35,34 +35,34 @@ namespace Supercell.Magic.Logic.Manager
 
 		public int GetInitialRarity()
 		{
-			return m_initialRarity;
+			return i_initialRarity;
 		}
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_initialRarity = LogicJSONHelper.GetInt(jsonObject, "m_initialRarity", 0);
+			i_initialRarity = LogicJSONHelper.GetInt(jsonObject, "m_initialRarity", 0);
 			m_box = (LogicRandomRewardBoxData)LogicDataTables.GetDataById(LogicJSONHelper.GetInt(jsonObject, "m_box", 0), LogicDataType.RANDOM_REWARD_BOX);
-			m_calendarEventId = LogicJSONHelper.GetInt(jsonObject, "ceid", 0);
-			m_calendarEventVariantId = LogicJSONHelper.GetInt(jsonObject, "cevid", 0);
-			m_coi = LogicJSONHelper.GetInt(jsonObject, "coi", 0);
-			m_source = LogicJSONHelper.GetInt(jsonObject, "m_source", 0);
+			i_calendarEventId = LogicJSONHelper.GetInt(jsonObject, "ceid", 0);
+			i_calendarEventVariantId = LogicJSONHelper.GetInt(jsonObject, "cevid", 0);
+			i_coi = LogicJSONHelper.GetInt(jsonObject, "coi", 0);
+			i_source = LogicJSONHelper.GetInt(jsonObject, "m_source", 0);
 		}
 
 		public LogicJSONObject Save()
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_initialRarity", new LogicJSONNumber(m_initialRarity));
+			jsonObject.Put("m_initialRarity", new LogicJSONNumber(i_initialRarity));
 
 			if (m_box != null)
 			{
 				jsonObject.Put("m_box", new LogicJSONNumber(m_box.GetGlobalID()));
 			}
 
-			jsonObject.Put("ceid", new LogicJSONNumber(m_calendarEventId));
-			jsonObject.Put("cevid", new LogicJSONNumber(m_calendarEventVariantId));
-			jsonObject.Put("coi", new LogicJSONNumber(m_coi));
-			jsonObject.Put("m_source", new LogicJSONNumber(m_source));
+			jsonObject.Put("ceid", new LogicJSONNumber(i_calendarEventId));
+			jsonObject.Put("cevid", new LogicJSONNumber(i_calendarEventVariantId));
+			jsonObject.Put("coi", new LogicJSONNumber(i_coi));
+			jsonObject.Put("m_source", new LogicJSONNumber(i_source));
 
 			return jsonObject;
 		}

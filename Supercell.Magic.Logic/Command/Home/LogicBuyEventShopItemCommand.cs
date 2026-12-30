@@ -12,23 +12,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int SOURCE_EVENT_SHOP = 4;
 
-		private int m_itemIndex;
-		private int m_eventId;
+		private int i_itemIndex;
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_itemIndex = stream.ReadVInt();
-			m_eventId = stream.ReadVInt();
+			i_itemIndex = stream.ReadVInt();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_itemIndex);
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteVInt(i_itemIndex);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			LogicCalendarEvent calendarEvent = level.GetCalendar().GetCalendarEventById(m_eventId);
+			LogicCalendarEvent calendarEvent = level.GetCalendar().GetCalendarEventById(i_eventId);
 
 			if (calendarEvent == null)
 			{
@@ -58,16 +58,16 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (m_itemIndex < 0 || m_itemIndex >= progressTrackEvent.GetShopItems().Size())
+			if (i_itemIndex < 0 || i_itemIndex >= progressTrackEvent.GetShopItems().Size())
 			{
 				return -5;
 			}
 
 			LogicTraderManager traderManager = level.GetTraderManager();
-			LogicData data = progressTrackEvent.GetShopItems()[m_itemIndex];
-			int count = progressTrackEvent.GetShopItemAmounts()[m_itemIndex];
-			int cost = progressTrackEvent.GetShopItemCosts()[m_itemIndex];
-			int remainingBuys = progressTrackEvent.GetShopItemMaxBuys()[m_itemIndex] - traderManager.GetBoughtSpecialItemCount(m_itemIndex);
+			LogicData data = progressTrackEvent.GetShopItems()[i_itemIndex];
+			int count = progressTrackEvent.GetShopItemAmounts()[i_itemIndex];
+			int cost = progressTrackEvent.GetShopItemCosts()[i_itemIndex];
+			int remainingBuys = progressTrackEvent.GetShopItemMaxBuys()[i_itemIndex] - traderManager.GetBoughtSpecialItemCount(i_itemIndex);
 			int status = LogicBuyEventShopItemCommand.GetPurchaseStatusForEventShopItem(level, data, count, cost, remainingBuys);
 
 			if (status != 0)
@@ -79,8 +79,8 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			playerAvatar.CommodityCountChangeHelper(0, eventTokenData, -cost);
 			LogicTraderManager.GiveGoodsForItem(level, data, count, LogicBuyEventShopItemCommand.SOURCE_EVENT_SHOP, eventTokenData, cost);
-			traderManager.BoughtSpecialItem(m_itemIndex);
-			level.GetGameListener().PurchasedTraderOffer(null, m_itemIndex);
+			traderManager.BoughtSpecialItem(i_itemIndex);
+			level.GetGameListener().PurchasedTraderOffer(null, i_itemIndex);
 			playerAvatar.GetChangeListener().Slot952(calendarEvent.GetId(), calendarEvent.GetVariantId(), cost, playerAvatar.GetResourceCount(eventTokenData), data, count);
 			return 0;
 		}

@@ -7,23 +7,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Changes the look of a decoration that has several.</summary>
 	public sealed class LogicSetDecoSelectedAnimIndexCommand : LogicCommand
 	{
-		private int m_animIndex;
-		private int m_gameObjectId;
+		private int i_animIndex;
+		private int i_gameObjectId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_animIndex = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_animIndex = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_animIndex);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_animIndex);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSetDecoSelectedAnimIndexCommand::execute (0x1008EB7A8)
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null)
 			{
@@ -48,17 +48,17 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicDeco deco = (LogicDeco)gameObject;
 
-			if (m_animIndex < 0)
+			if (i_animIndex < 0)
 			{
 				return -10;
 			}
 
-			if (m_animIndex != 0 && m_animIndex >= deco.GetDecoData().GetAnimConfig().GetIdleAnimStart().Size())
+			if (i_animIndex != 0 && i_animIndex >= deco.GetDecoData().GetAnimConfig().GetIdleAnimStart().Size())
 			{
 				return -11;
 			}
 
-			deco.SetSelectedAnimIndex(m_animIndex);
+			deco.SetSelectedAnimIndex(i_animIndex);
 			return 0;
 		}
 	}

@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public const int MESSAGE_TYPE = 14161;
 
 		private LogicLong m_streamId;
-		private bool m_accepted;
+		private bool b_accepted;
 
 		public RespondToAllianceJoinRequestMessage() : this(0)
 		{
@@ -25,7 +25,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Decode();
 
 			m_streamId = m_stream.ReadLong();
-			m_accepted = m_stream.ReadBoolean();
+			b_accepted = m_stream.ReadBoolean();
 		}
 
 		public override void Encode()
@@ -33,7 +33,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Encode();
 
 			m_stream.WriteLong(m_streamId);
-			m_stream.WriteBoolean(m_accepted);
+			m_stream.WriteBoolean(b_accepted);
 		}
 
 		public override short GetMessageType()
@@ -51,7 +51,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			base.Destruct();
 
 			m_streamId = null;
-			m_accepted = false;
+			b_accepted = false;
 		}
 
 		public LogicLong GetStreamId()
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public bool IsAccepted()
 		{
-			return m_accepted;
+			return b_accepted;
 		}
 
 		public void SetAccepted(bool value)
 		{
-			m_accepted = value;
+			b_accepted = value;
 		}
 	}
 }

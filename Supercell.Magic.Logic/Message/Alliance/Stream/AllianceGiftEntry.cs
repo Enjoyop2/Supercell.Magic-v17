@@ -8,16 +8,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 {
 	public class AllianceGiftEntry : StreamEntry
 	{
-		private int m_itemsLeft;
-		private int m_giftSize;
+		private int i_itemsLeft;
+		private int i_giftSize;
 		private LogicArrayList<LogicLong> m_value104;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_itemsLeft = stream.ReadVInt();
-			m_giftSize = stream.ReadVInt();
+			i_itemsLeft = stream.ReadVInt();
+			i_giftSize = stream.ReadVInt();
 
 			int count = stream.ReadInt();
 
@@ -43,8 +43,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_itemsLeft);
-			encoder.WriteVInt(m_giftSize);
+			encoder.WriteVInt(i_itemsLeft);
+			encoder.WriteVInt(i_giftSize);
 
 			if (m_value104 != null)
 			{
@@ -65,29 +65,29 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		{
 			base.Destruct();
 
-			m_itemsLeft = 0;
-			m_giftSize = 0;
+			i_itemsLeft = 0;
+			i_giftSize = 0;
 			m_value104 = null;
 		}
 
 		public int GetItemsLeft()
 		{
-			return m_itemsLeft;
+			return i_itemsLeft;
 		}
 
 		public void SetItemsLeft(int value)
 		{
-			m_itemsLeft = value;
+			i_itemsLeft = value;
 		}
 
 		public int GetGiftSize()
 		{
-			return m_giftSize;
+			return i_giftSize;
 		}
 
 		public void SetGiftSize(int value)
 		{
-			m_giftSize = value;
+			i_giftSize = value;
 		}
 
 		public LogicArrayList<LogicLong> GetValue104()
@@ -142,8 +142,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 
 			base.Load(baseObject);
 
-			m_itemsLeft = jsonObject.GetJSONNumber("items_left").GetIntValue();
-			m_giftSize = jsonObject.GetJSONNumber("gift_size").GetIntValue();
+			i_itemsLeft = jsonObject.GetJSONNumber("items_left").GetIntValue();
+			i_giftSize = jsonObject.GetJSONNumber("gift_size").GetIntValue();
 
 			LogicJSONArray collectedPlayersArray = jsonObject.GetJSONArray("collected_players");
 
@@ -166,8 +166,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("items_left", new LogicJSONNumber(m_itemsLeft));
-			jsonObject.Put("gift_size", new LogicJSONNumber(m_giftSize));
+			jsonObject.Put("items_left", new LogicJSONNumber(i_itemsLeft));
+			jsonObject.Put("gift_size", new LogicJSONNumber(i_giftSize));
 
 			if (m_value104 != null)
 			{

@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A leader asks in the chat of the clan who takes part in the next war.</summary>
 	public sealed class LogicCreateWarSignupEntryCommand : LogicCommand
 	{
-		private string m_message;
+		private string s_message;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_message = stream.ReadStringReference(1024);
+			s_message = stream.ReadStringReference(1024);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteStringReference(m_message);
+			encoder.WriteStringReference(s_message);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -43,12 +43,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (playerAvatar.IsChatMuted() && !level.GetGameListener().Slot2152(m_message))
+			if (playerAvatar.IsChatMuted() && !level.GetGameListener().Slot2152(s_message))
 			{
 				return -3;
 			}
 
-			playerAvatar.GetChangeListener()?.Slot744(m_message);
+			playerAvatar.GetChangeListener()?.Slot744(s_message);
 			return 0;
 		}
 

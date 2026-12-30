@@ -6,28 +6,28 @@ namespace Supercell.Magic.Logic.Message.Battle
 	{
 		public const int MESSAGE_TYPE = 24336;
 
-		private int m_failureCode;
+		private int i_failureCode;
 
 		public override void Decode()
 		{
-			m_failureCode = m_stream.ReadInt();
+			i_failureCode = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
-			m_stream.WriteInt(m_failureCode);
+			m_stream.WriteInt(i_failureCode);
 		}
 
-		public int GetFailureCode() => m_failureCode;
+		public int GetFailureCode() => i_failureCode;
 
 		public void SetFailureCode(int value)
 		{
-			m_failureCode = value;
+			i_failureCode = value;
 		}
 
 		public override void Destruct()
 		{
-			m_failureCode = 0;
+			i_failureCode = 0;
 			base.Destruct();
 		}
 

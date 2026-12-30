@@ -13,24 +13,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicChallengeCommand : LogicCommand
 	{
-		private int m_layoutId;
+		private int i_layoutId;
 
-		private bool m_warLayout;
-		private bool m_clanChallenge;
-		private bool m_village2;
+		private bool b_warLayout;
+		private bool b_clanChallenge;
+		private bool b_village2;
 
-		private string m_message;
+		private string s_message;
 
 		private LogicLong m_targetPlayerId;
 		private LogicData m_battleModifier;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_message = stream.ReadStringReference(900000);
-			m_layoutId = stream.ReadVInt();
-			m_warLayout = stream.ReadBoolean();
-			m_clanChallenge = stream.ReadBoolean();
-			m_village2 = stream.ReadBoolean();
+			s_message = stream.ReadStringReference(900000);
+			i_layoutId = stream.ReadVInt();
+			b_warLayout = stream.ReadBoolean();
+			b_clanChallenge = stream.ReadBoolean();
+			b_village2 = stream.ReadBoolean();
 
 			if (stream.ReadBoolean())
 			{
@@ -44,11 +44,11 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteStringReference(m_message);
-			encoder.WriteVInt(m_layoutId);
-			encoder.WriteBoolean(m_warLayout);
-			encoder.WriteBoolean(m_clanChallenge);
-			encoder.WriteBoolean(m_village2);
+			encoder.WriteStringReference(s_message);
+			encoder.WriteVInt(i_layoutId);
+			encoder.WriteBoolean(b_warLayout);
+			encoder.WriteBoolean(b_clanChallenge);
+			encoder.WriteBoolean(b_village2);
 			encoder.WriteBoolean(m_targetPlayerId != null);
 
 			if (m_targetPlayerId != null)
@@ -73,12 +73,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_layoutId == 7)
+			if (i_layoutId == 7)
 			{
 				return -21;
 			}
 
-			if (m_village2 && m_layoutId != 0 && m_layoutId != 2 && m_layoutId != 3)
+			if (b_village2 && i_layoutId != 0 && i_layoutId != 2 && i_layoutId != 3)
 			{
 				return -22;
 			}
@@ -88,14 +88,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (level.IsLayoutLocked(m_layoutId))
+			if (level.IsLayoutLocked(i_layoutId))
 			{
 				return -30;
 			}
 
-			int villageType = m_village2 ? 1 : 0;
+			int villageType = b_village2 ? 1 : 0;
 
-			if (level.GetTownHallLevel(villageType) < level.GetRequiredTownHallLevelForLayout(m_layoutId, villageType))
+			if (level.GetTownHallLevel(villageType) < level.GetRequiredTownHallLevelForLayout(i_layoutId, villageType))
 			{
 				return -3;
 			}
@@ -113,11 +113,11 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -5;
 			}
 
-			if (!m_village2)
+			if (!b_village2)
 			{
 				LogicAvatar homeOwnerAvatar = level.GetHomeOwnerAvatar();
 
-				if ((homeOwnerAvatar == null || homeOwnerAvatar.IsChallengeStarted()) && level.GetLayoutCooldownEditTicks(m_layoutId) > 0)
+				if ((homeOwnerAvatar == null || homeOwnerAvatar.IsChallengeStarted()) && level.GetLayoutCooldownEditTicks(i_layoutId) > 0)
 				{
 					return -7;
 				}
@@ -125,7 +125,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			if (m_battleModifier != null)
 			{
-				if (m_village2)
+				if (b_village2)
 				{
 					return -11;
 				}
@@ -152,7 +152,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -6;
 			}
 
-			if (!m_clanChallenge && playerAvatar.GetChallengeId() != null)
+			if (!b_clanChallenge && playerAvatar.GetChallengeId() != null)
 			{
 				int challengeState = playerAvatar.GetChallengeState();
 
@@ -181,23 +181,23 @@ namespace Supercell.Magic.Logic.Command.Home
 			bunkerComponent.StartChallengeCooldownTime();
 
 			// The copy kept for challenges (layout 6) does not tell what it was made from.
-			bool warLayout = m_layoutId == 6 ? m_warLayout : LogicLayoutComponent.IsWarLayout(m_layoutId);
+			bool warLayout = i_layoutId == 6 ? b_warLayout : LogicLayoutComponent.IsWarLayout(i_layoutId);
 
-			if (!m_village2)
+			if (!b_village2)
 			{
 				SaveLayout(level, warLayout);
 			}
 
-			if (m_clanChallenge)
+			if (b_clanChallenge)
 			{
-				playerAvatar.GetChangeListener().SendChallengeRequest(m_message, m_layoutId, warLayout, villageType, m_battleModifier);
+				playerAvatar.GetChangeListener().SendChallengeRequest(s_message, i_layoutId, warLayout, villageType, m_battleModifier);
 			}
 			else
 			{
-				playerAvatar.GetChangeListener().SendFriendlyBattleRequest(m_message, m_targetPlayerId, m_layoutId, warLayout, villageType);
+				playerAvatar.GetChangeListener().SendFriendlyBattleRequest(s_message, m_targetPlayerId, i_layoutId, warLayout, villageType);
 			}
 
-			if (!m_village2)
+			if (!b_village2)
 			{
 				playerAvatar.SetVariableByName("ChallengeStarted", 1);
 			}
@@ -207,7 +207,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		private bool IsBuildingMissing(LogicLevel level, int villageType)
 		{
-			if (m_layoutId == 6)
+			if (i_layoutId == 6)
 			{
 				return false;
 			}
@@ -220,7 +220,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 				if (gameObject.GetGameObjectType() != LogicGameObjectType.OBSTACLE && gameObject.GetGameObjectType() != LogicGameObjectType.DECO)
 				{
-					LogicVector2 position = gameObject.GetPositionLayout(m_layoutId, false);
+					LogicVector2 position = gameObject.GetPositionLayout(i_layoutId, false);
 
 					if (position.m_x == -1 || position.m_y == -1)
 					{
@@ -241,7 +241,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.SetVariableByName("ChallengeLayoutIsWar", warLayout ? 1 : 0);
 			}
 
-			level.SaveLayout(m_layoutId, 6);
+			level.SaveLayout(i_layoutId, 6);
 		}
 	}
 }

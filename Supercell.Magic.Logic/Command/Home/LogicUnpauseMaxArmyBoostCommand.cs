@@ -9,17 +9,17 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Lets the paused army potion or hero potion go on.</summary>
 	public sealed class LogicUnpauseMaxArmyBoostCommand : LogicCommand
 	{
-		private bool m_heroPotion;
+		private bool b_heroPotion;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_heroPotion = stream.ReadBoolean();
+			b_heroPotion = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBoolean(m_heroPotion);
+			encoder.WriteBoolean(b_heroPotion);
 			base.Encode(encoder);
 		}
 
@@ -44,7 +44,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicClientAvatar avatar = state == 1 ? level.GetPlayerAvatar() : (LogicClientAvatar)level.GetVisitorAvatar();
 
-			if (avatar == null || (m_heroPotion ? avatar.GetHeroPotionRemainingPausedSeconds() : avatar.GetMaxArmyRemainingPausedSeconds()) < 1)
+			if (avatar == null || (b_heroPotion ? avatar.GetHeroPotionRemainingPausedSeconds() : avatar.GetMaxArmyRemainingPausedSeconds()) < 1)
 			{
 				return -1;
 			}
@@ -59,7 +59,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_heroPotion)
+			if (b_heroPotion)
 			{
 				avatar.ResumeHeroPotionTimer();
 			}
@@ -74,14 +74,14 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void LoadFromJSON(LogicJSONObject jsonRoot)
 		{
 			base.LoadFromJSON(jsonRoot);
-			m_heroPotion = LogicJSONHelper.GetBool(jsonRoot, "hp");
+			b_heroPotion = LogicJSONHelper.GetBool(jsonRoot, "hp");
 		}
 
 		public override LogicJSONObject GetJSONForReplay()
 		{
 			LogicJSONObject jsonObject = base.GetJSONForReplay();
 
-			if (m_heroPotion)
+			if (b_heroPotion)
 			{
 				jsonObject.Put("hp", new LogicJSONBoolean(true));
 			}

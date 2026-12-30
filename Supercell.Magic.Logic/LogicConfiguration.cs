@@ -20,52 +20,52 @@ namespace Supercell.Magic.Logic
 		private LogicArrayList<int> m_legendLeagueTrophyChangeDPPerTrophy;
 		private LogicArrayList<int> m_legendLeagueDailyAttacksTrophies;
 		private LogicArrayList<int> m_legendLeagueDailyAttacksCount;
-		private int m_hvAttackStartOfDayOffset;
-		private int m_currentSeasonEndTimestamp;
+		private int i_hvAttackStartOfDayOffset;
+		private int i_currentSeasonEndTimestamp;
 		private LogicArrayList<int> m_milestoneScoreChangeForLosing;
 		private LogicArrayList<int> m_percentageScoreChangeForLosing;
 		private LogicArrayList<int> m_milestoneStrengthRangeForScore;
 		private LogicArrayList<int> m_percentageStrengthRangeForScore;
 
-		private bool m_battleWaitForDieDamage;
-		private bool m_battleWaitForProjectileDestruction;
-		private bool m_enableHardModeForChallenge;
-		private bool m_enableHardModeForWar;
-		private bool m_enableArmyLoadouts;
-		private bool m_enableWarSignupChatEntry;
-		private bool m_skipRetargetingIfOldTargetIsValid;
-		private bool m_destroyProjectilesOnStageComplete;
-		private bool m_removeInvalidBlockingObstacles;
+		private bool b_battleWaitForDieDamage;
+		private bool b_battleWaitForProjectileDestruction;
+		private bool b_enableHardModeForChallenge;
+		private bool b_enableHardModeForWar;
+		private bool b_enableArmyLoadouts;
+		private bool b_enableWarSignupChatEntry;
+		private bool b_skipRetargetingIfOldTargetIsValid;
+		private bool b_destroyProjectilesOnStageComplete;
+		private bool b_removeInvalidBlockingObstacles;
 
-		private int m_autoRespawnHeroesSeconds;
-		private int m_minRangeForAvoidingWallsInAttackPositionSelection;
+		private int i_autoRespawnHeroesSeconds;
+		private int i_minRangeForAvoidingWallsInAttackPositionSelection;
 
-		private int m_maxTownHallLevel;
-		private int m_airWardenRetargetingDelay;
-		private int m_wardenGroupRefreshInterval;
-		private int m_siegeUnloadMaxTime;
-		private int m_abortAttackAtRangeMultiplier;
-		private int m_duelLootLimitCooldownInMinutes;
-		private int m_duelBonusLimitWinsPerDay;
-		private int m_duelBonusPercentWin;
-		private int m_duelBonusPercentLose;
-		private int m_duelBonusPercentDraw;
-		private int m_duelBonusMaxDiamondCostPercent;
+		private int i_maxTownHallLevel;
+		private int i_airWardenRetargetingDelay;
+		private int i_wardenGroupRefreshInterval;
+		private int i_siegeUnloadMaxTime;
+		private int i_abortAttackAtRangeMultiplier;
+		private int i_duelLootLimitCooldownInMinutes;
+		private int i_duelBonusLimitWinsPerDay;
+		private int i_duelBonusPercentWin;
+		private int i_duelBonusPercentLose;
+		private int i_duelBonusPercentDraw;
+		private int i_duelBonusMaxDiamondCostPercent;
 		// LogicLiveGlobalManager::load, 0x100800128..0x10080019C
-		private int m_allianceNoticeExpireTimeInMinutes;
-		private int m_allianceReservationTimeInSeconds;
-		private int m_maxAllianceNoticeResults;
-		private int m_allianceNoticeRequestCooldownInSeconds;
-		private int m_allianceNoticePublishingCostInGold;
-		private int m_allianceNoticeUnpublishCooldownInSeconds;
+		private int i_allianceNoticeExpireTimeInMinutes;
+		private int i_allianceReservationTimeInSeconds;
+		private int i_maxAllianceNoticeResults;
+		private int i_allianceNoticeRequestCooldownInSeconds;
+		private int i_allianceNoticePublishingCostInGold;
+		private int i_allianceNoticeUnpublishCooldownInSeconds;
 
-		private string m_giftPackExtension;
+		private string s_giftPackExtension;
 
 		private readonly Dictionary<string, bool> m_dynamicFeatureFlags = new Dictionary<string, bool>();
 
 		public LogicConfiguration()
 		{
-			m_maxTownHallLevel = 8;
+			i_maxTownHallLevel = 8;
 		}
 
 		public LogicJSONObject GetJson()
@@ -75,84 +75,84 @@ namespace Supercell.Magic.Logic
 
 		public bool GetBattleWaitForProjectileDestruction()
 		{
-			return m_battleWaitForProjectileDestruction;
+			return b_battleWaitForProjectileDestruction;
 		}
 
 		public bool GetBattleWaitForDieDamage()
 		{
-			return m_battleWaitForDieDamage;
+			return b_battleWaitForDieDamage;
 		}
 
 		public bool IsHardModeForChallengeEnabled()
 		{
-			return m_enableHardModeForChallenge;
+			return b_enableHardModeForChallenge;
 		}
 
 		public bool IsHardModeForWarEnabled()
 		{
-			return m_enableHardModeForWar;
+			return b_enableHardModeForWar;
 		}
 
 		public bool IsArmyLoadoutsEnabled()
 		{
-			return m_enableArmyLoadouts;
+			return b_enableArmyLoadouts;
 		}
 
 		public bool IsWarSignupChatEntryEnabled()
 		{
-			return m_enableWarSignupChatEntry;
+			return b_enableWarSignupChatEntry;
 		}
 
-		public int GetAllianceNoticeExpireTimeInMinutes() => m_allianceNoticeExpireTimeInMinutes;
-		public int GetAllianceReservationTimeInSeconds() => m_allianceReservationTimeInSeconds;
-		public int GetMaxAllianceNoticeResults() => m_maxAllianceNoticeResults;
-		public int GetAllianceNoticeRequestCooldownInSeconds() => m_allianceNoticeRequestCooldownInSeconds;
-		public int GetAllianceNoticePublishingCostInGold() => m_allianceNoticePublishingCostInGold;
-		public int GetAllianceNoticeUnpublishCooldownInSeconds() => m_allianceNoticeUnpublishCooldownInSeconds;
+		public int GetAllianceNoticeExpireTimeInMinutes() => i_allianceNoticeExpireTimeInMinutes;
+		public int GetAllianceReservationTimeInSeconds() => i_allianceReservationTimeInSeconds;
+		public int GetMaxAllianceNoticeResults() => i_maxAllianceNoticeResults;
+		public int GetAllianceNoticeRequestCooldownInSeconds() => i_allianceNoticeRequestCooldownInSeconds;
+		public int GetAllianceNoticePublishingCostInGold() => i_allianceNoticePublishingCostInGold;
+		public int GetAllianceNoticeUnpublishCooldownInSeconds() => i_allianceNoticeUnpublishCooldownInSeconds;
 
 		public int GetAirWardenRetargetingDelay()
 		{
-			return m_airWardenRetargetingDelay;
+			return i_airWardenRetargetingDelay;
 		}
 
 		public int GetWardenGroupRefreshInterval()
 		{
-			return m_wardenGroupRefreshInterval;
+			return i_wardenGroupRefreshInterval;
 		}
 
 		public int GetSiegeUnloadMaxTime()
 		{
-			return m_siegeUnloadMaxTime;
+			return i_siegeUnloadMaxTime;
 		}
 
 		public int GetAbortAttackAtRangeMultiplier()
 		{
-			return m_abortAttackAtRangeMultiplier;
+			return i_abortAttackAtRangeMultiplier;
 		}
 
 		public bool SkipRetargetingIfOldTargetIsValid()
 		{
-			return m_skipRetargetingIfOldTargetIsValid;
+			return b_skipRetargetingIfOldTargetIsValid;
 		}
 
 		public bool GetDestroyProjectilesOnStageComplete()
 		{
-			return m_destroyProjectilesOnStageComplete;
+			return b_destroyProjectilesOnStageComplete;
 		}
 
 		public int GetAutoRespawnHeroesSeconds()
 		{
-			return m_autoRespawnHeroesSeconds;
+			return i_autoRespawnHeroesSeconds;
 		}
 
 		public bool RemoveInvalidBlockingObstacles()
 		{
-			return m_removeInvalidBlockingObstacles;
+			return b_removeInvalidBlockingObstacles;
 		}
 
 		public int GetMinRangeForAvoidingWallsInAttackPositionSelection()
 		{
-			return m_minRangeForAvoidingWallsInAttackPositionSelection;
+			return i_minRangeForAvoidingWallsInAttackPositionSelection;
 		}
 
 		/// <summary>Switches that the servers can add by name. Without an entry they are off.</summary>
@@ -168,22 +168,22 @@ namespace Supercell.Magic.Logic
 
 		public int GetMaxTownHallLevel()
 		{
-			return m_maxTownHallLevel;
+			return i_maxTownHallLevel;
 		}
 
 		public int GetDuelBonusLimitWinsPerDay()
 		{
-			return m_duelBonusLimitWinsPerDay;
+			return i_duelBonusLimitWinsPerDay;
 		}
 
 		public int GetDuelLootLimitCooldownInMinutes()
 		{
-			return m_duelLootLimitCooldownInMinutes;
+			return i_duelLootLimitCooldownInMinutes;
 		}
 
 		public int GetDuelBonusMaxDiamondCostPercent()
 		{
-			return m_duelBonusMaxDiamondCostPercent;
+			return i_duelBonusMaxDiamondCostPercent;
 		}
 
 		public LogicObstacleData GetSpecialObstacleData()
@@ -260,7 +260,7 @@ namespace Supercell.Magic.Logic
 				LogicJSONObject village2Object = jsonObject.GetJSONObject("Village2");
 				Debugger.DoAssert(village2Object != null, "pVillage2 = NULL!");
 
-				m_maxTownHallLevel = LogicJSONHelper.GetInt(village2Object, "TownHallMaxLevel", 10, false);
+				i_maxTownHallLevel = LogicJSONHelper.GetInt(village2Object, "TownHallMaxLevel", 10, false);
 
 				LogicJSONArray scoreChangeForLosingArray = village2Object.GetJSONArray("ScoreChangeForLosing");
 				Debugger.DoAssert(scoreChangeForLosingArray != null, "ScoreChangeForLosing array is null");
@@ -311,21 +311,21 @@ namespace Supercell.Magic.Logic
 				LogicJSONObject killSwitchesObject = jsonObject.GetJSONObject("KillSwitches");
 				Debugger.DoAssert(killSwitchesObject != null, "pKillSwitches = NULL!");
 
-				m_battleWaitForProjectileDestruction = LogicJSONHelper.GetBool(killSwitchesObject, "BattleWaitForProjectileDestruction");
-				m_battleWaitForDieDamage = LogicJSONHelper.GetBool(killSwitchesObject, "BattleWaitForDieDamage");
-				m_enableHardModeForChallenge = killSwitchesObject.GetJSONBoolean("EnableHardModeForChallenge")?.IsTrue() ?? true;
-				m_enableHardModeForWar = killSwitchesObject.GetJSONBoolean("EnableHardModeForWar")?.IsTrue() ?? true;
-				m_enableArmyLoadouts = LogicJSONHelper.GetBool(killSwitchesObject, "EnableArmyLoadouts");
-				m_enableWarSignupChatEntry = killSwitchesObject.GetJSONBoolean("EnableWarSignupChatEntry")?.IsTrue() ?? true;
-				m_airWardenRetargetingDelay = LogicJSONHelper.GetInt(killSwitchesObject, "AirWardenRetargetingDelay", 0);
-				m_wardenGroupRefreshInterval = LogicJSONHelper.GetInt(killSwitchesObject, "WardenGroupRefreshInterval", 0);
-				m_siegeUnloadMaxTime = LogicJSONHelper.GetInt(killSwitchesObject, "SiegeUnloadMaxTime", 1750);
-				m_abortAttackAtRangeMultiplier = LogicJSONHelper.GetInt(killSwitchesObject, "AbortAttackAtRangeMultiplier", 150);
-				m_skipRetargetingIfOldTargetIsValid = killSwitchesObject.GetJSONBoolean("SkipRetargetingIfOldTargetIsValid")?.IsTrue() ?? true;
-				m_destroyProjectilesOnStageComplete = killSwitchesObject.GetJSONBoolean("DestroyProjectilesOnStageComplete")?.IsTrue() ?? true;
-				m_autoRespawnHeroesSeconds = LogicJSONHelper.GetInt(killSwitchesObject, "AutoRespawnHeroesSeconds", 0, false);
-				m_removeInvalidBlockingObstacles = killSwitchesObject.GetJSONBoolean("RemoveInvalidBlockingObstacles")?.IsTrue() ?? true;
-				m_minRangeForAvoidingWallsInAttackPositionSelection =
+				b_battleWaitForProjectileDestruction = LogicJSONHelper.GetBool(killSwitchesObject, "BattleWaitForProjectileDestruction");
+				b_battleWaitForDieDamage = LogicJSONHelper.GetBool(killSwitchesObject, "BattleWaitForDieDamage");
+				b_enableHardModeForChallenge = killSwitchesObject.GetJSONBoolean("EnableHardModeForChallenge")?.IsTrue() ?? true;
+				b_enableHardModeForWar = killSwitchesObject.GetJSONBoolean("EnableHardModeForWar")?.IsTrue() ?? true;
+				b_enableArmyLoadouts = LogicJSONHelper.GetBool(killSwitchesObject, "EnableArmyLoadouts");
+				b_enableWarSignupChatEntry = killSwitchesObject.GetJSONBoolean("EnableWarSignupChatEntry")?.IsTrue() ?? true;
+				i_airWardenRetargetingDelay = LogicJSONHelper.GetInt(killSwitchesObject, "AirWardenRetargetingDelay", 0);
+				i_wardenGroupRefreshInterval = LogicJSONHelper.GetInt(killSwitchesObject, "WardenGroupRefreshInterval", 0);
+				i_siegeUnloadMaxTime = LogicJSONHelper.GetInt(killSwitchesObject, "SiegeUnloadMaxTime", 1750);
+				i_abortAttackAtRangeMultiplier = LogicJSONHelper.GetInt(killSwitchesObject, "AbortAttackAtRangeMultiplier", 150);
+				b_skipRetargetingIfOldTargetIsValid = killSwitchesObject.GetJSONBoolean("SkipRetargetingIfOldTargetIsValid")?.IsTrue() ?? true;
+				b_destroyProjectilesOnStageComplete = killSwitchesObject.GetJSONBoolean("DestroyProjectilesOnStageComplete")?.IsTrue() ?? true;
+				i_autoRespawnHeroesSeconds = LogicJSONHelper.GetInt(killSwitchesObject, "AutoRespawnHeroesSeconds", 0, false);
+				b_removeInvalidBlockingObstacles = killSwitchesObject.GetJSONBoolean("RemoveInvalidBlockingObstacles")?.IsTrue() ?? true;
+				i_minRangeForAvoidingWallsInAttackPositionSelection =
 					LogicJSONHelper.GetInt(killSwitchesObject, "MinRangeForAvoidingWallsInAttackPositionSelection", 0, false);
 
 				LogicJSONArray dynamicFeatureFlagArray = killSwitchesObject.GetJSONArray("DynamicFeatureFlags");
@@ -350,22 +350,22 @@ namespace Supercell.Magic.Logic
 				LogicJSONObject globalsObject = jsonObject.GetJSONObject("Globals");
 				Debugger.DoAssert(globalsObject != null, "pGlobals = NULL!");
 
-				m_giftPackExtension = LogicJSONHelper.GetString(globalsObject, "GiftPackExtension");
+				s_giftPackExtension = LogicJSONHelper.GetString(globalsObject, "GiftPackExtension");
 
-				m_duelLootLimitCooldownInMinutes = LogicJSONHelper.GetInt(globalsObject, "DuelLootLimitCooldownInMinutes");
-				m_duelBonusLimitWinsPerDay = LogicJSONHelper.GetInt(globalsObject, "DuelBonusLimitWinsPerDay");
-				m_duelBonusPercentWin = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentWin");
-				m_duelBonusPercentLose = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentLose");
-				m_duelBonusPercentDraw = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentDraw");
-				m_duelBonusMaxDiamondCostPercent = LogicJSONHelper.GetInt(globalsObject, "DuelBonusMaxDiamondCostPercent");
-				m_hvAttackStartOfDayOffset = LogicJSONHelper.GetInt(globalsObject, "HvAttackStartOfDayOffset");
-				m_currentSeasonEndTimestamp = LogicJSONHelper.GetInt(globalsObject, "CurrentSeasonEndTimestamp", 0);
-				m_allianceNoticeExpireTimeInMinutes = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeExpireTimeInMinutes");
-				m_allianceReservationTimeInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceReservationTimeInSeconds");
-				m_maxAllianceNoticeResults = LogicJSONHelper.GetInt(globalsObject, "MaxAllianceNoticeResults");
-				m_allianceNoticeRequestCooldownInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeRequestCooldownInSeconds");
-				m_allianceNoticePublishingCostInGold = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticePublishingCostInGold");
-				m_allianceNoticeUnpublishCooldownInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeUnpublishCooldownInSeconds");
+				i_duelLootLimitCooldownInMinutes = LogicJSONHelper.GetInt(globalsObject, "DuelLootLimitCooldownInMinutes");
+				i_duelBonusLimitWinsPerDay = LogicJSONHelper.GetInt(globalsObject, "DuelBonusLimitWinsPerDay");
+				i_duelBonusPercentWin = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentWin");
+				i_duelBonusPercentLose = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentLose");
+				i_duelBonusPercentDraw = LogicJSONHelper.GetInt(globalsObject, "DuelBonusPercentDraw");
+				i_duelBonusMaxDiamondCostPercent = LogicJSONHelper.GetInt(globalsObject, "DuelBonusMaxDiamondCostPercent");
+				i_hvAttackStartOfDayOffset = LogicJSONHelper.GetInt(globalsObject, "HvAttackStartOfDayOffset");
+				i_currentSeasonEndTimestamp = LogicJSONHelper.GetInt(globalsObject, "CurrentSeasonEndTimestamp", 0);
+				i_allianceNoticeExpireTimeInMinutes = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeExpireTimeInMinutes");
+				i_allianceReservationTimeInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceReservationTimeInSeconds");
+				i_maxAllianceNoticeResults = LogicJSONHelper.GetInt(globalsObject, "MaxAllianceNoticeResults");
+				i_allianceNoticeRequestCooldownInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeRequestCooldownInSeconds");
+				i_allianceNoticePublishingCostInGold = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticePublishingCostInGold");
+				i_allianceNoticeUnpublishCooldownInSeconds = LogicJSONHelper.GetInt(globalsObject, "AllianceNoticeUnpublishCooldownInSeconds");
 			}
 			else
 			{
@@ -375,7 +375,7 @@ namespace Supercell.Magic.Logic
 
 		public int GetDuelBonusPercentWin()
 		{
-			return m_duelBonusPercentWin;
+			return i_duelBonusPercentWin;
 		}
 
 		/// <returns>-1 for a destruction that does not go with the stars.</returns>
@@ -392,27 +392,27 @@ namespace Supercell.Magic.Logic
 
 		public void SetDuelBonusPercentWin(int value)
 		{
-			m_duelBonusPercentWin = value;
+			i_duelBonusPercentWin = value;
 		}
 
 		public int GetDuelBonusPercentLose()
 		{
-			return m_duelBonusPercentLose;
+			return i_duelBonusPercentLose;
 		}
 
 		public void SetDuelBonusPercentLose(int value)
 		{
-			m_duelBonusPercentLose = value;
+			i_duelBonusPercentLose = value;
 		}
 
 		public int GetDuelBonusPercentDraw()
 		{
-			return m_duelBonusPercentDraw;
+			return i_duelBonusPercentDraw;
 		}
 
 		public void SetDuelBonusPercentDraw(int value)
 		{
-			m_duelBonusPercentDraw = value;
+			i_duelBonusPercentDraw = value;
 		}
 	}
 }

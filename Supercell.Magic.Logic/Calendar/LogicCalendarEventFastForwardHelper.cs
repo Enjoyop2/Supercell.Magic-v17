@@ -11,7 +11,7 @@ namespace Supercell.Magic.Logic.Calendar
 	{
 		private readonly LogicCalendar m_calendar;
 		private readonly LogicArrayList<LogicCalendarEvent> m_events;
-		private int m_fastForwardSeconds;
+		private int i_fastForwardSeconds;
 
 		public LogicCalendarEventFastForwardHelper(LogicCalendar calendar)
 		{
@@ -22,7 +22,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public void Destruct()
 		{
 			m_events.Clear();
-			m_fastForwardSeconds = 0;
+			i_fastForwardSeconds = 0;
 		}
 
 		public void Save(LogicJSONObject jsonObject, int timestamp)
@@ -156,12 +156,12 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public void ResetFastForwardSeconds()
 		{
-			m_fastForwardSeconds = 0;
+			i_fastForwardSeconds = 0;
 		}
 
 		public void FastForwardTime(int secs)
 		{
-			m_fastForwardSeconds += secs;
+			i_fastForwardSeconds += secs;
 		}
 
 		/// <summary>Seconds until the next of these events ends, or -1.</summary>
@@ -171,7 +171,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			for (int i = 0; i < m_events.Size(); i++)
 			{
-				int secs = m_events[i].GetEndTime() - m_fastForwardSeconds;
+				int secs = m_events[i].GetEndTime() - i_fastForwardSeconds;
 
 				if (secs > 0)
 				{
@@ -189,7 +189,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			for (int i = 0; i < m_events.Size(); i++)
 			{
-				if (m_events[i].GetEndTime() > m_fastForwardSeconds)
+				if (m_events[i].GetEndTime() > i_fastForwardSeconds)
 				{
 					trainingTime = LogicMath.Min(trainingTime, m_events[i].GetTrainingTime(data, normalTrainingTime));
 				}
@@ -204,7 +204,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 			for (int i = 0; i < m_events.Size(); i++)
 			{
-				if (m_events[i].GetEndTime() > m_fastForwardSeconds)
+				if (m_events[i].GetEndTime() > i_fastForwardSeconds)
 				{
 					percent = LogicMath.Min(percent, m_events[i].GetHeroHealTimePercent());
 				}

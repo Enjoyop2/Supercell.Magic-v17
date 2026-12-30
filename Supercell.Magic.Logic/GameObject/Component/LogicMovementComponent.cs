@@ -16,28 +16,28 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private int m_targetStartX = -1;
 		private int m_targetStartY = -1;
 		private long m_closerDistance;
-		private int m_pathLifetime;
-		private int m_wallCount;
-		private int m_patrolPathTime;
-		private int m_attackPositionRandom;
-		private int m_jumpTime;
-		private int m_patrolPoint;
-		private int m_alertPositionX;
-		private int m_alertPositionY;
+		private int i_pathLifetime;
+		private int i_wallCount;
+		private int i_patrolPathTime;
+		private int i_attackPositionRandom;
+		private int i_jumpTime;
+		private int i_patrolPoint;
+		private int i_alertPositionX;
+		private int i_alertPositionY;
 
-		private bool m_underground;
-		private bool m_flying;
-		private bool m_value410;
-		private bool m_moving;
-		private bool m_notPassablePos;
-		private bool m_patrolEnabled;
-		private bool m_alerted;
-		private bool m_hasAlerted;
-		private bool m_value416;
-		private bool m_value417;
-		private bool m_avoidNoise;
-		private bool m_value419;
-		private bool m_value420;
+		private bool b_underground;
+		private bool b_flying;
+		private bool b_value410;
+		private bool b_moving;
+		private bool b_notPassablePos;
+		private bool b_patrolEnabled;
+		private bool b_alerted;
+		private bool b_hasAlerted;
+		private bool b_value416;
+		private bool b_value417;
+		private bool b_avoidNoise;
+		private bool b_value419;
+		private bool b_value420;
 
 		private LogicRandom m_random;
 		private LogicGameObject m_baseBuilding;
@@ -58,9 +58,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			m_movementSystem.Init(speed, this, null);
-			m_flying = flying;
-			m_underground = underground;
-			m_avoidNoise = avoidNoise;
+			b_flying = flying;
+			b_underground = underground;
+			b_avoidNoise = avoidNoise;
 		}
 
 		public LogicData GetPreferredMovementTarget()
@@ -75,17 +75,17 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool GetValue410()
 		{
-			return m_value410;
+			return b_value410;
 		}
 
 		public void SetValue410(bool value)
 		{
-			m_value410 = value;
+			b_value410 = value;
 		}
 
 		public bool GetValue417()
 		{
-			return m_value417;
+			return b_value417;
 		}
 
 		public void SetSpeed(int speed)
@@ -100,12 +100,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void SetAvoidNoise(bool value)
 		{
-			m_avoidNoise = value;
+			b_avoidNoise = value;
 		}
 
 		public void SetUnderground(bool value)
 		{
-			m_underground = value;
+			b_underground = value;
 		}
 
 		public override void RemoveGameObjectReferences(LogicGameObject gameObject)
@@ -158,7 +158,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicMovementComponent movementComponent = target.GetMovementComponent();
 
-			if (!m_flying && !m_underground && !m_value410 && movementComponent != null && movementComponent.m_notPassablePos &&
+			if (!b_flying && !b_underground && !b_value410 && movementComponent != null && movementComponent.b_notPassablePos &&
 				(!target.IsHero() || !m_parent.GetCombatComponent().GetAttackerItemData().GetPreferHeroes()))
 			{
 				return 0x7FFFFFFF;
@@ -166,13 +166,13 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			MoveTo(target, true);
 
-			if (m_jumpTime >= 1 && !m_value410 && movementComponent == null &&
+			if (i_jumpTime >= 1 && !b_value410 && movementComponent == null &&
 				!m_parent.GetTileMap().IsPassablePathFinder(m_targetStartX >> 8, m_targetStartY >> 8))
 			{
 				return 0x7FFFFFFF;
 			}
 
-			if (LogicDataTables.GetGlobals().PruneAttackPositionEvaluationPaths() && !m_value410)
+			if (LogicDataTables.GetGlobals().PruneAttackPositionEvaluationPaths() && !b_value410)
 			{
 				LogicArrayList<LogicVector2> path = m_movementSystem.GetPath();
 				LogicTileMap tileMap = m_parent.GetTileMap();
@@ -203,14 +203,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				pathLength += 358400;
 			}
 
-			m_wallCount = m_movementSystem.GetWallCountInPath();
+			i_wallCount = m_movementSystem.GetWallCountInPath();
 
-			if (m_parent.GetHitpointComponent().GetTeam() == 1 && m_wallCount >= 1 && m_jumpTime < 1)
+			if (m_parent.GetHitpointComponent().GetTeam() == 1 && i_wallCount >= 1 && i_jumpTime < 1)
 			{
 				return 0x7FFFFFFF;
 			}
 
-			return HasPermanentJumping() ? pathLength : pathLength + 3584 * m_wallCount;
+			return HasPermanentJumping() ? pathLength : pathLength + 3584 * i_wallCount;
 		}
 
 		public bool StartsMove()
@@ -233,50 +233,50 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (!m_flying && !m_parent.IsSiegeMachine())
+			if (!b_flying && !m_parent.IsSiegeMachine())
 			{
-				if (m_jumpTime <= 0)
+				if (i_jumpTime <= 0)
 				{
 					m_parent.GetCombatComponent().ForceNewTarget(LogicDataTables.GetGlobals().GetForceNewTargetJumpMaxNoise(), false);
 				}
 
-				m_jumpTime = ms;
+				i_jumpTime = ms;
 			}
 		}
 
 		public bool IsFlying()
 		{
-			return m_flying;
+			return b_flying;
 		}
 
 		public void SetFlying(bool value)
 		{
-			m_flying = value;
+			b_flying = value;
 		}
 
 		public bool IsInNotPassablePosition()
 		{
-			return m_notPassablePos;
+			return b_notPassablePos;
 		}
 
 		public bool GetPatrolEnabled()
 		{
-			return m_patrolEnabled;
+			return b_patrolEnabled;
 		}
 
 		public bool IsUnderground()
 		{
-			return m_underground;
+			return b_underground;
 		}
 
 		public int GetJump()
 		{
-			return m_jumpTime;
+			return i_jumpTime;
 		}
 
 		public bool HasPermanentJumping()
 		{
-			return m_jumpTime > (LogicDataTables.GetGlobals().UseWallWeightsForJumpSpell() ? 10000 : 0);
+			return i_jumpTime > (LogicDataTables.GetGlobals().UseWallWeightsForJumpSpell() ? 10000 : 0);
 		}
 
 		public bool CanJump()
@@ -292,8 +292,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		public void Stop()
 		{
 			m_movementSystem.ClearPath();
-			m_value419 = false;
-			m_moving = false;
+			b_value419 = false;
+			b_moving = false;
 		}
 
 		public LogicMovementSystem GetMovementSystem()
@@ -303,9 +303,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void GetAlertTarget(LogicVector2 position)
 		{
-			if (m_alerted)
+			if (b_alerted)
 			{
-				position.Set(m_alertPositionX, m_alertPositionY);
+				position.Set(i_alertPositionX, i_alertPositionY);
 			}
 		}
 
@@ -313,7 +313,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicArrayList<LogicVector2> path = m_movementSystem.GetPath();
 
-			if (path.Size() == 0 || m_movementSystem.GetValue80() || m_movementSystem.GetValue136() < 1 || m_movementSystem.GetValue280() || m_value420)
+			if (path.Size() == 0 || m_movementSystem.GetValue80() || m_movementSystem.GetValue136() < 1 || m_movementSystem.GetValue280() || b_value420)
 			{
 				return false;
 			}
@@ -381,14 +381,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicCombatComponent combatComponent = m_parent.GetCombatComponent();
 
-			if (m_value419)
+			if (b_value419)
 			{
 				if (!m_movementSystem.NotMoving())
 				{
 					return;
 				}
 
-				m_value419 = false;
+				b_value419 = false;
 				combatComponent.SetTargetOverride(null, 200);
 			}
 
@@ -402,9 +402,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					if (!m_movementSystem.NotMoving() && !targetDestroyed)
 					{
-						m_value416 = true;
+						b_value416 = true;
 					}
-					else if (m_value416 || targetDestroyed)
+					else if (b_value416 || targetDestroyed)
 					{
 						if (combatComponent.IsInRange(m_value376, 100) || targetDestroyed)
 						{
@@ -420,14 +420,14 @@ namespace Supercell.Magic.Logic.GameObject.Component
 							}
 							else
 							{
-								m_value417 = false;
+								b_value417 = false;
 								m_preferredMovementTarget = null;
 								m_value376 = null;
 								NewTargetFound();
 							}
 						}
 
-						m_value416 = false;
+						b_value416 = false;
 					}
 					else if (combatComponent.AttacksTowardsTarget())
 					{
@@ -436,8 +436,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 				else
 				{
-					m_moving = false;
-					m_value417 = false;
+					b_moving = false;
+					b_value417 = false;
 					m_movementSystem.ClearPath();
 
 					LogicBuildingFilter filter = new LogicBuildingFilter();
@@ -459,8 +459,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					if (closestGameObject != null && (siegeMachine || closestGameObject.IsAlive()))
 					{
 						m_value376 = closestGameObject;
-						m_value416 = true;
-						m_value417 = true;
+						b_value416 = true;
+						b_value417 = true;
 					}
 					else
 					{
@@ -472,7 +472,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			if (!combatComponent.GetUnk596() && m_value376 == null && combatComponent.GetTarget(0) == null && !m_notPassablePos && !m_patrolEnabled &&
+			if (!combatComponent.GetUnk596() && m_value376 == null && combatComponent.GetTarget(0) == null && !b_notPassablePos && !b_patrolEnabled &&
 				combatComponent.GetUndergroundTime() <= 0 && combatComponent.GetValue1288() == null)
 			{
 				LogicHitpointComponent hitpointComponent = m_parent.GetHitpointComponent();
@@ -484,29 +484,29 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 				else
 				{
-					m_moving = false;
+					b_moving = false;
 					m_movementSystem.ClearPath();
 				}
 			}
 
-			if (m_moving && m_pathLifetime >= 1)
+			if (b_moving && i_pathLifetime >= 1)
 			{
-				if (m_notPassablePos)
+				if (b_notPassablePos)
 				{
-					m_pathLifetime = LogicMath.Max(m_pathLifetime - 64, 1);
+					i_pathLifetime = LogicMath.Max(i_pathLifetime - 64, 1);
 				}
 				else
 				{
-					m_pathLifetime = LogicMath.Max(m_pathLifetime - 64, 0);
+					i_pathLifetime = LogicMath.Max(i_pathLifetime - 64, 0);
 
-					if (m_pathLifetime == 0)
+					if (i_pathLifetime == 0)
 					{
 						NewTargetFound();
 					}
 				}
 			}
 
-			if (!m_patrolEnabled || m_baseBuilding == null)
+			if (!b_patrolEnabled || m_baseBuilding == null)
 			{
 				return;
 			}
@@ -530,29 +530,29 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			if (!m_notPassablePos && m_movementSystem.GetDistSqToEnd() < 0x10000)
+			if (!b_notPassablePos && m_movementSystem.GetDistSqToEnd() < 0x10000)
 			{
 				m_movementSystem.ClearPath();
 
-				if (m_alerted)
+				if (b_alerted)
 				{
-					m_movementSystem.SetDirection(LogicMath.GetAngle(m_alertPositionX - m_parent.GetMidX(), m_alertPositionY - m_parent.GetMidY()));
-					m_hasAlerted = false;
+					m_movementSystem.SetDirection(LogicMath.GetAngle(i_alertPositionX - m_parent.GetMidX(), i_alertPositionY - m_parent.GetMidY()));
+					b_hasAlerted = false;
 				}
 
-				m_patrolPathTime += 64;
+				i_patrolPathTime += 64;
 			}
 
-			if (m_patrolPathTime < 2001)
+			if (i_patrolPathTime < 2001)
 			{
 				return;
 			}
 
-			m_patrolPathTime = 0;
+			i_patrolPathTime = 0;
 
 			if (!m_parent.IsHero())
 			{
-				m_patrolPathTime = LogicMath.Clamp(30 * m_movementSystem.GetSpeed(), 100, 900) + (byte)combatComponent.Noise(m_parent.GetX()) - 100;
+				i_patrolPathTime = LogicMath.Clamp(30 * m_movementSystem.GetSpeed(), 100, 900) + (byte)combatComponent.Noise(m_parent.GetX()) - 100;
 			}
 
 			int patrolPointCount = patrolPath.Size();
@@ -564,9 +564,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			int pointIdx;
 
-			if (m_alerted)
+			if (b_alerted)
 			{
-				pointIdx = GetClosestPatrolPoint(m_alertPositionX, m_alertPositionY, patrolPath);
+				pointIdx = GetClosestPatrolPoint(i_alertPositionX, i_alertPositionY, patrolPath);
 			}
 			else if (m_parent.IsHero())
 			{
@@ -596,9 +596,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			{
 				int point = (pointIdx + i) % patrolPointCount;
 
-				if (point != m_patrolPoint && patrolPath[point].GetDistanceSquared(m_parent.GetPosition()) > 0x10000)
+				if (point != i_patrolPoint && patrolPath[point].GetDistanceSquared(m_parent.GetPosition()) > 0x10000)
 				{
-					m_patrolPoint = point;
+					i_patrolPoint = point;
 					MoveToPoint(patrolPath[point]);
 
 					return;
@@ -611,9 +611,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicCombatComponent combatComponent = m_parent.GetCombatComponent();
 			LogicVector2 position = m_movementSystem.GetPosition();
 
-			if (combatComponent != null && combatComponent.GetAttackFinished() && m_moving && !combatComponent.GetAttackerItemData().CanAttackWhileMoving())
+			if (combatComponent != null && combatComponent.GetAttackFinished() && b_moving && !combatComponent.GetAttackerItemData().CanAttackWhileMoving())
 			{
-				if (m_flying || m_parent.GetTileMap().IsPassablePathFinder(position.m_x >> 8, position.m_y >> 8))
+				if (b_flying || m_parent.GetTileMap().IsPassablePathFinder(position.m_x >> 8, position.m_y >> 8))
 				{
 					LogicGameObject target = m_value376 ?? combatComponent.GetTarget(0);
 
@@ -626,11 +626,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 					if (target != null && target.GetMovementComponent() != null)
 					{
-						m_pathLifetime = 100;
+						i_pathLifetime = 100;
 					}
 					else
 					{
-						m_moving = false;
+						b_moving = false;
 					}
 				}
 			}
@@ -642,22 +642,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			m_movementSystem.SubTick();
 
-			if (m_jumpTime < 1)
+			if (i_jumpTime < 1)
 			{
 				return;
 			}
 
-			m_jumpTime = LogicMath.Max(m_jumpTime - 16, 0);
-			m_notPassablePos = !m_value410 && !m_parent.GetTileMap().IsPassablePathFinder(position.m_x >> 8, position.m_y >> 8);
+			i_jumpTime = LogicMath.Max(i_jumpTime - 16, 0);
+			b_notPassablePos = !b_value410 && !m_parent.GetTileMap().IsPassablePathFinder(position.m_x >> 8, position.m_y >> 8);
 
-			if (m_jumpTime != 0)
+			if (i_jumpTime != 0)
 			{
 				return;
 			}
 
-			if (m_notPassablePos)
+			if (b_notPassablePos)
 			{
-				m_jumpTime = 1;
+				i_jumpTime = 1;
 				return;
 			}
 
@@ -679,20 +679,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (m_value376 == null && combatComponent.IsInRange(target, 100))
 			{
-				m_moving = true;
+				b_moving = true;
 
-				if (m_patrolEnabled)
+				if (b_patrolEnabled)
 				{
 					m_parent.GetListener().SpottedEnemy();
 				}
 
-				m_patrolEnabled = false;
-				m_alerted = false;
+				b_patrolEnabled = false;
+				b_alerted = false;
 				m_targetStartX = m_movementSystem.GetPosition().m_x;
 				m_targetStartY = m_movementSystem.GetPosition().m_y;
 				m_movementSystem.MoveStraightTo(m_targetStartX, m_targetStartY);
 				m_movementSystem.SetDirection(LogicMath.GetAngle(target.GetMidX() - m_targetStartX, target.GetMidY() - m_targetStartY));
-				m_pathLifetime = target.GetMovementComponent() != null ? 1 : 0;
+				i_pathLifetime = target.GetMovementComponent() != null ? 1 : 0;
 
 				return;
 			}
@@ -729,12 +729,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 				if (obstacle != null && !HasPermanentJumping())
 				{
-					bool jumpsOverObstacle = obstacle.IsWall() && !m_parent.IsSiegeMachine() && !m_value417 && obstacle.GetSpellTimer() > 0;
+					bool jumpsOverObstacle = obstacle.IsWall() && !m_parent.IsSiegeMachine() && !b_value417 && obstacle.GetSpellTimer() > 0;
 
 					if (combatComponent != null && !jumpsOverObstacle)
 					{
 						combatComponent.ObstacleToDestroy(obstacle);
-						m_pathLifetime = 0;
+						i_pathLifetime = 0;
 					}
 				}
 			}
@@ -765,7 +765,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 
 					m_movementSystem.MoveComplete(m_parent.GetLevel());
-					m_patrolEnabled = true;
+					b_patrolEnabled = true;
 				}
 			}
 
@@ -774,8 +774,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return;
 			}
 
-			bool prevPatrolEnabled = m_patrolEnabled;
-			m_patrolEnabled = true;
+			bool prevPatrolEnabled = b_patrolEnabled;
+			b_patrolEnabled = true;
 
 			LogicHeroBaseComponent heroBaseComponent = m_baseBuilding?.GetHeroBaseComponent();
 
@@ -817,18 +817,18 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			bool prevAlerted = m_alerted;
-			m_alerted = closestCharacter != null;
+			bool prevAlerted = b_alerted;
+			b_alerted = closestCharacter != null;
 
 			if (closestCharacter != null)
 			{
 				if (prevPatrolEnabled && !prevAlerted)
 				{
-					m_hasAlerted = true;
+					b_hasAlerted = true;
 				}
 
-				m_alertPositionX = closestCharacter.GetMidX();
-				m_alertPositionY = closestCharacter.GetMidY();
+				i_alertPositionX = closestCharacter.GetMidX();
+				i_alertPositionY = closestCharacter.GetMidY();
 			}
 
 			if (!prevPatrolEnabled)
@@ -845,31 +845,31 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			StartsMove();
-			m_value420 = value420;
-			m_moving = true;
+			b_value420 = value420;
+			b_moving = true;
 
-			if (m_patrolEnabled)
+			if (b_patrolEnabled)
 			{
 				m_parent.GetListener().SpottedEnemy();
 			}
 
-			m_patrolEnabled = false;
-			m_alerted = false;
+			b_patrolEnabled = false;
+			b_alerted = false;
 
 			if (!FindGoodAttackPosAround(gameObject, GetAttackDist(gameObject), false))
 			{
-				m_pathLifetime = 1000;
+				i_pathLifetime = 1000;
 				m_movementSystem.ClearPath();
 				m_movementSystem.SetValue80(true);
 
 				return;
 			}
 
-			if (m_flying || m_underground || m_value410)
+			if (b_flying || b_underground || b_value410)
 			{
 				m_movementSystem.MoveStraightTo(m_targetStartX, m_targetStartY);
 			}
-			else if (m_value417)
+			else if (b_value417)
 			{
 				m_movementSystem.MoveToFirstBuildingOnLine(m_targetStartX, m_targetStartY, m_parent.GetTileMap(), GetAttackDist(null));
 			}
@@ -878,7 +878,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				m_movementSystem.MoveTo(m_targetStartX, m_targetStartY, m_parent.GetTileMap(), true);
 			}
 
-			m_pathLifetime = gameObject.GetMovementComponent() != null
+			i_pathLifetime = gameObject.GetMovementComponent() != null
 				? LogicMath.Max(250 * (m_movementSystem.GetPathLength() - m_movementSystem.GetValue160()) / 512, 1)
 				: 0;
 		}
@@ -891,22 +891,22 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			StartsMove();
-			m_moving = true;
+			b_moving = true;
 
-			if (m_patrolEnabled)
+			if (b_patrolEnabled)
 			{
 				m_parent.GetListener().SpottedEnemy();
 			}
 
-			m_patrolEnabled = false;
-			m_alerted = false;
-			m_value419 = value419;
+			b_patrolEnabled = false;
+			b_alerted = false;
+			b_value419 = value419;
 
-			if (m_flying || m_underground || m_value410)
+			if (b_flying || b_underground || b_value410)
 			{
 				m_movementSystem.MoveStraightTo(x, y);
 			}
-			else if (m_value417)
+			else if (b_value417)
 			{
 				m_movementSystem.MoveToFirstBuildingOnLine(x, y, m_parent.GetTileMap(), GetAttackDist(null));
 			}
@@ -933,7 +933,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				}
 			}
 
-			m_pathLifetime = 0;
+			i_pathLifetime = 0;
 		}
 
 		public bool FindGoodAttackPosAround(LogicGameObject gameObject, int attackDistance, bool firstOnly)
@@ -951,11 +951,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			int midX = gameObject.GetMidX();
 			int midY = gameObject.GetMidY();
 
-			if (m_flying)
+			if (b_flying)
 			{
 				LogicGameObject master = combatComponent.GetMaster();
 
-				if (m_avoidNoise || gameObject.GetMovementComponent() != null)
+				if (b_avoidNoise || gameObject.GetMovementComponent() != null)
 				{
 					m_attackPosition.Set(m_parent.GetMidX() - midX, m_parent.GetMidY() - midY);
 					m_attackPosition.Normalize(attackDistance);
@@ -1012,12 +1012,12 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return true;
 			}
 
-			m_attackPositionRandom = 7;
+			i_attackPositionRandom = 7;
 
-			if (gameObject.IsWall() || m_avoidNoise || combatComponent.GetTotalTargets() == 0 && !LogicDataTables.GetGlobals().UseAttackPosRandomOn1stTarget() ||
+			if (gameObject.IsWall() || b_avoidNoise || combatComponent.GetTotalTargets() == 0 && !LogicDataTables.GetGlobals().UseAttackPosRandomOn1stTarget() ||
 				combatComponent.GetMaster() != null)
 			{
-				m_attackPositionRandom = 0;
+				i_attackPositionRandom = 0;
 			}
 
 			m_closerDistance = 0x7FFFFFFFFFFFFFFF;
@@ -1095,7 +1095,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			int minRangeForAvoidingWalls = level.GetLiveGlobalManager().GetMinRangeForAvoidingWallsInAttackPositionSelection();
-			bool ground = !m_flying && !m_underground && !m_value410;
+			bool ground = !b_flying && !b_underground && !b_value410;
 			long penalty = 0;
 			int result = 0;
 
@@ -1196,26 +1196,26 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			int distanceX = position.m_x - x;
 			int distanceY = position.m_y - y;
 
-			if (m_attackPositionRandom >= 1)
+			if (i_attackPositionRandom >= 1)
 			{
 				int seed = gameObject.GetMovementComponent() != null ? midX + midY - (x + y) : y + 25600 * x;
 
 				distanceX = LogicMath.Abs(distanceX);
 				distanceY = LogicMath.Abs(distanceY);
 
-				int randomX = (m_attackPositionRandom & combatComponent.Noise(seed + 1)) << 8;
-				int randomY = (m_attackPositionRandom & combatComponent.Noise(seed)) << 8;
+				int randomX = (i_attackPositionRandom & combatComponent.Noise(seed + 1)) << 8;
+				int randomY = (i_attackPositionRandom & combatComponent.Noise(seed)) << 8;
 
 				if (LogicDataTables.GetGlobals().TighterAttackPosition())
 				{
 					if (randomX > distanceX)
 					{
-						randomX = randomX * distanceX / (m_attackPositionRandom << 8);
+						randomX = randomX * distanceX / (i_attackPositionRandom << 8);
 					}
 
 					if (randomY > distanceY)
 					{
-						randomY = randomY * distanceY / (m_attackPositionRandom << 8);
+						randomY = randomY * distanceY / (i_attackPositionRandom << 8);
 					}
 				}
 
@@ -1250,7 +1250,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 						int positionDistanceX = position.m_x - midX;
 						int positionDistanceY = position.m_y - midY;
 
-						if (m_parent.IsHero() && m_avoidNoise && LogicDataTables.GetGlobals().UseHeatMapInAttackPositionSelection())
+						if (m_parent.IsHero() && b_avoidNoise && LogicDataTables.GetGlobals().UseHeatMapInAttackPositionSelection())
 						{
 							wallPenalty = LogicMath.Max(calculator.GetAttackPositionPenalty(x, y, maybeBlockedPenalty), 0);
 						}
@@ -1335,7 +1335,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public bool IsReachable(LogicGameObject gameObject)
 		{
-			if (m_flying || gameObject.GetMovementComponent() == null || !gameObject.IsFlying())
+			if (b_flying || gameObject.GetMovementComponent() == null || !gameObject.IsFlying())
 			{
 				return true;
 			}
@@ -1365,7 +1365,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			int attackDistance = m_parent.GetCombatComponent().GetAttackRange(0, false) - 32;
 
-			if (m_flying)
+			if (b_flying)
 			{
 				if (m_value376 != null)
 				{
@@ -1384,11 +1384,11 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			StartsMove();
 
-			if (m_flying || m_underground || m_value410)
+			if (b_flying || b_underground || b_value410)
 			{
 				m_movementSystem.MoveStraightTo(position.m_x, position.m_y);
 			}
-			else if (m_value417)
+			else if (b_value417)
 			{
 				m_movementSystem.MoveToFirstBuildingOnLine(position.m_x, position.m_y, m_parent.GetTileMap(), GetAttackDist(null));
 			}
@@ -1409,7 +1409,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public void TookDamage()
 		{
-			if (m_patrolEnabled && m_movementSystem.GetWaitIdleTime() >= 301)
+			if (b_patrolEnabled && m_movementSystem.GetWaitIdleTime() >= 301)
 			{
 				InitRandom();
 				m_movementSystem.SetFreezeTime(m_random.Rand(100) + 200);

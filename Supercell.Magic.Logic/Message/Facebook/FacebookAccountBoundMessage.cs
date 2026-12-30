@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Message.Facebook
 	{
 		public const int MESSAGE_TYPE = 23591;
 
-		private int m_resultCode;
+		private int i_resultCode;
 
 		public FacebookAccountBoundMessage() : this(0)
 		{
@@ -15,19 +15,19 @@ namespace Supercell.Magic.Logic.Message.Facebook
 
 		public FacebookAccountBoundMessage(short messageVersion) : base(messageVersion)
 		{
-			m_resultCode = -1;
+			i_resultCode = -1;
 		}
 
 		public override void Decode()
 		{
 			base.Decode();
-			m_resultCode = m_stream.ReadInt();
+			i_resultCode = m_stream.ReadInt();
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteInt(m_resultCode);
+			m_stream.WriteInt(i_resultCode);
 		}
 
 		public override short GetMessageType()
@@ -44,17 +44,17 @@ namespace Supercell.Magic.Logic.Message.Facebook
 		{
 			base.Destruct();
 
-			m_resultCode = -1;
+			i_resultCode = -1;
 		}
 
 		public int GetResultCode()
 		{
-			return m_resultCode;
+			return i_resultCode;
 		}
 
 		public void SetResultCode(int value)
 		{
-			m_resultCode = value;
+			i_resultCode = value;
 		}
 	}
 }

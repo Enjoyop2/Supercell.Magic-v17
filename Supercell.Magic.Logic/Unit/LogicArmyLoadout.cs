@@ -21,15 +21,15 @@ namespace Supercell.Magic.Logic.Unit
 		public const int TYPE_EVENT = 5;
 		public const int TYPE_SUGGESTED = 6;
 
-		private int m_type;
-		private string m_customName;
+		private int i_type;
+		private string s_customName;
 
 		private readonly LogicArrayList<LogicArmySlot>[] m_slots;
 
 		public LogicArmyLoadout(int type)
 		{
-			m_type = type;
-			m_customName = string.Empty;
+			i_type = type;
+			s_customName = string.Empty;
 			m_slots = new LogicArrayList<LogicArmySlot>[LogicArmySlotType.COUNT];
 
 			for (int i = 0; i < LogicArmySlotType.COUNT; i++)
@@ -38,9 +38,9 @@ namespace Supercell.Magic.Logic.Unit
 			}
 		}
 
-		public LogicArmyLoadout(LogicArmyLoadout loadout) : this(loadout.m_type)
+		public LogicArmyLoadout(LogicArmyLoadout loadout) : this(loadout.i_type)
 		{
-			m_customName = loadout.m_customName;
+			s_customName = loadout.s_customName;
 
 			for (int i = 0; i < LogicArmySlotType.COUNT; i++)
 			{
@@ -66,28 +66,28 @@ namespace Supercell.Magic.Logic.Unit
 				return null;
 			}
 
-			loadout.m_customName = data.GetArmyName();
+			loadout.s_customName = data.GetArmyName();
 			return loadout;
 		}
 
 		public int GetLoadoutType()
 		{
-			return m_type;
+			return i_type;
 		}
 
 		public void SetType(int type)
 		{
-			m_type = type;
+			i_type = type;
 		}
 
 		public string GetCustomName()
 		{
-			return m_customName;
+			return s_customName;
 		}
 
 		public void SetCustomName(string name)
 		{
-			m_customName = name;
+			s_customName = name;
 		}
 
 		public LogicArrayList<LogicArmySlot> GetSlots(int slotType)
@@ -363,8 +363,8 @@ namespace Supercell.Magic.Logic.Unit
 
 		public void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteStringReference(m_customName);
-			encoder.WriteVInt(m_type);
+			encoder.WriteStringReference(s_customName);
+			encoder.WriteVInt(i_type);
 
 			for (int i = 0; i < LogicArmySlotType.COUNT; i++)
 			{
@@ -392,8 +392,8 @@ namespace Supercell.Magic.Logic.Unit
 
 		public void Decode(ByteStream stream)
 		{
-			m_customName = stream.ReadStringReference(64);
-			m_type = stream.ReadVInt();
+			s_customName = stream.ReadStringReference(64);
+			i_type = stream.ReadVInt();
 
 			for (int i = 0; i < LogicArmySlotType.COUNT; i++)
 			{
@@ -408,8 +408,8 @@ namespace Supercell.Magic.Logic.Unit
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_type = LogicJSONHelper.GetInt(jsonObject, "m_type", 0);
-			m_customName = LogicJSONHelper.GetString(jsonObject, "m_customName", string.Empty, false);
+			i_type = LogicJSONHelper.GetInt(jsonObject, "m_type", 0);
+			s_customName = LogicJSONHelper.GetString(jsonObject, "m_customName", string.Empty, false);
 
 			LogicJSONArray typeArray = jsonObject.GetJSONArray("slots_by_type");
 
@@ -433,8 +433,8 @@ namespace Supercell.Magic.Logic.Unit
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			jsonObject.Put("m_type", new LogicJSONNumber(m_type));
-			jsonObject.Put("m_customName", new LogicJSONString(m_customName));
+			jsonObject.Put("m_type", new LogicJSONNumber(i_type));
+			jsonObject.Put("m_customName", new LogicJSONString(s_customName));
 
 			LogicJSONArray typeArray = new LogicJSONArray(LogicArmySlotType.COUNT);
 

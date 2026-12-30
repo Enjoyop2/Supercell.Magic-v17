@@ -4,7 +4,7 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicHelpshiftData : LogicData
 	{
-		private string m_helpshiftId;
+		private string s_helpshiftId;
 
 		public LogicHelpshiftData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -13,7 +13,7 @@ namespace Supercell.Magic.Logic.Data
 		public override void CreateReferences()
 		{
 			base.CreateReferences();
-			m_helpshiftId = GetValue("HelpshiftId", 0);
+			s_helpshiftId = GetValue("HelpshiftId", 0);
 		}
 	}
 }

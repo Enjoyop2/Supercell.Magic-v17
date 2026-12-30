@@ -12,35 +12,35 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		public const string JSON_ATTRIBUTE_MEMBER_COUNT = "memberCnt";
 		public const string JSON_ATTRIBUTE_ORIGIN = "origin";
 
-		private int m_allianceBadgeData;
-		private int m_expLevel;
-		private int m_numberOfMembers;
+		private int i_allianceBadgeData;
+		private int i_expLevel;
+		private int i_numberOfMembers;
 
 		private LogicData m_region;
 
 		public AllianceRankingEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_allianceBadgeData);
-			encoder.WriteInt(m_numberOfMembers);
+			encoder.WriteInt(i_allianceBadgeData);
+			encoder.WriteInt(i_numberOfMembers);
 			ByteStreamHelper.WriteDataReference(encoder, m_region);
-			encoder.WriteInt(m_expLevel);
+			encoder.WriteInt(i_expLevel);
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_allianceBadgeData = stream.ReadInt();
-			m_numberOfMembers = stream.ReadInt();
+			i_allianceBadgeData = stream.ReadInt();
+			i_numberOfMembers = stream.ReadInt();
 			m_region = ByteStreamHelper.ReadDataReference(stream);
-			m_expLevel = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
 		}
 
 		public override RankingEntry Clone()
@@ -53,10 +53,10 @@ namespace Supercell.Magic.Logic.Message.Scoring
 			clone.SetScore(GetScore());
 			clone.SetPreviousOrder(GetPreviousOrder());
 
-			clone.m_allianceBadgeData = m_allianceBadgeData;
-			clone.m_numberOfMembers = m_numberOfMembers;
+			clone.i_allianceBadgeData = i_allianceBadgeData;
+			clone.i_numberOfMembers = i_numberOfMembers;
 			clone.m_region = m_region;
-			clone.m_expLevel = m_expLevel;
+			clone.i_expLevel = i_expLevel;
 
 			return clone;
 		}
@@ -65,40 +65,40 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Destruct();
 
-			m_allianceBadgeData = -1;
-			m_numberOfMembers = 0;
+			i_allianceBadgeData = -1;
+			i_numberOfMembers = 0;
 			m_region = null;
-			m_expLevel = 0;
+			i_expLevel = 0;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public int GetNumberOfMembers()
 		{
-			return m_numberOfMembers;
+			return i_numberOfMembers;
 		}
 
 		public void SetNumberOfMembers(int value)
 		{
-			m_numberOfMembers = value;
+			i_numberOfMembers = value;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int value)
 		{
-			m_expLevel = value;
+			i_expLevel = value;
 		}
 
 		public LogicData GetRegion()
@@ -115,9 +115,9 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			LogicJSONObject jsonObject = base.Save();
 
-			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_BADGE_ID, new LogicJSONNumber(m_allianceBadgeData));
-			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL, new LogicJSONNumber(m_expLevel));
-			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_MEMBER_COUNT, new LogicJSONNumber(m_numberOfMembers));
+			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_BADGE_ID, new LogicJSONNumber(i_allianceBadgeData));
+			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL, new LogicJSONNumber(i_expLevel));
+			jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_MEMBER_COUNT, new LogicJSONNumber(i_numberOfMembers));
 
 			if (m_region != null)
 				jsonObject.Put(AllianceRankingEntry.JSON_ATTRIBUTE_ORIGIN, new LogicJSONNumber(m_region.GetGlobalID()));
@@ -129,9 +129,9 @@ namespace Supercell.Magic.Logic.Message.Scoring
 		{
 			base.Load(jsonObject);
 
-			m_allianceBadgeData = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_BADGE_ID).GetIntValue();
-			m_expLevel = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL).GetIntValue();
-			m_numberOfMembers = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_MEMBER_COUNT).GetIntValue();
+			i_allianceBadgeData = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_BADGE_ID).GetIntValue();
+			i_expLevel = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_EXP_LEVEL).GetIntValue();
+			i_numberOfMembers = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_MEMBER_COUNT).GetIntValue();
 
 			LogicJSONNumber originNumber = jsonObject.GetJSONNumber(AllianceRankingEntry.JSON_ATTRIBUTE_ORIGIN);
 

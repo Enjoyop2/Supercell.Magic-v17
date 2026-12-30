@@ -11,29 +11,29 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a hero in an army a pet, or takes the pet away.</summary>
 	public sealed class LogicSelectPetInArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutIndex;
+		private int i_loadoutIndex;
 		private LogicPetData m_petData;
-		private int m_heroSlotIndex;
-		private int m_loadoutType;
+		private int i_heroSlotIndex;
+		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
 			m_petData = (LogicPetData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.PET);
-			m_heroSlotIndex = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
+			i_heroSlotIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutIndex);
+			encoder.WriteVInt(i_loadoutIndex);
 			ByteStreamHelper.WriteDataReference(encoder, m_petData);
-			encoder.WriteVInt(m_heroSlotIndex);
-			encoder.WriteVInt(m_loadoutType);
+			encoder.WriteVInt(i_heroSlotIndex);
+			encoder.WriteVInt(i_loadoutType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -54,20 +54,20 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			if (m_heroSlotIndex < 0)
+			if (i_heroSlotIndex < 0)
 			{
 				return -4;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 			int slotsCount = loadout.GetSlotsCount(LogicArmySlotType.HERO);
 
-			if (m_heroSlotIndex >= slotsCount)
+			if (i_heroSlotIndex >= slotsCount)
 			{
 				return -5;
 			}
 
-			LogicHeroArmySlot heroSlot = loadout.GetHeroSlotAt(m_heroSlotIndex);
+			LogicHeroArmySlot heroSlot = loadout.GetHeroSlotAt(i_heroSlotIndex);
 
 			if (m_petData == heroSlot.GetPetData())
 			{
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -11;
 			}
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadoutToHeroes(false);
 			}

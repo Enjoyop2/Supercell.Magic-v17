@@ -12,8 +12,8 @@ namespace Supercell.Magic.Logic.GameObject
 	/// <summary>v17.360.13 LogicCompoundBuilding: a ruin of the clan capital.</summary>
 	public class LogicCompoundBuilding : LogicGameObject
 	{
-		private int m_repair;
-		private bool m_repaired;
+		private int i_repair;
+		private bool b_repaired;
 
 		public LogicCompoundBuilding(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -58,13 +58,13 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool ShouldDestruct()
 		{
-			return m_repaired;
+			return b_repaired;
 		}
 
 		/// <summary>v17.360.13 LogicCompoundBuilding::canRepair (0x100AF793C): whether the clan can start the repair.</summary>
 		public bool CanRepair(bool callListener)
 		{
-			if (m_repair > 0 || m_repaired)
+			if (i_repair > 0 || b_repaired)
 			{
 				return false;
 			}
@@ -94,12 +94,12 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>v17.360.13 LogicCompoundBuilding::getNeededRepairProgress (0x100AF7A08).</summary>
 		public int GetNeededRepairProgress()
 		{
-			return m_repair < 1 ? 0 : LogicMath.Max(0, GetCompoundBuildingData().GetRepairCost() - m_repair);
+			return i_repair < 1 ? 0 : LogicMath.Max(0, GetCompoundBuildingData().GetRepairCost() - i_repair);
 		}
 
 		public override bool HasOngoingCapitalUpgrade()
 		{
-			return m_repair > 0;
+			return i_repair > 0;
 		}
 
 		public override bool CanHaveCapitalUpgrade()
@@ -111,28 +111,28 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			// v17.360.13 LogicCompoundBuilding::getCapitalUpgradeEntry (0x100AF7AAC)
 			return HasOngoingCapitalUpgrade() || CanRepair(false)
-				? new AllianceCapitalUpgradeEntry(this, false, 0, m_repair, GetCompoundBuildingData().GetRepairCost())
+				? new AllianceCapitalUpgradeEntry(this, false, 0, i_repair, GetCompoundBuildingData().GetRepairCost())
 				: null;
 		}
 
 		public override LogicGameObject ApplyCapitalUpgradeEntry(AllianceCapitalUpgradeEntry entry)
 		{
 			// v17.360.13 LogicCompoundBuilding::applyCapitalUpgradeEntry (0x100AF7B70)
-			if (m_repaired)
+			if (b_repaired)
 			{
 				return this;
 			}
 
 			int repairCost = GetCompoundBuildingData().GetRepairCost();
 
-			if (m_repair <= 0)
+			if (i_repair <= 0)
 			{
 				GetListener()?.RefreshState();
 			}
 
-			m_repair = LogicMath.Min(entry.GetValue40(), repairCost);
+			i_repair = LogicMath.Min(entry.GetValue40(), repairCost);
 
-			return m_repair >= repairCost ? FinishRepair() : this;
+			return i_repair >= repairCost ? FinishRepair() : this;
 		}
 
 		/// <summary>Puts the objects of the ruin in its place. Returns the one closest to the corner of the ruin.</summary>
@@ -151,7 +151,7 @@ namespace Supercell.Magic.Logic.GameObject
 			int wallLevel = firstWall != null ? firstWall.GetUpgradeLevel() : -1;
 			bool wallsAdded = false;
 
-			m_repair = 0;
+			i_repair = 0;
 
 			for (int i = 0; i < objects.Size(); i++)
 			{
@@ -194,7 +194,7 @@ namespace Supercell.Magic.Logic.GameObject
 				RemoveInvalidGates();
 			}
 
-			m_repaired = true;
+			b_repaired = true;
 			return nearest;
 		}
 
@@ -257,25 +257,25 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
-			m_repair = LogicJSONHelper.GetInt(jsonObject, "repair", 0);
-			m_repaired = LogicJSONHelper.GetBool(jsonObject, "repaired");
+			i_repair = LogicJSONHelper.GetInt(jsonObject, "repair", 0);
+			b_repaired = LogicJSONHelper.GetBool(jsonObject, "repaired");
 			base.Load(jsonObject);
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
 		{
-			m_repaired = LogicJSONHelper.GetBool(jsonObject, "repaired");
+			b_repaired = LogicJSONHelper.GetBool(jsonObject, "repaired");
 			base.LoadFromSnapshot(jsonObject, loadState);
 		}
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
 		{
-			if (m_repair >= 1)
+			if (i_repair >= 1)
 			{
-				jsonObject.Put("repair", new LogicJSONNumber(m_repair));
+				jsonObject.Put("repair", new LogicJSONNumber(i_repair));
 			}
 
-			if (m_repaired)
+			if (b_repaired)
 			{
 				jsonObject.Put("repaired", new LogicJSONBoolean(true));
 			}
@@ -285,7 +285,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
-			if (m_repaired)
+			if (b_repaired)
 			{
 				jsonObject.Put("repaired", new LogicJSONBoolean(true));
 			}

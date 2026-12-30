@@ -11,8 +11,8 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUpgradeHeroCommand : LogicCommand
 	{
-		private int m_costType;
-		private int m_gameObjectId;
+		private int i_costType;
+		private int i_gameObjectId;
 		private LogicHeroData m_heroData;
 
 		public LogicUpgradeHeroCommand()
@@ -23,16 +23,16 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_costType = stream.ReadVInt();
-			m_gameObjectId = stream.ReadVInt();
+			i_costType = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_costType);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_costType);
+			encoder.WriteVInt(i_gameObjectId);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
 		}
 
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 			else
 			{
-				LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+				LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 				if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 				{
@@ -110,7 +110,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 			LogicBoosterData boosterData = null;
 
-			if (m_costType == 2)
+			if (i_costType == 2)
 			{
 				boosterData = LogicGamePlayUtil.GetUpgradeBoosterIfHasEnough(heroData, playerAvatar, 1);
 
@@ -171,12 +171,12 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 
 		public int GetCostType()
 		{
-			return m_costType;
+			return i_costType;
 		}
 
 		public LogicHeroData GetHeroData()

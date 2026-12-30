@@ -7,21 +7,21 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicNamePresetCommand : LogicCommand
 	{
-		private int m_presetId;
-		private string m_name;
+		private int i_presetId;
+		private string s_name;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_presetId = stream.ReadInt();
-			m_name = stream.ReadStringReference(900000);
+			i_presetId = stream.ReadInt();
+			s_name = stream.ReadStringReference(900000);
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_presetId);
-			encoder.WriteStringReference(m_name);
+			encoder.WriteInt(i_presetId);
+			encoder.WriteStringReference(s_name);
 
 			base.Encode(encoder);
 		}
@@ -34,27 +34,27 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_name = null;
+			s_name = null;
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_presetId < 1)
+			if (i_presetId < 1)
 			{
 				return -1;
 			}
 
-			if (m_presetId > 6)
+			if (i_presetId > 6)
 			{
 				return -2;
 			}
 
-			if (m_name.EnumerateRunes().Count() > 16)
+			if (s_name.EnumerateRunes().Count() > 16)
 			{
 				return -4;
 			}
 
-			level.SetArmyPresetName(m_presetId, m_name);
+			level.SetArmyPresetName(i_presetId, s_name);
 			return 0;
 		}
 	}

@@ -5,73 +5,73 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class BuilderBaseBattleReportStreamEntry : AvatarStreamEntry
 	{
-		private int m_replayShardId;
-		private string m_value136;
-		private int m_value52;
+		private int i_replayShardId;
+		private string s_value136;
+		private int i_value52;
 		private LogicLong m_value64;
-		private int m_value120;
-		private string m_value72;
-		private int m_value92;
+		private int i_value120;
+		private string s_value72;
+		private int i_value92;
 		private LogicLong m_value56;
-		private string m_value128;
-		private int m_value80;
-		private int m_value116;
-		private int m_value88;
-		private int m_value112;
+		private string s_value128;
+		private int i_value80;
+		private int i_value116;
+		private int i_value88;
+		private int i_value112;
 		private LogicLong m_replayId;
-		private int m_value84;
+		private int i_value84;
 		private readonly AvatarStreamEntryType m_streamEntryType;
 
 		public BuilderBaseBattleReportStreamEntry(AvatarStreamEntryType streamEntryType)
 		{
 			m_streamEntryType = streamEntryType;
-			m_replayShardId = -1;
-			m_value52 = 1;
+			i_replayShardId = -1;
+			i_value52 = 1;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_replayShardId = stream.ReadVInt();
-			m_value136 = stream.ReadString(900000);
-			m_value52 = stream.ReadVInt();
+			i_replayShardId = stream.ReadVInt();
+			s_value136 = stream.ReadString(900000);
+			i_value52 = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_value64 = stream.ReadLong();
 			}
 
-			m_value120 = stream.ReadVInt();
-			m_value72 = stream.ReadString(2048);
-			m_value92 = stream.ReadVInt();
+			i_value120 = stream.ReadVInt();
+			s_value72 = stream.ReadString(2048);
+			i_value92 = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_value56 = stream.ReadLong();
 			}
 
-			m_value128 = stream.ReadString(900000);
-			m_value80 = stream.ReadVInt();
-			m_value116 = stream.ReadVInt();
-			m_value88 = stream.ReadVInt();
-			m_value112 = stream.ReadVInt();
+			s_value128 = stream.ReadString(900000);
+			i_value80 = stream.ReadVInt();
+			i_value116 = stream.ReadVInt();
+			i_value88 = stream.ReadVInt();
+			i_value112 = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_replayId = stream.ReadLong();
 			}
 
-			m_value84 = stream.ReadVInt();
+			i_value84 = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_replayShardId);
-			encoder.WriteString(m_value136);
-			encoder.WriteVInt(m_value52);
+			encoder.WriteVInt(i_replayShardId);
+			encoder.WriteString(s_value136);
+			encoder.WriteVInt(i_value52);
 
 			if (m_value64 != null)
 			{
@@ -83,9 +83,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteVInt(m_value120);
-			encoder.WriteString(m_value72);
-			encoder.WriteVInt(m_value92);
+			encoder.WriteVInt(i_value120);
+			encoder.WriteString(s_value72);
+			encoder.WriteVInt(i_value92);
 
 			if (m_value56 != null)
 			{
@@ -97,11 +97,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteString(m_value128);
-			encoder.WriteVInt(m_value80);
-			encoder.WriteVInt(m_value116);
-			encoder.WriteVInt(m_value88);
-			encoder.WriteVInt(m_value112);
+			encoder.WriteString(s_value128);
+			encoder.WriteVInt(i_value80);
+			encoder.WriteVInt(i_value116);
+			encoder.WriteVInt(i_value88);
+			encoder.WriteVInt(i_value112);
 
 			if (m_replayId != null)
 			{
@@ -113,34 +113,34 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteVInt(m_value84);
+			encoder.WriteVInt(i_value84);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_replayShardId = -1;
-			m_value136 = null;
-			m_value52 = 1;
+			i_replayShardId = -1;
+			s_value136 = null;
+			i_value52 = 1;
 			m_value64 = null;
-			m_value120 = 0;
-			m_value72 = null;
-			m_value92 = 0;
+			i_value120 = 0;
+			s_value72 = null;
+			i_value92 = 0;
 			m_value56 = null;
-			m_value128 = null;
-			m_value80 = 0;
-			m_value116 = 0;
-			m_value88 = 0;
-			m_value112 = 0;
+			s_value128 = null;
+			i_value80 = 0;
+			i_value116 = 0;
+			i_value88 = 0;
+			i_value112 = 0;
 			m_replayId = null;
-			m_value84 = 0;
+			i_value84 = 0;
 		}
 
 		/// <summary>BuilderBaseBattleLogItem::startReplay (0x10031D42C) asks for the replay with this shard and id.</summary>
 		public void SetReplayShardId(int value)
 		{
-			m_replayShardId = value;
+			i_replayShardId = value;
 		}
 
 		public void SetReplayId(LogicLong value)
@@ -157,18 +157,18 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 		{
 			BuilderBaseBattleReportStreamEntry battleReportEntry = (BuilderBaseBattleReportStreamEntry)entry;
 
-			m_value128 = battleReportEntry.m_value128;
-			battleReportEntry.m_value128 = null;
-			m_value84 = battleReportEntry.m_value84;
-			m_value88 = battleReportEntry.m_value88;
-			m_value92 = battleReportEntry.m_value92;
-			m_replayShardId = battleReportEntry.m_replayShardId;
+			s_value128 = battleReportEntry.s_value128;
+			battleReportEntry.s_value128 = null;
+			i_value84 = battleReportEntry.i_value84;
+			i_value88 = battleReportEntry.i_value88;
+			i_value92 = battleReportEntry.i_value92;
+			i_replayShardId = battleReportEntry.i_replayShardId;
 			m_replayId = battleReportEntry.m_replayId;
 			battleReportEntry.m_replayId = null;
-			m_value112 = battleReportEntry.m_value112;
-			m_value116 = battleReportEntry.m_value116;
-			m_value120 = battleReportEntry.m_value120;
-			m_value52 = battleReportEntry.m_value52;
+			i_value112 = battleReportEntry.i_value112;
+			i_value116 = battleReportEntry.i_value116;
+			i_value120 = battleReportEntry.i_value120;
+			i_value52 = battleReportEntry.i_value52;
 		}
 	}
 }

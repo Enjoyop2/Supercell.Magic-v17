@@ -14,10 +14,10 @@ namespace Supercell.Magic.Logic.Offer
 
 		private LogicDeliverableBundle m_deliverableBundle;
 
-		private bool m_available;
-		private int m_state;
-		private int m_payCount;
-		private int m_activationTimestamp;
+		private bool b_available;
+		private int i_state;
+		private int i_payCount;
+		private int i_activationTimestamp;
 
 		public LogicOffer(LogicOfferConfiguration configuration, LogicLevel level)
 		{
@@ -51,27 +51,27 @@ namespace Supercell.Magic.Logic.Offer
 		/// <summary>What <see cref="CheckAvailable" /> said at the last refresh.</summary>
 		public bool IsAvailable()
 		{
-			return m_available;
+			return b_available;
 		}
 
 		public int GetState()
 		{
-			return m_state;
+			return i_state;
 		}
 
 		public void SetState(int value)
 		{
-			m_state = value;
+			i_state = value;
 		}
 
 		public void Purchase(int count)
 		{
-			m_payCount += count;
+			i_payCount += count;
 		}
 
 		public int GetRemainingNumberAvailable()
 		{
-			return LogicMath.Max(0, m_configuration.GetAmountCanBePurchased() - m_payCount);
+			return LogicMath.Max(0, m_configuration.GetAmountCanBePurchased() - i_payCount);
 		}
 
 		/// <summary>The deliverables of the refreshed offer with the amounts of this player.</summary>
@@ -111,7 +111,7 @@ namespace Supercell.Magic.Logic.Offer
 
 			int endTime = m_configuration.GetAvailableSeconds() < 1
 				? m_configuration.GetEndTime()
-				: m_activationTimestamp + m_configuration.GetAvailableSeconds();
+				: i_activationTimestamp + m_configuration.GetAvailableSeconds();
 
 			return LogicMath.Max(0, endTime - m_level.GetGameMode().GetCurrentTime());
 		}
@@ -141,14 +141,14 @@ namespace Supercell.Magic.Logic.Offer
 				}
 			}
 
-			if (m_state == -1 || !m_level.GetMissionManager().IsTutorialCompleted() || !m_configuration.IsEnabled())
+			if (i_state == -1 || !m_level.GetMissionManager().IsTutorialCompleted() || !m_configuration.IsEnabled())
 			{
 				return false;
 			}
 
 			int amountCanBePurchased = m_configuration.GetAmountCanBePurchased();
 
-			if (amountCanBePurchased >= 1 && amountCanBePurchased <= m_payCount)
+			if (amountCanBePurchased >= 1 && amountCanBePurchased <= i_payCount)
 			{
 				return false;
 			}
@@ -182,7 +182,7 @@ namespace Supercell.Magic.Logic.Offer
 
 			if (availableSeconds > 0)
 			{
-				return m_activationTimestamp < 1 || GetSecondsLeft() >= 1;
+				return i_activationTimestamp < 1 || GetSecondsLeft() >= 1;
 			}
 
 			return availableSeconds != 0 || GetSecondsToStart() <= 0 && GetSecondsLeft() >= 1;
@@ -225,17 +225,17 @@ namespace Supercell.Magic.Logic.Offer
 				m_deliverableBundle = (LogicDeliverableBundle)m_configuration.GetDeliverableBundle()?.CloneFinal(homeOwnerAvatar);
 			}
 
-			m_available = CheckAvailable(false);
+			b_available = CheckAvailable(false);
 
-			if (m_available && m_configuration.GetAvailableSeconds() >= 1 && m_activationTimestamp == 0)
+			if (b_available && m_configuration.GetAvailableSeconds() >= 1 && i_activationTimestamp == 0)
 			{
-				m_activationTimestamp = m_level.GetGameMode().GetCurrentTime();
+				i_activationTimestamp = m_level.GetGameMode().GetCurrentTime();
 			}
 		}
 
 		public LogicJSONObject Save()
 		{
-			if (m_payCount <= 0 && m_activationTimestamp < 1)
+			if (i_payCount <= 0 && i_activationTimestamp < 1)
 			{
 				return null;
 			}
@@ -243,11 +243,11 @@ namespace Supercell.Magic.Logic.Offer
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
 			jsonObject.Put("data", new LogicJSONNumber(m_configuration.GetUid()));
-			jsonObject.Put("pc", new LogicJSONNumber(m_payCount));
+			jsonObject.Put("pc", new LogicJSONNumber(i_payCount));
 
-			if (m_activationTimestamp != 0)
+			if (i_activationTimestamp != 0)
 			{
-				jsonObject.Put("at", new LogicJSONNumber(m_activationTimestamp));
+				jsonObject.Put("at", new LogicJSONNumber(i_activationTimestamp));
 			}
 
 			if (m_configuration.GetImpressionId() != 1)
@@ -263,8 +263,8 @@ namespace Supercell.Magic.Logic.Offer
 		{
 			if (LogicJSONHelper.GetInt(jsonObject, "ii", 1) == m_configuration.GetImpressionId())
 			{
-				m_payCount = LogicJSONHelper.GetInt(jsonObject, "pc", 0);
-				m_activationTimestamp = LogicJSONHelper.GetInt(jsonObject, "at", 0);
+				i_payCount = LogicJSONHelper.GetInt(jsonObject, "pc", 0);
+				i_activationTimestamp = LogicJSONHelper.GetInt(jsonObject, "at", 0);
 			}
 		}
 	}

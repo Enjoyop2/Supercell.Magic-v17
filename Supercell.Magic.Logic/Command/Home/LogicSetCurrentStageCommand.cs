@@ -5,7 +5,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSetCurrentStageCommand : LogicCommand
 	{
-		private int m_stage;
+		private int i_stage;
 
 		public LogicSetCurrentStageCommand()
 		{
@@ -15,13 +15,13 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_stage = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_stage);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -37,7 +37,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicSetCurrentStageCommand::execute (0x1008E9390)
-			return ChangeStage(level, m_stage);
+			return ChangeStage(level, i_stage);
 		}
 
 		internal static int ChangeStage(LogicLevel level, int stage)

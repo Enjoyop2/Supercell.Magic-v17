@@ -7,17 +7,17 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicAllianceGamesStartTaskReservationCommand : LogicCommand
 	{
-		private int m_taskId;
+		private int i_taskId;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_taskId = stream.ReadInt();
+			i_taskId = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_taskId);
+			encoder.WriteInt(i_taskId);
 			base.Encode(encoder);
 		}
 
@@ -46,7 +46,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			level.GetGameListener().StartAllianceGamesTaskReservation(playerAvatar.GetAllianceId(), m_taskId);
+			level.GetGameListener().StartAllianceGamesTaskReservation(playerAvatar.GetAllianceId(), i_taskId);
 			return 0;
 		}
 

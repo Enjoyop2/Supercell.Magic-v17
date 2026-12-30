@@ -10,9 +10,9 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicBuyBuildingCommand : LogicCommand
 	{
-		private int m_x;
-		private int m_y;
-		private int m_stage;
+		private int i_x;
+		private int i_y;
+		private int i_stage;
 		private LogicBuildingData m_buildingData;
 
 		public LogicBuyBuildingCommand()
@@ -22,9 +22,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicBuyBuildingCommand(int x, int y, LogicBuildingData buildingData, int stage = 0)
 		{
-			m_x = x;
-			m_y = y;
-			m_stage = stage;
+			i_x = x;
+			i_y = y;
+			i_stage = stage;
 			m_buildingData = buildingData;
 		}
 
@@ -32,19 +32,19 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			// v17.360.13 LogicBuyBuildingCommand::decode (0x10082d1d4)
 			base.Decode(stream);
-			m_stage = stream.ReadVInt();
-			m_y = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
+			i_y = stream.ReadVInt();
 			m_buildingData = (LogicBuildingData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.BUILDING);
-			m_x = stream.ReadVInt();
+			i_x = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_stage);
-			encoder.WriteVInt(m_y);
+			encoder.WriteVInt(i_stage);
+			encoder.WriteVInt(i_y);
 			ByteStreamHelper.WriteDataReference(encoder, m_buildingData);
-			encoder.WriteVInt(m_x);
+			encoder.WriteVInt(i_x);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -55,8 +55,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Destruct()
 		{
 			base.Destruct();
-			m_x = 0;
-			m_y = 0;
+			i_x = 0;
+			i_y = 0;
 			m_buildingData = null;
 		}
 
@@ -66,12 +66,12 @@ namespace Supercell.Magic.Logic.Command.Home
 			int villageType = level.GetVillageType();
 
 			if (m_buildingData == null || m_buildingData.GetVillageType() != villageType ||
-				!m_buildingData.IsEnabledOnStage(m_stage))
+				!m_buildingData.IsEnabledOnStage(i_stage))
 			{
 				return -32;
 			}
 
-			if (!level.IsStageUnlocked(villageType, m_stage))
+			if (!level.IsStageUnlocked(villageType, i_stage))
 			{
 				return -1;
 			}
@@ -82,13 +82,13 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			if (!m_buildingData.GetBuildingClass().CanBuy() ||
-				!level.IsValidPlaceForBuilding(m_x, m_y, m_stage, m_buildingData.GetWidth(), m_buildingData.GetHeight(), null) ||
+				!level.IsValidPlaceForBuilding(i_x, i_y, i_stage, m_buildingData.GetWidth(), m_buildingData.GetHeight(), null) ||
 				level.IsBuildingCapReached(m_buildingData, true) || !level.GetCalendar().IsEnabled(m_buildingData))
 			{
 				return 0;
 			}
 
-			if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(m_buildingData, 1, level, m_stage, level.GetActiveLayout(1), false, null))
+			if (villageType == 1 && !LogicGamePlayUtil.CanAddToBuilderBaseStage(m_buildingData, 1, level, i_stage, level.GetActiveLayout(1), false, null))
 			{
 				return -33;
 			}
@@ -115,9 +115,9 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.CommodityCountChangeHelper(0, buildResourceData, -buildResourceCost);
 			}
 
-			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(m_buildingData, level, villageType, m_stage);
+			LogicBuilding building = (LogicBuilding)LogicGameObjectFactory.CreateGameObject(m_buildingData, level, villageType, i_stage);
 
-			building.SetInitialPosition(m_x << 9, m_y << 9);
+			building.SetInitialPosition(i_x << 9, i_y << 9);
 			level.GetGameObjectManager().AddGameObject(building, -1);
 			building.StartConstructing(true);
 			building.GetVillage2UnitComponent(false)?.AssignFirstUnusedSlot(false);
@@ -139,7 +139,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			{
 				for (int j = 0; j < height; j++)
 				{
-					LogicObstacle tallGrass = level.GetTileMap(m_stage).GetTile(m_x + i, m_y + j)?.GetTallGrass();
+					LogicObstacle tallGrass = level.GetTileMap(i_stage).GetTile(i_x + i, i_y + j)?.GetTallGrass();
 
 					if (tallGrass != null)
 					{

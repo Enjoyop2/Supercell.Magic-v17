@@ -11,15 +11,15 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDuelLootAwardedCommand : LogicServerCommand
 	{
-		private int m_goldCount;
-		private int m_elixirCount;
-		private int m_bonusGoldCount;
-		private int m_bonusElixirCount;
+		private int i_goldCount;
+		private int i_elixirCount;
+		private int i_bonusGoldCount;
+		private int i_bonusElixirCount;
 		// On the wire at offsets 56 and 24, never read by Game.i64.
-		private int m_unused56;
-		private int m_unused24;
+		private int i_unused56;
+		private int i_unused24;
 
-		private bool m_addToLootCart;
+		private bool b_addToLootCart;
 
 		private LogicLong m_matchId;
 
@@ -30,33 +30,33 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public override void Decode(ByteStream stream)
 		{
-			m_goldCount = stream.ReadVInt();
-			m_elixirCount = stream.ReadVInt();
-			m_bonusGoldCount = stream.ReadVInt();
-			m_bonusElixirCount = stream.ReadVInt();
-			m_unused56 = stream.ReadVInt();
-			m_unused24 = stream.ReadInt();
+			i_goldCount = stream.ReadVInt();
+			i_elixirCount = stream.ReadVInt();
+			i_bonusGoldCount = stream.ReadVInt();
+			i_bonusElixirCount = stream.ReadVInt();
+			i_unused56 = stream.ReadVInt();
+			i_unused24 = stream.ReadInt();
 			m_matchId = stream.ReadLong();
-			m_addToLootCart = stream.ReadBoolean();
+			b_addToLootCart = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteVInt(m_goldCount);
-			encoder.WriteVInt(m_elixirCount);
-			encoder.WriteVInt(m_bonusGoldCount);
-			encoder.WriteVInt(m_bonusElixirCount);
-			encoder.WriteVInt(m_unused56);
-			encoder.WriteInt(m_unused24);
+			encoder.WriteVInt(i_goldCount);
+			encoder.WriteVInt(i_elixirCount);
+			encoder.WriteVInt(i_bonusGoldCount);
+			encoder.WriteVInt(i_bonusElixirCount);
+			encoder.WriteVInt(i_unused56);
+			encoder.WriteInt(i_unused24);
 			encoder.WriteLong(m_matchId);
-			encoder.WriteBoolean(m_addToLootCart);
+			encoder.WriteBoolean(b_addToLootCart);
 			base.Encode(encoder);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_addToLootCart)
+			if (b_addToLootCart)
 			{
 				LogicVillageObject lootCart = level.GetGameObjectManagerAt(1).GetLootCart();
 
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Server
 				LogicSafeResourceStorageComponent safeResourceStorageComponent = lootCart.GetSafeResourceStorageComponent();
 				LogicResourceData elixir2Data = LogicDataTables.GetElixir2Data();
 
-				safeResourceStorageComponent.SetCount(elixir2Data, safeResourceStorageComponent.GetCount(elixir2Data) + m_elixirCount);
+				safeResourceStorageComponent.SetCount(elixir2Data, safeResourceStorageComponent.GetCount(elixir2Data) + i_elixirCount);
 				return 0;
 			}
 
@@ -83,10 +83,10 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public void SetDatas(int goldCount, int elixirCount, int bonusGoldCount, int bonusElixirCount, LogicLong matchId)
 		{
-			m_goldCount = goldCount;
-			m_elixirCount = elixirCount;
-			m_bonusGoldCount = bonusGoldCount;
-			m_bonusElixirCount = bonusElixirCount;
+			i_goldCount = goldCount;
+			i_elixirCount = elixirCount;
+			i_bonusGoldCount = bonusGoldCount;
+			i_bonusElixirCount = bonusElixirCount;
 			m_matchId = matchId;
 		}
 	}

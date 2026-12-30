@@ -9,9 +9,9 @@ namespace Supercell.Magic.Logic.Avatar
 		private LogicTask m_task;
 		private LogicLong m_ownerAvatarId;
 
-		private int m_startTime;
-		private int m_expirationTime;
-		private int m_progress;
+		private int i_startTime;
+		private int i_expirationTime;
+		private int i_progress;
 
 		public void Encode(ChecksumEncoder encoder)
 		{
@@ -21,9 +21,9 @@ namespace Supercell.Magic.Logic.Avatar
 			if (m_ownerAvatarId != null)
 			{
 				m_ownerAvatarId.Encode(encoder);
-				encoder.WriteInt(m_expirationTime);
-				encoder.WriteVInt(m_progress);
-				encoder.WriteInt(m_startTime);
+				encoder.WriteInt(i_expirationTime);
+				encoder.WriteVInt(i_progress);
+				encoder.WriteInt(i_startTime);
 			}
 		}
 
@@ -37,9 +37,9 @@ namespace Supercell.Magic.Logic.Avatar
 			{
 				m_ownerAvatarId = new LogicLong();
 				m_ownerAvatarId.Decode(stream);
-				m_expirationTime = stream.ReadInt();
-				m_progress = stream.ReadVInt();
-				m_startTime = stream.ReadInt();
+				i_expirationTime = stream.ReadInt();
+				i_progress = stream.ReadVInt();
+				i_startTime = stream.ReadInt();
 			}
 		}
 
@@ -65,32 +65,32 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetExpirationTime()
 		{
-			return m_expirationTime;
+			return i_expirationTime;
 		}
 
 		public void SetExpirationTime(int expirationTime)
 		{
-			m_expirationTime = expirationTime;
+			i_expirationTime = expirationTime;
 		}
 
 		public int GetProgress()
 		{
-			return m_progress;
+			return i_progress;
 		}
 
 		public void SetProgress(int progress)
 		{
-			m_progress = progress;
+			i_progress = progress;
 		}
 
 		public int GetStartTime()
 		{
-			return m_startTime;
+			return i_startTime;
 		}
 
 		public void SetStartTime(int startTime)
 		{
-			m_startTime = startTime;
+			i_startTime = startTime;
 		}
 
 		public bool IsReserved()

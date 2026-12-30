@@ -9,11 +9,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		private LogicArrayList<AvatarRankingEntry> m_avatarRankingList;
 		private LogicArrayList<AvatarTournamentResultEntry> m_previousSeasonTopPlayers;
-		private int m_tournamentEndTimeSeconds;
-		private int m_seasonYear;
-		private int m_seasonMonth;
-		private int m_prevSeasonYear;
-		private int m_prevSeasonMonth;
+		private int i_tournamentEndTimeSeconds;
+		private int i_seasonYear;
+		private int i_seasonMonth;
+		private int i_prevSeasonYear;
+		private int i_prevSeasonMonth;
 
 		public AvatarRankingListMessage() : this(0)
 		{
@@ -57,11 +57,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				}
 			}
 
-			m_tournamentEndTimeSeconds = m_stream.ReadInt();
-			m_seasonYear = m_stream.ReadInt();
-			m_seasonMonth = m_stream.ReadInt();
-			m_prevSeasonYear = m_stream.ReadInt();
-			m_prevSeasonMonth = m_stream.ReadInt();
+			i_tournamentEndTimeSeconds = m_stream.ReadInt();
+			i_seasonYear = m_stream.ReadInt();
+			i_seasonMonth = m_stream.ReadInt();
+			i_prevSeasonYear = m_stream.ReadInt();
+			i_prevSeasonMonth = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -96,11 +96,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteInt(-1);
 			}
 
-			m_stream.WriteInt(m_tournamentEndTimeSeconds);
-			m_stream.WriteInt(m_seasonYear);
-			m_stream.WriteInt(m_seasonMonth);
-			m_stream.WriteInt(m_prevSeasonYear);
-			m_stream.WriteInt(m_prevSeasonMonth);
+			m_stream.WriteInt(i_tournamentEndTimeSeconds);
+			m_stream.WriteInt(i_seasonYear);
+			m_stream.WriteInt(i_seasonMonth);
+			m_stream.WriteInt(i_prevSeasonYear);
+			m_stream.WriteInt(i_prevSeasonMonth);
 		}
 
 		public override short GetMessageType()
@@ -119,11 +119,11 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 			m_avatarRankingList = null;
 			m_previousSeasonTopPlayers = null;
-			m_tournamentEndTimeSeconds = 0;
-			m_seasonYear = 0;
-			m_seasonMonth = 0;
-			m_prevSeasonYear = 0;
-			m_prevSeasonMonth = 0;
+			i_tournamentEndTimeSeconds = 0;
+			i_seasonYear = 0;
+			i_seasonMonth = 0;
+			i_prevSeasonYear = 0;
+			i_prevSeasonMonth = 0;
 		}
 
 		public LogicArrayList<AvatarRankingEntry> RemoveAvatarRankingList()
@@ -152,52 +152,52 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetTournamentEndTimeSeconds()
 		{
-			return m_tournamentEndTimeSeconds;
+			return i_tournamentEndTimeSeconds;
 		}
 
 		public void SetTournamentEndTimeSeconds(int value)
 		{
-			m_tournamentEndTimeSeconds = value;
+			i_tournamentEndTimeSeconds = value;
 		}
 
 		public int GetSeasonYear()
 		{
-			return m_seasonYear;
+			return i_seasonYear;
 		}
 
 		public void SetSeasonYear(int value)
 		{
-			m_seasonYear = value;
+			i_seasonYear = value;
 		}
 
 		public int GetSeasonMonth()
 		{
-			return m_seasonMonth;
+			return i_seasonMonth;
 		}
 
 		public void SetSeasonMonth(int value)
 		{
-			m_seasonMonth = value;
+			i_seasonMonth = value;
 		}
 
 		public int GetPrevSeasonYear()
 		{
-			return m_prevSeasonYear;
+			return i_prevSeasonYear;
 		}
 
 		public void SetPrevSeasonYear(int value)
 		{
-			m_prevSeasonYear = value;
+			i_prevSeasonYear = value;
 		}
 
 		public int GetPrevSeasonMonth()
 		{
-			return m_prevSeasonMonth;
+			return i_prevSeasonMonth;
 		}
 
 		public void SetPrevSeasonMonth(int value)
 		{
-			m_prevSeasonMonth = value;
+			i_prevSeasonMonth = value;
 		}
 	}
 }

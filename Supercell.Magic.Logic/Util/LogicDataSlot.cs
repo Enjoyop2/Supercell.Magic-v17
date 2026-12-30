@@ -9,17 +9,17 @@ namespace Supercell.Magic.Logic.Util
 	public class LogicDataSlot
 	{
 		private LogicData m_data;
-		private int m_count;
+		private int i_count;
 
 		public LogicDataSlot(LogicData data, int count)
 		{
 			m_data = data;
-			m_count = count;
+			i_count = count;
 		}
 
 		public LogicDataSlot Clone()
 		{
-			return new LogicDataSlot(m_data, m_count);
+			return new LogicDataSlot(m_data, i_count);
 		}
 
 		public void Destruct()
@@ -30,13 +30,13 @@ namespace Supercell.Magic.Logic.Util
 		public void Decode(ByteStream stream)
 		{
 			m_data = ByteStreamHelper.ReadDataReference(stream);
-			m_count = stream.ReadVInt();
+			i_count = stream.ReadVInt();
 		}
 
 		public void Encode(ChecksumEncoder encoder)
 		{
 			ByteStreamHelper.WriteDataReference(encoder, m_data);
-			encoder.WriteVInt(m_count);
+			encoder.WriteVInt(i_count);
 		}
 
 		public static void Encode(LogicArrayList<LogicDataSlot> slots, ChecksumEncoder encoder)
@@ -72,7 +72,7 @@ namespace Supercell.Magic.Logic.Util
 
 		public int GetCount()
 		{
-			return m_count;
+			return i_count;
 		}
 
 		public void GetChecksum(ChecksumHelper checksumHelper)
@@ -84,13 +84,13 @@ namespace Supercell.Magic.Logic.Util
 				checksumHelper.WriteValue("globalID", m_data.GetGlobalID());
 			}
 
-			checksumHelper.WriteValue("m_count", m_count);
+			checksumHelper.WriteValue("m_count", i_count);
 			checksumHelper.EndObject();
 		}
 
 		public void SetCount(int count)
 		{
-			m_count = count;
+			i_count = count;
 		}
 
 		/// <returns>-1 when no slot holds the data.</returns>
@@ -181,13 +181,13 @@ namespace Supercell.Magic.Logic.Util
 				m_data = LogicDataTables.GetDataById(id.GetIntValue());
 			}
 
-			m_count = LogicJSONHelper.GetInt(jsonObject, "cnt", 0);
+			i_count = LogicJSONHelper.GetInt(jsonObject, "cnt", 0);
 		}
 
 		public void WriteToJSON(LogicJSONObject jsonObject)
 		{
 			jsonObject.Put("id", new LogicJSONNumber(m_data != null ? m_data.GetGlobalID() : 0));
-			jsonObject.Put("cnt", new LogicJSONNumber(m_count));
+			jsonObject.Put("cnt", new LogicJSONNumber(i_count));
 		}
 
 		public static LogicJSONArray WriteToJSON(LogicArrayList<LogicDataSlot> slots, bool flat)
@@ -199,7 +199,7 @@ namespace Supercell.Magic.Logic.Util
 				if (flat)
 				{
 					jsonArray.Add(new LogicJSONNumber(slots[i].m_data != null ? slots[i].m_data.GetGlobalID() : 0));
-					jsonArray.Add(new LogicJSONNumber(slots[i].m_count));
+					jsonArray.Add(new LogicJSONNumber(slots[i].i_count));
 				}
 				else
 				{

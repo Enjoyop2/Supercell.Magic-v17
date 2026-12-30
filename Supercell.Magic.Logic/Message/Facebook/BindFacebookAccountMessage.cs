@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Message.Facebook
 	{
 		public const int MESSAGE_TYPE = 17135;
 
-		private bool m_force;
-		private string m_facebookId;
-		private string m_authentificationToken;
+		private bool b_force;
+		private string s_facebookId;
+		private string s_authentificationToken;
 
 		public BindFacebookAccountMessage() : this(0)
 		{
@@ -24,18 +24,18 @@ namespace Supercell.Magic.Logic.Message.Facebook
 		{
 			base.Decode();
 
-			m_force = m_stream.ReadBoolean();
-			m_facebookId = m_stream.ReadString(900000);
-			m_authentificationToken = m_stream.ReadString(900000);
+			b_force = m_stream.ReadBoolean();
+			s_facebookId = m_stream.ReadString(900000);
+			s_authentificationToken = m_stream.ReadString(900000);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
 
-			m_stream.WriteBoolean(m_force);
-			m_stream.WriteString(m_facebookId);
-			m_stream.WriteString(m_authentificationToken);
+			m_stream.WriteBoolean(b_force);
+			m_stream.WriteString(s_facebookId);
+			m_stream.WriteString(s_authentificationToken);
 		}
 
 		public override short GetMessageType()
@@ -52,43 +52,43 @@ namespace Supercell.Magic.Logic.Message.Facebook
 		{
 			base.Destruct();
 
-			m_force = false;
-			m_facebookId = null;
-			m_authentificationToken = null;
+			b_force = false;
+			s_facebookId = null;
+			s_authentificationToken = null;
 		}
 
 		public bool GetForce()
 		{
-			return m_force;
+			return b_force;
 		}
 
 		public void SetForce(bool value)
 		{
-			m_force = value;
+			b_force = value;
 		}
 
 		public string RemoveFacebookId()
 		{
-			string tmp = m_facebookId;
-			m_facebookId = null;
+			string tmp = s_facebookId;
+			s_facebookId = null;
 			return tmp;
 		}
 
 		public void SetFacebookId(string value)
 		{
-			m_facebookId = value;
+			s_facebookId = value;
 		}
 
 		public string RemoveAuthentificationToken()
 		{
-			string tmp = m_authentificationToken;
-			m_authentificationToken = null;
+			string tmp = s_authentificationToken;
+			s_authentificationToken = null;
 			return tmp;
 		}
 
 		public void SetAuthentificationToken(string value)
 		{
-			m_authentificationToken = value;
+			s_authentificationToken = value;
 		}
 	}
 }

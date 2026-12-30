@@ -10,26 +10,26 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Asks for a link to a layout.</summary>
 	public sealed class LogicShareLayoutCommand : LogicCommand
 	{
-		private int m_layoutId;
-		private bool m_draft;
-		private int m_villageType;
+		private int i_layoutId;
+		private bool b_draft;
+		private int i_villageType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_layoutId = stream.ReadVInt();
-			m_draft = stream.ReadBoolean();
-			m_villageType = stream.ReadVInt();
+			i_layoutId = stream.ReadVInt();
+			b_draft = stream.ReadBoolean();
+			i_villageType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_layoutId);
-			encoder.WriteBoolean(m_draft);
-			encoder.WriteVInt(m_villageType);
+			encoder.WriteVInt(i_layoutId);
+			encoder.WriteBoolean(b_draft);
+			encoder.WriteVInt(i_villageType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -54,17 +54,17 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_villageType < 0 || m_villageType > 1)
+			if (i_villageType < 0 || i_villageType > 1)
 			{
 				return -2;
 			}
 
-			if (m_layoutId < 0 || m_layoutId > 12)
+			if (i_layoutId < 0 || i_layoutId > 12)
 			{
 				return -3;
 			}
 
-			if (!LogicGamePlayUtil.IsValidLayout(level, m_villageType, m_layoutId, false))
+			if (!LogicGamePlayUtil.IsValidLayout(level, i_villageType, i_layoutId, false))
 			{
 				return -4;
 			}
@@ -81,7 +81,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				cooldownManager.AddCooldown(variableData.GetGlobalID(), seconds);
 			}
 
-			level.GetGameListener().LayoutShareCodeRequested(m_villageType, m_layoutId, m_draft, level.GetValue1296());
+			level.GetGameListener().LayoutShareCodeRequested(i_villageType, i_layoutId, b_draft, level.GetValue1296());
 			return 0;
 		}
 	}

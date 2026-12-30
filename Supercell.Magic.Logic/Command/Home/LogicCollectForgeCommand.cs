@@ -8,7 +8,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int ALL_SLOTS = -1;
 
-		private int m_slot;
+		private int i_slot;
 
 		public LogicCollectForgeCommand()
 		{
@@ -16,19 +16,19 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		internal LogicCollectForgeCommand(int slot)
 		{
-			m_slot = slot;
+			i_slot = slot;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_slot = stream.ReadVInt();
+			i_slot = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_slot);
+			encoder.WriteVInt(i_slot);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_slot == LogicCollectForgeCommand.ALL_SLOTS)
+			if (i_slot == LogicCollectForgeCommand.ALL_SLOTS)
 			{
 				if (!forge.CanCollectAny())
 				{
@@ -61,18 +61,18 @@ namespace Supercell.Magic.Logic.Command.Home
 				return 0;
 			}
 
-			if (m_slot < 0 || m_slot > LogicForge.SLOT_COUNT)
+			if (i_slot < 0 || i_slot > LogicForge.SLOT_COUNT)
 			{
 				return -2;
 			}
 
 			// The native code reads past the last slot here.
-			if (m_slot == LogicForge.SLOT_COUNT || !forge.CanCollect(m_slot))
+			if (i_slot == LogicForge.SLOT_COUNT || !forge.CanCollect(i_slot))
 			{
 				return -4;
 			}
 
-			forge.Collect(m_slot, true);
+			forge.Collect(i_slot, true);
 			return 0;
 		}
 	}

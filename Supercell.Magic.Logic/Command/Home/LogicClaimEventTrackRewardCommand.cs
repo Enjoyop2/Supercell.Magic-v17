@@ -7,24 +7,24 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicClaimEventTrackRewardCommand : LogicCommand
 	{
-		private int m_trackId;
-		private int m_tierIndex;
-		private int m_eventId;
+		private int i_trackId;
+		private int i_tierIndex;
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_trackId = stream.ReadVInt();
-			m_tierIndex = stream.ReadVInt();
-			m_eventId = stream.ReadVInt();
+			i_trackId = stream.ReadVInt();
+			i_tierIndex = stream.ReadVInt();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_trackId);
-			encoder.WriteVInt(m_tierIndex);
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteVInt(i_trackId);
+			encoder.WriteVInt(i_tierIndex);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			LogicCalendarEvent calendarEvent = level.GetGameMode().GetCalendar().GetCalendarEventById(m_eventId);
+			LogicCalendarEvent calendarEvent = level.GetGameMode().GetCalendar().GetCalendarEventById(i_eventId);
 
 			if (calendarEvent == null)
 			{
@@ -46,19 +46,19 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -5;
 			}
 
-			LogicEventRewardTrack track = level.GetEventRewardTrackManager().GetTrack(m_eventId, m_trackId);
+			LogicEventRewardTrack track = level.GetEventRewardTrackManager().GetTrack(i_eventId, i_trackId);
 
 			if (track == null)
 			{
 				return -7;
 			}
 
-			if (m_tierIndex < 0 || m_tierIndex >= track.GetTiers().Size())
+			if (i_tierIndex < 0 || i_tierIndex >= track.GetTiers().Size())
 			{
 				return -8;
 			}
 
-			LogicEventRewardTrackTier tier = track.GetTiers()[m_tierIndex];
+			LogicEventRewardTrackTier tier = track.GetTiers()[i_tierIndex];
 
 			if (tier?.GetReward() == null)
 			{
@@ -72,7 +72,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -10;
 			}
 
-			return LogicEventRewardTrackUtil.ClaimReward(m_tierIndex, progress, track, level) ? 0 : -11;
+			return LogicEventRewardTrackUtil.ClaimReward(i_tierIndex, progress, track, level) ? 0 : -11;
 		}
 
 		public override LogicCommandType GetCommandType()

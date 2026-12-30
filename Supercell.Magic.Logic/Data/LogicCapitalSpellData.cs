@@ -5,7 +5,7 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>A spell of the Clan Capital.</summary>
 	public class LogicCapitalSpellData : LogicSpellData
 	{
-		private int m_capitalAttackCount;
+		private int i_capitalAttackCount;
 
 		public LogicCapitalSpellData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -16,12 +16,12 @@ namespace Supercell.Magic.Logic.Data
 		public override void CreateReferences()
 		{
 			base.CreateReferences();
-			m_capitalAttackCount = GetIntegerValue("CapitalAttackCount", 0);
+			i_capitalAttackCount = GetIntegerValue("CapitalAttackCount", 0);
 		}
 
 		public override int GetCapitalAttackCount()
 		{
-			return m_capitalAttackCount;
+			return i_capitalAttackCount;
 		}
 	}
 }

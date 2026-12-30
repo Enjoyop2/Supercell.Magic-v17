@@ -36,21 +36,21 @@ namespace Supercell.Magic.Logic.Manager
 		private LogicCalendar m_calendar;
 		private LogicBattlePassSeason m_season;
 
-		private bool m_premium;
-		private int m_score;
-		private int m_lastSeenScore;
-		private int m_seasonEnd;
+		private bool b_premium;
+		private int i_score;
+		private int i_lastSeenScore;
+		private int i_seasonEnd;
 		private int m_seasonType = -1;
-		private int m_dailyGeneration;
-		private bool m_seenSeasonStart;
-		private int m_seasonStartTownHallLevel;
-		private int m_seasonStartBuilderHallLevel;
+		private int i_dailyGeneration;
+		private bool b_seenSeasonStart;
+		private int i_seasonStartTownHallLevel;
+		private int i_seasonStartBuilderHallLevel;
 
-		private bool m_value50;
-		private int m_value108;
-		private int m_value160;
-		private int m_value164;
-		private int m_value168;
+		private bool b_value50;
+		private int i_value108;
+		private int i_value160;
+		private int i_value164;
+		private int i_value168;
 
 		private readonly LogicArrayList<LogicTaskInfo> m_tasks = new LogicArrayList<LogicTaskInfo>();
 		private readonly LogicArrayList<int> m_freeRewards = new LogicArrayList<int>();
@@ -91,32 +91,32 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasPremiumSeasonAccess()
 		{
-			return m_premium;
+			return b_premium;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public int GetLastSeenScore()
 		{
-			return m_lastSeenScore;
+			return i_lastSeenScore;
 		}
 
 		public void SetLastSeenScore(int value)
 		{
-			m_lastSeenScore = value;
+			i_lastSeenScore = value;
 		}
 
 		public bool HasSeenSeasonStart()
 		{
-			return m_seenSeasonStart;
+			return b_seenSeasonStart;
 		}
 
 		public void SetSeenSeasonStart(bool value)
 		{
-			m_seenSeasonStart = value;
+			b_seenSeasonStart = value;
 		}
 
 		/// <summary>The type of the season that the server saw last.</summary>
@@ -150,11 +150,11 @@ namespace Supercell.Magic.Logic.Manager
 			EndSeason();
 
 			m_season = season;
-			m_seasonEnd = season.EndTime;
+			i_seasonEnd = season.EndTime;
 			m_seasonType = season.Type;
-			m_seenSeasonStart = false;
-			m_seasonStartTownHallLevel = m_avatar.GetTownHallLevel();
-			m_seasonStartBuilderHallLevel = m_avatar.GetVillage2TownHallLevel();
+			b_seenSeasonStart = false;
+			i_seasonStartTownHallLevel = m_avatar.GetTownHallLevel();
+			i_seasonStartBuilderHallLevel = m_avatar.GetVillage2TownHallLevel();
 
 			m_avatar.SetVariableById(LogicBattlePassManager.SEASON_VARIABLE, season.Id);
 			m_avatar.SetVariableById(LogicBattlePassManager.SEASON_BANK_VARIABLE, season.SeasonValue140);
@@ -163,7 +163,7 @@ namespace Supercell.Magic.Logic.Manager
 			m_avatar.SetVariableById(125, 1);
 
 			RefreshBankCapacity();
-			m_dailyGeneration = timestamp;
+			i_dailyGeneration = timestamp;
 			InitialiseTasks(timestamp);
 			m_level.GetOfferManager().RefreshStatus();
 			AddLateStartScore(timestamp);
@@ -183,7 +183,7 @@ namespace Supercell.Magic.Logic.Manager
 			int minDays = reengagementManager.GetValue124();
 			int minPercentage = reengagementManager.GetValue128();
 			int maxPercentage = reengagementManager.GetValue132();
-			int days = (m_seasonEnd - timestamp) / LogicBattlePassManager.DAY;
+			int days = (i_seasonEnd - timestamp) / LogicBattlePassManager.DAY;
 
 			if (maxDays >= days && maxPercentage >= minPercentage && maxPercentage >= 1)
 			{
@@ -194,7 +194,7 @@ namespace Supercell.Magic.Logic.Manager
 					percentage = maxDays > days ? (maxDays - days) * (maxPercentage - minPercentage) / (maxDays - minDays) + minPercentage : minPercentage;
 				}
 
-				int score = 10 * ((percentage * m_season.TierScores[m_season.TierScores.Size() - 1] / 100 - m_score) / 10);
+				int score = 10 * ((percentage * m_season.TierScores[m_season.TierScores.Size() - 1] / 100 - i_score) / 10);
 
 				if (score >= 1)
 				{
@@ -213,9 +213,9 @@ namespace Supercell.Magic.Logic.Manager
 				int tierCount = m_season.TierScores.Size();
 
 				// A pass without a fixed end gives all its rewards when it ends.
-				if (tierCount >= 1 && m_score < m_season.TierScores[tierCount - 1])
+				if (tierCount >= 1 && i_score < m_season.TierScores[tierCount - 1])
 				{
-					m_score = m_season.TierScores[tierCount - 1];
+					i_score = m_season.TierScores[tierCount - 1];
 					TrackRewardsNeedingAutoClaimAtSeasonEnd();
 				}
 
@@ -225,18 +225,18 @@ namespace Supercell.Magic.Logic.Manager
 				}
 			}
 
-			if (m_premium)
+			if (b_premium)
 			{
-				SetLastPremiumEndedForActiveSeason(m_seasonEnd);
+				SetLastPremiumEndedForActiveSeason(i_seasonEnd);
 			}
 
 			m_season = null;
-			m_seasonEnd = 0;
+			i_seasonEnd = 0;
 			m_seasonType = -1;
-			m_premium = false;
-			m_score = 0;
-			m_lastSeenScore = 0;
-			m_dailyGeneration = -1;
+			b_premium = false;
+			i_score = 0;
+			i_lastSeenScore = 0;
+			i_dailyGeneration = -1;
 			m_freeRewards.Clear();
 			m_premiumRewards.Clear();
 
@@ -272,8 +272,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			m_tasks.Clear();
-			m_value160 = 0;
-			m_value164 = 0;
+			i_value160 = 0;
+			i_value164 = 0;
 			m_avatar.SetVariableById(LogicBattlePassManager.SEASON_VARIABLE, 0);
 
 			if (hasRewards || m_avatar.GetResourceCount(LogicDataTables.GetBankedGoldData()) != 0 ||
@@ -319,8 +319,8 @@ namespace Supercell.Magic.Logic.Manager
 		private void InitialiseTasks(int timestamp)
 		{
 			m_tasks.Clear();
-			m_value160 = 0;
-			m_value164 = 0;
+			i_value160 = 0;
+			i_value164 = 0;
 
 			if (m_season.OffersDailyTasks())
 			{
@@ -332,8 +332,8 @@ namespace Supercell.Magic.Logic.Manager
 				}
 			}
 
-			m_value108 = GetMaxActiveTaskSet(timestamp);
-			AddSeasonalTasks(0, m_value108);
+			i_value108 = GetMaxActiveTaskSet(timestamp);
+			AddSeasonalTasks(0, i_value108);
 			m_level.GetActionsTracker().RefreshStatus();
 		}
 
@@ -379,8 +379,8 @@ namespace Supercell.Magic.Logic.Manager
 			data = ReplaceTaskFromGroupIfNeeded(data);
 
 			int variableId = daily
-				? LogicBattlePassManager.DAILY_TASK_VARIABLE + m_value160++
-				: LogicVariableData.GetAllSeasonalPassTaskData()[m_value164++].GetId();
+				? LogicBattlePassManager.DAILY_TASK_VARIABLE + i_value160++
+				: LogicVariableData.GetAllSeasonalPassTaskData()[i_value164++].GetId();
 			LogicTask task = LogicTaskGenerator.CreateTaskFromData(data);
 			LogicTaskProgress taskProgress = new LogicTaskProgress();
 			int scoreIndex = m_season.OverriddenScoreTasks.IndexOf(data);
@@ -473,7 +473,7 @@ namespace Supercell.Magic.Logic.Manager
 				}
 			}
 
-			for (int i = m_value108; i < m_season.TaskSets.Size(); i++)
+			for (int i = i_value108; i < m_season.TaskSets.Size(); i++)
 			{
 				LogicArrayList<LogicData> taskSet = m_season.GetTaskSet(i);
 
@@ -544,7 +544,7 @@ namespace Supercell.Magic.Logic.Manager
 		public void OnProgressChanged(LogicTaskInfo taskInfo)
 		{
 			m_avatar.SetVariableById(taskInfo.GetId(), taskInfo.GetTaskProgress().GetProgress());
-			m_value50 = false;
+			b_value50 = false;
 		}
 
 		public bool IsTaskCompletionUnseen(LogicTaskInfo taskInfo)
@@ -637,7 +637,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void AddScore(int count)
 		{
-			m_score += count;
+			i_score += count;
 			TrackRewardsNeedingAutoClaimAtSeasonEnd();
 		}
 
@@ -648,7 +648,7 @@ namespace Supercell.Magic.Logic.Manager
 
 			for (int i = 0; i < tierScores.Size(); i++)
 			{
-				if (m_score < tierScores[i])
+				if (i_score < tierScores[i])
 				{
 					return tierScores[i];
 				}
@@ -659,7 +659,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void GivePremiumSeasonAccess()
 		{
-			m_premium = true;
+			b_premium = true;
 			TrackRewardsNeedingAutoClaimAtSeasonEnd();
 
 			if (EligibleForPremiumRepurchaseReward())
@@ -708,7 +708,7 @@ namespace Supercell.Magic.Logic.Manager
 
 		public bool HasUnlockedReward(int tier, bool premium)
 		{
-			return (!premium || m_premium) && m_season.TierScores[tier] <= m_score;
+			return (!premium || b_premium) && m_season.TierScores[tier] <= i_score;
 		}
 
 		public bool CanClaimReward(int tier, bool premium, bool alternative)
@@ -779,8 +779,8 @@ namespace Supercell.Magic.Logic.Manager
 			}
 
 			return resourceData.GetVillageType() == 1
-				? LogicDataTables.GetTownHallLevel(m_seasonStartBuilderHallLevel).GetResourceScalingPercentage2()
-				: LogicDataTables.GetTownHallLevel(m_seasonStartTownHallLevel).GetResourceScalingPercentage();
+				? LogicDataTables.GetTownHallLevel(i_seasonStartBuilderHallLevel).GetResourceScalingPercentage2()
+				: LogicDataTables.GetTownHallLevel(i_seasonStartTownHallLevel).GetResourceScalingPercentage();
 		}
 
 		private int GetScaledCount(LogicDataSlot reward)
@@ -856,7 +856,7 @@ namespace Supercell.Magic.Logic.Manager
 
 			if (m_season.Type == LogicBattlePassSeason.TYPE_REENGAGEMENT && m_season.TierScores.Size() == m_freeRewards.Size())
 			{
-				m_value168 = LogicBattlePassManager.END_DELAY;
+				i_value168 = LogicBattlePassManager.END_DELAY;
 			}
 
 			return true;
@@ -988,11 +988,11 @@ namespace Supercell.Magic.Logic.Manager
 			m_seasonEndRewards.Clear();
 			m_seasonEndRewardsPremium.Clear();
 
-			for (int i = 0; i < m_season.TierScores.Size() && m_season.TierScores[i] <= m_score; i++)
+			for (int i = 0; i < m_season.TierScores.Size() && m_season.TierScores[i] <= i_score; i++)
 			{
 				TrackReward(i, false, m_seasonEndRewards);
 
-				if (m_premium)
+				if (b_premium)
 				{
 					TrackReward(i, true, m_seasonEndRewardsPremium);
 				}
@@ -1012,11 +1012,11 @@ namespace Supercell.Magic.Logic.Manager
 		/// <summary>A bigger perk makes the smaller ones of the season worthless.</summary>
 		private void AutoClaimRedundantRewards(LogicDataSlot reward)
 		{
-			for (int i = 0; i < m_season.TierScores.Size() && m_season.TierScores[i] <= m_score; i++)
+			for (int i = 0; i < m_season.TierScores.Size() && m_season.TierScores[i] <= i_score; i++)
 			{
 				AutoClaimRedundantReward(i, false, reward);
 
-				if (m_premium)
+				if (b_premium)
 				{
 					AutoClaimRedundantReward(i, true, reward);
 				}
@@ -1050,7 +1050,7 @@ namespace Supercell.Magic.Logic.Manager
 				return;
 			}
 
-			if (!m_value50)
+			if (!b_value50)
 			{
 				for (int i = 0; i < m_tasks.Size(); i++)
 				{
@@ -1060,37 +1060,37 @@ namespace Supercell.Magic.Logic.Manager
 					}
 				}
 
-				m_value50 = true;
+				b_value50 = true;
 			}
 
-			if (m_dailyGeneration < timestamp)
+			if (i_dailyGeneration < timestamp)
 			{
 				ResetDailyTaskProgress();
-				m_dailyGeneration = m_dailyGeneration % LogicBattlePassManager.DAY + timestamp / LogicBattlePassManager.DAY * LogicBattlePassManager.DAY;
+				i_dailyGeneration = i_dailyGeneration % LogicBattlePassManager.DAY + timestamp / LogicBattlePassManager.DAY * LogicBattlePassManager.DAY;
 
-				if (m_dailyGeneration < timestamp)
+				if (i_dailyGeneration < timestamp)
 				{
-					m_dailyGeneration += LogicBattlePassManager.DAY;
+					i_dailyGeneration += LogicBattlePassManager.DAY;
 				}
 			}
 
 			int maxActiveTaskSet = GetMaxActiveTaskSet(timestamp);
 
-			if (m_value108 < maxActiveTaskSet)
+			if (i_value108 < maxActiveTaskSet)
 			{
-				AddSeasonalTasks(m_value108 + 1, maxActiveTaskSet);
-				m_value108 = maxActiveTaskSet;
+				AddSeasonalTasks(i_value108 + 1, maxActiveTaskSet);
+				i_value108 = maxActiveTaskSet;
 				m_level.GetActionsTracker().RefreshStatus();
 			}
 
-			if (m_value168 >= 1)
+			if (i_value168 >= 1)
 			{
-				m_value168 -= 64;
+				i_value168 -= 64;
 
-				if (m_value168 <= 0)
+				if (i_value168 <= 0)
 				{
 					EndSeason();
-					m_value168 = 0;
+					i_value168 = 0;
 				}
 			}
 		}
@@ -1119,7 +1119,7 @@ namespace Supercell.Magic.Logic.Manager
 						return;
 					}
 
-					m_seasonEnd = m_season.EndTime;
+					i_seasonEnd = m_season.EndTime;
 					m_seasonType = m_season.Type;
 					CheckActivePerksMatchEvent();
 					CheckCosmeticRewardsCorrectlyEarned(false);
@@ -1130,21 +1130,21 @@ namespace Supercell.Magic.Logic.Manager
 				InitialiseTasks(timestamp);
 				RefreshBankCapacity();
 			}
-			else if (state == 1 && m_seasonEnd < timestamp)
+			else if (state == 1 && i_seasonEnd < timestamp)
 			{
 				EndSeason();
 			}
 
 			if (state == 1 && m_season != null)
 			{
-				if (m_seasonStartTownHallLevel == 0)
+				if (i_seasonStartTownHallLevel == 0)
 				{
-					m_seasonStartTownHallLevel = avatar.GetTownHallLevel();
+					i_seasonStartTownHallLevel = avatar.GetTownHallLevel();
 				}
 
-				if (m_seasonStartBuilderHallLevel == 0)
+				if (i_seasonStartBuilderHallLevel == 0)
 				{
-					m_seasonStartBuilderHallLevel = avatar.GetVillage2TownHallLevel();
+					i_seasonStartBuilderHallLevel = avatar.GetVillage2TownHallLevel();
 				}
 			}
 		}
@@ -1280,19 +1280,19 @@ namespace Supercell.Magic.Logic.Manager
 
 		public void Load(LogicJSONObject jsonObject)
 		{
-			m_premium = jsonObject.Get("premium") != null;
-			m_score = LogicJSONHelper.GetInt(jsonObject, "score", 0);
-			m_lastSeenScore = LogicJSONHelper.GetInt(jsonObject, "lastSeenScore", 0);
-			m_seasonEnd = LogicJSONHelper.GetInt(jsonObject, "seasonEnd", 0);
+			b_premium = jsonObject.Get("premium") != null;
+			i_score = LogicJSONHelper.GetInt(jsonObject, "score", 0);
+			i_lastSeenScore = LogicJSONHelper.GetInt(jsonObject, "lastSeenScore", 0);
+			i_seasonEnd = LogicJSONHelper.GetInt(jsonObject, "seasonEnd", 0);
 			m_seasonType = LogicJSONHelper.GetInt(jsonObject, "seasonType", -1);
-			m_dailyGeneration = LogicJSONHelper.GetInt(jsonObject, "daily_gen", 0);
-			m_seenSeasonStart = LogicJSONHelper.GetBool(jsonObject, "seen_season_start");
+			i_dailyGeneration = LogicJSONHelper.GetInt(jsonObject, "daily_gen", 0);
+			b_seenSeasonStart = LogicJSONHelper.GetBool(jsonObject, "seen_season_start");
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("free_rewards"), m_freeRewards);
 			LogicJSONHelper.CopyIntArray(jsonObject.GetJSONArray("premium_rewards"), m_premiumRewards);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("season_end_rewards"), m_seasonEndRewards);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("season_end_rewards_premium"), m_seasonEndRewardsPremium);
-			m_seasonStartTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "seasonStartTH", 0);
-			m_seasonStartBuilderHallLevel = LogicJSONHelper.GetInt(jsonObject, "seasonStartBH", 0);
+			i_seasonStartTownHallLevel = LogicJSONHelper.GetInt(jsonObject, "seasonStartTH", 0);
+			i_seasonStartBuilderHallLevel = LogicJSONHelper.GetInt(jsonObject, "seasonStartBH", 0);
 			LogicJSONHelper.CopyMapFromJSON(jsonObject.GetJSONArray("lpeTypeMap"), m_lpeTypeMap);
 		}
 
@@ -1300,24 +1300,24 @@ namespace Supercell.Magic.Logic.Manager
 		{
 			LogicJSONObject jsonObject = new LogicJSONObject();
 
-			if (m_premium)
+			if (b_premium)
 			{
 				jsonObject.Put("premium", new LogicJSONBoolean(true));
 			}
 
-			if (m_score != 0)
+			if (i_score != 0)
 			{
-				jsonObject.Put("score", new LogicJSONNumber(m_score));
+				jsonObject.Put("score", new LogicJSONNumber(i_score));
 			}
 
-			if (m_lastSeenScore != 0)
+			if (i_lastSeenScore != 0)
 			{
-				jsonObject.Put("lastSeenScore", new LogicJSONNumber(m_lastSeenScore));
+				jsonObject.Put("lastSeenScore", new LogicJSONNumber(i_lastSeenScore));
 			}
 
-			if (m_seasonEnd != 0)
+			if (i_seasonEnd != 0)
 			{
-				jsonObject.Put("seasonEnd", new LogicJSONNumber(m_seasonEnd));
+				jsonObject.Put("seasonEnd", new LogicJSONNumber(i_seasonEnd));
 			}
 
 			if (m_seasonType != -1)
@@ -1325,12 +1325,12 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("seasonType", new LogicJSONNumber(m_seasonType));
 			}
 
-			if (m_dailyGeneration != 0)
+			if (i_dailyGeneration != 0)
 			{
-				jsonObject.Put("daily_gen", new LogicJSONNumber(m_dailyGeneration));
+				jsonObject.Put("daily_gen", new LogicJSONNumber(i_dailyGeneration));
 			}
 
-			if (m_seenSeasonStart)
+			if (b_seenSeasonStart)
 			{
 				jsonObject.Put("seen_season_start", new LogicJSONBoolean(true));
 			}
@@ -1348,8 +1348,8 @@ namespace Supercell.Magic.Logic.Manager
 				jsonObject.Put("season_end_rewards_premium", LogicDataSlot.WriteToJSON(m_seasonEndRewardsPremium, false));
 			}
 
-			jsonObject.Put("seasonStartTH", new LogicJSONNumber(m_seasonStartTownHallLevel));
-			jsonObject.Put("seasonStartBH", new LogicJSONNumber(m_seasonStartBuilderHallLevel));
+			jsonObject.Put("seasonStartTH", new LogicJSONNumber(i_seasonStartTownHallLevel));
+			jsonObject.Put("seasonStartBH", new LogicJSONNumber(i_seasonStartBuilderHallLevel));
 
 			if (m_lpeTypeMap.Count > 0)
 			{

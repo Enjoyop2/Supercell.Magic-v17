@@ -4,30 +4,30 @@ namespace Supercell.Magic.Logic.Data
 {
 	public sealed class LogicWarLeagueData : LogicData
 	{
-		private bool m_promoteEnabled;
-		private bool m_demoteEnabled;
-		private int m_warWinBonusStars;
-		private int m_leagueWinReward;
-		private int m_leaguePosRewardEffect;
-		private int m_bonusMedalReward;
-		private int m_minNumMedalBonuses;
-		private int m_numPromotions;
-		private int m_numDemotions;
-		private int m_seedA;
-		private int m_seedB;
-		private int m_promoteDemoteDesignBracketSize;
-		private bool m_allowFirstWarSizeOnly;
-		private bool m_leaderboard;
-		private bool m_preventSpectating;
-		private string m_tidShort;
-		private string m_smallIconExportName;
-		private int m_tier;
-		private string m_mapTopExportName;
-		private string m_mapMidExportName;
-		private string m_mapBottomExportName;
-		private string m_mapDecoLayerExportName;
-		private string m_mapWarDecoLayerExportName;
-		private string m_mapEnvDecoLayerExportName;
+		private bool b_promoteEnabled;
+		private bool b_demoteEnabled;
+		private int i_warWinBonusStars;
+		private int i_leagueWinReward;
+		private int i_leaguePosRewardEffect;
+		private int i_bonusMedalReward;
+		private int i_minNumMedalBonuses;
+		private int i_numPromotions;
+		private int i_numDemotions;
+		private int i_seedA;
+		private int i_seedB;
+		private int i_promoteDemoteDesignBracketSize;
+		private bool b_allowFirstWarSizeOnly;
+		private bool b_leaderboard;
+		private bool b_preventSpectating;
+		private string s_tidShort;
+		private string s_smallIconExportName;
+		private int i_tier;
+		private string s_mapTopExportName;
+		private string s_mapMidExportName;
+		private string s_mapBottomExportName;
+		private string s_mapDecoLayerExportName;
+		private string s_mapWarDecoLayerExportName;
+		private string s_mapEnvDecoLayerExportName;
 
 		public LogicWarLeagueData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -38,150 +38,150 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_promoteEnabled = GetBooleanValue("PromoteEnabled", 0);
-			m_demoteEnabled = GetBooleanValue("DemoteEnabled", 0);
-			m_warWinBonusStars = GetIntegerValue("WarWinBonusStars", 0);
-			m_leagueWinReward = GetIntegerValue("LeagueWinReward", 0);
-			m_leaguePosRewardEffect = GetIntegerValue("LeaguePosRewardEffect", 0);
-			m_bonusMedalReward = GetIntegerValue("BonusMedalReward", 0);
-			m_minNumMedalBonuses = GetIntegerValue("MinNumMedalBonuses", 0);
-			m_numPromotions = GetIntegerValue("NumPromotions", 0);
-			m_numDemotions = GetIntegerValue("NumDemotions", 0);
-			m_seedA = GetIntegerValue("SeedA", 0);
-			m_seedB = GetIntegerValue("SeedB", 0);
-			m_promoteDemoteDesignBracketSize = GetIntegerValue("PromoteDemoteDesignBracketSize", 0);
-			m_allowFirstWarSizeOnly = GetBooleanValue("AllowFirstWarSizeOnly", 0);
-			m_leaderboard = GetBooleanValue("Leaderboard", 0);
-			m_preventSpectating = GetBooleanValue("PreventSpectating", 0);
-			m_tidShort = GetValue("TIDShort", 0);
-			m_smallIconExportName = GetValue("SmallIconExportName", 0);
-			m_tier = GetIntegerValue("Tier", 0);
-			m_mapTopExportName = GetValue("MapTopExportName", 0);
-			m_mapMidExportName = GetValue("MapMidExportName", 0);
-			m_mapBottomExportName = GetValue("MapBottomExportName", 0);
-			m_mapDecoLayerExportName = GetValue("MapDecoLayerExportName", 0);
-			m_mapWarDecoLayerExportName = GetValue("MapWarDecoLayerExportName", 0);
-			m_mapEnvDecoLayerExportName = GetValue("MapEnvDecoLayerExportName", 0);
+			b_promoteEnabled = GetBooleanValue("PromoteEnabled", 0);
+			b_demoteEnabled = GetBooleanValue("DemoteEnabled", 0);
+			i_warWinBonusStars = GetIntegerValue("WarWinBonusStars", 0);
+			i_leagueWinReward = GetIntegerValue("LeagueWinReward", 0);
+			i_leaguePosRewardEffect = GetIntegerValue("LeaguePosRewardEffect", 0);
+			i_bonusMedalReward = GetIntegerValue("BonusMedalReward", 0);
+			i_minNumMedalBonuses = GetIntegerValue("MinNumMedalBonuses", 0);
+			i_numPromotions = GetIntegerValue("NumPromotions", 0);
+			i_numDemotions = GetIntegerValue("NumDemotions", 0);
+			i_seedA = GetIntegerValue("SeedA", 0);
+			i_seedB = GetIntegerValue("SeedB", 0);
+			i_promoteDemoteDesignBracketSize = GetIntegerValue("PromoteDemoteDesignBracketSize", 0);
+			b_allowFirstWarSizeOnly = GetBooleanValue("AllowFirstWarSizeOnly", 0);
+			b_leaderboard = GetBooleanValue("Leaderboard", 0);
+			b_preventSpectating = GetBooleanValue("PreventSpectating", 0);
+			s_tidShort = GetValue("TIDShort", 0);
+			s_smallIconExportName = GetValue("SmallIconExportName", 0);
+			i_tier = GetIntegerValue("Tier", 0);
+			s_mapTopExportName = GetValue("MapTopExportName", 0);
+			s_mapMidExportName = GetValue("MapMidExportName", 0);
+			s_mapBottomExportName = GetValue("MapBottomExportName", 0);
+			s_mapDecoLayerExportName = GetValue("MapDecoLayerExportName", 0);
+			s_mapWarDecoLayerExportName = GetValue("MapWarDecoLayerExportName", 0);
+			s_mapEnvDecoLayerExportName = GetValue("MapEnvDecoLayerExportName", 0);
 		}
 
 		public bool GetPromoteEnabled()
 		{
-			return m_promoteEnabled;
+			return b_promoteEnabled;
 		}
 
 		public bool GetDemoteEnabled()
 		{
-			return m_demoteEnabled;
+			return b_demoteEnabled;
 		}
 
 		public int GetWarWinBonusStars()
 		{
-			return m_warWinBonusStars;
+			return i_warWinBonusStars;
 		}
 
 		public int GetLeagueWinReward()
 		{
-			return m_leagueWinReward;
+			return i_leagueWinReward;
 		}
 
 		public int GetLeaguePosRewardEffect()
 		{
-			return m_leaguePosRewardEffect;
+			return i_leaguePosRewardEffect;
 		}
 
 		public int GetBonusMedalReward()
 		{
-			return m_bonusMedalReward;
+			return i_bonusMedalReward;
 		}
 
 		public int GetMinNumMedalBonuses()
 		{
-			return m_minNumMedalBonuses;
+			return i_minNumMedalBonuses;
 		}
 
 		public int GetNumPromotions()
 		{
-			return m_numPromotions;
+			return i_numPromotions;
 		}
 
 		public int GetNumDemotions()
 		{
-			return m_numDemotions;
+			return i_numDemotions;
 		}
 
 		public int GetSeedA()
 		{
-			return m_seedA;
+			return i_seedA;
 		}
 
 		public int GetSeedB()
 		{
-			return m_seedB;
+			return i_seedB;
 		}
 
 		public int GetPromoteDemoteDesignBracketSize()
 		{
-			return m_promoteDemoteDesignBracketSize;
+			return i_promoteDemoteDesignBracketSize;
 		}
 
 		public bool GetAllowFirstWarSizeOnly()
 		{
-			return m_allowFirstWarSizeOnly;
+			return b_allowFirstWarSizeOnly;
 		}
 
 		public bool GetLeaderboard()
 		{
-			return m_leaderboard;
+			return b_leaderboard;
 		}
 
 		public bool GetPreventSpectating()
 		{
-			return m_preventSpectating;
+			return b_preventSpectating;
 		}
 
 		public string GetTIDShort()
 		{
-			return m_tidShort;
+			return s_tidShort;
 		}
 
 		public string GetSmallIconExportName()
 		{
-			return m_smallIconExportName;
+			return s_smallIconExportName;
 		}
 
 		public int GetTier()
 		{
-			return m_tier;
+			return i_tier;
 		}
 
 		public string GetMapTopExportName()
 		{
-			return m_mapTopExportName;
+			return s_mapTopExportName;
 		}
 
 		public string GetMapMidExportName()
 		{
-			return m_mapMidExportName;
+			return s_mapMidExportName;
 		}
 
 		public string GetMapBottomExportName()
 		{
-			return m_mapBottomExportName;
+			return s_mapBottomExportName;
 		}
 
 		public string GetMapDecoLayerExportName()
 		{
-			return m_mapDecoLayerExportName;
+			return s_mapDecoLayerExportName;
 		}
 
 		public string GetMapWarDecoLayerExportName()
 		{
-			return m_mapWarDecoLayerExportName;
+			return s_mapWarDecoLayerExportName;
 		}
 
 		public string GetMapEnvDecoLayerExportName()
 		{
-			return m_mapEnvDecoLayerExportName;
+			return s_mapEnvDecoLayerExportName;
 		}
 	}
 }

@@ -6,7 +6,7 @@ namespace Supercell.Magic.Logic.Command.Server
 {
 	public class LogicDisbandLeagueCommand : LogicServerCommand
 	{
-		private int m_args;
+		private int i_args;
 
 		public override void Destruct()
 		{
@@ -15,13 +15,13 @@ namespace Supercell.Magic.Logic.Command.Server
 
 		public override void Decode(ByteStream stream)
 		{
-			m_args = stream.ReadInt();
+			i_args = stream.ReadInt();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_args);
+			encoder.WriteInt(i_args);
 			base.Encode(encoder);
 		}
 

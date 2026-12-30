@@ -12,7 +12,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicUpdateAllianceCastleCommand : LogicCommand
 	{
 		private LogicArrayList<LogicUnitSlot> m_units;
-		private int m_type;
+		private int i_type;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			m_type = stream.ReadVInt();
+			i_type = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -65,7 +65,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			encoder.WriteVInt(m_type);
+			encoder.WriteVInt(i_type);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -115,12 +115,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			if (m_type == 1)
+			if (i_type == 1)
 			{
 				level.SetLegendLeagueClanCastleUnits(m_units);
 				level.GetGameListener()?.UpdatedLegendaryDefenceSetup();
 			}
-			else if (m_type == 0)
+			else if (i_type == 0)
 			{
 				level.SetFriendlyChallengeClanCastleUnits(m_units);
 				level.GetGameListener()?.UpdatedFriendlyChallengeAllianceCastle();

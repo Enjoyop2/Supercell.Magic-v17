@@ -8,16 +8,16 @@ namespace Supercell.Magic.Logic.Message.Alliance
 	public class AllianceFullEntry
 	{
 		private AllianceHeaderEntry m_allianceHeaderEntry;
-		private string m_allianceDescription;
+		private string s_allianceDescription;
 		private LogicArrayList<AllianceMemberEntry> m_allianceMembers;
 		private LogicArrayList<LeftAllianceMemberEntry> m_leftAllianceMembers;
 		private AllianceWarHeaderList m_allianceWarHeaderList;
-		private bool m_value88;
-		private int m_openArrangedWarRequests;
-		private int m_totalWarCount;
-		private int m_value92;
+		private bool b_value88;
+		private int i_openArrangedWarRequests;
+		private int i_totalWarCount;
+		private int i_value92;
 		private AllianceCapitalInfo m_allianceCapitalInfo;
-		private bool m_familyFriendlyChangeAllowed;
+		private bool b_familyFriendlyChangeAllowed;
 		private AllianceNotice m_allianceNotice;
 
 		public AllianceFullEntry()
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceHeaderEntry = new AllianceHeaderEntry();
 			m_allianceHeaderEntry.Decode(stream);
 
-			m_allianceDescription = stream.ReadString(900000);
+			s_allianceDescription = stream.ReadString(900000);
 
 			int memberCount = stream.ReadInt();
 
@@ -68,10 +68,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			m_allianceWarHeaderList = new AllianceWarHeaderList();
 			m_allianceWarHeaderList.Decode(stream);
 
-			m_value88 = stream.ReadBoolean();
-			m_openArrangedWarRequests = stream.ReadInt();
-			m_totalWarCount = stream.ReadInt();
-			m_value92 = stream.ReadInt();
+			b_value88 = stream.ReadBoolean();
+			i_openArrangedWarRequests = stream.ReadInt();
+			i_totalWarCount = stream.ReadInt();
+			i_value92 = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
@@ -79,7 +79,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_allianceCapitalInfo.Decode(stream);
 			}
 
-			m_familyFriendlyChangeAllowed = stream.ReadBoolean();
+			b_familyFriendlyChangeAllowed = stream.ReadBoolean();
 
 			if (stream.ReadBoolean())
 			{
@@ -91,7 +91,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Encode(ByteStream stream)
 		{
 			m_allianceHeaderEntry.Encode(stream);
-			stream.WriteString(m_allianceDescription);
+			stream.WriteString(s_allianceDescription);
 
 			if (m_allianceMembers != null)
 			{
@@ -122,10 +122,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 			}
 
 			m_allianceWarHeaderList.Encode(stream);
-			stream.WriteBoolean(m_value88);
-			stream.WriteInt(m_openArrangedWarRequests);
-			stream.WriteInt(m_totalWarCount);
-			stream.WriteInt(m_value92);
+			stream.WriteBoolean(b_value88);
+			stream.WriteInt(i_openArrangedWarRequests);
+			stream.WriteInt(i_totalWarCount);
+			stream.WriteInt(i_value92);
 
 			if (m_allianceHeaderEntry.GetDistrictsEnabled() && m_allianceCapitalInfo != null)
 			{
@@ -137,7 +137,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				stream.WriteBoolean(false);
 			}
 
-			stream.WriteBoolean(m_familyFriendlyChangeAllowed);
+			stream.WriteBoolean(b_familyFriendlyChangeAllowed);
 
 			if (m_allianceNotice != null)
 			{
@@ -153,16 +153,16 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		public void Destruct()
 		{
 			m_allianceHeaderEntry = null;
-			m_allianceDescription = null;
+			s_allianceDescription = null;
 			m_allianceMembers = null;
 			m_leftAllianceMembers = null;
 			m_allianceWarHeaderList = new AllianceWarHeaderList();
-			m_value88 = false;
-			m_openArrangedWarRequests = 0;
-			m_totalWarCount = 0;
-			m_value92 = 0;
+			b_value88 = false;
+			i_openArrangedWarRequests = 0;
+			i_totalWarCount = 0;
+			i_value92 = 0;
 			m_allianceCapitalInfo = null;
-			m_familyFriendlyChangeAllowed = false;
+			b_familyFriendlyChangeAllowed = false;
 			m_allianceNotice = null;
 		}
 
@@ -178,12 +178,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetAllianceDescription()
 		{
-			return m_allianceDescription;
+			return s_allianceDescription;
 		}
 
 		public void SetAllianceDescription(string value)
 		{
-			m_allianceDescription = value;
+			s_allianceDescription = value;
 		}
 
 		public LogicArrayList<AllianceMemberEntry> GetAllianceMembers()
@@ -213,22 +213,22 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public int GetOpenArrangedWarRequests()
 		{
-			return m_openArrangedWarRequests;
+			return i_openArrangedWarRequests;
 		}
 
 		public void SetOpenArrangedWarRequests(int value)
 		{
-			m_openArrangedWarRequests = value;
+			i_openArrangedWarRequests = value;
 		}
 
 		public int GetTotalWarCount()
 		{
-			return m_totalWarCount;
+			return i_totalWarCount;
 		}
 
 		public void SetTotalWarCount(int value)
 		{
-			m_totalWarCount = value;
+			i_totalWarCount = value;
 		}
 
 		public AllianceCapitalInfo GetAllianceCapitalInfo()
@@ -243,12 +243,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public bool GetFamilyFriendlyChangeAllowed()
 		{
-			return m_familyFriendlyChangeAllowed;
+			return b_familyFriendlyChangeAllowed;
 		}
 
 		public void SetFamilyFriendlyChangeAllowed(bool value)
 		{
-			m_familyFriendlyChangeAllowed = value;
+			b_familyFriendlyChangeAllowed = value;
 		}
 
 		public AllianceNotice GetAllianceNotice()

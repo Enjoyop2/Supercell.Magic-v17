@@ -11,10 +11,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicUnpauseBoostCommand : LogicCommand
 	{
-		private int m_gameObjectId;
-		private int m_productionType;
-		private bool m_maxArmy;
-		private bool m_heroPotion;
+		private int i_gameObjectId;
+		private int i_productionType;
+		private bool b_maxArmy;
+		private bool b_heroPotion;
 
 		public LogicUnpauseBoostCommand()
 		{
@@ -23,19 +23,19 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override void Decode(ByteStream stream)
 		{
-			m_gameObjectId = stream.ReadInt();
-			m_productionType = stream.ReadInt();
-			m_maxArmy = stream.ReadBoolean();
-			m_heroPotion = stream.ReadBoolean();
+			i_gameObjectId = stream.ReadInt();
+			i_productionType = stream.ReadInt();
+			b_maxArmy = stream.ReadBoolean();
+			b_heroPotion = stream.ReadBoolean();
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteInt(m_gameObjectId);
-			encoder.WriteInt(m_productionType);
-			encoder.WriteBoolean(m_maxArmy);
-			encoder.WriteBoolean(m_heroPotion);
+			encoder.WriteInt(i_gameObjectId);
+			encoder.WriteInt(i_productionType);
+			encoder.WriteBoolean(b_maxArmy);
+			encoder.WriteBoolean(b_heroPotion);
 			base.Encode(encoder);
 		}
 
@@ -51,9 +51,9 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public override int Execute(LogicLevel level)
 		{
-			if (m_productionType != -1)
+			if (i_productionType != -1)
 			{
-				LogicUnitProduction production = level.GetGameObjectManager().GetUnitProduction(m_productionType);
+				LogicUnitProduction production = level.GetGameObjectManager().GetUnitProduction(i_productionType);
 
 				if (production == null || !production.IsBoostPaused())
 				{
@@ -67,7 +67,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			LogicClientAvatar playerAvatar = level.GetPlayerAvatar();
 
-			if (m_maxArmy)
+			if (b_maxArmy)
 			{
 				if (playerAvatar == null || playerAvatar.GetMaxArmyRemainingPausedSeconds() < 1)
 				{
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return 0;
 			}
 
-			if (m_heroPotion)
+			if (b_heroPotion)
 			{
 				if (playerAvatar == null || playerAvatar.GetHeroPotionRemainingPausedSeconds() < 1)
 				{
@@ -89,7 +89,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return 0;
 			}
 
-			if (!(level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId) is LogicBuilding building) || !building.IsBoostPaused())
+			if (!(level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId) is LogicBuilding building) || !building.IsBoostPaused())
 			{
 				return -1;
 			}

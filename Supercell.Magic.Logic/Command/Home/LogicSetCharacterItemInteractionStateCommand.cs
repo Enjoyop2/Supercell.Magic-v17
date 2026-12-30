@@ -9,14 +9,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The player has seen an item (1) or used it (2).</summary>
 	public sealed class LogicSetCharacterItemInteractionStateCommand : LogicCommand
 	{
-		private int m_state;
+		private int i_state;
 		private LogicCharacterItemData m_itemData;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_state = stream.ReadVInt();
+			i_state = stream.ReadVInt();
 			m_itemData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER_ITEM) as LogicCharacterItemData;
 		}
 
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_state);
+			encoder.WriteVInt(i_state);
 			ByteStreamHelper.WriteDataReference(encoder, m_itemData);
 		}
 
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_state < 0 || m_state > 2)
+			if (i_state < 0 || i_state > 2)
 			{
 				return -2;
 			}
@@ -55,13 +55,13 @@ namespace Supercell.Magic.Logic.Command.Home
 
 			int previousState = playerAvatar.GetCharacterItemInteractionState(m_itemData);
 
-			if (previousState == m_state)
+			if (previousState == i_state)
 			{
 				return -4;
 			}
 
-			playerAvatar.SetCharacterItemInteractionState(m_itemData, m_state);
-			playerAvatar.GetChangeListener().CommodityCountChanged(4, m_itemData, m_state);
+			playerAvatar.SetCharacterItemInteractionState(m_itemData, i_state);
+			playerAvatar.GetChangeListener().CommodityCountChanged(4, m_itemData, i_state);
 
 			if (previousState == 0)
 			{
@@ -69,7 +69,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				level.GetGameListener().Slot2136(m_itemData);
 			}
 
-			if (m_state == 2)
+			if (i_state == 2)
 			{
 				playerAvatar.GetChangeListener().Slot1192(m_itemData);
 				level.GetGameListener().OnCharacterItemInteracted(m_itemData);

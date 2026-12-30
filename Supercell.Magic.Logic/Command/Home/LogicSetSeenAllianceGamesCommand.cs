@@ -5,18 +5,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSetSeenAllianceGamesCommand : LogicCommand
 	{
-		private int m_gamesId;
+		private int i_gamesId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_gamesId = stream.ReadVInt();
+			i_gamesId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_gamesId);
+			encoder.WriteVInt(i_gamesId);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -26,12 +26,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (level.GetAllianceGamesManager().GetLastSeenGamesId() == m_gamesId)
+			if (level.GetAllianceGamesManager().GetLastSeenGamesId() == i_gamesId)
 			{
 				return -2;
 			}
 
-			level.GetAllianceGamesManager().SetLastSeenGamesId(m_gamesId);
+			level.GetAllianceGamesManager().SetLastSeenGamesId(i_gamesId);
 			return 0;
 		}
 

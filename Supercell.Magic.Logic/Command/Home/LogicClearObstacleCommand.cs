@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicClearObstacleCommand : LogicCommand
 	{
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicClearObstacleCommand()
 		{
@@ -18,20 +18,20 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public LogicClearObstacleCommand(int gameObjectId)
 		{
-			m_gameObjectId = gameObjectId;
+			i_gameObjectId = gameObjectId;
 		}
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicClearObstacleCommand::decode (0x100860274)
 			base.Decode(stream);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicClearObstacleCommand::execute. Clearing takes no builder.
-			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(m_gameObjectId);
+			LogicGameObject gameObject = level.GetGameObjectManager().GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.OBSTACLE)
 			{
@@ -107,7 +107,7 @@ namespace Supercell.Magic.Logic.Command.Home
 
 		public int GetGameObjectId()
 		{
-			return m_gameObjectId;
+			return i_gameObjectId;
 		}
 	}
 }

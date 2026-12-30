@@ -6,16 +6,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	public class FriendlyChallengeDoneAvatarStreamEntry : AvatarStreamEntry
 	{
 		private LogicLong m_value48;
-		private string m_battleLogJSON;
-		private int m_majorVersion;
-		private int m_minorVersion;
-		private int m_contentVersion;
-		private int m_replayShardId;
+		private string s_battleLogJSON;
+		private int i_majorVersion;
+		private int i_minorVersion;
+		private int i_contentVersion;
+		private int i_replayShardId;
 		private LogicLong m_replayId;
 
 		public FriendlyChallengeDoneAvatarStreamEntry()
 		{
-			m_replayShardId = -1;
+			i_replayShardId = -1;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -23,14 +23,14 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Decode(stream);
 
 			m_value48 = stream.ReadLong();
-			m_battleLogJSON = stream.ReadString(900000);
-			m_majorVersion = stream.ReadVInt();
-			m_minorVersion = stream.ReadVInt();
-			m_contentVersion = stream.ReadVInt();
+			s_battleLogJSON = stream.ReadString(900000);
+			i_majorVersion = stream.ReadVInt();
+			i_minorVersion = stream.ReadVInt();
+			i_contentVersion = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
-				m_replayShardId = stream.ReadVInt();
+				i_replayShardId = stream.ReadVInt();
 				m_replayId = stream.ReadLong();
 			}
 		}
@@ -40,15 +40,15 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Encode(encoder);
 
 			encoder.WriteLong(m_value48);
-			encoder.WriteString(m_battleLogJSON);
-			encoder.WriteVInt(m_majorVersion);
-			encoder.WriteVInt(m_minorVersion);
-			encoder.WriteVInt(m_contentVersion);
+			encoder.WriteString(s_battleLogJSON);
+			encoder.WriteVInt(i_majorVersion);
+			encoder.WriteVInt(i_minorVersion);
+			encoder.WriteVInt(i_contentVersion);
 
 			if (m_replayId != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteVInt(m_replayShardId);
+				encoder.WriteVInt(i_replayShardId);
 				encoder.WriteLong(m_replayId);
 			}
 			else
@@ -62,37 +62,37 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Destruct();
 
 			m_value48 = null;
-			m_battleLogJSON = null;
-			m_majorVersion = 0;
-			m_minorVersion = 0;
-			m_contentVersion = 0;
-			m_replayShardId = -1;
+			s_battleLogJSON = null;
+			i_majorVersion = 0;
+			i_minorVersion = 0;
+			i_contentVersion = 0;
+			i_replayShardId = -1;
 			m_replayId = null;
 		}
 
 		public string GetBattleLogJSON()
 		{
-			return m_battleLogJSON;
+			return s_battleLogJSON;
 		}
 
 		public int GetMajorVersion()
 		{
-			return m_majorVersion;
+			return i_majorVersion;
 		}
 
 		public int GetMinorVersion()
 		{
-			return m_minorVersion;
+			return i_minorVersion;
 		}
 
 		public int GetContentVersion()
 		{
-			return m_contentVersion;
+			return i_contentVersion;
 		}
 
 		public int GetReplayShardId()
 		{
-			return m_replayShardId;
+			return i_replayShardId;
 		}
 
 		public LogicLong GetReplayId()

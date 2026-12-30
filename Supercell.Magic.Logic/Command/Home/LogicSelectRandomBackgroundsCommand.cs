@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		private const int MAX_ITEMS = 50;
 
 		private LogicArrayList<LogicVillageBackgroundData> m_backgrounds;
-		private int m_homeType;
+		private int i_homeType;
 
 		public override void Decode(ByteStream stream)
 		{
@@ -30,7 +30,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			m_homeType = stream.ReadVInt();
+			i_homeType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				}
 			}
 
-			encoder.WriteVInt(m_homeType);
+			encoder.WriteVInt(i_homeType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -67,16 +67,16 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (!level.GetSelectedBackgroundRandomMode(m_homeType))
+			if (!level.GetSelectedBackgroundRandomMode(i_homeType))
 			{
 				return -4;
 			}
 
-			level.RemoveSelectedRandomBackgroundForHomeType(m_homeType);
+			level.RemoveSelectedRandomBackgroundForHomeType(i_homeType);
 
 			for (int i = 0; m_backgrounds != null && i < m_backgrounds.Size(); i++)
 			{
-				if (m_backgrounds[i] != null && m_backgrounds[i].GetHomeType() == m_homeType)
+				if (m_backgrounds[i] != null && m_backgrounds[i].GetHomeType() == i_homeType)
 				{
 					level.AddSelectedRandomBackground(m_backgrounds[i]);
 				}

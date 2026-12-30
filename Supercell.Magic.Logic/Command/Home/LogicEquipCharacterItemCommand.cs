@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A hero wears an item in place of the one that is there.</summary>
 	public sealed class LogicEquipCharacterItemCommand : LogicCommand
 	{
-		private int m_slot;
+		private int i_slot;
 		private LogicCharacterItemData m_itemData;
 		private LogicCharacterData m_characterData;
 
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 
-			m_slot = stream.ReadVInt();
+			i_slot = stream.ReadVInt();
 			m_itemData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.CHARACTER_ITEM) as LogicCharacterItemData;
 			m_characterData = ByteStreamHelper.ReadDataReference(stream) as LogicCharacterData;
 		}
@@ -27,7 +27,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_slot);
+			encoder.WriteVInt(i_slot);
 			ByteStreamHelper.WriteDataReference(encoder, m_itemData);
 			ByteStreamHelper.WriteDataReference(encoder, m_characterData);
 		}
@@ -50,7 +50,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_slot < 0 || m_slot >= m_characterData.GetItemSlotCount())
+			if (i_slot < 0 || i_slot >= m_characterData.GetItemSlotCount())
 			{
 				return -3;
 			}
@@ -90,7 +90,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 
 			LogicAvatarChangeListener changeListener = playerAvatar.GetChangeListener();
-			LogicCharacterItemData previousItem = playerAvatar.GetEquippedCharacterItemInSlot(m_characterData, m_slot);
+			LogicCharacterItemData previousItem = playerAvatar.GetEquippedCharacterItemInSlot(m_characterData, i_slot);
 
 			if (previousItem != null)
 			{
@@ -98,16 +98,16 @@ namespace Supercell.Magic.Logic.Command.Home
 				playerAvatar.SetCharacterItemEquippedSlot(previousItem, -1);
 				changeListener.CommodityCountChanged(2, previousItem, 0);
 				changeListener.CommodityCountChanged(3, previousItem, -1);
-				changeListener.Slot1168(m_characterData, previousItem, m_slot);
-				level.GetGameListener().Slot2120(m_characterData, previousItem, m_slot);
+				changeListener.Slot1168(m_characterData, previousItem, i_slot);
+				level.GetGameListener().Slot2120(m_characterData, previousItem, i_slot);
 			}
 
 			playerAvatar.SetCharacterItemEquippedCharacter(m_itemData, m_characterData);
-			playerAvatar.SetCharacterItemEquippedSlot(m_itemData, m_slot);
+			playerAvatar.SetCharacterItemEquippedSlot(m_itemData, i_slot);
 			changeListener.CommodityCountChanged(2, m_itemData, m_characterData.GetGlobalID());
-			changeListener.CommodityCountChanged(3, m_itemData, m_slot);
-			changeListener.Slot1160(m_characterData, m_itemData, m_slot);
-			level.GetGameListener().OnCharacterItemEquipped(m_characterData, m_itemData, m_slot);
+			changeListener.CommodityCountChanged(3, m_itemData, i_slot);
+			changeListener.Slot1160(m_characterData, m_itemData, i_slot);
+			level.GetGameListener().OnCharacterItemEquipped(m_characterData, m_itemData, i_slot);
 			return 0;
 		}
 	}

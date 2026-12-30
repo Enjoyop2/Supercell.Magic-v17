@@ -7,23 +7,23 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicStartProgressTrackEventCommand : LogicCommand
 	{
-		private int m_eventId;
+		private int i_eventId;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_eventId = stream.ReadVInt();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override int Execute(LogicLevel level)
 		{
-			LogicCalendarEventProgressTrack calendarEvent = LogicProgressTrackEventManager.FindEventById(level.GetCalendar(), m_eventId);
+			LogicCalendarEventProgressTrack calendarEvent = LogicProgressTrackEventManager.FindEventById(level.GetCalendar(), i_eventId);
 
 			if (calendarEvent == null)
 			{

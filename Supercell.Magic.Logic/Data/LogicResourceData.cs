@@ -7,22 +7,22 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicResourceData : LogicData
 	{
-		private string m_resourceIconExportName;
-		private string m_hudInstanceName;
-		private string m_capFullTID;
-		private string m_bundleIconExportName;
+		private string s_resourceIconExportName;
+		private string s_hudInstanceName;
+		private string s_capFullTID;
+		private string s_bundleIconExportName;
 
-		private int m_stealLimitMid;
-		private int m_stealLimitBig;
-		private int m_textRed;
-		private int m_textGreen;
-		private int m_textBlue;
-		private int m_villageType;
+		private int i_stealLimitMid;
+		private int i_stealLimitBig;
+		private int i_textRed;
+		private int i_textGreen;
+		private int i_textBlue;
+		private int i_villageType;
 
-		private bool m_premiumCurrency;
-		private bool m_uncapped;
-		private bool m_bankedResource;
-		private bool m_warResource;
+		private bool b_premiumCurrency;
+		private bool b_uncapped;
+		private bool b_bankedResource;
+		private bool b_warResource;
 
 		private LogicEffectData m_collectEffect;
 		private LogicEffectData m_stealEffect;
@@ -42,24 +42,24 @@ namespace Supercell.Magic.Logic.Data
 			m_stealEffect = LogicDataTables.GetEffectByName(GetValue("StealEffect", 0), this);
 			m_collectEffect = LogicDataTables.GetEffectByName(GetValue("CollectEffect", 0), this);
 
-			m_resourceIconExportName = GetValue("ResourceIconExportName", 0);
-			m_stealLimitMid = GetIntegerValue("StealLimitMid", 0);
+			s_resourceIconExportName = GetValue("ResourceIconExportName", 0);
+			i_stealLimitMid = GetIntegerValue("StealLimitMid", 0);
 			m_stealEffectMid = LogicDataTables.GetEffectByName(GetValue("StealEffectMid", 0), this);
-			m_stealLimitBig = GetIntegerValue("StealLimitBig", 0);
+			i_stealLimitBig = GetIntegerValue("StealLimitBig", 0);
 			m_stealEffectBig = LogicDataTables.GetEffectByName(GetValue("StealEffectBig", 0), this);
-			m_premiumCurrency = GetBooleanValue("PremiumCurrency", 0);
-			m_uncapped = GetBooleanValue("Uncapped", 0);
-			m_hudInstanceName = GetValue("HudInstanceName", 0);
-			m_capFullTID = GetValue("CapFullTID", 0);
-			m_textRed = GetIntegerValue("TextRed", 0);
-			m_textGreen = GetIntegerValue("TextGreen", 0);
-			m_textBlue = GetIntegerValue("TextBlue", 0);
-			m_bundleIconExportName = GetValue("BundleIconExportName", 0);
-			m_villageType = GetIntegerValue("VillageType", 0);
+			b_premiumCurrency = GetBooleanValue("PremiumCurrency", 0);
+			b_uncapped = GetBooleanValue("Uncapped", 0);
+			s_hudInstanceName = GetValue("HudInstanceName", 0);
+			s_capFullTID = GetValue("CapFullTID", 0);
+			i_textRed = GetIntegerValue("TextRed", 0);
+			i_textGreen = GetIntegerValue("TextGreen", 0);
+			i_textBlue = GetIntegerValue("TextBlue", 0);
+			s_bundleIconExportName = GetValue("BundleIconExportName", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
 
-			if ((uint)m_villageType >= 4)
+			if ((uint)i_villageType >= 4)
 			{
-				Debugger.Warning("invalid VillageType: " + m_villageType + " for " + GetName());
+				Debugger.Warning("invalid VillageType: " + i_villageType + " for " + GetName());
 			}
 
 			string warRefResource = GetValue("WarRefResource", 0);
@@ -67,7 +67,7 @@ namespace Supercell.Magic.Logic.Data
 			if (warRefResource.Length > 0)
 			{
 				m_resourceReferenceData = LogicDataTables.GetResourceByName(warRefResource, this);
-				m_warResource = true;
+				b_warResource = true;
 			}
 
 			string bankedRefResource = GetValue("BankedRefResource", 0);
@@ -75,13 +75,13 @@ namespace Supercell.Magic.Logic.Data
 			if (bankedRefResource.Length > 0)
 			{
 				m_resourceReferenceData = LogicDataTables.GetResourceByName(bankedRefResource, this);
-				m_bankedResource = true;
+				b_bankedResource = true;
 			}
 		}
 
 		public LogicResourceData GetWarResourceReferenceData()
 		{
-			return m_warResource ? m_resourceReferenceData : null;
+			return b_warResource ? m_resourceReferenceData : null;
 		}
 
 		/// <summary>The resource that a war or banked resource is turned into.</summary>
@@ -99,7 +99,7 @@ namespace Supercell.Magic.Logic.Data
 			{
 				LogicResourceData data = (LogicResourceData)table.GetItemAt(i);
 
-				if (data.m_bankedResource && data.m_resourceReferenceData == this)
+				if (data.b_bankedResource && data.m_resourceReferenceData == this)
 				{
 					return data;
 				}
@@ -115,12 +115,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsBankedResource()
 		{
-			return m_bankedResource;
+			return b_bankedResource;
 		}
 
 		public bool IsUncapped()
 		{
-			return m_uncapped;
+			return b_uncapped;
 		}
 
 		public LogicEffectData GetCollectEffect()
@@ -130,7 +130,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public string GetResourceIconExportName()
 		{
-			return m_resourceIconExportName;
+			return s_resourceIconExportName;
 		}
 
 		public LogicEffectData GetStealEffect()
@@ -140,7 +140,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetStealLimitMid()
 		{
-			return m_stealLimitMid;
+			return i_stealLimitMid;
 		}
 
 		public LogicEffectData GetStealEffectMid()
@@ -150,7 +150,7 @@ namespace Supercell.Magic.Logic.Data
 
 		public int GetStealLimitBig()
 		{
-			return m_stealLimitBig;
+			return i_stealLimitBig;
 		}
 
 		public LogicEffectData GetStealEffectBig()
@@ -161,7 +161,7 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The resources a village produces and spends: no gems, war loot, treasury, capital or uncapped event resources.</summary>
 		public bool IsNormalResource()
 		{
-			return !m_premiumCurrency && !m_uncapped && !m_bankedResource && !m_warResource &&
+			return !b_premiumCurrency && !b_uncapped && !b_bankedResource && !b_warResource &&
 				   !IsCapitalResource();
 		}
 
@@ -172,42 +172,42 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsPremiumCurrency()
 		{
-			return m_premiumCurrency;
+			return b_premiumCurrency;
 		}
 
 		public string GetHudInstanceName()
 		{
-			return m_hudInstanceName;
+			return s_hudInstanceName;
 		}
 
 		public string GetCapFullTID()
 		{
-			return m_capFullTID;
+			return s_capFullTID;
 		}
 
 		public int GetTextRed()
 		{
-			return m_textRed;
+			return i_textRed;
 		}
 
 		public int GetTextGreen()
 		{
-			return m_textGreen;
+			return i_textGreen;
 		}
 
 		public int GetTextBlue()
 		{
-			return m_textBlue;
+			return i_textBlue;
 		}
 
 		public string GetBundleIconExportName()
 		{
-			return m_bundleIconExportName;
+			return s_bundleIconExportName;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 	}
 }

@@ -7,143 +7,143 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 {
 	public class AdminMessageAvatarStreamEntry : AvatarStreamEntry
 	{
-		private bool m_value89;
-		private string m_titleTID;
-		private string m_descriptionTID;
-		private string m_helpshiftLink;
-		private string m_urlLink;
-		private string m_buttonTID;
-		private bool m_supportMessage;
-		private int m_diamondCount;
-		private bool m_claimed;
-		private int m_value96;
+		private bool b_value89;
+		private string s_titleTID;
+		private string s_descriptionTID;
+		private string s_helpshiftLink;
+		private string s_urlLink;
+		private string s_buttonTID;
+		private bool b_supportMessage;
+		private int i_diamondCount;
+		private bool b_claimed;
+		private int i_value96;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_value89 = stream.ReadBoolean();
-			m_titleTID = stream.ReadString(900000);
-			m_descriptionTID = stream.ReadString(900000);
-			m_helpshiftLink = stream.ReadString(900000);
-			m_urlLink = stream.ReadString(900000);
-			m_buttonTID = stream.ReadString(900000);
-			m_supportMessage = stream.ReadBoolean();
-			m_diamondCount = stream.ReadInt();
-			m_claimed = stream.ReadBoolean();
-			m_value96 = stream.ReadInt();
+			b_value89 = stream.ReadBoolean();
+			s_titleTID = stream.ReadString(900000);
+			s_descriptionTID = stream.ReadString(900000);
+			s_helpshiftLink = stream.ReadString(900000);
+			s_urlLink = stream.ReadString(900000);
+			s_buttonTID = stream.ReadString(900000);
+			b_supportMessage = stream.ReadBoolean();
+			i_diamondCount = stream.ReadInt();
+			b_claimed = stream.ReadBoolean();
+			i_value96 = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteBoolean(m_value89);
-			encoder.WriteString(m_titleTID);
-			encoder.WriteString(m_descriptionTID);
-			encoder.WriteString(m_helpshiftLink);
-			encoder.WriteString(m_urlLink);
-			encoder.WriteString(m_buttonTID);
-			encoder.WriteBoolean(m_supportMessage);
-			encoder.WriteInt(m_diamondCount);
-			encoder.WriteBoolean(m_claimed);
-			encoder.WriteInt(m_value96);
+			encoder.WriteBoolean(b_value89);
+			encoder.WriteString(s_titleTID);
+			encoder.WriteString(s_descriptionTID);
+			encoder.WriteString(s_helpshiftLink);
+			encoder.WriteString(s_urlLink);
+			encoder.WriteString(s_buttonTID);
+			encoder.WriteBoolean(b_supportMessage);
+			encoder.WriteInt(i_diamondCount);
+			encoder.WriteBoolean(b_claimed);
+			encoder.WriteInt(i_value96);
 		}
 
 		public override void Destruct()
 		{
 			base.Destruct();
 
-			m_value89 = false;
-			m_titleTID = null;
-			m_descriptionTID = null;
-			m_helpshiftLink = null;
-			m_urlLink = null;
-			m_buttonTID = null;
-			m_supportMessage = false;
-			m_diamondCount = 0;
-			m_claimed = false;
-			m_value96 = 0;
+			b_value89 = false;
+			s_titleTID = null;
+			s_descriptionTID = null;
+			s_helpshiftLink = null;
+			s_urlLink = null;
+			s_buttonTID = null;
+			b_supportMessage = false;
+			i_diamondCount = 0;
+			b_claimed = false;
+			i_value96 = 0;
 		}
 
 		public string GetTitleTID()
 		{
-			return m_titleTID;
+			return s_titleTID;
 		}
 
 		public void SetTitleTID(string value)
 		{
-			m_titleTID = value;
+			s_titleTID = value;
 		}
 
 		public string GetDescriptionTID()
 		{
-			return m_descriptionTID;
+			return s_descriptionTID;
 		}
 
 		public void SetDescriptionTID(string value)
 		{
-			m_descriptionTID = value;
+			s_descriptionTID = value;
 		}
 
 		public string GetHelpshiftLink()
 		{
-			return m_helpshiftLink;
+			return s_helpshiftLink;
 		}
 
 		public void SetHelpshiftLink(string value)
 		{
-			m_helpshiftLink = value;
+			s_helpshiftLink = value;
 		}
 
 		public string GetUrlLink()
 		{
-			return m_urlLink;
+			return s_urlLink;
 		}
 
 		public void SetUrlLink(string value)
 		{
-			m_urlLink = value;
+			s_urlLink = value;
 		}
 
 		public string GetButtonTID()
 		{
-			return m_buttonTID;
+			return s_buttonTID;
 		}
 
 		public void SetButtonTID(string value)
 		{
-			m_buttonTID = value;
+			s_buttonTID = value;
 		}
 
 		public bool IsSupportMessage()
 		{
-			return m_supportMessage;
+			return b_supportMessage;
 		}
 
 		public void SetSupportMessage(bool value)
 		{
-			m_supportMessage = value;
+			b_supportMessage = value;
 		}
 
 		public int GetDiamondCount()
 		{
-			return m_diamondCount;
+			return i_diamondCount;
 		}
 
 		public void SetDiamondCount(int value)
 		{
-			m_diamondCount = value;
+			i_diamondCount = value;
 		}
 
 		public bool IsClaimed()
 		{
-			return m_claimed;
+			return b_claimed;
 		}
 
 		public void SetClaimed(bool value)
 		{
-			m_claimed = value;
+			b_claimed = value;
 		}
 
 		public override AvatarStreamEntryType GetStreamEntryType()
@@ -157,16 +157,16 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			{
 				AdminMessageAvatarStreamEntry adminMessageEntry = (AdminMessageAvatarStreamEntry)entry;
 
-				m_titleTID = adminMessageEntry.m_titleTID;
-				m_descriptionTID = adminMessageEntry.m_descriptionTID;
-				m_helpshiftLink = adminMessageEntry.m_helpshiftLink;
-				m_urlLink = adminMessageEntry.m_urlLink;
-				m_buttonTID = adminMessageEntry.m_buttonTID;
-				m_value89 = adminMessageEntry.m_value89;
-				m_claimed = adminMessageEntry.m_claimed;
-				m_supportMessage = adminMessageEntry.m_supportMessage;
-				m_diamondCount = adminMessageEntry.m_diamondCount;
-				m_value96 = adminMessageEntry.m_value96;
+				s_titleTID = adminMessageEntry.s_titleTID;
+				s_descriptionTID = adminMessageEntry.s_descriptionTID;
+				s_helpshiftLink = adminMessageEntry.s_helpshiftLink;
+				s_urlLink = adminMessageEntry.s_urlLink;
+				s_buttonTID = adminMessageEntry.s_buttonTID;
+				b_value89 = adminMessageEntry.b_value89;
+				b_claimed = adminMessageEntry.b_claimed;
+				b_supportMessage = adminMessageEntry.b_supportMessage;
+				i_diamondCount = adminMessageEntry.i_diamondCount;
+				i_value96 = adminMessageEntry.i_value96;
 			}
 		}
 
@@ -181,53 +181,53 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 			base.Load(baseObject);
 
-			m_titleTID = jsonObject.GetJSONString("title").GetStringValue();
-			m_descriptionTID = jsonObject.GetJSONString("description").GetStringValue();
+			s_titleTID = jsonObject.GetJSONString("title").GetStringValue();
+			s_descriptionTID = jsonObject.GetJSONString("description").GetStringValue();
 
 			LogicJSONString buttonString = jsonObject.GetJSONString("button");
 
 			if (buttonString != null)
 			{
-				m_buttonTID = buttonString.GetStringValue();
+				s_buttonTID = buttonString.GetStringValue();
 			}
 
 			LogicJSONString helpshiftUrlString = jsonObject.GetJSONString("helpshift_url");
 
 			if (helpshiftUrlString != null)
 			{
-				m_helpshiftLink = helpshiftUrlString.GetStringValue();
+				s_helpshiftLink = helpshiftUrlString.GetStringValue();
 			}
 
 			LogicJSONString urlString = jsonObject.GetJSONString("url");
 
 			if (urlString != null)
 			{
-				m_urlLink = urlString.GetStringValue();
+				s_urlLink = urlString.GetStringValue();
 			}
 
 			LogicJSONNumber diamondsNumber = jsonObject.GetJSONNumber("diamonds");
 
 			if (diamondsNumber != null)
 			{
-				m_diamondCount = diamondsNumber.GetIntValue();
+				i_diamondCount = diamondsNumber.GetIntValue();
 			}
 
 			LogicJSONBoolean supportMessageBoolean = jsonObject.GetJSONBoolean("support_msg");
 
 			if (supportMessageBoolean != null)
 			{
-				m_supportMessage = supportMessageBoolean.IsTrue();
+				b_supportMessage = supportMessageBoolean.IsTrue();
 			}
 
 			LogicJSONBoolean claimedBoolean = jsonObject.GetJSONBoolean("claimed");
 
 			if (claimedBoolean != null)
 			{
-				m_claimed = claimedBoolean.IsTrue();
+				b_claimed = claimedBoolean.IsTrue();
 			}
 
-			m_value89 = LogicJSONHelper.GetBool(jsonObject, "value89");
-			m_value96 = LogicJSONHelper.GetInt(jsonObject, "value96", 0);
+			b_value89 = LogicJSONHelper.GetBool(jsonObject, "value89");
+			i_value96 = LogicJSONHelper.GetInt(jsonObject, "value96", 0);
 		}
 
 		public override void Save(LogicJSONObject jsonObject)
@@ -237,47 +237,47 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Save(baseObject);
 
 			jsonObject.Put("base", baseObject);
-			jsonObject.Put("title", new LogicJSONString(m_titleTID));
-			jsonObject.Put("description", new LogicJSONString(m_descriptionTID));
+			jsonObject.Put("title", new LogicJSONString(s_titleTID));
+			jsonObject.Put("description", new LogicJSONString(s_descriptionTID));
 
-			if (m_buttonTID != null)
+			if (s_buttonTID != null)
 			{
-				jsonObject.Put("button", new LogicJSONString(m_buttonTID));
+				jsonObject.Put("button", new LogicJSONString(s_buttonTID));
 			}
 
-			if (m_helpshiftLink != null)
+			if (s_helpshiftLink != null)
 			{
-				jsonObject.Put("helpshift_url", new LogicJSONString(m_helpshiftLink));
+				jsonObject.Put("helpshift_url", new LogicJSONString(s_helpshiftLink));
 			}
 
-			if (m_urlLink != null)
+			if (s_urlLink != null)
 			{
-				jsonObject.Put("url", new LogicJSONString(m_urlLink));
+				jsonObject.Put("url", new LogicJSONString(s_urlLink));
 			}
 
-			if (m_diamondCount != 0)
+			if (i_diamondCount != 0)
 			{
-				jsonObject.Put("diamonds", new LogicJSONNumber(m_diamondCount));
+				jsonObject.Put("diamonds", new LogicJSONNumber(i_diamondCount));
 			}
 
-			if (m_supportMessage)
+			if (b_supportMessage)
 			{
-				jsonObject.Put("support_msg", new LogicJSONBoolean(m_supportMessage));
+				jsonObject.Put("support_msg", new LogicJSONBoolean(b_supportMessage));
 			}
 
-			if (m_claimed)
+			if (b_claimed)
 			{
-				jsonObject.Put("claimed", new LogicJSONBoolean(m_claimed));
+				jsonObject.Put("claimed", new LogicJSONBoolean(b_claimed));
 			}
 
-			if (m_value89)
+			if (b_value89)
 			{
-				jsonObject.Put("value89", new LogicJSONBoolean(m_value89));
+				jsonObject.Put("value89", new LogicJSONBoolean(b_value89));
 			}
 
-			if (m_value96 != 0)
+			if (i_value96 != 0)
 			{
-				jsonObject.Put("value96", new LogicJSONNumber(m_value96));
+				jsonObject.Put("value96", new LogicJSONNumber(i_value96));
 			}
 		}
 	}

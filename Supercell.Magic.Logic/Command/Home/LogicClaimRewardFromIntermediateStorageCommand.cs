@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicClaimRewardFromIntermediateStorageCommand : LogicCommand
 	{
-		private int m_index;
+		private int i_index;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_index = stream.ReadVInt();
+			i_index = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_index);
+			encoder.WriteVInt(i_index);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -29,12 +29,12 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			LogicIntermediateStorageManager intermediateStorageManager = level.GetIntermediateStorageManager();
 
-			if (m_index < 0 || m_index >= intermediateStorageManager.GetItemCount())
+			if (i_index < 0 || i_index >= intermediateStorageManager.GetItemCount())
 			{
 				return -2;
 			}
 
-			intermediateStorageManager.ClaimRewardFromIntermediateStorage(m_index, false);
+			intermediateStorageManager.ClaimRewardFromIntermediateStorage(i_index, false);
 			return 0;
 		}
 	}

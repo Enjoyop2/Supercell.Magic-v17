@@ -10,11 +10,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 	{
 		private LogicLong m_allianceId;
 		private string m_allianceName = string.Empty;
-		private int m_allianceBadgeData;
-		private int m_allianceExpLevel;
-		private bool m_value60;
-		private int m_value64;
-		private int m_value68;
+		private int i_allianceBadgeData;
+		private int i_allianceExpLevel;
+		private bool b_value60;
+		private int i_value64;
+		private int i_value68;
 		private LogicArrayList<AllianceWarMemberEntry> m_memberList;
 		private LogicArrayList<LogicMultiWarStats> m_warLeagueStats;
 
@@ -22,11 +22,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			m_allianceId = stream.ReadLong();
 			m_allianceName = stream.ReadStringReference(900000);
-			m_allianceBadgeData = stream.ReadInt();
-			m_allianceExpLevel = stream.ReadInt();
-			m_value60 = stream.ReadBoolean();
-			m_value64 = stream.ReadInt();
-			m_value68 = stream.ReadInt();
+			i_allianceBadgeData = stream.ReadInt();
+			i_allianceExpLevel = stream.ReadInt();
+			b_value60 = stream.ReadBoolean();
+			i_value64 = stream.ReadInt();
+			i_value68 = stream.ReadInt();
 			int memberListCount = stream.ReadInt();
 			if ((uint)memberListCount >= 51)
 				Debugger.Error("Invalid amount of alliance member entries for WarLeagueAllianceEntry");
@@ -53,11 +53,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			encoder.WriteLong(m_allianceId);
 			encoder.WriteStringReference(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeData);
-			encoder.WriteInt(m_allianceExpLevel);
-			encoder.WriteBoolean(m_value60);
-			encoder.WriteInt(m_value64);
-			encoder.WriteInt(m_value68);
+			encoder.WriteInt(i_allianceBadgeData);
+			encoder.WriteInt(i_allianceExpLevel);
+			encoder.WriteBoolean(b_value60);
+			encoder.WriteInt(i_value64);
+			encoder.WriteInt(i_value68);
 			int memberListCount = m_memberList.Size();
 			encoder.WriteInt(memberListCount);
 			for (int i = 0; i < memberListCount; i++)
@@ -72,11 +72,11 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 		{
 			m_allianceId = null;
 			m_allianceName = string.Empty;
-			m_allianceBadgeData = 0;
-			m_allianceExpLevel = 0;
-			m_value60 = false;
-			m_value64 = 0;
-			m_value68 = 0;
+			i_allianceBadgeData = 0;
+			i_allianceExpLevel = 0;
+			b_value60 = false;
+			i_value64 = 0;
+			i_value68 = 0;
 			m_memberList = null;
 			m_warLeagueStats = null;
 		}
@@ -89,25 +89,25 @@ namespace Supercell.Magic.Logic.Message.Alliance.War
 
 		public void SetAllianceName(string value) => m_allianceName = value;
 
-		public int GetAllianceBadgeData() => m_allianceBadgeData;
+		public int GetAllianceBadgeData() => i_allianceBadgeData;
 
-		public void SetAllianceBadgeData(int value) => m_allianceBadgeData = value;
+		public void SetAllianceBadgeData(int value) => i_allianceBadgeData = value;
 
-		public int GetAllianceExpLevel() => m_allianceExpLevel;
+		public int GetAllianceExpLevel() => i_allianceExpLevel;
 
-		public void SetAllianceExpLevel(int value) => m_allianceExpLevel = value;
+		public void SetAllianceExpLevel(int value) => i_allianceExpLevel = value;
 
-		public bool GetValue60() => m_value60;
+		public bool GetValue60() => b_value60;
 
-		public void SetValue60(bool value) => m_value60 = value;
+		public void SetValue60(bool value) => b_value60 = value;
 
-		public int GetValue64() => m_value64;
+		public int GetValue64() => i_value64;
 
-		public void SetValue64(int value) => m_value64 = value;
+		public void SetValue64(int value) => i_value64 = value;
 
-		public int GetValue68() => m_value68;
+		public int GetValue68() => i_value68;
 
-		public void SetValue68(int value) => m_value68 = value;
+		public void SetValue68(int value) => i_value68 = value;
 
 		public LogicArrayList<AllianceWarMemberEntry> PeekMemberList() => m_memberList;
 

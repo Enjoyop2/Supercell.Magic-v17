@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>The clan takes part in the war league.</summary>
 	public sealed class LogicJoinAllianceWarLeagueCommand : LogicCommand
 	{
-		private int m_value32;
+		private int i_value32;
 		private LogicArrayList<LogicLong> m_excludedPlayerIds;
 		private LogicArrayList<LogicLong> m_includedPlayerIds;
 
@@ -18,7 +18,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Decode(stream);
 
-			m_value32 = stream.ReadVInt();
+			i_value32 = stream.ReadVInt();
 
 			m_excludedPlayerIds = null;
 
@@ -63,7 +63,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_value32);
+			encoder.WriteVInt(i_value32);
 
 			encoder.WriteBoolean(m_excludedPlayerIds != null);
 
@@ -124,7 +124,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			homeOwnerAvatar.GetChangeListener().Slot872(m_value32, m_excludedPlayerIds, m_includedPlayerIds);
+			homeOwnerAvatar.GetChangeListener().Slot872(i_value32, m_excludedPlayerIds, m_includedPlayerIds);
 			return 0;
 		}
 	}

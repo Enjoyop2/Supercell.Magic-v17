@@ -9,14 +9,14 @@ namespace Supercell.Magic.Logic.Command.Home
 	public sealed class LogicSetRandomSkinsModeCommand : LogicCommand
 	{
 		private LogicHeroData m_heroData;
-		private bool m_enabled;
+		private bool b_enabled;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
 			m_heroData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO) as LogicHeroData;
-			m_enabled = stream.ReadBoolean();
+			b_enabled = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -24,7 +24,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			base.Encode(encoder);
 
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteBoolean(m_enabled);
+			encoder.WriteBoolean(b_enabled);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -45,7 +45,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			level.ToggleSelectRandomSkinsMode(m_heroData, m_enabled);
+			level.ToggleSelectRandomSkinsMode(m_heroData, b_enabled);
 			return 0;
 		}
 	}

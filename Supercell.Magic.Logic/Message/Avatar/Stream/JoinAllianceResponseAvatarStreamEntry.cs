@@ -9,15 +9,15 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 	public class JoinAllianceResponseAvatarStreamEntry : AvatarStreamEntry
 	{
 		private LogicLong m_allianceId;
-		private string m_allianceName;
-		private int m_allianceBadgeData;
-		private string m_message;
+		private string s_allianceName;
+		private int i_allianceBadgeData;
+		private string s_message;
 		private LogicLong m_senderHomeId;
-		private bool m_accepted;
+		private bool b_accepted;
 
 		public JoinAllianceResponseAvatarStreamEntry()
 		{
-			m_allianceBadgeData = -1;
+			i_allianceBadgeData = -1;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -25,9 +25,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Decode(stream);
 
 			m_allianceId = stream.ReadLong();
-			m_allianceName = stream.ReadString(900000);
-			m_allianceBadgeData = stream.ReadInt();
-			m_message = stream.ReadString(900000);
+			s_allianceName = stream.ReadString(900000);
+			i_allianceBadgeData = stream.ReadInt();
+			s_message = stream.ReadString(900000);
 
 			if (stream.ReadBoolean())
 			{
@@ -40,9 +40,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Encode(encoder);
 
 			encoder.WriteLong(m_allianceId);
-			encoder.WriteString(m_allianceName);
-			encoder.WriteInt(m_allianceBadgeData);
-			encoder.WriteString(m_message);
+			encoder.WriteString(s_allianceName);
+			encoder.WriteInt(i_allianceBadgeData);
+			encoder.WriteString(s_message);
 
 			if (m_senderHomeId != null)
 			{
@@ -60,11 +60,11 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			base.Destruct();
 
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeData = -1;
-			m_message = null;
+			s_allianceName = null;
+			i_allianceBadgeData = -1;
+			s_message = null;
 			m_senderHomeId = null;
-			m_accepted = false;
+			b_accepted = false;
 		}
 
 		public LogicLong GetAllianceId()
@@ -79,32 +79,32 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public int GetAllianceBadgeData()
 		{
-			return m_allianceBadgeData;
+			return i_allianceBadgeData;
 		}
 
 		public void SetAllianceBadgeData(int value)
 		{
-			m_allianceBadgeData = value;
+			i_allianceBadgeData = value;
 		}
 
 		public string GetMessage()
 		{
-			return m_message;
+			return s_message;
 		}
 
 		public void SetMessage(string value)
 		{
-			m_message = value;
+			s_message = value;
 		}
 
 		public LogicLong GetSenderHomeId()
@@ -119,12 +119,12 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 
 		public bool GetAccepted()
 		{
-			return m_accepted;
+			return b_accepted;
 		}
 
 		public void SetAccepted(bool value)
 		{
-			m_accepted = value;
+			b_accepted = value;
 		}
 
 		public override AvatarStreamEntryType GetStreamEntryType()
@@ -151,9 +151,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 				m_allianceId = new LogicLong(allianceIdHighNumber.GetIntValue(), allianceIdLowNumber.GetIntValue());
 			}
 
-			m_allianceName = LogicJSONHelper.GetString(jsonObject, "alli_name");
-			m_allianceBadgeData = LogicJSONHelper.GetInt(jsonObject, "alli_badge_id");
-			m_message = LogicJSONHelper.GetString(jsonObject, "message");
+			s_allianceName = LogicJSONHelper.GetString(jsonObject, "alli_name");
+			i_allianceBadgeData = LogicJSONHelper.GetInt(jsonObject, "alli_badge_id");
+			s_message = LogicJSONHelper.GetString(jsonObject, "message");
 
 			LogicJSONNumber senderIdHighNumber = jsonObject.GetJSONNumber("sender_id_high");
 			LogicJSONNumber senderIdLowNumber = jsonObject.GetJSONNumber("sender_id_low");
@@ -173,9 +173,9 @@ namespace Supercell.Magic.Logic.Message.Avatar.Stream
 			jsonObject.Put("base", baseObject);
 			jsonObject.Put("alli_id_high", new LogicJSONNumber(m_allianceId.GetHigherInt()));
 			jsonObject.Put("alli_id_low", new LogicJSONNumber(m_allianceId.GetLowerInt()));
-			jsonObject.Put("alli_name", new LogicJSONString(m_allianceName));
-			jsonObject.Put("alli_badge_id", new LogicJSONNumber(m_allianceBadgeData));
-			jsonObject.Put("message", new LogicJSONString(m_message));
+			jsonObject.Put("alli_name", new LogicJSONString(s_allianceName));
+			jsonObject.Put("alli_badge_id", new LogicJSONNumber(i_allianceBadgeData));
+			jsonObject.Put("message", new LogicJSONString(s_message));
 
 			if (m_senderHomeId != null)
 			{

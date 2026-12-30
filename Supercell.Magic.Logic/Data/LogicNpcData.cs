@@ -9,51 +9,67 @@ namespace Supercell.Magic.Logic.Data
 {
 	public partial class LogicNpcData : LogicData
 	{
-		public const int TYPE_CLASSIC = 0;
-		public const int TYPE_CHALLENGE = 1;
-		public const int TYPE_TUTORIAL = 2;
-		public const int TYPE_TROOP_INTRO = 3;
-		public const int TYPE_EVENT_SLOT = 4;
+		public const int
+			TYPE_CLASSIC = 0,
+			TYPE_CHALLENGE = 1,
+			TYPE_TUTORIAL = 2,
+			TYPE_TROOP_INTRO = 3,
+			TYPE_EVENT_SLOT = 4;
 
-		private const int GEAR_COUNT = 2; // per hero
+		private const int
+			GEAR_COUNT = 2;
 
-		private string m_mapInstanceName;
-		private string m_levelFile;
-		private string m_playerName;
-		private string m_allianceName;
-		private string m_tutorialInfoTID;
+		private bool
+			b_allowSpecialBuildings,
+			b_directHeroControls,
+			b_heroAutoAbilityStepDisabled,
+			b_alwaysUnlocked,
+			b_singlePlayer,
+			b_useFullMapSize;
 
-		private int m_type;
-		private int m_villageType;
-		private int m_tutorialUnlockTownHallLevel;
-		private int m_tutorialTownHallLevel;
-		private int m_minRecommendedTownHallLevel;
-		private int m_expLevel;
-		private int m_goldCount;
-		private int m_elixirCount;
-		private int m_darkElixirCount;
-		private int m_allianceBadge;
-		private int m_attackTimeSeconds;
-		private bool m_allowSpecialBuildings;
-		private bool m_directHeroControls;
-		private bool m_heroAutoAbilityStepDisabled;
+		private int
+			i_type,
+			i_villageType,
+			i_tutorialUnlockTownHallLevel,
+			i_tutorialTownHallLevel,
+			i_minRecommendedTownHallLevel,
+			i_expLevel,
+			i_goldCount,
+			i_elixirCount,
+			i_darkElixirCount,
+			i_allianceBadge,
+			i_attackTimeSeconds;
 
-		private bool m_alwaysUnlocked;
-		private bool m_singlePlayer;
-		private bool m_useFullMapSize;
+		private string
+			s_mapInstanceName,
+			s_levelFile,
+			s_playerName,
+			s_allianceName,
+			s_tutorialInfoTID;
 
-		private LogicCapitalDistrictData m_capitalDistrict;
+		private LogicCapitalDistrictData
+			m_capitalDistrict;
 
-		private readonly LogicArrayList<LogicNpcData> m_dependencies;
-		private readonly LogicArrayList<LogicDataSlot> m_unitCount;
-		private readonly LogicArrayList<LogicUnitSlot> m_allianceUnitCount;
-		private readonly LogicArrayList<LogicUnitSlot> m_fixedArmyUnits;
-		private readonly LogicArrayList<LogicUnitSlot> m_fixedArmyAllianceUnits;
-		private readonly LogicArrayList<LogicUnitSlot> m_fixedArmyPets; // the count is the global ID of the hero
-		private readonly LogicArrayList<LogicUnitSlot> m_fixedArmyGear; // the data is the hero, the count the global ID of the item
-		private readonly LogicArrayList<LogicSkinData> m_fixedArmySkins;
-		private readonly LogicArrayList<LogicDataSlot> m_defendingHeroLevels;
-		private readonly LogicArrayList<LogicSkinData> m_defendingHeroSkins;
+		private readonly LogicArrayList<LogicNpcData>
+			m_dependencies;
+
+		private readonly LogicArrayList<LogicDataSlot>
+			m_unitCount,
+			m_defendingHeroLevels;
+
+		private readonly LogicArrayList<LogicUnitSlot>
+			m_allianceUnitCount,
+			m_fixedArmyUnits,
+			m_fixedArmyAllianceUnits,
+			m_fixedArmyPets,
+			m_fixedArmyGear;
+
+		private readonly LogicArrayList<LogicSkinData>
+			m_fixedArmySkins;
+
+		private readonly LogicArrayList<LogicSkinData>
+			m_defendingHeroSkins;
+	
 		private readonly LogicArrayList<LogicData> m_deploySteps;
 		private readonly LogicArrayList<LogicVillageBackgroundData> m_villageBackgrounds;
 
@@ -77,43 +93,43 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_type = ParseType(GetValue("Type", 0));
+			i_type = ParseType(GetValue("Type", 0));
 
-			if (m_type == LogicNpcData.TYPE_EVENT_SLOT)
+			if (i_type == LogicNpcData.TYPE_EVENT_SLOT)
 			{
-				m_singlePlayer = true;
+				b_singlePlayer = true;
 				return;
 			}
 
 			m_capitalDistrict = LogicCapitalDistrictData.GetDistrictByName(GetValue("CapitalDistrict", 0), this);
-			m_villageType = GetIntegerValue("VillageType", 0);
-			m_heroAutoAbilityStepDisabled = GetBooleanValue("HERO_AUTO_ABILITY_STEP_DISABLED", 0);
-			m_tutorialInfoTID = GetValue("TutorialInfoTID", 0);
-			m_useFullMapSize = GetBooleanValue("UseFullMapSize", 0);
-			m_alwaysUnlocked = GetBooleanValue("AlwaysUnlocked", 0);
-			m_mapInstanceName = GetValue("MapInstanceName", 0);
-			m_expLevel = GetIntegerValue("ExpLevel", 0);
-			m_levelFile = GetValue("LevelFile", 0);
-			m_goldCount = GetIntegerValue("Gold", 0);
-			m_elixirCount = GetIntegerValue("Elixir", 0);
-			m_darkElixirCount = GetIntegerValue("DarkElixir", 0);
-			m_tutorialUnlockTownHallLevel = GetIntegerValue("TutorialUnlockTHLevel", 0);
+			i_villageType = GetIntegerValue("VillageType", 0);
+			b_heroAutoAbilityStepDisabled = GetBooleanValue("HERO_AUTO_ABILITY_STEP_DISABLED", 0);
+			s_tutorialInfoTID = GetValue("TutorialInfoTID", 0);
+			b_useFullMapSize = GetBooleanValue("UseFullMapSize", 0);
+			b_alwaysUnlocked = GetBooleanValue("AlwaysUnlocked", 0);
+			s_mapInstanceName = GetValue("MapInstanceName", 0);
+			i_expLevel = GetIntegerValue("ExpLevel", 0);
+			s_levelFile = GetValue("LevelFile", 0);
+			i_goldCount = GetIntegerValue("Gold", 0);
+			i_elixirCount = GetIntegerValue("Elixir", 0);
+			i_darkElixirCount = GetIntegerValue("DarkElixir", 0);
+			i_tutorialUnlockTownHallLevel = GetIntegerValue("TutorialUnlockTHLevel", 0);
 
-			if (m_type != LogicNpcData.TYPE_TUTORIAL && m_tutorialUnlockTownHallLevel >= 1)
+			if (i_type != LogicNpcData.TYPE_TUTORIAL && i_tutorialUnlockTownHallLevel >= 1)
 			{
 				Debugger.Warning("Only tutorial npc maps can have TH unlock level.");
 			}
 
-			m_tutorialTownHallLevel = GetIntegerValue("TutorialTHLevel", 0);
+			i_tutorialTownHallLevel = GetIntegerValue("TutorialTHLevel", 0);
 
-			if (m_type == LogicNpcData.TYPE_CLASSIC && m_tutorialTownHallLevel >= 1)
+			if (i_type == LogicNpcData.TYPE_CLASSIC && i_tutorialTownHallLevel >= 1)
 			{
 				Debugger.Warning("Classic NPC maps cannot have TH level.");
 			}
 
-			m_playerName = GetValue("PlayerName", 0);
-			m_allianceName = GetValue("AllianceName", 0);
-			m_allianceBadge = m_allianceName.Length != 0 ? GetIntegerValue("AllianceBadge", 0) : -1;
+			s_playerName = GetValue("PlayerName", 0);
+			s_allianceName = GetValue("AllianceName", 0);
+			i_allianceBadge = s_allianceName.Length != 0 ? GetIntegerValue("AllianceBadge", 0) : -1;
 
 			int mapDependencySize = GetArraySize("MapDependencies");
 
@@ -156,8 +172,8 @@ namespace Supercell.Magic.Logic.Data
 				}
 			}
 
-			m_singlePlayer = GetBooleanValue("SinglePlayer", 0);
-			m_minRecommendedTownHallLevel = LogicMath.Max(GetIntegerValue("minRecommendedTHLevel", 0), 1) - 1;
+			b_singlePlayer = GetBooleanValue("SinglePlayer", 0);
+			i_minRecommendedTownHallLevel = LogicMath.Max(GetIntegerValue("minRecommendedTHLevel", 0), 1) - 1;
 
 			int villageBackgroundSize = GetArraySize("VillageBackground");
 
@@ -173,21 +189,21 @@ namespace Supercell.Magic.Logic.Data
 				m_villageBackgrounds.Add((LogicVillageBackgroundData)data);
 			}
 
-			m_attackTimeSeconds = GetIntegerValue("AttackTimeSeconds", 0);
-			m_directHeroControls = GetBooleanValue("DirectHeroControls", 0);
-			m_allowSpecialBuildings = GetBooleanValue("AllowSpecialBuildings", 0);
+			i_attackTimeSeconds = GetIntegerValue("AttackTimeSeconds", 0);
+			b_directHeroControls = GetBooleanValue("DirectHeroControls", 0);
+			b_allowSpecialBuildings = GetBooleanValue("AllowSpecialBuildings", 0);
 		}
 
 		public override void CreateReferences2()
 		{
 			base.CreateReferences2();
 
-			if (m_type == LogicNpcData.TYPE_EVENT_SLOT)
+			if (i_type == LogicNpcData.TYPE_EVENT_SLOT)
 			{
 				return;
 			}
 
-			if (m_villageType == 0 && m_capitalDistrict == null)
+			if (i_villageType == 0 && m_capitalDistrict == null)
 			{
 				int allianceUnitSize = GetArraySize("AllianceUnitType");
 
@@ -264,7 +280,7 @@ namespace Supercell.Magic.Logic.Data
 					}
 				}
 
-				if (m_villageType != data.GetVillageType())
+				if (i_villageType != data.GetVillageType())
 				{
 					Debugger.Warning("npcs.csv - village type mismatch. Unit name: " + name);
 				}
@@ -517,12 +533,12 @@ namespace Supercell.Magic.Logic.Data
 
 		public bool IsUnlockedInMap(LogicClientAvatar avatar)
 		{
-			if (m_alwaysUnlocked)
+			if (b_alwaysUnlocked)
 			{
 				return true;
 			}
 
-			if (string.IsNullOrEmpty(m_mapInstanceName))
+			if (string.IsNullOrEmpty(s_mapInstanceName))
 			{
 				return false;
 			}
@@ -584,12 +600,12 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>0 classic, 1 challenge, 2 tutorial, 3 troop introduction, 4 event slot.</summary>
 		public int GetNpcType()
 		{
-			return m_type;
+			return i_type;
 		}
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		/// <summary>2 an attack on goblins, 9 a duel against goblins in the Builder Base, 12 an attack on a capital district.</summary>
@@ -600,12 +616,12 @@ namespace Supercell.Magic.Logic.Data
 				return 12;
 			}
 
-			return m_villageType != 0 ? 9 : 2;
+			return i_villageType != 0 ? 9 : 2;
 		}
 
 		public bool UseNpcGraphicsVariants()
 		{
-			return m_type == LogicNpcData.TYPE_CLASSIC;
+			return i_type == LogicNpcData.TYPE_CLASSIC;
 		}
 
 		public LogicCapitalDistrictData GetCapitalDistrict()
@@ -616,125 +632,122 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The player steers the heroes of this battle by hand.</summary>
 		public bool GetDirectHeroControls()
 		{
-			return m_directHeroControls;
+			return b_directHeroControls;
 		}
 
 		public bool IsHeroAutoAbilityStepDisabled()
 		{
-			return m_heroAutoAbilityStepDisabled;
+			return b_heroAutoAbilityStepDisabled;
 		}
 
 		public int GetAttackTimeSeconds()
 		{
-			return m_attackTimeSeconds;
+			return i_attackTimeSeconds;
 		}
 
 		public bool GetAllowSpecialBuildings()
 		{
-			return m_allowSpecialBuildings;
+			return b_allowSpecialBuildings;
 		}
 
 		public int GetTutorialUnlockTownHallLevel()
 		{
-			return m_tutorialUnlockTownHallLevel;
+			return i_tutorialUnlockTownHallLevel;
 		}
 
 		public int GetTutorialTownHallLevel()
 		{
-			return m_tutorialTownHallLevel;
+			return i_tutorialTownHallLevel;
 		}
 
 		public int GetMinRecommendedTownHallLevel()
 		{
-			return m_minRecommendedTownHallLevel;
+			return i_minRecommendedTownHallLevel;
 		}
 
 		public string GetTutorialInfoTID()
 		{
-			return m_tutorialInfoTID;
+			return s_tutorialInfoTID;
 		}
 
 		public string GetMapInstanceName()
 		{
-			return m_mapInstanceName;
+			return s_mapInstanceName;
 		}
 
 		public int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public string GetLevelFile()
 		{
-			return m_levelFile;
+			return s_levelFile;
 		}
 
 		public int GetGoldCount()
 		{
-			return m_goldCount;
+			return i_goldCount;
 		}
 
 		public int GetElixirCount()
 		{
-			return m_elixirCount;
+			return i_elixirCount;
 		}
 
 		public int GetDarkElixirCount()
 		{
-			return m_darkElixirCount;
+			return i_darkElixirCount;
 		}
 
 		/// <param name="multiplier">In percent, see GetLootMultiplier.</param>
 		public int GetGold(int multiplier)
 		{
-			return (m_goldCount * multiplier + 50) / 100;
+			return (i_goldCount * multiplier + 50) / 100;
 		}
 
 		public int GetElixir(int multiplier)
 		{
-			return (m_elixirCount * multiplier + 50) / 100;
+			return (i_elixirCount * multiplier + 50) / 100;
 		}
 
 		public int GetDarkElixir(int multiplier)
 		{
-			return (m_darkElixirCount * multiplier + 50) / 100;
+			return (i_darkElixirCount * multiplier + 50) / 100;
 		}
 
 		public int GetLootMultiplier(int townHallLevel)
 		{
-			return (m_type == LogicNpcData.TYPE_EVENT_SLOT || m_type == LogicNpcData.TYPE_CHALLENGE) && m_capitalDistrict == null
+			return (i_type == LogicNpcData.TYPE_EVENT_SLOT || i_type == LogicNpcData.TYPE_CHALLENGE) && m_capitalDistrict == null
 				? LogicDataTables.GetTownHallLevel(townHallLevel).GetResourceScalingPercentage()
 				: 100;
 		}
 
 		public bool IsAlwaysUnlocked()
 		{
-			return m_alwaysUnlocked;
+			return b_alwaysUnlocked;
 		}
 
 		public string GetPlayerName()
 		{
-			return m_playerName;
+			return s_playerName;
 		}
 
 		public string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public int GetAllianceBadge()
 		{
-			return m_allianceBadge;
+			return i_allianceBadge;
 		}
 
-		public bool UseFullMapSize()
-		{
-			return m_useFullMapSize;
-		}
+		public bool UseFullMapSize() =>
+			b_useFullMapSize;
 
-		public bool IsSinglePlayer()
-		{
-			return m_singlePlayer;
-		}
+
+		public bool IsSinglePlayer() =>
+			b_singlePlayer;
 	}
 }

@@ -9,7 +9,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		private LogicLong m_allianceId;
 		private LogicLong m_currentAllianceId;
-		private string m_noticeId;
+		private string s_noticeId;
 
 		public JoinAllianceMessage() : this(0)
 		{
@@ -34,7 +34,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 			if (m_stream.ReadBoolean())
 			{
-				m_noticeId = m_stream.ReadString(36);
+				s_noticeId = m_stream.ReadString(36);
 			}
 		}
 
@@ -54,10 +54,10 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_stream.WriteBoolean(false);
 			}
 
-			if (m_noticeId != null)
+			if (s_noticeId != null)
 			{
 				m_stream.WriteBoolean(true);
-				m_stream.WriteString(m_noticeId);
+				m_stream.WriteString(s_noticeId);
 			}
 			else
 			{
@@ -81,7 +81,7 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 			m_allianceId = null;
 			m_currentAllianceId = null;
-			m_noticeId = null;
+			s_noticeId = null;
 		}
 
 		public LogicLong RemoveAllianceId()
@@ -110,12 +110,12 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 		public string GetNoticeId()
 		{
-			return m_noticeId;
+			return s_noticeId;
 		}
 
 		public void SetNoticeId(string value)
 		{
-			m_noticeId = value;
+			s_noticeId = value;
 		}
 	}
 }

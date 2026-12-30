@@ -14,7 +14,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		private LogicTimer m_timer;
 		private LogicCombatItemData m_unit;
-		private int m_unitType;
+		private int i_unitType;
 
 		public LogicUnitUpgradeSlot(LogicBuilding building)
 		{
@@ -48,7 +48,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			if (m_timer != null && m_unit != null)
 			{
-				jsonObject.Put("unit_type", new LogicJSONNumber(m_unitType));
+				jsonObject.Put("unit_type", new LogicJSONNumber(i_unitType));
 				jsonObject.Put("t", new LogicJSONNumber(GetRemainingSeconds()));
 				jsonObject.Put("id", new LogicJSONNumber(m_unit.GetGlobalID()));
 
@@ -79,7 +79,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicJSONNumber timerEndObject = jsonObject.GetJSONNumber("t_end");
 			LogicJSONNumber timerFastForwardObject = jsonObject.GetJSONNumber("t_ff");
 
-			m_unitType = unitTypeObject != null ? unitTypeObject.GetIntValue() : 0;
+			i_unitType = unitTypeObject != null ? unitTypeObject.GetIntValue() : 0;
 
 			if (idObject == null || timerObject == null)
 			{
@@ -88,7 +88,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			LogicDataType dataType;
 
-			switch (m_unitType)
+			switch (i_unitType)
 			{
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER:
 				case LogicCombatItemData.COMBAT_ITEM_TYPE_SIEGE_MACHINE:
@@ -128,7 +128,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			LogicLevel level = m_building.GetLevel();
 
 			m_unit = data;
-			m_unitType = data.GetCombatItemType();
+			i_unitType = data.GetCombatItemType();
 			m_timer = new LogicTimer();
 			m_timer.StartTimer(GetUpgradeTime(), level.GetLogicTime(), true, level.GetHomeOwnerAvatarChangeListener().GetCurrentTimestamp());
 		}
@@ -142,7 +142,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 			}
 
 			m_unit = null;
-			m_unitType = 0;
+			i_unitType = 0;
 		}
 
 		/// <summary>

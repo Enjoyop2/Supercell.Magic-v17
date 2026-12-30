@@ -9,25 +9,25 @@ namespace Supercell.Magic.Logic.Command.Home
 	{
 		private const int MAX_LENGTH = 20;
 
-		private int m_messageType;
-		private int m_length;
+		private int i_messageType;
+		private int i_length;
 		private byte[] m_bytes;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_messageType = stream.ReadVInt();
-			m_length = LogicMath.Min(stream.ReadBytesLength(), LogicMessageWrapperCommand.MAX_LENGTH);
-			m_bytes = stream.ReadBytes(m_length, 900000);
+			i_messageType = stream.ReadVInt();
+			i_length = LogicMath.Min(stream.ReadBytesLength(), LogicMessageWrapperCommand.MAX_LENGTH);
+			m_bytes = stream.ReadBytes(i_length, 900000);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_messageType);
-			encoder.WriteBytes(m_bytes, LogicMath.Min(m_length, LogicMessageWrapperCommand.MAX_LENGTH));
+			encoder.WriteVInt(i_messageType);
+			encoder.WriteBytes(m_bytes, LogicMath.Min(i_length, LogicMessageWrapperCommand.MAX_LENGTH));
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -38,17 +38,17 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicMessageWrapperCommand::execute (0x100889F40)
-			if (m_bytes == null || m_length > LogicMessageWrapperCommand.MAX_LENGTH)
+			if (m_bytes == null || i_length > LogicMessageWrapperCommand.MAX_LENGTH)
 			{
 				return -1;
 			}
 
-			if (!LogicMessageWrapperCommand.Supports(m_messageType))
+			if (!LogicMessageWrapperCommand.Supports(i_messageType))
 			{
 				return -2;
 			}
 
-			level.GetGameListener().Slot1912(m_messageType);
+			level.GetGameListener().Slot1912(i_messageType);
 			return 0;
 		}
 

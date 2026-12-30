@@ -6,21 +6,21 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicPauseTrainingCommand : LogicCommand
 	{
-		private bool m_paused;
-		private int m_index;
+		private bool b_paused;
+		private int i_index;
 
 		public override void Decode(ByteStream stream)
 		{
-			m_paused = stream.ReadBoolean();
-			m_index = stream.ReadInt();
+			b_paused = stream.ReadBoolean();
+			i_index = stream.ReadInt();
 
 			base.Decode(stream);
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
-			encoder.WriteBoolean(m_paused);
-			encoder.WriteInt(m_index);
+			encoder.WriteBoolean(b_paused);
+			encoder.WriteInt(i_index);
 
 			base.Encode(encoder);
 		}
@@ -38,14 +38,14 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -32;
 			}
 
-			LogicUnitProduction unitProduction = level.GetGameObjectManagerAt(0).GetUnitProduction(m_index);
+			LogicUnitProduction unitProduction = level.GetGameObjectManagerAt(0).GetUnitProduction(i_index);
 
 			if (unitProduction == null)
 			{
 				return -1;
 			}
 
-			unitProduction.SetLocked(m_paused);
+			unitProduction.SetLocked(b_paused);
 			return 0;
 		}
 	}

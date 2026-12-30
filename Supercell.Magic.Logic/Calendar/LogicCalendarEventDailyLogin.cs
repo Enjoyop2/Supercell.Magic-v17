@@ -17,7 +17,7 @@ namespace Supercell.Magic.Logic.Calendar
 		private int m_minHoursToCollect = -1;
 		private int m_maxHoursToCollect = -1;
 		private int m_priority = -1;
-		private bool m_reengagement;
+		private bool b_reengagement;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -26,7 +26,7 @@ namespace Supercell.Magic.Logic.Calendar
 			m_minHoursToCollect = LogicJSONHelper.GetInt(jsonObject, "MinHoursToCollect", 0);
 			m_maxHoursToCollect = LogicJSONHelper.GetInt(jsonObject, "MaxHoursToCollect", 0);
 			m_priority = LogicJSONHelper.GetInt(jsonObject, "Priority", 0);
-			m_reengagement = LogicJSONHelper.GetBool(jsonObject, "reengagement");
+			b_reengagement = LogicJSONHelper.GetBool(jsonObject, "reengagement");
 
 			LogicJSONArray dailyRewardArray = jsonObject.GetJSONArray("dailyRewards");
 
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Calendar
 			jsonObject.Put("MinHoursToCollect", new LogicJSONNumber(m_minHoursToCollect));
 			jsonObject.Put("MaxHoursToCollect", new LogicJSONNumber(m_maxHoursToCollect));
 			jsonObject.Put("Priority", new LogicJSONNumber(m_priority));
-			jsonObject.Put("reengagement", new LogicJSONBoolean(m_reengagement));
+			jsonObject.Put("reengagement", new LogicJSONBoolean(b_reengagement));
 
 			LogicJSONArray dailyRewardArray = new LogicJSONArray(m_dailyRewards.Size());
 
@@ -116,7 +116,7 @@ namespace Supercell.Magic.Logic.Calendar
 		/// <summary>Only for players who come back after a long time.</summary>
 		public bool IsReengagement()
 		{
-			return m_reengagement;
+			return b_reengagement;
 		}
 	}
 }

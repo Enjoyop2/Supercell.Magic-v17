@@ -14,29 +14,29 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Puts a hero into a place of an army.</summary>
 	public sealed class LogicSelectHeroInArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutIndex;
+		private int i_loadoutIndex;
 		private LogicHeroData m_heroData;
-		private int m_heroSlotIndex;
-		private int m_loadoutType;
+		private int i_heroSlotIndex;
+		private int i_loadoutType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutIndex = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_heroSlotIndex = stream.ReadVInt();
-			m_loadoutType = stream.ReadVInt();
+			i_heroSlotIndex = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutIndex);
+			encoder.WriteVInt(i_loadoutIndex);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteVInt(m_heroSlotIndex);
-			encoder.WriteVInt(m_loadoutType);
+			encoder.WriteVInt(i_heroSlotIndex);
+			encoder.WriteVInt(i_loadoutType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -52,7 +52,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_heroSlotIndex < 0)
+			if (i_heroSlotIndex < 0)
 			{
 				return -3;
 			}
@@ -64,7 +64,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -4;
 			}
 
-			if (m_heroSlotIndex >= heroTavern.GetHeroTavernComponent().GetNumHeroSlots())
+			if (i_heroSlotIndex >= heroTavern.GetHeroTavernComponent().GetNumHeroSlots())
 			{
 				return -5;
 			}
@@ -86,19 +86,19 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -9;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
 			int currentIndex = loadout.GetItemIndex(LogicArmySlotType.HERO, m_heroData);
 
-			if (currentIndex == m_heroSlotIndex)
+			if (currentIndex == i_heroSlotIndex)
 			{
 				return 0;
 			}
 
-			loadout.TryInsertEmptyHeroSlots(m_heroSlotIndex);
+			loadout.TryInsertEmptyHeroSlots(i_heroSlotIndex);
 
 			if (currentIndex != -1)
 			{
-				loadout.SwapSlots(LogicArmySlotType.HERO, currentIndex, m_heroSlotIndex);
+				loadout.SwapSlots(LogicArmySlotType.HERO, currentIndex, i_heroSlotIndex);
 			}
 			else
 			{
@@ -110,19 +110,19 @@ namespace Supercell.Magic.Logic.Command.Home
 				// Another hero of the army can have the pet already.
 				for (int i = 0; i < loadout.GetSlotsCount(LogicArmySlotType.HERO); i++)
 				{
-					if (i != m_heroSlotIndex && loadout.GetHeroSlotAt(i).GetPetData() == pet)
+					if (i != i_heroSlotIndex && loadout.GetHeroSlotAt(i).GetPetData() == pet)
 					{
 						pet = null;
 					}
 				}
 
-				if (!loadout.GetHeroSlotAt(m_heroSlotIndex).TrySetHeroData(m_heroData, pet, items, homeOwnerAvatar.GetHeroMode(m_heroData)))
+				if (!loadout.GetHeroSlotAt(i_heroSlotIndex).TrySetHeroData(m_heroData, pet, items, homeOwnerAvatar.GetHeroMode(m_heroData)))
 				{
 					return -10;
 				}
 			}
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadoutToHeroes(false);
 			}

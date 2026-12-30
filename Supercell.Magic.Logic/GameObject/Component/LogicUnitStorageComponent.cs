@@ -9,15 +9,15 @@ namespace Supercell.Magic.Logic.GameObject.Component
 {
 	public class LogicUnitStorageComponent : LogicComponent
 	{
-		private int m_storageType;
-		private int m_maxCapacity;
+		private int i_storageType;
+		private int i_maxCapacity;
 
 		private LogicArrayList<LogicUnitSlot> m_slots;
 
 		public LogicUnitStorageComponent(LogicGameObject gameObject, int capacity) : base(gameObject)
 		{
 			m_slots = new LogicArrayList<LogicUnitSlot>();
-			m_maxCapacity = capacity;
+			i_maxCapacity = capacity;
 			SetStorageType(gameObject);
 		}
 
@@ -44,33 +44,33 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetStorageType()
 		{
-			return m_storageType;
+			return i_storageType;
 		}
 
 		public void SetStorageType(LogicGameObject gameObject)
 		{
-			m_storageType = 0;
+			i_storageType = 0;
 
 			if (gameObject.GetGameObjectType() == LogicGameObjectType.BUILDING)
 			{
 				LogicBuildingData buildingData = ((LogicBuilding)gameObject).GetBuildingData();
-				m_storageType = buildingData.IsForgesSpells() ? 1 : buildingData.GetProducesUnitsOfType() == 3 ? 3 : 0;
+				i_storageType = buildingData.IsForgesSpells() ? 1 : buildingData.GetProducesUnitsOfType() == 3 ? 3 : 0;
 			}
 		}
 
 		public int GetMaxCapacity()
 		{
-			return m_maxCapacity;
+			return i_maxCapacity;
 		}
 
 		public void SetMaxCapacity(int capacity)
 		{
-			m_maxCapacity = capacity;
+			i_maxCapacity = capacity;
 		}
 
 		public int GetUnusedCapacity()
 		{
-			return LogicMath.Max(m_maxCapacity - GetUsedCapacity(), 0);
+			return LogicMath.Max(i_maxCapacity - GetUsedCapacity(), 0);
 		}
 
 		public int GetUsedCapacity()
@@ -96,20 +96,20 @@ namespace Supercell.Magic.Logic.GameObject.Component
 				return true;
 			}
 
-			if (data.GetProductionQueueType() != m_storageType)
+			if (data.GetProductionQueueType() != i_storageType)
 			{
 				return false;
 			}
 
 			if (GetComponentType() != LogicComponentType.UNIT_STORAGE)
 			{
-				return m_maxCapacity >= data.GetHousingSpace() + GetUsedCapacity();
+				return i_maxCapacity >= data.GetHousingSpace() + GetUsedCapacity();
 			}
 
 			LogicComponentManager componentManager = m_parent.GetComponentManager();
 
-			return GetUsedCapacity() < m_maxCapacity &&
-				   componentManager.GetTotalMaxHousing(m_storageType) >= componentManager.GetTotalUsedHousing(m_storageType) + data.GetHousingSpace();
+			return GetUsedCapacity() < i_maxCapacity &&
+				   componentManager.GetTotalMaxHousing(i_storageType) >= componentManager.GetTotalUsedHousing(i_storageType) + data.GetHousingSpace();
 		}
 
 		public void AddUnit(LogicCombatItemData data)
@@ -219,7 +219,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetUnitTypeIndex(LogicCombatItemData data)
 		{
-			if (data.GetProductionQueueType() == m_storageType)
+			if (data.GetProductionQueueType() == i_storageType)
 			{
 				for (int i = 0; i < m_slots.Size(); i++)
 				{
@@ -235,7 +235,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public int GetUnitTypeIndex(LogicCombatItemData data, int upgLevel)
 		{
-			if (data.GetProductionQueueType() == m_storageType)
+			if (data.GetProductionQueueType() == i_storageType)
 			{
 				for (int i = 0; i < m_slots.Size(); i++)
 				{

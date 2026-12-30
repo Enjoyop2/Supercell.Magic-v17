@@ -16,11 +16,11 @@ namespace Supercell.Magic.Logic.GameObject
 	{
 		private LogicTimer m_clearTimer;
 
-		private int m_lootMultiplyVersion;
-		private int m_lootCount;
-		private int m_value312;
-		private int m_fadeTime;
-		private bool m_shoveled;
+		private int i_lootMultiplyVersion;
+		private int i_lootCount;
+		private int i_value312;
+		private int i_fadeTime;
+		private bool b_shoveled;
 
 		public LogicObstacle(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
@@ -58,18 +58,18 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>How many units died at this tombstone.</summary>
 		public int GetValue312()
 		{
-			return m_value312;
+			return i_value312;
 		}
 
 		public void SetValue312(int value)
 		{
-			m_value312 = value;
+			i_value312 = value;
 		}
 
 		public bool HasMaxTombstones()
 		{
 			// v17.360.13 LogicObstacle::hasMaxTombstones (0x100B1B524)
-			return !GetObstacleData().IsTombstone() || m_value312 >= (m_level.GetValue1296() != null ? 3 : 1);
+			return !GetObstacleData().IsTombstone() || i_value312 >= (m_level.GetValue1296() != null ? 3 : 1);
 		}
 
 		public LogicObstacleData GetObstacleData()
@@ -87,7 +87,7 @@ namespace Supercell.Magic.Logic.GameObject
 				m_clearTimer = null;
 			}
 
-			m_fadeTime = 0;
+			i_fadeTime = 0;
 		}
 
 		public override int PassableSubtilesAtEdge()
@@ -140,7 +140,7 @@ namespace Supercell.Magic.Logic.GameObject
 				LogicGamePlayUtil.ApplyBuilderApprenticeBoostToTimer(m_clearTimer, m_level, m_globalId, m_data.GetVillageType(), -1);
 			}
 
-			if (m_fadeTime < 1)
+			if (i_fadeTime < 1)
 			{
 				if (m_clearTimer != null)
 				{
@@ -152,13 +152,13 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				m_fadeTime = LogicMath.Min(m_fadeTime + 64, GetFadingOutTime());
+				i_fadeTime = LogicMath.Min(i_fadeTime + 64, GetFadingOutTime());
 			}
 		}
 
 		public override bool ShouldDestruct()
 		{
-			return m_fadeTime >= GetFadingOutTime();
+			return i_fadeTime >= GetFadingOutTime();
 		}
 
 		public override void Save(LogicJSONObject jsonObject, int villageType)
@@ -171,31 +171,31 @@ namespace Supercell.Magic.Logic.GameObject
 				jsonObject.Put("clear_ff", new LogicJSONNumber(m_clearTimer.GetFastForward()));
 			}
 
-			if (m_shoveled)
+			if (b_shoveled)
 			{
 				jsonObject.Put("sh", new LogicJSONBoolean(true));
 			}
 
-			if (m_lootMultiplyVersion != 1)
+			if (i_lootMultiplyVersion != 1)
 			{
-				jsonObject.Put("lmv", new LogicJSONNumber(m_lootMultiplyVersion));
+				jsonObject.Put("lmv", new LogicJSONNumber(i_lootMultiplyVersion));
 			}
 
-			if (m_lootCount >= 1)
+			if (i_lootCount >= 1)
 			{
-				jsonObject.Put("lc", new LogicJSONNumber(m_lootCount));
+				jsonObject.Put("lc", new LogicJSONNumber(i_lootCount));
 			}
 
-			if (m_value312 >= 1)
+			if (i_value312 >= 1)
 			{
-				jsonObject.Put("tc", new LogicJSONNumber(m_value312));
+				jsonObject.Put("tc", new LogicJSONNumber(i_value312));
 			}
 		}
 
 		public override void SaveToSnapshot(LogicJSONObject jsonObject, int layoutId, bool saveState = false)
 		{
 			// A shoveled obstacle belongs to the layouts, so its layout component saves the place.
-			if (!m_shoveled)
+			if (!b_shoveled)
 			{
 				jsonObject.Put("x", new LogicJSONNumber(GetTileX() & 63));
 				jsonObject.Put("y", new LogicJSONNumber(GetTileY() & 63));
@@ -208,12 +208,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 			base.SaveToSnapshot(jsonObject, layoutId, saveState);
 
-			if (m_value312 >= 1)
+			if (i_value312 >= 1)
 			{
-				jsonObject.Put("tc", new LogicJSONNumber(m_value312));
+				jsonObject.Put("tc", new LogicJSONNumber(i_value312));
 			}
 
-			if (m_shoveled)
+			if (b_shoveled)
 			{
 				jsonObject.Put("sh", new LogicJSONBoolean(true));
 			}
@@ -254,8 +254,8 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_lootCount = LogicJSONHelper.GetInt(jsonObject, "lc", 0);
-			m_value312 = LogicJSONHelper.GetInt(jsonObject, "tc", 0);
+			i_lootCount = LogicJSONHelper.GetInt(jsonObject, "lc", 0);
+			i_value312 = LogicJSONHelper.GetInt(jsonObject, "tc", 0);
 
 			LogicJSONNumber lootMultiplyVersionObject = jsonObject.GetJSONNumber("loot_multiply_ver");
 
@@ -265,12 +265,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (lootMultiplyVersionObject == null)
 				{
-					m_lootMultiplyVersion = 1;
+					i_lootMultiplyVersion = 1;
 					return;
 				}
 			}
 
-			m_lootMultiplyVersion = lootMultiplyVersionObject.GetIntValue();
+			i_lootMultiplyVersion = lootMultiplyVersionObject.GetIntValue();
 		}
 
 		public override void LoadFromSnapshot(LogicJSONObject jsonObject, bool loadState = false)
@@ -281,7 +281,7 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 
 			base.LoadFromSnapshot(jsonObject, loadState);
-			m_value312 = LogicJSONHelper.GetInt(jsonObject, "tc", 0);
+			i_value312 = LogicJSONHelper.GetInt(jsonObject, "tc", 0);
 		}
 
 		public override void LoadingFinished()
@@ -322,14 +322,14 @@ namespace Supercell.Magic.Logic.GameObject
 		/// <summary>Obstacles dug up with a shovel can be moved like decorations.</summary>
 		public bool IsShoveled()
 		{
-			return m_shoveled;
+			return b_shoveled;
 		}
 
 		public void SetShoveled()
 		{
-			if (!m_shoveled)
+			if (!b_shoveled)
 			{
-				m_shoveled = true;
+				b_shoveled = true;
 				AddComponent(new LogicLayoutComponent(this));
 			}
 		}
@@ -351,7 +351,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetFadeTime()
 		{
-			return m_fadeTime;
+			return i_fadeTime;
 		}
 
 		public int GetFadingOutTime()
@@ -361,12 +361,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public int GetLootMultiplyVersion()
 		{
-			return m_lootMultiplyVersion;
+			return i_lootMultiplyVersion;
 		}
 
 		public void SetLootMultiplyVersion(int version)
 		{
-			m_lootMultiplyVersion = version;
+			i_lootMultiplyVersion = version;
 		}
 
 		public int GetRemainingClearingTime()
@@ -391,12 +391,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public bool IsFadingOut()
 		{
-			return m_fadeTime > 0;
+			return i_fadeTime > 0;
 		}
 
 		public bool CanStartClearing()
 		{
-			return m_clearTimer == null && m_fadeTime == 0 && !IsCapitalObject();
+			return m_clearTimer == null && i_fadeTime == 0 && !IsCapitalObject();
 		}
 
 		public bool IsClearingOnGoing()
@@ -407,7 +407,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public void StartClearing()
 		{
 			// v17.360.13 LogicObstacle::startClearing (0x100B1A6FC)
-			if (m_clearTimer == null && m_fadeTime == 0 && !IsCapitalObject())
+			if (m_clearTimer == null && i_fadeTime == 0 && !IsCapitalObject())
 			{
 				if (GetObstacleData().GetClearTime() != 0)
 				{
@@ -448,7 +448,7 @@ namespace Supercell.Magic.Logic.GameObject
 					LogicObstacleData obstacleData = GetObstacleData();
 					LogicResourceData lootResourceData = obstacleData.GetLootResourceData();
 
-					int lootCount = obstacleData.GetLootCount() - m_lootCount;
+					int lootCount = obstacleData.GetLootCount() - i_lootCount;
 
 					if (!obstacleData.IsTombstone())
 					{
@@ -465,7 +465,7 @@ namespace Supercell.Magic.Logic.GameObject
 							{
 								int lootMultipler = 1;
 
-								if (m_lootMultiplyVersion >= 2)
+								if (i_lootMultiplyVersion >= 2)
 								{
 									lootMultipler = obstacleData.GetLootMultiplierVersion2();
 								}
@@ -508,7 +508,7 @@ namespace Supercell.Magic.Logic.GameObject
 						m_clearTimer = null;
 					}
 
-					m_fadeTime = 1;
+					i_fadeTime = 1;
 				}
 			}
 		}
@@ -540,7 +540,7 @@ namespace Supercell.Magic.Logic.GameObject
 			// v17.360.13 LogicObstacle::collectLoot (0x100B1B26C)
 			LogicObstacleData obstacleData = GetObstacleData();
 			int lootCount = obstacleData.GetLootCount();
-			int collectedCount = LogicMath.Clamp(lootCount - m_lootCount, 0, obstacleData.GetCollectLootOnSelect());
+			int collectedCount = LogicMath.Clamp(lootCount - i_lootCount, 0, obstacleData.GetCollectLootOnSelect());
 
 			if (collectedCount >= 1)
 			{
@@ -558,10 +558,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 				avatar.CommodityCountChangeHelper(0, lootResourceData, collectedCount);
 				m_listener?.ResourcesCollected(lootResourceData, collectedCount, false);
-				m_lootCount += collectedCount;
+				i_lootCount += collectedCount;
 			}
 
-			if (m_lootCount >= lootCount)
+			if (i_lootCount >= lootCount)
 			{
 				ClearingFinished(false);
 			}

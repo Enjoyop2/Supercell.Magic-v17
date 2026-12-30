@@ -12,9 +12,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		private readonly LogicArrayList<LogicDataSlot> m_availableCombatItemLevels;
 		private readonly int[] m_value48;
 
-		private int m_value16;
-		private int m_value20;
-		private int m_value24;
+		private int i_value16;
+		private int i_value20;
+		private int i_value24;
 
 		public AllianceCapitalInfo()
 		{
@@ -73,9 +73,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_districts.Add(entry);
 			}
 
-			m_value16 = 0;
-			m_value20 = 0;
-			m_value24 = 0;
+			i_value16 = 0;
+			i_value20 = 0;
+			i_value24 = 0;
 
 			LogicData firstDistrictData = LogicDataTables.GetTable(LogicDataType.CAPITAL_DISTRICT).GetItemAt(0);
 
@@ -85,11 +85,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 				if (district.GetValue8() == firstDistrictData)
 				{
-					m_value16 = district.GetValue16();
+					i_value16 = district.GetValue16();
 				}
 
-				m_value20 += district.GetValue24();
-				m_value24 += district.GetValue28();
+				i_value20 += district.GetValue24();
+				i_value24 += district.GetValue28();
 			}
 
 			RecalculateArmyInfo();
@@ -129,9 +129,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_districts.Add(districts[i].Clone());
 			}
 
-			m_value16 = 0;
-			m_value20 = 0;
-			m_value24 = 0;
+			i_value16 = 0;
+			i_value20 = 0;
+			i_value24 = 0;
 
 			LogicData firstDistrictData = LogicDataTables.GetTable(LogicDataType.CAPITAL_DISTRICT).GetItemAt(0);
 
@@ -141,11 +141,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 				if (district.GetValue8() == firstDistrictData)
 				{
-					m_value16 = district.GetValue16();
+					i_value16 = district.GetValue16();
 				}
 
-				m_value20 += district.GetValue24();
-				m_value24 += district.GetValue28();
+				i_value20 += district.GetValue24();
+				i_value24 += district.GetValue28();
 			}
 
 			RecalculateArmyInfo();
@@ -170,9 +170,9 @@ namespace Supercell.Magic.Logic.Message.Alliance
 				m_districts.Add(entry);
 			}
 
-			m_value16 = 0;
-			m_value20 = 0;
-			m_value24 = 0;
+			i_value16 = 0;
+			i_value20 = 0;
+			i_value24 = 0;
 
 			LogicData firstDistrictData = LogicDataTables.GetTable(LogicDataType.CAPITAL_DISTRICT).GetItemAt(0);
 
@@ -182,11 +182,11 @@ namespace Supercell.Magic.Logic.Message.Alliance
 
 				if (district.GetValue8() == firstDistrictData)
 				{
-					m_value16 = district.GetValue16();
+					i_value16 = district.GetValue16();
 				}
 
-				m_value20 += district.GetValue24();
-				m_value24 += district.GetValue28();
+				i_value20 += district.GetValue24();
+				i_value24 += district.GetValue28();
 			}
 
 			RecalculateArmyInfo();
@@ -254,13 +254,13 @@ namespace Supercell.Magic.Logic.Message.Alliance
 		/// <summary>The level of the Capital Hall.</summary>
 		public int GetValue16()
 		{
-			return m_value16;
+			return i_value16;
 		}
 
 		/// <summary>The sum of the upgrades of all districts.</summary>
 		public int GetValue20()
 		{
-			return m_value20;
+			return i_value20;
 		}
 
 		public int GetHousingSpaceForCombatItemType(int combatItemType)

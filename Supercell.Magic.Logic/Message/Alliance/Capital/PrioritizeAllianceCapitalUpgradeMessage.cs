@@ -9,8 +9,8 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 	{
 		public const int MESSAGE_TYPE = 15476;
 
-		private int m_value152;
-		private int m_value156;
+		private int i_value152;
+		private int i_value156;
 		private LogicCapitalDistrictData m_value144;
 
 		public PrioritizeAllianceCapitalUpgradeMessage() : base(0) { }
@@ -19,13 +19,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 
 		public override int GetServiceNodeType() => 11;
 
-		public int GetValue152() => m_value152;
+		public int GetValue152() => i_value152;
 
-		public void SetValue152(int value) => m_value152 = value;
+		public void SetValue152(int value) => i_value152 = value;
 
-		public int GetValue156() => m_value156;
+		public int GetValue156() => i_value156;
 
-		public void SetValue156(int value) => m_value156 = value;
+		public void SetValue156(int value) => i_value156 = value;
 
 		public LogicCapitalDistrictData GetValue144() => m_value144;
 
@@ -34,16 +34,16 @@ namespace Supercell.Magic.Logic.Message.Alliance.Capital
 		public override void Decode()
 		{
 			base.Decode();
-			m_value152 = m_stream.ReadVInt();
-			m_value156 = m_stream.ReadVInt();
+			i_value152 = m_stream.ReadVInt();
+			i_value156 = m_stream.ReadVInt();
 			m_value144 = (LogicCapitalDistrictData)ByteStreamHelper.ReadDataReference(m_stream, LogicDataType.CAPITAL_DISTRICT);
 		}
 
 		public override void Encode()
 		{
 			base.Encode();
-			m_stream.WriteVInt(m_value152);
-			m_stream.WriteVInt(m_value156);
+			m_stream.WriteVInt(i_value152);
+			m_stream.WriteVInt(i_value156);
 			ByteStreamHelper.WriteDataReference(m_stream, m_value144);
 		}
 	}

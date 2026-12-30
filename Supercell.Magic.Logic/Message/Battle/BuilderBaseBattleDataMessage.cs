@@ -11,22 +11,22 @@ namespace Supercell.Magic.Logic.Message.Battle
 		private LogicClientHome m_home;
 		private LogicClientAvatar m_defenderAvatar;
 		private LogicClientAvatar m_attackerAvatar;
-		private int m_value168;
-		private int m_value172;
-		private int m_value176;
-		private bool m_value180;
+		private int i_value168;
+		private int i_value172;
+		private int i_value176;
+		private bool b_value180;
 
 		// v17.360.13 BuilderBaseBattleDataMessage::decode (0x100D1DF8C)
 		public override void Decode()
 		{
-			m_value168 = m_stream.ReadVInt();
+			i_value168 = m_stream.ReadVInt();
 			m_attackerAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
 			m_attackerAvatar?.Decode(m_stream);
-			m_value172 = m_stream.ReadVInt();
-			m_value176 = m_stream.ReadVInt();
+			i_value172 = m_stream.ReadVInt();
+			i_value176 = m_stream.ReadVInt();
 			m_home = m_stream.ReadBoolean() ? new LogicClientHome() : null;
 			m_home?.Decode(m_stream);
-			m_value180 = m_stream.ReadBoolean();
+			b_value180 = m_stream.ReadBoolean();
 			m_defenderAvatar = m_stream.ReadBoolean() ? new LogicClientAvatar() : null;
 			m_defenderAvatar?.Decode(m_stream);
 		}
@@ -34,14 +34,14 @@ namespace Supercell.Magic.Logic.Message.Battle
 		// v17.360.13 BuilderBaseBattleDataMessage::encode (0x100D1DE7C)
 		public override void Encode()
 		{
-			m_stream.WriteVInt(m_value168);
+			m_stream.WriteVInt(i_value168);
 			m_stream.WriteBoolean(m_attackerAvatar != null);
 			m_attackerAvatar?.Encode(m_stream);
-			m_stream.WriteVInt(m_value172);
-			m_stream.WriteVInt(m_value176);
+			m_stream.WriteVInt(i_value172);
+			m_stream.WriteVInt(i_value176);
 			m_stream.WriteBoolean(m_home != null);
 			m_home?.Encode(m_stream);
-			m_stream.WriteBoolean(m_value180);
+			m_stream.WriteBoolean(b_value180);
 			m_stream.WriteBoolean(m_defenderAvatar != null);
 			m_defenderAvatar?.Encode(m_stream);
 		}

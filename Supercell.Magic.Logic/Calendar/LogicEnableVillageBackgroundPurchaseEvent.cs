@@ -10,7 +10,7 @@ namespace Supercell.Magic.Logic.Calendar
 		public const int EVENT_TYPE = 22;
 
 		private LogicVillageBackgroundData m_background;
-		private int m_price;
+		private int i_price;
 
 		public override void Load(LogicJSONObject jsonObject)
 		{
@@ -18,8 +18,8 @@ namespace Supercell.Magic.Logic.Calendar
 
 			m_background = LogicJSONHelper.GetDataFromObject(jsonObject, "background", LogicDataType.VILLAGE_BACKGROUND, null) as LogicVillageBackgroundData;
 			DoFieldAssert(m_background != null, "background", "Background must be set");
-			m_price = LogicJSONHelper.GetInt(jsonObject, "price");
-			DoFieldAssert(m_price > 0, "price", "Price must be greater than 0");
+			i_price = LogicJSONHelper.GetInt(jsonObject, "price");
+			DoFieldAssert(i_price > 0, "price", "Price must be greater than 0");
 
 			if (m_background != null)
 			{
@@ -31,7 +31,7 @@ namespace Supercell.Magic.Logic.Calendar
 		{
 			LogicJSONObject jsonObject = base.Save();
 			LogicJSONHelper.SetLogicData(jsonObject, "background", m_background);
-			jsonObject.Put("price", new LogicJSONNumber(m_price));
+			jsonObject.Put("price", new LogicJSONNumber(i_price));
 			return jsonObject;
 		}
 
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Calendar
 
 		public int GetPrice()
 		{
-			return m_price;
+			return i_price;
 		}
 	}
 }

@@ -7,8 +7,8 @@ namespace Supercell.Magic.Logic.Message.Scoring
 	{
 		public const int MESSAGE_TYPE = 24481;
 
-		private int m_villageType;
-		private int m_nextEndTimeSeconds;
+		private int i_villageType;
+		private int i_nextEndTimeSeconds;
 
 		private LogicArrayList<int> m_diamondPrizes;
 		private LogicArrayList<AllianceRankingEntry> m_allianceRankingList;
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				}
 			}
 
-			m_nextEndTimeSeconds = m_stream.ReadInt();
+			i_nextEndTimeSeconds = m_stream.ReadInt();
 			m_diamondPrizes = new LogicArrayList<int>();
 
 			for (int i = 0, size = m_stream.ReadInt(); i < size; i++)
@@ -49,7 +49,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_diamondPrizes.Add(m_stream.ReadInt());
 			}
 
-			m_villageType = m_stream.ReadInt();
+			i_villageType = m_stream.ReadInt();
 		}
 
 		public override void Encode()
@@ -70,7 +70,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteInt(-1);
 			}
 
-			m_stream.WriteInt(m_nextEndTimeSeconds);
+			m_stream.WriteInt(i_nextEndTimeSeconds);
 			m_stream.WriteInt(m_diamondPrizes.Size());
 
 			for (int i = 0; i < m_diamondPrizes.Size(); i++)
@@ -78,7 +78,7 @@ namespace Supercell.Magic.Logic.Message.Scoring
 				m_stream.WriteInt(m_diamondPrizes[i]);
 			}
 
-			m_stream.WriteInt(m_villageType);
+			m_stream.WriteInt(i_villageType);
 		}
 
 		public override short GetMessageType()
@@ -101,12 +101,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetVillageType()
 		{
-			return m_villageType;
+			return i_villageType;
 		}
 
 		public void SetVillageType(int value)
 		{
-			m_villageType = value;
+			i_villageType = value;
 		}
 
 		public LogicArrayList<AllianceRankingEntry> RemoveAllianceRankingList()
@@ -135,12 +135,12 @@ namespace Supercell.Magic.Logic.Message.Scoring
 
 		public int GetNextEndTimeSeconds()
 		{
-			return m_nextEndTimeSeconds;
+			return i_nextEndTimeSeconds;
 		}
 
 		public void SetNextEndTimeSeconds(int value)
 		{
-			m_nextEndTimeSeconds = value;
+			i_nextEndTimeSeconds = value;
 		}
 	}
 }

@@ -7,20 +7,20 @@ namespace Supercell.Magic.Logic.Command.Battle
 	/// <summary>Stores how long the player looked at the base before the attack.</summary>
 	public sealed class LogicTacticalViewTimeRecordCommand : LogicCommand
 	{
-		private int m_tacticalViewTime;
+		private int i_tacticalViewTime;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_tacticalViewTime = stream.ReadVInt();
+			i_tacticalViewTime = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_tacticalViewTime);
+			encoder.WriteVInt(i_tacticalViewTime);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -43,7 +43,7 @@ namespace Supercell.Magic.Logic.Command.Battle
 				return -2;
 			}
 
-			battleLog.SetTacticalViewTime(m_tacticalViewTime);
+			battleLog.SetTacticalViewTime(i_tacticalViewTime);
 			level.GetGameListener()?.TacticalViewEnded();
 			return 0;
 		}

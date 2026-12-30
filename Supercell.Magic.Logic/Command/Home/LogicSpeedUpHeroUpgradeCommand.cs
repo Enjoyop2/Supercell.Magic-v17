@@ -9,10 +9,10 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public sealed class LogicSpeedUpHeroUpgradeCommand : LogicCommand
 	{
-		private int m_villageType;
-		private int m_costType;
+		private int i_villageType;
+		private int i_costType;
 		private LogicHeroData m_heroData;
-		private int m_gameObjectId;
+		private int i_gameObjectId;
 
 		public LogicSpeedUpHeroUpgradeCommand()
 		{
@@ -22,19 +22,19 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_villageType = stream.ReadVInt();
-			m_costType = stream.ReadVInt();
+			i_villageType = stream.ReadVInt();
+			i_costType = stream.ReadVInt();
 			m_heroData = (LogicHeroData)ByteStreamHelper.ReadDataReference(stream, LogicDataType.HERO);
-			m_gameObjectId = stream.ReadVInt();
+			i_gameObjectId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteVInt(m_villageType);
-			encoder.WriteVInt(m_costType);
+			encoder.WriteVInt(i_villageType);
+			encoder.WriteVInt(i_costType);
 			ByteStreamHelper.WriteDataReference(encoder, m_heroData);
-			encoder.WriteVInt(m_gameObjectId);
+			encoder.WriteVInt(i_gameObjectId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -58,11 +58,11 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -4;
 				}
 
-				return heroTavern.GetHeroTavernComponent().SpeedUpHeroUpgrade(m_heroData, m_costType) ? 0 : -7;
+				return heroTavern.GetHeroTavernComponent().SpeedUpHeroUpgrade(m_heroData, i_costType) ? 0 : -7;
 			}
 
-			LogicGameObjectManager gameObjectManager = (uint)m_villageType <= 1 ? level.GetGameObjectManagerAt(m_villageType) : level.GetGameObjectManager();
-			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(m_gameObjectId);
+			LogicGameObjectManager gameObjectManager = (uint)i_villageType <= 1 ? level.GetGameObjectManagerAt(i_villageType) : level.GetGameObjectManager();
+			LogicGameObject gameObject = gameObjectManager.GetGameObjectByID(i_gameObjectId);
 
 			if (gameObject == null || gameObject.GetGameObjectType() != LogicGameObjectType.BUILDING)
 			{
@@ -76,7 +76,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			return heroBaseComponent.SpeedUpUpgrade(m_costType) ? 0 : -3;
+			return heroBaseComponent.SpeedUpUpgrade(i_costType) ? 0 : -3;
 		}
 	}
 }

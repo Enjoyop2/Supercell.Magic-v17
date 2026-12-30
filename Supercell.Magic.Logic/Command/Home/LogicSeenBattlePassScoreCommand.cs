@@ -6,18 +6,18 @@ namespace Supercell.Magic.Logic.Command.Home
 {
 	public class LogicSeenBattlePassScoreCommand : LogicCommand
 	{
-		private int m_score;
+		private int i_score;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
-			m_score = stream.ReadInt();
+			i_score = stream.ReadInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteInt(m_score);
+			encoder.WriteInt(i_score);
 		}
 
 		public override int Execute(LogicLevel level)
@@ -29,12 +29,12 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_score < battlePassManager.GetLastSeenScore() || m_score > battlePassManager.GetScore())
+			if (i_score < battlePassManager.GetLastSeenScore() || i_score > battlePassManager.GetScore())
 			{
 				return -2;
 			}
 
-			battlePassManager.SetLastSeenScore(m_score);
+			battlePassManager.SetLastSeenScore(i_score);
 			return 0;
 		}
 

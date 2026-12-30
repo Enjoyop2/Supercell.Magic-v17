@@ -9,26 +9,26 @@ namespace Supercell.Magic.Logic.Command.Server
 	/// <summary>The trophies that a defense in the Legend League brought or cost.</summary>
 	public sealed class LogicChangeDefenderScoreCommand : LogicServerCommand
 	{
-		private int m_scoreChange;
-		private bool m_defenseWon;
-		private bool m_value29;
+		private int i_scoreChange;
+		private bool b_defenseWon;
+		private bool b_value29;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_scoreChange = stream.ReadInt();
-			m_defenseWon = stream.ReadBoolean();
-			m_value29 = stream.ReadBoolean();
+			i_scoreChange = stream.ReadInt();
+			b_defenseWon = stream.ReadBoolean();
+			b_value29 = stream.ReadBoolean();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteInt(m_scoreChange);
-			encoder.WriteBoolean(m_defenseWon);
-			encoder.WriteBoolean(m_value29);
+			encoder.WriteInt(i_scoreChange);
+			encoder.WriteBoolean(b_defenseWon);
+			encoder.WriteBoolean(b_value29);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -57,7 +57,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			}
 
 			LogicLeagueData prevLeagueData = playerAvatar.GetLeagueTypeData();
-			int score = playerAvatar.GetScore() + m_scoreChange;
+			int score = playerAvatar.GetScore() + i_scoreChange;
 
 			playerAvatar.SetScore(score);
 
@@ -65,7 +65,7 @@ namespace Supercell.Magic.Logic.Command.Server
 			{
 				if (playerAvatar.GetLeagueType() != 0)
 				{
-					if (m_defenseWon)
+					if (b_defenseWon)
 					{
 						playerAvatar.SetDefenseWinCount(playerAvatar.GetDefenseWinCount() + 1);
 					}
@@ -78,12 +78,12 @@ namespace Supercell.Magic.Logic.Command.Server
 				LogicGamePlayUtil.UpdateLeagueRank(playerAvatar, score, true);
 			}
 
-			if (m_defenseWon)
+			if (b_defenseWon)
 			{
 				level.GetActionsTracker().LegendLeagueDefenseWon();
 			}
 
-			playerAvatar.GetChangeListener().ScoreChanged(playerAvatar.GetAllianceId(), m_scoreChange, m_defenseWon ? 1 : -1, false,
+			playerAvatar.GetChangeListener().ScoreChanged(playerAvatar.GetAllianceId(), i_scoreChange, b_defenseWon ? 1 : -1, false,
 														  playerAvatar.GetLeagueTypeData(), prevLeagueData, 0);
 			return 0;
 		}

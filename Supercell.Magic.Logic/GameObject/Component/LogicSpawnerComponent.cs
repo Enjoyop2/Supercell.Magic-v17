@@ -19,9 +19,9 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		private readonly int m_spawnCount;
 		private readonly int m_maxSpawned;
 		private readonly int m_maxLifetimeSpawns;
-		private int m_lifeTimeSpawns;
+		private int i_lifeTimeSpawns;
 
-		private bool m_initialSpawnDone;
+		private bool b_initialSpawnDone;
 
 		public LogicSpawnerComponent(LogicGameObject gameObject, LogicGameObjectData spawnData, int radius, int intervalSeconds, int spawnCount, int maxSpawned,
 								   int maxLifetimeSpawns) : base(gameObject)
@@ -62,10 +62,10 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		public override void Tick()
 		{
-			if (!m_initialSpawnDone)
+			if (!b_initialSpawnDone)
 			{
 				Spawn();
-				m_initialSpawnDone = true;
+				b_initialSpawnDone = true;
 			}
 		}
 
@@ -77,7 +77,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (initialSpawnDoneBoolean != null)
 			{
-				m_initialSpawnDone = initialSpawnDoneBoolean.IsTrue();
+				b_initialSpawnDone = initialSpawnDoneBoolean.IsTrue();
 			}
 
 			if (m_timer != null)
@@ -92,7 +92,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 			if (lifetimeSpawnsNumber != null)
 			{
-				m_lifeTimeSpawns = lifetimeSpawnsNumber.GetIntValue();
+				i_lifeTimeSpawns = lifetimeSpawnsNumber.GetIntValue();
 			}
 
 			LogicJSONArray spawnedArray = jsonObject.GetJSONArray("spawned");
@@ -119,8 +119,8 @@ namespace Supercell.Magic.Logic.GameObject.Component
 		{
 			LogicTimer.SetLogicTimer(jsonObject, m_timer, m_parent.GetLevel(), "spawn_timer");
 
-			jsonObject.Put("initial_spawn_done", new LogicJSONBoolean(m_initialSpawnDone));
-			jsonObject.Put("lifetime_spawns", new LogicJSONNumber(m_lifeTimeSpawns));
+			jsonObject.Put("initial_spawn_done", new LogicJSONBoolean(b_initialSpawnDone));
+			jsonObject.Put("lifetime_spawns", new LogicJSONNumber(i_lifeTimeSpawns));
 
 			LogicJSONArray jsonArray = new LogicJSONArray();
 
@@ -146,7 +146,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 				}
 
-				if (m_lifeTimeSpawns < m_maxLifetimeSpawns && m_spawned.Size() < m_maxSpawned)
+				if (i_lifeTimeSpawns < m_maxLifetimeSpawns && m_spawned.Size() < m_maxSpawned)
 				{
 					if (m_timer == null)
 					{
@@ -182,7 +182,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 
 		private void Spawn()
 		{
-			int free = LogicMath.Min(LogicMath.Min(m_spawnCount, m_maxSpawned - m_spawned.Size()), m_maxLifetimeSpawns - m_lifeTimeSpawns);
+			int free = LogicMath.Min(LogicMath.Min(m_spawnCount, m_maxSpawned - m_spawned.Size()), m_maxLifetimeSpawns - i_lifeTimeSpawns);
 
 			if (free > 0)
 			{
@@ -241,7 +241,7 @@ namespace Supercell.Magic.Logic.GameObject.Component
 					}
 				}
 
-				for (int i = free; i > 0 && spawnPoints.Size() > 0; i--, ++m_lifeTimeSpawns)
+				for (int i = free; i > 0 && spawnPoints.Size() > 0; i--, ++i_lifeTimeSpawns)
 				{
 					int idx = m_randomizer.Rand(spawnPoints.Size());
 

@@ -10,16 +10,16 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Gives a village another scenery.</summary>
 	public sealed class LogicChangeVillageBackgroundCommand : LogicCommand
 	{
-		private int m_homeType;
-		private int m_stage;
+		private int i_homeType;
+		private int i_stage;
 		private LogicVillageBackgroundData m_backgroundData;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_homeType = stream.ReadVInt();
-			m_stage = stream.ReadVInt();
+			i_homeType = stream.ReadVInt();
+			i_stage = stream.ReadVInt();
 			m_backgroundData = ByteStreamHelper.ReadDataReference(stream, LogicDataType.VILLAGE_BACKGROUND) as LogicVillageBackgroundData;
 		}
 
@@ -27,8 +27,8 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_homeType);
-			encoder.WriteVInt(m_stage);
+			encoder.WriteVInt(i_homeType);
+			encoder.WriteVInt(i_stage);
 			ByteStreamHelper.WriteDataReference(encoder, m_backgroundData);
 		}
 
@@ -40,32 +40,32 @@ namespace Supercell.Magic.Logic.Command.Home
 		public override int Execute(LogicLevel level)
 		{
 			// v17.360.13 LogicChangeVillageBackgroundCommand::execute (0x10084BFE4)
-			bool isBuilderBase = m_homeType == LogicVillageBackgroundData.HOME_TYPE_BUILDER_BASE;
+			bool isBuilderBase = i_homeType == LogicVillageBackgroundData.HOME_TYPE_BUILDER_BASE;
 
 			if (m_backgroundData == null)
 			{
 				return -1;
 			}
 
-			if (m_homeType < LogicVillageBackgroundData.HOME_TYPE_HOME || m_homeType > LogicVillageBackgroundData.HOME_TYPE_CAPITAL ||
-				m_homeType == LogicVillageBackgroundData.HOME_TYPE_NPC)
+			if (i_homeType < LogicVillageBackgroundData.HOME_TYPE_HOME || i_homeType > LogicVillageBackgroundData.HOME_TYPE_CAPITAL ||
+				i_homeType == LogicVillageBackgroundData.HOME_TYPE_NPC)
 			{
 				return -2;
 			}
 
-			if (m_stage != 0 && (!isBuilderBase || !level.IsStageUnlocked(1, m_stage)))
+			if (i_stage != 0 && (!isBuilderBase || !level.IsStageUnlocked(1, i_stage)))
 			{
 				return -8;
 			}
 
 			if (level.GetValue1296() != null)
 			{
-				if (m_homeType != LogicVillageBackgroundData.HOME_TYPE_CAPITAL)
+				if (i_homeType != LogicVillageBackgroundData.HOME_TYPE_CAPITAL)
 				{
 					return -6;
 				}
 			}
-			else if (m_homeType > LogicVillageBackgroundData.HOME_TYPE_BUILDER_BASE)
+			else if (i_homeType > LogicVillageBackgroundData.HOME_TYPE_BUILDER_BASE)
 			{
 				return -7;
 			}
@@ -75,7 +75,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -3;
 			}
 
-			LogicVillageBackgroundData currentBackground = level.GetCurrentVillageBackground(m_homeType, m_stage);
+			LogicVillageBackgroundData currentBackground = level.GetCurrentVillageBackground(i_homeType, i_stage);
 
 			if (currentBackground == m_backgroundData)
 			{
@@ -93,7 +93,7 @@ namespace Supercell.Magic.Logic.Command.Home
 					return -13;
 				}
 
-				if (calendarEvent.GetHomeType() != m_homeType)
+				if (calendarEvent.GetHomeType() != i_homeType)
 				{
 					return -10;
 				}
@@ -105,7 +105,7 @@ namespace Supercell.Magic.Logic.Command.Home
 			}
 			else
 			{
-				if (m_backgroundData.GetHomeType() != m_homeType)
+				if (m_backgroundData.GetHomeType() != i_homeType)
 				{
 					return -5;
 				}
@@ -119,14 +119,14 @@ namespace Supercell.Magic.Logic.Command.Home
 			// Two stages never show the same scenery: they swap.
 			for (int i = 0; i <= level.GetMaxUnlockedStage(isBuilderBase ? 1 : 0); i++)
 			{
-				if (i != m_stage && level.GetCurrentVillageBackground(m_homeType, i) == m_backgroundData)
+				if (i != i_stage && level.GetCurrentVillageBackground(i_homeType, i) == m_backgroundData)
 				{
-					level.SetCurrentVillageBackground(currentBackground, m_homeType, i);
+					level.SetCurrentVillageBackground(currentBackground, i_homeType, i);
 					break;
 				}
 			}
 
-			level.SetCurrentVillageBackground(m_backgroundData, m_homeType, m_stage);
+			level.SetCurrentVillageBackground(m_backgroundData, i_homeType, i_stage);
 			return 0;
 		}
 

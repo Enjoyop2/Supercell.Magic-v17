@@ -4,12 +4,12 @@ namespace Supercell.Magic.Logic.Data
 {
 	public class LogicShieldData : LogicData
 	{
-		private int m_diamondsCost;
-		private int m_cooldownSecs;
-		private int m_scoreLimit;
+		private int i_diamondsCost;
+		private int i_cooldownSecs;
+		private int i_scoreLimit;
 
-		private int m_timeHours;
-		private int m_guardTimeHours;
+		private int i_timeHours;
+		private int i_guardTimeHours;
 
 		public LogicShieldData(CSVRow row, LogicDataTable table) : base(row, table)
 		{
@@ -20,36 +20,36 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences();
 
-			m_diamondsCost = GetIntegerValue("Diamonds", 0);
-			m_cooldownSecs = GetIntegerValue("CooldownS", 0);
-			m_scoreLimit = GetIntegerValue("LockedAboveScore", 0);
-			m_timeHours = GetIntegerValue("TimeH", 0);
-			m_guardTimeHours = GetIntegerValue("GuardTimeH", 0);
+			i_diamondsCost = GetIntegerValue("Diamonds", 0);
+			i_cooldownSecs = GetIntegerValue("CooldownS", 0);
+			i_scoreLimit = GetIntegerValue("LockedAboveScore", 0);
+			i_timeHours = GetIntegerValue("TimeH", 0);
+			i_guardTimeHours = GetIntegerValue("GuardTimeH", 0);
 		}
 
 		public int GetDiamondsCost()
 		{
-			return m_diamondsCost;
+			return i_diamondsCost;
 		}
 
 		public int GetCooldownSecs()
 		{
-			return m_cooldownSecs;
+			return i_cooldownSecs;
 		}
 
 		public int GetScoreLimit()
 		{
-			return m_scoreLimit;
+			return i_scoreLimit;
 		}
 
 		public int GetTimeHours()
 		{
-			return m_timeHours;
+			return i_timeHours;
 		}
 
 		public int GetGuardTimeHours()
 		{
-			return m_guardTimeHours;
+			return i_guardTimeHours;
 		}
 	}
 }

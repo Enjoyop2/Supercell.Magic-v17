@@ -7,23 +7,23 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Remembers the last Supercell ID reward campaign.</summary>
 	public sealed class LogicSetScidCampaignIdCommand : LogicCommand
 	{
-		private int m_campaignId;
-		private int m_type;
+		private int i_campaignId;
+		private int i_type;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_campaignId = stream.ReadVInt();
-			m_type = stream.ReadVInt();
+			i_campaignId = stream.ReadVInt();
+			i_type = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_campaignId);
-			encoder.WriteVInt(m_type);
+			encoder.WriteVInt(i_campaignId);
+			encoder.WriteVInt(i_type);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -41,7 +41,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			playerAvatar.SetSCIDRewardsLastCampaignId(m_type, m_campaignId);
+			playerAvatar.SetSCIDRewardsLastCampaignId(i_type, i_campaignId);
 			return 0;
 		}
 	}

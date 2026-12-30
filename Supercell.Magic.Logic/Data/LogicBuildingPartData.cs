@@ -6,9 +6,9 @@ namespace Supercell.Magic.Logic.Data
 	/// <summary>v17.360.13 LogicBuildingPartData (building_parts): one part of a customized house.</summary>
 	public class LogicBuildingPartData : LogicData
 	{
-		private int m_capitalRepLevelUnlock;
+		private int i_capitalRepLevelUnlock;
 		private int m_slotIndex = -1;
-		private string m_layoutSlot;
+		private string s_layoutSlot;
 		private LogicBuildingPartLayoutData m_layout;
 
 		public LogicBuildingPartData(CSVRow row, LogicDataTable table) : base(row, table)
@@ -21,8 +21,8 @@ namespace Supercell.Magic.Logic.Data
 			base.CreateReferences();
 
 			m_layout = LogicDataTables.GetBuildingPartLayoutByName(GetValue("Layout", 0), this);
-			m_layoutSlot = GetValue("LayoutSlot", 0);
-			m_capitalRepLevelUnlock = GetIntegerValue("CapitalRepLevelUnlock", 0) - 1;
+			s_layoutSlot = GetValue("LayoutSlot", 0);
+			i_capitalRepLevelUnlock = GetIntegerValue("CapitalRepLevelUnlock", 0) - 1;
 		}
 
 		/// <summary>v17.360.13 LogicBuildingPartData::createReferences2 (0x1009D9EA4).</summary>
@@ -30,11 +30,11 @@ namespace Supercell.Magic.Logic.Data
 		{
 			base.CreateReferences2();
 
-			m_slotIndex = m_layout.GetIndexForSlot(m_layoutSlot);
+			m_slotIndex = m_layout.GetIndexForSlot(s_layoutSlot);
 
 			if (m_slotIndex < 0)
 			{
-				Debugger.Warning("Invalid slot index for slot " + m_layoutSlot);
+				Debugger.Warning("Invalid slot index for slot " + s_layoutSlot);
 			}
 		}
 
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Data
 		/// <summary>The capital reputation level that unlocks this part, or -1 when the player gets it another way.</summary>
 		public int GetCapitalRepLevelUnlock()
 		{
-			return m_capitalRepLevelUnlock;
+			return i_capitalRepLevelUnlock;
 		}
 
 		public LogicBuildingPartLayoutData GetLayout()

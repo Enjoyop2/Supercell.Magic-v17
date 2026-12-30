@@ -10,18 +10,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 		private LogicLong m_value104;
 		private LogicLong m_value128;
 		private LogicData m_value152;
-		private int m_value140;
-		private string m_value112;
-		private int m_value160;
+		private int i_value140;
+		private string s_value112;
+		private int i_value160;
 		private LogicLong m_value96;
-		private int m_value136;
-		private int m_value144;
-		private int m_value148;
+		private int i_value136;
+		private int i_value144;
+		private int i_value148;
 
 		public DistrictFriendlyChallengeDoneStreamEntry()
 		{
-			m_value112 = string.Empty;
-			m_value136 = -1;
+			s_value112 = string.Empty;
+			i_value136 = -1;
 		}
 
 		public override void Decode(ByteStream stream)
@@ -39,18 +39,18 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 
 			m_value152 = ByteStreamHelper.ReadDataReference(stream, LogicDataType.CAPITAL_DISTRICT);
-			m_value140 = stream.ReadVInt();
-			m_value112 = stream.ReadStringReference(900000);
-			m_value160 = stream.ReadVInt();
+			i_value140 = stream.ReadVInt();
+			s_value112 = stream.ReadStringReference(900000);
+			i_value160 = stream.ReadVInt();
 
 			if (stream.ReadBoolean())
 			{
 				m_value96 = stream.ReadLong();
 			}
 
-			m_value136 = stream.ReadVInt();
-			m_value144 = stream.ReadVInt();
-			m_value148 = stream.ReadVInt();
+			i_value136 = stream.ReadVInt();
+			i_value144 = stream.ReadVInt();
+			i_value148 = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
@@ -78,9 +78,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			}
 
 			ByteStreamHelper.WriteDataReference(encoder, m_value152);
-			encoder.WriteVInt(m_value140);
-			encoder.WriteStringReference(m_value112);
-			encoder.WriteVInt(m_value160);
+			encoder.WriteVInt(i_value140);
+			encoder.WriteStringReference(s_value112);
+			encoder.WriteVInt(i_value160);
 
 			if (m_value96 != null)
 			{
@@ -92,9 +92,9 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteVInt(m_value136);
-			encoder.WriteVInt(m_value144);
-			encoder.WriteVInt(m_value148);
+			encoder.WriteVInt(i_value136);
+			encoder.WriteVInt(i_value144);
+			encoder.WriteVInt(i_value148);
 		}
 
 		public override void Destruct()
@@ -104,13 +104,13 @@ namespace Supercell.Magic.Logic.Message.Alliance.Stream
 			m_value104 = null;
 			m_value128 = null;
 			m_value152 = null;
-			m_value140 = 0;
-			m_value112 = string.Empty;
-			m_value160 = 0;
+			i_value140 = 0;
+			s_value112 = string.Empty;
+			i_value160 = 0;
 			m_value96 = null;
-			m_value136 = -1;
-			m_value144 = 0;
-			m_value148 = 0;
+			i_value136 = -1;
+			i_value144 = 0;
+			i_value148 = 0;
 		}
 
 		public override StreamEntryType GetStreamEntryType()

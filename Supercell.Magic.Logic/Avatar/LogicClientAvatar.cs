@@ -25,78 +25,78 @@ namespace Supercell.Magic.Logic.Avatar
 		private LogicLong m_challengeId;
 		private LogicLong m_newWarLootDate;
 
-		private int m_allianceUnitTroopVisitCapacity;
-		private int m_allianceUnitSpellVisitCapacity;
-		private int m_allianceUnitSiegeMachineVisitCapacity;
-		private int m_allianceBadgeInfo;
-		private int m_leagueType;
-		private int m_redPackageState;
+		private int i_allianceUnitTroopVisitCapacity;
+		private int i_allianceUnitSpellVisitCapacity;
+		private int i_allianceUnitSiegeMachineVisitCapacity;
+		private int i_allianceBadgeInfo;
+		private int i_leagueType;
+		private int i_redPackageState;
 
-		private bool m_nameSetByUser;
-		private bool m_allianceChatFilterEnabled;
+		private bool b_nameSetByUser;
+		private bool b_allianceChatFilterEnabled;
 
 		private LogicAvatarAllianceRole m_allianceRole;
-		private int m_allianceExpLevel;
-		private int m_prestigeScore;
-		private int m_duelPrestigeScore;
-		private int m_expLevel;
-		private int m_expPoints;
-		private int m_diamonds;
-		private int m_freeDiamonds;
-		private int m_cumulativePurchasedDiamonds;
-		private int m_score;
-		private int m_duelScore;
-		private int m_personalWarPreference;
-		private int m_attackRating;
-		private int m_attackKFactor;
-		private int m_attackWinCount;
-		private int m_attackLoseCount;
-		private int m_defenseWinCount;
-		private int m_defenseLoseCount;
-		private int m_bestHvAttackStars;
-		private int m_bestHvAttackDestructionPercentage;
-		private int m_nameChangeState;
-		private int m_currentAttackCountSinceShield;
-		private int m_currentDefenseCountSinceShield;
-		private int m_duelWinCount;
-		private int m_duelLoseCount;
-		private int m_duelDrawCount;
-		private int m_challengeState;
-		private int m_matchmakingType;
+		private int i_allianceExpLevel;
+		private int i_prestigeScore;
+		private int i_duelPrestigeScore;
+		private int i_expLevel;
+		private int i_expPoints;
+		private int i_diamonds;
+		private int i_freeDiamonds;
+		private int i_cumulativePurchasedDiamonds;
+		private int i_score;
+		private int i_duelScore;
+		private int i_personalWarPreference;
+		private int i_attackRating;
+		private int i_attackKFactor;
+		private int i_attackWinCount;
+		private int i_attackLoseCount;
+		private int i_defenseWinCount;
+		private int i_defenseLoseCount;
+		private int i_bestHvAttackStars;
+		private int i_bestHvAttackDestructionPercentage;
+		private int i_nameChangeState;
+		private int i_currentAttackCountSinceShield;
+		private int i_currentDefenseCountSinceShield;
+		private int i_duelWinCount;
+		private int i_duelLoseCount;
+		private int i_duelDrawCount;
+		private int i_challengeState;
+		private int i_matchmakingType;
 
-		private string m_facebookId;
-		private string m_allianceName;
-		private string m_name;
+		private string s_facebookId;
+		private string s_allianceName;
+		private string s_name;
 
-		private int m_builderBaseAttackCount;
-		private int m_builderBaseDefenseCount;
-		private int m_newWarLootGold;
-		private int m_newWarLootElixir;
-		private int m_newWarLootDarkElixir;
-		private int m_newWarLootCommonOre;
-		private int m_newWarLootRareOre;
-		private int m_newWarLootEpicOre;
-		private int m_newArrangedWarType;
-		private int m_estimatedBirthDate;
-		private int m_availableInRecruitRecommenderEndTime;
-		private int m_openIdType;
-		private int m_totalSpend;
-		private int m_totalSpendScid;
-		private int m_appStore;
-		private int m_capitalReputation;
-		private int m_capitalReputationLevel;
-		private int m_capitalResources;
-		private int m_lockedEventId;
-		private bool m_restricted;
-		private bool m_availableForRecruitment;
-		private bool m_leased;
-		private bool m_isEventBonusUnitsAdded;
-		private bool m_showOnlyRelevantTroopRequests;
-		private bool m_randomSkinsModeEnabled;
-		private bool m_showLastRaidSeasonResultsScreen;
-		private string m_createCountry;
-		private string m_pricingCountry;
-		private string m_openId;
+		private int i_builderBaseAttackCount;
+		private int i_builderBaseDefenseCount;
+		private int i_newWarLootGold;
+		private int i_newWarLootElixir;
+		private int i_newWarLootDarkElixir;
+		private int i_newWarLootCommonOre;
+		private int i_newWarLootRareOre;
+		private int i_newWarLootEpicOre;
+		private int i_newArrangedWarType;
+		private int i_estimatedBirthDate;
+		private int i_availableInRecruitRecommenderEndTime;
+		private int i_openIdType;
+		private int i_totalSpend;
+		private int i_totalSpendScid;
+		private int i_appStore;
+		private int i_capitalReputation;
+		private int i_capitalReputationLevel;
+		private int i_capitalResources;
+		private int i_lockedEventId;
+		private bool b_restricted;
+		private bool b_availableForRecruitment;
+		private bool b_leased;
+		private bool b_isEventBonusUnitsAdded;
+		private bool b_showOnlyRelevantTroopRequests;
+		private bool b_randomSkinsModeEnabled;
+		private bool b_showLastRaidSeasonResultsScreen;
+		private string s_createCountry;
+		private string s_pricingCountry;
+		private string s_openId;
 		private LogicLong m_accountId;
 		private LogicLong m_lockedAllianceId;
 		private long m_bestHvAttackTimestamp;
@@ -115,17 +115,17 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public LogicClientAvatar()
 		{
-			m_expLevel = 1;
-			m_lockedEventId = -1;
-			m_capitalReputationLevel = 1;
-			m_availableForRecruitment = true;
-			m_showOnlyRelevantTroopRequests = true;
-			m_pricingCountry = string.Empty;
-			m_allianceBadgeInfo = -1;
-			m_nameChangeState = -1;
-			m_attackRating = 1200;
-			m_attackKFactor = 60;
-			m_personalWarPreference = 1;
+			i_expLevel = 1;
+			i_lockedEventId = -1;
+			i_capitalReputationLevel = 1;
+			b_availableForRecruitment = true;
+			b_showOnlyRelevantTroopRequests = true;
+			s_pricingCountry = string.Empty;
+			i_allianceBadgeInfo = -1;
+			i_nameChangeState = -1;
+			i_attackRating = 1200;
+			i_attackKFactor = 60;
+			i_personalWarPreference = 1;
 
 			InitBase();
 		}
@@ -138,16 +138,16 @@ namespace Supercell.Magic.Logic.Avatar
 			m_currentHomeId = null;
 			m_leagueInstanceId = null;
 			m_allianceId = null;
-			m_allianceName = null;
-			m_facebookId = null;
-			m_name = null;
+			s_allianceName = null;
+			s_facebookId = null;
+			s_name = null;
 		}
 
 		public override void InitBase()
 		{
 			base.InitBase();
 
-			m_name = string.Empty;
+			s_name = string.Empty;
 
 			m_avatarId = new LogicLong();
 			m_currentHomeId = new LogicLong();
@@ -168,15 +168,15 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			checksumHelper.StartObject("LogicClientAvatar");
 			base.GetChecksum(checksumHelper);
-			checksumHelper.WriteValue("m_expPoints", m_expPoints);
-			checksumHelper.WriteValue("m_expLevel", m_expLevel);
-			if (!m_leased)
+			checksumHelper.WriteValue("m_expPoints", i_expPoints);
+			checksumHelper.WriteValue("m_expLevel", i_expLevel);
+			if (!b_leased)
 			{
-				checksumHelper.WriteValue("m_diamonds", m_diamonds);
-				checksumHelper.WriteValue("m_freeDiamonds", m_freeDiamonds);
+				checksumHelper.WriteValue("m_diamonds", i_diamonds);
+				checksumHelper.WriteValue("m_freeDiamonds", i_freeDiamonds);
 			}
-			checksumHelper.WriteValue("m_score", m_score);
-			checksumHelper.WriteValue("m_duelScore", m_duelScore);
+			checksumHelper.WriteValue("m_score", i_score);
+			checksumHelper.WriteValue("m_duelScore", i_duelScore);
 
 			if (IsInAlliance())
 			{
@@ -191,8 +191,8 @@ namespace Supercell.Magic.Logic.Avatar
 			LogicClientAvatar defaultAvatar = new LogicClientAvatar();
 			LogicGlobals globalsInstance = LogicDataTables.GetGlobals();
 
-			defaultAvatar.m_diamonds = globalsInstance.GetStartingDiamonds();
-			defaultAvatar.m_freeDiamonds = globalsInstance.GetStartingDiamonds();
+			defaultAvatar.i_diamonds = globalsInstance.GetStartingDiamonds();
+			defaultAvatar.i_freeDiamonds = globalsInstance.GetStartingDiamonds();
 
 			defaultAvatar.SetResourceCount(LogicDataTables.GetGoldData(), globalsInstance.GetStartingGold());
 			defaultAvatar.SetResourceCount(LogicDataTables.GetGold2Data(), globalsInstance.GetStartingGold2());
@@ -219,12 +219,12 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public override string GetAllianceName()
 		{
-			return m_allianceName;
+			return s_allianceName;
 		}
 
 		public void SetAllianceName(string value)
 		{
-			m_allianceName = value;
+			s_allianceName = value;
 		}
 
 		public override LogicAvatarAllianceRole GetAllianceRole()
@@ -239,32 +239,32 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public override int GetAllianceBadgeInfo()
 		{
-			return m_allianceBadgeInfo;
+			return i_allianceBadgeInfo;
 		}
 
 		public void SetAllianceBadgeInfo(int value)
 		{
-			m_allianceBadgeInfo = value;
+			i_allianceBadgeInfo = value;
 		}
 
 		public int GetAllianceExpLevel()
 		{
-			return m_allianceExpLevel;
+			return i_allianceExpLevel;
 		}
 
 		public void SetAllianceExpLevel(int value)
 		{
-			m_allianceExpLevel = value;
+			i_allianceExpLevel = value;
 		}
 
 		public int GetPersonalWarPreference()
 		{
-			return m_personalWarPreference;
+			return i_personalWarPreference;
 		}
 
 		public void SetPersonalWarPreference(int preference)
 		{
-			m_personalWarPreference = preference;
+			i_personalWarPreference = preference;
 		}
 
 		public override bool IsInAlliance()
@@ -274,22 +274,22 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public override int GetExpLevel()
 		{
-			return m_expLevel;
+			return i_expLevel;
 		}
 
 		public void SetExpLevel(int expLevel)
 		{
-			m_expLevel = expLevel;
+			i_expLevel = expLevel;
 		}
 
 		public int GetExpPoints()
 		{
-			return m_expPoints;
+			return i_expPoints;
 		}
 
 		public void SetExpPoints(int expPoints)
 		{
-			m_expPoints = expPoints;
+			i_expPoints = expPoints;
 		}
 
 		public LogicLong GetId()
@@ -314,67 +314,67 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public bool GetNameSetByUser()
 		{
-			return m_nameSetByUser;
+			return b_nameSetByUser;
 		}
 
 		public void SetNameSetByUser(bool set)
 		{
-			m_nameSetByUser = set;
+			b_nameSetByUser = set;
 		}
 
 		public int GetNameChangeState()
 		{
-			return m_nameChangeState;
+			return i_nameChangeState;
 		}
 
 		public void SetNameChangeState(int state)
 		{
-			m_nameChangeState = state;
+			i_nameChangeState = state;
 		}
 
 		public override string GetName()
 		{
-			return m_name;
+			return s_name;
 		}
 
 		public void SetName(string name)
 		{
-			m_name = name;
+			s_name = name;
 		}
 
 		public bool IsRandomSkinsModeEnabled()
 		{
-			return m_randomSkinsModeEnabled;
+			return b_randomSkinsModeEnabled;
 		}
 
 		public void SetRandomSkinsModeEnabled(bool enabled)
 		{
-			m_randomSkinsModeEnabled = enabled;
+			b_randomSkinsModeEnabled = enabled;
 		}
 
 		public string GetFacebookId()
 		{
-			return m_facebookId;
+			return s_facebookId;
 		}
 
 		public void SetFacebookId(string facebookId)
 		{
-			m_facebookId = facebookId;
+			s_facebookId = facebookId;
 		}
 
 		public bool GetAllianceChatFilterEnabled()
 		{
-			return m_allianceChatFilterEnabled;
+			return b_allianceChatFilterEnabled;
 		}
 
 		public void SetAllianceChatFilterEnabled(bool enabled)
 		{
-			m_allianceChatFilterEnabled = enabled;
+			b_allianceChatFilterEnabled = enabled;
 		}
 
 		public bool HasEnoughDiamonds(int count, bool callListener, LogicLevel level)
 		{
-			bool enough = m_diamonds >= count;
+			bool enough = i_diamonds >= count;
 
 			if (!enough && callListener)
 			{
@@ -447,122 +447,122 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetDiamonds()
 		{
-			return m_diamonds;
+			return i_diamonds;
 		}
 
 		public void SetDiamonds(int count)
 		{
-			m_diamonds = count;
+			i_diamonds = count;
 		}
 
 		public void UseDiamonds(int count)
 		{
-			m_diamonds -= count;
+			i_diamonds -= count;
 
-			if (m_freeDiamonds > m_diamonds)
+			if (i_freeDiamonds > i_diamonds)
 			{
-				m_freeDiamonds = m_diamonds;
+				i_freeDiamonds = i_diamonds;
 			}
 		}
 
 		public int GetFreeDiamonds()
 		{
-			return m_freeDiamonds;
+			return i_freeDiamonds;
 		}
 
 		public void SetFreeDiamonds(int count)
 		{
-			m_freeDiamonds = count;
+			i_freeDiamonds = count;
 		}
 
 		public void AddCumulativePurchasedDiamonds(int count)
 		{
-			m_cumulativePurchasedDiamonds += count;
+			i_cumulativePurchasedDiamonds += count;
 		}
 
 		public int GetCumulativePurchasedDiamonds()
 		{
-			return m_cumulativePurchasedDiamonds;
+			return i_cumulativePurchasedDiamonds;
 		}
 
 		public int GetLeagueType()
 		{
-			return LogicMath.Clamp(m_leagueType, 0, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
+			return LogicMath.Clamp(i_leagueType, 0, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
 		}
 
 		public void SetLeagueType(int value)
 		{
-			m_leagueType = value;
+			i_leagueType = value;
 		}
 
 		public int GetAttackWinCount()
 		{
-			return m_attackWinCount;
+			return i_attackWinCount;
 		}
 
 		public void SetAttackWinCount(int value)
 		{
-			m_attackWinCount = value;
+			i_attackWinCount = value;
 		}
 
 		public int GetAttackLoseCount()
 		{
-			return m_attackLoseCount;
+			return i_attackLoseCount;
 		}
 
 		public void SetAttackLoseCount(int value)
 		{
-			m_attackLoseCount = value;
+			i_attackLoseCount = value;
 		}
 
 		public int GetDefenseWinCount()
 		{
-			return m_defenseWinCount;
+			return i_defenseWinCount;
 		}
 
 		public void SetDefenseWinCount(int value)
 		{
-			m_defenseWinCount = value;
+			i_defenseWinCount = value;
 		}
 
 		public int GetDefenseLoseCount()
 		{
-			return m_defenseLoseCount;
+			return i_defenseLoseCount;
 		}
 
 		public void SetDefenseLoseCount(int value)
 		{
-			m_defenseLoseCount = value;
+			i_defenseLoseCount = value;
 		}
 
 		public int GetDuelWinCount()
 		{
-			return m_duelWinCount;
+			return i_duelWinCount;
 		}
 
 		public void SetDuelWinCount(int value)
 		{
-			m_duelWinCount = value;
+			i_duelWinCount = value;
 		}
 
 		public int GetDuelLoseCount()
 		{
-			return m_duelLoseCount;
+			return i_duelLoseCount;
 		}
 
 		public void SetDuelLoseCount(int value)
 		{
-			m_duelLoseCount = value;
+			i_duelLoseCount = value;
 		}
 
 		public int GetDuelDrawCount()
 		{
-			return m_duelDrawCount;
+			return i_duelDrawCount;
 		}
 
 		public void SetDuelDrawCount(int value)
 		{
-			m_duelDrawCount = value;
+			i_duelDrawCount = value;
 		}
 
 		public LogicLong GetLeagueInstanceId()
@@ -577,72 +577,72 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetCurrentAttackCountSinceShield()
 		{
-			return m_currentAttackCountSinceShield;
+			return i_currentAttackCountSinceShield;
 		}
 
 		public void SetCurrentAttackCountSinceShield(int value)
 		{
-			m_currentAttackCountSinceShield = value;
+			i_currentAttackCountSinceShield = value;
 		}
 
 		public int GetCurrentDefenseCountSinceShield()
 		{
-			return m_currentDefenseCountSinceShield;
+			return i_currentDefenseCountSinceShield;
 		}
 
 		public void SetCurrentDefenseCountSinceShield(int value)
 		{
-			m_currentDefenseCountSinceShield = value;
+			i_currentDefenseCountSinceShield = value;
 		}
 
 		public int GetScore()
 		{
-			return m_score;
+			return i_score;
 		}
 
 		public int GetBuilderBaseTrophies()
 		{
-			return m_duelScore;
+			return i_duelScore;
 		}
 
 		public void SetBuilderBaseTrophies(int score)
 		{
-			m_duelScore = score;
+			i_duelScore = score;
 		}
 
 		public void SetScore(int value)
 		{
-			m_score = value;
+			i_score = value;
 		}
 
 		public int GetPrestigeScore()
 		{
-			return m_prestigeScore;
+			return i_prestigeScore;
 		}
 
 		public void SetPrestigeScore(int value)
 		{
-			m_prestigeScore = value;
+			i_prestigeScore = value;
 		}
 
 		public int GetDuelPrestigeScore()
 		{
-			return m_duelPrestigeScore;
+			return i_duelPrestigeScore;
 		}
 
 		public void SetDuelPrestigeScore(int value)
 		{
-			m_duelPrestigeScore = value;
+			i_duelPrestigeScore = value;
 		}
 
 		public int GetChallengeState()
 		{
-			return m_challengeState;
+			return i_challengeState;
 		}
 
 		public void SetChallengeState(int value)
 		{
-			m_challengeState = value;
+			i_challengeState = value;
 		}
 
 		public LogicLong GetChallengeId()
@@ -659,12 +659,12 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			if (data.IsPremiumCurrency())
 			{
-				return m_diamonds;
+				return i_diamonds;
 			}
 
 			if (data == LogicDataTables.GetCapitalResourceData())
 			{
-				return m_capitalResources;
+				return i_capitalResources;
 			}
 
 			return base.GetResourceCount(data);
@@ -673,37 +673,37 @@ namespace Supercell.Magic.Logic.Avatar
 		public override LogicLeagueData GetLeagueTypeData()
 		{
 			LogicDataTable table = LogicDataTables.GetTable(LogicDataType.LEAGUE);
-			Debugger.DoAssert(m_leagueType > -1 && table.GetItemCount() > m_leagueType, "Player league ranking out of bounds");
-			return (LogicLeagueData)table.GetItemAt(m_leagueType);
+			Debugger.DoAssert(i_leagueType > -1 && table.GetItemCount() > i_leagueType, "Player league ranking out of bounds");
+			return (LogicLeagueData)table.GetItemAt(i_leagueType);
 		}
 
 		public override void XpGainHelper(int count)
 		{
 			if (count > 0)
 			{
-				int maxExpPoints = LogicDataTables.GetExperienceLevel(m_expLevel).GetMaxExpPoints();
+				int maxExpPoints = LogicDataTables.GetExperienceLevel(i_expLevel).GetMaxExpPoints();
 
-				if (m_expLevel < LogicExperienceLevelData.GetLevelCap())
+				if (i_expLevel < LogicExperienceLevelData.GetLevelCap())
 				{
-					int gainExpPoints = m_expPoints + count;
+					int gainExpPoints = i_expPoints + count;
 
 					if (gainExpPoints >= maxExpPoints)
 					{
-						if (m_expLevel + 1 == LogicExperienceLevelData.GetLevelCap())
+						if (i_expLevel + 1 == LogicExperienceLevelData.GetLevelCap())
 						{
 							gainExpPoints = maxExpPoints;
 						}
 
 						gainExpPoints -= maxExpPoints;
 
-						m_expLevel += 1;
+						i_expLevel += 1;
 						m_listener.ExpLevelGained(gainExpPoints);
 
 						if (m_level != null)
 						{
 							if (m_level.GetPlayerAvatar() == this)
 							{
-								m_level.GetGameListener().LevelUp(m_expLevel);
+								m_level.GetGameListener().LevelUp(i_expLevel);
 							}
 
 							if (m_level.GetHomeOwnerAvatar() == this)
@@ -717,7 +717,7 @@ namespace Supercell.Magic.Logic.Avatar
 						m_listener.ExpPointsGained(gainExpPoints);
 					}
 
-					m_expPoints = gainExpPoints;
+					i_expPoints = gainExpPoints;
 				}
 			}
 		}
@@ -808,13 +808,13 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			if (warInstanceId != null && !LogicLong.Equals(m_newWarLootDate, warInstanceId))
 			{
-				m_newWarLootGold += gold;
-				m_newWarLootElixir += elixir;
-				m_newWarLootDarkElixir += darkElixir;
-				m_newWarLootCommonOre += commonOre;
-				m_newWarLootRareOre += rareOre;
-				m_newWarLootEpicOre += epicOre;
-				m_newArrangedWarType += arrangedWar;
+				i_newWarLootGold += gold;
+				i_newWarLootElixir += elixir;
+				i_newWarLootDarkElixir += darkElixir;
+				i_newWarLootCommonOre += commonOre;
+				i_newWarLootRareOre += rareOre;
+				i_newWarLootEpicOre += epicOre;
+				i_newArrangedWarType += arrangedWar;
 
 				m_newWarLootDate = warInstanceId;
 
@@ -826,8 +826,8 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public override bool DeliverWarLoot(LogicLevel level)
 		{
-			if (m_newWarLootGold + m_newWarLootElixir + m_newWarLootDarkElixir + m_newWarLootCommonOre + m_newWarLootRareOre + m_newWarLootEpicOre +
-				m_newArrangedWarType == 0)
+			if (i_newWarLootGold + i_newWarLootElixir + i_newWarLootDarkElixir + i_newWarLootCommonOre + i_newWarLootRareOre + i_newWarLootEpicOre +
+				i_newArrangedWarType == 0)
 			{
 				return false;
 			}
@@ -837,7 +837,7 @@ namespace Supercell.Magic.Logic.Avatar
 				LogicDataTables.GetWarGoldData(), LogicDataTables.GetWarElixirData(), LogicDataTables.GetWarDarkElixirData(),
 				LogicDataTables.GetCommonOreData(), LogicDataTables.GetRareOreData(), LogicDataTables.GetEpicOreData()
 			};
-			int[] counts = { m_newWarLootGold, m_newWarLootElixir, m_newWarLootDarkElixir, m_newWarLootCommonOre, m_newWarLootRareOre, m_newWarLootEpicOre };
+			int[] counts = { i_newWarLootGold, i_newWarLootElixir, i_newWarLootDarkElixir, i_newWarLootCommonOre, i_newWarLootRareOre, i_newWarLootEpicOre };
 			int[] caps = new int[resources.Length];
 
 			for (int i = 0; i < resources.Length; i++)
@@ -855,15 +855,15 @@ namespace Supercell.Magic.Logic.Avatar
 				}
 			}
 
-			bool arrangedWar = m_newArrangedWarType >= 1;
+			bool arrangedWar = i_newArrangedWarType >= 1;
 
-			m_newWarLootGold = 0;
-			m_newWarLootElixir = 0;
-			m_newWarLootDarkElixir = 0;
-			m_newWarLootCommonOre = 0;
-			m_newWarLootRareOre = 0;
-			m_newWarLootEpicOre = 0;
-			m_newArrangedWarType = 0;
+			i_newWarLootGold = 0;
+			i_newWarLootElixir = 0;
+			i_newWarLootDarkElixir = 0;
+			i_newWarLootCommonOre = 0;
+			i_newWarLootRareOre = 0;
+			i_newWarLootEpicOre = 0;
+			i_newArrangedWarType = 0;
 
 			if (!GetHasBeenInArrangedWar() && arrangedWar)
 			{
@@ -1125,9 +1125,9 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			int percent = 100 - GetVariableByName("PassPerkClanCastleRequestCooldown");
 
-			if (IsInAlliance() && m_allianceExpLevel > 0)
+			if (IsInAlliance() && i_allianceExpLevel > 0)
 			{
-				LogicAllianceLevelData allianceLevelData = LogicDataTables.GetAllianceLevel(m_allianceExpLevel);
+				LogicAllianceLevelData allianceLevelData = LogicDataTables.GetAllianceLevel(i_allianceExpLevel);
 
 				if (allianceLevelData != null)
 				{
@@ -1205,12 +1205,12 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetAllianceUnitTroopVisitCapacity()
 		{
-			return m_allianceUnitTroopVisitCapacity;
+			return i_allianceUnitTroopVisitCapacity;
 		}
 
 		public int GetAllianceUnitSpellVisitCapacity()
 		{
-			return m_allianceUnitSpellVisitCapacity;
+			return i_allianceUnitSpellVisitCapacity;
 		}
 
 		public int GetAllianceUnitDeploymentMethod()
@@ -1327,13 +1327,13 @@ namespace Supercell.Magic.Logic.Avatar
 		public void SetShowOnlyRelevantTroopRequests(bool enabled)
 		{
 			SetVariableByName("ShowOnlyRelevantTroopRequests", enabled ? 1 : 0);
-			m_showOnlyRelevantTroopRequests = enabled;
+			b_showOnlyRelevantTroopRequests = enabled;
 		}
 
 		public void SetShowLastRaidSeasonResultsScreen(bool enabled)
 		{
 			SetVariableByName("ShowLastRaidSeasonResultsScreen", enabled ? 1 : 0);
-			m_showLastRaidSeasonResultsScreen = enabled;
+			b_showLastRaidSeasonResultsScreen = enabled;
 		}
 
 		public void SetPlayerTags(LogicArrayList<LogicData> playerTags)
@@ -1347,18 +1347,18 @@ namespace Supercell.Magic.Logic.Avatar
 		public void ResetBestHvAttack()
 		{
 			m_bestHvAttackTimestamp = 0;
-			m_bestHvAttackStars = 0;
-			m_bestHvAttackDestructionPercentage = 0;
+			i_bestHvAttackStars = 0;
+			i_bestHvAttackDestructionPercentage = 0;
 		}
 
 		public void ResetEventBonusUnits()
 		{
-			m_isEventBonusUnitsAdded = false;
+			b_isEventBonusUnitsAdded = false;
 		}
 
 		public bool HasBoughtRedPackageThisYear()
 		{
-			return (m_redPackageState & 0x10) != 0;
+			return (i_redPackageState & 0x10) != 0;
 		}
 
 		public bool IsAllianceLeader()
@@ -1375,7 +1375,7 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			LogicGlobals globals = LogicDataTables.GetGlobals();
 
-			return IsInAlliance() && m_allianceExpLevel >= globals.GetAllianceLevelCapitalUnlocks() &&
+			return IsInAlliance() && i_allianceExpLevel >= globals.GetAllianceLevelCapitalUnlocks() &&
 				   m_townHallLevel >= globals.GetMinTownHallLevelForCapital();
 		}
 
@@ -1391,22 +1391,22 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetMaxTroopDonationCount()
 		{
-			return IsInAlliance() && m_allianceExpLevel >= 1
-				? LogicDataTables.GetAllianceLevel(m_allianceExpLevel).GetTroopDonationLimit()
+			return IsInAlliance() && i_allianceExpLevel >= 1
+				? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetTroopDonationLimit()
 				: LogicDataTables.GetGlobals().GetMaxTroopDonationCount();
 		}
 
 		public int GetMaxSpellDonationCount()
 		{
-			return IsInAlliance() && m_allianceExpLevel >= 1
-				? LogicDataTables.GetAllianceLevel(m_allianceExpLevel).GetSpellDonationLimit()
+			return IsInAlliance() && i_allianceExpLevel >= 1
+				? LogicDataTables.GetAllianceLevel(i_allianceExpLevel).GetSpellDonationLimit()
 				: LogicDataTables.GetGlobals().GetMaxSpellDonationCount();
 		}
 
 		/// <summary>The stars that fill the builder base star bonus in the player's league.</summary>
 		public int GetBuilderBaseStarBonusLimit()
 		{
-			return LogicGamePlayUtil.GetLeagueVillage2(m_duelScore).GetStarBonusNumStars();
+			return LogicGamePlayUtil.GetLeagueVillage2(i_duelScore).GetStarBonusNumStars();
 		}
 
 		public override bool GetHasUnlockedStarBonus()
@@ -1423,7 +1423,7 @@ namespace Supercell.Magic.Logic.Avatar
 			{
 				LogicRegionData data = (LogicRegionData)table.GetItemAt(i);
 
-				if (data.GetCountryCode(true) == m_pricingCountry)
+				if (data.GetCountryCode(true) == s_pricingCountry)
 				{
 					return data.GetStoreGroup();
 				}
@@ -1678,7 +1678,7 @@ namespace Supercell.Magic.Logic.Avatar
 				return 2;
 			}
 
-			int leagueType = LogicMath.Min(m_leagueType, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
+			int leagueType = LogicMath.Min(i_leagueType, LogicDataTables.GetTable(LogicDataType.LEAGUE).GetItemCount() - 1);
 			int seenLeagueType = level.GetLastLeagueRank();
 
 			if (leagueType == 0 && level.IsLastLeagueShuffle())
@@ -1697,25 +1697,25 @@ namespace Supercell.Magic.Logic.Avatar
 		/// <summary>Adds free gems, which also count as gems. Reason 12 pays for medals and 16 for raid medals over the limit.</summary>
 		public void AddFreeDiamonds(int count, int reason)
 		{
-			m_diamonds += count;
-			m_freeDiamonds += count;
+			i_diamonds += count;
+			i_freeDiamonds += count;
 			m_listener.FreeDiamondsAdded(count, reason);
 		}
 
 		public void AddPaidDiamonds(int count)
 		{
-			m_diamonds += count;
+			i_diamonds += count;
 		}
 
 		public void AddCapitalResource(int count)
 		{
-			m_capitalResources += count;
+			i_capitalResources += count;
 			m_listener.Slot1112(count);
 		}
 
 		public void UseCapitalResource(int count)
 		{
-			m_capitalResources -= count;
+			i_capitalResources -= count;
 			m_listener.Slot1112(-count);
 		}
 
@@ -1750,25 +1750,25 @@ namespace Supercell.Magic.Logic.Avatar
 			int maxLevel = LogicCapitalReputationData.GetMaxReputationLevel();
 			int reward = 0;
 
-			m_capitalReputation += count;
+			i_capitalReputation += count;
 
 			while (true)
 			{
-				LogicCapitalReputationData data = LogicDataTables.GetCapitalReputationLevel(m_capitalReputationLevel);
+				LogicCapitalReputationData data = LogicDataTables.GetCapitalReputationLevel(i_capitalReputationLevel);
 
-				if (m_capitalReputation < data.GetReputation())
+				if (i_capitalReputation < data.GetReputation())
 				{
 					break;
 				}
 
-				if (m_capitalReputationLevel == maxLevel)
+				if (i_capitalReputationLevel == maxLevel)
 				{
-					m_capitalReputation = data.GetReputation();
+					i_capitalReputation = data.GetReputation();
 					break;
 				}
 
 				reward += LogicMath.Max(data.GetRewardCurrency(), 0);
-				m_capitalReputationLevel += 1;
+				i_capitalReputationLevel += 1;
 			}
 
 			if (reward != 0)
@@ -1872,272 +1872,272 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetMatchmakingType()
 		{
-			return m_matchmakingType;
+			return i_matchmakingType;
 		}
 
 		public void SetMatchmakingType(int value)
 		{
-			m_matchmakingType = value;
+			i_matchmakingType = value;
 		}
 
 		public int GetBuilderBaseAttackCount()
 		{
-			return m_builderBaseAttackCount;
+			return i_builderBaseAttackCount;
 		}
 
 		public void SetBuilderBaseAttackCount(int value)
 		{
-			m_builderBaseAttackCount = value;
+			i_builderBaseAttackCount = value;
 		}
 
 		public int GetBuilderBaseDefenseCount()
 		{
-			return m_builderBaseDefenseCount;
+			return i_builderBaseDefenseCount;
 		}
 
 		public void SetBuilderBaseDefenseCount(int value)
 		{
-			m_builderBaseDefenseCount = value;
+			i_builderBaseDefenseCount = value;
 		}
 
 		public int GetNewWarLootGold()
 		{
-			return m_newWarLootGold;
+			return i_newWarLootGold;
 		}
 
 		public void SetNewWarLootGold(int value)
 		{
-			m_newWarLootGold = value;
+			i_newWarLootGold = value;
 		}
 
 		public int GetNewWarLootElixir()
 		{
-			return m_newWarLootElixir;
+			return i_newWarLootElixir;
 		}
 
 		public void SetNewWarLootElixir(int value)
 		{
-			m_newWarLootElixir = value;
+			i_newWarLootElixir = value;
 		}
 
 		public int GetNewWarLootDarkElixir()
 		{
-			return m_newWarLootDarkElixir;
+			return i_newWarLootDarkElixir;
 		}
 
 		public void SetNewWarLootDarkElixir(int value)
 		{
-			m_newWarLootDarkElixir = value;
+			i_newWarLootDarkElixir = value;
 		}
 
 		public int GetNewWarLootCommonOre()
 		{
-			return m_newWarLootCommonOre;
+			return i_newWarLootCommonOre;
 		}
 
 		public void SetNewWarLootCommonOre(int value)
 		{
-			m_newWarLootCommonOre = value;
+			i_newWarLootCommonOre = value;
 		}
 
 		public int GetNewWarLootRareOre()
 		{
-			return m_newWarLootRareOre;
+			return i_newWarLootRareOre;
 		}
 
 		public void SetNewWarLootRareOre(int value)
 		{
-			m_newWarLootRareOre = value;
+			i_newWarLootRareOre = value;
 		}
 
 		public int GetNewWarLootEpicOre()
 		{
-			return m_newWarLootEpicOre;
+			return i_newWarLootEpicOre;
 		}
 
 		public void SetNewWarLootEpicOre(int value)
 		{
-			m_newWarLootEpicOre = value;
+			i_newWarLootEpicOre = value;
 		}
 
 		public int GetNewArrangedWarType()
 		{
-			return m_newArrangedWarType;
+			return i_newArrangedWarType;
 		}
 
 		public void SetNewArrangedWarType(int value)
 		{
-			m_newArrangedWarType = value;
+			i_newArrangedWarType = value;
 		}
 
 		public int GetEstimatedBirthDate()
 		{
-			return m_estimatedBirthDate;
+			return i_estimatedBirthDate;
 		}
 
 		public void SetEstimatedBirthDate(int value)
 		{
-			m_estimatedBirthDate = value;
+			i_estimatedBirthDate = value;
 		}
 
 		public int GetAvailableInRecruitRecommenderEndTime()
 		{
-			return m_availableInRecruitRecommenderEndTime;
+			return i_availableInRecruitRecommenderEndTime;
 		}
 
 		public void SetAvailableInRecruitRecommenderEndTime(int value)
 		{
-			m_availableInRecruitRecommenderEndTime = value;
+			i_availableInRecruitRecommenderEndTime = value;
 		}
 
 		public int GetOpenIdType()
 		{
-			return m_openIdType;
+			return i_openIdType;
 		}
 
 		public void SetOpenIdType(int value)
 		{
-			m_openIdType = value;
+			i_openIdType = value;
 		}
 
 		public int GetTotalSpend()
 		{
-			return m_totalSpend;
+			return i_totalSpend;
 		}
 
 		public void SetTotalSpend(int value)
 		{
-			m_totalSpend = value;
+			i_totalSpend = value;
 		}
 
 		public int GetTotalSpendScid()
 		{
-			return m_totalSpendScid;
+			return i_totalSpendScid;
 		}
 
 		public void SetTotalSpendScid(int value)
 		{
-			m_totalSpendScid = value;
+			i_totalSpendScid = value;
 		}
 
 		public int GetAppStore()
 		{
-			return m_appStore;
+			return i_appStore;
 		}
 
 		public void SetAppStore(int value)
 		{
-			m_appStore = value;
+			i_appStore = value;
 		}
 
 		public int GetCapitalReputation()
 		{
-			return m_capitalReputation;
+			return i_capitalReputation;
 		}
 
 		public void SetCapitalReputation(int value)
 		{
-			m_capitalReputation = value;
+			i_capitalReputation = value;
 		}
 
 		public override int GetCapitalReputationLevel()
 		{
-			return m_capitalReputationLevel;
+			return i_capitalReputationLevel;
 		}
 
 		public void SetCapitalReputationLevel(int value)
 		{
-			m_capitalReputationLevel = value;
+			i_capitalReputationLevel = value;
 		}
 
 		public int GetCapitalResources()
 		{
-			return m_capitalResources;
+			return i_capitalResources;
 		}
 
 		public void SetCapitalResources(int value)
 		{
-			m_capitalResources = value;
+			i_capitalResources = value;
 		}
 
 		public int GetLockedEventId()
 		{
-			return m_lockedEventId;
+			return i_lockedEventId;
 		}
 
 		public void SetLockedEventId(int value)
 		{
-			m_lockedEventId = value;
+			i_lockedEventId = value;
 		}
 
 		public bool GetRestricted()
 		{
-			return m_restricted;
+			return b_restricted;
 		}
 
 		public void SetRestricted(bool value)
 		{
-			m_restricted = value;
+			b_restricted = value;
 		}
 
 		public bool GetAvailableForRecruitment()
 		{
-			return m_availableForRecruitment;
+			return b_availableForRecruitment;
 		}
 
 		public void SetAvailableForRecruitment(bool value)
 		{
-			m_availableForRecruitment = value;
+			b_availableForRecruitment = value;
 		}
 
 		public bool GetLeased()
 		{
-			return m_leased;
+			return b_leased;
 		}
 
 		public void SetLeased(bool value)
 		{
-			m_leased = value;
+			b_leased = value;
 		}
 
 		public bool GetIsEventBonusUnitsAdded()
 		{
-			return m_isEventBonusUnitsAdded;
+			return b_isEventBonusUnitsAdded;
 		}
 
 		public void SetIsEventBonusUnitsAdded(bool value)
 		{
-			m_isEventBonusUnitsAdded = value;
+			b_isEventBonusUnitsAdded = value;
 		}
 
 		public string GetCreateCountry()
 		{
-			return m_createCountry;
+			return s_createCountry;
 		}
 
 		public void SetCreateCountry(string value)
 		{
-			m_createCountry = value;
+			s_createCountry = value;
 		}
 
 		public string GetPricingCountry()
 		{
-			return m_pricingCountry;
+			return s_pricingCountry;
 		}
 
 		public void SetPricingCountry(string value)
 		{
-			m_pricingCountry = value;
+			s_pricingCountry = value;
 		}
 
 		public string GetOpenId()
 		{
-			return m_openId;
+			return s_openId;
 		}
 
 		public void SetOpenId(string value)
 		{
-			m_openId = value;
+			s_openId = value;
 		}
 
 		public LogicLong GetAccountId()
@@ -2162,12 +2162,12 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetBestHvAttackDestructionPercentage()
 		{
-			return m_bestHvAttackDestructionPercentage;
+			return i_bestHvAttackDestructionPercentage;
 		}
 
 		public void SetBestHvAttackDestructionPercentage(int value)
 		{
-			m_bestHvAttackDestructionPercentage = value;
+			i_bestHvAttackDestructionPercentage = value;
 		}
 
 		public long GetBestHvAttackTimestamp()
@@ -2278,24 +2278,24 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetAllianceUnitSiegeMachineVisitCapacity()
 		{
-			return m_allianceUnitSiegeMachineVisitCapacity;
+			return i_allianceUnitSiegeMachineVisitCapacity;
 		}
 
 		public void SetAllianceUnitSiegeMachineVisitCapacity(int value)
 		{
-			m_allianceUnitSiegeMachineVisitCapacity = value;
+			i_allianceUnitSiegeMachineVisitCapacity = value;
 		}
 
 		/// <summary>Gives the player the troops that a running event adds to an attack, once.</summary>
 		public void AddEventBonusUnits(LogicCalendar calendar)
 		{
 			// v17.360.13 LogicClientAvatar::addEventBonusUnits (0x100769A88)
-			if (m_isEventBonusUnitsAdded)
+			if (b_isEventBonusUnitsAdded)
 			{
 				return;
 			}
 
-			m_isEventBonusUnitsAdded = true;
+			b_isEventBonusUnitsAdded = true;
 
 			LogicArrayList<LogicCalendarBonusMultiplayerTroop> troops = new LogicArrayList<LogicCalendarBonusMultiplayerTroop>();
 			calendar.GetBonusMultiplayerTroops(troops, GetTownHallLevel());
@@ -2308,7 +2308,7 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public int GetRedPackageState()
 		{
-			return m_redPackageState;
+			return i_redPackageState;
 		}
 
 		public int GetNumberOfRedPackageBadges()
@@ -2317,7 +2317,7 @@ namespace Supercell.Magic.Logic.Avatar
 
 			for (int i = 4; i < 17; i *= 2)
 			{
-				if ((m_redPackageState & i) != 0)
+				if ((i_redPackageState & i) != 0)
 					count += 1;
 			}
 
@@ -2326,16 +2326,16 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public void SetRedPackageState(int state)
 		{
-			if (m_redPackageState != state)
+			if (i_redPackageState != state)
 			{
-				m_redPackageState = state;
+				i_redPackageState = state;
 				m_listener.REDPackageStateChanged(state);
 			}
 		}
 
 		public void ClearRedPackageQueryState()
 		{
-			m_redPackageState &= 252;
+			i_redPackageState &= 252;
 		}
 
 		public void Decode(ByteStream stream)
@@ -2347,10 +2347,10 @@ namespace Supercell.Magic.Logic.Avatar
 			if (stream.ReadBoolean())
 			{
 				m_allianceId = stream.ReadLong();
-				m_allianceName = stream.ReadString(900000);
-				m_allianceBadgeInfo = stream.ReadInt();
+				s_allianceName = stream.ReadString(900000);
+				i_allianceBadgeInfo = stream.ReadInt();
 				m_allianceRole = (LogicAvatarAllianceRole)stream.ReadInt();
-				m_allianceExpLevel = stream.ReadInt();
+				i_allianceExpLevel = stream.ReadInt();
 			}
 			else
 			{
@@ -2366,18 +2366,18 @@ namespace Supercell.Magic.Logic.Avatar
 				m_leagueInstanceId = null;
 			}
 
-			m_prestigeScore = stream.ReadInt();
-			m_duelPrestigeScore = stream.ReadInt();
+			i_prestigeScore = stream.ReadInt();
+			i_duelPrestigeScore = stream.ReadInt();
 
 			m_avatarTournamentStats.Decode(stream);
 			m_avatarDuelTournamentStats.Decode(stream);
 
-			m_duelWinCount = stream.ReadInt();
-			m_duelLoseCount = stream.ReadInt();
-			m_duelDrawCount = stream.ReadInt();
-			m_builderBaseAttackCount = stream.ReadInt();
-			m_builderBaseDefenseCount = stream.ReadInt();
-			m_leagueType = stream.ReadInt();
+			i_duelWinCount = stream.ReadInt();
+			i_duelLoseCount = stream.ReadInt();
+			i_duelDrawCount = stream.ReadInt();
+			i_builderBaseAttackCount = stream.ReadInt();
+			i_builderBaseDefenseCount = stream.ReadInt();
+			i_leagueType = stream.ReadInt();
 
 			// 20 compact level/capacity bytes (+320..+408)
 			m_allianceCastleLevel = (sbyte)stream.ReadByte();
@@ -2401,53 +2401,53 @@ namespace Supercell.Magic.Logic.Avatar
 			m_blacksmithLevel = (sbyte)stream.ReadByte();
 			m_heroTavernLevel = (sbyte)stream.ReadByte();
 
-			m_name = stream.ReadString(900000);
-			m_facebookId = stream.ReadString(900000);
+			s_name = stream.ReadString(900000);
+			s_facebookId = stream.ReadString(900000);
 
-			m_expLevel = stream.ReadInt();
-			m_expPoints = stream.ReadInt();
-			m_diamonds = stream.ReadInt();
-			m_freeDiamonds = stream.ReadInt();
-			m_attackRating = stream.ReadInt();
-			m_attackKFactor = stream.ReadInt();
-			m_score = stream.ReadInt();
-			m_duelScore = stream.ReadInt();
-			m_attackWinCount = stream.ReadInt();
-			m_attackLoseCount = stream.ReadInt();
-			m_defenseWinCount = stream.ReadInt();
-			m_defenseLoseCount = stream.ReadInt();
-			m_bestHvAttackStars = stream.ReadInt();
-			m_bestHvAttackDestructionPercentage = stream.ReadInt();
+			i_expLevel = stream.ReadInt();
+			i_expPoints = stream.ReadInt();
+			i_diamonds = stream.ReadInt();
+			i_freeDiamonds = stream.ReadInt();
+			i_attackRating = stream.ReadInt();
+			i_attackKFactor = stream.ReadInt();
+			i_score = stream.ReadInt();
+			i_duelScore = stream.ReadInt();
+			i_attackWinCount = stream.ReadInt();
+			i_attackLoseCount = stream.ReadInt();
+			i_defenseWinCount = stream.ReadInt();
+			i_defenseLoseCount = stream.ReadInt();
+			i_bestHvAttackStars = stream.ReadInt();
+			i_bestHvAttackDestructionPercentage = stream.ReadInt();
 			m_bestHvAttackTimestamp = stream.ReadLongLong();
 
-			m_newWarLootGold = stream.ReadInt();
-			m_newWarLootElixir = stream.ReadInt();
-			m_newWarLootDarkElixir = stream.ReadInt();
-			m_newWarLootCommonOre = stream.ReadInt();
-			m_newWarLootRareOre = stream.ReadInt();
-			m_newWarLootEpicOre = stream.ReadInt();
-			m_newArrangedWarType = stream.ReadInt();
+			i_newWarLootGold = stream.ReadInt();
+			i_newWarLootElixir = stream.ReadInt();
+			i_newWarLootDarkElixir = stream.ReadInt();
+			i_newWarLootCommonOre = stream.ReadInt();
+			i_newWarLootRareOre = stream.ReadInt();
+			i_newWarLootEpicOre = stream.ReadInt();
+			i_newArrangedWarType = stream.ReadInt();
 
-			m_matchmakingType = stream.ReadInt();
+			i_matchmakingType = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 				m_newWarLootDate = stream.ReadLong();
 			else
 				m_newWarLootDate = null;
 
-			m_nameSetByUser = stream.ReadBoolean();
-			m_allianceChatFilterEnabled = stream.ReadBoolean();
-			m_restricted = stream.ReadBoolean();
-			m_nameChangeState = stream.ReadInt();
-			m_cumulativePurchasedDiamonds = stream.ReadInt();
-			m_redPackageState = stream.ReadInt();
-			m_personalWarPreference = stream.ReadInt();
-			m_currentAttackCountSinceShield = stream.ReadInt();
-			m_currentDefenseCountSinceShield = stream.ReadInt();
+			b_nameSetByUser = stream.ReadBoolean();
+			b_allianceChatFilterEnabled = stream.ReadBoolean();
+			b_restricted = stream.ReadBoolean();
+			i_nameChangeState = stream.ReadInt();
+			i_cumulativePurchasedDiamonds = stream.ReadInt();
+			i_redPackageState = stream.ReadInt();
+			i_personalWarPreference = stream.ReadInt();
+			i_currentAttackCountSinceShield = stream.ReadInt();
+			i_currentDefenseCountSinceShield = stream.ReadInt();
 
 			if (stream.ReadBoolean())
 			{
-				m_challengeState = stream.ReadInt();
+				i_challengeState = stream.ReadInt();
 				m_challengeId = stream.ReadLong();
 			}
 			else
@@ -2607,9 +2607,9 @@ namespace Supercell.Magic.Logic.Avatar
 				m_deployStepDisable.Add(entry);
 			}
 
-			m_allianceUnitTroopVisitCapacity = stream.ReadInt();      // +816
-			m_allianceUnitSpellVisitCapacity = stream.ReadInt(); // +820
-			m_allianceUnitSiegeMachineVisitCapacity = stream.ReadInt();
+			i_allianceUnitTroopVisitCapacity = stream.ReadInt();      // +816
+			i_allianceUnitSpellVisitCapacity = stream.ReadInt(); // +820
+			i_allianceUnitSiegeMachineVisitCapacity = stream.ReadInt();
 
 			m_previousHeroMode.Clear();
 			for (int count = stream.ReadInt(); count > 0; count--)
@@ -2691,7 +2691,7 @@ namespace Supercell.Magic.Logic.Avatar
 				m_selectedPet.Add(entry);
 			}
 			m_upgradingPet = ByteStreamHelper.ReadDataReference(stream, LogicDataType.PET);
-			m_availableForRecruitment = stream.ReadBoolean();
+			b_availableForRecruitment = stream.ReadBoolean();
 			m_playerTags.Clear();
 			for (int count = stream.ReadInt(); count > 0; count--)
 			{
@@ -2701,20 +2701,20 @@ namespace Supercell.Magic.Logic.Avatar
 			}
 
 			RefreshBattleAllianceUnits();
-			m_estimatedBirthDate = stream.ReadInt();
-			m_createCountry = stream.ReadString(900000);
-			m_pricingCountry = stream.ReadStringReference(900000);
-			m_availableInRecruitRecommenderEndTime = stream.ReadInt();
+			i_estimatedBirthDate = stream.ReadInt();
+			s_createCountry = stream.ReadString(900000);
+			s_pricingCountry = stream.ReadStringReference(900000);
+			i_availableInRecruitRecommenderEndTime = stream.ReadInt();
 			m_privacyPreferences.Decode(stream);
 			m_accountId = stream.ReadLong();
-			m_openId = stream.ReadString(900000);
-			m_openIdType = stream.ReadVInt();
-			m_totalSpend = stream.ReadVInt();
-			m_totalSpendScid = stream.ReadVInt();
-			m_appStore = stream.ReadVInt();
-			m_capitalReputation = stream.ReadVInt();
-			m_capitalReputationLevel = stream.ReadVInt();
-			m_capitalResources = stream.ReadVInt();
+			s_openId = stream.ReadString(900000);
+			i_openIdType = stream.ReadVInt();
+			i_totalSpend = stream.ReadVInt();
+			i_totalSpendScid = stream.ReadVInt();
+			i_appStore = stream.ReadVInt();
+			i_capitalReputation = stream.ReadVInt();
+			i_capitalReputationLevel = stream.ReadVInt();
+			i_capitalResources = stream.ReadVInt();
 
 			m_ownedBuildingParts.Clear();
 			for (int count = stream.ReadVInt(); count > 0; count--)
@@ -2777,8 +2777,8 @@ namespace Supercell.Magic.Logic.Avatar
 				m_characterItemInteractionState.Add(entry);
 			}
 
-			m_leased = stream.ReadBoolean();
-			m_isEventBonusUnitsAdded = stream.ReadBoolean();
+			b_leased = stream.ReadBoolean();
+			b_isEventBonusUnitsAdded = stream.ReadBoolean();
 			m_pushNotificationSettings.Decode(stream);
 			m_consumableMaxOutTroops = stream.ReadBoolean();
 			m_consumableMaxOutSpells = stream.ReadBoolean();
@@ -2802,7 +2802,7 @@ namespace Supercell.Magic.Logic.Avatar
 				entry.Decode(stream);
 				m_friendlyAllianceUnitCount.Add(entry);
 			}
-			m_lockedEventId = stream.ReadVInt();
+			i_lockedEventId = stream.ReadVInt();
 			m_lockedAllianceId = stream.ReadBoolean() ? stream.ReadLong() : null;
 		}
 
@@ -2819,10 +2819,10 @@ namespace Supercell.Magic.Logic.Avatar
 			{
 				encoder.WriteBoolean(true);
 				encoder.WriteLong(m_allianceId);
-				encoder.WriteString(m_allianceName);
-				encoder.WriteInt(m_allianceBadgeInfo);
+				encoder.WriteString(s_allianceName);
+				encoder.WriteInt(i_allianceBadgeInfo);
 				encoder.WriteInt((int)m_allianceRole);
-				encoder.WriteInt(m_allianceExpLevel);
+				encoder.WriteInt(i_allianceExpLevel);
 			}
 			else
 			{
@@ -2839,18 +2839,18 @@ namespace Supercell.Magic.Logic.Avatar
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteInt(m_prestigeScore);
-			encoder.WriteInt(m_duelPrestigeScore);
+			encoder.WriteInt(i_prestigeScore);
+			encoder.WriteInt(i_duelPrestigeScore);
 
 			m_avatarTournamentStats.Encode(encoder);
 			m_avatarDuelTournamentStats.Encode(encoder);
 
-			encoder.WriteInt(m_duelWinCount);
-			encoder.WriteInt(m_duelLoseCount);
-			encoder.WriteInt(m_duelDrawCount);
-			encoder.WriteInt(m_builderBaseAttackCount);
-			encoder.WriteInt(m_builderBaseDefenseCount);
-			encoder.WriteInt(m_leagueType);
+			encoder.WriteInt(i_duelWinCount);
+			encoder.WriteInt(i_duelLoseCount);
+			encoder.WriteInt(i_duelDrawCount);
+			encoder.WriteInt(i_builderBaseAttackCount);
+			encoder.WriteInt(i_builderBaseDefenseCount);
+			encoder.WriteInt(i_leagueType);
 
 			// 20 compact level/capacity bytes (+320..+408)
 			encoder.WriteByte((byte)m_allianceCastleLevel);
@@ -2874,34 +2874,34 @@ namespace Supercell.Magic.Logic.Avatar
 			encoder.WriteByte((byte)m_blacksmithLevel);
 			encoder.WriteByte((byte)m_heroTavernLevel);
 
-			encoder.WriteString(m_name ?? string.Empty);
+			encoder.WriteString(s_name ?? string.Empty);
 			encoder.WriteString(null); // Reserved legacy Facebook ID slot in the v17 writer.
 
-			encoder.WriteInt(m_expLevel);
-			encoder.WriteInt(m_expPoints);
-			encoder.WriteInt(m_diamonds);
-			encoder.WriteInt(m_freeDiamonds);
-			encoder.WriteInt(m_attackRating);
-			encoder.WriteInt(m_attackKFactor);
-			encoder.WriteInt(m_score);
-			encoder.WriteInt(m_duelScore);
-			encoder.WriteInt(m_attackWinCount);
-			encoder.WriteInt(m_attackLoseCount);
-			encoder.WriteInt(m_defenseWinCount);
-			encoder.WriteInt(m_defenseLoseCount);
-			encoder.WriteInt(m_bestHvAttackStars);
-			encoder.WriteInt(m_bestHvAttackDestructionPercentage);
+			encoder.WriteInt(i_expLevel);
+			encoder.WriteInt(i_expPoints);
+			encoder.WriteInt(i_diamonds);
+			encoder.WriteInt(i_freeDiamonds);
+			encoder.WriteInt(i_attackRating);
+			encoder.WriteInt(i_attackKFactor);
+			encoder.WriteInt(i_score);
+			encoder.WriteInt(i_duelScore);
+			encoder.WriteInt(i_attackWinCount);
+			encoder.WriteInt(i_attackLoseCount);
+			encoder.WriteInt(i_defenseWinCount);
+			encoder.WriteInt(i_defenseLoseCount);
+			encoder.WriteInt(i_bestHvAttackStars);
+			encoder.WriteInt(i_bestHvAttackDestructionPercentage);
 			encoder.WriteLongLong(m_bestHvAttackTimestamp);
 
-			encoder.WriteInt(m_newWarLootGold);
-			encoder.WriteInt(m_newWarLootElixir);
-			encoder.WriteInt(m_newWarLootDarkElixir);
-			encoder.WriteInt(m_newWarLootCommonOre);
-			encoder.WriteInt(m_newWarLootRareOre);
-			encoder.WriteInt(m_newWarLootEpicOre);
-			encoder.WriteInt(m_newArrangedWarType);
+			encoder.WriteInt(i_newWarLootGold);
+			encoder.WriteInt(i_newWarLootElixir);
+			encoder.WriteInt(i_newWarLootDarkElixir);
+			encoder.WriteInt(i_newWarLootCommonOre);
+			encoder.WriteInt(i_newWarLootRareOre);
+			encoder.WriteInt(i_newWarLootEpicOre);
+			encoder.WriteInt(i_newArrangedWarType);
 
-			encoder.WriteInt(m_matchmakingType); // +912
+			encoder.WriteInt(i_matchmakingType); // +912
 
 			if (m_newWarLootDate != null)
 			{
@@ -2913,20 +2913,20 @@ namespace Supercell.Magic.Logic.Avatar
 				encoder.WriteBoolean(false);
 			}
 
-			encoder.WriteBoolean(m_nameSetByUser);
-			encoder.WriteBoolean(m_allianceChatFilterEnabled);
-			encoder.WriteBoolean(m_restricted);
-			encoder.WriteInt(m_nameChangeState);
-			encoder.WriteInt(m_cumulativePurchasedDiamonds);
-			encoder.WriteInt(m_redPackageState);
-			encoder.WriteInt(m_personalWarPreference);
-			encoder.WriteInt(m_currentAttackCountSinceShield);
-			encoder.WriteInt(m_currentDefenseCountSinceShield);
+			encoder.WriteBoolean(b_nameSetByUser);
+			encoder.WriteBoolean(b_allianceChatFilterEnabled);
+			encoder.WriteBoolean(b_restricted);
+			encoder.WriteInt(i_nameChangeState);
+			encoder.WriteInt(i_cumulativePurchasedDiamonds);
+			encoder.WriteInt(i_redPackageState);
+			encoder.WriteInt(i_personalWarPreference);
+			encoder.WriteInt(i_currentAttackCountSinceShield);
+			encoder.WriteInt(i_currentDefenseCountSinceShield);
 
 			if (m_challengeId != null)
 			{
 				encoder.WriteBoolean(true);
-				encoder.WriteInt(m_challengeState);
+				encoder.WriteInt(i_challengeState);
 				encoder.WriteLong(m_challengeId);
 			}
 			else
@@ -3002,9 +3002,9 @@ namespace Supercell.Magic.Logic.Avatar
 				}
 			}
 
-			encoder.WriteInt(m_allianceUnitTroopVisitCapacity);      // +816
-			encoder.WriteInt(m_allianceUnitSpellVisitCapacity); // +820
-			encoder.WriteInt(m_allianceUnitSiegeMachineVisitCapacity);
+			encoder.WriteInt(i_allianceUnitTroopVisitCapacity);      // +816
+			encoder.WriteInt(i_allianceUnitSpellVisitCapacity); // +820
+			encoder.WriteInt(i_allianceUnitSiegeMachineVisitCapacity);
 
 			foreach (LogicArrayList<LogicDataSlot> slots in new[]
 					 {
@@ -3049,25 +3049,25 @@ namespace Supercell.Magic.Logic.Avatar
 			for (int i = 0; i < m_selectedPet.Size(); i++)
 				m_selectedPet[i].Encode(encoder);
 			ByteStreamHelper.WriteDataReference(encoder, m_upgradingPet);
-			encoder.WriteBoolean(m_availableForRecruitment);
+			encoder.WriteBoolean(b_availableForRecruitment);
 			encoder.WriteInt(m_playerTags.Size());
 			for (int i = 0; i < m_playerTags.Size(); i++)
 				ByteStreamHelper.WriteDataReference(encoder, m_playerTags[i]);
 
-			encoder.WriteInt(m_estimatedBirthDate);
-			encoder.WriteString(m_createCountry);
-			encoder.WriteStringReference(m_pricingCountry ?? string.Empty);
-			encoder.WriteInt(m_availableInRecruitRecommenderEndTime);
+			encoder.WriteInt(i_estimatedBirthDate);
+			encoder.WriteString(s_createCountry);
+			encoder.WriteStringReference(s_pricingCountry ?? string.Empty);
+			encoder.WriteInt(i_availableInRecruitRecommenderEndTime);
 			m_privacyPreferences.Encode(encoder);
 			encoder.WriteLong(m_accountId ?? new LogicLong());
-			encoder.WriteString(m_openId);
-			encoder.WriteVInt(m_openIdType);
-			encoder.WriteVInt(m_totalSpend);
-			encoder.WriteVInt(m_totalSpendScid);
-			encoder.WriteVInt(m_appStore);
-			encoder.WriteVInt(m_capitalReputation);
-			encoder.WriteVInt(m_capitalReputationLevel);
-			encoder.WriteVInt(m_capitalResources);
+			encoder.WriteString(s_openId);
+			encoder.WriteVInt(i_openIdType);
+			encoder.WriteVInt(i_totalSpend);
+			encoder.WriteVInt(i_totalSpendScid);
+			encoder.WriteVInt(i_appStore);
+			encoder.WriteVInt(i_capitalReputation);
+			encoder.WriteVInt(i_capitalReputationLevel);
+			encoder.WriteVInt(i_capitalResources);
 
 			encoder.WriteVInt(m_ownedBuildingParts.Size());
 			for (int i = 0; i < m_ownedBuildingParts.Size(); i++)
@@ -3098,8 +3098,8 @@ namespace Supercell.Magic.Logic.Avatar
 			for (int i = 0; i < m_characterItemInteractionState.Size(); i++)
 				m_characterItemInteractionState[i].Encode(encoder);
 
-			encoder.WriteBoolean(m_leased);
-			encoder.WriteBoolean(m_isEventBonusUnitsAdded);
+			encoder.WriteBoolean(b_leased);
+			encoder.WriteBoolean(b_isEventBonusUnitsAdded);
 			m_pushNotificationSettings.Encode(encoder);
 			encoder.WriteBoolean(m_consumableMaxOutTroops);
 			encoder.WriteBoolean(m_consumableMaxOutSpells);
@@ -3115,7 +3115,7 @@ namespace Supercell.Magic.Logic.Avatar
 			encoder.WriteVInt(m_friendlyAllianceUnitCount.Size());
 			for (int i = 0; i < m_friendlyAllianceUnitCount.Size(); i++)
 				m_friendlyAllianceUnitCount[i].Encode(encoder);
-			encoder.WriteVInt(m_lockedEventId);
+			encoder.WriteVInt(i_lockedEventId);
 			encoder.WriteBoolean(m_lockedAllianceId != null);
 			if (m_lockedAllianceId != null)
 				encoder.WriteLong(m_lockedAllianceId);
@@ -3125,65 +3125,65 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			LogicJSONObject jsonObject = base.CreateJson();
 
-			LogicJSONHelper.SetInt(jsonObject, "m_leagueType", m_leagueType);
-			LogicJSONHelper.SetInt(jsonObject, "m_prestigeScore", m_prestigeScore);
-			LogicJSONHelper.SetInt(jsonObject, "m_duelScore", m_duelScore);
-			LogicJSONHelper.SetInt(jsonObject, "m_duelPrestigeScore", m_duelPrestigeScore);
-			LogicJSONHelper.SetInt(jsonObject, "m_expLevel", m_expLevel);
-			LogicJSONHelper.SetInt(jsonObject, "m_expPoints", m_expPoints);
-			LogicJSONHelper.SetInt(jsonObject, "m_capitalReputation", m_capitalReputation);
-			LogicJSONHelper.SetInt(jsonObject, "m_capitalReputationLevel", m_capitalReputationLevel);
-			LogicJSONHelper.SetInt(jsonObject, "m_diamonds", m_diamonds);
-			LogicJSONHelper.SetInt(jsonObject, "m_freeDiamonds", m_freeDiamonds);
-			LogicJSONHelper.SetInt(jsonObject, "m_capitalResources", m_capitalResources);
-			LogicJSONHelper.SetInt(jsonObject, "m_attackRating", m_attackRating);
-			LogicJSONHelper.SetInt(jsonObject, "m_attackKFactor", m_attackKFactor);
-			LogicJSONHelper.SetInt(jsonObject, "m_score", m_score);
-			LogicJSONHelper.SetInt(jsonObject, "m_attackWinCount", m_attackWinCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_attackLoseCount", m_attackLoseCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_defenseWinCount", m_defenseWinCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_defenseLoseCount", m_defenseLoseCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_bestHvAttackStars", m_bestHvAttackStars);
-			LogicJSONHelper.SetInt(jsonObject, "m_bestHvAttackDestructionPercentage", m_bestHvAttackDestructionPercentage);
-			LogicJSONHelper.SetInt(jsonObject, "m_lockedEventId", m_lockedEventId);
-			LogicJSONHelper.SetInt(jsonObject, "m_duelWinCount", m_duelWinCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_duelLoseCount", m_duelLoseCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_duelDrawCount", m_duelDrawCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_builderBaseAttackCount", m_builderBaseAttackCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_builderBaseDefenseCount", m_builderBaseDefenseCount);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootGold", m_newWarLootGold);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootElixir", m_newWarLootElixir);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootDarkElixir", m_newWarLootDarkElixir);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootCommonOre", m_newWarLootCommonOre);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootRareOre", m_newWarLootRareOre);
-			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootEpicOre", m_newWarLootEpicOre);
-			LogicJSONHelper.SetInt(jsonObject, "m_newArrangedWarType", m_newArrangedWarType);
-			LogicJSONHelper.SetInt(jsonObject, "m_availableInRecruitRecommenderEndTime", m_availableInRecruitRecommenderEndTime);
-			LogicJSONHelper.SetInt(jsonObject, "m_nameChangeState", m_nameChangeState);
-			LogicJSONHelper.SetInt(jsonObject, "m_cumulativePurchasedDiamonds", m_cumulativePurchasedDiamonds);
-			LogicJSONHelper.SetInt(jsonObject, "m_totalSpend", m_totalSpend);
-			LogicJSONHelper.SetInt(jsonObject, "m_totalSpendScid", m_totalSpendScid);
-			LogicJSONHelper.SetInt(jsonObject, "m_redPackageState", m_redPackageState);
-			LogicJSONHelper.SetInt(jsonObject, "m_personalWarPreference", m_personalWarPreference);
-			LogicJSONHelper.SetInt(jsonObject, "m_currentAttackCountSinceShield", m_currentAttackCountSinceShield);
-			LogicJSONHelper.SetInt(jsonObject, "m_currentDefenseCountSinceShield", m_currentDefenseCountSinceShield);
-			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitTroopVisitCapacity", m_allianceUnitTroopVisitCapacity);
-			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitSpellVisitCapacity", m_allianceUnitSpellVisitCapacity);
-			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitSiegeMachineVisitCapacity", m_allianceUnitSiegeMachineVisitCapacity);
-			LogicJSONHelper.SetInt(jsonObject, "m_challengeState", m_challengeState);
-			LogicJSONHelper.SetInt(jsonObject, "m_matchmakingType", m_matchmakingType);
-			LogicJSONHelper.SetInt(jsonObject, "m_estimatedBirthDate", m_estimatedBirthDate);
-			LogicJSONHelper.SetInt(jsonObject, "m_openIdType", m_openIdType);
-			LogicJSONHelper.SetInt(jsonObject, "m_appStore", m_appStore);
-			LogicJSONHelper.SetBool(jsonObject, "m_allianceChatFilterEnabled", m_allianceChatFilterEnabled);
-			LogicJSONHelper.SetBool(jsonObject, "m_nameSetByUser", m_nameSetByUser);
-			LogicJSONHelper.SetBool(jsonObject, "m_availableForRecruitment", m_availableForRecruitment);
-			LogicJSONHelper.SetBool(jsonObject, "m_restricted", m_restricted);
-			LogicJSONHelper.SetBool(jsonObject, "m_showOnlyRelevantTroopRequests", m_showOnlyRelevantTroopRequests);
-			LogicJSONHelper.SetBool(jsonObject, "m_randomSkinsModeEnabled", m_randomSkinsModeEnabled);
-			LogicJSONHelper.SetBool(jsonObject, "m_showLastRaidSeasonResultsScreen", m_showLastRaidSeasonResultsScreen);
-			LogicJSONHelper.SetBool(jsonObject, "m_leased", m_leased);
-			LogicJSONHelper.SetBool(jsonObject, "m_isEventBonusUnitsAdded", m_isEventBonusUnitsAdded);
+			LogicJSONHelper.SetInt(jsonObject, "m_leagueType", i_leagueType);
+			LogicJSONHelper.SetInt(jsonObject, "m_prestigeScore", i_prestigeScore);
+			LogicJSONHelper.SetInt(jsonObject, "m_duelScore", i_duelScore);
+			LogicJSONHelper.SetInt(jsonObject, "m_duelPrestigeScore", i_duelPrestigeScore);
+			LogicJSONHelper.SetInt(jsonObject, "m_expLevel", i_expLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_expPoints", i_expPoints);
+			LogicJSONHelper.SetInt(jsonObject, "m_capitalReputation", i_capitalReputation);
+			LogicJSONHelper.SetInt(jsonObject, "m_capitalReputationLevel", i_capitalReputationLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_diamonds", i_diamonds);
+			LogicJSONHelper.SetInt(jsonObject, "m_freeDiamonds", i_freeDiamonds);
+			LogicJSONHelper.SetInt(jsonObject, "m_capitalResources", i_capitalResources);
+			LogicJSONHelper.SetInt(jsonObject, "m_attackRating", i_attackRating);
+			LogicJSONHelper.SetInt(jsonObject, "m_attackKFactor", i_attackKFactor);
+			LogicJSONHelper.SetInt(jsonObject, "m_score", i_score);
+			LogicJSONHelper.SetInt(jsonObject, "m_attackWinCount", i_attackWinCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_attackLoseCount", i_attackLoseCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_defenseWinCount", i_defenseWinCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_defenseLoseCount", i_defenseLoseCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_bestHvAttackStars", i_bestHvAttackStars);
+			LogicJSONHelper.SetInt(jsonObject, "m_bestHvAttackDestructionPercentage", i_bestHvAttackDestructionPercentage);
+			LogicJSONHelper.SetInt(jsonObject, "m_lockedEventId", i_lockedEventId);
+			LogicJSONHelper.SetInt(jsonObject, "m_duelWinCount", i_duelWinCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_duelLoseCount", i_duelLoseCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_duelDrawCount", i_duelDrawCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_builderBaseAttackCount", i_builderBaseAttackCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_builderBaseDefenseCount", i_builderBaseDefenseCount);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootGold", i_newWarLootGold);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootElixir", i_newWarLootElixir);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootDarkElixir", i_newWarLootDarkElixir);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootCommonOre", i_newWarLootCommonOre);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootRareOre", i_newWarLootRareOre);
+			LogicJSONHelper.SetInt(jsonObject, "m_newWarLootEpicOre", i_newWarLootEpicOre);
+			LogicJSONHelper.SetInt(jsonObject, "m_newArrangedWarType", i_newArrangedWarType);
+			LogicJSONHelper.SetInt(jsonObject, "m_availableInRecruitRecommenderEndTime", i_availableInRecruitRecommenderEndTime);
+			LogicJSONHelper.SetInt(jsonObject, "m_nameChangeState", i_nameChangeState);
+			LogicJSONHelper.SetInt(jsonObject, "m_cumulativePurchasedDiamonds", i_cumulativePurchasedDiamonds);
+			LogicJSONHelper.SetInt(jsonObject, "m_totalSpend", i_totalSpend);
+			LogicJSONHelper.SetInt(jsonObject, "m_totalSpendScid", i_totalSpendScid);
+			LogicJSONHelper.SetInt(jsonObject, "m_redPackageState", i_redPackageState);
+			LogicJSONHelper.SetInt(jsonObject, "m_personalWarPreference", i_personalWarPreference);
+			LogicJSONHelper.SetInt(jsonObject, "m_currentAttackCountSinceShield", i_currentAttackCountSinceShield);
+			LogicJSONHelper.SetInt(jsonObject, "m_currentDefenseCountSinceShield", i_currentDefenseCountSinceShield);
+			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitTroopVisitCapacity", i_allianceUnitTroopVisitCapacity);
+			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitSpellVisitCapacity", i_allianceUnitSpellVisitCapacity);
+			LogicJSONHelper.SetInt(jsonObject, "m_allianceUnitSiegeMachineVisitCapacity", i_allianceUnitSiegeMachineVisitCapacity);
+			LogicJSONHelper.SetInt(jsonObject, "m_challengeState", i_challengeState);
+			LogicJSONHelper.SetInt(jsonObject, "m_matchmakingType", i_matchmakingType);
+			LogicJSONHelper.SetInt(jsonObject, "m_estimatedBirthDate", i_estimatedBirthDate);
+			LogicJSONHelper.SetInt(jsonObject, "m_openIdType", i_openIdType);
+			LogicJSONHelper.SetInt(jsonObject, "m_appStore", i_appStore);
+			LogicJSONHelper.SetBool(jsonObject, "m_allianceChatFilterEnabled", b_allianceChatFilterEnabled);
+			LogicJSONHelper.SetBool(jsonObject, "m_nameSetByUser", b_nameSetByUser);
+			LogicJSONHelper.SetBool(jsonObject, "m_availableForRecruitment", b_availableForRecruitment);
+			LogicJSONHelper.SetBool(jsonObject, "m_restricted", b_restricted);
+			LogicJSONHelper.SetBool(jsonObject, "m_showOnlyRelevantTroopRequests", b_showOnlyRelevantTroopRequests);
+			LogicJSONHelper.SetBool(jsonObject, "m_randomSkinsModeEnabled", b_randomSkinsModeEnabled);
+			LogicJSONHelper.SetBool(jsonObject, "m_showLastRaidSeasonResultsScreen", b_showLastRaidSeasonResultsScreen);
+			LogicJSONHelper.SetBool(jsonObject, "m_leased", b_leased);
+			LogicJSONHelper.SetBool(jsonObject, "m_isEventBonusUnitsAdded", b_isEventBonusUnitsAdded);
 			LogicJSONHelper.SetLong(jsonObject, "m_bestHvAttackTimestamp", m_bestHvAttackTimestamp);
 
 			foreach ((string key, LogicLong value) in new[]
@@ -3202,11 +3202,11 @@ namespace Supercell.Magic.Logic.Avatar
 
 			foreach ((string key, string value) in new[]
 					 {
-						 ("m_pName", m_name),
-						 ("m_pFacebookId", m_facebookId),
-						 ("m_pCreateCountry", m_createCountry),
-						 ("m_pricingCountry", m_pricingCountry),
-						 ("m_pOpenId", m_openId)
+						 ("m_pName", s_name),
+						 ("m_pFacebookId", s_facebookId),
+						 ("m_pCreateCountry", s_createCountry),
+						 ("m_pricingCountry", s_pricingCountry),
+						 ("m_pOpenId", s_openId)
 					 })
 			{
 				if (value != null)
@@ -3280,75 +3280,75 @@ namespace Supercell.Magic.Logic.Avatar
 		{
 			base.ParseJson(jsonObject);
 
-			m_leagueType = LogicJSONHelper.GetInt(jsonObject, "m_leagueType", 0);
-			m_prestigeScore = LogicJSONHelper.GetInt(jsonObject, "m_prestigeScore", 0);
-			m_duelScore = LogicJSONHelper.GetInt(jsonObject, "m_duelScore", 0);
-			m_duelPrestigeScore = LogicJSONHelper.GetInt(jsonObject, "m_duelPrestigeScore", 0);
-			m_expLevel = LogicJSONHelper.GetInt(jsonObject, "m_expLevel", 0);
-			m_expPoints = LogicJSONHelper.GetInt(jsonObject, "m_expPoints", 0);
-			m_capitalReputation = LogicJSONHelper.GetInt(jsonObject, "m_capitalReputation", 0);
-			m_capitalReputationLevel = LogicJSONHelper.GetInt(jsonObject, "m_capitalReputationLevel", 0);
-			m_diamonds = LogicJSONHelper.GetInt(jsonObject, "m_diamonds", 0);
-			m_freeDiamonds = LogicJSONHelper.GetInt(jsonObject, "m_freeDiamonds", 0);
-			m_capitalResources = LogicJSONHelper.GetInt(jsonObject, "m_capitalResources", 0);
-			m_attackRating = LogicJSONHelper.GetInt(jsonObject, "m_attackRating", 0);
-			m_attackKFactor = LogicJSONHelper.GetInt(jsonObject, "m_attackKFactor", 0);
-			m_score = LogicJSONHelper.GetInt(jsonObject, "m_score", 0);
-			m_attackWinCount = LogicJSONHelper.GetInt(jsonObject, "m_attackWinCount", 0);
-			m_attackLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_attackLoseCount", 0);
-			m_defenseWinCount = LogicJSONHelper.GetInt(jsonObject, "m_defenseWinCount", 0);
-			m_defenseLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_defenseLoseCount", 0);
-			m_bestHvAttackStars = LogicJSONHelper.GetInt(jsonObject, "m_bestHvAttackStars", 0);
-			m_bestHvAttackDestructionPercentage = LogicJSONHelper.GetInt(jsonObject, "m_bestHvAttackDestructionPercentage", 0);
-			m_lockedEventId = LogicJSONHelper.GetInt(jsonObject, "m_lockedEventId", 0);
-			m_duelWinCount = LogicJSONHelper.GetInt(jsonObject, "m_duelWinCount", 0);
-			m_duelLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_duelLoseCount", 0);
-			m_duelDrawCount = LogicJSONHelper.GetInt(jsonObject, "m_duelDrawCount", 0);
-			m_builderBaseAttackCount = LogicJSONHelper.GetInt(jsonObject, "m_builderBaseAttackCount", 0);
-			m_builderBaseDefenseCount = LogicJSONHelper.GetInt(jsonObject, "m_builderBaseDefenseCount", 0);
-			m_newWarLootGold = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootGold", 0);
-			m_newWarLootElixir = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootElixir", 0);
-			m_newWarLootDarkElixir = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootDarkElixir", 0);
-			m_newWarLootCommonOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootCommonOre", 0);
-			m_newWarLootRareOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootRareOre", 0);
-			m_newWarLootEpicOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootEpicOre", 0);
-			m_newArrangedWarType = LogicJSONHelper.GetInt(jsonObject, "m_newArrangedWarType", 0);
-			m_availableInRecruitRecommenderEndTime = LogicJSONHelper.GetInt(jsonObject, "m_availableInRecruitRecommenderEndTime", 0);
-			m_nameChangeState = LogicJSONHelper.GetInt(jsonObject, "m_nameChangeState", 0);
-			m_cumulativePurchasedDiamonds = LogicJSONHelper.GetInt(jsonObject, "m_cumulativePurchasedDiamonds", 0);
-			m_totalSpend = LogicJSONHelper.GetInt(jsonObject, "m_totalSpend", 0);
-			m_totalSpendScid = LogicJSONHelper.GetInt(jsonObject, "m_totalSpendScid", 0);
-			m_redPackageState = LogicJSONHelper.GetInt(jsonObject, "m_redPackageState", 0);
-			m_personalWarPreference = LogicJSONHelper.GetInt(jsonObject, "m_personalWarPreference", 0);
-			m_currentAttackCountSinceShield = LogicJSONHelper.GetInt(jsonObject, "m_currentAttackCountSinceShield", 0);
-			m_currentDefenseCountSinceShield = LogicJSONHelper.GetInt(jsonObject, "m_currentDefenseCountSinceShield", 0);
-			m_allianceUnitTroopVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitTroopVisitCapacity", 0);
-			m_allianceUnitSpellVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitSpellVisitCapacity", 0);
-			m_allianceUnitSiegeMachineVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitSiegeMachineVisitCapacity", 0);
-			m_challengeState = LogicJSONHelper.GetInt(jsonObject, "m_challengeState", 0);
-			m_matchmakingType = LogicJSONHelper.GetInt(jsonObject, "m_matchmakingType", 0);
-			m_estimatedBirthDate = LogicJSONHelper.GetInt(jsonObject, "m_estimatedBirthDate", 0);
-			m_openIdType = LogicJSONHelper.GetInt(jsonObject, "m_openIdType", 0);
-			m_appStore = LogicJSONHelper.GetInt(jsonObject, "m_appStore", 0);
-			m_allianceChatFilterEnabled = LogicJSONHelper.GetBool(jsonObject, "m_allianceChatFilterEnabled");
-			m_nameSetByUser = LogicJSONHelper.GetBool(jsonObject, "m_nameSetByUser");
-			m_availableForRecruitment = LogicJSONHelper.GetBool(jsonObject, "m_availableForRecruitment");
-			m_restricted = LogicJSONHelper.GetBool(jsonObject, "m_restricted");
-			m_showOnlyRelevantTroopRequests = LogicJSONHelper.GetBool(jsonObject, "m_showOnlyRelevantTroopRequests");
-			m_randomSkinsModeEnabled = LogicJSONHelper.GetBool(jsonObject, "m_randomSkinsModeEnabled");
-			m_showLastRaidSeasonResultsScreen = LogicJSONHelper.GetBool(jsonObject, "m_showLastRaidSeasonResultsScreen");
-			m_leased = LogicJSONHelper.GetBool(jsonObject, "m_leased");
-			m_isEventBonusUnitsAdded = LogicJSONHelper.GetBool(jsonObject, "m_isEventBonusUnitsAdded");
+			i_leagueType = LogicJSONHelper.GetInt(jsonObject, "m_leagueType", 0);
+			i_prestigeScore = LogicJSONHelper.GetInt(jsonObject, "m_prestigeScore", 0);
+			i_duelScore = LogicJSONHelper.GetInt(jsonObject, "m_duelScore", 0);
+			i_duelPrestigeScore = LogicJSONHelper.GetInt(jsonObject, "m_duelPrestigeScore", 0);
+			i_expLevel = LogicJSONHelper.GetInt(jsonObject, "m_expLevel", 0);
+			i_expPoints = LogicJSONHelper.GetInt(jsonObject, "m_expPoints", 0);
+			i_capitalReputation = LogicJSONHelper.GetInt(jsonObject, "m_capitalReputation", 0);
+			i_capitalReputationLevel = LogicJSONHelper.GetInt(jsonObject, "m_capitalReputationLevel", 0);
+			i_diamonds = LogicJSONHelper.GetInt(jsonObject, "m_diamonds", 0);
+			i_freeDiamonds = LogicJSONHelper.GetInt(jsonObject, "m_freeDiamonds", 0);
+			i_capitalResources = LogicJSONHelper.GetInt(jsonObject, "m_capitalResources", 0);
+			i_attackRating = LogicJSONHelper.GetInt(jsonObject, "m_attackRating", 0);
+			i_attackKFactor = LogicJSONHelper.GetInt(jsonObject, "m_attackKFactor", 0);
+			i_score = LogicJSONHelper.GetInt(jsonObject, "m_score", 0);
+			i_attackWinCount = LogicJSONHelper.GetInt(jsonObject, "m_attackWinCount", 0);
+			i_attackLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_attackLoseCount", 0);
+			i_defenseWinCount = LogicJSONHelper.GetInt(jsonObject, "m_defenseWinCount", 0);
+			i_defenseLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_defenseLoseCount", 0);
+			i_bestHvAttackStars = LogicJSONHelper.GetInt(jsonObject, "m_bestHvAttackStars", 0);
+			i_bestHvAttackDestructionPercentage = LogicJSONHelper.GetInt(jsonObject, "m_bestHvAttackDestructionPercentage", 0);
+			i_lockedEventId = LogicJSONHelper.GetInt(jsonObject, "m_lockedEventId", 0);
+			i_duelWinCount = LogicJSONHelper.GetInt(jsonObject, "m_duelWinCount", 0);
+			i_duelLoseCount = LogicJSONHelper.GetInt(jsonObject, "m_duelLoseCount", 0);
+			i_duelDrawCount = LogicJSONHelper.GetInt(jsonObject, "m_duelDrawCount", 0);
+			i_builderBaseAttackCount = LogicJSONHelper.GetInt(jsonObject, "m_builderBaseAttackCount", 0);
+			i_builderBaseDefenseCount = LogicJSONHelper.GetInt(jsonObject, "m_builderBaseDefenseCount", 0);
+			i_newWarLootGold = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootGold", 0);
+			i_newWarLootElixir = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootElixir", 0);
+			i_newWarLootDarkElixir = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootDarkElixir", 0);
+			i_newWarLootCommonOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootCommonOre", 0);
+			i_newWarLootRareOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootRareOre", 0);
+			i_newWarLootEpicOre = LogicJSONHelper.GetInt(jsonObject, "m_newWarLootEpicOre", 0);
+			i_newArrangedWarType = LogicJSONHelper.GetInt(jsonObject, "m_newArrangedWarType", 0);
+			i_availableInRecruitRecommenderEndTime = LogicJSONHelper.GetInt(jsonObject, "m_availableInRecruitRecommenderEndTime", 0);
+			i_nameChangeState = LogicJSONHelper.GetInt(jsonObject, "m_nameChangeState", 0);
+			i_cumulativePurchasedDiamonds = LogicJSONHelper.GetInt(jsonObject, "m_cumulativePurchasedDiamonds", 0);
+			i_totalSpend = LogicJSONHelper.GetInt(jsonObject, "m_totalSpend", 0);
+			i_totalSpendScid = LogicJSONHelper.GetInt(jsonObject, "m_totalSpendScid", 0);
+			i_redPackageState = LogicJSONHelper.GetInt(jsonObject, "m_redPackageState", 0);
+			i_personalWarPreference = LogicJSONHelper.GetInt(jsonObject, "m_personalWarPreference", 0);
+			i_currentAttackCountSinceShield = LogicJSONHelper.GetInt(jsonObject, "m_currentAttackCountSinceShield", 0);
+			i_currentDefenseCountSinceShield = LogicJSONHelper.GetInt(jsonObject, "m_currentDefenseCountSinceShield", 0);
+			i_allianceUnitTroopVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitTroopVisitCapacity", 0);
+			i_allianceUnitSpellVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitSpellVisitCapacity", 0);
+			i_allianceUnitSiegeMachineVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "m_allianceUnitSiegeMachineVisitCapacity", 0);
+			i_challengeState = LogicJSONHelper.GetInt(jsonObject, "m_challengeState", 0);
+			i_matchmakingType = LogicJSONHelper.GetInt(jsonObject, "m_matchmakingType", 0);
+			i_estimatedBirthDate = LogicJSONHelper.GetInt(jsonObject, "m_estimatedBirthDate", 0);
+			i_openIdType = LogicJSONHelper.GetInt(jsonObject, "m_openIdType", 0);
+			i_appStore = LogicJSONHelper.GetInt(jsonObject, "m_appStore", 0);
+			b_allianceChatFilterEnabled = LogicJSONHelper.GetBool(jsonObject, "m_allianceChatFilterEnabled");
+			b_nameSetByUser = LogicJSONHelper.GetBool(jsonObject, "m_nameSetByUser");
+			b_availableForRecruitment = LogicJSONHelper.GetBool(jsonObject, "m_availableForRecruitment");
+			b_restricted = LogicJSONHelper.GetBool(jsonObject, "m_restricted");
+			b_showOnlyRelevantTroopRequests = LogicJSONHelper.GetBool(jsonObject, "m_showOnlyRelevantTroopRequests");
+			b_randomSkinsModeEnabled = LogicJSONHelper.GetBool(jsonObject, "m_randomSkinsModeEnabled");
+			b_showLastRaidSeasonResultsScreen = LogicJSONHelper.GetBool(jsonObject, "m_showLastRaidSeasonResultsScreen");
+			b_leased = LogicJSONHelper.GetBool(jsonObject, "m_leased");
+			b_isEventBonusUnitsAdded = LogicJSONHelper.GetBool(jsonObject, "m_isEventBonusUnitsAdded");
 			m_bestHvAttackTimestamp = LogicJSONHelper.GetLong(jsonObject, "m_bestHvAttackTimestamp", 0);
 			m_avatarId = LogicJSONHelper.GetLong(jsonObject, "m_avatarId", 0);
 			m_currentHomeId = LogicJSONHelper.GetLong(jsonObject, "m_currentHomeId", 0);
 			m_newWarLootDate = LogicJSONHelper.GetLong(jsonObject, "m_pNewWarLootDate", 0);
 			m_accountId = LogicJSONHelper.GetLong(jsonObject, "m_pAccountId", 0);
-			m_name = LogicJSONHelper.GetString(jsonObject, "m_pName", null, false);
-			m_facebookId = LogicJSONHelper.GetString(jsonObject, "m_pFacebookId", null, false);
-			m_createCountry = LogicJSONHelper.GetString(jsonObject, "m_pCreateCountry", null, false);
-			m_pricingCountry = LogicJSONHelper.GetString(jsonObject, "m_pricingCountry", string.Empty, false);
-			m_openId = LogicJSONHelper.GetString(jsonObject, "m_pOpenId", null, false);
+			s_name = LogicJSONHelper.GetString(jsonObject, "m_pName", null, false);
+			s_facebookId = LogicJSONHelper.GetString(jsonObject, "m_pFacebookId", null, false);
+			s_createCountry = LogicJSONHelper.GetString(jsonObject, "m_pCreateCountry", null, false);
+			s_pricingCountry = LogicJSONHelper.GetString(jsonObject, "m_pricingCountry", string.Empty, false);
+			s_openId = LogicJSONHelper.GetString(jsonObject, "m_pOpenId", null, false);
 
 			LogicJSONObject allianceGamesTaskObject = jsonObject.GetJSONObject("m_pAllianceGamesTask");
 			m_allianceGamesTask = allianceGamesTaskObject != null ? new LogicTask() : null;
@@ -3391,14 +3391,14 @@ namespace Supercell.Magic.Logic.Avatar
 			{
 				LogicJSONHelper.SetLong(jsonObject, "m_allianceId", m_allianceId);
 
-				if (m_allianceName != null)
+				if (s_allianceName != null)
 				{
-					LogicJSONHelper.SetString(jsonObject, "m_allianceName", m_allianceName);
+					LogicJSONHelper.SetString(jsonObject, "m_allianceName", s_allianceName);
 				}
 
-				LogicJSONHelper.SetInt(jsonObject, "m_allianceBadgeInfo", m_allianceBadgeInfo);
+				LogicJSONHelper.SetInt(jsonObject, "m_allianceBadgeInfo", i_allianceBadgeInfo);
 				LogicJSONHelper.SetInt(jsonObject, "m_allianceRole", (int)m_allianceRole);
-				LogicJSONHelper.SetInt(jsonObject, "m_allianceExpLevel", m_allianceExpLevel);
+				LogicJSONHelper.SetInt(jsonObject, "m_allianceExpLevel", i_allianceExpLevel);
 			}
 
 			for (int i = 0; i < m_combatItemUpgrade.Length; i++)
@@ -3482,18 +3482,18 @@ namespace Supercell.Magic.Logic.Avatar
 		private void LoadCustom(LogicJSONObject jsonObject)
 		{
 			m_allianceId = null;
-			m_allianceName = null;
-			m_allianceBadgeInfo = 0;
+			s_allianceName = null;
+			i_allianceBadgeInfo = 0;
 			m_allianceRole = 0;
-			m_allianceExpLevel = 0;
+			i_allianceExpLevel = 0;
 
 			if (jsonObject.GetJSONNumber("m_allianceId") != null)
 			{
 				m_allianceId = LogicJSONHelper.GetLong(jsonObject, "m_allianceId", 0);
-				m_allianceName = LogicJSONHelper.GetString(jsonObject, "m_allianceName", null, false);
-				m_allianceBadgeInfo = LogicJSONHelper.GetInt(jsonObject, "m_allianceBadgeInfo", 0);
+				s_allianceName = LogicJSONHelper.GetString(jsonObject, "m_allianceName", null, false);
+				i_allianceBadgeInfo = LogicJSONHelper.GetInt(jsonObject, "m_allianceBadgeInfo", 0);
 				m_allianceRole = (LogicAvatarAllianceRole)LogicJSONHelper.GetInt(jsonObject, "m_allianceRole", 0);
-				m_allianceExpLevel = LogicJSONHelper.GetInt(jsonObject, "m_allianceExpLevel", 0);
+				i_allianceExpLevel = LogicJSONHelper.GetInt(jsonObject, "m_allianceExpLevel", 0);
 			}
 
 			for (int i = 0; i < m_combatItemUpgrade.Length; i++)
@@ -3523,8 +3523,8 @@ namespace Supercell.Magic.Logic.Avatar
 			m_leagueInstanceId = jsonObject.GetJSONNumber("m_leagueInstanceId") != null ? LogicJSONHelper.GetLong(jsonObject, "m_leagueInstanceId", 0) : null;
 			m_challengeId = jsonObject.GetJSONNumber("m_pChallengeId") != null ? LogicJSONHelper.GetLong(jsonObject, "m_pChallengeId", 0) : null;
 			RefreshBattleAllianceUnits();
-			m_showOnlyRelevantTroopRequests = GetVariableById(0x18) != 0;
-			m_showLastRaidSeasonResultsScreen = GetVariableById(0x73) != 0;
+			b_showOnlyRelevantTroopRequests = GetVariableById(0x18) != 0;
+			b_showLastRaidSeasonResultsScreen = GetVariableById(0x73) != 0;
 
 			LoadCustomPlayerTagList(jsonObject, "m_playerTags", m_playerTags);
 			m_lockedAllianceId = jsonObject.GetJSONNumber("m_lockedAllianceId") != null ? LogicJSONHelper.GetLong(jsonObject, "m_lockedAllianceId", 0) : null;
@@ -3564,29 +3564,29 @@ namespace Supercell.Magic.Logic.Avatar
 				m_avatarId = new LogicLong(LogicJSONHelper.GetInt(jsonObject, "avatar_id_high"), LogicJSONHelper.GetInt(jsonObject, "avatar_id_low"));
 			}
 
-			m_name = LogicJSONHelper.GetString(jsonObject, "name", m_name, false);
-			m_allianceBadgeInfo = LogicJSONHelper.GetInt(jsonObject, "badge_id", m_allianceBadgeInfo);
-			m_allianceExpLevel = LogicJSONHelper.GetInt(jsonObject, "alliance_exp_level", m_allianceExpLevel);
+			s_name = LogicJSONHelper.GetString(jsonObject, "name", s_name, false);
+			i_allianceBadgeInfo = LogicJSONHelper.GetInt(jsonObject, "badge_id", i_allianceBadgeInfo);
+			i_allianceExpLevel = LogicJSONHelper.GetInt(jsonObject, "alliance_exp_level", i_allianceExpLevel);
 
-			if (m_allianceBadgeInfo != -1)
+			if (i_allianceBadgeInfo != -1)
 			{
 				// A replay does not name the id of the alliance, which still has a name and a badge.
 				int allianceIdHigh = LogicJSONHelper.GetInt(jsonObject, "alliance_id_high", -1);
 				int allianceIdLow = LogicJSONHelper.GetInt(jsonObject, "alliance_id_low", -1);
 
 				m_allianceId = allianceIdHigh >= 0 && allianceIdLow >= 0 ? new LogicLong(allianceIdHigh, allianceIdLow) : new LogicLong(1, 1);
-				m_allianceName = LogicJSONHelper.GetString(jsonObject, "alliance_name", m_allianceName, false);
+				s_allianceName = LogicJSONHelper.GetString(jsonObject, "alliance_name", s_allianceName, false);
 			}
 			else
 			{
 				m_allianceId = null;
 			}
 
-			m_allianceUnitTroopVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_visit_capacity", m_allianceUnitTroopVisitCapacity);
-			m_allianceUnitSpellVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_spell_visit_capacity", m_allianceUnitSpellVisitCapacity);
-			m_allianceUnitSiegeMachineVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_siege_visit_capacity", m_allianceUnitSiegeMachineVisitCapacity);
-			m_leagueType = LogicJSONHelper.GetInt(jsonObject, "league_type", m_leagueType);
-			m_expLevel = LogicJSONHelper.GetInt(jsonObject, "xp_level", m_expLevel);
+			i_allianceUnitTroopVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_visit_capacity", i_allianceUnitTroopVisitCapacity);
+			i_allianceUnitSpellVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_spell_visit_capacity", i_allianceUnitSpellVisitCapacity);
+			i_allianceUnitSiegeMachineVisitCapacity = LogicJSONHelper.GetInt(jsonObject, "alliance_unit_siege_visit_capacity", i_allianceUnitSiegeMachineVisitCapacity);
+			i_leagueType = LogicJSONHelper.GetInt(jsonObject, "league_type", i_leagueType);
+			i_expLevel = LogicJSONHelper.GetInt(jsonObject, "xp_level", i_expLevel);
 
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("units"), m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_CHARACTER]);
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("spells"), m_combatItemCount[LogicCombatItemData.COMBAT_ITEM_TYPE_SPELL]);
@@ -3657,19 +3657,19 @@ namespace Supercell.Magic.Logic.Avatar
 			m_laboratoryLevelVillage2 = LogicJSONHelper.GetInt(jsonObject, "lab_v2_lvl", m_laboratoryLevelVillage2);
 			m_petShopLevel = LogicJSONHelper.GetInt(jsonObject, "ps_lvl", m_petShopLevel);
 			m_recoveryBuildingLevel = LogicJSONHelper.GetInt(jsonObject, "rb_lvl", m_recoveryBuildingLevel);
-			m_barrackLevel = LogicJSONHelper.GetInt(jsonObject, "b_lvl", m_barrackLevel);
+			m_barrackLevel = LogicJSONHelper.GetInt(jsonObject, "m_lvl", m_barrackLevel);
 			m_darkBarrackLevel = LogicJSONHelper.GetInt(jsonObject, "db_lvl", m_darkBarrackLevel);
-			m_spellFactoryLevel = LogicJSONHelper.GetInt(jsonObject, "s_lvl", m_spellFactoryLevel);
+			m_spellFactoryLevel = LogicJSONHelper.GetInt(jsonObject, "m_lvl", m_spellFactoryLevel);
 			m_darkSpellFactoryLevel = LogicJSONHelper.GetInt(jsonObject, "ds_lvl", m_darkSpellFactoryLevel);
 			m_workshopLevel = LogicJSONHelper.GetInt(jsonObject, "w_lvl", m_workshopLevel);
 			m_blacksmithLevel = LogicJSONHelper.GetInt(jsonObject, "bs_lvl", m_blacksmithLevel);
 			m_heroTavernLevel = LogicJSONHelper.GetInt(jsonObject, "ht_lvl", m_heroTavernLevel);
-			m_score = LogicJSONHelper.GetInt(jsonObject, "score", m_score);
-			m_duelScore = LogicJSONHelper.GetInt(jsonObject, "duel_score", m_duelScore);
+			i_score = LogicJSONHelper.GetInt(jsonObject, "score", i_score);
+			i_duelScore = LogicJSONHelper.GetInt(jsonObject, "duel_score", i_duelScore);
 			SetMaxedOutArmy(LogicJSONHelper.GetBool(jsonObject, "booster_max_out_army"));
 			m_boosterHp = LogicJSONHelper.GetBool(jsonObject, "booster_hp");
-			m_redPackageState = LogicJSONHelper.GetInt(jsonObject, "red_package_state", 0);
-			m_restricted = LogicJSONHelper.GetBool(jsonObject, "restricted");
+			i_redPackageState = LogicJSONHelper.GetInt(jsonObject, "red_package_state", 0);
+			b_restricted = LogicJSONHelper.GetBool(jsonObject, "restricted");
 
 			LogicDataSlot.ReadFromJSON(jsonObject.GetJSONArray("character_item_upgrades"), m_characterItemUpgrade);
 			LogicDataPair.ReadFromJSON(jsonObject.GetJSONArray("character_item_equipped_characters"), m_characterItemEquippedCharacter);
@@ -3708,16 +3708,16 @@ namespace Supercell.Magic.Logic.Avatar
 
 		public override void SaveToReplay(LogicJSONObject jsonObject)
 		{
-			LogicJSONHelper.SetString(jsonObject, "name", m_name);
-			LogicJSONHelper.SetString(jsonObject, "alliance_name", m_allianceName ?? string.Empty);
+			LogicJSONHelper.SetString(jsonObject, "name", s_name);
+			LogicJSONHelper.SetString(jsonObject, "alliance_name", s_allianceName ?? string.Empty);
 
 			if (m_allianceId != null)
 			{
-				LogicJSONHelper.SetInt(jsonObject, "badge_id", m_allianceBadgeInfo);
-				LogicJSONHelper.SetInt(jsonObject, "alliance_exp_level", m_allianceExpLevel);
+				LogicJSONHelper.SetInt(jsonObject, "badge_id", i_allianceBadgeInfo);
+				LogicJSONHelper.SetInt(jsonObject, "alliance_exp_level", i_allianceExpLevel);
 			}
 
-			LogicJSONHelper.SetInt(jsonObject, "league_type", m_leagueType);
+			LogicJSONHelper.SetInt(jsonObject, "league_type", i_leagueType);
 
 			if (m_avatarId != null)
 			{
@@ -3807,15 +3807,15 @@ namespace Supercell.Magic.Logic.Avatar
 			LogicJSONHelper.SetInt(jsonObject, "lab_v2_lvl", m_laboratoryLevelVillage2);
 			LogicJSONHelper.SetInt(jsonObject, "ps_lvl", m_petShopLevel);
 			LogicJSONHelper.SetInt(jsonObject, "rb_lvl", m_recoveryBuildingLevel);
-			LogicJSONHelper.SetInt(jsonObject, "b_lvl", m_barrackLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_lvl", m_barrackLevel);
 			LogicJSONHelper.SetInt(jsonObject, "db_lvl", m_darkBarrackLevel);
-			LogicJSONHelper.SetInt(jsonObject, "s_lvl", m_spellFactoryLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_lvl", m_spellFactoryLevel);
 			LogicJSONHelper.SetInt(jsonObject, "ds_lvl", m_darkSpellFactoryLevel);
 			LogicJSONHelper.SetInt(jsonObject, "w_lvl", m_workshopLevel);
 			LogicJSONHelper.SetInt(jsonObject, "bs_lvl", m_blacksmithLevel);
 			LogicJSONHelper.SetInt(jsonObject, "ht_lvl", m_heroTavernLevel);
-			LogicJSONHelper.SetInt(jsonObject, "score", m_score);
-			LogicJSONHelper.SetInt(jsonObject, "duel_score", m_duelScore);
+			LogicJSONHelper.SetInt(jsonObject, "score", i_score);
+			LogicJSONHelper.SetInt(jsonObject, "duel_score", i_duelScore);
 
 			if (m_maxedOutArmy)
 			{
@@ -3827,12 +3827,12 @@ namespace Supercell.Magic.Logic.Avatar
 				LogicJSONHelper.SetBool(jsonObject, "booster_hp", true);
 			}
 
-			if (m_redPackageState != 0)
+			if (i_redPackageState != 0)
 			{
-				LogicJSONHelper.SetInt(jsonObject, "red_package_state", m_redPackageState);
+				LogicJSONHelper.SetInt(jsonObject, "red_package_state", i_redPackageState);
 			}
 
-			if (m_restricted)
+			if (b_restricted)
 			{
 				LogicJSONHelper.SetBool(jsonObject, "restricted", true);
 			}
@@ -3888,22 +3888,22 @@ namespace Supercell.Magic.Logic.Avatar
 				LogicJSONHelper.SetInt(jsonObject, "avatar_id_low", m_avatarId.GetLowerInt());
 			}
 
-			LogicJSONHelper.SetString(jsonObject, "name", m_name);
-			LogicJSONHelper.SetString(jsonObject, "alliance_name", m_allianceName ?? string.Empty);
-			LogicJSONHelper.SetInt(jsonObject, "xp_level", m_expLevel);
+			LogicJSONHelper.SetString(jsonObject, "name", s_name);
+			LogicJSONHelper.SetString(jsonObject, "alliance_name", s_allianceName ?? string.Empty);
+			LogicJSONHelper.SetInt(jsonObject, "xp_level", i_expLevel);
 
 			if (m_allianceId != null)
 			{
 				LogicJSONHelper.SetInt(jsonObject, "alliance_id_high", m_allianceId.GetHigherInt());
 				LogicJSONHelper.SetInt(jsonObject, "alliance_id_low", m_allianceId.GetLowerInt());
-				LogicJSONHelper.SetInt(jsonObject, "badge_id", m_allianceBadgeInfo);
-				LogicJSONHelper.SetInt(jsonObject, "alliance_exp_level", m_allianceExpLevel);
-				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_visit_capacity", m_allianceUnitTroopVisitCapacity);
-				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_spell_visit_capacity", m_allianceUnitSpellVisitCapacity);
-				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_siege_visit_capacity", m_allianceUnitSiegeMachineVisitCapacity);
+				LogicJSONHelper.SetInt(jsonObject, "badge_id", i_allianceBadgeInfo);
+				LogicJSONHelper.SetInt(jsonObject, "alliance_exp_level", i_allianceExpLevel);
+				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_visit_capacity", i_allianceUnitTroopVisitCapacity);
+				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_spell_visit_capacity", i_allianceUnitSpellVisitCapacity);
+				LogicJSONHelper.SetInt(jsonObject, "alliance_unit_siege_visit_capacity", i_allianceUnitSiegeMachineVisitCapacity);
 			}
 
-			LogicJSONHelper.SetInt(jsonObject, "league_type", m_leagueType);
+			LogicJSONHelper.SetInt(jsonObject, "league_type", i_leagueType);
 
 			if (resources != null || saveResources)
 			{
@@ -3963,22 +3963,22 @@ namespace Supercell.Magic.Logic.Avatar
 			LogicJSONHelper.SetInt(jsonObject, "lab_v2_lvl", m_laboratoryLevelVillage2);
 			LogicJSONHelper.SetInt(jsonObject, "ps_lvl", m_petShopLevel);
 			LogicJSONHelper.SetInt(jsonObject, "rb_lvl", m_recoveryBuildingLevel);
-			LogicJSONHelper.SetInt(jsonObject, "b_lvl", m_barrackLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_lvl", m_barrackLevel);
 			LogicJSONHelper.SetInt(jsonObject, "db_lvl", m_darkBarrackLevel);
-			LogicJSONHelper.SetInt(jsonObject, "s_lvl", m_spellFactoryLevel);
+			LogicJSONHelper.SetInt(jsonObject, "m_lvl", m_spellFactoryLevel);
 			LogicJSONHelper.SetInt(jsonObject, "ds_lvl", m_darkSpellFactoryLevel);
 			LogicJSONHelper.SetInt(jsonObject, "w_lvl", m_workshopLevel);
 			LogicJSONHelper.SetInt(jsonObject, "bs_lvl", m_blacksmithLevel);
 			LogicJSONHelper.SetInt(jsonObject, "ht_lvl", m_heroTavernLevel);
-			LogicJSONHelper.SetInt(jsonObject, "score", m_score);
-			LogicJSONHelper.SetInt(jsonObject, "duel_score", m_duelScore);
+			LogicJSONHelper.SetInt(jsonObject, "score", i_score);
+			LogicJSONHelper.SetInt(jsonObject, "duel_score", i_duelScore);
 
-			if (m_redPackageState != 0)
+			if (i_redPackageState != 0)
 			{
-				LogicJSONHelper.SetInt(jsonObject, "red_package_state", m_redPackageState);
+				LogicJSONHelper.SetInt(jsonObject, "red_package_state", i_redPackageState);
 			}
 
-			if (m_restricted)
+			if (b_restricted)
 			{
 				LogicJSONHelper.SetBool(jsonObject, "restricted", true);
 			}

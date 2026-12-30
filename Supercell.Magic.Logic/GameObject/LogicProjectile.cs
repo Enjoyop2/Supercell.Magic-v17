@@ -11,49 +11,49 @@ namespace Supercell.Magic.Logic.GameObject
 	{
 		public const int MAX_BOUNCES = 4;
 
-		private int m_minAttackRange;
-		private int m_maxAttackRange;
-		private int m_bounceCount;
-		private int m_damage;
-		private int m_damageTime;
-		private int m_damageRadius;
-		private int m_groupsId;
-		private int m_randomHitRange;
-		private int m_shockwaveAngle;
-		private int m_shockwavePushStrength;
-		private int m_shockwaveArcLength;
-		private int m_shockwaveExpandRadius;
-		private int m_myTeam;
-		private int m_value416; // 0 hits air, 1 ground, 2 both.
-		private int m_penetratingRadius;
-		private int m_penetratingExtraRange;
-		private int m_hitBuildingCount;
-		private int m_preferredTargetDamageMod;
-		private int m_value572;
-		private int m_pushBack;
-		private int m_pushBackTime;
-		private int m_pushBackHousingLimit;
-		private int m_frostOnHitTime;
-		private int m_frostOnHitPercent;
-		private int m_stunTime;
-		private int m_speedMod;
-		private int m_statusEffectTime;
-		private int m_travelTime;
-		private int m_stopToTargetTime;
-		private int m_retargetTimer;
-		private int m_areaShieldSpeed;
-		private int m_areaShieldDelay;
-		private int m_value596;
-		private int m_value600;
-		private int m_value624;
+		private int i_minAttackRange;
+		private int i_maxAttackRange;
+		private int i_bounceCount;
+		private int i_damage;
+		private int i_damageTime;
+		private int i_damageRadius;
+		private int i_groupsId;
+		private int i_randomHitRange;
+		private int i_shockwaveAngle;
+		private int i_shockwavePushStrength;
+		private int i_shockwaveArcLength;
+		private int i_shockwaveExpandRadius;
+		private int i_myTeam;
+		private int i_value416; // 0 hits air, 1 ground, 2 both.
+		private int i_penetratingRadius;
+		private int i_penetratingExtraRange;
+		private int i_hitBuildingCount;
+		private int i_preferredTargetDamageMod;
+		private int i_value572;
+		private int i_pushBack;
+		private int i_pushBackTime;
+		private int i_pushBackHousingLimit;
+		private int i_frostOnHitTime;
+		private int i_frostOnHitPercent;
+		private int i_stunTime;
+		private int i_speedMod;
+		private int i_statusEffectTime;
+		private int i_travelTime;
+		private int i_stopToTargetTime;
+		private int i_retargetTimer;
+		private int i_areaShieldSpeed;
+		private int i_areaShieldDelay;
+		private int i_value596;
+		private int i_value600;
+		private int i_value624;
 
-		private bool m_bounceProjectile;
-		private bool m_targetGroups;
-		private bool m_penetrating;
-		private bool m_dummy;
-		private bool m_targetReached;
-		private bool m_value576; // Is pulling its target.
-		private bool m_value577; // Will pull its target.
+		private bool b_bounceProjectile;
+		private bool b_targetGroups;
+		private bool b_penetrating;
+		private bool b_dummy;
+		private bool b_targetReached;
+		private bool b_value576; // Is pulling its target.
+		private bool b_value577; // Will pull its target.
 
 		private LogicGameObject m_groups;
 		private LogicGameObject m_target;
@@ -77,10 +77,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public LogicProjectile(LogicGameObjectData data, LogicLevel level, int villageType) : base(data, level, villageType)
 		{
-			m_myTeam = -1;
-			m_value416 = 1;
-			m_value572 = 100;
-			m_value624 = -1;
+			i_myTeam = -1;
+			i_value416 = 1;
+			i_value572 = 100;
+			i_value624 = -1;
 			m_targetPosition = new LogicVector2();
 			m_unk144 = new LogicVector2();
 			m_unk152 = new LogicVector2();
@@ -139,10 +139,10 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				m_groups = null;
 
-				if (m_targetGroups)
+				if (b_targetGroups)
 				{
 					m_target = null;
-					m_targetGroups = false;
+					b_targetGroups = false;
 				}
 			}
 
@@ -169,7 +169,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public override bool ShouldDestruct()
 		{
-			return m_targetReached && m_damageTime == -0x80000000 && !m_value576;
+			return b_targetReached && i_damageTime == -0x80000000 && !b_value576;
 		}
 
 		public override bool IsUnbuildable()
@@ -179,7 +179,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetDummyProjectile(bool dummy)
 		{
-			m_dummy = dummy;
+			b_dummy = dummy;
 		}
 
 		public LogicEffectData GetHitEffect()
@@ -195,47 +195,47 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetDamage(int damage)
 		{
-			m_damage = damage;
+			i_damage = damage;
 		}
 
 		public void SetSpeedMod(int speed)
 		{
-			m_speedMod = speed;
+			i_speedMod = speed;
 		}
 
 		public void SetStatusEffectTime(int time)
 		{
-			m_statusEffectTime = time;
+			i_statusEffectTime = time;
 		}
 
 		/// <summary>The damage against heroes in percent.</summary>
 		public void SetValue572(int value)
 		{
-			m_value572 = value;
+			i_value572 = value;
 		}
 
 		/// <summary>The damage boost of the attacker in percent.</summary>
 		public void SetValue596(int value)
 		{
-			m_value596 = value;
+			i_value596 = value;
 		}
 
 		/// <summary>The boost that the mini level of a building gives the spell of its projectile.</summary>
 		public void SetValue600(int value)
 		{
-			m_value600 = value;
+			i_value600 = value;
 		}
 
 		/// <summary>The bunker unit that the projectile carries, and its level.</summary>
 		public void SetValue616(LogicCombatItemData data, int upgLevel)
 		{
 			m_value616 = data;
-			m_value624 = upgLevel;
+			i_value624 = upgLevel;
 		}
 
 		public void SetBounceCount(int value)
 		{
-			m_bounceCount = value;
+			i_bounceCount = value;
 
 			if (value > 0 && m_bounceTargets == null)
 			{
@@ -246,7 +246,7 @@ namespace Supercell.Magic.Logic.GameObject
 		public void SetInitialPosition(LogicGameObject groups, int x, int y)
 		{
 			m_groups = groups;
-			m_groupsId = groups != null ? groups.GetGlobalID() : 0;
+			i_groupsId = groups != null ? groups.GetGlobalID() : 0;
 
 			LogicProjectileData data = GetProjectileData();
 			LogicCombatComponent combatComponent = groups != null ? groups.GetCombatComponent() : null;
@@ -255,7 +255,7 @@ namespace Supercell.Magic.Logic.GameObject
 			{
 				if (combatComponent != null && combatComponent.GetAttackerItemData() != null &&
 					(combatComponent.IsPenetratingProjectile() || combatComponent.GetAttackerItemData().GetShockwavePushStrength() > 0) ||
-					groups.GetGameObjectType() == LogicGameObjectType.TRAP && m_penetrating)
+					groups.GetGameObjectType() == LogicGameObjectType.TRAP && b_penetrating)
 				{
 					m_hitGameObjects = new LogicArrayList<LogicGameObject>(8);
 				}
@@ -305,7 +305,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			LogicBuilding building = groups != null && groups.GetGameObjectType() == LogicGameObjectType.BUILDING ? (LogicBuilding)groups : null;
 
-			m_targetGroups = building != null && combatComponent != null && combatComponent.GetAttackerItemData().GetTargetGroups();
+			b_targetGroups = building != null && combatComponent != null && combatComponent.GetAttackerItemData().GetTargetGroups();
 
 			if (building != null && data.GetReturningProjectile())
 			{
@@ -314,7 +314,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (data.GetPullTarget())
 			{
-				m_value577 = true;
+				b_value577 = true;
 
 				if (building != null)
 				{
@@ -329,16 +329,16 @@ namespace Supercell.Magic.Logic.GameObject
 			m_target = target;
 			m_targetPosition.m_x = target.GetMidX() * 8;
 			m_targetPosition.m_y = target.GetMidY() * 8;
-			m_value416 = 1;
+			i_value416 = 1;
 
 			if (target.GetGameObjectType() == LogicGameObjectType.CHARACTER)
 			{
-				m_randomHitRange = target.GetTargetedEffectOffset();
+				i_randomHitRange = target.GetTargetedEffectOffset();
 
 				if (target.IsFlying())
 				{
-					m_randomHitRange *= 2;
-					m_value416 = 0;
+					i_randomHitRange *= 2;
+					i_value416 = 0;
 				}
 
 				if (randomHitPosition)
@@ -382,14 +382,14 @@ namespace Supercell.Magic.Logic.GameObject
 
 				m_targetPosition.Add(m_unk168);
 
-				m_randomHitRange = 150;
+				i_randomHitRange = 150;
 			}
 
 			LogicCombatComponent combatComponent = m_groups != null ? m_groups.GetCombatComponent() : null;
 
 			if (combatComponent != null && combatComponent.GetAttackerItemData().GetSplashAirAndGround() || GetProjectileData().GetHitsGroundAndAir())
 			{
-				m_value416 = 2;
+				i_value416 = 2;
 			}
 		}
 
@@ -397,32 +397,32 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			m_targetPosition.m_x = x * 8;
 			m_targetPosition.m_y = y * 8;
-			m_myTeam = team;
-			m_randomHitRange = randomHitRange;
+			i_myTeam = team;
+			i_randomHitRange = randomHitRange;
 
 			LogicProjectileData data = GetProjectileData();
 			LogicCombatComponent combatComponent = m_groups != null ? m_groups.GetCombatComponent() : null;
 
 			if (combatComponent != null && combatComponent.GetAttackerItemData().GetSplashAirAndGround())
 			{
-				m_randomHitRange = 500;
-				m_value416 = 2;
+				i_randomHitRange = 500;
+				i_value416 = 2;
 			}
 			else if (data.GetHitsGroundAndAir())
 			{
-				m_value416 = 2;
+				i_value416 = 2;
 
 				if (data.GetRandomHitPositionOnCharacters())
 				{
 					int rnd = Rand(x + y);
 					int offset = rnd > 0 ? rnd & 0xFF : -(-rnd & 0xFF);
 
-					m_randomHitRange += flyingTarget ? -offset : offset;
+					i_randomHitRange += flyingTarget ? -offset : offset;
 				}
 			}
 			else
 			{
-				m_value416 = flyingTarget ? 0 : 1;
+				i_value416 = flyingTarget ? 0 : 1;
 			}
 		}
 
@@ -431,40 +431,40 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			m_targetPosition.m_x = x * 8;
 			m_targetPosition.m_y = y * 8;
-			m_myTeam = team;
-			m_randomHitRange = randomHitRange;
-			m_value416 = flyingTarget ? 0 : 1;
+			i_myTeam = team;
+			i_randomHitRange = randomHitRange;
+			i_value416 = flyingTarget ? 0 : 1;
 			m_unk248.m_x = startX;
 			m_unk248.m_y = startY;
-			m_shockwaveAngle = shockwaveAngle;
-			m_shockwaveArcLength = shockwaveArcLength;
-			m_shockwaveExpandRadius = shockwaveExpandRadius;
-			m_minAttackRange = minAttackRange;
-			m_maxAttackRange = maxAttackRange;
-			m_shockwavePushStrength = shockwavePushStrength;
-			m_damage = damage;
+			i_shockwaveAngle = shockwaveAngle;
+			i_shockwaveArcLength = shockwaveArcLength;
+			i_shockwaveExpandRadius = shockwaveExpandRadius;
+			i_minAttackRange = minAttackRange;
+			i_maxAttackRange = maxAttackRange;
+			i_shockwavePushStrength = shockwavePushStrength;
+			i_damage = damage;
 		}
 
 		public void SetPenetratingInfo(int radius, int extraRange)
 		{
-			m_penetrating = true;
-			m_penetratingRadius = radius;
-			m_penetratingExtraRange = extraRange;
+			b_penetrating = true;
+			i_penetratingRadius = radius;
+			i_penetratingExtraRange = extraRange;
 		}
 
 		public int GetMyTeam()
 		{
-			return m_myTeam;
+			return i_myTeam;
 		}
 
 		public void SetMyTeam(int team)
 		{
-			m_myTeam = team;
+			i_myTeam = team;
 		}
 
 		public void SetDamageRadius(int radius)
 		{
-			m_damageRadius = radius;
+			i_damageRadius = radius;
 		}
 
 		/// <param name="preferredTarget">What the bounces of the projectile prefer to hit.</param>
@@ -473,7 +473,7 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			m_preferredTarget = preferredTarget;
 			m_value400 = damageModTarget;
-			m_preferredTargetDamageMod = preferredTargetDamageMod;
+			i_preferredTargetDamageMod = preferredTargetDamageMod;
 		}
 
 		public void SetSecondaryTargetClass(LogicData data)
@@ -483,20 +483,20 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void SetPushback(int force, int time, int housingLimit)
 		{
-			m_pushBack = force;
-			m_pushBackTime = time;
-			m_pushBackHousingLimit = housingLimit;
+			i_pushBack = force;
+			i_pushBackTime = time;
+			i_pushBackHousingLimit = housingLimit;
 		}
 
 		public void SetFrostOnHit(int time, int percent)
 		{
-			m_frostOnHitTime = time;
-			m_frostOnHitPercent = percent;
+			i_frostOnHitTime = time;
+			i_frostOnHitPercent = percent;
 		}
 
 		public void SetStunTime(int time)
 		{
-			m_stunTime = time;
+			i_stunTime = time;
 		}
 
 		public int GetTargetX()
@@ -516,7 +516,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void AddNewTargetPosToList(LogicVector2 pos)
 		{
-			m_bounceProjectile = true;
+			b_bounceProjectile = true;
 
 			for (int i = 0; i < LogicProjectile.MAX_BOUNCES; i++)
 			{
@@ -532,17 +532,17 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicVector2 pos = new LogicVector2(GetMidX() - (m_targetPosition.m_x >> 3), GetMidY() - (m_targetPosition.m_y >> 3));
 
-			int shockwaveLength = m_maxAttackRange - pos.GetLength();
+			int shockwaveLength = i_maxAttackRange - pos.GetLength();
 
 			pos.Destruct();
 
-			if (shockwaveLength < m_minAttackRange || shockwaveLength == 0)
+			if (shockwaveLength < i_minAttackRange || shockwaveLength == 0)
 			{
 				return 0;
 			}
 
-			int arcLength = (m_shockwaveArcLength << 9) / 100;
-			int expandRadius = (m_shockwaveExpandRadius << 9) / 100;
+			int arcLength = (i_shockwaveArcLength << 9) / 100;
+			int expandRadius = (i_shockwaveExpandRadius << 9) / 100;
 			int expandedArcLength = expandRadius != 0 ? arcLength * shockwaveLength / expandRadius : 0;
 
 			if (expandedArcLength >= 0)
@@ -562,12 +562,12 @@ namespace Supercell.Magic.Logic.GameObject
 
 			position.Destruct();
 
-			if (maxRadius >= m_minAttackRange)
+			if (maxRadius >= i_minAttackRange)
 			{
-				int minRadius = LogicMath.Max(maxRadius - 512, m_minAttackRange);
+				int minRadius = LogicMath.Max(maxRadius - 512, i_minAttackRange);
 				int halfConeAngle = GetShockwaveConeAngle() >> 1;
-				int boostSpeed = m_speedMod * (m_maxAttackRange - maxRadius) / m_maxAttackRange;
-				int boostTime = m_statusEffectTime * (m_maxAttackRange - maxRadius) / (16 * m_maxAttackRange);
+				int boostSpeed = i_speedMod * (i_maxAttackRange - maxRadius) / i_maxAttackRange;
+				int boostTime = i_statusEffectTime * (i_maxAttackRange - maxRadius) / (16 * i_maxAttackRange);
 
 				LogicArrayList<LogicComponent> components = GetComponentManager().GetComponents(LogicComponentType.MOVEMENT);
 				LogicVector2 pushBack = new LogicVector2();
@@ -623,14 +623,14 @@ namespace Supercell.Magic.Logic.GameObject
 					pushBack.Set(distanceX, distanceY);
 
 					int distance = pushBack.Normalize(512);
-					int angle = LogicMath.NormalizeAngle180(LogicMath.NormalizeAngle180(pushBack.GetAngle()) - LogicMath.NormalizeAngle180(m_shockwaveAngle));
+					int angle = LogicMath.NormalizeAngle180(LogicMath.NormalizeAngle180(pushBack.GetAngle()) - LogicMath.NormalizeAngle180(i_shockwaveAngle));
 
 					if (LogicMath.Abs(angle) >= halfConeAngle)
 					{
 						continue;
 					}
 
-					int pushStrength = LogicMath.Min((100 * (m_maxAttackRange - distance) + 25600) / 512, m_shockwavePushStrength);
+					int pushStrength = LogicMath.Min((100 * (i_maxAttackRange - distance) + 25600) / 512, i_shockwavePushStrength);
 
 					movementComponent.GetMovementSystem().PushBackFromShockwave(pushBack, pushStrength, 750, m_globalId);
 
@@ -641,7 +641,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (m_hitGameObjects.IndexOf(parent) == -1)
 					{
-						HitGameObject(parent, m_damage);
+						HitGameObject(parent, i_damage);
 						m_hitGameObjects.Add(parent);
 					}
 				}
@@ -652,7 +652,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void HitGameObject(LogicGameObject gameObject, int damage)
 		{
-			if (gameObject == null || m_dummy || gameObject.GetHitpointComponent() == null)
+			if (gameObject == null || b_dummy || gameObject.GetHitpointComponent() == null)
 			{
 				return;
 			}
@@ -664,44 +664,44 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (LogicCombatComponent.IsPreferredTarget(m_value400, gameObject))
 			{
-				totalDamage = m_preferredTargetDamageMod * damage / 100;
+				totalDamage = i_preferredTargetDamageMod * damage / 100;
 			}
 
 			if (gameObject.GetData().GetDataType() == LogicDataType.HERO)
 			{
-				totalDamage = m_value572 * totalDamage / 100;
+				totalDamage = i_value572 * totalDamage / 100;
 			}
 
 			if (data.GetScaleDamageByDistance() && data.GetMaxTravelTime() > 0)
 			{
-				totalDamage -= LogicMath.Min(m_travelTime * totalDamage / data.GetMaxTravelTime(), totalDamage);
+				totalDamage -= LogicMath.Min(i_travelTime * totalDamage / data.GetMaxTravelTime(), totalDamage);
 			}
 
 			if (totalDamage >= 0 || !hitpointComponent.IsImmuneToHealing())
 			{
-				if (m_damageRadius > 0)
+				if (i_damageRadius > 0)
 				{
-					int damageFalloffMin = data.GetDamageFalloffMin(m_value596);
+					int damageFalloffMin = data.GetDamageFalloffMin(i_value596);
 					int immunityMask = damage < 0 ? 60 : 0;
 
 					if (damageFalloffMin < 0 || damageFalloffMin >= damage)
 					{
-						m_level.AreaDamage(m_groupsId, gameObject.GetMidX(), gameObject.GetMidY(), m_damageRadius, damage, m_value400,
-												m_preferredTargetDamageMod, m_hitEffect, m_myTeam, m_unk160, m_value416, immunityMask,
-												m_pushBack, m_pushBackTime, m_pushBackHousingLimit, false, m_value572, 0, m_groups,
+						m_level.AreaDamage(i_groupsId, gameObject.GetMidX(), gameObject.GetMidY(), i_damageRadius, damage, m_value400,
+												i_preferredTargetDamageMod, m_hitEffect, i_myTeam, m_unk160, i_value416, immunityMask,
+												i_pushBack, i_pushBackTime, i_pushBackHousingLimit, false, i_value572, 0, m_groups,
 												100, 0, 0, 0, false);
 					}
 					else
 					{
-						m_level.AreaDamageFalloff(m_groupsId, gameObject.GetMidX(), gameObject.GetMidY(), m_damageRadius, damage, damageFalloffMin, 0,
-													   m_damageRadius, m_value400, m_preferredTargetDamageMod, m_hitEffect, m_myTeam,
-													   m_unk160, m_value416, immunityMask, m_pushBack, m_pushBackTime, m_pushBackHousingLimit,
-													   false, m_value572, 0, m_groups, 0, 0, false, 0);
+						m_level.AreaDamageFalloff(i_groupsId, gameObject.GetMidX(), gameObject.GetMidY(), i_damageRadius, damage, damageFalloffMin, 0,
+													   i_damageRadius, m_value400, i_preferredTargetDamageMod, m_hitEffect, i_myTeam,
+													   m_unk160, i_value416, immunityMask, i_pushBack, i_pushBackTime, i_pushBackHousingLimit,
+													   false, i_value572, 0, m_groups, 0, 0, false, 0);
 					}
 				}
 				else
 				{
-					hitpointComponent.CauseDamage(totalDamage, m_groupsId, m_groups);
+					hitpointComponent.CauseDamage(totalDamage, i_groupsId, m_groups);
 
 					LogicCombatComponent combatComponent = gameObject.GetCombatComponent();
 
@@ -710,9 +710,9 @@ namespace Supercell.Magic.Logic.GameObject
 						combatComponent.ReflectionHit(m_groups);
 					}
 
-					if (m_penetrating && m_frostOnHitTime > 0)
+					if (b_penetrating && i_frostOnHitTime > 0)
 					{
-						gameObject.Freeze(m_frostOnHitTime, 0, m_frostOnHitPercent);
+						gameObject.Freeze(i_frostOnHitTime, 0, i_frostOnHitPercent);
 					}
 
 					if (m_groups != null && m_groups.GetGameObjectType() == LogicGameObjectType.CHARACTER)
@@ -794,19 +794,19 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void UpdateDamage(int percentage)
 		{
-			m_damageTime -= 16;
+			i_damageTime -= 16;
 
-			if (m_damageTime > 0)
+			if (i_damageTime > 0)
 			{
 				return;
 			}
 
-			m_damageTime = -0x80000000;
+			i_damageTime = -0x80000000;
 
 			LogicProjectileData data = GetProjectileData();
 
-			int damage = m_damage * percentage / 100;
-			bool alreadyHit = data.GetTrackTarget() && m_penetrating && m_target != null && m_hitGameObjects != null &&
+			int damage = i_damage * percentage / 100;
+			bool alreadyHit = data.GetTrackTarget() && b_penetrating && m_target != null && m_hitGameObjects != null &&
 							  m_hitGameObjects.IndexOf(m_target) != -1;
 
 			if (m_target != null)
@@ -817,35 +817,35 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			if (m_target == null && !m_penetrating && m_damageRadius > 0 && m_shockwavePushStrength == 0)
+			if (m_target == null && !b_penetrating && i_damageRadius > 0 && i_shockwavePushStrength == 0)
 			{
 				int immunityMask = damage < 0 ? 60 : 0;
-				int damageFalloffMin = data.GetDamageFalloffMin(m_value596);
+				int damageFalloffMin = data.GetDamageFalloffMin(i_value596);
 				int x = m_targetPosition.m_x >> 3;
 				int y = m_targetPosition.m_y >> 3;
 
 				if (damageFalloffMin < 0 || damage <= damageFalloffMin)
 				{
-					m_level.AreaDamage(m_groupsId, x, y, m_damageRadius, damage, m_value400, m_preferredTargetDamageMod, m_hitEffect,
-											m_myTeam, m_unk160, m_value416, immunityMask, m_pushBack, m_pushBackTime,
-											m_pushBackHousingLimit, false, m_value572, 0, m_groups, 100, 0, 0, 0, false);
+					m_level.AreaDamage(i_groupsId, x, y, i_damageRadius, damage, m_value400, i_preferredTargetDamageMod, m_hitEffect,
+											i_myTeam, m_unk160, i_value416, immunityMask, i_pushBack, i_pushBackTime,
+											i_pushBackHousingLimit, false, i_value572, 0, m_groups, 100, 0, 0, 0, false);
 				}
 				else
 				{
-					m_level.AreaDamageFalloff(m_groupsId, x, y, m_damageRadius, damage, damageFalloffMin, 0, m_damageRadius, m_value400,
-												   m_preferredTargetDamageMod, m_hitEffect, m_myTeam, m_unk160, m_value416, immunityMask,
-												   m_pushBack, m_pushBackTime, m_pushBackHousingLimit, false, m_value572, 0,
+					m_level.AreaDamageFalloff(i_groupsId, x, y, i_damageRadius, damage, damageFalloffMin, 0, i_damageRadius, m_value400,
+												   i_preferredTargetDamageMod, m_hitEffect, i_myTeam, m_unk160, i_value416, immunityMask,
+												   i_pushBack, i_pushBackTime, i_pushBackHousingLimit, false, i_value572, 0,
 												   m_groups, 0, 0, false, 0);
 				}
 
-				if (m_speedMod != 0 && m_statusEffectTime > 0)
+				if (i_speedMod != 0 && i_statusEffectTime > 0)
 				{
-					m_level.AreaBoost(x, y, m_damageRadius, m_speedMod, m_speedMod, 0, 0, m_statusEffectTime >> 4, 0, false, false, 4, -1, null);
+					m_level.AreaBoost(x, y, i_damageRadius, i_speedMod, i_speedMod, 0, 0, i_statusEffectTime >> 4, 0, false, false, 4, -1, null);
 				}
 
 				if (data.GetSlowdownDefensePercent() > 0)
 				{
-					m_level.AreaBoostBuildings(x, y, m_damageRadius, 0, -data.GetSlowdownDefensePercent(), 120, 0, -1);
+					m_level.AreaBoostBuildings(x, y, i_damageRadius, 0, -data.GetSlowdownDefensePercent(), 120, 0, -1);
 				}
 			}
 		}
@@ -861,27 +861,27 @@ namespace Supercell.Magic.Logic.GameObject
 				if (character.GetRecalled() && !character.GetValue394() || data.GetRetargetRadius() > 0 && !character.IsAlive())
 				{
 					m_target = null;
-					m_retargetTimer = 0;
+					i_retargetTimer = 0;
 				}
 			}
 
-			if (data.GetMaxTravelTime() > 0 && data.GetMaxTravelTime() < m_travelTime)
+			if (data.GetMaxTravelTime() > 0 && data.GetMaxTravelTime() < i_travelTime)
 			{
 				m_targetPosition.Set(GetX() * 8, GetY() * 8);
 				m_target = null;
-				m_retargetTimer = 0;
+				i_retargetTimer = 0;
 			}
 
 			if (m_target == null && data.GetRetargetRadius() > 0)
 			{
-				if (m_retargetTimer != 0)
+				if (i_retargetTimer != 0)
 				{
-					m_retargetTimer -= LogicMath.Min(m_retargetTimer, 16);
+					i_retargetTimer -= LogicMath.Min(i_retargetTimer, 16);
 				}
 				else
 				{
 					m_target = FindTargetNear(m_targetPosition.m_x >> 3, m_targetPosition.m_y >> 3, data.GetRetargetRadius());
-					m_retargetTimer = data.GetRetargetTimer();
+					i_retargetTimer = data.GetRetargetTimer();
 				}
 			}
 		}
@@ -899,7 +899,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			bool parallelToAxis = direction.m_x == 0 || direction.m_y == 0;
 
-			int damage = m_damage * damageMultiplier / 100;
+			int damage = i_damage * damageMultiplier / 100;
 			int hitBoxWidth = data.GetPenetratingHitBoxWidth();
 			int halfWidth = hitBoxWidth / 2;
 			int midX = GetMidX();
@@ -910,7 +910,7 @@ namespace Supercell.Magic.Logic.GameObject
 				LogicHitpointComponent hitpointComponent = (LogicHitpointComponent)components[i];
 				LogicGameObject parent = hitpointComponent.GetParent();
 
-				if (parent.IsHidden() || hitpointComponent.GetTeam() == m_myTeam || hitpointComponent.GetHitpoints() <= 0)
+				if (parent.IsHidden() || hitpointComponent.GetTeam() == i_myTeam || hitpointComponent.GetHitpoints() <= 0)
 				{
 					continue;
 				}
@@ -924,7 +924,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				LogicMovementComponent movementComponent = parent.GetMovementComponent();
 
-				if (m_value416 == 1 && parent.IsFlying() || m_value416 == 0 && !parent.IsFlying())
+				if (i_value416 == 1 && parent.IsFlying() || i_value416 == 0 && !parent.IsFlying())
 				{
 					continue;
 				}
@@ -943,7 +943,7 @@ namespace Supercell.Magic.Logic.GameObject
 					distanceY = LogicMath.Clamp(GetY(), parent.GetY(), parent.GetY() + (parent.GetHeightInTiles() << 9) - 1) - midY;
 				}
 
-				if (LogicMath.Abs(distanceX) > m_penetratingRadius || LogicMath.Abs(distanceY) > m_penetratingRadius)
+				if (LogicMath.Abs(distanceX) > i_penetratingRadius || LogicMath.Abs(distanceY) > i_penetratingRadius)
 				{
 					continue;
 				}
@@ -952,7 +952,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (hitBoxWidth < 2)
 				{
-					if (distanceSquared > m_penetratingRadius * m_penetratingRadius)
+					if (distanceSquared > i_penetratingRadius * i_penetratingRadius)
 					{
 						continue;
 					}
@@ -968,8 +968,8 @@ namespace Supercell.Magic.Logic.GameObject
 
 					if (parallelToAxis)
 					{
-						int hitBoxX = direction.m_x != 0 ? halfWidth : m_penetratingRadius;
-						int hitBoxY = direction.m_x != 0 ? m_penetratingRadius : halfWidth;
+						int hitBoxX = direction.m_x != 0 ? halfWidth : i_penetratingRadius;
+						int hitBoxY = direction.m_x != 0 ? i_penetratingRadius : halfWidth;
 
 						hit = movementComponent != null
 							? LogicRect.IsPointInsideRectangle(midX - hitBoxX, midY - hitBoxY, midX + hitBoxX, midY + hitBoxY, parentX, parentY)
@@ -980,7 +980,7 @@ namespace Supercell.Magic.Logic.GameObject
 					else
 					{
 						direction.Normalize(halfWidth);
-						side.Normalize(m_penetratingRadius);
+						side.Normalize(i_penetratingRadius);
 
 						int x1 = midX - direction.m_x - side.m_x;
 						int y1 = midY - direction.m_y - side.m_y;
@@ -1041,7 +1041,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 				push.Set(direction.m_x, direction.m_y);
 
-				if (movementComponent != null && m_pushBack > 0)
+				if (movementComponent != null && i_pushBack > 0)
 				{
 					ApplyPushback((LogicCharacter)parent, push, false);
 				}
@@ -1059,10 +1059,10 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					if (parent.GetGameObjectType() == LogicGameObjectType.BUILDING && !parent.IsWall())
 					{
-						m_hitBuildingCount += 1;
+						i_hitBuildingCount += 1;
 					}
 
-					if (m_hitBuildingCount >= data.GetMaxHitBuildings())
+					if (i_hitBuildingCount >= data.GetMaxHitBuildings())
 					{
 						m_targetPosition.Set(m_unk276.m_x, m_unk276.m_y);
 					}
@@ -1078,27 +1078,27 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			base.SubTick();
 
-			m_areaShieldSpeed = 0;
+			i_areaShieldSpeed = 0;
 
 			bool isInAreaShield = false;
 			int damagePercentage = 100;
 
-			if (m_myTeam == 1)
+			if (i_myTeam == 1)
 			{
 				LogicVector2 areaShield = new LogicVector2();
 
 				if (m_level.GetProjectileShieldInfo(GetMidX(), GetMidY(), areaShield))
 				{
-					m_areaShieldSpeed = areaShield.m_x;
+					i_areaShieldSpeed = areaShield.m_x;
 
 					isInAreaShield = true;
 					damagePercentage = areaShield.m_y;
 				}
 			}
 
-			if (m_targetReached)
+			if (b_targetReached)
 			{
-				if (m_value576)
+				if (b_value576)
 				{
 					LogicMovementComponent movementComponent = null;
 
@@ -1111,10 +1111,10 @@ namespace Supercell.Magic.Logic.GameObject
 						movementComponent = m_target.GetMovementComponent();
 					}
 
-					m_value576 = m_target != null && m_target.IsAlive() && m_groups != null && m_groups.IsAlive() &&
+					b_value576 = m_target != null && m_target.IsAlive() && m_groups != null && m_groups.IsAlive() &&
 									  movementComponent != null && movementComponent.GetMovementSystem().IsPushed();
 
-					if (!m_value576 && movementComponent != null)
+					if (!b_value576 && movementComponent != null)
 					{
 						movementComponent.GetMovementSystem().ClearPushBack();
 					}
@@ -1123,12 +1123,12 @@ namespace Supercell.Magic.Logic.GameObject
 					{
 						LogicBuilding building = (LogicBuilding)m_groups;
 
-						building.SetValue349(m_value576);
-						building.SetValue350(!m_value576 && !m_value577);
+						building.SetValue349(b_value576);
+						building.SetValue350(!b_value576 && !b_value577);
 					}
 				}
 
-				if (m_damageTime > 0)
+				if (i_damageTime > 0)
 				{
 					UpdateDamage(damagePercentage);
 				}
@@ -1136,7 +1136,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return;
 			}
 
-			if (m_targetGroups && m_target != null && m_groups != null)
+			if (b_targetGroups && m_target != null && m_groups != null)
 			{
 				LogicCombatComponent combatComponent = m_groups.GetCombatComponent();
 
@@ -1148,18 +1148,18 @@ namespace Supercell.Magic.Logic.GameObject
 
 			UpdateTarget();
 
-			if (m_penetrating)
+			if (b_penetrating)
 			{
 				UpdatePenetrating(damagePercentage);
 			}
 
 			if (isInAreaShield)
 			{
-				m_areaShieldDelay = LogicMath.Min(m_areaShieldDelay, 184) + 16;
+				i_areaShieldDelay = LogicMath.Min(i_areaShieldDelay, 184) + 16;
 			}
-			else if (m_areaShieldDelay > 0)
+			else if (i_areaShieldDelay > 0)
 			{
-				m_areaShieldDelay = LogicMath.Max(m_areaShieldDelay, 4) - 4;
+				i_areaShieldDelay = LogicMath.Max(i_areaShieldDelay, 4) - 4;
 			}
 
 			if (m_target != null && m_target.GetMovementComponent() != null)
@@ -1167,7 +1167,7 @@ namespace Supercell.Magic.Logic.GameObject
 				int x = m_unk168.m_x + m_target.GetMidX() * 8;
 				int y = m_unk168.m_y + m_target.GetMidY() * 8;
 
-				if (m_areaShieldDelay == 0)
+				if (i_areaShieldDelay == 0)
 				{
 					m_targetPosition.Set(x, y);
 				}
@@ -1200,9 +1200,9 @@ namespace Supercell.Magic.Logic.GameObject
 			m_unk144.m_x = m_targetPosition.m_x - m_unk276.m_x;
 			m_unk144.m_y = m_targetPosition.m_y - m_unk276.m_y;
 
-			int distance = (200 - m_areaShieldDelay) * (GetSpeed() - m_areaShieldSpeed) / 25 + 8 * m_areaShieldSpeed;
+			int distance = (200 - i_areaShieldDelay) * (GetSpeed() - i_areaShieldSpeed) / 25 + 8 * i_areaShieldSpeed;
 
-			if (distance * distance >= m_unk144.GetDistanceSquaredTo(0, 0) && m_travelTime >= data.GetFixedTravelTime())
+			if (distance * distance >= m_unk144.GetDistanceSquaredTo(0, 0) && i_travelTime >= data.GetFixedTravelTime())
 			{
 				TargetReached(damagePercentage);
 			}
@@ -1225,9 +1225,9 @@ namespace Supercell.Magic.Logic.GameObject
 
 				m_unk144.Normalize(distance);
 
-				if (m_stopToTargetTime != 0)
+				if (i_stopToTargetTime != 0)
 				{
-					m_stopToTargetTime = LogicMath.Max(m_stopToTargetTime, 16) - 16;
+					i_stopToTargetTime = LogicMath.Max(i_stopToTargetTime, 16) - 16;
 				}
 				else
 				{
@@ -1240,12 +1240,12 @@ namespace Supercell.Magic.Logic.GameObject
 				m_unk160.m_y = m_unk144.m_y >> 3;
 			}
 
-			if (m_shockwavePushStrength > 0)
+			if (i_shockwavePushStrength > 0)
 			{
-				ApplyShockwaveEffect(m_myTeam, m_value416);
+				ApplyShockwaveEffect(i_myTeam, i_value416);
 			}
 
-			m_travelTime += 16;
+			i_travelTime += 16;
 		}
 
 		public void TargetReached(int damagePercent)
@@ -1253,7 +1253,7 @@ namespace Supercell.Magic.Logic.GameObject
 			LogicProjectileData data = GetProjectileData();
 			LogicBuilding building = m_groups != null && m_groups.GetGameObjectType() == LogicGameObjectType.BUILDING ? (LogicBuilding)m_groups : null;
 
-			if (m_penetrating && data.GetReturningProjectile())
+			if (b_penetrating && data.GetReturningProjectile())
 			{
 				int startX = m_unk248.m_x * 8;
 				int startY = m_unk248.m_y * 8;
@@ -1276,16 +1276,16 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_damageTime = data.GetDamageDelay();
+			i_damageTime = data.GetDamageDelay();
 			UpdateDamage(damagePercent);
 
-			bool extended = data.GetTrackTarget() && m_penetrating && m_target != null;
+			bool extended = data.GetTrackTarget() && b_penetrating && m_target != null;
 
 			if (extended)
 			{
 				LogicVector2 extraRange = new LogicVector2(m_target.GetMidX() - m_groups.GetMidX(), m_target.GetMidY() - m_groups.GetMidY());
 
-				extraRange.Normalize(m_penetratingExtraRange);
+				extraRange.Normalize(i_penetratingExtraRange);
 
 				m_targetPosition.Set((extraRange.m_x * 8 + m_unk276.m_x) & ~7, (extraRange.m_y * 8 + m_unk276.m_y) & ~7);
 
@@ -1293,31 +1293,31 @@ namespace Supercell.Magic.Logic.GameObject
 			}
 			else
 			{
-				m_targetReached = true;
+				b_targetReached = true;
 			}
 
-			if (m_dummy)
+			if (b_dummy)
 			{
 				return;
 			}
 
 			if (m_target != null)
 			{
-				if (m_frostOnHitTime > 0)
+				if (i_frostOnHitTime > 0)
 				{
-					m_target.Freeze(m_frostOnHitTime, 0, m_frostOnHitPercent);
+					m_target.Freeze(i_frostOnHitTime, 0, i_frostOnHitPercent);
 				}
 
-				if (m_stunTime > 0)
+				if (i_stunTime > 0)
 				{
-					m_target.Stun(m_stunTime);
+					m_target.Stun(i_stunTime);
 				}
 
-				if (m_bounceCount > 0)
+				if (i_bounceCount > 0)
 				{
 					m_bounceTargets.Add(m_target);
 					Retarget(false);
-					m_stopToTargetTime = data.GetStopToTargetTime();
+					i_stopToTargetTime = data.GetStopToTargetTime();
 				}
 			}
 
@@ -1342,7 +1342,7 @@ namespace Supercell.Magic.Logic.GameObject
 					spell.SetInitialPosition(m_targetPosition.m_x >> 3, m_targetPosition.m_y >> 3);
 				}
 
-				spell.SetTeam(m_myTeam);
+				spell.SetTeam(i_myTeam);
 
 				int directionX = GetX() - m_unk248.m_x;
 				int directionY = GetY() - m_unk248.m_y;
@@ -1357,13 +1357,13 @@ namespace Supercell.Magic.Logic.GameObject
 
 				if (data.GetHitSpellInheritAffectType())
 				{
-					spell.SetValue404(m_value416);
-					spell.SetValue408(-7 * m_randomHitRange / 10);
+					spell.SetValue404(i_value416);
+					spell.SetValue408(-7 * i_randomHitRange / 10);
 				}
 
-				if (m_value596 + m_value600 != 0)
+				if (i_value596 + i_value600 != 0)
 				{
-					spell.SetTotalDamageBoostPercent(m_value596 + m_value600);
+					spell.SetTotalDamageBoostPercent(i_value596 + i_value600);
 				}
 
 				if (m_groups != null && m_groups.GetGameObjectType() == LogicGameObjectType.CHARACTER)
@@ -1376,9 +1376,9 @@ namespace Supercell.Magic.Logic.GameObject
 					}
 				}
 
-				if (m_value616 != null && m_value624 >= 0)
+				if (m_value616 != null && i_value624 >= 0)
 				{
-					spell.SetValue456(m_value616, m_value624, 1);
+					spell.SetValue456(m_value616, i_value624, 1);
 				}
 
 				GetGameObjectManager().AddGameObject(spell, -1);
@@ -1406,7 +1406,7 @@ namespace Supercell.Magic.Logic.GameObject
 				{
 					PullTarget(character);
 				}
-				else if (m_pushBack > 0)
+				else if (i_pushBack > 0)
 				{
 					LogicVector2 push = new LogicVector2((m_targetPosition.m_x >> 3) - m_unk248.m_x, (m_targetPosition.m_y >> 3) - m_unk248.m_y);
 
@@ -1416,15 +1416,15 @@ namespace Supercell.Magic.Logic.GameObject
 				}
 			}
 
-			m_value577 = false;
+			b_value577 = false;
 
 			if (building != null)
 			{
 				building.SetValue348(false);
-				building.SetValue350(!m_value576);
+				building.SetValue350(!b_value576);
 			}
 
-			if (m_bounceProjectile)
+			if (b_bounceProjectile)
 			{
 				int idx = -1;
 
@@ -1452,37 +1452,37 @@ namespace Supercell.Magic.Logic.GameObject
 						m_listener.PlayEffect(bounceEffect);
 					}
 
-					bool flyingTarget = m_value416 == 0;
+					bool flyingTarget = i_value416 == 0;
 
 					m_targetPosition.Set(8 * bouncePosition.m_x, 8 * bouncePosition.m_y);
-					m_randomHitRange = flyingTarget ? 1000 : 0;
+					i_randomHitRange = flyingTarget ? 1000 : 0;
 
 					LogicCombatComponent combatComponent = m_groups != null ? m_groups.GetCombatComponent() : null;
 
 					if (combatComponent != null && combatComponent.GetAttackerItemData().GetSplashAirAndGround())
 					{
-						m_randomHitRange = 500;
-						m_value416 = 2;
+						i_randomHitRange = 500;
+						i_value416 = 2;
 					}
 					else if (data.GetHitsGroundAndAir())
 					{
-						m_value416 = 2;
+						i_value416 = 2;
 
 						if (data.GetRandomHitPositionOnCharacters())
 						{
 							int rnd = Rand(bouncePosition.m_x + bouncePosition.m_y);
 							int offset = rnd > 0 ? rnd & 0xFF : -(-rnd & 0xFF);
 
-							m_randomHitRange += flyingTarget ? -offset : offset;
+							i_randomHitRange += flyingTarget ? -offset : offset;
 						}
 					}
 					else
 					{
-						m_value416 = flyingTarget ? 0 : 1;
+						i_value416 = flyingTarget ? 0 : 1;
 					}
 
-					m_targetReached = false;
-					m_travelTime = 0;
+					b_targetReached = false;
+					i_travelTime = 0;
 
 					bouncePosition.Destruct();
 				}
@@ -1568,10 +1568,10 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (target != null)
 			{
-				m_bounceCount -= 1;
-				m_targetReached = false;
+				i_bounceCount -= 1;
+				b_targetReached = false;
 
-				SetTarget(GetMidX(), GetMidY(), m_bounceCount, target, false);
+				SetTarget(GetMidX(), GetMidY(), i_bounceCount, target, false);
 				SetInitialPosition(m_groups, GetMidX(), GetMidY());
 			}
 
@@ -1594,7 +1594,7 @@ namespace Supercell.Magic.Logic.GameObject
 											  !character.IsFlying());
 				movementSystem.SetValue77(true);
 
-				m_value576 = true;
+				b_value576 = true;
 
 				if (m_groups.GetGameObjectType() == LogicGameObjectType.BUILDING)
 				{
@@ -1610,11 +1610,11 @@ namespace Supercell.Magic.Logic.GameObject
 
 		public void ApplyPushback(LogicCharacter character, LogicVector2 direction, bool a3)
 		{
-			if (m_pushBackHousingLimit == 0 || character.GetCharacterData().GetHousingSpace() <= m_pushBackHousingLimit)
+			if (i_pushBackHousingLimit == 0 || character.GetCharacterData().GetHousingSpace() <= i_pushBackHousingLimit)
 			{
-				direction.Normalize(m_pushBack);
+				direction.Normalize(i_pushBack);
 
-				character.GetMovementComponent().GetMovementSystem().ManualPushBack(direction, m_pushBackTime != 0 ? m_pushBackTime : m_pushBack,
+				character.GetMovementComponent().GetMovementSystem().ManualPushBack(direction, i_pushBackTime != 0 ? i_pushBackTime : i_pushBack,
 																					m_groups != null ? m_groups.GetGlobalID() : 0, a3, false);
 			}
 		}
@@ -1630,7 +1630,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			bool targetsFriends = attackerCombatComponent != null && attackerCombatComponent.ShouldTargetFriendlyUnits();
 
-			if (gameObject.GetHitpointComponent().IsEnemyForTeam(m_myTeam) == targetsFriends || m_groups == gameObject || gameObject.IsInvisible())
+			if (gameObject.GetHitpointComponent().IsEnemyForTeam(i_myTeam) == targetsFriends || m_groups == gameObject || gameObject.IsInvisible())
 			{
 				return false;
 			}
@@ -1660,7 +1660,7 @@ namespace Supercell.Magic.Logic.GameObject
 					return false;
 				}
 			}
-			else if (gameObject.IsFlying() ? m_value416 == 1 : m_value416 == 0)
+			else if (gameObject.IsFlying() ? i_value416 == 1 : i_value416 == 0)
 			{
 				return false;
 			}
@@ -1670,7 +1670,7 @@ namespace Supercell.Magic.Logic.GameObject
 				return false;
 			}
 
-			return m_damage >= 0 || !isBuilding && !gameObject.IsSiegeMachine();
+			return i_damage >= 0 || !isBuilding && !gameObject.IsSiegeMachine();
 		}
 
 		public LogicGameObject FindTargetNear(int x, int y, int radius)
@@ -1683,13 +1683,13 @@ namespace Supercell.Magic.Logic.GameObject
 				LogicHitpointComponent hitpointComponent = character.GetHitpointComponent();
 				LogicCombatComponent combatComponent = character.GetCombatComponent();
 
-				if (hitpointComponent == null || hitpointComponent.GetTeam() == m_myTeam || !character.IsAlive() || !character.IsValidTarget272() ||
+				if (hitpointComponent == null || hitpointComponent.GetTeam() == i_myTeam || !character.IsAlive() || !character.IsValidTarget272() ||
 					character.IsInvisible() || combatComponent == null || combatComponent.GetUndergroundTime() > 0 || combatComponent.GetValue1288() != null)
 				{
 					continue;
 				}
 
-				if (character.IsFlying() ? m_value416 == 1 : m_value416 == 0)
+				if (character.IsFlying() ? i_value416 == 1 : i_value416 == 0)
 				{
 					continue;
 				}
@@ -1710,11 +1710,11 @@ namespace Supercell.Magic.Logic.GameObject
 		{
 			LogicProjectileData projectileData = GetProjectileData();
 
-			if (projectileData.GetFixedTravelTime() > m_travelTime)
+			if (projectileData.GetFixedTravelTime() > i_travelTime)
 			{
 				LogicVector2 position = new LogicVector2((m_targetPosition.m_x - m_unk276.m_x) >> 3, (m_targetPosition.m_y - m_unk276.m_y) >> 3);
 
-				int speed = 16 * position.GetLength() / (projectileData.GetFixedTravelTime() - m_travelTime);
+				int speed = 16 * position.GetLength() / (projectileData.GetFixedTravelTime() - i_travelTime);
 
 				position.Destruct();
 
@@ -1730,7 +1730,7 @@ namespace Supercell.Magic.Logic.GameObject
 
 			if (projectileData.GetFixedTravelTime() != 0)
 			{
-				return LogicMath.Max(projectileData.GetFixedTravelTime() - m_travelTime, 1);
+				return LogicMath.Max(projectileData.GetFixedTravelTime() - i_travelTime, 1);
 			}
 
 			LogicVector2 position = new LogicVector2((m_targetPosition.m_x - m_unk276.m_x) >> 3, (m_targetPosition.m_y - m_unk276.m_y) >> 3);

@@ -8,22 +8,22 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>A season of the seasonal defense began while the player plays.</summary>
 	public sealed class LogicStartSeasonalDefenseSeasonCommand : LogicCommand
 	{
-		private int m_eventId;
-		private bool m_eligible;
+		private int i_eventId;
+		private bool b_eligible;
 
 		public override void Decode(ByteStream stream)
 		{
 			// v17.360.13 LogicStartSeasonalDefenseSeasonCommand::decode (0x100926DB4)
 			base.Decode(stream);
-			m_eligible = stream.ReadBoolean();
-			m_eventId = stream.ReadVInt();
+			b_eligible = stream.ReadBoolean();
+			i_eventId = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
-			encoder.WriteBoolean(m_eligible);
-			encoder.WriteVInt(m_eventId);
+			encoder.WriteBoolean(b_eligible);
+			encoder.WriteVInt(i_eventId);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -35,7 +35,7 @@ namespace Supercell.Magic.Logic.Command.Home
 		{
 			// v17.360.13 LogicStartSeasonalDefenseSeasonCommand::execute (0x100926C40)
 			LogicSeasonalDefenseManager seasonalDefenseManager = level.GetSeasonalDefenseManager();
-			LogicCalendarEventSeasonalDefense calendarEvent = seasonalDefenseManager.FindSeasonById(m_eventId);
+			LogicCalendarEventSeasonalDefense calendarEvent = seasonalDefenseManager.FindSeasonById(i_eventId);
 
 			if (calendarEvent == null)
 			{
@@ -47,7 +47,7 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -2;
 			}
 
-			if (m_eligible)
+			if (b_eligible)
 			{
 				if (!seasonalDefenseManager.CanStartSeason(calendarEvent, false))
 				{

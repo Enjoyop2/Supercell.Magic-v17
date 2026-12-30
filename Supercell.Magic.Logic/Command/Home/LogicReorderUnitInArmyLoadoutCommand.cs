@@ -7,32 +7,32 @@ namespace Supercell.Magic.Logic.Command.Home
 	/// <summary>Moves a unit of an army to another place.</summary>
 	public sealed class LogicReorderUnitInArmyLoadoutCommand : LogicCommand
 	{
-		private int m_loadoutType;
-		private int m_loadoutIndex;
-		private int m_fromIndex;
-		private int m_toIndex;
-		private int m_slotType;
+		private int i_loadoutType;
+		private int i_loadoutIndex;
+		private int i_fromIndex;
+		private int i_toIndex;
+		private int i_slotType;
 
 		public override void Decode(ByteStream stream)
 		{
 			base.Decode(stream);
 
-			m_loadoutType = stream.ReadVInt();
-			m_loadoutIndex = stream.ReadVInt();
-			m_fromIndex = stream.ReadVInt();
-			m_toIndex = stream.ReadVInt();
-			m_slotType = stream.ReadVInt();
+			i_loadoutType = stream.ReadVInt();
+			i_loadoutIndex = stream.ReadVInt();
+			i_fromIndex = stream.ReadVInt();
+			i_toIndex = stream.ReadVInt();
+			i_slotType = stream.ReadVInt();
 		}
 
 		public override void Encode(ChecksumEncoder encoder)
 		{
 			base.Encode(encoder);
 
-			encoder.WriteVInt(m_loadoutType);
-			encoder.WriteVInt(m_loadoutIndex);
-			encoder.WriteVInt(m_fromIndex);
-			encoder.WriteVInt(m_toIndex);
-			encoder.WriteVInt(m_slotType);
+			encoder.WriteVInt(i_loadoutType);
+			encoder.WriteVInt(i_loadoutIndex);
+			encoder.WriteVInt(i_fromIndex);
+			encoder.WriteVInt(i_toIndex);
+			encoder.WriteVInt(i_slotType);
 		}
 
 		public override LogicCommandType GetCommandType()
@@ -48,37 +48,37 @@ namespace Supercell.Magic.Logic.Command.Home
 				return -1;
 			}
 
-			if (m_slotType == LogicArmySlotType.COUNT)
+			if (i_slotType == LogicArmySlotType.COUNT)
 			{
 				return -3;
 			}
 
-			if (m_fromIndex < 0 || m_toIndex < 0)
+			if (i_fromIndex < 0 || i_toIndex < 0)
 			{
 				return -4;
 			}
 
-			if (m_fromIndex == m_toIndex)
+			if (i_fromIndex == i_toIndex)
 			{
 				return -5;
 			}
 
-			LogicArmyLoadout loadout = level.GetArmyLoadout(m_loadoutType, m_loadoutIndex);
-			int slotsCount = loadout.GetSlotsCount(m_slotType);
+			LogicArmyLoadout loadout = level.GetArmyLoadout(i_loadoutType, i_loadoutIndex);
+			int slotsCount = loadout.GetSlotsCount(i_slotType);
 
-			if (m_fromIndex >= slotsCount || m_toIndex >= slotsCount)
+			if (i_fromIndex >= slotsCount || i_toIndex >= slotsCount)
 			{
 				return -6;
 			}
 
-			loadout.ReorderSlot(m_slotType, m_fromIndex, m_toIndex);
+			loadout.ReorderSlot(i_slotType, i_fromIndex, i_toIndex);
 
-			if (m_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
+			if (i_loadoutType == LogicArmyLoadout.TYPE_ACTIVE)
 			{
 				level.ApplyActiveArmyLoadoutToUnits();
 				level.GetHomeOwnerAvatar().SortAvatarActiveArmyToLoadoutOrder();
 			}
-			else if (m_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
+			else if (i_loadoutType == LogicArmyLoadout.TYPE_FRIENDLY)
 			{
 				level.ApplyFriendlyArmyLoadoutToUnits();
 			}

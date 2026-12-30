@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using Supercell.Magic.Logic.Avatar;
 using Supercell.Magic.Logic.Data;
+using Supercell.Magic.Titan.Math;
 
 namespace Supercell.Magic.Servers.Game.Logic
 {
@@ -77,11 +78,14 @@ namespace Supercell.Magic.Servers.Game.Logic
 			{
 				int change = simulated.GetResourceCount(resource) - before;
 				if (change < 0 || change > 0 && m_pendingLoot.GetValueOrDefault(resource) > 0)
-					current.SetResourceCount(resource, Math.Max(0, current.GetResourceCount(resource) + change));
+				{
+					current.SetResourceCount(resource, LogicMath.Max(0, current.GetResourceCount(resource) + change));
+				}
 			}
 
 			// Leave any later awards and their war ID on the live avatar.
-			int Remaining(LogicResourceData resource, int pending) => Math.Max(0, pending - m_pendingLoot[resource]);
+			int Remaining(LogicResourceData resource, int pending) => LogicMath.Max(0, pending - m_pendingLoot[resource]);
+	
 			current.SetNewWarLootGold(Remaining(LogicDataTables.GetWarGoldData(), current.GetNewWarLootGold()));
 			current.SetNewWarLootElixir(Remaining(LogicDataTables.GetWarElixirData(), current.GetNewWarLootElixir()));
 			current.SetNewWarLootDarkElixir(Remaining(LogicDataTables.GetWarDarkElixirData(), current.GetNewWarLootDarkElixir()));

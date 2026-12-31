@@ -1,0 +1,31 @@
+namespace Supercell.Magic.Logic.GameObject.Component
+{
+    public enum LogicComponentType
+    {
+        UNIT_STORAGE,
+        COMBAT,
+        HITPOINT,
+        UNIT_PRODUCTION,
+        MOVEMENT,
+        RESOURCE_PRODUCTION,
+        RESOURCE_STORAGE,
+        BUNKER,
+        TRIGGER,
+        UNIT_UPGRADE,
+        HERO_BASE,
+        WAR_RESOURCE_STORAGE,
+        SPAWNER,
+        LAYOUT,
+        SAFE_RESOURCE_STORAGE,
+        VILLAGE2_UNIT,
+        DEFENCE_UNIT_PRODUCTION,
+        WEAPON,
+        BUILDING_CUSTOMIZE,
+        SPECIAL_ABILITY,
+        ALLIANCE_MEMBER_HOME,
+        HERO_TAVERN,
+        SEASONAL_DEFENSE,
+        GUARDIAN,
+        BUILDING_VARIANT
+    }
+}

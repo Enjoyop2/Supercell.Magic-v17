@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>Magic Admin</title>
+  <link rel="icon" href="/crest.svg">
+  <link rel="preload" as="font" href="/nunito.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#dashboard"><img src="/crest.svg" width="42" height="46" alt="">Magic <b>ADMIN</b></a>
+    <nav aria-label="Administration"></nav>
+    <footer><span class="icon" data-icon="lock"></span><div>LAN only<small>Magic Server · v17</small></div></footer>
+  </aside>
+  <main>
+    <header>
+      <h1 tabindex="-1"></h1>
+      <span id="activity" class="badge" role="status">Connecting</span>
+      <button class="circle" id="refresh" aria-label="Refresh" title="Refresh" data-icon="refresh"></button>
+    </header>
+    <div id="warning" role="alert" hidden></div>
+    <div id="page"></div>
+  </main>
+  <dialog id="drawer" aria-labelledby="detail"></dialog>
+  <dialog id="confirm" aria-labelledby="question">
+    <form method="dialog">
+      <h2 id="question"></h2>
+      <p></p>
+      <div class="actions">
+        <button class="secondary" value="cancel" autofocus>Cancel</button>
+        <button value="ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" popover="manual" role="status"></div>
+</body>
+</html>

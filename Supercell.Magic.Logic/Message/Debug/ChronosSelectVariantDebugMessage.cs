@@ -1,0 +1,40 @@
+namespace Supercell.Magic.Logic.Message.Debug
+{
+    using Supercell.Magic.Titan.Message;
+
+    public sealed class ChronosSelectVariantDebugMessage : PiranhaMessage
+    {
+        public const int MESSAGE_TYPE = 19894;
+
+        private int m_value148 = -1;
+        private int m_value144 = -1;
+
+        public ChronosSelectVariantDebugMessage() : base(0) { }
+
+        public override int GetMessageType() => MESSAGE_TYPE;
+
+        public override int GetServiceNodeType() => 9;
+
+        public int GetValue148() => this.m_value148;
+
+        public void SetValue148(int value) => this.m_value148 = value;
+
+        public int GetValue144() => this.m_value144;
+
+        public void SetValue144(int value) => this.m_value144 = value;
+
+        public override void Decode()
+        {
+            base.Decode();
+            this.m_value148 = this.m_stream.ReadVInt();
+            this.m_value144 = this.m_stream.ReadVInt();
+        }
+
+        public override void Encode()
+        {
+            base.Encode();
+            this.m_stream.WriteVInt(this.m_value148);
+            this.m_stream.WriteVInt(this.m_value144);
+        }
+    }
+}

@@ -1,0 +1,55 @@
+namespace Supercell.Magic.Servers.Stream.Session.Message
+{
+    using System.Runtime.CompilerServices;
+    using Supercell.Magic.Logic.Message.Alliance.Stream;
+    using Supercell.Magic.Servers.Stream.Logic;
+    using Supercell.Magic.Titan.Math;
+
+    internal static class ChatReactions
+    {
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_streamEntryId")]
+        private static extern ref LogicLong EntryId(ReactToAllianceStreamEntryMessage message);
+
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_reactionType")]
+        private static extern ref int ReactionType(ReactToAllianceStreamEntryMessage message);
+
+        [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "m_streamEntryId")]
+        private static extern ref LogicLong EntryId(RemoveReactionToAllianceStreamEntryMessage message);
+
+        internal static void Set(AllianceSession session, ReactToAllianceStreamEntryMessage message)
+        {
+            StreamEntry entry = ChatReactions.Find(session, EntryId(message));
+
+            if (entry == null || !entry.GetReactionSet().SetReaction(session.AccountId, ReactionType(message)))
+                return;
+
+            StreamManager.Save(entry);
+
+            ReactionToAllianceStreamEntryMessage reaction = new ReactionToAllianceStreamEntryMessage();
+            reaction.SetStreamEntryId(entry.GetId());
+            reaction.SetAvatarId(session.AccountId);
+            reaction.SetReactionType(ReactionType(message));
+            session.Alliance.SendPiranhaMessage(reaction, 1);
+        }
+
+        internal static void Remove(AllianceSession session, RemoveReactionToAllianceStreamEntryMessage message)
+        {
+            StreamEntry entry = ChatReactions.Find(session, EntryId(message));
+
+            if (entry == null || !entry.GetReactionSet().RemoveReaction(session.AccountId))
+                return;
+
+            StreamManager.Save(entry);
+
+            ReactionToAllianceStreamEntryRemovedMessage removed = new ReactionToAllianceStreamEntryRemovedMessage();
+            removed.SetStreamEntryId(entry.GetId());
+            removed.SetAvatarId(session.AccountId);
+            session.Alliance.SendPiranhaMessage(removed, 1);
+        }
+
+        private static StreamEntry Find(AllianceSession session, LogicLong id)
+        {
+            return session.Alliance?.StreamEntryList.IndexOf(id) >= 0 ? StreamManager.GetAllianceStream(id) : null;
+        }
+    }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68">
+  <defs>
+    <linearGradient id="gold" x2=".36" y2="1"><stop stop-color="#fff59a"/><stop offset=".5" stop-color="#ffbc16"/><stop offset="1" stop-color="#ed8210"/></linearGradient>
+    <linearGradient id="azure" x2="0" y2="1"><stop stop-color="#36c6ff"/><stop offset="1" stop-color="#0750e7"/></linearGradient>
+  </defs>
+  <path fill="url(#gold)" stroke="#982f06" stroke-width="2" d="M32 2 62 10 60 35Q58 51 32 66 6 51 4 35L2 10Z"/>
+  <path fill="url(#azure)" stroke="#743915" stroke-width="2" d="M32 10 55 16 53 34Q51 46 32 57 13 46 11 34L9 16Z"/>
+  <path fill="#003ebb" opacity=".55" d="M32 11 54 17 52 34Q50 46 32 56Z"/>
+  <path fill="url(#gold)" stroke="#873f03" stroke-width="1.2" d="m32 15 5 10 12 2-8 8 1 11-10-5-10 5 1-11-8-8 12-2Z"/>
+  <path fill="#fff6ac" d="m32 16-5 10-11 1 16 5zM5 11l27-7 21 6-21-3-25 6 1 18z"/>
+</svg>

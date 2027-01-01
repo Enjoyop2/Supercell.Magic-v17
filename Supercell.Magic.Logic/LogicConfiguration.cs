@@ -63,7 +63,6 @@
 
         public LogicConfiguration()
         {
-            this.m_maxTownHallLevel = 8;
         }
 
         public LogicJSONObject GetJson()
@@ -106,12 +105,35 @@
             return this.m_enableWarSignupChatEntry;
         }
 
-        public int GetAllianceNoticeExpireTimeInMinutes() => this.m_allianceNoticeExpireTimeInMinutes;
-        public int GetAllianceReservationTimeInSeconds() => this.m_allianceReservationTimeInSeconds;
-        public int GetMaxAllianceNoticeResults() => this.m_maxAllianceNoticeResults;
-        public int GetAllianceNoticeRequestCooldownInSeconds() => this.m_allianceNoticeRequestCooldownInSeconds;
-        public int GetAllianceNoticePublishingCostInGold() => this.m_allianceNoticePublishingCostInGold;
-        public int GetAllianceNoticeUnpublishCooldownInSeconds() => this.m_allianceNoticeUnpublishCooldownInSeconds;
+		public int GetAllianceNoticeExpireTimeInMinutes()
+		{
+			return this.m_allianceNoticeExpireTimeInMinutes;
+		}
+
+		public int GetAllianceReservationTimeInSeconds()
+		{
+			return this.m_allianceReservationTimeInSeconds;
+		}
+
+		public int GetMaxAllianceNoticeResults()
+		{
+			return this.m_maxAllianceNoticeResults;
+		}
+
+		public int GetAllianceNoticeRequestCooldownInSeconds()
+		{
+			return this.m_allianceNoticeRequestCooldownInSeconds;
+		}
+
+		public int GetAllianceNoticePublishingCostInGold()
+		{
+			return this.m_allianceNoticePublishingCostInGold;
+		}
+
+		public int GetAllianceNoticeUnpublishCooldownInSeconds()
+		{
+			return this.m_allianceNoticeUnpublishCooldownInSeconds;
+		}
 
         public int GetAirWardenRetargetingDelay()
         {
@@ -249,7 +271,7 @@
                 LogicJSONObject village2Object = jsonObject.GetJSONObject("Village2");
                 Debugger.DoAssert(village2Object != null, "pVillage2 = NULL!");
 
-                this.m_maxTownHallLevel = LogicJSONHelper.GetInt(village2Object, "TownHallMaxLevel", 10, false);
+                this.m_maxTownHallLevel = LogicJSONHelper.GetInt(village2Object, "TownHallMaxLevel");
 
                 LogicJSONArray scoreChangeForLosingArray = village2Object.GetJSONArray("ScoreChangeForLosing");
                 Debugger.DoAssert(scoreChangeForLosingArray != null, "ScoreChangeForLosing array is null");
@@ -380,29 +402,14 @@
             return this.m_legendLeagueTrophyChangeMin[stars] + (percentage > 0 ? percentage / this.m_legendLeagueTrophyChangeDPPerTrophy[stars] : 0);
         }
 
-        public void SetDuelBonusPercentWin(int value)
-        {
-            this.m_duelBonusPercentWin = value;
-        }
-
         public int GetDuelBonusPercentLose()
         {
             return this.m_duelBonusPercentLose;
         }
 
-        public void SetDuelBonusPercentLose(int value)
-        {
-            this.m_duelBonusPercentLose = value;
-        }
-
         public int GetDuelBonusPercentDraw()
         {
             return this.m_duelBonusPercentDraw;
-        }
-
-        public void SetDuelBonusPercentDraw(int value)
-        {
-            this.m_duelBonusPercentDraw = value;
         }
 
         public int GetEventCurrencyRewardCutoffSeconds()
